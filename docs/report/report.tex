@@ -174,7 +174,7 @@
 \bigskip
 \bigskip
 
-\noindent\textbf{Předmluva} Zpráva uzavírá výzkumný projekt \emph{Rozšíření nástroje ORMorpher}. Výchozím stavem byl prototyp z~diplomové práce M.~Abraháma~\cite{abraham-dp}: překládal vybrané entity a mapování mezi frameworky Dapper, NHibernate a EF~Core a dotazy jen z~EF~Core do Dapperu. Cílem projektu bylo rozšířit prototyp o~složitější mapovací konstrukce, o~využití metadat z~databázového schématu a o~javovské frameworky Hibernate, EclipseLink a MyBatis~\cite{spec,zamer}. Release \texttt{\Vydani} překládá entity, mapování a dotazy mezi všemi šesti frameworky. Překlad ověřují dvě testovací sady, validační sada LDBC, katalogy dotazů FIBEN a SEDE a šest případových studií. Srovnání s~jazykovými modely proběhlo ve čtyřech bězích na vzorcích 13 a 43 buněk.
+\noindent\textbf{Shrnutí} Zpráva uzavírá výzkumný projekt \emph{Rozšíření nástroje ORMorpher}. Výchozím stavem byl prototyp z~diplomové práce M.~Abraháma~\cite{abraham-dp}, který překládal základní konstrukce frameworků Dapper, NHibernate a EF~Core a dotazy jen z~EF~Core do Dapperu. Projekt přidal tři javovské frameworky Hibernate, EclipseLink a MyBatis, rozšířil mezireprezentaci o~složené klíče, vztahy a dotazy s~výrazy, CTE, rekurzí a okenními funkcemi a doplnil čtení metadat z~katalogu databáze a diagnostické záznamy. Nástroj překládá podporované konstrukce entit, mapování a dotazů mezi všemi šesti frameworky. Projekt zavedl čtyři stupně ověření výstupu: vygenerovaný kód je syntakticky správný, zkompiluje se, cílový framework z~něj sestaví model a připraví dotaz a dotaz nad databází vrátí očekávané řádky. Překlad ověřují dvě testovací sady, validační sada LDBC, katalogy dotazů FIBEN a SEDE a šest případových studií. Byla připravena metodika pro srovnání s~jazykovými modely.
 
 \tableofcontents
 \clearpage
@@ -244,8 +244,8 @@ Specifikace~\cite{spec} rozdělila práci do tří cílů:
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{.NET frameworky} (F1--F6, F11, F14, S1--S3, S5--S7). Splněno už ve verzi 1.2.0, kterou specifikace popisuje, s~mezemi u~F11 a F14 (tab.~\ref{tab:prehled-pozadavku}). Později přibyly výrazy, CTE, rekurze, okenní funkce a fallback na nativní SQL.
-\item \textbf{Javovské frameworky} (F7--F10, F12, F13). Splněno od verze 2.0.0 s~mezí u~F13: Hibernate~\cite{hibernate-docs} a EclipseLink~\cite{eclipselink-docs} jako dva profily nad sdílenou vrstvou Jakarta Persistence, MyBatis~\cite{mybatis-docs} nad vrstvami jazyka Java a T-SQL, javovská testovací sada s~diferenčním ověřením a překlad mezi ekosystémy oběma směry.
-\item \textbf{Advisor, benchmarking a experimenty} (T1--T7, F15, S4). Splněno částečně. Splněny jsou požadavky T1--T3: vstup případové studie, matice kategorií a metriky. Srovnání s~jazykovými modely (T4--T6) má protokol a čtyři běhy na vzorcích, všechny ve variantách T4 (\texttt{zero-shot} a \texttt{few-shot}). Plné experimenty patří navazující diplomové práci. Rozšíření Advisoru (F15), jeho porovnání (T7) a izolace spouštění měřeného kódu (S4) realizovány nebyly (rozh.~171).
+\item \textbf{Java frameworky} (F7--F10, F12, F13). Splněno od verze 2.0.0 s~mezí u~F13: Hibernate~\cite{hibernate-docs} a EclipseLink~\cite{eclipselink-docs} jako dva profily nad sdílenou vrstvou Jakarta Persistence, MyBatis~\cite{mybatis-docs} nad vrstvami jazyka Java a T-SQL, javovská testovací sada s~diferenčním ověřením a překlad mezi ekosystémy oběma směry.
+\item \textbf{Advisor, benchmarking a experimenty} (T1--T7, F15, S4). Splněno částečně. Splněny jsou požadavky T1--T3: vstup případové studie, matice kategorií a metriky. Srovnání s~jazykovými modely (T4--T6) má protokol a čtyři běhy na vzorcích, všechny ve variantách T4 (\texttt{zero-shot} a \texttt{few-shot}). Plné experimenty patří navazující diplomové práci. Rozšíření Advisoru (F15), jeho porovnání (T7) a izolace spouštění měřeného kódu (S4) realizovány nebyly.
 \end{itemize}
 
 Stav jednotlivých požadavků uvádí tab.~\ref{tab:prehled-pozadavku}. U~stavu \emph{splněno částečně} sloupec \emph{Rozsah a meze} uvádí, co je implementováno a co je mimo rozsah. Stav \emph{připraveno} znamená metodiku a běhy na vzorcích, ne provedený experiment. Specifikace u~T4--T6 žádá jen tuto přípravu a u~T1--T3 vstup, matici a měřicí infrastrukturu bez závazných hodnot. Číselná kritéria, která specifikace neobsahuje (mez 30~s u~S3, počty testů u~F12, rozsah případové studie u~T1 a silný model u~T4), pocházejí ze seznamu požadavků vedoucího (\path{docs/requirements.md}), jehož číslování specifikace přebírá.
@@ -272,7 +272,7 @@ Stav jednotlivých požadavků uvádí tab.~\ref{tab:prehled-pozadavku}. U~stavu
 \textbf{F11} Validace cílových artefaktů & splněno částečně & implementováno a testováno: kontrola úplnosti mezireprezentace a omezení cíle před generováním, strukturované záznamy, odmítnutí dotazu, který by vrátil jiné řádky. Mimo rozsah: kontrola syntaxe generovaných souborů při převodu (\texttt{/convert}). Syntaxi ověřují testovací sady & kap.~\ref{sec:metodika} \\
 \textbf{F12} Javovská testovací sada & splněno & build sady selže, má-li méně testů, než požadavek žádá & kap.~\ref{sec:testy} \\
 \textbf{F13} Diferenční ověření výsledků dotazů & splněno částečně & implementováno a testováno v~obou sadách. Mimo rozsah: nastavitelná přesnost porovnání a nastavitelné zacházení s~hodnotou \texttt{NULL}. Počet desetinných míst a platných číslic je určen u~každého dotazu a \texttt{NULL} má jeden pevný zápis, aby se shodly sady ve dvou jazycích & tab.~\ref{tab:zajimavosti}, kap.~\ref{sec:metodika} \\
-\textbf{F14} Celé třídy a dávkové vstupy v~rozhraní & splněno částečně & implementováno: více jednotek v~jednom převodu, archiv ZIP, výstup po souborech. Mimo rozsah: zobrazení mezireprezentace (rozh.~154), procházení repozitáře a jiné archivy než ZIP & kap.~\ref{sec:vlastni}, \ref{sec:odchylky} \\
+\textbf{F14} Celé třídy a dávkové vstupy v~rozhraní & splněno částečně & implementováno: více jednotek v~jednom převodu, archiv ZIP, výstup po souborech. Mimo rozsah: zobrazení mezireprezentace, procházení repozitáře a jiné archivy než ZIP & kap.~\ref{sec:vlastni}, \ref{sec:odchylky} \\
 \textbf{F15} Výběr cílového frameworku (Advisor) & nerealizováno & specifikace rozšíření podmínila časovými možnostmi. Advisor prototypu měří jen Dapper a EF~Core a je vyňatý ze záruk & tab.~\ref{tab:vynate}, \ref{tab:odchylky} \\
 \midrule
 \textbf{S1--S3} Modularita, determinismus, výkon překladu & splněno & překlad projektu trvá 0,2--0,7~s, mez je 30~s & tab.~\ref{tab:projekty}, \ref{tab:vykon}, kap.~\ref{sec:vstup-vystup}, \ref{sec:architektura} \\
@@ -281,7 +281,7 @@ Stav jednotlivých požadavků uvádí tab.~\ref{tab:prehled-pozadavku}. U~stavu
 \textbf{S6} Pozorovatelnost a auditovatelnost & splněno & výsledek převodu obsahuje identifikátor běhu, zdroje metadat, záznamy a verze nástroje a frameworků & kap.~\ref{sec:vstup-vystup} \\
 \textbf{S7} Uživatelská přívětivost & splněno & implementovány jsou funkce, které požadavek jmenuje: validace před spuštěním, stav zpracování, označení chyby v~souboru a na řádku, stažení výstupu a základní scénář ve čtyřech krocích (mez je pět). Test použitelnosti s~uživateli proveden nebyl & kap.~\ref{sec:tutorial}, \ref{sec:vlastni} \\
 \midrule
-\textbf{T1--T3} Případová studie, matice překladů, metriky korektnosti & splněno & vstup případové studie, matice kategorií a metriky experimentálního běhu. Naměřené hodnoty jsou záznam jednoho běhu, ne závazek (rozh.~183, 184) & kap.~\ref{sec:vysledky} \\
+\textbf{T1--T3} Případová studie, matice překladů, metriky korektnosti & splněno & vstup případové studie, matice kategorií a metriky experimentálního běhu. Naměřené hodnoty jsou záznam jednoho běhu, ne závazek & kap.~\ref{sec:vysledky} \\
 \textbf{T4--T6} Příprava LLM baseline, RAG a agentní varianty, ablace & připraveno & protokol a čtyři kanály (T4--T6), čtyři běhy na vzorcích (jen varianty T4). Plné experimenty patří navazující diplomové práci & kap.~\ref{sec:llm} \\
 \textbf{T7} Porovnání Advisoru & nerealizováno & odloženo s~F15 & kap.~\ref{sec:odchylky} \\
 \end{longtable}}
@@ -292,7 +292,7 @@ Zpráva popisuje release \texttt{\Vydani} (tag z~23.~listopadu~2026): nasazení,
 
 \subsection{Struktura dokumentu}
 
-Kapitola~\ref{sec:nasazeni} popisuje nasazení a provoz. Kapitola~\ref{sec:pouziti} je uživatelská dokumentace s~příklady. Kapitola~\ref{sec:denik} popisuje architekturu, rozsah práce, vybraná rozhodnutí návrhu, vybraná selhání s~nápravou, odchylky od specifikace a využití AI. Kapitola~\ref{sec:exp} obsahuje metodiku experimentů, výsledky nástroje, srovnání s~jazykovými modely a postup reprodukce. Kapitola~\ref{sec:zaver} shrnuje plnění požadavků a navazující práci.
+Kapitola~\ref{sec:nasazeni} popisuje nasazení a provoz. Kapitola~\ref{sec:pouziti} je uživatelská dokumentace s~příklady. Kapitola~\ref{sec:denik} popisuje architekturu, rozsah práce, vybraná rozhodnutí návrhu, vybraná selhání s~nápravou, odchylky od specifikace, podíl řešitele a využití AI. Kapitola~\ref{sec:exp} obsahuje metodiku experimentů, výsledky nástroje, srovnání s~jazykovými modely a postup reprodukce. Kapitola~\ref{sec:zaver} shrnuje plnění požadavků a navazující práci.
 
 \section{Nasazení a běh}\label{sec:nasazeni}
 
@@ -373,7 +373,7 @@ na čem lze pokračovat & \path{docs/open-items.md} \\
 
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[language=bash,caption={Spuštění systému a ověření.},label={lst:spusteni}]
-git clone https://github.com/MiraStochel/orm-convertor.git
+git clone --branch 2.4.2 https://github.com/MiraStochel/orm-convertor.git
 cd orm-convertor/ORMConvertor
 docker compose up --build
 # ověření z druhého terminálu
@@ -467,7 +467,7 @@ Klíče se píší s~\texttt{:} v~user secrets a v~\texttt{appsettings.json} a s
 \path{ConnectionStrings:CatalogDatabase} & API & doplnění z~katalogu. Bez něj jen konvence, F4 a F6 přes rozhraní neplatí \\
 \path{ConnectionStrings:AdvisorDatabase} & API & měření Advisoru. Bez něj hlášení, které klíč jmenuje \\
 \path{ConnectionStrings:TestDatabase} & .NET sada & databázové testy. Bez něj se přeskočí s~důvodem \\
-\path{ORMCONVERTOR_TEST_JDBC_URL}, \path{ORMCONVERTOR_API_URL} & Java sada & databáze a běžící instance nástroje, z~níž sada bere artefakty (rozh.~078) \\
+\path{ORMCONVERTOR_TEST_JDBC_URL}, \path{ORMCONVERTOR_API_URL} & Java sada & databáze a běžící instance nástroje, z~níž sada bere artefakty \\
 \path{Parsing:MaxNestingDepth}, \path{Parsing:MaxQueryTextLength} & API & limit hloubky zanoření (128) a délky textu dotazu (1~048~576 znaků). Vstup nad limitem je \emph{Failure} \\
 \path{ORMCONVERTOR_CATALOG_DATABASE} & compose & databáze, nad kterou instance čte katalog. Výchozí je \texttt{WideWorldImporters} \\
 \bottomrule
@@ -478,7 +478,7 @@ Klíče se píší s~\texttt{:} v~user secrets a v~\texttt{appsettings.json} a s
 
 \subsection{Build image a datové sady}\label{sec:build}
 
-Tato část popisuje build infrastrukturu a k~běžnému spuštění není potřeba. Image vznikají ze dvou souborů \texttt{Dockerfile} a služby popisuje jeden \texttt{docker-compose.yml} se dvěma částmi: systém bez profilu a profil \texttt{test} (rozh.~039). \path{ORMConvertorAPI/Dockerfile} má pět stage: \texttt{advisor-native} (jediné místo, kde vzniká \texttt{libadvisor.so}), \texttt{dotnet-build}, \texttt{tests}, \texttt{java-tests} a \texttt{runtime}. \texttt{database.Dockerfile} staví image SQL Serveru 2022 se čtyřmi databázemi (tab.~\ref{tab:sady}). Base image jsou připnuté digestem a verze balíčků .NET commitnutým lock file (rozh.~186).
+Tato část popisuje build infrastrukturu a k~běžnému spuštění není potřeba. Image vznikají ze dvou souborů \texttt{Dockerfile} a služby popisuje jeden \texttt{docker-compose.yml} se dvěma částmi: systém bez profilu a profil \texttt{test}. \path{ORMConvertorAPI/Dockerfile} má pět stage: \texttt{advisor-native} (jediné místo, kde vzniká \texttt{libadvisor.so}), \texttt{dotnet-build}, \texttt{tests}, \texttt{java-tests} a \texttt{runtime}. \texttt{database.Dockerfile} staví image SQL Serveru 2022 se čtyřmi databázemi (tab.~\ref{tab:sady}). Base image jsou připnuté digestem a verze balíčků .NET commitnutým lock file.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -487,12 +487,12 @@ Tato část popisuje build infrastrukturu a k~běžnému spuštění není potř
 \textbf{Databáze} & \textbf{Sada} & \textbf{Odkud ji build bere} & \textbf{Přepínač, který ji vynechá} \\
 \midrule
 \texttt{WideWorldImporters} & vzorová databáze & release \path{Microsoft/sql-server-samples} & \texttt{WWI\_BACKUP=none} \\
-\texttt{LdbcSnb} & LDBC SNB Interactive v1~\cite{ldbc}, scale factor 1, archiv dat 222~MB a validační sada 205~MB & \texttt{datasets.ldbcouncil.org} (rozh.~219) & \texttt{LDBC\_SCALE\_FACTOR=none} \\
-\texttt{Fiben} & benchmark IBM Research~\cite{fiben}, archiv 80~MB & asset release \texttt{data\_sets} repozitáře, checksum v~\path{database/datasets.sha256} (rozh.~215) & \texttt{FIBEN\_DATASET=none} \\
+\texttt{LdbcSnb} & LDBC SNB Interactive v1~\cite{ldbc}, scale factor 1, archiv dat 222~MB a validační sada 205~MB & \texttt{datasets.ldbcouncil.org} & \texttt{LDBC\_SCALE\_FACTOR=none} \\
+\texttt{Fiben} & benchmark IBM Research~\cite{fiben}, archiv 80~MB & asset release \texttt{data\_sets} repozitáře, checksum v~\path{database/datasets.sha256} & \texttt{FIBEN\_DATASET=none} \\
 \texttt{Sede} & dump dba.stackexchange.com pro dotazy SEDE~\cite{sede}, archiv 319~MB & archive.org, ověřeno MD5 & \texttt{SEDE\_DATASET=none} \\
 \bottomrule
 \end{tabularx}%
-\caption{Databáze image \texttt{mssql\_db}. Vlastní kopii má projekt jen u~FIBEN, jehož původní repozitář už není dostupný. Ostatní sady zůstávají cizími zdroji buildu (rozh.~218). Překlad sám žádnou databázi nepotřebuje.}
+\caption{Databáze image \texttt{mssql\_db}. Vlastní kopii má projekt jen u~FIBEN, jehož původní repozitář už není dostupný. Ostatní sady zůstávají cizími zdroji buildu. Překlad sám žádnou databázi nepotřebuje.}
 \label{tab:sady}
 \end{table}
 
@@ -509,7 +509,7 @@ Tato část slouží k~ověření vývoje a k~běžnému provozu není potřeba.
 \textbf{Služba} & \textbf{Role} \\
 \midrule
 \texttt{test\_db}, \texttt{test\_db\_init} & SQL Server jen s~daty LDBC scale factoru 0,1. \texttt{init} počká na načtení a vytvoří databáze sad \\
-\texttt{tests} & .NET sada, mez paměti 6~GB. Schémata si vytváří a maže sama (rozh.~016) \\
+\texttt{tests} & .NET sada, mez paměti 6~GB. Schémata si vytváří a maže sama \\
 \texttt{test\_app}, \texttt{\_ldbc}, \texttt{\_cases}, \texttt{\_dry} & čtyři instance nástroje (2~GB každá): katalog nad testovací databází, nad \texttt{LdbcSnb}, nad případovými studiemi a žádný \\
 \texttt{java\_tests} & javovská sada, mez paměti 6~GB. Artefakty bere z~instancí přes HTTP \\
 \bottomrule
@@ -518,7 +518,7 @@ Tato část slouží k~ověření vývoje a k~běžnému provozu není potřeba.
 \label{tab:testprofil}
 \end{table}
 
-\textbf{Předpoklady.} Virtuální stroj Dockeru se čtyřmi procesory a 12~GB paměti bez swapu (rozh.~193), síť při buildu a zastavený systém (\path{docker compose stop ormconvertor mssql_db}). Systém a profil \texttt{test} se do 12~GB současně nevejdou.
+\textbf{Předpoklady.} Virtuální stroj Dockeru se čtyřmi procesory a 12~GB paměti bez swapu, síť při buildu a zastavený systém (\path{docker compose stop ormconvertor mssql_db}). Systém a profil \texttt{test} se do 12~GB současně nevejdou.
 
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[language=bash,caption={Obě sady v~kontejnerech.}]
@@ -574,12 +574,12 @@ srovnání s~LLM & protokol o~sedmi krocích (tab.~\ref{tab:protokol}) & \path{O
 
 \begin{table}[H]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{L{4.9cm} Y L{4.8cm}}
+\begin{tabularx}{\textwidth}{L{4cm} Y L{5.7cm}}
 \toprule
 \textbf{Režim serveru} & \textbf{Nastavení} & \textbf{Účel} \\
 \midrule
-měřicí (výchozí, rozh.~145, 164) & databáze na procesorech 0--1, klienti na 2--3, paměť serveru 4096~MB, \texttt{MAXDOP}~1 & opakovatelná měření času \\
-validační (\texttt{judge.env}, rozh.~164, 166) & všechny procesory, jednovláknové plány & souběžná čtení validátoru LDBC \\
+měřicí (výchozí) & databáze na procesorech 0--1, klienti na 2--3, paměť serveru 4096~MB, \texttt{MAXDOP}~1 & opakovatelná měření času \\
+validační (\texttt{judge.env}) & všechny procesory, jednovláknové plány & souběžná čtení validátoru LDBC \\
 \bottomrule
 \end{tabularx}%
 \caption{Režimy databázového serveru.}
@@ -617,14 +617,14 @@ build tagu \texttt{2.4.0} skončí u~FIBEN & tag bere FIBEN z~repozitáře, kter
 \multicolumn{4}{@{}l}{\textbf{Služba se nespustí nebo aplikace neodpovídá}} \\
 start služby skončí chybou \texttt{cpuset} & virtuální stroj Dockeru má méně než čtyři procesory a compose připíná služby na procesory 0--1 a 2--3 & \texttt{docker info}, řádek \emph{CPUs} & \texttt{.wslconfig} se čtyřmi procesory a 12~GB, pak \texttt{wsl -{}-shutdown} a start Docker Desktopu \\
 start služby skončí na obsazeném portu 1444 nebo 5072 & port publikuje jiný kontejner nebo proces. Port 1444 publikují také zděděné benchmarky & \texttt{docker ps} & zastavit druhou službu \\
-kontejner nebo proces hostitele je ukončen pro nedostatek paměti & systém a profil \texttt{test} najednou přesáhnou 12~GB virtuálního stroje & \texttt{docker stats}, \texttt{docker compose ps} & před profilem \texttt{test} zastavit systém a odstranit zbylé kontejnery profilu (rozh.~193) \\
+kontejner nebo proces hostitele je ukončen pro nedostatek paměti & systém a profil \texttt{test} najednou přesáhnou 12~GB virtuálního stroje & \texttt{docker stats}, \texttt{docker compose ps} & před profilem \texttt{test} zastavit systém a odstranit zbylé kontejnery profilu \\
 \texttt{/orm/} vrací prázdnou odpověď 404 & publikovaná instance je spuštěná mimo content root & log aplikace: \emph{Request reached the end of the middleware pipeline without being handled} & \texttt{cd} do adresáře publikace, nebo \texttt{-{}-contentRoot} \\
 \texttt{/orm/advisor-test} vrací 400 s~chybou načtení \texttt{libadvisor.so} & Advisor běží mimo image a knihovna pro Windows neexistuje & odpověď endpointu & spustit systém v~kontejneru. Překlad funguje i~bez knihovny \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{Katalog není dostupný nebo nedoplňuje}} \\
 stav \emph{catalog not configured}. Entita ze zdroje Dapper nebo MyBatis vyjde bez klíče a NHibernate, Hibernate a EclipseLink ji odmítnou záznamem \emph{Failure} & klíč \path{ConnectionStrings:CatalogDatabase} není nastaven & stav katalogu u~převodu, pole \texttt{catalogState} & nastavit klíč (kap.~\ref{sec:konfigurace}). Není to vada: F4 a F6 bez databáze neplatí \\
 záznam \emph{Incompleteness} \uv{No table matching the entity was found in the catalog} & katalog čte jinou databázi, než jakou vstup popisuje & jméno databáze v~connection stringu & \path{ORMCONVERTOR_CATALOG_DATABASE} u~compose, \texttt{ConnectionStrings\_\_\allowbreak CatalogDatabase} u~instance na hostiteli \\
-převod čeká desítky sekund a skončí stavem \emph{catalog unreachable} & connection string jen s~hostname: SqlClient nejdřív hledá instanci a mez 5~s při tom neplatí (rozh.~198) & pole \texttt{catalogReadMilliseconds} v~odpovědi & port nebo protokol ve zdroji dat (\texttt{localhost,1444}, \texttt{tcp:host}) \\
+převod čeká desítky sekund a skončí stavem \emph{catalog unreachable} & connection string jen s~hostname: SqlClient nejdřív hledá instanci a mez 5~s při tom neplatí & pole \texttt{catalogReadMilliseconds} v~odpovědi & port nebo protokol ve zdroji dat (\texttt{localhost,1444}, \texttt{tcp:host}) \\
 databáze datové sady na serveru chybí nebo je neúplná & loader skončil před dokončením & \texttt{docker compose logs mssql\_db}: řádek \emph{\ldots loader stopped before it finished} a nad ním hlášení loaderu & podle hlášení loaderu (místo na disku, stažený archiv). Příští start načítá znovu \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{Testy neodpovídají zdrojovému kódu nebo selhávají}} \\
@@ -739,7 +739,7 @@ public class Customer
 
 \begin{table}[H]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{L{7cm} Y}
+\begin{tabularx}{\textwidth}{L{7.5cm} Y}
 \toprule
 \textbf{Řádek výstupu} & \textbf{Význam} \\
 \midrule
@@ -800,7 +800,7 @@ public static IQueryable Query(DbContext ctx)
 \textbf{Druh a počet} & \textbf{Příklad záznamu} & \textbf{Co uživatel udělá} \\
 \midrule
 \emph{Supplied} (27) & \emph{Length 100 supplied by the database catalog from \textquotesingle{}Sales.Customers\textquotesingle{}.} Údaj není ve vstupu a nástroj ho převzal z~databáze & nic, pokud je připojená databáze databází aplikace \\
-\emph{Incompleteness} (4) & \emph{The catalog states the foreign key FK\_Sales\_CustomerTransactions\_CustomerID\_Sales\_Customers towards \textquotesingle{}Customer\textquotesingle{}, but the entity has no navigation property of that type; the relation is not generated.} Dva záznamy uvádějí cizí klíč bez vlastnosti v~entitě, dva strategii generování klíče, kterou katalog neobsahuje (rozh.~064) & doplní do entity vlastnost vztahu, pokud vztah potřebuje \\
+\emph{Incompleteness} (4) & \emph{The catalog states the foreign key FK\_Sales\_CustomerTransactions\_CustomerID\_Sales\_Customers towards \textquotesingle{}Customer\textquotesingle{}, but the entity has no navigation property of that type; the relation is not generated.} Dva záznamy uvádějí cizí klíč bez vlastnosti v~entitě, dva strategii generování klíče, kterou katalog neobsahuje & doplní do entity vlastnost vztahu, pokud vztah potřebuje \\
 \emph{Convention} (2) & \emph{No generation strategy was stated; EF Core generates the value of a single-property integer or Guid key on its own, which is a convention of the target, not a fact of the source.} & ověří, že konvence EF~Core odpovídá tomu, jak databáze klíč plní \\
 \bottomrule
 \end{tabularx}%
@@ -851,7 +851,7 @@ Katalog instance spuštěné podle kap.~\ref{sec:start} čte vzorovou databázi 
 \FloatBarrier
 \subsection{Výsledek převodu a diagnostické záznamy}\label{sec:vstup-vystup}
 
-Výsledek má čtyři části: hlavičku se záznamem běhu, artefakty vedle vstupu, tabulku faktů a záznamy. Převod je deterministický (S2): týž vstup nad týmž katalogem a touž verzí nástroje dává bajtově shodné artefakty i~záznamy. Test \texttt{RunRecordTest} to ověřuje ve všech 36 směrech na převodu bez katalogu.
+Výsledek má čtyři části: hlavičku se záznamem běhu, artefakty vedle vstupu, tabulku faktů a záznamy. Převod je deterministický (S2): týž vstup nad týmž katalogem a touž verzí nástroje dává bajtově shodné artefakty i~záznamy.
 
 \textbf{Stav katalogu} v~hlavičce uvádí, zda měl převod k~dispozici databázi (tab.~\ref{tab:katalog-stavy}).
 
@@ -871,9 +871,9 @@ Výsledek má čtyři části: hlavičku se záznamem běhu, artefakty vedle vst
 \label{tab:katalog-stavy}
 \end{table}
 
-\textbf{Tabulka faktů} (pás \emph{Facts}) má řádek za každý mapovací fakt: tabulku, sloupec, typ, klíč, vztah. Původ je jméno jednotky, která fakt uvádí (bez známé jednotky \emph{stated by the input}), \emph{supplied by the catalog} nebo \emph{derived by the tool}. Stav je \emph{carried} (fakt je ve výstupu), \emph{dropped} (cíl ho nevyjádří) nebo \emph{not generated} (artefakt entity nevznikl).
+\textbf{Tabulka faktů} (pás \emph{Facts}) má řádek za každý mapovací fakt: tabulku, sloupec, typ, klíč, vztah. Původ je jméno jednotky, která fakt uvádí (bez známé jednotky \emph{stated by the input}), \emph{supplied by the catalog} nebo \emph{derived by the tool}. Stav je \emph{carried} (fakt je ve výstupu), \emph{dropped} (cíl ho nevyjádří) nebo \emph{not generated} (artefakt entity nevznikl). Ukázání na řádek zvýrazní fakt ve vstupu i~ve výstupu (obr.~\ref{fig:podtrzeny-fakt}).
 
-\snimek{07-podtrzeny-fakt}{Fakt \texttt{Precision(18, 2)} z~tabulky faktů zvýrazněný ve vstupu vlevo a na dvou místech výstupu vpravo.}{fig:kniha-tvrzeni}
+\snimek{07-podtrzeny-fakt}{Fakt \texttt{Precision(18, 2)} z~tabulky faktů zvýrazněný ve vstupu vlevo a na dvou místech výstupu vpravo.}{fig:podtrzeny-fakt}
 
 \textbf{Záznamy} (pás \emph{Records}, požadavek F11) mají osm druhů. Tab.~\ref{tab:zaznamy} je řadí podle závažnosti. Fakt, který cíl nevyjádří, použitá konvence, rozpor mezi zdroji a neúplný vstup mají vždy záznam.
 
@@ -889,12 +889,12 @@ Výsledek má čtyři části: hlavičku se záznamem běhu, artefakty vedle vst
 \multicolumn{3}{@{}l}{\textbf{Vyžaduje kontrolu}} \\
 \emph{Loss} & zdroj fakt uvádí a cíl nebo mezireprezentace ho nevyjádří. Artefakt vznikl bez něj & doplní konstrukci v~cílovém projektu ručně, pokud ji potřebuje \\
 \emph{Incompleteness} & chybí fakt, který cíl potřebuje: vztah bez sloupců, neznámý typ, tabulka nenalezená v~katalogu & doplní fakt do zdroje nebo do výstupu \\
-\emph{Conflict} & dva zdroje uvádějí pro týž fakt různé hodnoty. Platí priorita zdrojů (rozh.~017) & ověří, která hodnota je správná \\
+\emph{Conflict} & dva zdroje uvádějí pro týž fakt různé hodnoty. Platí priorita zdrojů & ověří, která hodnota je správná \\
 \emph{Convention} & výstup obsahuje hodnotu, kterou zdroj neuvádí a kterou určila konvence cíle nebo nástroje & ověří, že hodnota odpovídá databázi \\
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Informativní}} \\
 \emph{Supplied} & fakt dodal katalog databáze, ne zdroj (F4--F6) & nic \\
-\emph{Fallback} & dotaz vyšel celý v~nativním SQL (obr.~\ref{fig:fallback}), protože jazyk cíle konstrukci nevyjádří (rozh.~113). Vrací tytéž řádky & počítá s~vazbou artefaktu na SQL Server \\
+\emph{Fallback} & dotaz vyšel celý v~nativním SQL (obr.~\ref{fig:fallback}), protože jazyk cíle konstrukci nevyjádří. Vrací tytéž řádky & počítá s~vazbou artefaktu na SQL Server \\
 \emph{Omitted} & tvar LINQ, který provider NHibernate nevyjádří. Dotaz vyšel jen jako HQL & nic \\
 \bottomrule
 \end{tabularx}%
@@ -908,9 +908,9 @@ Výsledek má čtyři části: hlavičku se záznamem běhu, artefakty vedle vst
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \emph{Failure.} Třída Dapperu bez klíče převáděná do Hibernate na instanci bez katalogu: \emph{The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity\textquotesingle{}s artifacts are not generated.} Náprava: instance s~katalogem nad databází aplikace.
-\item \emph{Loss.} Vlastnost \texttt{@Embedded private Address address;} v~entitě JPA: \emph{The property is mapped by @Embedded, which the intermediate representation does not carry (excluded area 2); it is left out of the entity with everything stated about it (decision 177).} Vlastnost ve výstupu chybí a uživatel ji doplní ručně.
+\item \emph{Loss.} Vlastnost \texttt{@Embedded private Address address;} v~entitě JPA: \emph{The property is mapped by @Embedded, which the intermediate representation does not carry (excluded area 2); it is left out of the entity with everything stated about it \ldots} Vlastnost ve výstupu chybí a uživatel ji doplní ručně.
 \item \emph{Incompleteness.} Vlastnost \texttt{private java.time.Instant createdAt;} převáděná do EF~Core: typ není ve slovníku typů a výstup opakuje jméno \texttt{java.time.Instant}, které C\# nepřijme. Uživatel ho ve výstupu nahradí typem cíle.
-\item \emph{Convention.} Klíč EF~Core bez uvedené strategie převáděný do Hibernate: artefakt obsahuje strategii \texttt{IDENTITY} (rozh.~187). Uživatel ověří, že sloupec v~databázi je \texttt{IDENTITY}.
+\item \emph{Convention.} Klíč EF~Core bez uvedené strategie převáděný do Hibernate: artefakt obsahuje strategii \texttt{IDENTITY}. Uživatel ověří, že sloupec v~databázi je \texttt{IDENTITY}.
 \end{itemize}
 
 Tab.~\ref{tab:chyby-vypocet} uvádí jevy, které uživatel ve výstupu najde, a odlišuje doplněnou informaci, konvenci, ztrátu a selhání.
@@ -931,14 +931,14 @@ Tab.~\ref{tab:chyby-vypocet} uvádí jevy, které uživatel ve výstupu najde, a
 \caption{Diagnostické stavy převodu: jev ve výstupu, jeho příčina a záznam, který ho hlásí.}\label{tab:chyby-vypocet}\\
 \endlastfoot
 výstup obsahuje atributy, které ve vstupu nejsou & doplněná informace & doplnění metadat ze schématu databáze. Zdroj každého atributu uvádí záznam, například \emph{Length 100 supplied by the database catalog from \textquotesingle{}Sales.Customers\textquotesingle{}} pro \texttt{[MaxLength(100)]} & \emph{Supplied} \\
-klíč bez strategie generování & konvence & katalog neobsahuje údaj, jakým mechanismem se sloupec plní (rozh.~064). Cíl použije svou konvenci & \emph{Incompleteness} a \emph{Convention} \\
+klíč bez strategie generování & konvence & katalog neobsahuje údaj, jakým mechanismem se sloupec plní. Cíl použije svou konvenci & \emph{Incompleteness} a \emph{Convention} \\
 vztah, který obsahuje jen katalog & neúplnost & cizí klíč bez navigační vlastnosti vztah negeneruje & \emph{Incompleteness} \\
 dotaz vyšel v~nativním SQL & fallback & jazyk cíle konstrukci nevyjádří. Artefakt vrací tytéž řádky, ale je vázán na SQL Server & \emph{Fallback} \\
 chybí inicializátor vlastnosti & ztráta & inicializátor, který není literál shodný v~obou jazycích, se vypouští (například \texttt{= new ArrayList<>()} ze zdroje v~Javě) & \emph{Loss} \\
 verze je jen ke čtení & ztráta & \texttt{@Version int} vyjde v~EF~Core jako \texttt{[ConcurrencyCheck]}. Zvyšovat ji musí aplikace & \emph{Loss} \\
-třída kontextu EF~Core ve výstupu chybí & ztráta & třída \texttt{DbContext} se čte jako konfigurace, ne jako entita (rozh.~132) & \emph{Loss} \\
-dotaz v~LINQ je delší než zdroj & bez ztráty & \texttt{SUM} jazyka SQL nad prázdnou skupinou je \texttt{NULL}, \texttt{Sum} EF~Core nula. Builder píše tvar se stejným výsledkem (rozh.~155) & -- \\
-artefakt chybí bez chyby ve vstupu & selhání & výjimka při překladu, tedy vada nástroje. Zbytek převodu doběhne (rozh.~197) & \emph{Failure} \\
+třída kontextu EF~Core ve výstupu chybí & ztráta & třída \texttt{DbContext} se čte jako konfigurace, ne jako entita & \emph{Loss} \\
+dotaz v~LINQ je delší než zdroj & bez ztráty & \texttt{SUM} jazyka SQL nad prázdnou skupinou je \texttt{NULL}, \texttt{Sum} EF~Core nula. Builder píše tvar se stejným výsledkem & -- \\
+artefakt chybí bez chyby ve vstupu & selhání & výjimka při překladu, tedy vada nástroje. Zbytek převodu doběhne & \emph{Failure} \\
 \end{longtable}}
 
 \FloatBarrier
@@ -972,10 +972,10 @@ Syntaktická chyba a záměrné odmítnutí jsou dva různé případy. Dotaz ps
 \emph{The C\# source could not be read at line 5, column 38: \{ or ; or => expected.} & \texttt{public int CustomerID \{ get; set \}} & syntaktická chyba ve zdroji & \texttt{\{ get; set; \}} \\
 \emph{The C\# source could not be read at line 1, column 1: Invalid expression term \textquotesingle{}<\textquotesingle{}.} & mapování XML v~jednotce s~jazykem \emph{C\# source} & jazyk jednotky neodpovídá obsahu & zvolit u~jednotky jazyk \emph{XML document} \\
 \emph{The SQL could not be parsed at line 1, column 73: Expected OFFSET but encountered LIMIT instead.} & \texttt{SELECT \ldots{} ORDER BY c.CustomerName LIMIT 10} & dotaz není T-SQL & \texttt{SELECT TOP 10 \ldots{} ORDER BY c.CustomerName} \\
-\emph{The source declares that its literal SQL is written for another database system, which this version does not read} & jakýkoli dotaz v~SQL s~deklarací jiného systému & záměrné odmítnutí: jediný dialekt nástroje je SQL Server 2022 (rozh.~088) & přepsat dotaz do T-SQL a deklaraci zrušit \\
+\emph{The source declares that its literal SQL is written for another database system, which this version does not read} & jakýkoli dotaz v~SQL s~deklarací jiného systému & záměrné odmítnutí: jediný dialekt nástroje je SQL Server 2022 & přepsat dotaz do T-SQL a deklaraci zrušit \\
 \emph{The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity\textquotesingle{}s artifacts are not generated.} & třída Dapperu nebo MyBatisu, cíl NHibernate, Hibernate nebo EclipseLink & zdroj klíč neuvádí a katalog není připojen nebo tabulku neobsahuje & instance s~katalogem nad databází aplikace, nebo cíl EF~Core, kde entita vyjde s~\texttt{[Keyless]} \\
 \emph{No table matching the entity was found in the catalog; its mapping facts cannot be completed.} & třída \texttt{CustomerDto}, nebo entita z~jiné databáze & třída není entita, nebo katalog čte jinou databázi & třídu vynechat, nebo nastavit katalog (kap.~\ref{sec:konfigurace}) \\
-\emph{An earlier source states length 50, a later one 80. \ldots{} the first value is kept.} & dvě jednotky deklarují entitu \texttt{Customer} & fakta se sloučí a rozpor rozhodne pořadí jednotek (rozh.~017) & druhou definici odebrat \\
+\emph{An earlier source states length 50, a later one 80. \ldots{} the first value is kept.} & dvě jednotky deklarují entitu \texttt{Customer} & fakta se sloučí a rozpor rozhodne pořadí jednotek & druhou definici odebrat \\
 \emph{No source unit yielded an entity or a query to generate from} & vstup bez entity i~bez dotazu & žádná jednotka neobsahuje to, co její jazyk deklaruje & zkontrolovat jazyk a obsah jednotek \\
 \end{longtable}}
 
@@ -1091,9 +1091,9 @@ public static TypedQuery<SalesOrder> query(EntityManager em, int customerId, Loc
 \midrule
 & \textbf{Záznam} & \textbf{Za co} \\
 \midrule
-& \emph{Loss} (2) & neunikátní index, který mezireprezentace nenese (rozh.~130), a inicializátor \texttt{[]} \\
+& \emph{Loss} (2) & neunikátní index, který mezireprezentace nenese, a inicializátor \texttt{[]} \\
 & \emph{Incompleteness} (4) & katalog instance (WideWorldImporters) tabulky schématu \texttt{Ordering} neobsahuje. Zdroj fakta uvádí sám, není to chyba \\
-& \emph{Convention} (3) & dvakrát \texttt{IDENTITY} místo \texttt{Auto} (rozh.~187) a jméno třídy klíče \\
+& \emph{Convention} (3) & dvakrát \texttt{IDENTITY} místo \texttt{Auto} a jméno třídy klíče \\
 \bottomrule
 \end{tabularx}%
 \caption{Příklad~2: překlad označených konstrukcí a záznamy.}
@@ -1108,7 +1108,7 @@ public static TypedQuery<SalesOrder> query(EntityManager em, int customerId, Loc
 
 \textbf{Co dotaz počítá.} Pro každou dvojici regionu a zákazníka vrací ukazatele prodeje: počet objednávek a řádků, počet kusů, hrubou tržbu, poskytnutou slevu, vrácenou částku, průměrnou cenu a další. Počítá jen odeslané a doručené objednávky ze zadaného období, vynechává zákazníky s~testovacím e-mailem a uplatňuje další podmínky s~poddotazy. Skupiny filtruje podle tržby a počtu objednávek, řadí podle tržby a stránkuje.
 
-\textbf{Kroky překladu.} Deset entit JPA vyjde jako jedenáct entit EF~Core: entitu \texttt{ProductTag} nástroj syntetizoval z~\texttt{@ManyToMany} (rozh.~005). Třída \texttt{SalesDashboard} s~dotazem (výpis~\ref{lst:ex3-in}) vyjde jako jedna metoda v~LINQ (výpis~\ref{lst:ex3-out}). Tab.~\ref{tab:ex3} uvádí překlad jednotlivých konstrukcí a místa, kde je zápis v~cíli delší než ve zdroji.
+\textbf{Kroky překladu.} Deset entit JPA vyjde jako jedenáct entit EF~Core: entitu \texttt{ProductTag} nástroj syntetizoval z~\texttt{@ManyToMany}. Třída \texttt{SalesDashboard} s~dotazem (výpis~\ref{lst:ex3-in}) vyjde jako jedna metoda v~LINQ (výpis~\ref{lst:ex3-out}). Tab.~\ref{tab:ex3} uvádí překlad jednotlivých konstrukcí a místa, kde je zápis v~cíli delší než ve zdroji.
 
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[language=Java,caption={Příklad~3, vstup (výňatek): \texttt{SalesDashboard.java}.},label={lst:ex3-in}]
@@ -1189,16 +1189,16 @@ public static IQueryable Query(DbContext ctx, DateTime fromDate, DateTime toDate
 
 \begin{table}[H]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{L{4.6cm} Y}
+\begin{tabularx}{\textwidth}{L{4.1cm} Y}
 \toprule
 \textbf{JPQL} & \textbf{LINQ} \\
 \midrule
 joiny & řetěz \texttt{Join} s~anonymními typy, \texttt{LeftJoin} nad dvojicí sloupců \\
 \texttt{between} & dvojice porovnání (pravidlo Q14 článku~\cite{ormorpher-jss}) \\
-\texttt{like \ldots escape} & \texttt{Contains} (rozh.~051, 102) \\
-\texttt{> any} & \texttt{Any(v => \ldots)} (rozh.~119) \\
+\texttt{like \ldots escape} & \texttt{Contains} \\
+\texttt{> any} & \texttt{Any(v => \ldots)} \\
 \texttt{count(distinct)} & \texttt{Select(\ldots).Distinct().Count()} \\
-\texttt{sum} nad skupinou bez hodnoty & podmíněný výraz, který vrací \texttt{null}, protože \texttt{Sum} EF~Core by vrátil nulu (rozh.~155). Zápis je delší, výsledek je shodný \\
+\texttt{sum} nad skupinou bez hodnoty & podmíněný výraz, který vrací \texttt{null}, protože \texttt{Sum} EF~Core by vrátil nulu. Zápis je delší, výsledek je shodný \\
 \midrule
 \textbf{Záznam} & \textbf{Za co} \\
 \midrule
@@ -1263,16 +1263,16 @@ výrazy & aritmetika, konkatenace, uzavřený slovník funkcí, \texttt{CASE} \\
 parametry & pojmenované, poziční, zachycené hodnoty C\#, kolekce za \texttt{IN} \\
 skládání dotazů & množinové operace, CTE (\texttt{WITH}), odvozená tabulka, rekurzivní CTE \\
 \midrule
-mapování & složené primární klíče se strategií generování pro každou část (rozh.~006), vícesloupcové cizí klíče, vztahy 1:1, 1:N a N:M (ten jako explicitní spojovací entita, rozh.~005), unikátní omezení, verze \\
+mapování & složené primární klíče se strategií generování pro každou část, vícesloupcové cizí klíče, vztahy 1:1, 1:N a N:M (ten jako explicitní spojovací entita), unikátní omezení, verze \\
 \bottomrule
 \end{tabularx}%
 \caption{Co mezireprezentace nese: slovník dotazů a mapování.}
 \label{tab:slovnik}
 \end{table}
 
-\textbf{Doplnění z~katalogu} (F4--F6). Když zdroj neuvádí tabulku, typ, délku, klíč nebo cizí klíč, převod načte fakt z~katalogu připojené databáze a vznikne záznam \emph{Supplied}. V~případě rozporu platí hodnota zdroje (rozh.~015, 017) a vznikne záznam \emph{Conflict}.
+\textbf{Doplnění z~katalogu} (F4--F6). Když zdroj neuvádí tabulku, typ, délku, klíč nebo cizí klíč, převod načte fakt z~katalogu připojené databáze a vznikne záznam \emph{Supplied}. V~případě rozporu platí hodnota zdroje a vznikne záznam \emph{Conflict}.
 
-\textbf{Fallback.} Co jazyk cíle nevyjádří, napíší EF~Core, NHibernate, Hibernate a EclipseLink celým dotazem v~nativním SQL přes API frameworku, vždy se záznamem \emph{Fallback} (rozh.~113, tab.~\ref{tab:fallback}). Dapper a MyBatis fallback nepotřebují.
+\textbf{Fallback.} Co jazyk cíle nevyjádří, napíší EF~Core, NHibernate, Hibernate a EclipseLink celým dotazem v~nativním SQL přes API frameworku, vždy se záznamem \emph{Fallback} (tab.~\ref{tab:fallback}). Dapper a MyBatis fallback nepotřebují.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -1317,12 +1317,12 @@ private String label;
 \toprule
 \textbf{Rozdíl} & \textbf{Hibernate} & \textbf{EclipseLink} & \textbf{Co s~ním převod dělá} \\
 \midrule
-\texttt{@GeneratedValue} bez strategie (\texttt{AUTO}) & sekvence \texttt{<tabulka>\_SEQ} & generátor \texttt{TABLE}: tabulka \texttt{SEQUENCE} s~řádkem \texttt{SEQ\_GEN} & mechanismus zdroje přenáší do cíle. \emph{Auto} z~EF~Core a~NHibernate píše do JPA jako \texttt{IDENTITY} (rozh.~187) \\
-implicitní jméno tabulky a sloupce & beze změny & velkými písmeny & do obou cílů píše \texttt{@Table(name)} a \texttt{@Column(name)} vždy, výchozí jméno cíle se nepoužije (rozh.~080) \\
-nationalizace textu & anotace \texttt{@Nationalized} & anotaci nemá & do EclipseLinku píše \texttt{columnDefinition} (rozh.~080) \\
-hodnota \texttt{CHAR(n)} & předá doplněnou mezerami, jak ji vrací SQL Server & koncové mezery odřízne & v~každém cíli zachová hodnotu, jakou vrací SQL (rozh.~169) \\
-\texttt{@Version} nad \texttt{byte[]} & přijímá & odmítá & do EclipseLinku píše sloupec jen pro čtení (rozh.~179) \\
-plný vnější join & vyjádří & nevyjádří & do EclipseLinku píše dotaz nativním SQL (rozh.~180) \\
+\texttt{@GeneratedValue} bez strategie (\texttt{AUTO}) & sekvence \texttt{<tabulka>\_SEQ} & generátor \texttt{TABLE}: tabulka \texttt{SEQUENCE} s~řádkem \texttt{SEQ\_GEN} & mechanismus zdroje přenáší do cíle. \emph{Auto} z~EF~Core a~NHibernate označuje nativní mechanismus dialektu a do JPA se píše jako \texttt{IDENTITY} \\
+implicitní jméno tabulky a sloupce & beze změny & velkými písmeny & do obou cílů píše \texttt{@Table(name)} a \texttt{@Column(name)} vždy, výchozí jméno cíle se nepoužije \\
+nationalizace textu & anotace \texttt{@Nationalized} & anotaci nemá & do EclipseLinku píše \texttt{columnDefinition} \\
+hodnota \texttt{CHAR(n)} & předá doplněnou mezerami, jak ji vrací SQL Server & koncové mezery odřízne & v~každém cíli zachová hodnotu, jakou vrací SQL \\
+\texttt{@Version} nad \texttt{byte[]} & přijímá & odmítá & do EclipseLinku píše sloupec jen pro čtení \\
+plný vnější join & vyjádří & nevyjádří & do EclipseLinku píše dotaz nativním SQL \\
 \bottomrule
 \end{tabularx}%
 \caption{Kde se profily Hibernate 7.4.5 a EclipseLink 5.0.0 liší.}
@@ -1334,7 +1334,7 @@ plný vnější join & vyjádří & nevyjádří & do EclipseLinku píše dotaz 
 O~konstrukci, kterou nástroj nepřevede celou, platí jedno ze tří tvrzení. Uživatel je rozliší podle záznamu:
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{Nepodporováno.} Artefakt nevznikne a záznam \emph{Failure} konstrukci jmenuje. Patří sem každý dotaz, který by v~cíli vrátil jiné řádky (rozh.~053, 065, 070).
+\item \textbf{Nepodporováno.} Artefakt nevznikne a záznam \emph{Failure} konstrukci jmenuje. Patří sem každý dotaz, který by v~cíli vrátil jiné řádky.
 \item \textbf{Přeloženo se ztrátou.} Artefakt vznikne bez konstrukce a záznam \emph{Loss} ji jmenuje. Přeložený dotaz vrací tytéž řádky.
 \item \textbf{Podporováno bez záruky.} Funkce existuje, záruky nástroje se na ni nevztahují a žádný test ji neověřuje. Platí pro Advisor.
 \end{itemize}
@@ -1343,11 +1343,11 @@ Oblasti vyňaté ze záruk uvádí tab.~\ref{tab:vynate}.
 
 \begin{table}[H]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{L{5.2cm} L{3.2cm} Y}
+\begin{tabularx}{\textwidth}{L{5.5cm} L{3cm} Y}
 \toprule
 \textbf{Vyňatá oblast} & \textbf{Tvrzení} & \textbf{Co to znamená} \\
 \midrule
-Advisor a benchmarking & podporováno bez záruky & bez testu funkce, měří dva frameworky ze šesti, spouští cizí kód bez izolace \\
+Advisor a benchmarking & bez záruky & bez testu funkce, měří dva frameworky ze šesti, spouští cizí kód bez izolace \\
 dědičnost, komponenty a spojené tabulky (\texttt{<subclass>}, \texttt{@Embedded}, \texttt{[Owned]}\ldots) & přeloženo se ztrátou & mezireprezentace nese jen plochou třídu. K~prvku vznikne záznam \emph{Loss} a jeho vlastnost ve výstupu chybí \\
 jiný dialekt než SQL Server 2022 & nepodporováno & jediný dialekt nástroje \\
 experimenty nad rámec T1--T3 & mimo rozsah & experimenty T4--T6 s~jazykovými modely a T7 s~Advisorem \\
@@ -1379,7 +1379,7 @@ komponenta & \texttt{@Embedded private Address address;} & \emph{Loss}: vlastnos
 dynamické SQL MyBatisu & \texttt{<if test="name != null"{}>c.CustomerName = \#\{name\}</if>} & \emph{Failure}: \emph{The statement carries <if>, whose expansion an OGNL expression decides, so the statement is a family of statements rather than one \ldots{} no artifact was generated.} \\
 funkce mimo slovník v~podmínce & \texttt{WHERE LEFT(c.CustomerName, 3) = \textquotesingle{}Tai\textquotesingle{}} & \emph{Failure}: \emph{The WHERE clause uses \textquotesingle{}LEFT(c.CustomerName, 3)\textquotesingle{}, which is a construct outside the vocabulary of expressions the query representation carries, and a query emitted without its filter would return different rows; no artifact was generated.} \\
 funkce mimo slovník v~projekci & \texttt{SELECT LEFT(c.CustomerName, 3) AS Prefix, c.CreditLimit} & \emph{Loss}: výraz se z~projekce vypustí. Když v~projekci nezbude nic, je to \emph{Failure} \\
-jiný dialekt SQL & deklarace \emph{Source SQL is another database system} & \emph{Failure} každého dotazu v~SQL, \emph{Loss} typu sloupce zapsaného v~SQL. Katalog fakta doplní a jeden záznam \emph{Conflict} uvede, že zdroj deklaruje jiný systém, než jaký katalog popisuje (rozh.~091) \\
+jiný dialekt SQL & deklarace \emph{Source SQL is another database system} & \emph{Failure} každého dotazu v~SQL, \emph{Loss} typu sloupce zapsaného v~SQL. Katalog fakta doplní a jeden záznam \emph{Conflict} uvede, že zdroj deklaruje jiný systém, než jaký katalog popisuje \\
 zdroj bez klíče a bez katalogu & třída Dapperu nebo MyBatisu na instanci bez katalogu & do NHibernate, Hibernate a EclipseLinku \emph{Failure}, do EF~Core entita s~\texttt{[Keyless]} \\
 neznámý jazykový typ & \texttt{private java.time.Instant createdAt;} & \emph{Incompleteness}: výstup opakuje jméno typu ze zdroje \\
 \end{longtable}}
@@ -1402,14 +1402,14 @@ Tab.~\ref{tab:limity} uvádí ostatní meze s~technickým důvodem. Úplný vý�
 \caption{Ostatní meze, jejich technický důvod a projev.}\label{tab:limity}\\
 \endlastfoot
 \texttt{fetch = LAZY} na referenci v~EclipseLinku & bez weavingu načte EclipseLink referenci hned & \emph{Loss} \\
-hodnota \texttt{CHAR(n)} v~EclipseLinku & EclipseLink koncové mezery odřízne, ostatní frameworky ne (rozh.~169) & \emph{Convention} (artefakt mezery doplní nebo ořízne), jinak \emph{Loss} \\
+hodnota \texttt{CHAR(n)} v~EclipseLinku & EclipseLink koncové mezery odřízne, ostatní frameworky ne & \emph{Convention} (artefakt mezery doplní nebo ořízne), jinak \emph{Loss} \\
 tvar LINQ, který provider NHibernate nevyjádří & HQL je závazný tvar, LINQ doplněk & \emph{Omitted} \\
-okenní funkce mimo slovník (rámec okna, \texttt{LAG}, \texttt{NTILE}) & slovník obsahuje tři pořadové funkce a pět agregátů nad oknem (rozh.~161) & \emph{Loss} v~projekci (ze zdroje HQL \emph{Failure}), jinde \emph{Failure} \\
+okenní funkce mimo slovník (rámec okna, \texttt{LAG}, \texttt{NTILE}) & slovník obsahuje tři pořadové funkce a pět agregátů nad oknem & \emph{Loss} v~projekci (ze zdroje HQL \emph{Failure}), jinde \emph{Failure} \\
 dotaz skládaný za běhu (\texttt{QueryOver}, \texttt{CreateCriteria}) & nemá text, který lze přečíst & \emph{Failure} \\
-doplňkový balíček (Dapper.Contrib, MyBatis-Plus) & není součástí frameworku (rozh.~133) & \emph{Loss}. Tabulku a klíč doplní katalog \\
-znak \texttt{?} (u~Hibernate a NHibernate i~\texttt{:} a \texttt{\textquotesingle}) ve jméně sloupce nebo tabulky v~hranatých závorkách, když dotaz jde fallbackem & API frameworku pro nativní SQL hledá v~textu značky parametrů a literály. Escape znak má jen Hibernate (měřeno, rozh.~217) & Hibernate píše znak za zpětným lomítkem. EclipseLink a NHibernate \emph{Failure} \\
-kolekční parametr v~nativním SQL EF~Core. LINQ skládané nad nativním SQL & EF~Core~10 naváže interpolovanou kolekci jako jedinou hodnotu. LINQ nad nativním SQL spouští jako vlastní poddotaz a kroky nad ním by měnily množinu řádků (rozh.~113) & \emph{Failure} \\
-dotaz volaný jménem (\texttt{createNamedQuery}, \texttt{GetNamedQuery}) & volání obsahuje jen jméno. Text dotazu je v~definici (\texttt{@NamedQuery}, \texttt{<query>}) a nástroj ho čte tam (rozh.~143, 081) & \emph{Incompleteness} u~volání. Dotaz vznikne z~jednotky s~definicí \\
+doplňkový balíček (Dapper.Contrib, MyBatis-Plus) & není součástí frameworku & \emph{Loss}. Tabulku a klíč doplní katalog \\
+znak \texttt{?} (u~Hibernate a NHibernate i~\texttt{:} a \texttt{\textquotesingle}) ve jméně sloupce nebo tabulky v~hranatých závorkách, když dotaz jde fallbackem & API frameworku pro nativní SQL hledá v~textu značky parametrů a literály. Escape znak má jen Hibernate (měřeno) & Hibernate píše znak za zpětným lomítkem. EclipseLink a NHibernate \emph{Failure} \\
+kolekční parametr v~nativním SQL EF~Core. LINQ skládané nad nativním SQL & EF~Core~10 naváže interpolovanou kolekci jako jedinou hodnotu. LINQ nad nativním SQL spouští jako vlastní poddotaz a kroky nad ním by měnily množinu řádků & \emph{Failure} \\
+dotaz volaný jménem (\texttt{createNamedQuery}, \texttt{GetNamedQuery}) & volání obsahuje jen jméno. Text dotazu je v~definici (\texttt{@NamedQuery}, \texttt{<query>}) a nástroj ho čte tam & \emph{Incompleteness} u~volání. Dotaz vznikne z~jednotky s~definicí \\
 příliš hluboký nebo dlouhý dotaz & limit zanoření (128) a délky textu dotazu (tab.~\ref{tab:konfigurace}) & \emph{Failure}, který limit jmenuje \\
 \end{longtable}}
 
@@ -1468,7 +1468,7 @@ Odpověď 200 (výpis~\ref{lst:api-res}) obsahuje záznam běhu, artefakty v~pol
 
 \begin{table}[H]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{L{3.6cm} Y}
+\begin{tabularx}{\textwidth}{L{3.5cm} Y}
 \toprule
 \textbf{Pole} & \textbf{Hodnoty} \\
 \midrule
@@ -1485,7 +1485,7 @@ Odpověď 200 (výpis~\ref{lst:api-res}) obsahuje záznam běhu, artefakty v~pol
 \label{tab:api-vycty}
 \end{table}
 
-\textbf{Chybové stavy} převodu jsou dva. Požadavek, který nelze zpracovat (neznámý framework, chybějící pole \texttt{sources}), vrátí odpověď 400 ve tvaru \texttt{ProblemDetails} (výpis~\ref{lst:api-err}). Tělo, které není platný JSON, vrátí prázdnou odpověď 400 a jiný typ obsahu odpověď 415. Vstup, který nelze přeložit, i~vada nástroje při překladu vrátí odpověď 200 se záznamem \emph{Failure} a s~tím, co se přeložilo (rozh.~197).
+\textbf{Chybové stavy} převodu jsou dva. Požadavek, který nelze zpracovat (neznámý framework, chybějící pole \texttt{sources}), vrátí odpověď 400 ve tvaru \texttt{ProblemDetails} (výpis~\ref{lst:api-err}). Tělo, které není platný JSON, vrátí prázdnou odpověď 400 a jiný typ obsahu odpověď 415. Vstup, který nelze přeložit, i~vada nástroje při překladu vrátí odpověď 200 se záznamem \emph{Failure} a s~tím, co se přeložilo.
 
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[caption={Odpověď 400 na požadavek s~\texttt{"sourceOrm": 99} a záznam \emph{Failure} v~odpovědi 200 na požadavek s~prázdným polem \texttt{sources}.},label={lst:api-err}]
@@ -1502,7 +1502,7 @@ Odpověď 200 (výpis~\ref{lst:api-res}) obsahuje záznam běhu, artefakty v~pol
 
 \section{Návrh a implementace}\label{sec:denik}
 
-Kapitola uvádí architekturu, rozsah práce, vybraná rozhodnutí návrhu, vybraná selhání s~nápravou, odchylky od specifikace a využití AI. Rozhodnutí a selhání jsou výběr, ne úplný seznam. Úplné podklady jsou v~repozitáři: číslovaná rozhodnutí (\texttt{docs/decisions/}), záznamy běhů (\texttt{docs/runs/}), audity (\texttt{docs/audits/}) a anotace tagů.
+Kapitola uvádí architekturu, rozsah práce, vybraná rozhodnutí návrhu, vybraná selhání s~nápravou, odchylky od specifikace, podíl řešitele a využití AI. Rozhodnutí a selhání jsou výběr, ne úplný seznam. Úplné podklady jsou v~repozitáři: číslovaná rozhodnutí (\texttt{docs/decisions/}), záznamy běhů (\texttt{docs/runs/}), audity (\texttt{docs/audits/}) a anotace tagů.
 
 \subsection{Architektura}\label{sec:architektura}
 
@@ -1545,7 +1545,7 @@ Převod jde přes mezireprezentaci ve třech fázích (obr.~\ref{fig:pipeline}, 
 
 \begin{table}[H]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{L{3.1cm} Y}
+\begin{tabularx}{\textwidth}{L{3cm} Y}
 \toprule
 \textbf{Typ} & \textbf{Obsah} \\
 \midrule
@@ -1566,11 +1566,11 @@ instrukce & seznam instrukcí dotazu: zdroj, join, filtr, seskupení, \texttt{HA
 \label{tab:model}
 \end{table}
 
-\textbf{Čtení.} Parser do modelu nezapisuje přímo. Volá veřejné metody abstraktního builderu, které fakt zapíší jen na prázdné místo (priorita zdrojů, rozh.~017) a odlišný údaj o~klíči zapíší jako záznam \emph{Conflict}. Orchestrace předá jednotku čtení entit i~čtení dotazů, takže soubor smí obsahovat obojí.
+\textbf{Čtení.} Parser do modelu nezapisuje přímo. Volá veřejné metody abstraktního builderu, které fakt zapíší jen na prázdné místo (priorita zdrojů) a odlišný údaj o~klíči zapíší jako záznam \emph{Conflict}. Orchestrace předá jednotku čtení entit i~čtení dotazů, takže soubor smí obsahovat obojí.
 
-\textbf{Zápis} má pevné pořadí kroků (návrhový vzor template method). U~entity mu předchází kontrola úplnosti: entita, které chybí fakt vyžadovaný cílem, artefakt nedostane a vznikne záznam \emph{Failure}. Sedm kroků pak zapíše importy, tabulku a schéma, klíč, vlastnosti, cizí klíče, členy vynucené frameworkem a výsledné soubory. Krok, pro který framework nic nezapisuje, je prázdný. Builder dotazu má osm kroků v~pořadí relačního vyhodnocení (zdroj, joiny, filtr, seskupení, \texttt{HAVING}, řazení, projekce, stránkování) a text skládá v~pořadí cíle. Konstrukci, kterou jazyk cíle nevyjádří, zapíše builder nativního SQL, má-li cíl API pro nativní SQL (rozh.~113). Jinak vznikne záznam \emph{Failure}.
+\textbf{Zápis} má pevné pořadí kroků (návrhový vzor template method). U~entity mu předchází kontrola úplnosti: entita, které chybí fakt vyžadovaný cílem, artefakt nedostane a vznikne záznam \emph{Failure}. Sedm kroků pak zapíše importy, tabulku a schéma, klíč, vlastnosti, cizí klíče, členy vynucené frameworkem a výsledné soubory. Krok, pro který framework nic nezapisuje, je prázdný. Builder dotazu má osm kroků v~pořadí relačního vyhodnocení (zdroj, joiny, filtr, seskupení, \texttt{HAVING}, řazení, projekce, stránkování) a text skládá v~pořadí cíle. Konstrukci, kterou jazyk cíle nevyjádří, zapíše builder nativního SQL, má-li cíl API pro nativní SQL. Jinak vznikne záznam \emph{Failure}.
 
-\textbf{Deskriptor cíle} je jediné místo, kde wrapper uvádí vlastnosti frameworku: připnutou verzi, dialekt databáze, u~každé kategorie mapovacích faktů a každé konstrukce dotazu jednu ze tří hodnot (vyžaduje, vyjádří, nevyjádří), seznam funkcí a API pro nativní SQL. Z~deskriptoru vychází kontrola úplnosti, záznamy o~ztrátě a verze ve výsledku převodu (rozh.~009).
+\textbf{Deskriptor cíle} je jediné místo, kde wrapper uvádí vlastnosti frameworku: připnutou verzi, dialekt databáze, u~každé kategorie mapovacích faktů a každé konstrukce dotazu jednu ze tří hodnot (vyžaduje, vyjádří, nevyjádří), seznam funkcí a API pro nativní SQL. Z~deskriptoru vychází kontrola úplnosti, záznamy o~ztrátě a verze ve výsledku převodu.
 
 \textbf{Přidání frameworku} (S1) je nový projekt wrapperu a jeho registrace. Wrapper implementuje typy z~\path{AbstractWrappers}:
 
@@ -1584,7 +1584,7 @@ instrukce & seznam instrukcí dotazu: zdroj, join, filtr, seskupení, \texttt{HA
 \item testy ve složce frameworku a řádek ve vstupech matice směrů (\texttt{CrossFrameworkInputs}), u~javovského frameworku i~javovská sada.
 \end{enumerate}
 
-Kontrolu úplnosti, záznamy o~ztrátě, tabulku faktů, doplnění z~katalogu a přiřazení záznamů k~jednotkám dostane nový wrapper bez vlastního kódu. Vynechanou registraci hlásí dva testy: \texttt{TargetFrameworkDescriptorTest} vyžaduje deskriptor pro každou hodnotu výčtu a \texttt{ApiContentContractTest} řádek v~\path{/orm/required-content}. Potřeba, kterou kroky a deskriptor nepokrývají, mění sdílená rozhraní (\path{AbstractWrappers}) a vyžaduje číslované rozhodnutí (rozh.~153). Úplný postup je v~\path{docs/architecture.md}, §~7, \emph{Přidání nového frameworku}. Obsahuje i~volitelný krok, kterým wrapper zapisuje pozice faktů ve vstupu a ve výstupu. Bez něj rozhraní hledá hodnotu faktu ve výstupu textem.
+Kontrolu úplnosti, záznamy o~ztrátě, tabulku faktů, doplnění z~katalogu a přiřazení záznamů k~jednotkám dostane nový wrapper bez vlastního kódu. Vynechanou registraci hlásí dva testy: \texttt{TargetFrameworkDescriptorTest} vyžaduje deskriptor pro každou hodnotu výčtu a \texttt{ApiContentContractTest} řádek v~\path{/orm/required-content}. Potřeba, kterou kroky a deskriptor nepokrývají, mění sdílená rozhraní (\path{AbstractWrappers}) a vyžaduje číslované rozhodnutí. Úplný postup je v~\path{docs/architecture.md}, §~7, \emph{Přidání nového frameworku}. Obsahuje i~volitelný krok, kterým wrapper zapisuje pozice faktů ve vstupu a ve výstupu. Bez něj rozhraní hledá hodnotu faktu ve výstupu textem.
 
 \textbf{Technologie} uvádí tab.~\ref{tab:technologie}. Verze jsou připnuté na jednom místě pro každý ekosystém (\path{Directory.Packages.props}, \texttt{pom.xml} javovské sady) a test ověřuje, že se shodují s~verzí v~deskriptoru.
 
@@ -1594,14 +1594,14 @@ Kontrolu úplnosti, záznamy o~ztrátě, tabulku faktů, doplnění z~katalogu a
 \toprule
 \textbf{Technologie} & \textbf{K~čemu} & \textbf{Důvod volby} \\
 \midrule
-.NET~10, C\# & celý nástroj včetně javovských wrapperů & platforma prototypu. S~javovskými wrappery v~C\# je nasazení jeden proces bez JVM (rozh.~076) \\
+.NET~10, C\# & celý nástroj včetně javovských wrapperů & platforma prototypu. S~javovskými wrappery v~C\# je nasazení jeden proces bez JVM \\
 Roslyn 5.6.0 & čtení zdrojů v~C\#, kompilace ve 2.~stupni ověření & jedno čtení a jedna kompilace C\# pro všechny wrappery \\
-ScriptDom 180.78.1 (gramatika T-SQL 160) & čtení a zápis T-SQL & jeden sdílený projekt pro Dapper, MyBatis, NHibernate a fallback (rozh.~082) \\
+ScriptDom 180.78.1 (gramatika T-SQL 160) & čtení a zápis T-SQL & jeden sdílený projekt pro Dapper, MyBatis, NHibernate a fallback \\
 vlastní lexer Javy a parsery HQL a JPQL & čtení javovských zdrojů a dotazů & bez JVM a bez generátoru parserů. Neznámý tvar je záznam \emph{Failure} s~řádkem a sloupcem \\
-ASP.NET Core, statické stránky, Pico CSS 2.1.1, highlight.js 11.12.0 & REST API a frontend & frontend bez frameworku a bez buildu: prohlížeč spouští soubory z~repozitáře (rozh.~032) \\
+ASP.NET Core, statické stránky, Pico CSS 2.1.1, highlight.js 11.12.0 & REST API a frontend & frontend bez frameworku a bez buildu: prohlížeč spouští soubory z~repozitáře \\
 SQL Server 2022 & katalog, databáze testů a validátorů & jediný dialekt, pro který nástroj zapisuje \\
-xUnit~v3, JUnit~6.1.3, Maven 3.9.11, JDK~25 & .NET sada a javovská sada & javovská sada sestaví a spustí artefakty v~připnutém kontejneru (rozh.~076, 078) \\
-Docker Compose & systém, databáze a obě sady & jeden soubor se dvěma profily, sada se spustí jedním příkazem (S5, rozh.~039) \\
+xUnit~v3, JUnit~6.1.3, Maven 3.9.11, JDK~25 & .NET sada a javovská sada & javovská sada sestaví a spustí artefakty v~připnutém kontejneru \\
+Docker Compose & systém, databáze a obě sady & jeden soubor se dvěma profily, sada se spustí jedním příkazem (S5) \\
 GLPK přes P/Invoke & Advisor & převzato z~prototypu \\
 \bottomrule
 \end{tabularx}%
@@ -1639,7 +1639,7 @@ Proti prototypu se architektura změnila v~pěti oblastech:
 \item \textbf{Javovský ekosystém} (2.0.0): Hibernate, EclipseLink a MyBatis jako wrappery nad sdílenými vrstvami, javovská testovací sada a překlad mezi ekosystémy oběma směry.
 \item \textbf{Rozsah dotazů} (2.1.0): výrazy, CTE, rekurze a fallback na nativní SQL.
 \item \textbf{Ověření cizími katalogy} (2.1.0 až 2.4.0): katalogy dotazů LDBC, FIBEN a SEDE, validační sada LDBC a~tabulka faktů.
-\item \textbf{Infrastruktura experimentů} (2.3.0): experimentální běh, běh mezí, případové studie a srovnání s~jazykovými modely.
+\item \textbf{Infrastruktura experimentů} (2.3.0): experimentální běh, běh mezí, případové studie a srovnání s~LLM.
 \end{itemize}
 
 Práce se řídila čtyřmi pravidly:
@@ -1653,16 +1653,16 @@ Práce se řídila čtyřmi pravidly:
 
 \subsection{Vybraná rozhodnutí návrhu}\label{sec:zajimavosti}
 
-Projekt má 218 číslovaných rozhodnutí s~čísly 001 až 219 (číslo 038 je vynecháno), jejich seznam je v~\path{docs/decisions/README.md}. Tab.~\ref{tab:zajimavosti} z~nich uvádí ta s~největším vlivem na návrh: o~mezireprezentaci, o~hranici odmítnutí dotazu, o~javovské části bez JVM a o~způsobu ověření.
+Projekt má 218 číslovaných rozhodnutí. Tab.~\ref{tab:zajimavosti} uvádí ta s~největším vlivem na návrh. Seznam všech rozhodnutí s~požadavky, kterých se týkají, je v~\path{docs/decisions/README.md}.
 
 {\footnotesize
-\begin{longtable}{P{0.22} P{0.62} P{0.16}}
+\begin{longtable}{P{0.22} P{0.78}}
 \toprule
-\textbf{Téma} & \textbf{Rozhodnutí} & \textbf{Rozh.} \\
+\textbf{Téma} & \textbf{Rozhodnutí} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Téma} & \textbf{Rozhodnutí} & \textbf{Rozh.} \\
+\textbf{Téma} & \textbf{Rozhodnutí} \\
 \midrule
 \endhead
 \rule{0pt}{26pt}\\
@@ -1670,15 +1670,26 @@ Projekt má 218 číslovaných rozhodnutí s~čísly 001 až 219 (číslo 038 je
 \bottomrule
 \caption{Vybraná rozhodnutí s~největším vlivem na návrh.}\label{tab:zajimavosti}\\
 \endlastfoot
-Mezireprezentace & vztah je uložen na entitě, entity se odkazují jménem, složený klíč je seřazený seznam částí, N:M je spojovací entita a podmínka dotazu je strom. Model nevaliduje, validace patří builderu cíle & 001, 002, 005, 006 \\
-Hranice odmítnutí dotazu & hranicí je množina řádků: dotaz, který by ji změnil, se nevydá. Změna údajů o~řádku je ztráta se záznamem & 053, 065, 070 \\
-Javovská část bez JVM & wrappery jsou v~C\#: lexer Javy, parser podmnožiny tříd, parser a builder JPQL. Nasazení je jeden proces. Přijetí frameworkem ověřují jen testy & 076, 077, 080, 084 \\
-Javovská sada jako klient instance & sada bere artefakty přes HTTP, takže ověřuje výstup, který dostane uživatel API. Diferenční ověření porovnává řádky zdrojové a přeložené varianty s~jedním kanonickým výsledkem. Mutovaný artefakt musí skončit rozdílem & 078, 087, 089 \\
-Fallback na nativní SQL & bez něj šlo do všech pěti cílů 22 ze 41 dotazů katalogu LDBC. S~ním vyjde dotaz i~v~cíli, jehož jazyk konstrukci nevyjádří & 113 \\
-Měřicí prostředí & časy se měří v~zafixovaném prostředí (tab.~\ref{tab:rezimy}), krátký dotaz se opakuje a zaznamenává se medián. Validátor FIBEN vznikl z~běhu nástroje a měří regresi mezi verzemi, ne správnost dotazu vůči otázce & 145, 149, 165, 193 \\
-Cizí artefakt & výstup modelu vstupuje jako adresář souborů s~manifestem a prochází týmiž stupni ověření. Model a jeho verzi určuje kanál, ne odpověď: Qwen se v~odpovědích označil za GPT-4 i~Claude & 172, 175, 204, 205 \\
-Připnuté prostředí & lock file u~každého projektu, base image digestem, akce CI commitem. Generovaný zdroj ani záznam běhu neobsahuje přihlašovací údaje & 160, 186 \\
+Mezireprezentace & vztah je uložen na entitě, entity se odkazují jménem, složený klíč je seřazený seznam částí, N:M je spojovací entita a podmínka dotazu je strom. Model nevaliduje, validace patří builderu cíle \\
+Hranice odmítnutí dotazu & hranicí je množina řádků: dotaz, který by ji změnil, se nevydá. Změna údajů o~řádku je ztráta se záznamem \\
+Javovská sada jako klient instance & sada bere artefakty přes HTTP, takže ověřuje výstup, který dostane uživatel API. Diferenční ověření porovnává řádky zdrojové a přeložené varianty s~jedním kanonickým výsledkem. Mutovaný artefakt musí skončit rozdílem \\
+Fallback na nativní SQL & bez něj šlo do všech pěti cílů 22 ze 41 dotazů katalogu LDBC. S~ním vyjde dotaz i~v~cíli, jehož jazyk konstrukci nevyjádří \\
+Měřicí prostředí & časy se měří v~zafixovaném prostředí (tab.~\ref{tab:rezimy}), krátký dotaz se opakuje a zaznamenává se medián. Validátor FIBEN vznikl z~běhu nástroje a měří regresi mezi verzemi, ne správnost dotazu vůči otázce \\
+Cizí artefakt & výstup modelu vstupuje jako adresář souborů s~manifestem a prochází týmiž stupni ověření. Model a jeho verzi určuje kanál, ne odpověď: Qwen se v~odpovědích označil za GPT-4 i~Claude \\
+Připnuté prostředí & lock file u~každého projektu, base image digestem, akce CI commitem. Generovaný zdroj ani záznam běhu neobsahuje přihlašovací údaje \\
 \end{longtable}}
+
+\subsubsection*{Volba parserů}
+
+\textbf{Problém.} Nástroj čte C\#, Javu, T-SQL, HQL, JPQL a mapování v~XML. Wrapper nesmí záviset na frameworku, pro který generuje (S1), a převod nesmí spouštět cizí kód. Parser smí vstup odmítnout, ale nesmí ho přečíst s~jiným významem.
+
+\textbf{Alternativy.} Pro Javu byly zamítnuty tři varianty. Javový proces nebo inicializace frameworku volaná z~.NET: wrapper by závisel na frameworku, determinismus (S2) by se dokazoval nad dvěma procesy a JVM by běžel při každém převodu. IKVM, překlad javového bytecode do .NET: přináší JVM do procesu se stejnými důsledky. Generátor ANTLR s~gramatikou Javy: je to javový program, generovaný kód by se musel commitovat a knihovna by přidala tisíce řádků cizího kódu kvůli čtení třídy s~anotacemi. Pro HQL byl zamítnut parser NHibernate, který je vnitřní částí frameworku, a gramatiky třetích stran, které popisují HQL javovského Hibernate, ne NHibernate 5.7.0. Pro T-SQL byl zamítnut vlastní parser, protože výrobce jazyka vydává referenční parser ScriptDom, a knihovna pro více dialektů, která by text jiného dialektu přeložila bez upozornění.
+
+\textbf{Řešení.} Jazyk čte referenční parser jeho výrobce, je-li dostupný bez frameworku: C\# čte Roslyn a T-SQL ScriptDom. XML čte knihovna platformy .NET. Javu, HQL a JPQL čte vlastní parser podmnožiny, kterou mezireprezentace obsahuje. Lexer Javy pokrývá celou lexikální gramatiku. Parser tříd čte deklarace tříd, polí a anotací a těla metod přeskakuje párováním závorek. HQL a JPQL čtou sestupné parsery. Vlastní parser je u~těchto jazyků přijatelný, protože je nástroj sám zapisuje a výstup builderu je vstupem parseru. T-SQL na vstupu píše uživatel v~celém jazyce. Nasazení je jeden proces bez JVM.
+
+\textbf{Zotavení parseru.} Roslyn text se syntaktickou chybou opraví a vrátí úplný strom. Převod z~opraveného stromu mění význam vstupu (Roslyn 5.6.0). Z~SQL rozděleného do dvou řádků obyčejného řetězce ve volání Dapperu zůstane \texttt{SELECT * FROM Sales.Customers} bez klauzule \texttt{WHERE} a dotaz vrátí všechny řádky. Vlastnost s~chybou v~modifikátoru (\texttt{publc}) vyjde jako soukromá a EF~Core ji nemapuje. Po chybějící složené závorce se následující třída stane vnořenou. Jednotka C\# se syntaktickou chybou se proto odmítá celá záznamem \emph{Failure} s~řádkem a sloupcem první chyby. Ostatní jednotky převodu se přeloží.
+
+\textbf{Ověření.} Testy \path{NHibernateHqlQueryParserTest} a \path{HibernateJpqlQueryParserTest} ověřují, že text po přečtení parserem a zápisu builderem vyjde shodný. Odmítnutí jednotky C\# ověřuje test \path{UnreadableCSharpTest}. Přijetí javovských artefaktů frameworkem ověřuje javovská sada v~kontejneru s~JDK na druhém až čtvrtém stupni.
 
 \subsubsection*{Druh joinu u~navigace přes referenci}
 
@@ -1699,7 +1710,7 @@ session.Query<Order>().Select(o => o.Customer.CustomerName)
 
 \textbf{Řešení.} Pro EF~Core i~NHibernate platí jedno pravidlo: join je levý, smí-li řádek reference chybět, jinak vnitřní, a volitelnost se přenáší po celém řetězu. Zamítnuta byla varianta \emph{u~NHibernate vždy levý join}, protože mezireprezentace téhož dotazu nad povinnou referencí by se mezi providery lišila bez rozdílu v~řádcích.
 
-\textbf{Ověření.} Plán dotazu NHibernate 5.7.0 čte test \texttt{NHibernateLinqProviderTest}. SQL, které vytvoří EF~Core 10.0.10, čte test \texttt{EFCoreNavigationJoinProviderTest}. Chování překladu ověřuje test \texttt{LinqReferencePathTest}. Z~případu plyne pracovní pravidlo: předpoklad o~chování frameworku se před rozhodnutím ověří testem proti připnuté verzi a test zůstává v~sadě, takže upgrade, který chování změní, v~něm selže. Na straně .NET jsou to testy \path{*ProviderTest} a \path{EFCoreQueryAcceptance} (SQL EF~Core přes \path{ToQueryString()}), na straně Javy testy \path{*ClaimsTest}. Připnuté verze uvádí tab.~\ref{tab:technologie}. Rozhodnutí: 148, 151.
+\textbf{Ověření.} Plán dotazu NHibernate 5.7.0 čte test \texttt{NHibernateLinqProviderTest}. SQL, které vytvoří EF~Core 10.0.10, čte test \texttt{EFCoreNavigationJoinProviderTest}. Chování překladu ověřuje test \texttt{LinqReferencePathTest}. Z~případu plyne pracovní pravidlo: předpoklad o~chování frameworku se před rozhodnutím ověří testem proti připnuté verzi a test zůstává v~sadě, takže upgrade, který chování změní, v~něm selže. Na straně .NET jsou to testy \path{*ProviderTest} a \path{EFCoreQueryAcceptance} (SQL EF~Core přes \path{ToQueryString()}), na straně Javy testy \path{*ClaimsTest}. Připnuté verze uvádí tab.~\ref{tab:technologie}.
 
 \subsubsection*{\texttt{SUM} nad žádnou hodnotou}
 
@@ -1711,7 +1722,7 @@ session.Query<Order>().Select(o => o.Customer.CustomerName)
 
 \textbf{Výkonnostní důsledek.} Forma končila voláním \texttt{FirstOrDefault()}, které EF~Core píše jako \texttt{TOP(1)}. Přes \texttt{TOP(1)} SQL Server korelovaný poddotaz nepřevede na join a spouští ho pro každou vnější skupinu. V~běhu FIBEN z~19.~10. mělo šest dotazů tohoto tvaru v~EF~Core medián 7,7--35~s, text katalogu a ostatní cíle 0,07--0,1~s. Podmínky měření: měřicí stroj, zafixované prostředí (tab.~\ref{tab:rezimy}) se zapnutým dynamickým navýšením frekvence procesoru, strom \texttt{9f6082d} s~následujícím commitem, medián nejméně tří měřených spuštění po zahřátí. Příčinu ukázala kontrola z~21.~10. na druhém stroji nad SQL Serverem 2025 Express, který měřicím prostředím není: dotaz q207 četl tabulku \texttt{HOLDING} 214krát s~917~846 logickými čteními, text katalogu dvakrát s~8~578 čteními (\texttt{SET STATISTICS IO}). Plán dotazu záznam neobsahuje. Forma proto končí voláním \texttt{Max()}, které vrátí tytéž řádky bez \texttt{TOP}. Zamítnuty byly ponechání formy, nativní SQL, podmínka \texttt{Any()} (v~téže kontrole 13,0~s) a ruční dekorelace.
 
-\textbf{Ověření.} Chování providerů ověřují \texttt{EFCoreSumProviderTest} a \texttt{NHibernateLinqProviderTest}, shodu řádků na čtvrtém stupni \texttt{SumOverNoValuesTest}. V~běhu FIBEN z~22.~10. na měřicím stroji mělo týchž šest buněk medián 63--122~ms. Že SQL Server formu s~\texttt{MAX} převede na join a formu s~\texttt{TOP(1)} ne, žádný test neověřuje. Ukáže to jen běh katalogu FIBEN. Rozhodnutí: 155, 159.
+\textbf{Ověření.} Chování providerů ověřují \texttt{EFCoreSumProviderTest} a \texttt{NHibernateLinqProviderTest}, shodu řádků na čtvrtém stupni \texttt{SumOverNoValuesTest}. V~běhu FIBEN z~22.~10. na měřicím stroji mělo týchž šest buněk medián 63--122~ms. Že SQL Server formu s~\texttt{MAX} převede na join a formu s~\texttt{TOP(1)} ne, žádný test neověřuje. Ukáže to jen běh katalogu FIBEN.
 
 \subsubsection*{Doba validačního běhu LDBC}
 
@@ -1721,7 +1732,7 @@ session.Query<Order>().Select(o => o.Customer.CustomerName)
 
 \textbf{Řešení.} Validátor neměří čas. Jeho veličinou je shoda řádků a ta na paralelismu serveru nezávisí. Server má proto dva režimy přepínané jedním souborem proměnných (tab.~\ref{tab:rezimy}). Pořadí sady je závazné jen vůči vkládáním: všechna čtení mezi dvěma vkládáními vidí týž stav. Validátor proto úsek mezi dvěma vkládáními čte ve všech frameworcích sady současně, každý framework ve vlastním vlákně.
 
-\textbf{Ověření.} Nad prefixem 250 řádků (233 čtení, 17 vkládání, měřicí stroj, 22.~10.) kleslo přehrání .NET sady ze 7,2~min v~měřicím režimu (18.~10.) na 2,6--2,8~min. S~paralelními plány trvalo 2,9--3,2~min a každý framework četl o~10--15~\% déle, protože paralelní plán a souběžné dotazy sdílejí tatáž jádra. Celá sada pak proběhla za 29,6~h (.NET) a 27,2~h (Java) se shodou v~každém čtení (tab.~\ref{tab:meze}). Proti prvním dvěma přehráním je běh delší. Záznam uvádí tři příčiny: nové texty dotazů IC~13 a IC~14, čtení pod zátěží ostatních frameworků a vypnuté dynamické navýšení frekvence procesoru. Rozhodnutí: 110, 117, 140, 141, 145, 164, 166.
+\textbf{Ověření.} Nad prefixem 250 řádků (233 čtení, 17 vkládání, měřicí stroj, 22.~10.) kleslo přehrání .NET sady ze 7,2~min v~měřicím režimu (18.~10.) na 2,6--2,8~min. S~paralelními plány trvalo 2,9--3,2~min a každý framework četl o~10--15~\% déle, protože paralelní plán a souběžné dotazy sdílejí tatáž jádra. Celá sada pak proběhla za 29,6~h (.NET) a 27,2~h (Java) se shodou v~každém čtení (tab.~\ref{tab:meze}). Proti prvním dvěma přehráním je běh delší. Záznam uvádí tři příčiny: nové texty dotazů na cesty IC~13 a IC~14, které prohledávají do šířky v~nerekurzivních CTE s~hloubkou změřenou nad daty místo dřívější pevné meze hloubky, čtení pod zátěží ostatních frameworků a vypnuté dynamické navýšení frekvence procesoru.
 
 \subsubsection*{Limity vstupu a meze cílů}
 
@@ -1731,7 +1742,7 @@ session.Query<Order>().Select(o => o.Customer.CustomerName)
 
 \textbf{Řešení.} Před sestupem parseru se počítají závorky a hloubka nad 128 se odmítne záznamem \emph{Failure} s~řádkem a sloupcem. Testy ukázaly hloubku, která se v~textu neprojevuje závorkami: součet \texttt{a + b + c} je v~mezireprezentaci binární strom hluboký jako řetěz, stejně tak \texttt{CASE} v~\texttt{ELSE}, řada \texttt{NOT} a řetěz \texttt{UNION}. Přibyly proto tři části: hloubka mezireprezentace se měří po čtení, \texttt{CASE} a řada prefixových operátorů se počítají už v~textu a parser, kterému dochází zásobník, jednotku odmítne záznamem. Délka textu dotazu je omezena na 1~048~576 znaků.
 
-\textbf{Ověření.} Limity ověřují testy \path{NestingDepthCapTest} a \path{ModelDepthCapTest}. Meze mimo nástroj hledal běh mezí (\path{LimitSearchTest}): syntetické řady rostoucí po jedné z~patnácti os z~každého zdroje, který řadu vyjádří, do všech šesti cílů, jedno měření na bod. Překladač zpracoval řadu po její poslední bod ve všech osách kromě tří (\texttt{joins}, \texttt{ctes}, \texttt{entities}), v~nichž ze zdroje EF~Core nebo Hibernate překročil mez S3. V~ostatních osách selhala dřív jiná vrstva (tab.~\ref{tab:vrstvy}). Na tyto meze nástroj nemá vliv, jen je uvádí (kap.~\ref{sec:limity}). Běh našel také dvě vady překladu do EclipseLinku, řetěz množinových operací a \texttt{CASE} v~\texttt{ELSE}, obě na druhém bodě řady. Obě vady jsou opraveny, řetěz množinových operací bez číslovaného rozhodnutí. Rozhodnutí: 092, 182, 191, 194, 201.
+\textbf{Ověření.} Limity ověřují testy \path{NestingDepthCapTest} a \path{ModelDepthCapTest}. Meze mimo nástroj hledal běh mezí (\path{LimitSearchTest}): syntetické řady rostoucí po jedné z~patnácti os z~každého zdroje, který řadu vyjádří, do všech šesti cílů, jedno měření na bod. Překladač zpracoval řadu po její poslední bod ve všech osách kromě tří (\texttt{joins}, \texttt{ctes}, \texttt{entities}), v~nichž ze zdroje EF~Core nebo Hibernate překročil mez S3. V~ostatních osách selhala dřív jiná vrstva (tab.~\ref{tab:vrstvy}). Na tyto meze nástroj nemá vliv, jen je uvádí (kap.~\ref{sec:limity}). Běh našel také dvě vady překladu do EclipseLinku, řetěz množinových operací a \texttt{CASE} v~\texttt{ELSE}, obě na druhém bodě řady. Obě vady jsou opraveny.
 
 {\footnotesize
 \begin{longtable}{P{0.20} P{0.38} P{0.26} P{0.16}}
@@ -1766,7 +1777,7 @@ běhové prostředí .NET & zásobník vlákna 1,5~MB ve Windows, v~kontejneru n
 Tab.~\ref{tab:nepovedlo} uvádí vybraná selhání s~příčinou a nápravou. Další jsou v~nálezech auditů (\texttt{docs/audits/}) a v~záznamech běhů (\texttt{docs/runs/}).
 
 {\footnotesize
-\begin{longtable}{P{0.23} P{0.42} P{0.35}}
+\begin{longtable}{P{0.23} P{0.40} P{0.37}}
 \toprule
 \textbf{Selhání} & \textbf{Příčina} & \textbf{Náprava} \\
 \midrule
@@ -1780,12 +1791,12 @@ Tab.~\ref{tab:nepovedlo} uvádí vybraná selhání s~příčinou a nápravou. D
 \bottomrule
 \caption{Vybraná selhání a nápravná opatření.}\label{tab:nepovedlo}\\
 \endlastfoot
-vnitřní join místo levého (rozh.~148) & nezměřené tvrzení o~provideru. Vadu našel audit, ne test & rozh.~151 a testy chování obou providerů (kap.~\ref{sec:zajimavosti}) \\
+vnitřní join místo levého & nezměřené tvrzení o~provideru. Vadu našel audit, ne test & jedno pravidlo pro oba providery a testy jejich chování (kap.~\ref{sec:zajimavosti}) \\
 validační běh LDBC přerušený po 29~h (24.~10.) & navazující skript znovu vytvořil databázi pod běžícím validátorem & skript pracuje s~databází, až sám přečte stav kontejneru běhu jako \texttt{exited} \\
-procesy ukončené pro nedostatek paměti (22.~10., 5.~11.) & systém a profil \texttt{test} běžely současně & před profilem \texttt{test} se systém zastaví. Součet mezí paměti všeho, co běží současně, se musí vejít do stroje (rozh.~193) \\
-javovská část běhu mezí vyčerpala haldu (31.~10.) & \texttt{OutOfMemoryError} ukončil vlákno klienta a další body se chybně zapsaly jako \emph{crashed} & sada se při vyčerpané haldě ukončí a běh pokračuje od místa přerušení (rozh.~195) \\
+procesy ukončené pro nedostatek paměti (22.~10., 5.~11.) & systém a profil \texttt{test} běžely současně & před profilem \texttt{test} se systém zastaví. Součet mezí paměti všeho, co běží současně, se musí vejít do stroje \\
+javovská část běhu mezí vyčerpala haldu (31.~10.) & \texttt{OutOfMemoryError} ukončil vlákno klienta a další body se chybně zapsaly jako \emph{crashed} & sada se při vyčerpané haldě ukončí a běh pokračuje od místa přerušení \\
 první běh SEDE bez výsledku (8.~11.) & běh držel řádky všech buněk v~paměti do konce a pro 1~714 dotazů paměť nestačila & soubory běhu se zapisují po dotazech \\
-validátor SEDE nevznikl & obě sady braly za zdroj jiný text & rozh.~209: zdrojem obou sad je text katalogu. Běh podle něj zaznamenán není \\
+validátor SEDE nevznikl & obě sady braly za zdroj jiný text & zdrojem obou sad je po opravě text katalogu. Běh s~tímto zdrojem zaznamenán není \\
 výňatky projektů se nezkompilovaly (24.~10.) & z~63 řádků první kontroly (21 příkladů × 3 cíle) došlo do třetího stupně 44. Výňatky odkazovaly na typy mimo výňatek, výčty a mapy & vstupy upraveny. Kontrola, která změnila vstupy experimentu, je zaznamenána jako běh v~\texttt{docs/runs/} \\
 výňatek Cofoundry pod třetím stupněm: v~pěti cílech se nezkompiloval, v~NHibernate ho framework nepřijal (5.~11.) & typ mimo výňatek a čtyři vady překladu: člen zachyceného jména čtený jako sloupec, vyhrazená jména v~\texttt{hbm.xml}, dvojí navigace v~EF~Core a tabulka \texttt{User} v~SQL Hibernate bez oddělovačů & výňatek upraven, vady opraveny s~testem, poslední v~release \Vydani. V~experimentálním běhu z~26.~11. výňatek dosáhl čtvrtého stupně v~cílech EF~Core, NHibernate, Hibernate a EclipseLink a třetího v~cílech Dapper a MyBatis (tab.~\ref{tab:studie}) \\
 \end{longtable}}
@@ -1798,7 +1809,7 @@ Validační běh LDBC .NET sady byl 24.~10. přerušen po 29 hodinách u~řádku
 
 \textbf{Opatření.} Návrat čekacího příkazu není doklad, že běh skončil. Skript proto pracuje s~databází, až sám přečte stav kontejneru běhu jako \texttt{exited}, zapisuje do nových souborů a nejdřív ukončí proces \texttt{docker wait}, který po běhu zůstal.
 
-\textbf{Ověření.} Samostatný test opatření neexistuje. Další validační běh nad celou sadou (2.--5.~11.) proběhl v~obou sadách bez přerušení (tab.~\ref{tab:meze}). Rozhodnutí: 164.
+\textbf{Ověření.} Samostatný test opatření neexistuje. Další validační běh nad celou sadou (2.--5.~11.) proběhl v~obou sadách bez přerušení (tab.~\ref{tab:meze}).
 
 \subsubsection*{Vyčerpání haldy v~běhu mezí}
 
@@ -1808,7 +1819,7 @@ Javovská část běhu mezí překládá body nasazenou instancí přes HTTP. Se
 
 \textbf{Selhání sady (31.~10.).} JVM sady měl výchozí haldu 1,5~GB a Hibernate ji vyčerpal při startu nad řetězem 1~024 negací. \texttt{OutOfMemoryError} ukončil jen vlákno, kterým klient HTTP obsluhuje spojení. Každý další bod se zapsal jako \emph{crashed} s~důvodem \emph{instance neodpověděla}, ačkoli instance odpovídala za šest milisekund. Za 5,6~hodiny tak vzniklo 91 chybných řádků. Záznam přisoudil selhání měřené instanci, chyba byla v~sadě. Řádky nebyly nápadné, protože \emph{crashed} je v~běhu mezí očekávaný výsledek.
 
-\textbf{Opatření.} JVM sady se při vyčerpané haldě ukončí a skript běhu spustí řadu v~novém kontejneru od místa přerušení. Bod, na kterém JVM skončil, je \emph{crashed} oprávněně. Takových restartů proběhlo sedmnáct, každý tam, kde Hibernate nad dlouhým řetězem negací vyčerpá 4,5~GB haldy. Je to mez cíle (tab.~\ref{tab:vrstvy}), ne selhání běhu. Rozhodnutí: 195.
+\textbf{Opatření.} JVM sady se při vyčerpané haldě ukončí a skript běhu spustí řadu v~novém kontejneru od místa přerušení. Bod, na kterém JVM skončil, je \emph{crashed} oprávněně. Takových restartů proběhlo sedmnáct, každý tam, kde Hibernate nad dlouhým řetězem negací vyčerpá 4,5~GB haldy. Je to mez cíle (tab.~\ref{tab:vrstvy}), ne selhání běhu.
 
 \subsubsection*{Validita běhu SEDE}
 
@@ -1818,14 +1829,22 @@ Javovská část běhu mezí překládá body nasazenou instancí přes HTTP. Se
 
 \textbf{Opatření.} Řádky, se kterými se cíle srovnávají, dává nově v~obou sadách text katalogu spuštěný beze změny a Dapper je v~.NET sadě cílem jako ostatní. Běh s~tímto zdrojem zaznamenán není a validátor vznikne až z~něj.
 
-\textbf{První běh (8.~11.)} skončil bez výsledku. Obě části držely řádky každé buňky v~paměti do konce a soubory zapisovaly po posledním dotazu. .NET část skončila po 8~h 16~min chybou alokace při zápisu výsledkového souboru. Od té doby se buňka porovná hned po přečtení a soubory se zapisují po dotazech. Rozhodnutí: 208, 209.
+\textbf{První běh (8.~11.)} skončil bez výsledku. Obě části držely řádky každé buňky v~paměti do konce a soubory zapisovaly po posledním dotazu. .NET část skončila po 8~h 16~min chybou alokace při zápisu výsledkového souboru. Od té doby se buňka porovná hned po přečtení a soubory se zapisují po dotazech.
+
+\textbf{Vady javovských cílů.} Druhý běh našel tři systematické vady. Všechny jsou opraveny, běh SEDE nad opraveným stromem zaznamenán není.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Sloupec \texttt{Badges.Class} dal getter \texttt{getClass()}, který \texttt{javac} odmítne, protože \texttt{Object.getClass()} je \texttt{final} (51 buněk v~každém javovském cíli). Člen třídy má po opravě jméno s~podtržítkem.
+\item Sloupec typu \texttt{UNIQUEIDENTIFIER} vyšel jako vlastnost typu \texttt{java.util.UUID}, pro který MyBatis nemá type handler (107 buněk). Doménová třída MyBatisu má po opravě vlastnost typu \texttt{String}.
+\item Znak \texttt{\#} ve jméně sloupce čte EclipseLink v~nativním SQL jako značku parametru (102 buněk). Dotaz s~tímto znakem dostane po opravě hintem jinou značku parametrů.
+\end{itemize}
 
 \subsection{Odchylky od specifikace}\label{sec:odchylky}
 
 Tab.~\ref{tab:odchylky} uvádí, kde se výsledek liší od specifikace, a důvod každé odchylky.
 
 {\footnotesize
-\begin{longtable}{P{0.28} P{0.25} P{0.47}}
+\begin{longtable}{P{0.28} P{0.24} P{0.48}}
 \toprule
 \textbf{Specifikace} & \textbf{Výsledek} & \textbf{Důvod} \\
 \midrule
@@ -1839,23 +1858,42 @@ Tab.~\ref{tab:odchylky} uvádí, kde se výsledek liší od specifikace, a důvo
 \bottomrule
 \caption{Odchylky od specifikace.}\label{tab:odchylky}\\
 \endlastfoot
-zobrazení mezireprezentace (F14) & nezobrazuje se & tabulka faktů a záznamy uvádějí totéž v~pojmech vstupu a výstupu (rozh.~154) \\
-obrazovka s~pěti očíslovanými kroky & oddíly bez čísel, vstup vedle výstupu (rozh.~137) & číslo v~nadpisu neuvádí nic, co neuvádí pořadí oddílů shora dolů. Scénář S7 má čtyři kroky, mez je pět \\
-rozšíření Advisoru podle časových možností (F15, T7) & nerealizováno: měří dál jen Dapper a EF~Core & byl zařazen až za experimenty (rozh.~171) a v~čase projektu se nerealizoval \\
+zobrazení mezireprezentace (F14) & nezobrazuje se & tabulka faktů a záznamy uvádějí totéž v~pojmech vstupu a výstupu \\
+obrazovka s~pěti očíslovanými kroky & oddíly bez čísel, vstup vedle výstupu & číslo v~nadpisu neuvádí nic, co neuvádí pořadí oddílů shora dolů. Scénář S7 má čtyři kroky, mez je pět \\
+rozšíření Advisoru podle časových možností (F15, T7) & nerealizováno: měří dál jen Dapper a EF~Core & byl zařazen až za experimenty a v~čase projektu se nerealizoval \\
 T1 & splněn je vstup experimentu, ne výsledek nad ním & případová studie je nad prázdnými tabulkami jen \emph{spustitelná} \\
 testovací sady & navíc katalogy LDBC, FIBEN a SEDE & vlastní matice nestačila jako důkaz praktické použitelnosti \\
 LLM experimenty mimo podmínky projektu & částečně provedeny (kap.~\ref{sec:llm}) & plné varianty zůstávají diplomové práci \\
 \end{longtable}}
 
-\subsection{Využití AI}\label{sec:ai}
+\subsection{Podíl řešitele a využití AI}\label{sec:ai}
 
-Při vývoji řešitel soustavně používal asistenta pro programování (Claude Code od společnosti Anthropic) pod stejným režimem, jaký platí pro každou jinou změnu: nejdřív návrh rozhodnutí, který řešitel přijme, upraví nebo zamítne, potom kód. \textbf{Asistent} psal podle přijatých rozhodnutí kód, testy a dokumentaci, připravoval audity a záznamy běhů a navrhoval znění této zprávy. \textbf{Řešitel} odpovídá za volbu každého rozhodnutí, čte a schvaluje změny, spouští a hodnotí běhy a měření, commituje a dělá release. Ve srovnání s~jazykovými modely (kap.~\ref{sec:llm}) je týž produkt předmětem měření. Obě role jsou oddělené: kanál \texttt{code} volá model bez nástrojů, v~prázdné složce mimo repozitář a s~každým požadavkem zachyceným proxy (rozh.~205).
+Řešitel provedl analýzu, navrhl řešení, rozdělil práci na úlohy a psal kód, testy a dokumentaci. Některé dílčí práce zadal asistentovi pro programování (Claude Code od společnosti Anthropic) a jeho výstupy systematicky kontroloval. Na kódu, testech, dokumentaci, auditech a záznamech běhů se proto podílel i~asistent.
+
+\textbf{Analýza.} Řešitel prostudoval mapování a dotazovací jazyky šesti frameworků, překladová pravidla E1--E10 a Q1--Q15~\cite{ormorpher-jss} a kód prototypu. Výsledky jsou v~\path{docs/analysis/} (srovnání frameworků obou ekosystémů a šest tutoriálů nad jednou doménou) a v~\path{docs/baseline.md} (stav prototypu při převzetí). Chování frameworků proti připnutým verzím měřil řešitel (kap.~\ref{sec:zajimavosti}).
+
+\textbf{Návrh.} Řešitel navrhl struktury mezireprezentace, sdílené vrstvy a wrappery (kap.~\ref{sec:architektura}, tab.~\ref{tab:zajimavosti}). Navrhl také způsob ověřování: čtyři stupně, diferenční ověření a validaci cizími katalogy dotazů (kap.~\ref{sec:metodika}).
+
+\textbf{Členění práce.} Práci členil řešitel ve třech úrovních. Sepsal specifikaci~\cite{spec} s~pěti milníky a harmonogramem. Milníky rozdělil do deseti release, jejichž obsah uvádějí anotace tagů. Každý release rozdělil na úlohy a určil jejich pořadí. Úlohou je položka seznamu \path{docs/open-items.md}: rozhodnutí, které je třeba přijmout, nebo práce podle přijatého rozhodnutí.
+
+\textbf{Průběh úlohy.} Úloha je jedna iterace o~čtyřech krocích:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Řešitel určí cíl úlohy, návrh řešení a omezení z~požadavků a z~analýzy.
+\item Volí-li úloha mezi variantami, řešitel navrhne varianty a asistent doplní další. Variantu vždy vybere řešitel. Asistent text rozhodnutí upravuje. Seznam rozhodnutí je v~\path{docs/decisions/README.md}.
+\item Řešitel podle rozhodnutí popíše způsob implementace. Implementaci většinou předá asistentovi.
+\item Řešitel přečte změny a vyhodnotí výsledek testovacích sad. Změnu přijme commitem, nebo ji vrátí k~přepracování.
+\end{enumerate}
+
+\textbf{Kontrola výstupů.} Výstupy asistenta kontroloval řešitel systematicky: četl každou změnu a vyhodnocoval výsledek testovacích sad. Commit a release dělal jen řešitel, takže se žádná změna nedostala do repozitáře bez jeho kontroly. Správnost výstupu ověřují také prostředky, které na asistentovi nezávisejí: kompilátor, cílový framework, databáze a očekávané řádky validační sady LDBC (kap.~\ref{sec:metodika}). Rozsah každého auditu (\path{docs/audits/}) zadal řešitel a na auditech se podílel i~asistent. O~důsledku každého nálezu rozhodl řešitel a napsal, jak se má řešit. Dlouhé běhy spouštěl řešitel. O~důsledcích výsledků běhů a měření rozhodl řešitel, na záznamech v~\path{docs/runs/} se podílel i~asistent. Přijatá rozhodnutí se po implementaci a měření přezkoumávala: ze 218 rozhodnutí bylo 13 nahrazeno celých, 31 v~části a 18 revidováno. Za obsah repozitáře a této zprávy odpovídá řešitel.
+
+\textbf{Jazykový model jako předmět měření.} Ve srovnání s~jazykovými modely (kap.~\ref{sec:llm}) je týž produkt předmětem měření. Obě role jsou oddělené: kanál \texttt{code} volá model bez nástrojů, v~prázdné složce mimo repozitář a s~každým požadavkem zachyceným proxy.
 
 \section{Experimentální část}\label{sec:exp}
 
-Kapitola odděluje implementovanou infrastrukturu od empiricky ověřených tvrzení. Infrastruktura je vstup experimentu, matice kategorií a metriky (T1--T3). Výsledná čísla předmětem nároku nejsou (rozh.~183, 184): jsou to záznamy jednotlivých běhů v~\texttt{docs/runs/}. Záznam uvádí commit, stroj a prostředí (tab.~\ref{tab:zaznamy-behu}). Záznamy měření S3 ze srpna commit neuvádějí. Běhy proběhly na měřicím stroji (kap.~\ref{sec:behy}). Výjimkou jsou první a třetí měření S3 a pokusy modelu v~běhu z~3.~11., které proběhly na druhém stroji (Intel Core i9-9900, 16~GB).
+Kapitola odděluje implementovanou infrastrukturu od empiricky ověřených tvrzení. Infrastruktura je vstup experimentu, matice kategorií a metriky (T1--T3). Výsledná čísla předmětem nároku nejsou: jsou to záznamy jednotlivých běhů v~\texttt{docs/runs/}. Záznam uvádí commit, stroj a prostředí (tab.~\ref{tab:zaznamy-behu}). Záznamy měření S3 ze srpna commit neuvádějí. Běhy proběhly na měřicím stroji (kap.~\ref{sec:behy}). Výjimkou jsou první a třetí měření S3 a pokusy modelu v~běhu z~3.~11., které proběhly na druhém stroji (Intel Core i9-9900, 16~GB).
 
-\textbf{Většina čísel není naměřena nad odevzdávaným release.} Nad release \texttt{\Vydani} jsou zaznamenány velikost obou testovacích sad a experimentální běh z~26.~11. (tab.~\ref{tab:t2t3}, tab.~\ref{tab:studie}). Ostatní čísla pocházejí ze stromů z~21.~8. až 9.~11.~2026 a běh nad opraveným stromem pro ně zaznamenán není. Historické jsou proto dvě skupiny výsledků, které popisují vady opravené po běhu: systematická selhání javovských cílů v~běhu SEDE (tab.~\ref{tab:meze}, opraveno rozh.~210--212 a 217) a buňka Cofoundry → Hibernate ve srovnání s~jazykovými modely (opraveno v~release \texttt{\Vydani}).
+\textbf{Většina čísel není naměřena nad odevzdávaným release.} Nad release \texttt{\Vydani} jsou zaznamenány velikost obou testovacích sad a experimentální běh z~26.~11. (tab.~\ref{tab:t2t3}, tab.~\ref{tab:studie}). Ostatní čísla pocházejí ze stromů z~21.~8. až 9.~11.~2026 a běh nad opraveným stromem pro ně zaznamenán není. Historické jsou proto dvě skupiny výsledků, které popisují vady opravené po běhu: systematická selhání javovských cílů v~běhu SEDE (tab.~\ref{tab:meze}, kap.~\ref{sec:nepovedlo}) a buňka Cofoundry → Hibernate ve srovnání s~jazykovými modely (opraveno v~release \texttt{\Vydani}).
 
 \begin{table}[H]
 \centering\footnotesize
@@ -1881,7 +1919,7 @@ experimentální běh & 26.~11. & strom release \Vydani{} (\texttt{ab2bbcf}) \\
 
 \subsection{Metodika}\label{sec:metodika}
 
-Artefakt nástroje i~cizí artefakt se ověřuje ve čtyřech stupních (rozh.~016, 027, 172). Stupně jsou samostatné kontroly a jejich výsledky se uvádějí zvlášť:
+Artefakt nástroje i~cizí artefakt se ověřuje ve čtyřech stupních. Stupně jsou samostatné kontroly a jejich výsledky se uvádějí zvlášť:
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{1 přečteno:} parser jazyka cíle přečte text artefaktu bez chyby,
@@ -1895,9 +1933,9 @@ Příklad: metoda dotazu v~LINQ pro EF~Core, která se zkompiluje, kterou EF~Cor
 Metodiku dále určují metriky, vstupy, měření času a populace:
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{Metriky T3} jsou podíly artefaktů na každém stupni a úplnost přenesených mapovacích faktů: podíl faktů, které parser \emph{téhož} frameworku přečte ze svého artefaktu zpět (rozh.~173, 188).
+\item \textbf{Metriky T3} jsou podíly artefaktů na každém stupni a úplnost přenesených mapovacích faktů: podíl faktů, které parser \emph{téhož} frameworku přečte ze svého artefaktu zpět.
 \item \textbf{Vstupy} jsou pěti druhů (tab.~\ref{tab:vstupy}) a druh určuje referenční výsledek 4.~stupně. .NET sada vstupy vypíše do adresáře běhu. Tentýž výpis dostává jazykový model, takže se srovnává nad týmiž soubory.
-\item \textbf{Časy} se měří nad SQL Serverem, který je pro všechny frameworky týž a záměrně omezený (tab.~\ref{tab:rezimy}). Čísla srovnávají artefakty frameworků mezi sebou a mezi verzemi nástroje. Benchmarkem serveru nejsou. Buňka má jedno zahřívací spuštění a pak měřená spuštění, dokud jejich úhrn nedosáhne 1~000~ms, nejméně tři. Zaznamenává se medián (rozh.~165).
+\item \textbf{Časy} se měří nad SQL Serverem, který je pro všechny frameworky týž a záměrně omezený (tab.~\ref{tab:rezimy}). Čísla srovnávají artefakty frameworků mezi sebou a mezi verzemi nástroje. Benchmarkem serveru nejsou. Buňka má jedno zahřívací spuštění a pak měřená spuštění, dokud jejich úhrn nedosáhne 1~000~ms, nejméně tři. Zaznamenává se medián.
 \item \textbf{Populace} experimentálního běhu je 624 vstupů, každý do šesti cílů, tedy 3~744 řádků. Matice má 58 kategorií a šest vlastních dotazů.
 \end{itemize}
 
@@ -1924,7 +1962,7 @@ Metodiku dále určují metriky, vstupy, měření času a populace:
 
 \textbf{Účel.} Matice odpovídá na otázku požadavků T2 a T3: jaký podíl překladů dosáhne každého stupně ověření v~každé dvojici ekosystémů a jaký podíl mapovacích faktů se přenese. Tab.~\ref{tab:t2t3} je záznam jednoho experimentálního běhu.
 
-\textbf{Sloupce.} \emph{n} je počet překladů. \emph{odm.} je počet překladů bez artefaktu (záznam \emph{Failure}). \emph{nat.\ SQL} je počet dotazů vydaných přes fallback. \emph{přečteno}, \emph{zkomp.} a \emph{přijato} jsou počty artefaktů, které dosáhly stupně 1 až~3, se jmenovatelem \emph{n}. \emph{n4} je počet překladů vstupů se čtvrtým stupněm: matice, FIBEN a případové studie. Překlad, který končí třetím stupněm a dosáhl ho, do \emph{n4} nepatří. \emph{běží} má jmenovatel \emph{n4}. \emph{shoda} má jmenovatel jen překlady s~referenčním výsledkem (matice a FIBEN): 1~179, 1~179, 486 a 486. \emph{mapování} je podíl faktů, které parser cíle přečte z~artefaktu zpět, ze všech faktů, které cíl vyjádří, sečtený přes řádky dvojice.
+\textbf{Sloupce.} \emph{n} je počet překladů. \emph{odm.} je počet překladů s~nejméně jedním záznamem \emph{Failure}. Takový překlad se neověřuje a má stupeň~0, i~když nástroj ostatní jednotky vstupu přeložil. \emph{nat.\ SQL} je počet dotazů vydaných přes fallback. \emph{přečteno}, \emph{zkomp.} a \emph{přijato} jsou počty artefaktů, které dosáhly stupně 1 až~3, se jmenovatelem \emph{n}. \emph{n4} je počet překladů vstupů se čtvrtým stupněm: matice, FIBEN a případové studie. Překlad, který končí třetím stupněm a dosáhl ho, do \emph{n4} nepatří. \emph{běží} má jmenovatel \emph{n4}. \emph{shoda} má jmenovatel jen překlady s~referenčním výsledkem (matice a FIBEN): 1~179, 1~179, 486 a 486. \emph{mapování} je podíl faktů, které parser cíle přečte z~artefaktu zpět, ze všech faktů, které cíl vyjádří, sečtený přes řádky dvojice.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -1946,13 +1984,22 @@ Java → Java & 531 & 4 & 29 & 527 & 527 & 527 & 492 & 490 & 486 & 75~\% \\
 \textbf{Interpretace.} Každý překlad, který má referenční výsledek, se s~ním shoduje: 1~179 z~1~179, 1~179 z~1~179, 486 z~486 a 486 z~486. Tvrzení o~shodě se týká jen těchto 3~330 řádků. Zbylých 414 řádků referenční výsledek nemá:
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{390 řádků bez čtvrtého stupně} (\emph{n} $-$ \emph{n4}): dotazy LDBC, jejichž čtvrtým stupněm je validátor LDBC mimo tento běh, příklady a scénáře jen s~entitami, které končí třetím stupněm, a dvanáct řádků případových studií do Dapperu a MyBatisu.
+\item \textbf{390 řádků bez čtvrtého stupně} (\emph{n} $-$ \emph{n4}): dotazy LDBC, jejichž čtvrtým stupněm je validátor LDBC mimo tento běh, příklady a scénáře jen s~entitami, které končí třetím stupněm, a dvanáct řádků případových studií do Dapperu a MyBatisu. Třetího stupně dosáhlo 384 z~nich a 6 řádků příkladů je odmítnutých.
 \item \textbf{24 řádků případových studií}: 19 běží nad prázdnými tabulkami bez referenčního výsledku (\emph{běží} $-$ \emph{shoda}) a 5 je odmítnutých.
 \end{itemize}
 
-V~celé populaci je 11 odmítnutí a žádný artefakt pod třetím stupněm. Odmítnutí jsou podle rozhodnutí: zdroje Dapper a MyBatis bez katalogu do cílů, které klíč vyžadují (6), případová studie JPetStore do NHibernate, Hibernate a EclipseLinku, protože klíč neobsahuje ani její katalog (3), a případové studie JPetStore a Keycloak do EF~Core (2). V~běhu z~5.~11. nad release 2.3.0 skončilo pod třetím stupněm sedm artefaktů: šest z~výňatku Cofoundry (tab.~\ref{tab:nepovedlo}) a jeden z~příkladu \texttt{marketplace-fluent} v~EclipseLinku (opraveno rozh.~206).
+V~celé populaci je 11 odmítnutých řádků a žádný artefakt pod třetím stupněm. Každé odmítnutí je záměrné a jeho důvod uvádí záznam \emph{Failure}:
 
-Úplnost mapování javovských cílů je nižší (Hibernate 66~\%, EclipseLink 72~\%, MyBatis 80~\%, .NET cíle 99~\%). Způsobují ji fakta, která parser ze svého artefaktu nečte zpět: databázový typ, který JPA určuje z~javovského typu, a \texttt{<id>} MyBatisu. Je to uvedená mez metriky (rozh.~188), ne ztráta v~překladu. Dapper jmenovatele nemá, protože jeho deskriptor nevyjadřuje žádný mapovací fakt.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{6 řádků:} příklady \texttt{dapper-to-efcore} a \texttt{mybatis-to-dapper} do NHibernate, Hibernate a EclipseLinku. Zdroj klíč neuvádí, příklad se překládá bez katalogu a tyto tři cíle klíč vyžadují (kap.~\ref{sec:limity}).
+\item \textbf{3 řádky:} JPetStore do týchž tří cílů. Katalog studie klíč tabulky \texttt{account} obsahuje (\texttt{userid}), ale žádná vlastnost entity \texttt{Account} tento sloupec nemapuje, protože zdroj čte vlastnost \texttt{username} ze spojené tabulky (\texttt{SIGNON.USERNAME}). Entita proto klíč nedostane.
+\item \textbf{1 řádek:} JPetStore do EF~Core. Sloupce výsledku \texttt{supplierId} a \texttt{billAddress1} nemají typ, který by mapování uvádělo, a typ řádku pro nativní SQL (\texttt{SqlQuery}) je proto nedeklaruje.
+\item \textbf{1 řádek:} Keycloak do EF~Core. Dotaz s~kolekčním parametrem jde přes fallback a EF~Core kolekci v~nativním SQL naváže jako jedinou hodnotu (kap.~\ref{sec:limity}).
+\end{itemize}
+
+V~běhu z~5.~11. nad release 2.3.0 skončilo pod třetím stupněm sedm artefaktů: šest z~výňatku Cofoundry (tab.~\ref{tab:nepovedlo}) a jeden z~příkladu \texttt{marketplace-fluent} v~EclipseLinku, kde klíč, který je zároveň cizím klíčem, vyšel jen v~mapováních pro čtení (opraveno).
+
+Úplnost mapování javovských cílů je nižší (Hibernate 66~\%, EclipseLink 72~\%, MyBatis 80~\%, .NET cíle 99~\%). Způsobují ji fakta, která parser ze svého artefaktu nečte zpět: databázový typ, který JPA určuje z~javovského typu, a \texttt{<id>} MyBatisu. Je to uvedená mez metriky, ne ztráta v~překladu. Dapper jmenovatele nemá, protože jeho deskriptor nevyjadřuje žádný mapovací fakt.
 
 \subsubsection*{Správnost nad katalogy}
 
@@ -1966,7 +2013,7 @@ Tab.~\ref{tab:meze} uvádí běhy, které ověřují shodu řádků nad dotazy, 
 \midrule
 validátor LDBC: 138~747 řádků validační sady & každé čtení ve shodě s~očekávanými řádky ve všech šesti frameworcích. Oba běhy také odmítly pět mutací dotazu IC~2 v~každém frameworku: v~negativní kontrole musí pozměněný artefakt skončit rozdílem \\
 FIBEN: 237 dotazů & v~obou sadách každá buňka ve shodě se zdrojem i~s~validátorem. Přes fallback jde 61 dotazů do EF~Core, 23 do NHibernate, 41 do EclipseLinku a 14 do Hibernate \\
-SEDE: 1~201 z~1~714 dotazů přeložených ve znění autora & shoda se zdrojem jen nad buňkami, v~nichž proběhl zdroj i~cíl (tab.~\ref{tab:sede}). V~.NET sadě byl zdrojem překlad nástroje do Dapperu, ne text katalogu, a referenční validátor neexistuje (kap.~\ref{sec:nepovedlo}). Běh našel tři systematické vady javovských cílů, opravené rozh.~210--212 a 217 \\
+SEDE: 1~201 z~1~714 dotazů přeložených ve znění autora & shoda se zdrojem jen nad buňkami, v~nichž proběhl zdroj i~cíl (tab.~\ref{tab:sede}). V~.NET sadě byl zdrojem překlad nástroje do Dapperu, ne text katalogu, a referenční validátor neexistuje. Běh našel tři systematické vady javovských cílů, opravené po běhu (obojí kap.~\ref{sec:nepovedlo}) \\
 F4: metadata testovací databáze & 462 ze 462 sledovaných údajů obou schémat testovací databáze přečteno správně (\texttt{CatalogMetadataShareTest}, mez je 95~\%) \\
 \bottomrule
 \end{tabularx}%
@@ -1990,7 +2037,7 @@ z~nich ve shodě se zdrojem & 286 & 1~013 & 813 & 746 & 800 \\
 
 \subsubsection*{Případové studie (T1)}
 
-\textbf{Původ a výběr.} Případových studií je šest. Jsou to výňatky pěti open-source projektů pod licencí MIT nebo Apache~2.0 (tab.~\ref{tab:studie-puvod}). Výběr určila čtyři kritéria rozh.~184: čísla požadavku T1 (nejméně 15 entit, vztahy, složený klíč a nejméně 20 čtecích dotazů), permisivní licence, zveřejněné schéma pro SQL Server nebo převoditelné do T-SQL a dotazy ve tvaru, který nástroj čte. Čísla T1 splňují Keycloak a Cofoundry, po jedné aplikaci na každé straně hranice ekosystémů. Ostatní čtyři studie čísla nesplňují a doplňují pokrytí zdrojových frameworků. Studie se zdrojem NHibernate chybí.
+\textbf{Původ a výběr.} Případových studií je šest. Jsou to výňatky pěti open-source projektů pod licencí MIT nebo Apache~2.0 (tab.~\ref{tab:studie-puvod}). Výběr určila čtyři kritéria: čísla požadavku T1 (nejméně 15 entit, vztahy, složený klíč a nejméně 20 čtecích dotazů), permisivní licence, zveřejněné schéma pro SQL Server nebo převoditelné do T-SQL a dotazy ve tvaru, který nástroj čte. Čísla T1 splňují Keycloak a Cofoundry, po jedné aplikaci na každé straně hranice ekosystémů. Ostatní čtyři studie čísla nesplňují a doplňují pokrytí zdrojových frameworků. Studie se zdrojem NHibernate chybí.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -2028,7 +2075,7 @@ Chinook (EF~Core) & 3 & 4 & 4 & 4 & 4 & 3 \\
 JPetStore (MyBatis) & 3 & odmítnuto & odmítnuto & odmítnuto & odmítnuto & 3 \\
 \bottomrule
 \end{tabular}
-\caption{Případové studie: dosažený stupeň projektu v~každém cíli (26.~11.~2026). 1 přečteno, 2 zkompilováno, 3 přijato frameworkem, 4 běží nad prázdnými tabulkami.}
+\caption{Případové studie: dosažený stupeň projektu v~každém cíli (26.~11.~2026). 1 přečteno, 2 zkompilováno, 3 přijato frameworkem, 4 běží nad prázdnými tabulkami. \emph{Odmítnuto}: nejméně jedna jednotka projektu má záznam \emph{Failure}.}
 \label{tab:studie}
 \end{table}
 
@@ -2053,7 +2100,7 @@ S3: projekt o~100 entitách a 100 dotazech & 0,2~s na stroji s~Intel Core i9-990
 
 \subsection{Srovnání s~jazykovými modely}\label{sec:llm}
 
-Protokol srovnání (rozh.~175, 189, 202--205, 207) staví na témže výpisu vstupů a na týchž stupních ověření jako experimentální běh. Model je \emph{producent cizího artefaktu} (rozh.~172): jeho odpověď se importuje jako adresář souborů a ověří se stejně jako artefakt nástroje. Kroky uvádí tab.~\ref{tab:protokol}, příkazy výpis~\ref{lst:llm-min}. Protokol byl proveden ve čtyřech zaznamenaných bězích (tab.~\ref{tab:llm-behy}), každá buňka ve třech pokusech. Srovnání je pilotní a jeho výsledky platí jen pro uvedené modely, buňky a varianty.
+Protokol srovnání staví na témže výpisu vstupů a na týchž stupních ověření jako experimentální běh. Model je \emph{producent cizího artefaktu}: jeho odpověď se importuje jako adresář souborů a ověří se stejně jako artefakt nástroje. Kroky uvádí tab.~\ref{tab:protokol}, příkazy výpis~\ref{lst:llm-min}. Protokol byl proveden ve čtyřech zaznamenaných bězích (tab.~\ref{tab:llm-behy}), každá buňka ve třech pokusech. Srovnání je pilotní a jeho výsledky platí jen pro uvedené modely, buňky a varianty.
 
 {\footnotesize
 \begin{longtable}{P{0.11} P{0.89}}
@@ -2072,8 +2119,8 @@ Protokol srovnání (rozh.~175, 189, 202--205, 207) staví na témže výpisu vs
 \endlastfoot
 1.~Buňky & \texttt{cells.tsv}: vstup, zdroj, cíl a varianta \texttt{zero-shot}, \texttt{few-shot} (tři ručně přeložené příklady) nebo \texttt{schema} (s~DDL katalogu). Ve výchozím nastavení tři pokusy na buňku \\
 2.~Prompty & \texttt{prompt.md} na pokus. Ukládá modelu pravidla: bez webu, bez nástrojů, odpověď jako celé soubory a závěrečná zpráva \\
-3.~Pokusy & \texttt{reply.md} jedním ze čtyř kanálů: \texttt{console} nebo \texttt{chat} (obsluha ručně ve webovém rozhraní, nová konverzace na pokus), \texttt{api} (endpoint kompatibilní s~OpenAI) nebo \texttt{code} (\texttt{claude -p} bez nástrojů, každý požadavek zachytí proxy, rozh.~205) \\
-4.~Import & adresář artefaktu z~každé odpovědi. Odpověď bez artefaktu je výsledek modelu na stupni~0. U~variant mimo \texttt{zero-shot} a \texttt{schema} import opraví boilerplate (chybějící \texttt{import} nebo \texttt{using}, třída okolo metody) a zapíše to (rozh.~204, 207) \\
+3.~Pokusy & \texttt{reply.md} jedním ze čtyř kanálů: \texttt{console} nebo \texttt{chat} (obsluha ručně ve webovém rozhraní, nová konverzace na pokus), \texttt{api} (endpoint kompatibilní s~OpenAI) nebo \texttt{code} (\texttt{claude -p} bez nástrojů, každý požadavek zachytí proxy) \\
+4.~Import & adresář artefaktu z~každé odpovědi. Odpověď bez artefaktu je výsledek modelu na stupni~0. U~variant mimo \texttt{zero-shot} a \texttt{schema} import opraví boilerplate (chybějící \texttt{import} nebo \texttt{using}, třída okolo metody) a zapíše to \\
 5.~Nástroj & experimentální běh nad týmiž vstupy \\
 6.~Validace & \texttt{foreign-run.sh}: proces na artefakt s~mezí času, tytéž stupně ověření \\
 7.~Souhrn & oddíl \emph{Foreign artifacts beside the tool over the same cells} v~\texttt{summary.md}: podíl nástroje, podíl po pokusech a best-of-n \\
@@ -2099,9 +2146,9 @@ Protokol srovnání (rozh.~175, 189, 202--205, 207) staví na témže výpisu vs
 
 \textbf{Co model dostal.} Ve variantě \texttt{zero-shot} zadání úlohy, cílový framework a jeho připnutou verzi, tvar odpovědi a tytéž vstupní soubory jako nástroj. Varianta \texttt{few-shot} přidává tři ručně přeložené příklady v~témž směru a import u~ní doplní chybějící \texttt{import} nebo \texttt{using}. Model nedostal schéma databáze, které nástroj čte z~katalogu, dokumentaci frameworku ani nástroje. Variantu \texttt{schema} žádný běh nepoužil.
 
-\textbf{Možná zkreslení.} Ve prospěch nástroje působí dvě okolnosti. Sada \emph{záludná} obsahuje vstupy, pro které byl nástroj opraven. Validátor v~těchto bězích znal prostředí artefaktu (schéma tabulek, reference projektu, jméno assembly) lépe, než je popisoval prompt. Pro další běhy je protokol o~tyto údaje doplněn (rozh.~207). Ve prospěch modelu působí, že v~běhu z~1.~11. obsahoval prompt komentář se jmény tabulek, která nástroj bere z~katalogu. U~modelů Fable 5.1 a Opus 5.5 jsou trénovací data z~června 2026, u~modelu Qwen3.5-9B ji výrobce neuvádí. Srovnání hodnotí správnost, ale nehodnotí efektivitu běhu přeloženého kódu jako benchmark TRACE~\cite{trace}.
+\textbf{Možná zkreslení.} Ve prospěch nástroje působí dvě okolnosti. Sada \emph{záludná} obsahuje vstupy, pro které byl nástroj opraven. Validátor v~těchto bězích znal prostředí artefaktu (schéma tabulek, reference projektu, jméno assembly) lépe, než je popisoval prompt. Pro další běhy je protokol o~tyto údaje doplněn. Ve prospěch modelu působí, že v~běhu z~1.~11. obsahoval prompt komentář se jmény tabulek, která nástroj bere z~katalogu. Trénovací data modelů Fable 5.1 a Opus 5.5 končí v~červnu 2026, u~modelu Qwen3.5-9B jejich konec výrobce neuvádí. Srovnání hodnotí správnost, ale nehodnotí efektivitu běhu přeloženého kódu jako benchmark TRACE~\cite{trace}.
 
-\textbf{Pilotní model} je Qwen3.5-9B~\cite{qwen} v~kvantizaci Q4\_K\_M v~serveru llama.cpp~\cite{llamacpp}. Větší modely téže řady se do 12~GB virtuálního stroje nevejdou (rozh.~202). Nasazení uvádí výpis~\ref{lst:llm-server}. Není to silný model ve smyslu požadavku T4: je dolní mezí a ověřením kanálu \texttt{api}. Na čtyřech jádrech trval pokus 5 až 62 minut s~mediánem 16 minut. Běh z~5.~11. volá týmž kanálem \texttt{api} model Claude Fable 5.1 na endpointu výrobce. Jeho soubor \texttt{api.json} se od nastavení pilotního modelu liší adresou, jménem modelu, limitem tokenů, cenami a klíčem. Endpoint výrobce teplotu nepřijímá a seed ignoruje, takže tři pokusy na buňku nejsou bajtově shodné (rozh.~203).
+\textbf{Pilotní model} je Qwen3.5-9B~\cite{qwen} v~kvantizaci Q4\_K\_M v~serveru llama.cpp~\cite{llamacpp}. Větší modely téže řady se do 12~GB virtuálního stroje nevejdou. Nasazení uvádí výpis~\ref{lst:llm-server}. Není to silný model ve smyslu požadavku T4: je dolní mezí a ověřením kanálu \texttt{api}. Na čtyřech jádrech trval pokus 5 až 62 minut s~mediánem 16 minut. Běh z~5.~11. volá týmž kanálem \texttt{api} model Claude Fable 5.1 na endpointu výrobce. Jeho soubor \texttt{api.json} se od nastavení pilotního modelu liší adresou, jménem modelu, limitem tokenů, cenami a klíčem. Endpoint výrobce teplotu nepřijímá a seed ignoruje, takže tři pokusy na buňku nejsou bajtově shodné.
 
 \textbf{Metriky.} Tab.~\ref{tab:llm-vysledky} uvádí počty pokusů, ne buněk: každá buňka má tři pokusy. \emph{přečteno}, \emph{zkompilováno} a \emph{přijato} mají jmenovatel všechny pokusy. \emph{shoda} má jmenovatel pokusy buněk s~referenčním výsledkem: 11 buněk ze 13 a 27 ze 43. \emph{best-of-n} počítá buňky, v~nichž se s~referenčním výsledkem shodl alespoň jeden ze tří pokusů. Je to horní odhad pro uživatele, který pokus opakuje a výsledek ověří, ne podíl úloh vyřešených jedním pokusem.
 
@@ -2129,8 +2176,8 @@ Nástroj dosáhl nad týmiž buňkami nejvyššího stupně, který buňka umož
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{Qwen3.5-9B na 13 buňkách dodržel formát odpovědi, ne boilerplate.} Všech 39 odpovědí obsahuje bloky šablony, žádný artefakt není přijatý. Ruční oprava mimo záznam dovedla 8 ze 13 buněk na nejvyšší stupeň (tři jen opravou boilerplate, pět až po opravách podle hlášení frameworku nebo databáze), 5 zůstalo na chybách obsahu. Záznam tedy měří dodržení předepsaného tvaru, ne obsah odpovědi. Dvanáct z~39 pokusů (4 buňky) skončilo na limitu 8~192 tokenů: soubory jsou úplné, závěrečná zpráva opakuje jednu větu až do limitu.
-\item \textbf{Fable 5.1 na 13 buňkách: neúspěchy mají příčinu v~promptu.} Každý ze 156 artefaktů obou kanálů prošel čtením i~kompilací. Jedinou příčinou neúspěchu je jméno assembly v~mapování NHibernate. Prompt ho neuváděl, validátor ho dodával sám (rozh.~028) a mapování s~jiným jménem odmítl. Je to selhání promptu, ne překladu. Od rozh.~207 validátor jméno dosazuje a přepis zaznamená. Vzorek neobsahuje buňku, v~níž by tento model chyboval v~obsahu překladu.
-\item \textbf{Opus 5.5 na 43 buňkách: neúspěchy mají dvě skupiny příčin.} Selhání protokolu: žádný pokus žádné ze sedmi buněk s~případovou studií nedošel ke čtvrtému stupni. V~pěti z~nich prompt neobsahoval schéma projektu (25 pokusů s~chybou \emph{Invalid object name}), další pokusy skončily na vzorových hodnotách parametrů, které validátor nemá. Dvanáct pokusů se nezkompilovalo kvůli referencím validátoru. Schéma a reference jsou do protokolu doplněny (rozh.~207). Selhání překladu: \texttt{CASE} v~\texttt{ELSE} do EclipseLinku (všech šest pokusů), cesta, kterou entity neobsahují (dotaz FIBEN \texttt{q32} do Hibernate, šest pokusů), a dotaz v~souboru \texttt{.sql} s~parametrem HQL (\texttt{order-repository} do NHibernate, šest pokusů).
+\item \textbf{Fable 5.1 na 13 buňkách: neúspěchy mají příčinu v~promptu.} Každý ze 156 artefaktů obou kanálů prošel čtením i~kompilací. Jedinou příčinou neúspěchu je jméno assembly v~mapování NHibernate. Prompt ho neuváděl, validátor ho dodával sám a mapování s~jiným jménem odmítl. Je to selhání promptu, ne překladu. Upravený protokol jméno v~mapování dosazuje a přepis zaznamená. Vzorek neobsahuje buňku, v~níž by tento model chyboval v~obsahu překladu.
+\item \textbf{Opus 5.5 na 43 buňkách: neúspěchy mají dvě skupiny příčin.} Selhání protokolu: žádný pokus žádné ze sedmi buněk s~případovou studií nedošel ke čtvrtému stupni. V~pěti z~nich prompt neobsahoval schéma projektu (25 pokusů s~chybou \emph{Invalid object name}), další pokusy skončily na vzorových hodnotách parametrů, které validátor nemá. Dvanáct pokusů se nezkompilovalo kvůli referencím validátoru. Schéma a reference jsou do protokolu doplněny. Selhání překladu: \texttt{CASE} v~\texttt{ELSE} do EclipseLinku (všech šest pokusů), cesta, kterou entity neobsahují (dotaz FIBEN \texttt{q32} do Hibernate, šest pokusů), a dotaz v~souboru \texttt{.sql} s~parametrem HQL (\texttt{order-repository} do NHibernate, šest pokusů).
 \item \textbf{Cena.} 258 pokusů modelu Opus 5.5 stojí podle ceníku 111,53~USD a pokus nad Cofoundry trvá 10--12 minut. Nástroj přeloží projekt o~100 entitách a 100 dotazech za méně než sekundu (tab.~\ref{tab:vykon}).
 \end{itemize}
 
@@ -2275,26 +2322,32 @@ Projekt splnil, co specifikace označila za hlavní část rozšíření: spole�
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{Cross-language použitelnost přístupu.} Táž mezireprezentace a tytéž překladové kroky dávají artefakty, které javovské frameworky přijmou a které vracejí tytéž řádky jako zdroj. V~experimentálním běhu to platí pro každý překlad s~referenčním výsledkem: pro kategorie matice a pro 237 dotazů benchmarku FIBEN, jehož dotazy projekt nepsal (tab.~\ref{tab:t2t3}). Každé čtení validační sady LDBC se ve všech šesti frameworcích shoduje s~jejími očekávanými řádky. Validační sada LDBC je jediný validátor nezávislý na projektu.
-\item \textbf{Deterministická baseline a společné metriky.} Artefakt nástroje i~jazykového modelu prochází týmiž stupni ověření. Ve čtyřech zaznamenaných bězích měly neúspěšné pokusy modelů Fable 5.1 a Opus 5.5 dvě skupiny příčin. První je kontext, který prompt neobsahoval: schéma projektu a jméno assembly. Do protokolu byl doplněn (rozh.~207) a jeho vliv změří až další běh. Druhá jsou chyby obsahu překladu, mezi nimi chování připnuté verze frameworku, které má nástroj ověřené testy. Srovnání je pilotní: tři modely, vzorky 13 a 43 buněk vybrané řešitelem, tři pokusy na buňku a varianty \texttt{zero-shot} a \texttt{few-shot} bez schématu databáze. Na jiné modely, vstupy a varianty protokolu se výsledky nezobecňují. Schopnost modelu překládat od úplnosti promptu oddělí až běh s~variantou \texttt{schema}.
+\item \textbf{Deterministická baseline a společné metriky.} Artefakt nástroje i~jazykového modelu prochází týmiž stupni ověření. Ve čtyřech zaznamenaných bězích měly neúspěšné pokusy modelů Fable 5.1 a Opus 5.5 dvě skupiny příčin. První je kontext, který prompt neobsahoval: schéma projektu a jméno assembly. Do protokolu byl doplněn a jeho vliv změří až další běh. Druhá jsou chyby obsahu překladu, mezi nimi chování připnuté verze frameworku, které má nástroj ověřené testy. Srovnání je pilotní: tři modely, vzorky 13 a 43 buněk vybrané řešitelem, tři pokusy na buňku a varianty \texttt{zero-shot} a \texttt{few-shot} bez schématu databáze. Na jiné modely, vstupy a varianty protokolu se výsledky nezobecňují. Schopnost modelu překládat od úplnosti promptu oddělí až běh s~variantou \texttt{schema}.
 \end{itemize}
 
 Navazující práci uvádí tab.~\ref{tab:dalsi}.
 
 \begin{table}[H]
 \centering\footnotesize
-\begin{tabularx}{\textwidth}{L{2.2cm} Y}
+\begin{tabularx}{\textwidth}{L{2cm} Y}
 \toprule
 \textbf{Oblast} & \textbf{Na čem lze pokračovat} \\
 \midrule
-experimenty & plné experimenty T4--T6 v~navazující diplomové práci (varianta \texttt{schema}, RAG, opravný cyklus, agentní varianta, ablace), běh SEDE s~validátorem (rozh.~209) \\
-Advisor & měření všech šesti frameworků (rozh.~146, 147), srovnání s~heuristikou (T7), izolace spouštění cizího kódu (S4) \\
+experimenty & plné experimenty T4--T6 v~navazující diplomové práci (varianta \texttt{schema}, RAG, opravný cyklus, agentní varianta, ablace), běh SEDE s~validátorem \\
+Advisor & měření všech šesti frameworků podle hotového návrhu (javovská větev ve vlastním kontejneru s~JVM, buňka měření v~novém procesu), srovnání s~heuristikou (T7), izolace spouštění cizího kódu (S4) \\
 \bottomrule
 \end{tabularx}%
 \caption{Navazující práce. Úplný seznam je v~\texttt{docs/open-items.md}.}
 \label{tab:dalsi}
 \end{table}
 
-Projekt mi přinesl zkušenosti z~několika oblastí. Největší přínos má softwarověinženýrská stránka vývoje: vedoucí se v~roli stakeholdera pravidelně dotazoval na stav a během vývoje jsem si vytvořil postup, kterým jsem úkoly zadával nástroji Claude Code a jeho výstupy kontroloval testy a revizí kódu. Díky tomu jsem se mohl více soustředit na rozhodování o~implementačních detailech, a tím poznat detaily ORM frameworků. Nesporně k~tomu přispěla i~nepřetržitá podpora vedoucího, který mě držel na správné cestě a ve správném tempu, za což mu tímto děkuji.
+Projekt mi přinesl zkušenosti z~několika oblastí. Velký přínos měla softwarověinženýrská stránka vývoje: vedoucímu jako stakeholderovi jsem pravidelně předkládal stav projektu a během vývoje jsem si vytvořil postup, kterým jsem dokázal udržet koherenci návrhových rozhodnutí, implementace a dokumentace. Díky tomu jsem mohl některé dílčí úkoly zadávat nástroji Claude Code a jeho výstupy okamžitě systematicky kontrolovat (kap.~\ref{sec:ai}). I~v~rámci projektu jsem postup práce musel s~rostoucím objemem kódu mírně škálovat a revidovat dřívější rozhodnutí, což je cenná zkušenost pro velké projekty.
+
+Dalším stěžejním přínosem pro mě bylo důkladné prozkoumání používaných ORM frameworků, jejichž chování jsem často musel precizně měřit, abych na základě toho mohl navrhnout správnou implementaci. Zároveň jsem nabyl zkušenosti se zafixováním měřicího prostředí a se standardizováním měření doby výpočtu různých částí, které do celého procesu od kódu přes aplikaci ORM po práci s~databází vstupují.
+
+\subsection*{Poděkování}
+
+Děkuji vedoucímu projektu Ing.~Pavlu Koupilovi, Ph.D., za pravidelné konzultace a odborné vedení.
 
 \begin{thebibliography}{99}
 \addcontentsline{toc}{section}{\refname}
