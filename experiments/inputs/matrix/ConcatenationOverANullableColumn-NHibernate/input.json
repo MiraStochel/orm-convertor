@@ -1,0 +1,28 @@
+{
+  "id": "ConcatenationOverANullableColumn-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "ConcatenationOverANullableColumn" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [ConcatenationOverANullableColumn]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; ConcatenationOverANullableColumn/nhibernate/FindConcatenationOverANullableColumn.hql; ConcatenationOverANullableColumn/dapper/FindConcatenationOverANullableColumn.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [ConcatenationOverANullableColumn]; results/ConcatenationOverANullableColumn.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-16"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindConcatenationOverANullableColumn.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindConcatenationOverANullableColumn",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CustomerId", "Label" ],
+      "returns": "projection",
+      "reference": "reference/FindConcatenationOverANullableColumn.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

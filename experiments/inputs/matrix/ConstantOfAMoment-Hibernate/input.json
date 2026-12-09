@@ -1,0 +1,33 @@
+{
+  "id": "ConstantOfAMoment-Hibernate",
+  "population": "matrix",
+  "source": "Hibernate",
+  "stratum": { "kind": "query category", "category": "ConstantOfAMoment" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [ConstantOfAMoment]; entities/jpa/ShopCustomer.java; entities/jpa/ShopOrder.java; entities/jpa/ShopOrderLine.java; entities/jpa/ShopOrderLineAllocation.java; entities/jpa/ShopProduct.java; entities/jpa/ShopDepartment.java; entities/jpa/ShopProductLink.java; ConstantOfAMoment/hibernate/FindConstantOfAMoment.jpql; ConstantOfAMoment/dapper/FindConstantOfAMoment.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [ConstantOfAMoment]; results/ConstantOfAMoment.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "FindConstantOfAMoment.jpql", "lang": "jpql" }
+  ],
+  "items": [
+    {
+      "name": "FindConstantOfAMoment",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "CustomerId", "PlacedAt", "IsCancelled" ],
+      "returns": "entity",
+      "reference": "reference/FindConstantOfAMoment.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

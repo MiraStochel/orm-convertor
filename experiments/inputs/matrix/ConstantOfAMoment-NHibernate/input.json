@@ -1,0 +1,28 @@
+{
+  "id": "ConstantOfAMoment-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "ConstantOfAMoment" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [ConstantOfAMoment]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; ConstantOfAMoment/nhibernate/FindConstantOfAMoment.hql; ConstantOfAMoment/dapper/FindConstantOfAMoment.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [ConstantOfAMoment]; results/ConstantOfAMoment.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindConstantOfAMoment.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindConstantOfAMoment",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "CustomerId", "PlacedAt", "IsCancelled" ],
+      "returns": "entity",
+      "reference": "reference/FindConstantOfAMoment.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "Ordering-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "Ordering" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [Ordering]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; Ordering/nhibernate/FindOrdering.hql; Ordering/dapper/FindOrdering.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [Ordering]; results/Ordering.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindOrdering.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindOrdering",
+      "args": {},
+      "ordered": true,
+      "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
+      "returns": "entity",
+      "reference": "reference/FindOrdering.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

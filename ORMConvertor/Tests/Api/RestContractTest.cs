@@ -43,7 +43,8 @@ public class RestContractTest(ApiTestHost host)
     /// The units the interface asks for reach the client unchanged. Both halves matter: the
     /// ids and content types are what the frontend keys its input boxes by, and the framework
     /// is named by <see cref="ORMEnum"/>, which decides which side of the conversion the boxes
-    /// belong to.
+    /// belong to. The framework arrives by number and, for the reader of the response, by the
+    /// name of that number, directly after it.
     /// </summary>
     [Fact]
     public async Task RequiredContentCarriesTheUnitsTheServerDeclares()
@@ -56,6 +57,8 @@ public class RestContractTest(ApiTestHost host)
         foreach (var (definition, element) in expected.Zip(wire.RootElement.EnumerateArray()))
         {
             Assert.Equal((int)definition.OrmType, element.GetProperty("ormType").GetInt32());
+            Assert.Equal(definition.OrmType.ToString(), element.GetProperty("ormName").GetString());
+            Assert.Equal(["ormType", "ormName", "required"], element.EnumerateObject().Select(property => property.Name));
 
             var units = element.GetProperty("required").EnumerateArray().ToList();
             Assert.Equal(definition.Required.Count, units.Count);
@@ -66,6 +69,26 @@ public class RestContractTest(ApiTestHost host)
                 Assert.Equal((int)unit.ContentType, serialized.GetProperty("contentType").GetInt32());
                 Assert.Equal(unit.Description, serialized.GetProperty("description").GetString());
             }
+        }
+    }
+
+    /// <summary>
+    /// The Advisor's list names its frameworks the same way, and carries its two lists.
+    /// </summary>
+    [Fact]
+    public async Task AdvisorRequiredContentNamesTheFrameworkBesideItsNumber()
+    {
+        using var wire = await ReadAsync("/required-content-advisor");
+
+        var expected = RequiredContent.GetRequiredContentAdvisor;
+        Assert.Equal(expected.Count, wire.RootElement.GetArrayLength());
+
+        foreach (var (definition, element) in expected.Zip(wire.RootElement.EnumerateArray()))
+        {
+            Assert.Equal((int)definition.OrmType, element.GetProperty("ormType").GetInt32());
+            Assert.Equal(definition.OrmType.ToString(), element.GetProperty("ormName").GetString());
+            Assert.Equal(definition.Required.Select(unit => unit.Id), element.GetProperty("required").EnumerateArray().Select(unit => unit.GetProperty("id").GetInt32()));
+            Assert.Equal(definition.Queries.Select(unit => unit.Id), element.GetProperty("queries").EnumerateArray().Select(unit => unit.GetProperty("id").GetInt32()));
         }
     }
 

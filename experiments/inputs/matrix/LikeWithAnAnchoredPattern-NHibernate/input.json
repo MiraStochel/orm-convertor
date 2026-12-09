@@ -1,0 +1,28 @@
+{
+  "id": "LikeWithAnAnchoredPattern-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "LikeWithAnAnchoredPattern" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [LikeWithAnAnchoredPattern]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; LikeWithAnAnchoredPattern/nhibernate/FindLikeWithAnAnchoredPattern.hql; LikeWithAnAnchoredPattern/dapper/FindLikeWithAnAnchoredPattern.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [LikeWithAnAnchoredPattern]; results/LikeWithAnAnchoredPattern.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindLikeWithAnAnchoredPattern.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindLikeWithAnAnchoredPattern",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "ProductName", "Sku", "UnitPrice", "IsDiscontinued" ],
+      "returns": "entity",
+      "reference": "reference/FindLikeWithAnAnchoredPattern.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "IntermediateResultReadTwice-EFCore",
+  "population": "matrix",
+  "source": "EFCore",
+  "stratum": { "kind": "query category", "category": "IntermediateResultReadTwice" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [IntermediateResultReadTwice]; entities/efcore/Shop.cs; IntermediateResultReadTwice/efcore/FindIntermediateResultReadTwice.query.cs; IntermediateResultReadTwice/dapper/FindIntermediateResultReadTwice.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [IntermediateResultReadTwice]; results/IntermediateResultReadTwice.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindIntermediateResultReadTwice.query.cs", "lang": "csharp" }
+  ],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "Lines" ],
+      "returns": "projection",
+      "reference": "reference/FindIntermediateResultReadTwice.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

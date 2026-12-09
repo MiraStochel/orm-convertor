@@ -1,0 +1,28 @@
+{
+  "id": "CaseInAProjection-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "CaseInAProjection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CaseInAProjection]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; CaseInAProjection/nhibernate/FindCaseInAProjection.hql; CaseInAProjection/dapper/FindCaseInAProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CaseInAProjection]; results/CaseInAProjection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-30"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindCaseInAProjection.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindCaseInAProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "LineNumber", "Volume" ],
+      "returns": "projection",
+      "reference": "reference/FindCaseInAProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

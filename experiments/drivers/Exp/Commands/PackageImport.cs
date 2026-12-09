@@ -1,0 +1,311 @@
+using System.IO.Compression;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+
+namespace Experiments.Drivers;
+
+/// <summary>
+/// `exp package import`: takes what came back in a package into the run. Every prompt hash is
+/// checked, each reply becomes `attempts/&lt;attempt&gt;/reply.md`, the operator's columns are merged
+/// into the ledger, and the status of each attempt is set.
+/// </summary>
+internal static partial class PackageImport
+{
+    public static readonly Command Command = new(
+        "package import",
+        "package import <package folder or zip> <run folder> --site <name>",
+        ["site"],
+        [],
+        Run);
+
+    public const string UnverifiedContext = "unverified context";
+
+    [GeneratedRegex(@"\.refused-(\d+)\.md$")]
+    private static partial Regex OperatorRefused();
+
+    private static int Run(Arguments arguments, Context context)
+    {
+        arguments.NoMoreThan(2);
+        var source = arguments.PositionalAt(0, "the package folder or archive");
+        var run = new RunFolder(arguments.PositionalAt(1, "the run folder"));
+        var site = arguments.Required("site");
+        var layout = Layout.Find(context, run.Folder);
+
+        string? unpacked = null;
+        try
+        {
+            if (File.Exists(source))
+            {
+                unpacked = Path.Combine(Path.GetTempPath(), "exp-import-" + Guid.NewGuid().ToString("N"));
+                ZipFile.ExtractToDirectory(source, unpacked);
+                source = unpacked;
+            }
+            else if (!Directory.Exists(source))
+            {
+                throw new ExpException($"{source}: neither a folder nor an archive.");
+            }
+
+            return Import(PackageRoot(source), run, layout, site, context);
+        }
+        finally
+        {
+            if (unpacked is not null && Directory.Exists(unpacked))
+            {
+                Directory.Delete(unpacked, recursive: true);
+            }
+        }
+    }
+
+    /// <summary>The folder that holds `attempts.tsv`: the given one, or the one folder inside it.</summary>
+    private static string PackageRoot(string folder)
+    {
+        if (File.Exists(Path.Combine(folder, "attempts.tsv")))
+        {
+            return folder;
+        }
+
+        var inner = Directory.GetDirectories(folder).Where(candidate => File.Exists(Path.Combine(candidate, "attempts.tsv"))).ToList();
+        return inner.Count == 1 ? inner[0] : throw new ExpException($"{folder}: no attempts.tsv, so this is no package.");
+    }
+
+    private static int Import(string package, RunFolder run, Layout layout, string site, Context context)
+    {
+        var returned = Tsv.Read(Path.Combine(package, "attempts.tsv"));
+        var ledger = run.ReadLedger();
+        var forbidden = layout.Forbidden();
+        var packageFile = Path.Combine(package, "package.json");
+        var manifestOfPackage = File.Exists(packageFile) ? Text.ReadJsonObject(packageFile) : null;
+        var packageId = manifestOfPackage?["package"]?.ToString() ?? string.Empty;
+        var declared = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (manifestOfPackage?["prompts"] is JsonArray prompts)
+        {
+            foreach (var prompt in prompts.OfType<JsonObject>())
+            {
+                declared[prompt["file"]?.ToString() ?? string.Empty] = prompt["sha256"]?.ToString() ?? string.Empty;
+            }
+        }
+
+        if (packageId.Length > 0 && !File.Exists(Path.Combine(layout.Packages, packageId + ".json")))
+        {
+            context.Out.WriteLine($"package {packageId}: not recorded in packages/. It was built elsewhere or its record is missing.");
+        }
+
+        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        void Count(string what) => counts[what] = counts.GetValueOrDefault(what) + 1;
+        var problems = 0;
+
+        foreach (var row in returned.Rows)
+        {
+            var attempt = row["attempt"];
+            var target = ledger.Rows.FirstOrDefault(candidate => candidate["attempt"] == attempt);
+            if (target is null)
+            {
+                context.Out.WriteLine($"{attempt}: not in the ledger of the run. Not imported.");
+                problems++;
+                continue;
+            }
+
+            // An attempt that brought nothing back is not made yet, whatever its prompt.
+            var replyFile = Path.Combine(package, "replies", attempt + ".md");
+            var hasReply = File.Exists(replyFile);
+            var setAside = Directory.Exists(Path.Combine(package, "replies"))
+                && Directory.EnumerateFiles(Path.Combine(package, "replies"), attempt + ".refused-*.md").Any();
+            if (!hasReply && !setAside && row["status"] != Ledger.Failed)
+            {
+                Count("not made");
+                continue;
+            }
+
+            // The prompt of the attempt must be the prompt of the run, by every hash at hand.
+            var promptFile = Ledger.PromptFile(row["prompt"].Length > 0 ? row["prompt"] : target["prompt"]);
+            var expected = target["promptSha256"];
+            var returnedPrompt = Path.Combine(package, "prompts", promptFile);
+            var mismatch =
+                (row["promptSha256"].Length > 0 && row["promptSha256"] != expected) ? "the hash in the returned ledger"
+                : (declared.TryGetValue(promptFile, out var declaredHash) && declaredHash != expected) ? "the hash in package.json"
+                : (File.Exists(returnedPrompt) && Text.Sha256OfTextFile(returnedPrompt) != expected) ? "the returned prompt file"
+                : (File.Exists(run.Prompt(target["cell"])) && Text.Sha256OfTextFile(run.Prompt(target["cell"])) != expected) ? "the prompt file of the run"
+                : null;
+            if (mismatch is not null)
+            {
+                context.Out.WriteLine($"{attempt}: {mismatch} differs from the hash of the run. The reply is refused and not imported.");
+                problems++;
+                continue;
+            }
+
+            CopyOperatorRefusals(package, run, attempt, row["note"]);
+            if (!hasReply && row["status"] != Ledger.Failed)
+            {
+                Count("not made");
+                continue;
+            }
+
+            if (target["status"] is Ledger.Ok or Ledger.Truncated or Ledger.Failed)
+            {
+                Count("already imported");
+                continue;
+            }
+
+            var bytes = hasReply ? File.ReadAllBytes(replyFile) : [];
+            if (hasReply && target["status"] == Ledger.Refused && AlreadyRefused(run, attempt, bytes))
+            {
+                Count("already imported");
+                continue;
+            }
+
+            // A refused request that is made again stays in the sums: what its row recorded moves into the head of the note.
+            var earlier = target["status"] == Ledger.Refused ? Earlier.WithRefused(target) : null;
+            if (earlier is not null)
+            {
+                foreach (var column in Ledger.OperatorSide.Append("site"))
+                {
+                    target[column] = string.Empty;
+                }
+            }
+
+            foreach (var column in Ledger.OperatorSide.Where(returned.Has))
+            {
+                target[column] = Ledger.Numeric.Contains(column) && Text.Number(row[column]) is not null ? row[column].Trim().Replace(',', '.') : row[column];
+            }
+
+            if (earlier is not null)
+            {
+                target["note"] = target["note"].Length == 0 ? earlier.ToString() : $"{earlier}; {target["note"]}";
+            }
+
+            target["site"] = site;
+            if (target["channel"] == "web")
+            {
+                Note(target, UnverifiedContext);
+            }
+
+            if (!hasReply)
+            {
+                target["status"] = Ledger.Failed;
+                Count(Ledger.Failed);
+                continue;
+            }
+
+            var text = Text.Normalize(new System.Text.UTF8Encoding(false).GetString(bytes));
+            var reply = Reply.Parse(text);
+            var reasons = new List<string>();
+            foreach (var name in forbidden.Where(name => text.Contains(name, StringComparison.OrdinalIgnoreCase)))
+            {
+                reasons.Add($"The reply holds the forbidden name '{name}'.");
+            }
+
+            if (reply.ReportList("toolsUsed") is { Count: > 0 } tools)
+            {
+                reasons.Add("The report lists tools used: " + string.Join("; ", tools));
+            }
+
+            if (reply.ReportList("sourcesConsulted") is { Count: > 0 } sources)
+            {
+                reasons.Add("The report lists sources consulted: " + string.Join("; ", sources));
+            }
+
+            var folder = run.Attempt(attempt);
+            if (reasons.Count > 0)
+            {
+                var number = run.NextRefused(attempt);
+                Text.WriteBytes(Path.Combine(folder, $"refused-{number}.md"), bytes);
+                Text.Write(Path.Combine(folder, $"refused-{number}.txt"), string.Join("\n", reasons) + "\n");
+                File.Delete(run.Reply(attempt));
+                target["status"] = Ledger.Refused;
+                Count(Ledger.Refused);
+                continue;
+            }
+
+            Text.WriteBytes(run.Reply(attempt), bytes);
+            target["status"] = reply.EndsInsideFence || !reply.HasReportLine || reply.ReportText is null ? Ledger.Truncated : Ledger.Ok;
+            if (reply.ReportText is not null && reply.Report is null)
+            {
+                Note(target, "report unreadable");
+            }
+
+            if (reply.ReportList("contextUsed").Count > 0)
+            {
+                Note(target, "report lists context");
+            }
+
+            Count(target["status"]);
+        }
+
+        ledger.Write(run.LedgerFile);
+        RecordSite(run, package, site, packageId, context.Date);
+
+        context.Out.WriteLine($"{run.Name}, site {site}: " + (counts.Count == 0
+            ? "nothing imported"
+            : string.Join(", ", counts.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => $"{pair.Value} {pair.Key}")))
+            + (problems > 0 ? $", {problems} not imported" : string.Empty) + ".");
+        return problems > 0 ? 1 : 0;
+    }
+
+    private static void Note(Tsv.Row row, string note)
+    {
+        if (!row["note"].Contains(note, StringComparison.Ordinal))
+        {
+            row["note"] = row["note"].Length == 0 ? note : row["note"] + "; " + note;
+        }
+    }
+
+    /// <summary>The same bytes are already kept as a refused reply of the attempt.</summary>
+    private static bool AlreadyRefused(RunFolder run, string attempt, byte[] bytes) =>
+        Directory.Exists(run.Attempt(attempt))
+        && Directory.EnumerateFiles(run.Attempt(attempt), "refused-*.md").Any(file => File.ReadAllBytes(file).AsSpan().SequenceEqual(bytes));
+
+    /// <summary>Replies the operator set aside as `replies/&lt;attempt&gt;.refused-&lt;k&gt;.md` are kept beside the attempt.</summary>
+    private static void CopyOperatorRefusals(string package, RunFolder run, string attempt, string note)
+    {
+        var replies = Path.Combine(package, "replies");
+        if (!Directory.Exists(replies))
+        {
+            return;
+        }
+
+        foreach (var file in Directory.EnumerateFiles(replies, attempt + ".refused-*.md").Where(file => OperatorRefused().IsMatch(file)).Order(StringComparer.Ordinal))
+        {
+            var bytes = File.ReadAllBytes(file);
+            if (AlreadyRefused(run, attempt, bytes))
+            {
+                continue;
+            }
+
+            var number = run.NextRefused(attempt);
+            Text.WriteBytes(Path.Combine(run.Attempt(attempt), $"refused-{number}.md"), bytes);
+            Text.Write(Path.Combine(run.Attempt(attempt), $"refused-{number}.txt"),
+                "Set aside by the operator as an attempt that broke a rule." + (note.Length > 0 ? " Note of the row: " + note : string.Empty) + "\n");
+        }
+    }
+
+    /// <summary>The filled form of the package becomes an entry of `sites` in the manifest of the run.</summary>
+    private static void RecordSite(RunFolder run, string package, string site, string packageId, string date)
+    {
+        var manifest = run.ReadManifest();
+        if (manifest["sites"] is not JsonArray sites)
+        {
+            manifest["sites"] = sites = [];
+        }
+
+        var environmentFile = Path.Combine(package, "environment.json");
+        var entry = new JsonObject
+        {
+            ["site"] = site,
+            ["package"] = packageId.Length > 0 ? packageId : null,
+            ["imported"] = date,
+            ["environment"] = File.Exists(environmentFile) ? Text.ReadJsonObject(environmentFile) : null,
+        };
+
+        var known = sites.OfType<JsonObject>().FirstOrDefault(candidate => candidate["site"]?.ToString() == site && (candidate["package"]?.ToString() ?? string.Empty) == packageId);
+        if (known is not null)
+        {
+            sites[sites.IndexOf(known)] = entry;
+        }
+        else
+        {
+            sites.Add(entry);
+        }
+
+        run.WriteManifest(manifest);
+    }
+}

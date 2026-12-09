@@ -1,0 +1,23 @@
+{
+  "note": "How `exp judge` starts the judge of a target. Paths are relative to the folder of the experiments, which is also the working folder of the judge. A judge is called once per verdict with the arguments `<input folder> <attempt folder> --target <Framework> --out <verdict file> [--normalize] --work <folder>`. With `batch` it is called once with `--batch <file>`: a file with one judging per line, the same arguments separated by tabs. `requires` lists the files that must exist before the judge is started, and `hint` says what to do when one is missing.",
+  "judges": [
+    {
+      "name": "dotnet",
+      "targets": [ "Dapper", "EFCore", "NHibernate" ],
+      "command": "dotnet",
+      "arguments": [ "judge/dotnet/Judge/bin/Release/net10.0/Judge.dll" ],
+      "requires": [ "judge/dotnet/Judge/bin/Release/net10.0/Judge.dll" ],
+      "batch": false,
+      "hint": "Build it: dotnet build judge/dotnet/Judge/Judge.csproj --configuration Release"
+    },
+    {
+      "name": "java",
+      "targets": [ "Hibernate", "EclipseLink", "MyBatis" ],
+      "command": "bash",
+      "arguments": [ "judge/java/judge.sh" ],
+      "requires": [ "judge/java/judge.sh" ],
+      "batch": true,
+      "hint": "Correct judge/judges.json."
+    }
+  ]
+}

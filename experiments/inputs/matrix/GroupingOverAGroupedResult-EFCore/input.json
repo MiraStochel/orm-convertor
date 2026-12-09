@@ -1,0 +1,27 @@
+{
+  "id": "GroupingOverAGroupedResult-EFCore",
+  "population": "matrix",
+  "source": "EFCore",
+  "stratum": { "kind": "query category", "category": "GroupingOverAGroupedResult" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [GroupingOverAGroupedResult]; entities/efcore/Shop.cs; GroupingOverAGroupedResult/efcore/FindGroupingOverAGroupedResult.query.cs; GroupingOverAGroupedResult/dapper/FindGroupingOverAGroupedResult.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [GroupingOverAGroupedResult]; results/GroupingOverAGroupedResult.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindGroupingOverAGroupedResult.query.cs", "lang": "csharp" }
+  ],
+  "items": [
+    {
+      "name": "FindGroupingOverAGroupedResult",
+      "args": {},
+      "ordered": false,
+      "fields": [ "Lines", "Orders" ],
+      "returns": "projection",
+      "reference": "reference/FindGroupingOverAGroupedResult.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

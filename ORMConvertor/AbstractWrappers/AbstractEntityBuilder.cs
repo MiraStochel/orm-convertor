@@ -621,7 +621,7 @@ public abstract class AbstractEntityBuilder
 
     /// <summary>
     /// Record what the source said about a key part's strategy beyond the vocabulary value:
-    /// its own name for it and the generator parameters. Call after <see cref="AddPrimaryKey"/>.
+    /// its own name for it and the generator parameters. Call after <c>AddPrimaryKey</c>.
     /// Only an empty fact is filled - the name where none is recorded, parameters entry by
     /// entry - and a differing later claim is a conflict record with the first value kept
     /// (decisions 017 and 036). Details following a key claim that AddPrimaryKey discarded
@@ -3232,12 +3232,6 @@ public abstract class AbstractEntityBuilder
     /// </summary>
     public void Report(ConversionRecord record) => records.Add(record);
 
-    /// <summary>
-    /// Attributes every record from <paramref name="fromIndex"/> on to one input unit
-    /// (decision 066). Called by the orchestration around each entity parser's Parse call -
-    /// the only place that knows which unit a parser was fed; a record born during that
-    /// reading came from that unit. Parsers and builders never call this.
-    /// </summary>
     private readonly List<TranslationDefect> defects = [];
 
     /// <summary>
@@ -3246,6 +3240,12 @@ public abstract class AbstractEntityBuilder
     /// </summary>
     public IReadOnlyList<TranslationDefect> Defects => defects;
 
+    /// <summary>
+    /// Attributes every record from <paramref name="fromIndex"/> on to one input unit
+    /// (decision 066). Called by the orchestration around each entity parser's Parse call -
+    /// the only place that knows which unit a parser was fed; a record born during that
+    /// reading came from that unit. Parsers and builders never call this.
+    /// </summary>
     public void AttributeRecords(int fromIndex, string unit)
     {
         for (var i = fromIndex; i < records.Count; i++)

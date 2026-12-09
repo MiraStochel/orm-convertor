@@ -23,6 +23,7 @@ public sealed record ConversionFact
     /// </summary>
     public string? Property { get; init; }
 
+    /// <summary>Category of the mapping fact, as the number of its enum.</summary>
     public required MappingFactCategory Category { get; init; }
 
     /// <summary>
@@ -35,6 +36,7 @@ public sealed record ConversionFact
     /// </summary>
     public string? Value { get; init; }
 
+    /// <summary>Where the fact came from: an input unit, the catalog, or the build.</summary>
     public required FactOrigin Origin { get; init; }
 
     /// <summary>
@@ -43,6 +45,7 @@ public sealed record ConversionFact
     /// </summary>
     public string? Unit { get; init; }
 
+    /// <summary>What became of the fact in the target's artifacts.</summary>
     public required FactOutcome Outcome { get; init; }
 
     /// <summary>

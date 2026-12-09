@@ -1,0 +1,28 @@
+{
+  "id": "DistinctProjection-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "DistinctProjection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [DistinctProjection]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; DistinctProjection/nhibernate/FindDistinctProjection.hql; DistinctProjection/dapper/FindDistinctProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [DistinctProjection]; results/DistinctProjection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindDistinctProjection.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindDistinctProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId" ],
+      "returns": "projection",
+      "reference": "reference/FindDistinctProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

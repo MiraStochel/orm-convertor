@@ -427,7 +427,7 @@ public abstract partial class AbstractQueryBuilder
     }
 
     /// <summary>
-    /// The column shape of <see cref="Project(QueryOperand, string?)"/>: one projected
+    /// The column shape of <see cref="Project(QueryOperand, string?, bool)"/>: one projected
     /// column, optionally under an aggregate function, optionally over the distinct values
     /// of the column (decision 102) - the modifier is meaningful with a function only, and
     /// the gate refuses it over <c>*</c>.
@@ -3923,6 +3923,8 @@ public abstract partial class AbstractQueryBuilder
 
     private static bool IsText(ScalarType? scalar) => scalar is ScalarType.String or ScalarType.Char;
 
+    private static bool IsFractional(ScalarType? scalar) => scalar is ScalarType.Decimal or ScalarType.Double or ScalarType.Float;
+
     /// <summary>
     /// The one scalar a set of scalars unifies to by the rule of decision 074 for the
     /// values of an IN list: one scalar, or one numeric family - the exact one (integers
@@ -3931,8 +3933,6 @@ public abstract partial class AbstractQueryBuilder
     /// false where two typed scalars do not unify - Decimal with a floating-point number,
     /// a string with a number -, and the result is then null.
     /// </summary>
-    private static bool IsFractional(ScalarType? scalar) => scalar is ScalarType.Decimal or ScalarType.Double or ScalarType.Float;
-
     private static ScalarType? CommonScalar(IEnumerable<ScalarType?> scalars, out bool unified)
     {
         var typed = scalars.Where(s => s is not null).Select(s => s!.Value).Distinct().ToList();

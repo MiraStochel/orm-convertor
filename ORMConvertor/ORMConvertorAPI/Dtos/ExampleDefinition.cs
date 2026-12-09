@@ -11,6 +11,16 @@ namespace ORMConvertorAPI.Dtos;
 /// where a page lists the examples, without the direction, which the list states from the
 /// two frameworks. The prose around an example is the explanatory page's own.
 /// </summary>
+/// <param name="Key">The identifier of the example: the anchor of its section on the
+/// explanatory page.</param>
+/// <param name="Title">The name of the example where a page lists the examples, without the
+/// direction.</param>
+/// <param name="SourceOrm">The framework the units are written for, as the number of its
+/// enum - the <c>sourceOrm</c> of the request to <c>/convert</c>.</param>
+/// <param name="TargetOrm">The framework the example is converted into, as the number of its
+/// enum - the <c>targetOrm</c> of the request to <c>/convert</c>.</param>
+/// <param name="Units">The input units, each with the name of the file it stands for - the
+/// <c>sources</c> of the request to <c>/convert</c>.</param>
 public record ExampleDefinition(
     string Key,
     string Title,

@@ -1,0 +1,28 @@
+{
+  "id": "OuterJoinWithAFilterInOn-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "OuterJoinWithAFilterInOn" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [OuterJoinWithAFilterInOn]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; OuterJoinWithAFilterInOn/nhibernate/FindOuterJoinWithAFilterInOn.hql; OuterJoinWithAFilterInOn/dapper/FindOuterJoinWithAFilterInOn.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [OuterJoinWithAFilterInOn]; results/OuterJoinWithAFilterInOn.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindOuterJoinWithAFilterInOn.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindOuterJoinWithAFilterInOn",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductName", "Description" ],
+      "returns": "projection",
+      "reference": "reference/FindOuterJoinWithAFilterInOn.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

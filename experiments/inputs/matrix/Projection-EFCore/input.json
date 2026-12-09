@@ -1,0 +1,27 @@
+{
+  "id": "Projection-EFCore",
+  "population": "matrix",
+  "source": "EFCore",
+  "stratum": { "kind": "query category", "category": "Projection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [Projection]; entities/efcore/Shop.cs; Projection/efcore/FindProjection.query.cs; Projection/dapper/FindProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [Projection]; results/Projection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindProjection.query.cs", "lang": "csharp" }
+  ],
+  "items": [
+    {
+      "name": "FindProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "Text", "Qty" ],
+      "returns": "projection",
+      "reference": "reference/FindProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

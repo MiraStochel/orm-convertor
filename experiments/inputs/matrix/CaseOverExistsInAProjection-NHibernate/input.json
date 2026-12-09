@@ -1,0 +1,28 @@
+{
+  "id": "CaseOverExistsInAProjection-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "CaseOverExistsInAProjection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CaseOverExistsInAProjection]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; CaseOverExistsInAProjection/nhibernate/FindCaseOverExistsInAProjection.hql; CaseOverExistsInAProjection/dapper/FindCaseOverExistsInAProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CaseOverExistsInAProjection]; results/CaseOverExistsInAProjection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-11"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindCaseOverExistsInAProjection.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindCaseOverExistsInAProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "LineNumber", "IsAllocated" ],
+      "returns": "projection",
+      "reference": "reference/FindCaseOverExistsInAProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

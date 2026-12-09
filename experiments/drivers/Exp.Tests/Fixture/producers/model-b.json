@@ -1,0 +1,5 @@
+{
+  "key": "model-b", "kind": "model", "channel": "api", "protocol": "openai",
+  "url": "http://localhost:8080/v1", "model": "example-local", "version": "1", "temperature": 0, "maxTokens": 4096,
+  "apiKeyVariable": "EXAMPLE_API_KEY"
+}

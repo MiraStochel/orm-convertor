@@ -1,0 +1,59 @@
+{
+  "dialect": "Microsoft SQL Server 2022, and the SQL is its T-SQL",
+  "frameworks": {
+    "Dapper": {
+      "name": "Dapper",
+      "version": "2.1.79",
+      "ecosystem": "dotnet",
+      "language": "csharp",
+      "roles": [ "CSharpEntity", "CSharpQuery" ],
+      "firstParameter": "the open connection (`IDbConnection connection`)",
+      "projection": "The query returns a projection: each row is a `dynamic` row whose columns carry these names."
+    },
+    "EFCore": {
+      "name": "Entity Framework Core",
+      "version": "10.0.10",
+      "ecosystem": "dotnet",
+      "language": "csharp",
+      "roles": [ "CSharpEntity", "CSharpQuery", "SqlQuery" ],
+      "firstParameter": "the context (`DbContext ctx`)",
+      "projection": "The query returns a projection: each element is an object - an anonymous type or a class - whose members carry these names."
+    },
+    "NHibernate": {
+      "name": "NHibernate",
+      "version": "5.7.0",
+      "ecosystem": "dotnet",
+      "language": "csharp",
+      "roles": [ "CSharpEntity", "XML", "CSharpQuery", "HqlQuery", "CSharpLinqQuery", "SqlQuery" ],
+      "firstParameter": "the open session (`ISession session`)",
+      "projection": "The query returns a projection: in HQL the `select` clause lists these fields in this order and each row comes back as an array of them; in the LINQ form each element is an object whose members carry these names."
+    },
+    "Hibernate": {
+      "name": "Hibernate ORM",
+      "version": "7.4.5.Final",
+      "ecosystem": "java",
+      "language": "java",
+      "roles": [ "JavaEntity", "JavaQuery", "JpqlQuery", "SqlQuery" ],
+      "firstParameter": "the entity manager (`EntityManager em`)",
+      "projection": "The query returns a projection: the `select` clause lists these fields in this order and each row comes back as an `Object[]` of them."
+    },
+    "EclipseLink": {
+      "name": "EclipseLink",
+      "version": "5.0.0",
+      "ecosystem": "java",
+      "language": "java",
+      "roles": [ "JavaEntity", "JavaQuery", "JpqlQuery", "SqlQuery" ],
+      "firstParameter": "the entity manager (`EntityManager em`)",
+      "projection": "The query returns a projection: the `select` clause lists these fields in this order and each row comes back as an `Object[]` of them."
+    },
+    "MyBatis": {
+      "name": "MyBatis",
+      "version": "3.5.19",
+      "ecosystem": "java",
+      "language": "java",
+      "roles": [ "JavaEntity", "XML", "JavaQuery" ],
+      "firstParameter": null,
+      "projection": "The query returns a projection: each row is a map (`resultType=\"map\"`) whose keys are these column labels."
+    }
+  }
+}

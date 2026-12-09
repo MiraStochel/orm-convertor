@@ -1,0 +1,6 @@
+{
+  "judges": [
+    { "name": "dotnet", "targets": [ "Dapper", "EFCore", "NHibernate" ], "command": "dotnet", "arguments": [ "judge/dotnet/Judge.dll" ], "requires": [ "judge/dotnet/Judge.dll" ], "batch": false },
+    { "name": "java", "targets": [ "Hibernate", "EclipseLink", "MyBatis" ], "command": "bash", "arguments": [ "judge/java/judge.sh" ], "requires": [ "judge/java/judge.sh" ], "batch": true }
+  ]
+}

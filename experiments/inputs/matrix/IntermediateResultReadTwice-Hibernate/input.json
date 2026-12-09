@@ -1,0 +1,33 @@
+{
+  "id": "IntermediateResultReadTwice-Hibernate",
+  "population": "matrix",
+  "source": "Hibernate",
+  "stratum": { "kind": "query category", "category": "IntermediateResultReadTwice" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [IntermediateResultReadTwice]; entities/jpa/ShopCustomer.java; entities/jpa/ShopOrder.java; entities/jpa/ShopOrderLine.java; entities/jpa/ShopOrderLineAllocation.java; entities/jpa/ShopProduct.java; entities/jpa/ShopDepartment.java; entities/jpa/ShopProductLink.java; IntermediateResultReadTwice/hibernate/FindIntermediateResultReadTwice.jpql; IntermediateResultReadTwice/dapper/FindIntermediateResultReadTwice.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [IntermediateResultReadTwice]; results/IntermediateResultReadTwice.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "FindIntermediateResultReadTwice.jpql", "lang": "jpql" }
+  ],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "Lines" ],
+      "returns": "projection",
+      "reference": "reference/FindIntermediateResultReadTwice.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

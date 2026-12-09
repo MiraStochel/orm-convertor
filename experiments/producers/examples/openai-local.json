@@ -1,0 +1,21 @@
+{
+  "note": "Example, not a producer of a run. A server that runs open weights on the site's machine: no key, no price list, and the cost is machine time times the machine rate. The model, the output cap and the machine block are placeholders. The run manifest names the hardware, the hash of the weight file, the build of the server and its flags.",
+  "key": "openai-local",
+  "kind": "model",
+  "channel": "local",
+  "protocol": "openai",
+  "url": "http://127.0.0.1:8080/v1",
+  "model": "<model id>",
+  "version": "<hash of the weight file>",
+  "temperature": 0,
+  "maxTokens": 0,
+  "seed": 1,
+  "machine": {
+    "watts": 0,
+    "usdPerKwh": 0
+  },
+  "extra": {
+    "cache_prompt": false,
+    "timeoutSeconds": 7200
+  }
+}

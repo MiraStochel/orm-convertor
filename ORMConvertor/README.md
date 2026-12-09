@@ -581,7 +581,7 @@ curl http://localhost:5072/orm/openapi/v1.json -o ORMConvertorAPI/openapi.json
 
 | Method | Path | Purpose | Request → response |
 |---|---|---|---|
-| `GET` | `/required-content` | Languages each source reads | → `List<RequiredContentDefinition>` |
+| `GET` | `/required-content` | Languages each source reads, the framework by number (`ormType`) and by name (`ormName`) | → `List<RequiredContentDefinition>` |
 | `GET` | `/required-content-advisor` | The same for the Advisor | → `List<AdvisorRequiredContentDefinition>` |
 | `GET` | `/samples`, `/samples-advisor` | A sample per unit | → `Dictionary<int, string>` |
 | `GET` | `/examples` | Examples as whole inputs | → `List<ExampleDefinition>` |
@@ -594,6 +594,8 @@ curl http://localhost:5072/orm/openapi/v1.json -o ORMConvertorAPI/openapi.json
 | `POST` | `/advisor-test` | Bare ILP solver | `AdvisorSolveRequest` → `AdvisorSolveResponse` |
 
 A `POST` that cannot be acted on - an unknown framework, a missing `sources` or `files` list, a unit that is `null`, an archive entry that is not a relative path (decision 199) - answers `400` with RFC 9457 `ProblemDetails` whose `detail` names what to change. A defect of the tool met during a translation is not a `400`: it is a `Failure` record of the unit, entity or query it was met on, the response stays `200` with everything else that was translated, and the instance logs the exception at `Error` (decision 197). Types live in `ORMConvertorAPI/Dtos/`; `ConvertResponse` carries the S6 run record.
+
+Enums travel as numbers. The document lists the values of every enum with their names, and describes every operation, schema and property: the schemas from the XML documentation comments of their types, the operations in `ORMConvertorAPI/Endpoints.cs`, the rest in `ORMConvertorAPI/OpenApiDescription.cs`.
 
 # Frontend
 

@@ -1,0 +1,28 @@
+{
+  "id": "CorrelatedExistsWithAJoin-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "CorrelatedExistsWithAJoin" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CorrelatedExistsWithAJoin]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; CorrelatedExistsWithAJoin/nhibernate/FindCorrelatedExistsWithAJoin.hql; CorrelatedExistsWithAJoin/dapper/FindCorrelatedExistsWithAJoin.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CorrelatedExistsWithAJoin]; results/CorrelatedExistsWithAJoin.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-10"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindCorrelatedExistsWithAJoin.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindCorrelatedExistsWithAJoin",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
+      "returns": "entity",
+      "reference": "reference/FindCorrelatedExistsWithAJoin.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

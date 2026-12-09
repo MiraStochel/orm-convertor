@@ -1,0 +1,5 @@
+# Names that must not stand in a prompt and whose presence in a reply refuses the attempt.
+# One name per line, compared without regard to case. Lines that start with # are notes.
+ORMConvertor
+ORMorpher
+orm-convertor

@@ -1,0 +1,10 @@
+{
+  "category": "NativeSqlInCode",
+  "comment": "Dapper is no source of this category, so no unit of it is a T-SQL text of its own: its four sources hand the SQL over inside C# or Java code. The reference is that SQL, copied by hand from the cited line of the NHibernate source, with the named parameter :minPrice written as @minPrice. The import holds the copy against the cited line and stops when the two differ.",
+  "reference": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName FROM {{schema}}.ShopProducts AS p WHERE p.UnitPrice > @minPrice ORDER BY p.UnitPrice DESC, p.ProductId ASC",
+  "from": {
+    "file": "ORMConvertor/Tests/Database/QueryShapes/NativeSqlInCode/nhibernate/FindNativeSqlInCode.query.cs",
+    "line": 4,
+    "parameterPrefix": ":"
+  }
+}

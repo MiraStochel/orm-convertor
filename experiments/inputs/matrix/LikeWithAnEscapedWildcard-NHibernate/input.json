@@ -1,0 +1,28 @@
+{
+  "id": "LikeWithAnEscapedWildcard-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "LikeWithAnEscapedWildcard" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [LikeWithAnEscapedWildcard]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; LikeWithAnEscapedWildcard/nhibernate/FindLikeWithAnEscapedWildcard.hql; LikeWithAnEscapedWildcard/dapper/FindLikeWithAnEscapedWildcard.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [LikeWithAnEscapedWildcard]; results/LikeWithAnEscapedWildcard.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindLikeWithAnEscapedWildcard.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindLikeWithAnEscapedWildcard",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "ProductName", "Sku", "UnitPrice", "IsDiscontinued" ],
+      "returns": "entity",
+      "reference": "reference/FindLikeWithAnEscapedWildcard.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

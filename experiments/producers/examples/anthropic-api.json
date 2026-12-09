@@ -1,0 +1,23 @@
+{
+  "note": "Example, not a producer of a run. The model, the effort and the output cap are placeholders, and the prices are 0. A real file carries the price list with its date and the address it was read from. No temperature: the API version below rejects the field, and the run records the temperature as the default.",
+  "key": "anthropic-api",
+  "kind": "model",
+  "channel": "api",
+  "protocol": "anthropic",
+  "url": "https://api.anthropic.com",
+  "model": "<model id>",
+  "version": "<version or date of the model>",
+  "maxTokens": 0,
+  "effort": "<effort>",
+  "apiKeyVariable": "ANTHROPIC_API_KEY",
+  "prices": {
+    "date": "<date the prices were read>",
+    "source": "<address of the price list>",
+    "usdPerMillionIn": 0,
+    "usdPerMillionOut": 0
+  },
+  "extra": {
+    "anthropicVersion": "2026-10-21",
+    "timeoutSeconds": 3600
+  }
+}

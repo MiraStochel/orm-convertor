@@ -1,0 +1,31 @@
+{
+  "id": "Filtering-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "Filtering" },
+  "origin": { "from": "written for the tests of the pipeline", "firstPublic": "2026-12-08" },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [ { "file": "Shop.cs", "lang": "csharp" }, { "file": "FindCheapProducts.sql", "lang": "sql" } ],
+  "call": { "NHibernate": "The caller passes the open session and `maxPrice`. {{TARGET}} is no slot here." },
+  "items": [
+    {
+      "name": "FindCheapProducts",
+      "args": { "maxPrice": 100, "names": [ "Pen", "Ink" ], "since": "2024-01-31T00:00:00" },
+      "ordered": false,
+      "fields": [ "ProductId", "ProductName" ],
+      "returns": "entity",
+      "reference": "reference/FindCheapProducts.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "CountProducts",
+      "args": { },
+      "ordered": true,
+      "fields": [ "Total" ],
+      "returns": "projection",
+      "reference": "reference/CountProducts.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

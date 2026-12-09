@@ -1,0 +1,33 @@
+{
+  "id": "RecursiveDescentOfAHierarchy-Hibernate",
+  "population": "matrix",
+  "source": "Hibernate",
+  "stratum": { "kind": "query category", "category": "RecursiveDescentOfAHierarchy" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [RecursiveDescentOfAHierarchy]; entities/jpa/ShopCustomer.java; entities/jpa/ShopOrder.java; entities/jpa/ShopOrderLine.java; entities/jpa/ShopOrderLineAllocation.java; entities/jpa/ShopProduct.java; entities/jpa/ShopDepartment.java; entities/jpa/ShopProductLink.java; RecursiveDescentOfAHierarchy/hibernate/FindRecursiveDescentOfAHierarchy.jpql; RecursiveDescentOfAHierarchy/dapper/FindRecursiveDescentOfAHierarchy.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [RecursiveDescentOfAHierarchy]; results/RecursiveDescentOfAHierarchy.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "FindRecursiveDescentOfAHierarchy.jpql", "lang": "jpql" }
+  ],
+  "items": [
+    {
+      "name": "FindRecursiveDescentOfAHierarchy",
+      "args": {},
+      "ordered": false,
+      "fields": [ "DepartmentId", "Name", "Depth" ],
+      "returns": "projection",
+      "reference": "reference/FindRecursiveDescentOfAHierarchy.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

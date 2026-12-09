@@ -8,6 +8,9 @@ namespace AbstractWrappers.Diagnostics;
 /// records reference units (decision 066) and the range of characters in its content. One
 /// per fact, because a fact is written once under source precedence (decision 017).
 /// </summary>
+/// <param name="Unit">The input unit, as records reference units.</param>
+/// <param name="Start">The offset of the first character of the range in the unit's content.</param>
+/// <param name="Length">The number of characters of the range.</param>
 public sealed record SourcePosition(string Unit, int Start, int Length);
 
 /// <summary>
@@ -17,6 +20,9 @@ public sealed record SourcePosition(string Unit, int Start, int Length);
 /// of a framework that writes a class and a mapping document, so there are as many as the
 /// builder stated.
 /// </summary>
+/// <param name="Artifact">The content type of the artifact, as the number of its enum.</param>
+/// <param name="Start">The offset of the first character of the range in the artifact's content.</param>
+/// <param name="Length">The number of characters of the range.</param>
 public sealed record TargetPosition(ConversionContentType Artifact, int Start, int Length);
 
 /// <summary>

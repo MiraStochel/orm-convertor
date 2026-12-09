@@ -1,0 +1,28 @@
+{
+  "id": "FunctionInAFilter-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "FunctionInAFilter" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [FunctionInAFilter]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; FunctionInAFilter/nhibernate/FindFunctionInAFilter.hql; FunctionInAFilter/dapper/FindFunctionInAFilter.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [FunctionInAFilter]; results/FunctionInAFilter.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-30"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindFunctionInAFilter.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindFunctionInAFilter",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "ProductName", "Sku", "UnitPrice", "IsDiscontinued" ],
+      "returns": "entity",
+      "reference": "reference/FindFunctionInAFilter.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

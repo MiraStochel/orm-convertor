@@ -1,0 +1,27 @@
+{
+  "id": "GroupingByAnExpression-EFCore",
+  "population": "matrix",
+  "source": "EFCore",
+  "stratum": { "kind": "query category", "category": "GroupingByAnExpression" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [GroupingByAnExpression]; entities/efcore/Shop.cs; GroupingByAnExpression/efcore/FindGroupingByAnExpression.query.cs; GroupingByAnExpression/dapper/FindGroupingByAnExpression.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [GroupingByAnExpression]; results/GroupingByAnExpression.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindGroupingByAnExpression.query.cs", "lang": "csharp" }
+  ],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "args": {},
+      "ordered": false,
+      "fields": [ "PlacedYear", "CompanyId", "KeyAccount", "OrderCount" ],
+      "returns": "projection",
+      "reference": "reference/FindGroupingByAnExpression.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Experiments.Drivers.Attempts.Channels;
+
+namespace Experiments.Drivers.Attempts;
+
+/// <summary>
+/// <c>attempt make</c>: makes the attempts of one producer that the ledger of a run still waits
+/// for, one at a time, and writes the ledger after every one of them.
+/// </summary>
+internal sealed partial class MakeCommand(MakeOptions options, TextWriter output, TextWriter error)
+{
+    public const int Done = 0;
+    public const int Incomplete = 3;
+
+    [GeneratedRegex(@"^earlier requests: (\d+) failed, (\d+) refused, (\d+) interrupted, tokensIn (\d+), tokensOut (\d+), costUsd ([0-9.]+)(?:; )?")]
+    private static partial Regex Earlier();
+
+    /// <summary>The requests a row has already cost: what a repeated attempt must not lose from the sum.</summary>
+    internal sealed record History(int Failed, int Refused, int Interrupted, long TokensIn, long TokensOut, decimal CostUsd)
+    {
+        public bool Any => Failed + Refused + Interrupted > 0;
+
+        public override string ToString()
+            => $"earlier requests: {Failed} failed, {Refused} refused, {Interrupted} interrupted, tokensIn {TokensIn}, tokensOut {TokensOut}, costUsd {Text.Money(CostUsd)}";
+
+        /// <summary>The history of a row as it stands, with the request the row itself records added to it.</summary>
+        public static History Of(TsvRow row)
+        {
+            var match = Earlier().Match(row["note"]);
+            var history = match.Success
+                ? new History(
+                    int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture),
+                    int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture),
+                    int.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture),
+                    long.Parse(match.Groups[4].Value, CultureInfo.InvariantCulture),
+                    long.Parse(match.Groups[5].Value, CultureInfo.InvariantCulture),
+                    decimal.Parse(match.Groups[6].Value, CultureInfo.InvariantCulture))
+                : new History(0, 0, 0, 0, 0, 0m);
+
+            long Tokens(string column) => long.TryParse(row[column], NumberStyles.Integer, CultureInfo.InvariantCulture, out var count) ? count : 0;
+            var cost = decimal.TryParse(row["costUsd"], NumberStyles.Float, CultureInfo.InvariantCulture, out var paid) ? paid : 0m;
+            return row["status"] switch
+            {
+                AttemptOutcome.Failed => history with { Failed = history.Failed + 1, TokensIn = history.TokensIn + Tokens("tokensIn"), TokensOut = history.TokensOut + Tokens("tokensOut"), CostUsd = history.CostUsd + cost },
+                AttemptOutcome.Refused => history with { Refused = history.Refused + 1, TokensIn = history.TokensIn + Tokens("tokensIn"), TokensOut = history.TokensOut + Tokens("tokensOut"), CostUsd = history.CostUsd + cost },
+                // A start without a status: the driver was stopped while the request was out.
+                "" when row["startedUtc"].Length > 0 => history with { Interrupted = history.Interrupted + 1 },
+                _ => history,
+            };
+        }
+    }
+
+    public async Task<int> RunAsync(CancellationToken cancellation)
+    {
+        var run = RunFolder.Open(options.RunFolder, options.ProducersDirectory, options.InputsDirectory);
+        var producer = Producer.Load(Path.Combine(run.ProducersDirectory, options.Producer + ".json"), options.Producer);
+        if (run.ManifestProducers() is { Count: > 0 } listed && !listed.Contains(producer.Key, StringComparer.Ordinal))
+        {
+            error.WriteLine($"warning: run.json does not list the producer {producer.Key} ({string.Join(", ", listed)}).");
+        }
+
+        var ledger = new Ledger(run.LedgerPath);
+        var table = ledger.Read();
+        var waiting = table.Rows.Where(row => row["producer"] == producer.Key && Waits(row)).ToList();
+
+        ulong? seed = null;
+        if (options.RandomOrder)
+        {
+            seed = options.Seed ?? (run.Seed is { } recorded ? unchecked((ulong)recorded) : (ulong)DateTime.UtcNow.Ticks);
+            new Prng(seed.Value).Shuffle(waiting);
+        }
+
+        await using IChannel channel = producer.Protocol switch
+        {
+            Producer.OpenAi => new OpenAiChannel(producer),
+            Producer.Anthropic => new AnthropicChannel(producer),
+            Producer.Client => new ClientChannel(producer),
+            Producer.Tool => new ToolChannel(producer),
+            "manual" => throw new DriverException($"{producer.File}: the protocol manual has no driver. Its attempts are made by a person."),
+            _ => throw new DriverException($"{producer.File}: the protocol \"{producer.Protocol}\" is not known."),
+        };
+
+        var cells = channel.SendsPrompt ? null : run.ReadCells();
+
+        // Every prompt is checked before the first request: a changed prompt stops the call with nothing sent.
+        var prompts = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        if (channel.SendsPrompt)
+        {
+            foreach (var row in waiting)
+            {
+                prompts[row["attempt"]] = Prompt(run, row);
+            }
+        }
+
+        var most = new[] { options.Limit, channel.StopAfterAttempts, options.MeasureContext ? 1 : (int?)null }.Where(bound => bound is not null).Min();
+        output.WriteLine(
+            $"{producer.Key} ({producer.Protocol}, channel {producer.Channel}): {waiting.Count} attempts wait"
+            + (most is { } bound1 ? $", at most {bound1} in this call" : string.Empty)
+            + (seed is { } used ? $", random order with the seed {used}" : ", in the order of the ledger"));
+
+        if (options.DryRun)
+        {
+            foreach (var row in waiting)
+            {
+                channel.Check(new AttemptRequest { Attempt = row["attempt"], CellId = row["cell"], Run = run, Options = options, Cell = cells?.GetValueOrDefault(row["cell"]) });
+            }
+
+            foreach (var row in waiting.Take(most ?? int.MaxValue))
+            {
+                output.WriteLine($"would make {row["attempt"]}");
+            }
+
+            return Done;
+        }
+
+        if (waiting.Count == 0)
+        {
+            return Done;
+        }
+
+        await channel.PrepareAsync(run, options, output, cancellation);
+        run.WriteWork("logs", $"make-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{producer.Key}.txt",
+            $"producer {producer.Key}\nsite {options.Site}\nseed {seed?.ToString(CultureInfo.InvariantCulture) ?? "none (order of the ledger)"}\nattempts waiting {waiting.Count}\n");
+
+        var made = 0;
+        var failures = 0;
+        var refusals = 0;
+        var consecutive = 0;
+        var skipped = 0;
+        string? stopped = null;
+        foreach (var row in waiting)
+        {
+            if (most is { } bound && made >= bound)
+            {
+                stopped = $"the bound of {bound} attempts of this call is reached";
+                break;
+            }
+
+            if (made > 0 && channel.PauseSeconds > 0)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(channel.PauseSeconds), cancellation);
+            }
+
+            var attempt = row["attempt"];
+
+            // The row as the ledger has it now: another call of the driver may have made the attempt meanwhile.
+            var current = ledger.Read().Rows.FirstOrDefault(candidate => candidate["attempt"] == attempt);
+            if (current is null || !Waits(current))
+            {
+                output.WriteLine($"{attempt}: no longer waits, left as it is");
+                skipped++;
+                continue;
+            }
+
+            var history = History.Of(current);
+            var request = new AttemptRequest
+            {
+                Attempt = attempt,
+                CellId = row["cell"],
+                Run = run,
+                Options = options,
+                PromptBytes = channel.SendsPrompt ? Prompt(run, row, prompts[attempt]) : null,
+                Cell = cells?.GetValueOrDefault(row["cell"]),
+                Siblings = [.. table.Rows
+                    .Where(other => other["cell"] == row["cell"] && other["producer"] == producer.Key && other["attempt"] != attempt)
+                    .Select(other => other["attempt"])
+                    .Where(other => File.Exists(Path.Combine(run.AttemptDirectory(other), "reply.md")))
+                    .Order(StringComparer.Ordinal)],
+            };
+
+            // The start is written before the request goes out, so a request cut off from outside leaves a trace.
+            // What the row recorded of an earlier request moves into the note with it.
+            var opening = Ledger.Columns.SkipWhile(column => column != "model").ToDictionary(column => column, _ => string.Empty);
+            opening["startedUtc"] = Text.Utc(DateTime.UtcNow);
+            opening["note"] = history.Any ? history.ToString() : string.Empty;
+            ledger.Update(attempt, opening);
+
+            AttemptOutcome outcome;
+            try
+            {
+                outcome = await channel.MakeAsync(request, cancellation);
+            }
+            catch (DriverException)
+            {
+                // The channel stopped before it sent anything: the row goes back to what it was.
+                ledger.Update(attempt, Ledger.Columns.SkipWhile(column => column != "model").ToDictionary(column => column, column => current[column]));
+                throw;
+            }
+
+            Store(run, attempt, outcome);
+            ledger.Update(attempt, Cells(producer, outcome, history));
+            made++;
+
+            output.WriteLine(
+                $"{attempt}: {outcome.Status}, {Text.Seconds(outcome.Seconds ?? 0)} s"
+                + (outcome.TokensIn is { } tokensIn ? $", {tokensIn} in" : string.Empty)
+                + (outcome.TokensOut is { } tokensOut ? $", {tokensOut} out" : string.Empty)
+                + (outcome.Reason is { } reason ? $" - {Text.OneLine(reason, 200)}" : string.Empty));
+
+            if (outcome.Status == AttemptOutcome.Failed)
+            {
+                failures++;
+                consecutive++;
+                if (consecutive >= options.MaxConsecutiveFailures)
+                {
+                    stopped = $"{consecutive} requests failed in a row";
+                    break;
+                }
+            }
+            else
+            {
+                consecutive = 0;
+                refusals += outcome.Status == AttemptOutcome.Refused ? 1 : 0;
+            }
+
+            if (outcome.StopRun is not null)
+            {
+                stopped = outcome.StopRun;
+                break;
+            }
+        }
+
+        var left = waiting.Count - made - skipped;
+        output.WriteLine($"made {made} attempts, {failures} failed, {refusals} refused, {left} still wait" + (stopped is null ? string.Empty : $"; stopped: {stopped}"));
+        return failures > 0 || refusals > 0 || left > 0 ? Incomplete : Done;
+    }
+
+    private bool Waits(TsvRow row) => row["status"] switch
+    {
+        "" => true,
+        AttemptOutcome.Failed => options.RetryFailed,
+        AttemptOutcome.Refused => options.RetryRefused,
+        _ => false,
+    };
+
+    /// <summary>
+    /// The bytes of the prompt that are sent: the bytes whose SHA-256 the ledger carries. The file is
+    /// sent as it is. Where a checkout turned its line ends into CRLF, the LF form is sent, which is
+    /// the form the hash was computed over. Any other difference stops the call.
+    /// </summary>
+    private static byte[] Prompt(RunFolder run, TsvRow row, byte[]? expected = null)
+    {
+        var path = run.PromptPath(row);
+        var bytes = File.ReadAllBytes(path);
+        var hash = row["promptSha256"].Trim().ToLowerInvariant();
+        if (hash.Length == 0)
+        {
+            throw new DriverException($"The attempt {row["attempt"]} has no promptSha256 in the ledger.");
+        }
+
+        if (Text.Sha256(bytes) != hash)
+        {
+            var lf = Text.Lf(bytes);
+            if (Text.Sha256(lf) != hash)
+            {
+                throw new DriverException($"{path} does not have the SHA-256 the ledger records for {row["attempt"]} ({hash}). The prompt changed after the ledger was written. Nothing was sent.");
+            }
+
+            bytes = lf;
+        }
+
+        if (expected is not null && !bytes.AsSpan().SequenceEqual(expected))
+        {
+            throw new DriverException($"{path} changed while the attempts were being made.");
+        }
+
+        return bytes;
+    }
+
+    /// <summary>Writes the files of the attempt folder: the reply, or the refused reply with its reason.</summary>
+    private static void Store(RunFolder run, string attempt, AttemptOutcome outcome)
+    {
+        var folder = run.AttemptDirectory(attempt);
+        switch (outcome.Status)
+        {
+            case AttemptOutcome.Ok or AttemptOutcome.Truncated:
+                Directory.CreateDirectory(folder);
+                File.WriteAllText(Path.Combine(folder, "reply.md"), Text.Lf(outcome.Reply ?? string.Empty), Text.Utf8);
+                foreach (var (name, content) in outcome.Files)
+                {
+                    File.WriteAllText(Path.Combine(folder, name), content, Text.Utf8);
+                }
+
+                break;
+
+            case AttemptOutcome.Refused:
+                Directory.CreateDirectory(folder);
+                var number = Directory.GetFiles(folder, "refused-*.txt").Length + 1;
+                File.WriteAllText(Path.Combine(folder, $"refused-{number}.txt"), (outcome.Reason ?? string.Empty) + "\n", Text.Utf8);
+                if (outcome.Reply is not null)
+                {
+                    File.WriteAllText(Path.Combine(folder, $"refused-{number}.md"), Text.Lf(outcome.Reply), Text.Utf8);
+                }
+
+                break;
+        }
+    }
+
+    private Dictionary<string, string> Cells(Producer producer, AttemptOutcome outcome, History history)
+    {
+        static string Count(long? value) => value is { } count ? Text.Number(count) : string.Empty;
+
+        var notes = new List<string>();
+        if (history.Any)
+        {
+            notes.Add(history.ToString());
+        }
+
+        if (outcome.Reason is not null)
+        {
+            notes.Add(Text.OneLine(outcome.Reason, 600));
+        }
+
+        notes.AddRange(outcome.Notes.Select(note => Text.OneLine(note, 300)));
+
+        return new Dictionary<string, string>
+        {
+            ["model"] = outcome.Model ?? producer.Model ?? string.Empty,
+            ["version"] = outcome.Version ?? producer.Version ?? string.Empty,
+            ["channel"] = producer.Channel,
+            ["frontend"] = outcome.Frontend ?? string.Empty,
+            ["site"] = options.Site ?? string.Empty,
+            ["startedUtc"] = Text.Utc(outcome.StartedUtc),
+            ["seconds"] = outcome.Seconds is { } seconds ? Text.Seconds(seconds) : string.Empty,
+            ["secondsToFirstToken"] = outcome.SecondsToFirstToken is { } first ? Text.Seconds(first) : string.Empty,
+            ["tokensIn"] = Count(outcome.TokensIn),
+            ["tokensOut"] = Count(outcome.TokensOut),
+            ["tokensReasoning"] = Count(outcome.TokensReasoning),
+            ["tokensCacheRead"] = Count(outcome.TokensCacheRead),
+            ["tokensCacheWrite"] = Count(outcome.TokensCacheWrite),
+            ["costUsd"] = outcome.CostUsd is { } cost ? Text.Money(cost) : string.Empty,
+            ["costBasis"] = outcome.CostUsd is null ? string.Empty : outcome.CostBasis ?? string.Empty,
+            ["status"] = outcome.Status,
+            ["note"] = string.Join("; ", notes),
+        };
+    }
+}

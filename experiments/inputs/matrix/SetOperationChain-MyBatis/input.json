@@ -1,0 +1,34 @@
+{
+  "id": "SetOperationChain-MyBatis",
+  "population": "matrix",
+  "source": "MyBatis",
+  "stratum": { "kind": "query category", "category": "SetOperationChain" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [SetOperationChain]; entities/mybatis/ShopCustomer.java; entities/mybatis/ShopOrder.java; entities/mybatis/ShopOrderLine.java; entities/mybatis/ShopOrderLineAllocation.java; entities/mybatis/ShopProduct.java; entities/mybatis/ShopDepartment.java; entities/mybatis/ShopProductLink.java; entities/mybatis/ShopMapper.xml; SetOperationChain/mybatis/FindSetOperationChainMapper.xml; SetOperationChain/dapper/FindSetOperationChain.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [SetOperationChain]; results/SetOperationChain.txt (the stored result the reference returns).",
+    "firstPublic": "2026-11-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "ShopMapper.xml", "lang": "xml" },
+    { "file": "FindSetOperationChainMapper.xml", "lang": "xml" }
+  ],
+  "items": [
+    {
+      "name": "FindSetOperationChain",
+      "args": {},
+      "ordered": false,
+      "fields": [ "Text" ],
+      "returns": "projection",
+      "reference": "reference/FindSetOperationChain.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

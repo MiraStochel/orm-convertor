@@ -1,0 +1,58 @@
+{
+  "id": "Shop-EFCore",
+  "population": "self-test",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "self-test of the judge"
+  },
+  "origin": {
+    "from": "written for the self-test of the judge",
+    "firstPublic": "2026-12-08"
+  },
+  "files": [
+    {
+      "file": "Shop.cs",
+      "lang": "csharp"
+    },
+    {
+      "file": "FindOuterJoinWithAFilterInOn.cs",
+      "lang": "csharp"
+    },
+    {
+      "file": "FindOrdersPlacedSince.cs",
+      "lang": "csharp"
+    }
+  ],
+  "items": [
+    {
+      "name": "FindOuterJoinWithAFilterInOn",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductName",
+        "Description"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOuterJoinWithAFilterInOn.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "args": {
+        "since": "2025-01-01T00:00:00",
+        "customerIds": [
+          1,
+          2
+        ]
+      },
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindOrdersPlacedSince.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "CountOverDistinctValues-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "CountOverDistinctValues" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CountOverDistinctValues]; entities/dapper/Shop.cs; CountOverDistinctValues/dapper/FindCountOverDistinctValues.sql; CountOverDistinctValues/dapper/FindCountOverDistinctValues.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CountOverDistinctValues]; results/CountOverDistinctValues.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindCountOverDistinctValues.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindCountOverDistinctValues",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "Orders" ],
+      "returns": "projection",
+      "reference": "reference/FindCountOverDistinctValues.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

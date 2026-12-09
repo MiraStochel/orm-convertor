@@ -1,0 +1,28 @@
+{
+  "id": "CrossJoinWithTheConditionInWhere-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "CrossJoinWithTheConditionInWhere" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CrossJoinWithTheConditionInWhere]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; CrossJoinWithTheConditionInWhere/nhibernate/FindCrossJoinWithTheConditionInWhere.hql; CrossJoinWithTheConditionInWhere/dapper/FindCrossJoinWithTheConditionInWhere.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CrossJoinWithTheConditionInWhere]; results/CrossJoinWithTheConditionInWhere.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-30"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindCrossJoinWithTheConditionInWhere.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere",
+      "args": {},
+      "ordered": false,
+      "fields": [ "Text", "CustomerId" ],
+      "returns": "projection",
+      "reference": "reference/FindCrossJoinWithTheConditionInWhere.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

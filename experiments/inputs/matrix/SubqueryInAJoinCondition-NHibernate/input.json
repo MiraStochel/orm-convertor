@@ -1,0 +1,28 @@
+{
+  "id": "SubqueryInAJoinCondition-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "SubqueryInAJoinCondition" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [SubqueryInAJoinCondition]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; SubqueryInAJoinCondition/nhibernate/FindSubqueryInAJoinCondition.hql; SubqueryInAJoinCondition/dapper/FindSubqueryInAJoinCondition.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [SubqueryInAJoinCondition]; results/SubqueryInAJoinCondition.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-22"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindSubqueryInAJoinCondition.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindSubqueryInAJoinCondition",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductName", "Description" ],
+      "returns": "projection",
+      "reference": "reference/FindSubqueryInAJoinCondition.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

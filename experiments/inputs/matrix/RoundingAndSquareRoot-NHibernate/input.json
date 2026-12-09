@@ -1,0 +1,28 @@
+{
+  "id": "RoundingAndSquareRoot-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "RoundingAndSquareRoot" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [RoundingAndSquareRoot]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; RoundingAndSquareRoot/nhibernate/FindRoundingAndSquareRoot.hql; RoundingAndSquareRoot/dapper/FindRoundingAndSquareRoot.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [RoundingAndSquareRoot]; results/RoundingAndSquareRoot.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindRoundingAndSquareRoot.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindRoundingAndSquareRoot",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "RoundedPrice", "PriceRoot" ],
+      "returns": "projection",
+      "reference": "reference/FindRoundingAndSquareRoot.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

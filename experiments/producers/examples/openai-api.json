@@ -1,0 +1,23 @@
+{
+  "note": "Example, not a producer of a run. The model, the address and the output cap are placeholders, and the prices are 0. A real file carries the price list with its date and the address it was read from.",
+  "key": "openai-api",
+  "kind": "model",
+  "channel": "api",
+  "protocol": "openai",
+  "url": "https://<host>/v1",
+  "model": "<model id>",
+  "version": "<version or date of the model>",
+  "temperature": 0,
+  "maxTokens": 0,
+  "seed": 1,
+  "apiKeyVariable": "EXPERIMENTS_API_KEY",
+  "prices": {
+    "date": "<date the prices were read>",
+    "source": "<address of the price list>",
+    "usdPerMillionIn": 0,
+    "usdPerMillionOut": 0
+  },
+  "extra": {
+    "timeoutSeconds": 3600
+  }
+}

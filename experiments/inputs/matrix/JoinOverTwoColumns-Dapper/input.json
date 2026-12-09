@@ -1,0 +1,27 @@
+{
+  "id": "JoinOverTwoColumns-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "JoinOverTwoColumns" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [JoinOverTwoColumns]; entities/dapper/Shop.cs; JoinOverTwoColumns/dapper/FindJoinOverTwoColumns.sql; JoinOverTwoColumns/dapper/FindJoinOverTwoColumns.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [JoinOverTwoColumns]; results/JoinOverTwoColumns.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindJoinOverTwoColumns.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindJoinOverTwoColumns",
+      "args": {},
+      "ordered": false,
+      "fields": [ "Text", "CustomerId" ],
+      "returns": "projection",
+      "reference": "reference/FindJoinOverTwoColumns.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

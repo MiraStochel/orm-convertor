@@ -1,9 +1,19 @@
 ﻿namespace Model;
 
+/// <summary>
+/// One text of a conversion with the language it is written in: an input unit on the way in,
+/// a generated artifact on the way out.
+/// </summary>
 public class ConversionSource
 {
+    /// <summary>
+    /// The language of the content, as the number of its enum. An input unit declares its
+    /// language only; a generated artifact also names its role - an entity class or a query
+    /// (decision 111).
+    /// </summary>
     public required ConversionContentType ContentType { get; init; }
 
+    /// <summary>The text itself: the source of the unit, or the generated artifact.</summary>
     public required string Content { get; init; }
 
     /// <summary>

@@ -1,0 +1,28 @@
+{
+  "id": "GroupingByAnExpression-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "GroupingByAnExpression" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [GroupingByAnExpression]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; GroupingByAnExpression/nhibernate/FindGroupingByAnExpression.hql; GroupingByAnExpression/dapper/FindGroupingByAnExpression.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [GroupingByAnExpression]; results/GroupingByAnExpression.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindGroupingByAnExpression.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "args": {},
+      "ordered": false,
+      "fields": [ "PlacedYear", "CompanyId", "KeyAccount", "OrderCount" ],
+      "returns": "projection",
+      "reference": "reference/FindGroupingByAnExpression.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

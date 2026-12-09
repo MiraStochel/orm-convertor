@@ -1,0 +1,58 @@
+{
+  "id": "Shop-Dapper",
+  "population": "self-test",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "self-test of the judge"
+  },
+  "origin": {
+    "from": "written for the self-test of the judge",
+    "firstPublic": "2026-12-08"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    {
+      "file": "Shop.cs",
+      "lang": "csharp"
+    },
+    {
+      "file": "FindAverageInAProjection.sql",
+      "lang": "sql"
+    },
+    {
+      "file": "FindLinesFromAQuantity.sql",
+      "lang": "sql"
+    }
+  ],
+  "items": [
+    {
+      "name": "FindAverageInAProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "AverageQuantity",
+        "AveragePrice"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindAverageInAProjection.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindLinesFromAQuantity",
+      "args": {
+        "minQuantity": 5
+      },
+      "ordered": true,
+      "fields": [
+        "LineNumber",
+        "Description",
+        "Quantity"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindLinesFromAQuantity.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

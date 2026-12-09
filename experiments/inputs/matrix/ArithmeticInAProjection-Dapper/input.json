@@ -1,0 +1,27 @@
+{
+  "id": "ArithmeticInAProjection-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "ArithmeticInAProjection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [ArithmeticInAProjection]; entities/dapper/Shop.cs; ArithmeticInAProjection/dapper/FindArithmeticInAProjection.sql; ArithmeticInAProjection/dapper/FindArithmeticInAProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [ArithmeticInAProjection]; results/ArithmeticInAProjection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-30"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindArithmeticInAProjection.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindArithmeticInAProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "LineNumber", "Total" ],
+      "returns": "projection",
+      "reference": "reference/FindArithmeticInAProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

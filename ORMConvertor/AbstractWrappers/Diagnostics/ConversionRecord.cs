@@ -12,6 +12,7 @@ namespace AbstractWrappers.Diagnostics;
 /// </summary>
 public sealed record ConversionRecord
 {
+    /// <summary>The event the record describes, as the number of its enum.</summary>
     public required ConversionRecordKind Kind { get; init; }
 
     /// <summary>Target framework of the conversion the record belongs to.</summary>
@@ -23,8 +24,10 @@ public sealed record ConversionRecord
     /// </summary>
     public ConversionContentType? Artifact { get; init; }
 
+    /// <summary>Simple name of the entity concerned; null where the record concerns none.</summary>
     public string? Entity { get; init; }
 
+    /// <summary>The property concerned; null where the record concerns the entity as a whole or none.</summary>
     public string? Property { get; init; }
 
     /// <summary>
@@ -58,5 +61,6 @@ public sealed record ConversionRecord
     /// </summary>
     public string? Query { get; init; }
 
+    /// <summary>What happened and why, as a sentence of the tool.</summary>
     public required string Reason { get; init; }
 }

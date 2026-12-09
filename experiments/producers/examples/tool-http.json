@@ -1,0 +1,25 @@
+{
+  "note": "Example, not a producer of a run. Two running instances of one released version of the tool: one whose catalog connection points at the database named below, one started without a catalog connection. The version, the addresses, the commands and the machine block are placeholders. The driver drops and creates tables in the schema exp of the catalog database, which it owns.",
+  "key": "tool-http",
+  "kind": "tool",
+  "channel": "tool",
+  "protocol": "orm-convertor-http",
+  "url": "http://localhost:5072/orm",
+  "version": "<released version>",
+  "machine": {
+    "watts": 0,
+    "usdPerKwh": 0
+  },
+  "extra": {
+    "urlNoSchema": "http://localhost:5073/orm",
+    "catalogConnection": "Server=<server>;Database=ExperimentsCatalog;Integrated Security=true;TrustServerCertificate=true",
+    "catalogSchema": "exp",
+    "stopCommand": "<command that stops the first instance>",
+    "startCommand": "<command that starts the first instance>",
+    "readyUrl": "http://localhost:5072/orm/required-content",
+    "stopCommandNoSchema": "<command that stops the second instance>",
+    "startCommandNoSchema": "<command that starts the second instance>",
+    "readyUrlNoSchema": "http://localhost:5073/orm/required-content",
+    "timeoutSeconds": 600
+  }
+}

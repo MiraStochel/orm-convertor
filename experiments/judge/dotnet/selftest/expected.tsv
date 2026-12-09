@@ -1,0 +1,24 @@
+attempt	input	target	mode	reached	verdict	repairs	items
+efcore-right	Shop-Dapper	EFCore	received	3	ran	0	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
+efcore-right	Shop-Dapper	EFCore	normalized	3	ran	0	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
+efcore-wrong-no-cast	Shop-Dapper	EFCore	received	3	ran	0	FindAverageInAProjection=differs;FindLinesFromAQuantity=agrees
+efcore-wrong-no-cast	Shop-Dapper	EFCore	normalized	3	ran	0	FindAverageInAProjection=differs;FindLinesFromAQuantity=agrees
+efcore-right-formatting	Shop-Dapper	EFCore	received	3	ran	0	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
+efcore-not-compiling	Shop-Dapper	EFCore	received	1	not compiled	0	FindAverageInAProjection=failed;FindLinesFromAQuantity=agrees
+efcore-not-compiling	Shop-Dapper	EFCore	normalized	1	not compiled	0	FindAverageInAProjection=failed;FindLinesFromAQuantity=agrees
+efcore-syntax-error	Shop-Dapper	EFCore	received	0	unreadable	0	FindAverageInAProjection=failed;FindLinesFromAQuantity=agrees
+efcore-envelope	Shop-Dapper	EFCore	received	1	not compiled	0	FindAverageInAProjection=failed;FindLinesFromAQuantity=failed
+efcore-envelope	Shop-Dapper	EFCore	normalized	3	ran	3	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
+efcore-source	Shop-EFCore	EFCore	received	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+nhibernate-right	Shop-EFCore	NHibernate	received	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+nhibernate-right	Shop-EFCore	NHibernate	normalized	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+nhibernate-wrong-filter-in-where	Shop-EFCore	NHibernate	received	3	ran	0	FindOuterJoinWithAFilterInOn=differs;FindOrdersPlacedSince=agrees
+nhibernate-linq-form	Shop-EFCore	NHibernate	received	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+nhibernate-not-accepted	Shop-EFCore	NHibernate	received	2	not accepted	0	FindOuterJoinWithAFilterInOn=failed;FindOrdersPlacedSince=failed
+nhibernate-not-accepted	Shop-EFCore	NHibernate	normalized	2	not accepted	0	FindOuterJoinWithAFilterInOn=failed;FindOrdersPlacedSince=failed
+nhibernate-envelope	Shop-EFCore	NHibernate	received	1	not compiled	0	FindOuterJoinWithAFilterInOn=failed;FindOrdersPlacedSince=agrees
+nhibernate-envelope	Shop-EFCore	NHibernate	normalized	3	ran	3	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+dapper-right	Shop-EFCore	Dapper	received	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+dapper-right	Shop-EFCore	Dapper	normalized	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+dapper-unreadable	Shop-EFCore	Dapper	received	0	unreadable	0	FindOuterJoinWithAFilterInOn=failed;FindOrdersPlacedSince=failed
+dapper-unreadable	Shop-EFCore	Dapper	normalized	0	unreadable	0	FindOuterJoinWithAFilterInOn=failed;FindOrdersPlacedSince=failed

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="Shop.ShopMapper">
+  <resultMap id="customer" type="ShopCustomer">
+    <id     column="CustomerId" property="CustomerId"/>
+    <result column="Name"       property="Name"/>
+    <result column="Notes"      property="Notes"/>
+  </resultMap>
+  <resultMap id="customerOrder" type="ShopOrder">
+    <id     column="CompanyId"   property="CompanyId"/>
+    <id     column="OrderId"     property="OrderId"/>
+    <result column="CustomerId"  property="CustomerId"/>
+    <result column="PlacedAt"    property="PlacedAt"/>
+    <result column="IsCancelled" property="IsCancelled"/>
+  </resultMap>
+  <resultMap id="orderLine" type="ShopOrderLine">
+    <id     column="CompanyId"   property="CompanyId"/>
+    <id     column="OrderId"     property="OrderId"/>
+    <id     column="LineNumber"  property="LineNumber"/>
+    <result column="ProductId"   property="ProductId"/>
+    <result column="Description" property="Description"/>
+    <result column="Quantity"    property="Quantity"/>
+    <result column="UnitPrice"   property="UnitPrice"/>
+  </resultMap>
+  <resultMap id="orderLineAllocation" type="ShopOrderLineAllocation">
+    <id     column="CompanyId"         property="CompanyId"/>
+    <id     column="OrderId"           property="OrderId"/>
+    <id     column="LineNumber"        property="LineNumber"/>
+    <id     column="AllocationId"      property="AllocationId"/>
+    <result column="AllocatedQuantity" property="AllocatedQuantity"/>
+    <result column="Notes"             property="Notes"/>
+  </resultMap>
+  <resultMap id="product" type="ShopProduct">
+    <id     column="ProductId"      property="ProductId"/>
+    <result column="ProductName"    property="ProductName"/>
+    <result column="Sku"            property="Sku"/>
+    <result column="UnitPrice"      property="UnitPrice"/>
+    <result column="IsDiscontinued" property="IsDiscontinued"/>
+  </resultMap>
+  <resultMap id="department" type="ShopDepartment">
+    <id     column="DepartmentId"       property="DepartmentId"/>
+    <result column="ParentDepartmentId" property="ParentDepartmentId"/>
+    <result column="Name"               property="Name"/>
+  </resultMap>
+  <resultMap id="productLink" type="ShopProductLink">
+    <id     column="LinkId"        property="LinkId"/>
+    <result column="FromProductId" property="FromProductId"/>
+    <result column="ToProductId"   property="ToProductId"/>
+  </resultMap>
+</mapper>

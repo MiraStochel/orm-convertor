@@ -1,0 +1,41 @@
+{
+  "comment": "Which folders of an excerpt under ORMConvertor/SampleData/ThirdParty form the input of which source framework. The table is hand-written from compiled code of the tool: ORMConvertor/ORMConvertorAPI/Data/Examples.cs composes each excerpt as an example of one source framework from the code files (.cs, .java, .xml; method LanguageOf, lines 191-197) directly in the listed folders, folder by folder in the order given and by name within one (method ThirdParty, lines 183-189). An empty folder name is the folder of the project itself. Line numbers are those of the commit the import ran over.",
+  "inputs": [
+    {
+      "project": "keycloak",
+      "source": "Hibernate",
+      "folders": [ "entities", "" ],
+      "from": "ORMConvertor/ORMConvertorAPI/Data/Examples.cs, lines 154-155: new(\"keycloak-identity\", ..., ORMEnum.Hibernate, ..., ThirdParty(\"keycloak\", \"entities\", \"\"))"
+    },
+    {
+      "project": "ambari",
+      "source": "EclipseLink",
+      "folders": [ "entities", "" ],
+      "from": "ORMConvertor/ORMConvertorAPI/Data/Examples.cs, lines 156-157: new(\"ambari-alerts\", ..., ORMEnum.EclipseLink, ..., ThirdParty(\"ambari\", \"entities\", \"\"))"
+    },
+    {
+      "project": "chinook",
+      "source": "Dapper",
+      "folders": [ "Entities", "DataDapper" ],
+      "from": "ORMConvertor/ORMConvertorAPI/Data/Examples.cs, lines 158-159: new(\"chinook-dapper\", ..., ORMEnum.Dapper, ..., ThirdParty(\"chinook\", \"Entities\", \"DataDapper\"))"
+    },
+    {
+      "project": "chinook",
+      "source": "EFCore",
+      "folders": [ "Entities", "DataEF" ],
+      "from": "ORMConvertor/ORMConvertorAPI/Data/Examples.cs, lines 160-161: new(\"chinook-efcore\", ..., ORMEnum.EFCore, ..., ThirdParty(\"chinook\", \"Entities\", \"DataEF\"))"
+    },
+    {
+      "project": "jpetstore",
+      "source": "MyBatis",
+      "folders": [ "domain", "mapper" ],
+      "from": "ORMConvertor/ORMConvertorAPI/Data/Examples.cs, lines 162-163: new(\"jpetstore-mybatis\", ..., ORMEnum.MyBatis, ..., ThirdParty(\"jpetstore\", \"domain\", \"mapper\"))"
+    },
+    {
+      "project": "cofoundry",
+      "source": "EFCore",
+      "folders": [ "Data", "Queries" ],
+      "from": "ORMConvertor/ORMConvertorAPI/Data/Examples.cs, lines 164-165: new(\"cofoundry-pages\", ..., ORMEnum.EFCore, ..., ThirdParty(\"cofoundry\", \"Data\", \"Queries\"))"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "AverageInFloatingPoint-EFCore",
+  "population": "matrix",
+  "source": "EFCore",
+  "stratum": { "kind": "query category", "category": "AverageInFloatingPoint" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [AverageInFloatingPoint]; entities/efcore/Shop.cs; AverageInFloatingPoint/efcore/FindAverageInFloatingPoint.query.cs; AverageInFloatingPoint/dapper/FindAverageInFloatingPoint.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [AverageInFloatingPoint]; results/AverageInFloatingPoint.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-22"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindAverageInFloatingPoint.query.cs", "lang": "csharp" }
+  ],
+  "items": [
+    {
+      "name": "FindAverageInFloatingPoint",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "AverageQuantity" ],
+      "returns": "projection",
+      "reference": "reference/FindAverageInFloatingPoint.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

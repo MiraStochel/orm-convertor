@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>attempt</AssemblyName>
+    <RootNamespace>Experiments.Drivers.Attempts</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Kestrel, for the capture proxy of the protocol "client". -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- The catalog database of the protocol "orm-convertor-http", variant "schema". -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+    <!-- Not chosen for itself: Microsoft.Data.SqlClient pulls a version with a known advisory. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="attempt.tests" />
+  </ItemGroup>
+
+</Project>

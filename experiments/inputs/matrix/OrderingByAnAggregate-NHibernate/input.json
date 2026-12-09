@@ -1,0 +1,28 @@
+{
+  "id": "OrderingByAnAggregate-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "OrderingByAnAggregate" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [OrderingByAnAggregate]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; OrderingByAnAggregate/nhibernate/FindOrderingByAnAggregate.hql; OrderingByAnAggregate/dapper/FindOrderingByAnAggregate.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [OrderingByAnAggregate]; results/OrderingByAnAggregate.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-30"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindOrderingByAnAggregate.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindOrderingByAnAggregate",
+      "args": {},
+      "ordered": true,
+      "fields": [ "ProductId", "Lines" ],
+      "returns": "projection",
+      "reference": "reference/FindOrderingByAnAggregate.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

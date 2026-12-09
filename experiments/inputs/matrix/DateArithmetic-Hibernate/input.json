@@ -1,0 +1,33 @@
+{
+  "id": "DateArithmetic-Hibernate",
+  "population": "matrix",
+  "source": "Hibernate",
+  "stratum": { "kind": "query category", "category": "DateArithmetic" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [DateArithmetic]; entities/jpa/ShopCustomer.java; entities/jpa/ShopOrder.java; entities/jpa/ShopOrderLine.java; entities/jpa/ShopOrderLineAllocation.java; entities/jpa/ShopProduct.java; entities/jpa/ShopDepartment.java; entities/jpa/ShopProductLink.java; DateArithmetic/hibernate/FindDateArithmetic.jpql; DateArithmetic/dapper/FindDateArithmetic.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [DateArithmetic]; results/DateArithmetic.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "FindDateArithmetic.jpql", "lang": "jpql" }
+  ],
+  "items": [
+    {
+      "name": "FindDateArithmetic",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "DueAt", "HoursFromNewYear" ],
+      "returns": "projection",
+      "reference": "reference/FindDateArithmetic.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "CaseNestedInAnElseInAProjection-EclipseLink",
+  "population": "matrix",
+  "source": "EclipseLink",
+  "stratum": { "kind": "query category", "category": "CaseNestedInAnElseInAProjection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CaseNestedInAnElseInAProjection]; entities/jpa/ShopCustomer.java; entities/jpa/ShopOrder.java; entities/jpa/ShopOrderLine.java; entities/jpa/ShopOrderLineAllocation.java; entities/jpa/ShopProduct.java; entities/jpa/ShopDepartment.java; entities/jpa/ShopProductLink.java; CaseNestedInAnElseInAProjection/eclipselink/FindCaseNestedInAnElseInAProjection.jpql; CaseNestedInAnElseInAProjection/dapper/FindCaseNestedInAnElseInAProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CaseNestedInAnElseInAProjection]; results/CaseNestedInAnElseInAProjection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-11-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "FindCaseNestedInAnElseInAProjection.jpql", "lang": "jpql" }
+  ],
+  "items": [
+    {
+      "name": "FindCaseNestedInAnElseInAProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "LineNumber", "Volume" ],
+      "returns": "projection",
+      "reference": "reference/FindCaseNestedInAnElseInAProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

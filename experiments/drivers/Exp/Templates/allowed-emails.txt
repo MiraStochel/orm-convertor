@@ -1,0 +1,19 @@
+# Addresses the privacy check does not report: sample data of inputs and reserved domains.
+# One entry per line: a whole address, or `@domain` for every address of a domain and of its
+# subdomains. Compared without regard to case. Lines that start with # are notes.
+@example.com
+@example.org
+@example.net
+@example.edu
+@test
+@invalid
+@localhost
+@contoso.com
+@adventure-works.com
+@wideworldimporters.com
+# Author addresses in the file headers of the open-source excerpts under inputs/external.
+# They are public in the upstream projects and stay as the excerpts have them.
+@redhat.com
+@burkecentral.com
+@bosch-si.com
+@descolada.com

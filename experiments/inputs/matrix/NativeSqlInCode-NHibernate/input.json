@@ -1,0 +1,28 @@
+{
+  "id": "NativeSqlInCode-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "NativeSqlInCode" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [NativeSqlInCode]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; NativeSqlInCode/nhibernate/FindNativeSqlInCode.query.cs; NativeSqlInCode/nhibernate/FindNativeSqlInCode.query.cs, line 4 (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [NativeSqlInCode]; results/NativeSqlInCode.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindNativeSqlInCode.query.cs", "lang": "csharp" }
+  ],
+  "items": [
+    {
+      "name": "FindNativeSqlInCode",
+      "args": { "minPrice": 100 },
+      "ordered": true,
+      "fields": [ "ProductId", "ProductName" ],
+      "returns": "projection",
+      "reference": "reference/FindNativeSqlInCode.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

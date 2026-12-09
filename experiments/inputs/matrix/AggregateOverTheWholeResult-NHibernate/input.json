@@ -1,0 +1,28 @@
+{
+  "id": "AggregateOverTheWholeResult-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "AggregateOverTheWholeResult" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [AggregateOverTheWholeResult]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; AggregateOverTheWholeResult/nhibernate/FindAggregateOverTheWholeResult.hql; AggregateOverTheWholeResult/dapper/FindAggregateOverTheWholeResult.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [AggregateOverTheWholeResult]; results/AggregateOverTheWholeResult.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindAggregateOverTheWholeResult.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "args": {},
+      "ordered": false,
+      "fields": [ "Lines", "Quantity" ],
+      "returns": "projection",
+      "reference": "reference/FindAggregateOverTheWholeResult.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "SetOperationChain-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "SetOperationChain" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [SetOperationChain]; entities/dapper/Shop.cs; SetOperationChain/dapper/FindSetOperationChain.sql; SetOperationChain/dapper/FindSetOperationChain.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [SetOperationChain]; results/SetOperationChain.txt (the stored result the reference returns).",
+    "firstPublic": "2026-11-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindSetOperationChain.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindSetOperationChain",
+      "args": {},
+      "ordered": false,
+      "fields": [ "Text" ],
+      "returns": "projection",
+      "reference": "reference/FindSetOperationChain.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "PaginationWithBoundCounts-MyBatis",
+  "population": "matrix",
+  "source": "MyBatis",
+  "stratum": { "kind": "query category", "category": "PaginationWithBoundCounts" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [PaginationWithBoundCounts]; entities/mybatis/ShopCustomer.java; entities/mybatis/ShopOrder.java; entities/mybatis/ShopOrderLine.java; entities/mybatis/ShopOrderLineAllocation.java; entities/mybatis/ShopProduct.java; entities/mybatis/ShopDepartment.java; entities/mybatis/ShopProductLink.java; entities/mybatis/ShopMapper.xml; PaginationWithBoundCounts/mybatis/FindPaginationWithBoundCountsMapper.xml; PaginationWithBoundCounts/dapper/FindPaginationWithBoundCounts.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [PaginationWithBoundCounts]; results/PaginationWithBoundCounts.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-29"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "ShopMapper.xml", "lang": "xml" },
+    { "file": "FindPaginationWithBoundCountsMapper.xml", "lang": "xml" }
+  ],
+  "items": [
+    {
+      "name": "FindPaginationWithBoundCounts",
+      "args": { "skip": 2, "take": 3 },
+      "ordered": true,
+      "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
+      "returns": "entity",
+      "reference": "reference/FindPaginationWithBoundCounts.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

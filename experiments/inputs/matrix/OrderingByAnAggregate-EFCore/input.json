@@ -1,0 +1,27 @@
+{
+  "id": "OrderingByAnAggregate-EFCore",
+  "population": "matrix",
+  "source": "EFCore",
+  "stratum": { "kind": "query category", "category": "OrderingByAnAggregate" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [OrderingByAnAggregate]; entities/efcore/Shop.cs; OrderingByAnAggregate/efcore/FindOrderingByAnAggregate.query.cs; OrderingByAnAggregate/dapper/FindOrderingByAnAggregate.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [OrderingByAnAggregate]; results/OrderingByAnAggregate.txt (the stored result the reference returns).",
+    "firstPublic": "2026-09-30"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindOrderingByAnAggregate.query.cs", "lang": "csharp" }
+  ],
+  "items": [
+    {
+      "name": "FindOrderingByAnAggregate",
+      "args": {},
+      "ordered": true,
+      "fields": [ "ProductId", "Lines" ],
+      "returns": "projection",
+      "reference": "reference/FindOrderingByAnAggregate.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

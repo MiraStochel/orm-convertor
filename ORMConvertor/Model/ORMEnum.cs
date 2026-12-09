@@ -1,5 +1,10 @@
 namespace Model;
 
+/// <summary>
+/// The frameworks the tool translates between: Dapper, NHibernate and EF Core on .NET,
+/// Hibernate, EclipseLink and MyBatis on Java. The values are explicit because they travel
+/// over REST as numbers, as every enum there does.
+/// </summary>
 public enum ORMEnum
 {
     Dapper = 10,

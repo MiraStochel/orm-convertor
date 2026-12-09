@@ -1,0 +1,27 @@
+{
+  "id": "QuantifiedComparisonOverAll-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "QuantifiedComparisonOverAll" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [QuantifiedComparisonOverAll]; entities/dapper/Shop.cs; QuantifiedComparisonOverAll/dapper/FindQuantifiedComparisonOverAll.sql; QuantifiedComparisonOverAll/dapper/FindQuantifiedComparisonOverAll.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [QuantifiedComparisonOverAll]; results/QuantifiedComparisonOverAll.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-10"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindQuantifiedComparisonOverAll.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAll",
+      "args": {},
+      "ordered": false,
+      "fields": [ "DepartmentId", "ParentDepartmentId", "Name" ],
+      "returns": "entity",
+      "reference": "reference/FindQuantifiedComparisonOverAll.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

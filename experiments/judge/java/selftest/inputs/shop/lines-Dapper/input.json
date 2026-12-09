@@ -1,0 +1,45 @@
+{
+  "id": "lines-Dapper",
+  "population": "selftest",
+  "source": "Dapper",
+  "stratum": { "kind": "selftest", "category": "mechanics of the judge" },
+  "origin": { "from": "written for the self-test of the Java judge" },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopProduct.cs", "lang": "csharp" },
+    { "file": "ShopOrderLine.cs", "lang": "csharp" },
+    { "file": "FindFiltering.sql", "lang": "sql" },
+    { "file": "FindLinesOfProducts.sql", "lang": "sql" },
+    { "file": "FindCheapProducts.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindFiltering",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
+      "returns": "entity",
+      "reference": "reference/FindFiltering.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindLinesOfProducts",
+      "args": { "ids": [ 2, 4 ] },
+      "ordered": false,
+      "fields": [ "LineNumber", "Description" ],
+      "returns": "projection",
+      "reference": "reference/FindLinesOfProducts.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCheapProducts",
+      "args": { "maxPrice": 100 },
+      "ordered": true,
+      "fields": [ "ProductId", "ProductName" ],
+      "returns": "projection",
+      "reference": "reference/FindCheapProducts.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

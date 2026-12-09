@@ -1,0 +1,33 @@
+{
+  "id": "SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink",
+  "population": "matrix",
+  "source": "EclipseLink",
+  "stratum": { "kind": "query category", "category": "SubqueryWithAJoinAsTheRightSideOfIn" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [SubqueryWithAJoinAsTheRightSideOfIn]; entities/jpa/ShopCustomer.java; entities/jpa/ShopOrder.java; entities/jpa/ShopOrderLine.java; entities/jpa/ShopOrderLineAllocation.java; entities/jpa/ShopProduct.java; entities/jpa/ShopDepartment.java; entities/jpa/ShopProductLink.java; SubqueryWithAJoinAsTheRightSideOfIn/eclipselink/FindSubqueryWithAJoinAsTheRightSideOfIn.jpql; SubqueryWithAJoinAsTheRightSideOfIn/dapper/FindSubqueryWithAJoinAsTheRightSideOfIn.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [SubqueryWithAJoinAsTheRightSideOfIn]; results/SubqueryWithAJoinAsTheRightSideOfIn.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-10"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "FindSubqueryWithAJoinAsTheRightSideOfIn.jpql", "lang": "jpql" }
+  ],
+  "items": [
+    {
+      "name": "FindSubqueryWithAJoinAsTheRightSideOfIn",
+      "args": {},
+      "ordered": false,
+      "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
+      "returns": "entity",
+      "reference": "reference/FindSubqueryWithAJoinAsTheRightSideOfIn.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

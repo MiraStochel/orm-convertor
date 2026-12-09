@@ -1,0 +1,77 @@
+# The database of the judges and the container of the Java judge. Nothing here belongs to the
+# tool under comparison or depends on it.
+#
+#   docker compose -f experiments/judge/compose.yml up -d --wait sqlserver
+#   docker compose -f experiments/judge/compose.yml --profile judge build judge-java
+#   experiments/judge/java/judge.sh <input folder> <attempt folder> --target <Framework> --out <verdict file>
+#
+# sqlserver is one SQL Server for both judges. The .NET judge reaches it from the host through
+# the published port, the Java judge from its container through the network "judge".
+# A reply is untrusted code and the Java judge runs it, so the network "judge" is internal: a
+# container on it reaches the database and nothing else, not the host and not the internet.
+name: experiments
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-CU27-GDR1-ubuntu-22.04@sha256:cf8f0ab2ebe61feec2eed2629061a07d247f791c2a8ddda74a4ac9f06a291718
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${EXPERIMENTS_SA_PASSWORD:-Experiments_123}
+    ports:
+      - "${EXPERIMENTS_SQL_PORT:-1450}:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - judge
+      - published
+    mem_limit: 2g
+    healthcheck:
+      # The client tools moved between image versions; the first path that exists is used.
+      test:
+        - CMD-SHELL
+        - >-
+          for tool in /opt/mssql-tools18/bin/sqlcmd /opt/mssql-tools/bin/sqlcmd; do
+          if [ -x "$$tool" ]; then
+          exec "$$tool" -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b -o /dev/null;
+          fi;
+          done;
+          exit 1
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  judge-java:
+    profiles:
+      - judge
+    build:
+      context: ./java
+    image: experiments-judge-java
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      EXPERIMENTS_JDBC: jdbc:sqlserver://sqlserver:1433;encrypt=true;trustServerCertificate=true
+      EXPERIMENTS_JDBC_USER: sa
+      EXPERIMENTS_JDBC_PASSWORD: ${EXPERIMENTS_SA_PASSWORD:-Experiments_123}
+      EXPERIMENTS_QUERY_TIMEOUT: ${EXPERIMENTS_QUERY_TIMEOUT:-120}
+      EXPERIMENTS_KEEP_SCHEMA: ${EXPERIMENTS_KEEP_SCHEMA:-0}
+    volumes:
+      # Inputs and attempts are read from the folder experiments/, which the container cannot write.
+      - ..:/experiments:ro
+      # Verdicts and extracted files go here. judge.sh mounts the folders of its --out and --work
+      # arguments itself, under /w, and does not use this mount.
+      - ${EXPERIMENTS_OUT:-./java/work}:/out
+    networks:
+      - judge
+    mem_limit: 2g
+    restart: "no"
+
+networks:
+  judge:
+    internal: true
+  published: {}
+
+volumes:
+  sqlserver-data: {}

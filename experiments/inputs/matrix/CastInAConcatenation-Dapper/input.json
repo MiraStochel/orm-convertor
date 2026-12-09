@@ -1,0 +1,27 @@
+{
+  "id": "CastInAConcatenation-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "CastInAConcatenation" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CastInAConcatenation]; entities/dapper/Shop.cs; CastInAConcatenation/dapper/FindCastInAConcatenation.sql; CastInAConcatenation/dapper/FindCastInAConcatenation.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CastInAConcatenation]; results/CastInAConcatenation.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindCastInAConcatenation.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindCastInAConcatenation",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "Label" ],
+      "returns": "projection",
+      "reference": "reference/FindCastInAConcatenation.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

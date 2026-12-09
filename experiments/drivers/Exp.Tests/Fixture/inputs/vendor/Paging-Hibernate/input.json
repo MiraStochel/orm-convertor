@@ -1,0 +1,19 @@
+{
+  "id": "Paging-Hibernate",
+  "population": "external",
+  "source": "Hibernate",
+  "stratum": { "kind": "project excerpt", "category": "Paging" },
+  "origin": { "from": "an example project, written for the tests of the pipeline" },
+  "files": [ { "file": "Product.java", "lang": "java" }, { "file": "FirstProducts.jpql", "lang": "jpql" } ],
+  "items": [
+    {
+      "name": "FirstProducts",
+      "args": { "count": 2 },
+      "ordered": true,
+      "fields": [ "productId" ],
+      "returns": "entity",
+      "reference": "reference/FirstProducts.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

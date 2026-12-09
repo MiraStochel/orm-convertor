@@ -1,0 +1,34 @@
+{
+  "id": "keycloak-Hibernate",
+  "population": "external",
+  "source": "Hibernate",
+  "stratum": { "kind": "case study", "category": "keycloak" },
+  "origin": {
+    "from": "Repository path ORMConvertor/SampleData/ThirdParty/keycloak at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of entities/, the folder itself, schema.sql, README.md and the licence. An excerpt of keycloak/keycloak (https://github.com/keycloak/keycloak) at its commit 5cbbdebe021e67ca834ed074dc59e13b3c224cfa of 2026-10-13. The upstream source is older than firstPublic, which is the date the excerpt was first committed to this repository.",
+    "firstPublic": "2026-10-13"
+  },
+  "files": [
+    { "file": "ClientAttributeEntity.java", "lang": "java" },
+    { "file": "ClientEntity.java", "lang": "java" },
+    { "file": "ClientScopeAttributeEntity.java", "lang": "java" },
+    { "file": "ClientScopeClientMappingEntity.java", "lang": "java" },
+    { "file": "ClientScopeEntity.java", "lang": "java" },
+    { "file": "ClientScopeRoleMappingEntity.java", "lang": "java" },
+    { "file": "CompositeRoleEntity.java", "lang": "java" },
+    { "file": "CredentialEntity.java", "lang": "java" },
+    { "file": "FederatedIdentityEntity.java", "lang": "java" },
+    { "file": "GroupAttributeEntity.java", "lang": "java" },
+    { "file": "GroupEntity.java", "lang": "java" },
+    { "file": "GroupRoleMappingEntity.java", "lang": "java" },
+    { "file": "ProtocolMapperEntity.java", "lang": "java" },
+    { "file": "RoleAttributeEntity.java", "lang": "java" },
+    { "file": "RoleEntity.java", "lang": "java" },
+    { "file": "UserAttributeEntity.java", "lang": "java" },
+    { "file": "UserConsentClientScopeEntity.java", "lang": "java" },
+    { "file": "UserConsentEntity.java", "lang": "java" },
+    { "file": "UserEntity.java", "lang": "java" },
+    { "file": "UserGroupMembershipEntity.java", "lang": "java" },
+    { "file": "UserRequiredActionEntity.java", "lang": "java" },
+    { "file": "UserRoleMappingEntity.java", "lang": "java" }
+  ]
+}

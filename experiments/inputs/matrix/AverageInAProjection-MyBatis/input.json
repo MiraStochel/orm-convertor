@@ -1,0 +1,34 @@
+{
+  "id": "AverageInAProjection-MyBatis",
+  "population": "matrix",
+  "source": "MyBatis",
+  "stratum": { "kind": "query category", "category": "AverageInAProjection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [AverageInAProjection]; entities/mybatis/ShopCustomer.java; entities/mybatis/ShopOrder.java; entities/mybatis/ShopOrderLine.java; entities/mybatis/ShopOrderLineAllocation.java; entities/mybatis/ShopProduct.java; entities/mybatis/ShopDepartment.java; entities/mybatis/ShopProductLink.java; entities/mybatis/ShopMapper.xml; AverageInAProjection/mybatis/FindAverageInAProjectionMapper.xml; AverageInAProjection/dapper/FindAverageInAProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [AverageInAProjection]; results/AverageInAProjection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-22"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "ShopMapper.xml", "lang": "xml" },
+    { "file": "FindAverageInAProjectionMapper.xml", "lang": "xml" }
+  ],
+  "items": [
+    {
+      "name": "FindAverageInAProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId", "AverageQuantity", "AveragePrice" ],
+      "returns": "projection",
+      "reference": "reference/FindAverageInAProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

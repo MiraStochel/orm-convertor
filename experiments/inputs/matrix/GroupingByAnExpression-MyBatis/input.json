@@ -1,0 +1,34 @@
+{
+  "id": "GroupingByAnExpression-MyBatis",
+  "population": "matrix",
+  "source": "MyBatis",
+  "stratum": { "kind": "query category", "category": "GroupingByAnExpression" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [GroupingByAnExpression]; entities/mybatis/ShopCustomer.java; entities/mybatis/ShopOrder.java; entities/mybatis/ShopOrderLine.java; entities/mybatis/ShopOrderLineAllocation.java; entities/mybatis/ShopProduct.java; entities/mybatis/ShopDepartment.java; entities/mybatis/ShopProductLink.java; entities/mybatis/ShopMapper.xml; GroupingByAnExpression/mybatis/FindGroupingByAnExpressionMapper.xml; GroupingByAnExpression/dapper/FindGroupingByAnExpression.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [GroupingByAnExpression]; results/GroupingByAnExpression.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "ShopMapper.xml", "lang": "xml" },
+    { "file": "FindGroupingByAnExpressionMapper.xml", "lang": "xml" }
+  ],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "args": {},
+      "ordered": false,
+      "fields": [ "PlacedYear", "CompanyId", "KeyAccount", "OrderCount" ],
+      "returns": "projection",
+      "reference": "reference/FindGroupingByAnExpression.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

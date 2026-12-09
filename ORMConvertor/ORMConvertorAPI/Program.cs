@@ -40,18 +40,14 @@ public class Program
         // every environment, because the REST contract is a public surface whose changes the
         // annotation of every release names (decision 098), and a contract nobody can read in
         // Production is not much of a contract. Swashbuckle is kept for the UI only - one
-        // document, one generator, so the two cannot describe different APIs.
+        // document, one generator, so the two cannot describe different APIs. What the
+        // document says in words is OpenApiDescription, the endpoints and the XML
+        // documentation comments of the types. The argument stays a lambda: the source
+        // generator that carries those comments into the document intercepts this call,
+        // and with a method group in its place it intercepts nothing and every schema
+        // loses its description (OpenApiDocumentTest holds it).
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddOpenApi(options =>
-            // Without this the document would state a version of its own, which is exactly
-            // the second place decision 034 exists to prevent. The number comes from the
-            // assembly, so the contract cannot claim a version the build did not produce.
-            options.AddDocumentTransformer((document, _, _) =>
-            {
-                document.Info.Title = "ORMConvertor";
-                document.Info.Version = ToolRelease.Version;
-                return Task.CompletedTask;
-            }));
+        builder.Services.AddOpenApi(options => OpenApiDescription.Configure(options));
 
         var app = builder.Build();
 

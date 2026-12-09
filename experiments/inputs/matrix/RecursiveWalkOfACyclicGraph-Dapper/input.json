@@ -1,0 +1,27 @@
+{
+  "id": "RecursiveWalkOfACyclicGraph-Dapper",
+  "population": "matrix",
+  "source": "Dapper",
+  "stratum": { "kind": "query category", "category": "RecursiveWalkOfACyclicGraph" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [RecursiveWalkOfACyclicGraph]; entities/dapper/Shop.cs; RecursiveWalkOfACyclicGraph/dapper/FindRecursiveWalkOfACyclicGraph.sql; RecursiveWalkOfACyclicGraph/dapper/FindRecursiveWalkOfACyclicGraph.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [RecursiveWalkOfACyclicGraph]; results/RecursiveWalkOfACyclicGraph.txt (the stored result the reference returns).",
+    "firstPublic": "2026-10-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindRecursiveWalkOfACyclicGraph.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph",
+      "args": {},
+      "ordered": false,
+      "fields": [ "ProductId" ],
+      "returns": "projection",
+      "reference": "reference/FindRecursiveWalkOfACyclicGraph.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

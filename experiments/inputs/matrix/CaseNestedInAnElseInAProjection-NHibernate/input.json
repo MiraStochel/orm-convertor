@@ -1,0 +1,28 @@
+{
+  "id": "CaseNestedInAnElseInAProjection-NHibernate",
+  "population": "matrix",
+  "source": "NHibernate",
+  "stratum": { "kind": "query category", "category": "CaseNestedInAnElseInAProjection" },
+  "origin": {
+    "from": "Repository at commit a2d23c02006a9274973b5dc833ac61c88e920a1d. Under ORMConvertor/Tests/Database/QueryShapes: categories.txt [CaseNestedInAnElseInAProjection]; entities/nhibernate/Shop.cs; entities/nhibernate/Shop.hbm.xml; CaseNestedInAnElseInAProjection/nhibernate/FindCaseNestedInAnElseInAProjection.hql; CaseNestedInAnElseInAProjection/dapper/FindCaseNestedInAnElseInAProjection.sql (the reference); FixtureData.sql (the tables and rows). Under ORMConvertor/Tests/Database/Differential: matrix.txt [CaseNestedInAnElseInAProjection]; results/CaseNestedInAnElseInAProjection.txt (the stored result the reference returns).",
+    "firstPublic": "2026-11-01"
+  },
+  "schema": "../_shared/shop-schema.sql",
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindCaseNestedInAnElseInAProjection.hql", "lang": "hql" }
+  ],
+  "items": [
+    {
+      "name": "FindCaseNestedInAnElseInAProjection",
+      "args": {},
+      "ordered": false,
+      "fields": [ "LineNumber", "Volume" ],
+      "returns": "projection",
+      "reference": "reference/FindCaseNestedInAnElseInAProjection.sql",
+      "referenceVerified": "canonical"
+    }
+  ]
+}

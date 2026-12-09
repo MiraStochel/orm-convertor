@@ -1,0 +1,141 @@
+namespace Experiments.Drivers;
+
+/// <summary>
+/// `exp sample`: the list of cells. Every pair of an input and a target other than its source
+/// falls into a stratum (population, kind of input, ecosystems of source and target, category).
+/// A stratum above the quota gives a seeded draw of the quota, a stratum at or below it is taken
+/// whole, and every drawn pair gets every variant.
+/// </summary>
+internal static class Sample
+{
+    public static readonly Command Command = new(
+        "sample",
+        "sample --inputs <root> --populations <list> [--all <populations taken whole>] --targets <all|list> --variants <list> --quota <n per stratum> --seed <n> --out <cells.tsv>",
+        ["inputs", "populations", "all", "targets", "variants", "quota", "seed", "out"],
+        [],
+        Run);
+
+    public static readonly string[] StrataColumns = ["population", "stratum", "size", "quota", "drawn", "seed"];
+
+    /// <summary>The file of the strata beside a file of cells: `cells.tsv` gives `cells.strata.tsv`.</summary>
+    public static string StrataFile(string cellsFile) =>
+        Path.Combine(Path.GetDirectoryName(Path.GetFullPath(cellsFile))!, Path.GetFileNameWithoutExtension(cellsFile) + ".strata.tsv");
+
+    private static int Run(Arguments arguments, Context context)
+    {
+        arguments.NoMoreThan(0);
+        var layout = Layout.Find(context, arguments.Option("inputs"));
+        var frameworks = Frameworks.Load(layout);
+        var root = arguments.Option("inputs") ?? layout.Inputs;
+        var sampled = arguments.List("populations");
+        var whole = arguments.List("all");
+        var populations = sampled.Concat(whole).Distinct(StringComparer.Ordinal).ToList();
+        if (populations.Count == 0)
+        {
+            throw new ExpException("Name at least one population with --populations or --all.");
+        }
+
+        foreach (var population in populations.Where(population => !Inputs.Populations.Contains(population)))
+        {
+            throw new ExpException($"Unknown population '{population}'. Known: {string.Join(", ", Inputs.Populations)}.");
+        }
+
+        var targets = arguments.Required("targets") == "all" ? [.. frameworks.All.Select(framework => framework.Id)] : arguments.List("targets");
+        foreach (var target in targets)
+        {
+            frameworks.Get(target);
+        }
+
+        var variants = arguments.List("variants");
+        if (variants.Length == 0)
+        {
+            throw new ExpException("The option --variants is required.");
+        }
+
+        var quota = arguments.Integer("quota", whole.Length == populations.Count ? int.MaxValue : null);
+        if (quota < 1)
+        {
+            throw new ExpException("The quota is at least 1.");
+        }
+
+        if (!long.TryParse(arguments.Required("seed"), out var seed))
+        {
+            throw new ExpException("The option --seed needs a whole number.");
+        }
+
+        var output = arguments.Required("out");
+        var problems = new List<string>();
+        var inputs = Inputs.LoadAll(root, frameworks, problems).Where(input => populations.Contains(input.Population)).ToList();
+        if (problems.Count > 0)
+        {
+            throw new ExpException($"{problems[0]} (`exp inputs check` lists every problem.)");
+        }
+
+        var (cells, strata) = Draw(inputs, frameworks, targets, variants, whole, quota, seed);
+        if (cells.Count == 0)
+        {
+            throw new ExpException("No input of the named populations has a target among the named ones.");
+        }
+
+        Cell.Table(cells).Write(output);
+        strata.Write(StrataFile(output));
+        context.Out.WriteLine($"{cells.Count} cells of {strata.Rows.Count} strata, seed {seed}.");
+        return 0;
+    }
+
+    /// <summary>
+    /// The draw. Within a stratum the pairs are sorted ordinally by `&lt;set&gt;/&lt;input&gt;|&lt;target&gt;`,
+    /// shuffled by a generator seeded with `&lt;seed&gt;|&lt;population&gt;|&lt;stratum&gt;`, and the first
+    /// `quota` pairs are taken. A stratum therefore keeps its draw when another stratum changes.
+    /// </summary>
+    internal static (List<Cell> Cells, Tsv Strata) Draw(
+        IReadOnlyList<Input> inputs, Frameworks frameworks, IReadOnlyList<string> targets, IReadOnlyList<string> variants,
+        IReadOnlyList<string> whole, int quota, long seed)
+    {
+        var pairs = new List<(Input Input, string Target, string Stratum)>();
+        foreach (var input in inputs)
+        {
+            var source = frameworks.Get(input.Source);
+            foreach (var target in targets.Where(target => target != input.Source))
+            {
+                pairs.Add((input, target, $"{input.Kind}|{source.Ecosystem}>{frameworks.Get(target).Ecosystem}|{input.Category}"));
+            }
+        }
+
+        var strata = new Tsv(StrataColumns);
+        var drawn = new List<(Input Input, string Target, string Stratum)>();
+        foreach (var stratum in pairs
+            .GroupBy(pair => (pair.Input.Population, pair.Stratum))
+            .OrderBy(group => group.Key.Population, StringComparer.Ordinal)
+            .ThenBy(group => group.Key.Stratum, StringComparer.Ordinal))
+        {
+            var members = stratum.OrderBy(pair => $"{pair.Input.Key}|{pair.Target}", StringComparer.Ordinal).ToList();
+            var all = whole.Contains(stratum.Key.Population);
+            var taken = members;
+            if (!all && members.Count > quota)
+            {
+                var random = Prng.From($"{seed}|{stratum.Key.Population}|{stratum.Key.Stratum}");
+                var shuffled = members.ToList();
+                random.Shuffle(shuffled);
+                taken = [.. shuffled.Take(quota)];
+            }
+
+            drawn.AddRange(taken);
+            var row = strata.Add();
+            row["population"] = stratum.Key.Population;
+            row["stratum"] = stratum.Key.Stratum;
+            row["size"] = members.Count.ToString();
+            row["quota"] = all ? "all" : quota.ToString();
+            row["drawn"] = taken.Count.ToString();
+            row["seed"] = seed.ToString();
+        }
+
+        var cells = drawn
+            .OrderBy(pair => pair.Input.Key, StringComparer.Ordinal)
+            .ThenBy(pair => pair.Target, StringComparer.Ordinal)
+            .SelectMany(pair => variants.Select(variant =>
+                new Cell(Cell.IdOf(pair.Input.Key, pair.Target, variant), pair.Input.Key, pair.Target, variant, pair.Input.Population, pair.Stratum)))
+            .ToList();
+        return (cells, strata);
+    }
+}

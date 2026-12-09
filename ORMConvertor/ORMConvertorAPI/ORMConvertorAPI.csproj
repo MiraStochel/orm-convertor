@@ -6,6 +6,17 @@
     <UserSecretsId>ormconvertor-api-b3a80a01-e8e9-489a-8809-7bff31df80f0</UserSecretsId>
   </PropertyGroup>
 
+  <!-- The descriptions of the OpenAPI document come from the XML documentation comments:
+       the source generator of Microsoft.AspNetCore.OpenApi reads the documentation file of
+       this project and of every referenced project that writes one - Model,
+       AbstractWrappers, DatabaseCatalog and SampleData, whose types the contract carries.
+       CS1591 and CS1573 are off because the file is written for that reader, not as a
+       demand that every public member and every parameter be commented. -->
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Swashbuckle.AspNetCore" />
