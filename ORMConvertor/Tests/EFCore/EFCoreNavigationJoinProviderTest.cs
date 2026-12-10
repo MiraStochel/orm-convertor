@@ -83,4 +83,19 @@ public class EFCoreNavigationJoinProviderTest
         Assert.Contains("LEFT JOIN [Regions]", sql, StringComparison.Ordinal);
         Assert.DoesNotContain("INNER JOIN", sql, StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// Under a filter EF Core keeps the left join of an optional reference, <c>!=</c> included,
+    /// and lets the absent row through as C# does - where NHibernate's provider joins inner
+    /// (decision 220).
+    /// </summary>
+    [Fact]
+    public void AnOptionalReferenceUnderANegatedComparisonStaysLeft()
+    {
+        var sql = Translate("OptionalNotEqual", optionalCustomer: true, "ctx.Set<Order>().Where(o => o.Customer!.CustomerName != \"A\").Select(o => o.Total)");
+
+        Assert.Contains("LEFT JOIN [Customers]", sql, StringComparison.Ordinal);
+        Assert.Contains("IS NULL", sql, StringComparison.Ordinal);
+        Assert.DoesNotContain("INNER JOIN", sql, StringComparison.Ordinal);
+    }
 }

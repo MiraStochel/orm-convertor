@@ -245,6 +245,14 @@ public class EFCoreLinqQueryParser(
     /// provider replace it with the table's history - every version of a row, or the versions
     /// valid at a point or within a period -, where the artifact would read the current rows.
     /// </summary>
+    /// <summary>
+    /// IgnoreQueryFilters() without arguments switches every global query filter of the query
+    /// off; with the names of filters, EF Core 10's named filters, only those, which the reading
+    /// does not tell apart (decision 222).
+    /// </summary>
+    protected override bool ProviderStepIgnoresRowFilters(InvocationExpressionSyntax step)
+        => step.Expression is MemberAccessExpressionSyntax { Name.Identifier.Text: "IgnoreQueryFilters" } && step.ArgumentList.Arguments.Count == 0;
+
     protected override QueryFeature? ProviderStepChangesTheRowSet(string method) => method switch
     {
         "FromSql" or "FromSqlRaw" or "FromSqlInterpolated" => QueryFeature.Filtering,

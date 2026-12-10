@@ -71,6 +71,9 @@ public enum JpaAttributeKind
 
 public sealed class JpaAttributeFacts
 {
+    /// <summary>The @Convert annotation of the attribute as written, or null (decision 223).</summary>
+    public string? ValueConversion { get; set; }
+
     public required string Name { get; init; }
 
     public JpaAttributeKind Kind { get; set; } = JpaAttributeKind.Basic;

@@ -68,6 +68,9 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// <summary>The roots met while the query was read whose entity is a type parameter (<see cref="TypeParameterOf"/>).</summary>
     private readonly List<ExpressionSyntax> genericRoots = [];
 
+    /// <summary>The names of the enclosing scope the query being read takes as its parameters, bare or as the head of a member.</summary>
+    private readonly List<IdentifierNameSyntax> capturedNames = [];
+
     private string sourceAlias = "t";
 
     /// <summary>
@@ -231,6 +234,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             unread = null;
             followed.Clear();
             genericRoots.Clear();
+            capturedNames.Clear();
             implicitJoins.Clear();
 
             // Given before the reading, to every query, so that a refused one does not
@@ -375,13 +379,27 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// reference leads to may be absent - its foreign key may hold NULL, from the mapping's own
     /// statements in the order the EF Core entity builder reads them, or the row it is crossed
     /// from may itself be absent - and the provider answers with the join it writes. Both
-    /// providers the tool reads answer alike, as measured against their pinned versions: EF Core
-    /// writes a left join for an optional reference and an inner one for a required one, and
-    /// NHibernate's provider writes a left outer join wherever the navigation stands outside
-    /// a filter that NULL cannot satisfy, which over a required reference returns the rows an
-    /// inner join does (<c>NHibernate/NHibernateLinqProviderTest</c>).
+    /// providers the tool reads answer alike here, as measured against their pinned versions:
+    /// EF Core writes a left join for an optional reference and an inner one for a required
+    /// one, and NHibernate's provider writes a left outer join, which over a required
+    /// reference returns the rows an inner join does (<c>NHibernate/NHibernateLinqProviderTest</c>).
+    /// Where NHibernate's provider narrows that join after a filter is read is
+    /// <see cref="ImplicitJoinsAFilterMakesInner"/>.
     /// </summary>
     protected virtual JoinKind ImplicitJoinKind(bool optional) => optional ? JoinKind.Left : JoinKind.Inner;
+
+    /// <summary>
+    /// The implicit joins a filter makes inner, by the aliases of their rows (decision 220): a
+    /// fact about the provider. <paramref name="predicate"/> is the body of a Where - also one
+    /// the reading synthesized from Count(predicate), First(predicate) or Any(predicate) -,
+    /// already read; <paramref name="joinsCrossed"/> gives the aliases of the implicit joins
+    /// a path in it crosses, in order, empty for any expression that is no such path. The
+    /// shared reader turns each named join inner, for the whole body, as the provider does.
+    /// The default narrows none: EF Core 10.0.10 keeps the left join under every filter.
+    /// </summary>
+    protected virtual IReadOnlyCollection<string> ImplicitJoinsAFilterMakesInner(
+        ExpressionSyntax predicate,
+        Func<ExpressionSyntax, IReadOnlyList<string>> joinsCrossed) => [];
 
     /// <summary>
     /// The provider's own pattern function, when it has one and the invocation is it: EF Core's
@@ -411,6 +429,13 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// knows none.
     /// </summary>
     protected virtual QueryFeature? ProviderStepChangesTheRowSet(string method) => null;
+
+    /// <summary>
+    /// Whether the step has the query read every row whatever filter the provider puts on the
+    /// entities it reads (decision 222): EF Core's IgnoreQueryFilters() without arguments. The
+    /// default knows no such step.
+    /// </summary>
+    protected virtual bool ProviderStepIgnoresRowFilters(InvocationExpressionSyntax step) => false;
 
     /// <summary>
     /// The statement a step of the provider's API runs the chain as, where the step makes the
@@ -1451,6 +1476,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         }
 
         EmitChain(queryRoot!, steps);
+        ReportWorkAroundTheQuery(query.Chain);
 
         foreach (var nested in genericRoots.Distinct().OrderBy(node => node.SpanStart))
         {
@@ -1459,6 +1485,87 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
 
         var covered = followed.Prepend(query.Chain).ToList();
         ReportRefusedClauses(root, rewriter, node => covered.Any(read => read.Span.Contains(node.Span)));
+    }
+
+    /// <summary>
+    /// What the member holding the query does besides handing it over, which the generated
+    /// method - the query alone, its values parameters - does not hold: a value the query reads
+    /// from a local the member computes before it (<c>var pattern = "%" + text.Trim() + "%"</c>,
+    /// <c>var cutoff = clock.GetUtcNow()…</c>), which becomes a parameter the caller computes;
+    /// a statement before the query that may return or throw without it - a guard -, and a
+    /// condition the query stands under, which the caller then keeps. Neither changes the rows
+    /// of the query for the values it is given, so each is a <c>Loss</c> of the query, by name.
+    /// </summary>
+    private void ReportWorkAroundTheQuery(ExpressionSyntax chain)
+    {
+        var locals = new HashSet<string>(StringComparer.Ordinal);
+        // A name the reading synthesized (Find, a terminal's predicate) stands in no tree of
+        // the unit and was declared by nothing in it.
+        foreach (var name in capturedNames.Where(name => name.SyntaxTree == chain.SyntaxTree))
+        {
+            if (variables.DeclarationOf(name) is { Holder: QueryVariables.Holder.Local } declaration
+                && locals.Add(name.Identifier.Text))
+            {
+                var computed = declaration.Writes.FirstOrDefault(write => write is not null);
+                Report(
+                    ConversionRecordKind.Loss,
+                    $"The query reads '{name.Identifier.Text}', a local the member computes before the query{(computed is null ? string.Empty : $" as '{Abbreviated(computed)}'")}; the generated method takes it as a parameter, so its caller computes the value.",
+                    QueryFeature.QueryParameter);
+            }
+        }
+
+        SyntaxNode node = chain;
+        while (node.Parent is { } parent && !IsMemberBody(parent))
+        {
+            switch (parent)
+            {
+                case BlockSyntax block when node is StatementSyntax statement:
+                    foreach (var before in block.Statements.TakeWhile(candidate => candidate != statement).Where(MayEndTheMember))
+                    {
+                        Report(
+                            ConversionRecordKind.Loss,
+                            $"The member runs '{Abbreviated(before)}' before the query, which may return or throw without running it; the generated method holds the query alone, so its caller keeps that condition.");
+                    }
+
+                    break;
+
+                case IfStatementSyntax conditional when node != conditional.Condition:
+                    Report(
+                        ConversionRecordKind.Loss,
+                        $"The query stands under 'if ({Abbreviated(conditional.Condition)})', which the generated method does not hold; its caller decides whether the query runs.");
+                    break;
+
+                case ElseClauseSyntax { Parent: IfStatementSyntax conditional }:
+                    Report(
+                        ConversionRecordKind.Loss,
+                        $"The query stands in the else of 'if ({Abbreviated(conditional.Condition)})', which the generated method does not hold; its caller decides whether the query runs.");
+                    break;
+
+                case SwitchSectionSyntax or SwitchExpressionArmSyntax or CatchClauseSyntax:
+                    Report(
+                        ConversionRecordKind.Loss,
+                        $"The query stands in '{Abbreviated(parent)}', which the generated method does not hold; its caller decides whether the query runs.");
+                    break;
+            }
+
+            node = parent;
+        }
+
+        static bool IsMemberBody(SyntaxNode node) => node is BaseMethodDeclarationSyntax or LocalFunctionStatementSyntax
+            or AnonymousFunctionExpressionSyntax or AccessorDeclarationSyntax or PropertyDeclarationSyntax or TypeDeclarationSyntax;
+
+        // A return, a throw, a yield break or a goto of the member itself - not one inside a
+        // lambda or a local function the statement declares.
+        static bool MayEndTheMember(StatementSyntax statement) => statement
+            .DescendantNodesAndSelf(descend => !IsMemberBody(descend))
+            .Any(inner => inner is ReturnStatementSyntax or ThrowStatementSyntax or ThrowExpressionSyntax or GotoStatementSyntax
+                || (inner is YieldStatementSyntax yield && yield.IsKind(SyntaxKind.YieldBreakStatement)));
+
+        static string Abbreviated(SyntaxNode written)
+        {
+            var text = string.Join(" ", written.ToString().Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries).Select(line => line.Trim()));
+            return text.Length <= 80 ? text : text[..77] + "...";
+        }
     }
 
     /// <summary>
@@ -2991,6 +3098,18 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                     break;
                 }
 
+                // A step that has the query read every row whatever filter the provider puts on
+                // an entity - EF Core's IgnoreQueryFilters() - reveals that the entity it starts
+                // from has one, and the query ignores all of them (decision 222).
+                if (ProviderStepIgnoresRowFilters(step.Node))
+                {
+                    queryBuilder.IgnoresRowFilters = true;
+                    if (row is EntityRow { Map: { } filtered })
+                    {
+                        filtered.RowFilter ??= $"a global query filter, which {step.Name}() in a query over it reveals";
+                    }
+                }
+
                 ReportUnsupported(step.Name, null);
                 break;
         }
@@ -3281,6 +3400,56 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         }
 
         queryBuilder.Where(condition);
+
+        foreach (var alias in ImplicitJoinsAFilterMakesInner(body!, ImplicitJoinsCrossedBy))
+        {
+            MakeImplicitJoinInner(alias);
+        }
+    }
+
+    /// <summary>
+    /// The aliases of the implicit joins the reference path <paramref name="expression"/>
+    /// crosses, in order, as the reading made them in this body (decision 148); empty where
+    /// the expression is no path through a reference or crosses no join - a path to a
+    /// foreign key reads the column of its holder.
+    /// </summary>
+    private IReadOnlyList<string> ImplicitJoinsCrossedBy(ExpressionSyntax expression)
+    {
+        if (PathOf(Unparenthesized(expression)) is not { Count: >= 3 } path || HeadOf(path, out var index) is not { } current)
+        {
+            return [];
+        }
+
+        var crossed = new List<string>();
+        for (; index < path.Count - 1; index++)
+        {
+            if (!implicitJoins.TryGetValue($"{current.Alias}.{path[index]}", out var joined))
+            {
+                break;
+            }
+
+            crossed.Add(joined.Alias);
+            current = joined;
+        }
+
+        return crossed;
+    }
+
+    /// <summary>
+    /// Turns the implicit join under <paramref name="alias"/> inner for the whole body
+    /// (decision 220): its row is no longer optional for what the body reads after, and the
+    /// join the query builder recorded becomes inner wherever it stands.
+    /// </summary>
+    private void MakeImplicitJoinInner(string alias)
+    {
+        foreach (var (key, joined) in implicitJoins.ToList())
+        {
+            if (joined.Optional && string.Equals(joined.Alias, alias, StringComparison.OrdinalIgnoreCase))
+            {
+                implicitJoins[key] = joined with { Optional = false };
+                queryBuilder.NarrowJoinToInner(alias);
+            }
+        }
     }
 
     /// <summary>
@@ -6048,6 +6217,11 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             // a value from the enclosing scope, read as a bare name is (decision 083). Before
             // the column reading, which would take the name for an alias no row has.
             case MemberAccessExpressionSyntax captured when CapturedMemberName(captured) is { } capturedName:
+                if (captured.Expression is IdentifierNameSyntax capturedHead)
+                {
+                    capturedNames.Add(capturedHead);
+                }
+
                 return QueryOperand.Bound(QueryParameter.Named(capturedName));
 
             case MemberAccessExpressionSyntax member when member.Expression is IdentifierNameSyntax identifier:
@@ -6263,7 +6437,14 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             current = joined;
         }
 
-        var relation = RelationOf(current.Map, path[^1])!;
+        // A path that ends on a column behind the references (o.Customer.CustomerName == null)
+        // is no test of a reference: the comparison reads it as a path to a column, through
+        // the joins just made.
+        if (RelationOf(current.Map, path[^1]) is not { } relation)
+        {
+            return false;
+        }
+
         var test = negated ? "!= null" : "== null";
         var why = relation switch
         {
@@ -7523,8 +7704,11 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// is one too (<see cref="CapturedMemberName"/>). What the value is, the chain does not
     /// say; the builder template derives the scalar from the other side of the comparison.
     /// </summary>
-    private static QueryOperand ValueFromScope(IdentifierNameSyntax identifier)
-        => QueryOperand.Bound(QueryParameter.Named(identifier.Identifier.Text));
+    private QueryOperand ValueFromScope(IdentifierNameSyntax identifier)
+    {
+        capturedNames.Add(identifier);
+        return QueryOperand.Bound(QueryParameter.Named(identifier.Identifier.Text));
+    }
 
     /// <summary>
     /// Reads a value over the one group of a correlated subquery back from the form the LINQ

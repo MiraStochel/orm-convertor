@@ -76,4 +76,13 @@ public class PropertyMap
     /// Positive-only like <see cref="IsVersion"/>: false means the padded value SQL returns.
     /// </summary>
     public bool TrimmedOnRead { get; set; }
+
+    /// <summary>
+    /// Code that converts the value between the column and the object, as the source states it
+    /// (decision 223) - EF Core's <c>HasConversion</c>, JPA's <c>@Convert</c>, NHibernate's
+    /// <c>YesNo</c>, <c>TrueFalse</c> or a user type -, which the representation does not carry;
+    /// null where the value is the column's. A fact, not a conversion: the query builder refuses
+    /// a query that reads the property.
+    /// </summary>
+    public string? ValueConversion { get; set; }
 }

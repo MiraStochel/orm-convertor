@@ -433,6 +433,15 @@ public sealed class EFCoreFluentConfigurationParser(
                     ReadRest(calls, i + 1, entity.Name, null, ["HasName", "HasAnnotation"]);
                     return;
 
+                // A global query filter (decision 222): every query over the entity gets it, the
+                // representation carries no condition of the entity, so the fact goes on the map
+                // and the query builder refuses a query over the entity that does not ignore it;
+                // the call itself is still a fact the artifact leaves out.
+                case "HasQueryFilter" when call.Arguments.Count > 0:
+                    Write(entity, call, () => entityBuilder.SetRowFilter($"the global query filter {Spelled(call)} of its configuration"));
+                    ReportUnread(call, entity.Name, null);
+                    break;
+
                 case "HasNoKey" when call.Arguments.Count == 0:
                     Write(entity, call, entityBuilder.MarkNoKey);
                     break;
@@ -753,6 +762,13 @@ public sealed class EFCoreFluentConfigurationParser(
                 default:
                     if (UnreadPropertyCalls.Contains(call.Name))
                     {
+                        // A value converter (decision 223): the property's value is not the
+                        // column's, which the query builder holds every query to.
+                        if (call.Name == "HasConversion")
+                        {
+                            Write(entity, call, () => entityBuilder.SetValueConversion(property, $"the value converter {Spelled(call)} of its configuration"));
+                        }
+
                         if (GenerationCalls.Contains(call.Name))
                         {
                             context.MarkGenerationCall(entity.Name, property, call.Name);

@@ -33,7 +33,8 @@ namespace NHibernateWrappers;
 /// </summary>
 public class NHibernateHqlQueryParser(
     Func<AbstractQueryBuilder> queryBuilders,
-    IReadOnlyDictionary<string, ScalarType>? statedScalars = null) : IQueryParser
+    IReadOnlyDictionary<string, ScalarType>? statedScalars = null,
+    NHibernateReadingContext? readingContext = null) : IQueryParser
 {
     /// <summary>
     /// The builder of the query being read. Assigned at the start of every Parse from the
@@ -83,6 +84,9 @@ public class NHibernateHqlQueryParser(
     /// a subquery sees the enclosing aliases and its own shadow them (decision 061).
     /// </summary>
     private Dictionary<string, EntityMap?> aliases = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>How deep in subqueries the reading is: a projection at depth 0 is what the query hands over.</summary>
+    private int subQueryDepth;
 
     /// <summary>
     /// The implicit joins of the body being read (decision 144): the association a path
@@ -413,8 +417,10 @@ public class NHibernateHqlQueryParser(
     {
         var enclosingImplicitJoins = implicitJoins;
         var enclosingJoinCondition = readingJoinCondition;
+        var enclosingRootMayBeAbsent = rootMayBeAbsent;
         implicitJoins = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         readingJoinCondition = false;
+        rootMayBeAbsent = false;
 
         try
         {
@@ -424,6 +430,7 @@ public class NHibernateHqlQueryParser(
         {
             implicitJoins = enclosingImplicitJoins;
             readingJoinCondition = enclosingJoinCondition;
+            rootMayBeAbsent = enclosingRootMayBeAbsent;
         }
     }
 
@@ -711,6 +718,18 @@ public class NHibernateHqlQueryParser(
                 continue;
             }
 
+            // NHibernate 5.7.0 hands arithmetic over a decimal of stated precision and a whole
+            // number over as that whole number, rounded on the client half to even, which no
+            // target computes (decision 221); a value the server only compares is unaffected.
+            if (subQueryDepth == 0 && NHibernateHqlArithmetic.HandsOverADecimalAsAWholeNumber(operand, PropertyMapOf, StatesPrecision))
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"NHibernate 5.7.0 hands the projected value '{operand}' over as a whole number: arithmetic over a decimal whose mapping states a precision or a scale and a whole number is typed as the whole number, and the decimal the database computes is rounded half to even on the client, which no target does; writing cast(… as decimal) in the source keeps the fraction. No artifact was generated.",
+                    QueryFeature.Expression);
+                continue;
+            }
+
             queryBuilder.Project(operand, projection.Alias);
         }
     }
@@ -766,6 +785,9 @@ public class NHibernateHqlQueryParser(
         {
             kind = JoinKind.Inner;
         }
+
+        // Under a right or a full join the root's row may be absent too.
+        rootMayBeAbsent |= kind is JoinKind.Right or JoinKind.Full;
 
         ConsumeKeyword("join");
 
@@ -1772,7 +1794,16 @@ public class NHibernateHqlQueryParser(
         var enclosing = new Dictionary<string, EntityMap?>(aliases, StringComparer.OrdinalIgnoreCase);
 
         queryBuilder.Push();
-        ParseQueryBody();
+        subQueryDepth++;
+        try
+        {
+            ParseQueryBody();
+        }
+        finally
+        {
+            subQueryDepth--;
+        }
+
         sourceAlias = enclosingAlias;
         aliases = enclosing;
 
@@ -1955,6 +1986,47 @@ public class NHibernateHqlQueryParser(
     /* ---- expressions (decision 107) --------------------------------------------------- */
 
     /// <summary>
+    /// Whether the row of the root may be absent in this body: a right or a full join brings
+    /// rows the root has no counterpart in.
+    /// </summary>
+    private bool rootMayBeAbsent;
+
+    /// <summary>
+    /// An aggregate over a bare identification variable: count(c) counts the rows that have
+    /// c, as the providers write it - over the variable's key, measured by the claims tests
+    /// <c>CountOverAJoinVariableClaimsTest</c> and <c>NHibernate/NHibernateHqlProviderTest</c> -,
+    /// so a row a left join brought without c counts 0, not 1. COUNT(*) where the variable's
+    /// row cannot be absent - the root outside a right or a full join -, which counts the same
+    /// rows; the first column of the key otherwise, which a present row never holds NULL in. A
+    /// variable whose key is not known is refused by name. A distinct count and any other
+    /// aggregate over a bare variable keep the whole-row operand, which the gate refuses
+    /// (decisions 073 and 102).
+    /// </summary>
+    private QueryOperand AggregateOfVariable(string? variable, string function, bool distinct)
+    {
+        var whole = QueryOperand.Column(null, "*", function, distinct);
+        if (function != "COUNT"
+            || variable is null
+            || distinct
+            || (!rootMayBeAbsent && string.Equals(variable, sourceAlias, StringComparison.OrdinalIgnoreCase)))
+        {
+            return whole;
+        }
+
+        var key = aliases.TryGetValue(variable, out var map) ? map?.PrimaryKey?.Parts : null;
+        if (key is not { Count: > 0 })
+        {
+            Report(ConversionRecordKind.Failure,
+                $"The count of '{variable}' counts the rows that have it, which is a count over its key, and the key of the entity behind it is not known, so no target could count the same; no artifact was generated.",
+                QueryFeature.Aggregation);
+            return whole;
+        }
+
+        var column = key[0].PropertyMap;
+        return QueryOperand.Column(variable, column.ColumnName ?? column.Property.Name, function, distinct);
+    }
+
+    /// <summary>
     /// One of the five aggregates: over the whole row (<c>count(*)</c>, or the count of a
     /// declared alias), over a property, or over an expression (decision 107), with
     /// <c>distinct</c> inside the function as the modifier of the aggregate (decision 102).
@@ -1991,7 +2063,7 @@ public class NHibernateHqlQueryParser(
             }
             else if (argument is { IsColumn: true, IsAggregate: false, Property: "*" })
             {
-                aggregated = QueryOperand.Column(null, "*", function, distinct);
+                aggregated = AggregateOfVariable(argument.Table, function, distinct);
             }
             else if (argument.IsColumn)
             {
@@ -2394,6 +2466,18 @@ public class NHibernateHqlQueryParser(
     private const int NHibernateDecimalScale = 10;
 
     /// <summary>The number a column holds, through the entity behind its alias - the source's where it has none.</summary>
+    /// <summary>The property map behind a column, through the entity of its alias - the source's where it has none.</summary>
+    private PropertyMap? PropertyMapOf(QueryOperand column)
+        => aliases.TryGetValue(column.Table ?? sourceAlias, out var map) ? ColumnMember.TypedBy(map, column.Property!) : null;
+
+    /// <summary>Whether the mapping of the column's property states a precision or a scale, as the wrapper's mapping parser read it (decision 221).</summary>
+    private bool StatesPrecision(QueryOperand column)
+        => readingContext is not null
+           && aliases.TryGetValue(column.Table ?? sourceAlias, out var map)
+           && map is not null
+           && PropertyMapOf(column) is { } property
+           && readingContext.StatesPrecision(map.Entity.Name, property.Property.Name);
+
     private ColumnNumber? ColumnMapping(QueryOperand column)
         => aliases.TryGetValue(column.Table ?? sourceAlias, out var map) ? ColumnNumber.Of(ColumnMember.TypedBy(map, column.Property!)) : null;
 

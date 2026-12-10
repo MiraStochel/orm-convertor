@@ -214,6 +214,53 @@ public class NHibernateLinqProviderTest
         Assert.Contains(hallmark, sql);
     }
 
+    /// <summary>
+    /// When the provider turns the left outer join of a navigation inner (decision 220): after
+    /// a Where whose predicate cannot be true when the joined row is absent, for the whole
+    /// query. A value read through the absent row is null, and so is arithmetic, a cast or
+    /// <c>Length</c> over it and its comparison with anything but the null literal - under
+    /// <c>!=</c> too, although the SQL the provider writes for it, <c>&lt;&gt; ? or … is null</c>,
+    /// lets a NULL through, so there the kind decides the rows; <c>== null</c> is true;
+    /// <c>&amp;&amp;</c>, <c>||</c> and <c>!</c> combine as in SQL; a method call, <c>??</c> and
+    /// the conditional operator may be anything. <c>Combined/LinqReferencePathTest</c> reads
+    /// the same chains with the tool's NHibernate parser and expects the same join.
+    /// </summary>
+    public static TheoryData<string, string, string> Narrowings => new()
+    {
+        { "!= a value", "session.Query<Order>().Where(o => o.Customer.CustomerName != \"A\").Select(o => o.Total)", "inner" },
+        { "!= in a conjunction", "session.Query<Order>().Where(o => o.Customer.CustomerName != \"A\" && o.Total > 5m).Select(o => o.Total)", "inner" },
+        { "!= in a disjunction", "session.Query<Order>().Where(o => o.Customer.CustomerName != \"A\" || o.Total > 5m).Select(o => o.Total)", "left" },
+        { "!= along a chain", "session.Query<Order>().Where(o => o.Customer.Region.RegionName != \"A\").Select(o => o.Total)", "inner" },
+        { "!= between two paths", "session.Query<Order>().Where(o => o.Customer.CustomerName != o.Customer.Region.RegionName).Select(o => o.Total)", "inner" },
+        { "== between two paths", "session.Query<Order>().Where(o => o.Customer.CustomerName == o.Customer.Region.RegionName).Select(o => o.Total)", "inner" },
+        { "negated ==", "session.Query<Order>().Where(o => !(o.Customer.CustomerName == \"A\")).Select(o => o.Total)", "inner" },
+        { "negated !=", "session.Query<Order>().Where(o => !(o.Customer.CustomerName != \"A\")).Select(o => o.Total)", "inner" },
+        { "negated disjunction", "session.Query<Order>().Where(o => !(o.Customer.CustomerName == \"A\" || o.Total > 5m)).Select(o => o.Total)", "inner" },
+        { "!= null", "session.Query<Order>().Where(o => o.Customer.CustomerName != null).Select(o => o.Total)", "inner" },
+        { "== null", "session.Query<Order>().Where(o => o.Customer.CustomerName == null).Select(o => o.Total)", "left" },
+        { "!= over a concatenation", "session.Query<Order>().Where(o => o.Customer.CustomerName + \"x\" != \"A\").Select(o => o.Total)", "inner" },
+        { "!= over Length", "session.Query<Order>().Where(o => o.Customer.CustomerName.Length != 3).Select(o => o.Total)", "inner" },
+        { "CompareTo", "session.Query<Order>().Where(o => o.Customer.CustomerName.CompareTo(\"A\") > 0).Select(o => o.Total)", "inner" },
+        { "a method call", "session.Query<Order>().Where(o => o.Customer.CustomerName.StartsWith(\"A\")).Select(o => o.Total)", "left" },
+        { "negated method call", "session.Query<Order>().Where(o => !o.Customer.CustomerName.StartsWith(\"A\")).Select(o => o.Total)", "left" },
+        { "!= over a method call", "session.Query<Order>().Where(o => o.Customer.CustomerName.ToUpper() != \"A\").Select(o => o.Total)", "left" },
+        { "!= over ??", "session.Query<Order>().Where(o => (o.Customer.CustomerName ?? \"x\") != \"A\").Select(o => o.Total)", "left" },
+        { "the conditional operator", "session.Query<Order>().Where(o => o.Customer.CustomerName != \"A\" ? true : false).Select(o => o.Total)", "left" },
+        { "for the projection too", "session.Query<Order>().Where(o => o.Customer.CustomerName != \"A\").Select(o => o.Customer.Region.RegionName)", "inner" },
+        { "for an ordering before it", "session.Query<Order>().OrderBy(o => o.Customer.CustomerName).Where(o => o.Customer.CustomerName != \"A\").Select(o => o.Total)", "inner" },
+        { "in a second Where", "session.Query<Order>().Where(o => o.Total > 5m).Where(o => o.Customer.CustomerName != \"A\").Select(o => o.Total)", "inner" },
+        { "inside Any", "session.Query<Order>().Where(o => session.Query<Order>().Any(e => e.Customer.CustomerName != \"A\" && e.Total == o.Total)).Select(o => o.Total)", "inner" },
+    };
+
+    [Theory]
+    [MemberData(nameof(Narrowings))]
+    public void TheProviderNarrowsAJoinUnderAFilter(string shape, string chain, string join)
+    {
+        var sql = Translate(shape, chain, NavigatedEntities, NavigatedMapping, "Navigated");
+
+        Assert.Contains(join == "inner" ? "inner join Sales.Customers" : "left outer join Sales.Customers", sql);
+    }
+
     private static string Translate(string shape, string chain) => Translate(shape, chain, Entities, Mapping, "Probe");
 
     private static string Translate(string shape, string chain, string entities, string mapping, string ns)

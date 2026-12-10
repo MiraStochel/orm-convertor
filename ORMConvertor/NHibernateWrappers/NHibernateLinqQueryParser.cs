@@ -21,7 +21,8 @@ namespace NHibernateWrappers;
 /// </summary>
 public class NHibernateLinqQueryParser(
     Func<AbstractQueryBuilder> queryBuilders,
-    SourceSqlDialect? declaredSourceDialect = null) : LinqQueryParser(queryBuilders)
+    SourceSqlDialect? declaredSourceDialect = null,
+    NHibernateReadingContext? readingContext = null) : LinqQueryParser(queryBuilders)
 {
     /// <summary>
     /// The calls on a query object that state how its rows are materialized rather than which
@@ -61,6 +62,17 @@ public class NHibernateLinqQueryParser(
 
     /// <summary>NHibernate 5.7.0 writes Sum as the bare sum, NULL over no values as SQL's (decision 155).</summary>
     protected override bool ProviderCoalescesSum => false;
+
+    /// <summary>
+    /// NHibernate 5.7.0 turns a navigation's left outer join inner after a Where whose
+    /// predicate cannot be true without the joined row (decision 220), by the rules of
+    /// <see cref="NHibernateFilterJoins"/> - under <c>!=</c> too, although its SQL for
+    /// <c>!=</c> lets a NULL through.
+    /// </summary>
+    protected override IReadOnlyCollection<string> ImplicitJoinsAFilterMakesInner(
+        ExpressionSyntax predicate,
+        Func<ExpressionSyntax, IReadOnlyList<string>> joinsCrossed)
+        => NHibernateFilterJoins.MadeInner(predicate, joinsCrossed);
 
     /// <summary>
     /// The static classes of NHibernate 5.7.0's query steps: <c>LinqExtensionMethods</c>
@@ -246,7 +258,7 @@ public class NHibernateLinqQueryParser(
             }
             else
             {
-                new NHibernateHqlQueryParser(() => builder) { Limits = Limits }.Parse(ConversionContentType.HqlQuery, text, EntityMaps);
+                new NHibernateHqlQueryParser(() => builder, readingContext: readingContext) { Limits = Limits }.Parse(ConversionContentType.HqlQuery, text, EntityMaps);
             }
 
             builder.PaginateReadQuery(offset, limit);

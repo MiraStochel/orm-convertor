@@ -336,6 +336,14 @@ public class JpaAnnotationReader
                 facts.MapsId = true;
                 break;
 
+            // A converter (decision 223): the value of the attribute is not its column's. The
+            // annotation stays unread - the representation carries no converter -, and the
+            // fact goes on the property for the query builder.
+            case "Convert":
+                facts.ValueConversion = Spelling(annotation);
+                facts.Unread.Add(Spelling(annotation));
+                break;
+
             case "ElementCollection":
             case "Embedded":
                 // Excluded area 2: a collection table, the columns of an embeddable class. The

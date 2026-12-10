@@ -1674,8 +1674,10 @@ public abstract class JpqlQueryParser(
     {
         var enclosingImplicitJoins = implicitJoins;
         var enclosingJoinCondition = readingJoinCondition;
+        var enclosingRootMayBeAbsent = rootMayBeAbsent;
         implicitJoins = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         readingJoinCondition = false;
+        rootMayBeAbsent = false;
 
         try
         {
@@ -1685,6 +1687,7 @@ public abstract class JpqlQueryParser(
         {
             implicitJoins = enclosingImplicitJoins;
             readingJoinCondition = enclosingJoinCondition;
+            rootMayBeAbsent = enclosingRootMayBeAbsent;
         }
     }
 
@@ -2055,6 +2058,9 @@ public abstract class JpqlQueryParser(
         {
             kind = JoinKind.Inner;
         }
+
+        // Under a right or a full join the root's row may be absent too.
+        rootMayBeAbsent |= kind is JoinKind.Right or JoinKind.Full;
 
         ConsumeKeyword("join");
 
@@ -3229,7 +3235,7 @@ public abstract class JpqlQueryParser(
         var parts = ParseDottedName("expected an attribute reference");
 
         // A bare identification variable is the whole entity - the projection reads it as
-        // rule Q3's absence of a projection, count(c) as count(*).
+        // rule Q3's absence of a projection, count(c) as the count of its key.
         if (parts.Count == 1)
         {
             return aliases.ContainsKey(parts[0])
@@ -3246,6 +3252,47 @@ public abstract class JpqlQueryParser(
     }
 
     /* ---- expressions (decision 107) --------------------------------------------------- */
+
+    /// <summary>
+    /// Whether the row of the root may be absent in this body: a right or a full join brings
+    /// rows the root has no counterpart in.
+    /// </summary>
+    private bool rootMayBeAbsent;
+
+    /// <summary>
+    /// An aggregate over a bare identification variable: count(c) counts the rows that have
+    /// c, as the providers write it - over the variable's key, measured by the claims tests
+    /// <c>CountOverAJoinVariableClaimsTest</c> and <c>NHibernate/NHibernateHqlProviderTest</c> -,
+    /// so a row a left join brought without c counts 0, not 1. COUNT(*) where the variable's
+    /// row cannot be absent - the root outside a right or a full join -, which counts the same
+    /// rows; the first column of the key otherwise, which a present row never holds NULL in. A
+    /// variable whose key is not known is refused by name. A distinct count and any other
+    /// aggregate over a bare variable keep the whole-row operand, which the gate refuses
+    /// (decisions 073 and 102).
+    /// </summary>
+    private QueryOperand AggregateOfVariable(string? variable, string function, bool distinct)
+    {
+        var whole = QueryOperand.Column(null, "*", function, distinct);
+        if (function != "COUNT"
+            || variable is null
+            || distinct
+            || (!rootMayBeAbsent && string.Equals(variable, sourceAlias, StringComparison.OrdinalIgnoreCase)))
+        {
+            return whole;
+        }
+
+        var key = aliases.TryGetValue(variable, out var map) ? map?.PrimaryKey?.Parts : null;
+        if (key is not { Count: > 0 })
+        {
+            Report(ConversionRecordKind.Failure,
+                $"The count of '{variable}' counts the rows that have it, which is a count over its key, and the key of the entity behind it is not known, so no target could count the same; no artifact was generated.",
+                QueryFeature.Aggregation);
+            return whole;
+        }
+
+        var column = key[0].PropertyMap;
+        return QueryOperand.Column(variable, column.ColumnName ?? column.Property.Name, function, distinct);
+    }
 
     /// <summary>
     /// One of the five aggregates: over the whole row (<c>count(*)</c>, or the count of an
@@ -3285,7 +3332,7 @@ public abstract class JpqlQueryParser(
             }
             else if (argument is { IsColumn: true, IsAggregate: false, Property: "*" })
             {
-                aggregated = QueryOperand.Column(null, "*", function, distinct);
+                aggregated = AggregateOfVariable(argument.Table, function, distinct);
             }
             else if (argument.IsColumn)
             {

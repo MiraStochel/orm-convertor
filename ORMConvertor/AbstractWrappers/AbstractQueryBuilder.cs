@@ -451,6 +451,28 @@ public abstract partial class AbstractQueryBuilder
     }
 
     /// <summary>
+    /// Turns the left join of the current scope whose right row goes under
+    /// <paramref name="alias"/> into an inner one (decision 220): a parser that learns only
+    /// from a later clause that the source's provider joins a reference inner - NHibernate,
+    /// once a filter is read that the absent row cannot satisfy - narrows the join it already
+    /// recorded, wherever in the scope it stands. Nothing happens where the scope has no
+    /// such left join.
+    /// </summary>
+    public void NarrowJoinToInner(string alias)
+    {
+        var start = marks.Count > 0 ? marks.Peek() : 0;
+        for (var i = instructions.Count - 1; i >= start; i--)
+        {
+            if (instructions[i] is JoinInstruction { Kind: JoinKind.Left } join
+                && string.Equals(join.RightTableAlias, alias, StringComparison.OrdinalIgnoreCase))
+            {
+                instructions[i] = join with { Kind = JoinKind.Inner };
+                return;
+            }
+        }
+    }
+
+    /// <summary>
     /// Records one grouping key (decision 113): a column, or an expression such as
     /// <c>YEAR(o.PlacedAt)</c>. What the rest of the scope may name beside the keys is the
     /// template's rule to hold, not the parser's.
@@ -701,6 +723,7 @@ public abstract partial class AbstractQueryBuilder
         second.instructions.AddRange(instructions);
         second.definitions.AddRange(definitions);
         second.recursionLimit = recursionLimit;
+        second.IgnoresRowFilters = IgnoresRowFilters;
 
         var artifacts = second.BuildArtifacts();
 
@@ -846,6 +869,11 @@ public abstract partial class AbstractQueryBuilder
             return [];
         }
 
+        if (!GateRowFilters())
+        {
+            return [];
+        }
+
         // A target whose own query parser overflows the stack on a chain shallower than the cap
         // states how deep it reads, and a deeper query is not in its language (decision 192):
         // it falls back to native SQL, which the dialect's server reads instead.
@@ -932,6 +960,13 @@ public abstract partial class AbstractQueryBuilder
             return [];
         }
 
+        // A property whose value code converts is read as stored, not as the source reads it
+        // (decision 223): once every column has its row.
+        if (!GateConvertedValues(body))
+        {
+            return [];
+        }
+
         // The parameters of the whole query, resolved once and before anything is rendered
         // (decision 083): a scope that never gets normalized - a subquery operand of a
         // condition the gate below refuses - must not be able to leave a parameter out of
@@ -962,6 +997,45 @@ public abstract partial class AbstractQueryBuilder
 
         var artifact = Compose(clauses);
         return FinalizeQuery(clauses, artifact);
+    }
+
+    /// <summary>
+    /// Set by a parser whose query reads every row of its entities whatever filter the source
+    /// framework puts on them - EF Core's <c>IgnoreQueryFilters()</c> (decision 222): the
+    /// <see cref="EntityMap.RowFilter"/> of a map does not apply to it.
+    /// </summary>
+    public bool IgnoresRowFilters { get; set; }
+
+    /// <summary>
+    /// A query over an entity whose rows the source framework filters by a condition the
+    /// representation does not carry (<see cref="EntityMap.RowFilter"/>, decision 222) returns,
+    /// without it, rows the source leaves out, so it is refused naming the entity and the
+    /// filter - wherever the entity stands in the query, a subquery and an intermediate result
+    /// included - unless the query ignores the filters itself.
+    /// </summary>
+    private bool GateRowFilters()
+    {
+        if (IgnoresRowFilters)
+        {
+            return true;
+        }
+
+        var filtered = QueryTables.Of([.. definitions, .. instructions])
+            .Select(EntityFor)
+            .OfType<EntityMap>()
+            .Where(map => map.RowFilter is not null)
+            .Distinct()
+            .ToList();
+
+        foreach (var map in filtered)
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"The query reads the entity '{map.Entity.Name}', whose rows the source filters by {map.RowFilter}, which the query representation does not carry; a query emitted without it would return rows the source leaves out; no artifact was generated.",
+                QueryFeature.Filtering);
+        }
+
+        return filtered.Count == 0;
     }
 
     /// <summary>

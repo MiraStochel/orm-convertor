@@ -1,7 +1,7 @@
 # 015 — Doplňování chybějících mapovacích faktů z databáze
 
 Datum: 2026-08-15
-Stav: platí
+Stav: platí; že při neshodě typu zdroj katalog přebije, nahrazuje pro neshodu `VarChar` zdroje a `Char` katalogu 224
 Požadavky: F2, F4, F5, F6, F11, S1, S3
 Podklad: JSS článek, §7.1 a pravidlo E9; audit 2026-08-15, nálezy 1.1 a 1.2
 

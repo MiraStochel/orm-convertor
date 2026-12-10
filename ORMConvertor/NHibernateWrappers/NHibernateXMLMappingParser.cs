@@ -23,7 +23,8 @@ namespace NHibernateWrappers;
 /// </param>
 public class NHibernateXMLMappingParser(
     AbstractEntityBuilder entityBuilder,
-    SourceSqlDialect? declaredSourceDialect = null) : IEntityParser
+    SourceSqlDialect? declaredSourceDialect = null,
+    NHibernateReadingContext? readingContext = null) : IEntityParser
 {
     /// <summary>
     /// The limits this parser reads its input under (decision 092). The orchestration sets
@@ -782,6 +783,31 @@ public class NHibernateXMLMappingParser(
             StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
+    /// Whether the NHibernate type converts the value between the column and the object: YesNo
+    /// and TrueFalse, a bool over a character, and a user type - any name outside the types
+    /// NHibernate 5.7.0 registers and the CLR types it resolves by reflection, over a property
+    /// whose language type is a scalar; over an enumeration the name is the enumeration's own,
+    /// whose value NHibernate stores as its number.
+    /// </summary>
+    private bool ConvertsTheValue(string type, string propertyName)
+        => type.Trim().ToLowerInvariant() is "yesno" or "truefalse"
+           || (Convertors.ScalarTypeConvertor.FromNHibernate(type) is null
+               && !type.Contains('(')
+               && entityBuilder.EntityMap.PropertyMaps.FirstOrDefault(p => string.Equals(p.Property.Name, propertyName, StringComparison.Ordinal))
+                   ?.Property.Type is { Category: LangTypeCategory.Scalar });
+
+    /// <summary>
+    /// Whether the property's mapping states a precision or a scale: as attributes, on its
+    /// first nested column, or as the parameters of its type (<c>Decimal(18,2)</c>).
+    /// </summary>
+    private static bool StatesPrecision(XElement property)
+    {
+        var column = property.Elements().FirstOrDefault(e => e.Name.LocalName == "column");
+        return new[] { property, column }.Any(element => element?.Attribute("precision") is not null || element?.Attribute("scale") is not null)
+               || (property.Attribute("type")?.Value is { } type && type.Contains('('));
+    }
+
+    /// <summary>
     /// Parses the properties of the class element, extracting their names, types, and database attributes.
     /// </summary>
     private void ParseProperties(XElement classElement)
@@ -813,6 +839,20 @@ public class NHibernateXMLMappingParser(
                 entityBuilder.SetPropertyDatabaseMapping(propertyName, dbProps);
 
                 ApplyTypeFacts(prop, propertyName);
+            }
+
+            // A type that converts the value between the column and the object (decision 223):
+            // YesNo and TrueFalse store a bool as a character, a user type as it pleases.
+            if (prop.Attribute("type")?.Value is { } typeName && ConvertsTheValue(typeName, propertyName))
+            {
+                entityBuilder.SetValueConversion(propertyName, $"the NHibernate type '{typeName.Trim()}'");
+            }
+
+            // What NHibernate types arithmetic over the property by (decision 221), which the
+            // representation loses once the catalog completes a precision the mapping left out.
+            if (readingContext is not null && StatesPrecision(prop))
+            {
+                readingContext.StatePrecision(entityBuilder.EntityMap.Entity.Name, propertyName);
             }
 
             var columnElement = prop.Elements().FirstOrDefault(e => e.Name.LocalName == "column");

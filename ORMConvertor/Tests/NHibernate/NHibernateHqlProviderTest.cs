@@ -53,6 +53,13 @@ public class NHibernateHqlProviderTest
     /// <summary>The HQL the builder writes and the SQL the provider makes of it: the hallmark is the subquery inside the join's ON.</summary>
     public static TheoryData<string, string, string> Translated => new()
     {
+        // count over the variable of a left join counts the rows that have it, over its key,
+        // so a customer without orders counts 0.
+        {
+            "count over the variable of a left join",
+            "select c.CustomerId, count(o) from Customer c left join Purchase o with o.CustomerId = c.CustomerId group by c.CustomerId",
+            "count(purchase1_.OrderId)"
+        },
         {
             "IN over a subquery in an inner join",
             "select c.CustomerName from Customer c inner join Purchase o with o.CustomerId = c.CustomerId and c.CustomerId in (select o2.CustomerId from Purchase o2 where o2.Rating > 3)",
@@ -231,6 +238,166 @@ public class NHibernateHqlProviderTest
 
         Assert.Contains(hallmark, NHibernateQueryAcceptance.Sql(compiled, [Mapping], hql));
         Assert.Equal([handedOver], NHibernateQueryAcceptance.ReturnTypes(compiled, [Mapping], hql));
+    }
+
+    private const string LineEntities = """
+        namespace HqlArithmetic;
+
+        public class Line
+        {
+            public virtual int LineId { get; set; }
+            public virtual int Quantity { get; set; }
+            public virtual long Big { get; set; }
+            public virtual decimal Price { get; set; }
+            public virtual decimal Typed { get; set; }
+            public virtual decimal Scaled { get; set; }
+            public virtual decimal Plain { get; set; }
+            public virtual double Ratio { get; set; }
+        }
+        """;
+
+    private const string LineMapping = """
+        <?xml version="1.0" encoding="utf-8" ?>
+        <hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" namespace="HqlArithmetic">
+          <class name="Line" table="Lines">
+            <id name="LineId" type="Int32"><generator class="identity" /></id>
+            <property name="Quantity" type="Int32" />
+            <property name="Big" type="Int64" />
+            <property name="Price" type="Decimal" precision="18" scale="4" />
+            <property name="Typed" type="Decimal(18,2)" />
+            <property name="Scaled"><column name="Scaled" precision="18" scale="4" /></property>
+            <property name="Plain" type="Decimal" />
+            <property name="Ratio" type="Double" />
+          </class>
+        </hibernate-mapping>
+        """;
+
+    /// <summary>
+    /// The type a projected arithmetic value is handed over as (decision 221): over a decimal
+    /// whose mapping states a precision or a scale - by attributes, by the type's parameters or
+    /// on the nested column - and a whole number the provider types the operation as the whole
+    /// number, division too, and the type carries through further arithmetic with whole
+    /// numbers, abs, round, coalesce, case, sum (as Int64), max and min; a decimal without
+    /// them, two decimals of stated precision, a parameter or a double keep the value, avg is a
+    /// Double, and the SQL is the plain operation in every case - the server computes the
+    /// decimal. <see cref="TheProviderRoundsADecimalItHandsOverAsAWholeNumberHalfToEven"/> says
+    /// what becomes of it on the client.
+    /// </summary>
+    public static TheoryData<string, Type> Arithmetic => new()
+    {
+        { "l.Price", typeof(decimal) },
+        { "l.Quantity * l.Price", typeof(int) },
+        { "l.Price * l.Quantity", typeof(int) },
+        { "l.Price / 4", typeof(int) },
+        { "l.Price + 1", typeof(int) },
+        { "l.Quantity / l.Price", typeof(int) },
+        { "l.Big * l.Price", typeof(long) },
+        { "l.Typed * l.Quantity", typeof(int) },
+        { "l.Scaled * l.Quantity", typeof(int) },
+        { "l.Quantity * l.Price + l.Quantity", typeof(int) },
+        { "abs(l.Quantity * l.Price)", typeof(int) },
+        { "coalesce(l.Quantity * l.Price, 0)", typeof(int) },
+        { "case when l.Quantity > 1 then l.Quantity * l.Price else 0 end", typeof(int) },
+        { "sum(l.Quantity * l.Price)", typeof(long) },
+        { "max(l.Quantity * l.Price)", typeof(int) },
+        { "sum(l.Quantity * l.Price) / 2", typeof(long) },
+        { "avg(l.Quantity * l.Price)", typeof(double) },
+        { "l.Quantity * l.Plain", typeof(decimal) },
+        { "l.Quantity * l.Price + l.Plain", typeof(decimal) },
+        { "l.Price * l.Price", typeof(decimal) },
+        { "l.Price * :p", typeof(decimal) },
+        { "l.Price * 2.5", typeof(double) },
+        { "l.Price * l.Ratio", typeof(double) },
+        { "sum(l.Price)", typeof(decimal) },
+        { "case when l.Quantity > 1 then l.Price else 0 end", typeof(decimal) },
+        { "cast(l.Quantity * l.Price as decimal)", typeof(decimal) },
+    };
+
+    [Theory]
+    [MemberData(nameof(Arithmetic))]
+    public void TheProviderTypesArithmetic(string select, Type handedOver)
+    {
+        var compiled = GeneratedEntityCompiler.CompileOrFail(
+            "NHibernateHqlArithmetic",
+            [LineEntities],
+            GeneratedEntityCompiler.NHibernateConsumerReferences);
+        var hql = $"select {select} from Line l";
+
+        Assert.Equal([handedOver], NHibernateQueryAcceptance.ReturnTypes(compiled, [LineMapping], hql));
+    }
+
+    /// <summary>
+    /// A whole number the provider hands a decimal over as is the decimal the database computed,
+    /// converted on the client by rounding half to even - neither the truncation of SQL's CAST
+    /// nor the rounding away from zero of SQL's ROUND (decision 221).
+    /// </summary>
+    [Theory]
+    [InlineData(112.5, 112)]
+    [InlineData(62.5, 62)]
+    [InlineData(63.5, 64)]
+    [InlineData(3.875, 4)]
+    [InlineData(-62.5, -62)]
+    public void TheProviderRoundsADecimalItHandsOverAsAWholeNumberHalfToEven(double computed, int handedOver)
+    {
+        using var table = new System.Data.DataTable();
+        table.Columns.Add("v", typeof(decimal));
+        table.Rows.Add((decimal)computed);
+        using var reader = table.CreateDataReader();
+        reader.Read();
+
+        Assert.Equal(handedOver, global::NHibernate.NHibernateUtil.Int32.Get(reader, 0, null!));
+        Assert.Equal((long)handedOver, global::NHibernate.NHibernateUtil.Int64.Get(reader, 0, null!));
+    }
+
+    /// <summary>
+    /// YesNo converts the value between the column and the object (decision 223): the provider
+    /// compares the column with the stored character, 'Y' for true, and hands the column over as
+    /// a Boolean - what a query over the property works with is neither the column's value nor
+    /// what the representation would say of it.
+    /// </summary>
+    [Fact]
+    public void YesNoComparesTheStoredCharacterAndHandsOverABoolean()
+    {
+        const string entities = """
+            namespace HqlYesNo;
+
+            public class Flagged
+            {
+                public virtual int Id { get; set; }
+                public virtual bool IsActive { get; set; }
+            }
+            """;
+        const string mapping = """
+            <?xml version="1.0" encoding="utf-8" ?>
+            <hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" namespace="HqlYesNo">
+              <class name="Flagged" table="Flags">
+                <id name="Id" type="Int32"><generator class="assigned" /></id>
+                <property name="IsActive" type="YesNo" />
+              </class>
+            </hibernate-mapping>
+            """;
+        var compiled = GeneratedEntityCompiler.CompileOrFail("NHibernateHqlYesNo", [entities], GeneratedEntityCompiler.NHibernateConsumerReferences);
+
+        Assert.Contains("where flagged0_.IsActive='Y'", NHibernateQueryAcceptance.Sql(compiled, [mapping], "select f.Id from Flagged f where f.IsActive = true"));
+        Assert.Equal([typeof(bool)], NHibernateQueryAcceptance.ReturnTypes(compiled, [mapping], "select f.IsActive from Flagged f"));
+    }
+
+    /// <summary>
+    /// AnsiString and String hand a text value over as the reader returns it (decision 224): a
+    /// value SQL Server pads to the width of a CHAR column stays padded, whatever variable text
+    /// type the mapping binds the column as - only EclipseLink of the six trims it (decision 169).
+    /// </summary>
+    [Fact]
+    public void AVariableTextTypeHandsThePaddingOver()
+    {
+        using var table = new System.Data.DataTable();
+        table.Columns.Add("v", typeof(string));
+        table.Rows.Add("EUR  ");
+        using var reader = table.CreateDataReader();
+        reader.Read();
+
+        Assert.Equal("EUR  ", global::NHibernate.NHibernateUtil.AnsiString.Get(reader, 0, null!));
+        Assert.Equal("EUR  ", global::NHibernate.NHibernateUtil.String.Get(reader, 0, null!));
     }
 
     private static string Sql(string shape, string hql)

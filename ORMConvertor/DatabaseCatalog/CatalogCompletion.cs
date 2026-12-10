@@ -669,6 +669,18 @@ public static class CatalogCompletion
                 ReportSupplied(builder, em, pm.Property.Name, MappingFactCategory.DatabaseType,
                     $"Database type {column.Type} supplied by the database catalog from '{image.QualifiedName}'.");
             }
+            else if (pm.Type == DatabaseType.VarChar && column.Type == DatabaseType.Char)
+            {
+                // The column pads its value to its width whatever text type the source binds
+                // it as - NHibernate's AnsiString over CHAR(5) hands over 'EUR  ' -, and the
+                // value is what the targets are held to (decision 169): the fixed width of the
+                // catalog stands, said as the disagreement it is (decision 224).
+                pm.Type = DatabaseType.Char;
+                pm.IsUnicode ??= column.IsUnicode;
+                ReportConflict(builder, em, pm.Property.Name, MappingFactCategory.DatabaseType,
+                    $"The source maps the property as {DatabaseType.VarChar}, the catalog column '{column.Name}' is {column.Type}; "
+                    + "the column pads its value to its width whatever text type the source binds it as, so the fixed width of the catalog stands.");
+            }
             else if (pm.Type != column.Type)
             {
                 ReportConflict(builder, em, pm.Property.Name, MappingFactCategory.DatabaseType,

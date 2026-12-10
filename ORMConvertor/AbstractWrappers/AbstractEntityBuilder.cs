@@ -400,6 +400,23 @@ public abstract class AbstractEntityBuilder
     public void MarkNoKey() => EntityMap.HasNoKey = true;
 
     /// <summary>
+    /// Records a filter the source framework puts on every query over the entity and the
+    /// representation does not carry (decision 222), as the source shows it. The first statement
+    /// stands; the model does not validate.
+    /// </summary>
+    public void SetRowFilter(string filter) => EntityMap.RowFilter ??= filter;
+
+    /// <summary>
+    /// Records that code converts the value of the property between its column and the object
+    /// (decision 223), as the source states it; the first statement stands.
+    /// </summary>
+    public void SetValueConversion(string propertyName, string conversion)
+    {
+        var propertyMap = GetOrCreatePropertyMap(propertyName);
+        propertyMap.ValueConversion ??= conversion;
+    }
+
+    /// <summary>
     /// Records that the source states the property is not persisted (decision 072) -
     /// EF Core's [NotMapped], a class property the hbm.xml leaves out. Find-or-create like
     /// every other write path, so that a mapping artifact can state it before or after

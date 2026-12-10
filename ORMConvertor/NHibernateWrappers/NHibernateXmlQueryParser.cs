@@ -37,7 +37,8 @@ namespace NHibernateWrappers;
 /// </summary>
 public class NHibernateXmlQueryParser(
     Func<AbstractQueryBuilder> queryBuilders,
-    SourceSqlDialect? declaredSourceDialect = null) : IQueryParser
+    SourceSqlDialect? declaredSourceDialect = null,
+    NHibernateReadingContext? readingContext = null) : IQueryParser
 {
     /// <summary>
     /// The limits this parser reads its input under (decision 092). The orchestration sets
@@ -116,7 +117,7 @@ public class NHibernateXmlQueryParser(
         // NHibernate's own documentation writes a query in.
         var hql = Text(element);
 
-        new NHibernateHqlQueryParser(() => builder, declared) { Limits = Limits }
+        new NHibernateHqlQueryParser(() => builder, declared, readingContext) { Limits = Limits }
             .Parse(ConversionContentType.HqlQuery, hql, entityMaps);
 
         return [builder];

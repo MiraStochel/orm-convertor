@@ -227,6 +227,11 @@ public sealed class JpaMappingWriter(
         // is read has to exist in the model before anything can attach to it.
         entityBuilder.SetPropertyDatabaseMapping(attribute.Name, dbProps);
 
+        if (attribute.ValueConversion is { } conversion)
+        {
+            entityBuilder.SetValueConversion(attribute.Name, $"the converter {conversion}");
+        }
+
         if (attribute.Nationalized is { } unicode)
         {
             entityBuilder.SetPropertyDatabaseType(attribute.Name, null, isUnicode: unicode);

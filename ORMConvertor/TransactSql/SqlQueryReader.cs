@@ -204,6 +204,9 @@ public class SqlQueryReader(
     /// </summary>
     private (string What, QueryFeature? Category)? unread;
 
+    /// <summary>The operands already refused for a collation, so that one read twice is reported once.</summary>
+    private readonly HashSet<TSqlFragment> collated = new(ReferenceEqualityComparer.Instance);
+
     /// <summary>How many definitions and derived tables the reader is inside; a dropped projection there is a refusal, not a loss.</summary>
     private int definitionDepth;
 
@@ -1402,6 +1405,18 @@ public class SqlQueryReader(
     private QueryOperand? ReadOperand(ScalarExpression? expression)
     {
         ReaderStack.Ensure();
+
+        // A collation changes how the value matches, orders and groups - case and accents
+        // included -, and the representation carries none: a query read without it would
+        // return other rows (rule of 070), so it is refused by name wherever it stands, the
+        // value itself read on so that every reason reaches the caller at once.
+        if (expression is PrimaryExpression { Collation: { } collation } && collated.Add(expression))
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"The query reads '{Print(expression)}' under the collation {collation.Value}, which the query representation does not carry, and without it the value matches, orders and groups otherwise; no artifact was generated.",
+                QueryFeature.Expression);
+        }
 
         switch (expression)
         {

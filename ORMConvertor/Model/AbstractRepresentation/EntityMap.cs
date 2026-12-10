@@ -32,6 +32,15 @@ public class EntityMap
     public bool IsJunctionTable { get; set; } = false;
 
     /// <summary>
+    /// A filter the source framework puts on every query over the entity and the
+    /// representation does not carry (decision 222) - EF Core's global query filter, stated by
+    /// <c>HasQueryFilter</c> or revealed by <c>IgnoreQueryFilters()</c> over the entity -, as
+    /// the source shows it; null where none is known. A fact about the rows, not a condition:
+    /// the query builder refuses a query over the entity that does not ignore it.
+    /// </summary>
+    public string? RowFilter { get; set; }
+
+    /// <summary>
     /// The relation a member of a unique constraint stands for when the member names a
     /// navigation rather than a property (decision 130): an owning N:1 or 1:1, the only
     /// relations whose foreign key columns lie in this entity's table. Null when the name

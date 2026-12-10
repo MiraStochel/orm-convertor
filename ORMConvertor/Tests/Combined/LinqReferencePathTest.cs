@@ -7,6 +7,7 @@ using Model;
 using Model.AbstractRepresentation;
 using Model.AbstractRepresentation.Enums;
 using NHibernateWrappers;
+using Tests.NHibernate;
 
 namespace Tests.Combined;
 
@@ -294,6 +295,49 @@ public class LinqReferencePathTest
 
         Assert.Contains("LEFT JOIN Sales.Customers o_Customer ON o.CustomerID = o_Customer.CustomerID", sql);
         Assert.Contains("LEFT JOIN Sales.Regions o_Customer_Region ON o_Customer.RegionID = o_Customer_Region.RegionID", sql);
+    }
+
+    /// <summary>
+    /// NHibernate's provider turns the left outer join of a navigation inner after a Where
+    /// whose predicate cannot be true without the joined row - under <c>!=</c> too, where its
+    /// SQL lets a NULL through and the kind decides the rows (decision 220). The chains are the
+    /// ones <c>NHibernate/NHibernateLinqProviderTest</c> hands the pinned provider, over the
+    /// same shape of model with an optional customer; the tool's NHibernate parser joins as
+    /// the provider does, and EF Core keeps the left join it writes under any filter.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(NHibernateLinqProviderTest.Narrowings), MemberType = typeof(NHibernateLinqProviderTest))]
+    public void NHibernateJoinsAReferenceUnderAFilterAsItsProviderDoes(string shape, string chain, string join)
+    {
+        var (orders, customers, regions) = Linked(nullableForeignKey: true);
+        var builder = ParseNHibernate(chain["session.".Length..], orders, customers, regions);
+        var artifacts = builder.Build();
+
+        // Two of the measured predicates are no condition the tool reads; the query is refused
+        // by name, and there is no join to compare.
+        if (shape is "CompareTo" or "the conditional operator")
+        {
+            Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Failure && r.Feature == QueryFeature.Filtering);
+            return;
+        }
+
+        Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Failure);
+        var nhibernate = artifacts.Single(s => s.ContentType == ConversionContentType.SqlQuery).Content;
+        Assert.Contains(join == "inner" ? "INNER JOIN Sales.Customers" : "LEFT JOIN Sales.Customers", nhibernate);
+        Assert.DoesNotContain(join == "inner" ? "LEFT JOIN Sales.Customers" : "INNER JOIN Sales.Customers", nhibernate);
+    }
+
+    [Fact]
+    public void EFCoreKeepsTheLeftJoinUnderANegatedComparison()
+    {
+        var (orders, customers, regions) = Linked(nullableForeignKey: true);
+
+        var efCore = Sql(ParseEFCore("Set<Order>().Where(o => o.Customer.CustomerName != \"A\").Select(o => o.Total)", orders, customers, regions));
+        var nhibernate = Sql(ParseNHibernate("Query<Order>().Where(o => o.Customer.CustomerName != \"A\").Select(o => o.Total)", orders, customers, regions));
+
+        Assert.Contains("LEFT JOIN Sales.Customers o_Customer", efCore);
+        Assert.Contains("INNER JOIN Sales.Customers o_Customer", nhibernate);
+        Assert.Contains("o_Customer.CustomerName <> 'A' OR o_Customer.CustomerName IS NULL", nhibernate);
     }
 
     /// <summary>The row a left join brings in may be absent too, and so may every row a reference leads to from it.</summary>

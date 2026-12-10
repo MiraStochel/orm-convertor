@@ -84,10 +84,15 @@ internal class ParserFactory
             // The hbm.xml is claimed twice over, by the mapping parser on the entity pass and
             // by the query parser on the query one: the document is a mapping and a query at
             // once and the pair of parsers is what says so (decision 081).
+            // The mapping parser and the query parsers share what the mapping states the way
+            // NHibernate types it and the representation does not keep (decision 221).
             case ORMEnum.NHibernate:
+            {
+                var context = NHibernateReadingContext.For(eb);
                 return qb is null
-                    ? [new NHibernateEntityParser(eb), new NHibernateXMLMappingParser(eb, declaredSourceDialect)]
-                    : [new NHibernateEntityParser(eb), new NHibernateXMLMappingParser(eb, declaredSourceDialect), new NHibernateLinqQueryParser(qb, declaredSourceDialect), new NHibernateHqlQueryParser(qb), new NHibernateXmlQueryParser(qb, declaredSourceDialect)];
+                    ? [new NHibernateEntityParser(eb), new NHibernateXMLMappingParser(eb, declaredSourceDialect, context)]
+                    : [new NHibernateEntityParser(eb), new NHibernateXMLMappingParser(eb, declaredSourceDialect, context), new NHibernateLinqQueryParser(qb, declaredSourceDialect, context), new NHibernateHqlQueryParser(qb, readingContext: context), new NHibernateXmlQueryParser(qb, declaredSourceDialect, context)];
+            }
 
             // The fluent configuration before the class: EF Core puts the fluent API above the
             // annotations (decisions 068 and 132), and the conventions the class parser
