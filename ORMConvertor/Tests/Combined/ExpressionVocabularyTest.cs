@@ -795,8 +795,9 @@ public class ExpressionVocabularyTest
     /// <summary>
     /// EF Core 10 turns every NULL into the empty string before STRING_AGG (verified), so over
     /// a value that may be NULL - a column, or an expression with such a column in it - EF Core
-    /// writes the query in native SQL; read from LINQ over such a column, the difference is
-    /// said in a record. HQL 5.7 and JPQL have no list at all.
+    /// writes the query in native SQL; read from LINQ over such a column, the list is over the
+    /// value with its NULL as the empty string, which is what the source joins (decision 228).
+    /// HQL 5.7 and JPQL have no list at all.
     /// </summary>
     [Fact]
     public void AListFallsBackWhereTheTargetJoinsOtherwise()
@@ -810,8 +811,8 @@ public class ExpressionVocabularyTest
         Assert.Equal(Listed, FellBack(Sql(ORMEnum.EclipseLink, Listed), QueryFeature.ListAggregation));
 
         var read = Linq(ORMEnum.Dapper, "GroupBy(s => s.CustomerId).Select(g => new { CustomerId = g.Key, Notes = string.Join(\", \", g.Select(x => x.Notes)) })");
-        Assert.Equal(nullable, Text(read));
-        Assert.Contains(read.Records, r => r.Kind == ConversionRecordKind.Loss && r.Feature == QueryFeature.ListAggregation);
+        Assert.Equal("SELECT s.CustomerId AS CustomerId, STRING_AGG(COALESCE(s.Notes, ''), ', ') AS Notes FROM Sales AS s GROUP BY s.CustomerId", Text(read));
+        Assert.DoesNotContain(read.Records, r => r.Kind == ConversionRecordKind.Loss);
     }
 
     /// <summary>
@@ -822,8 +823,9 @@ public class ExpressionVocabularyTest
     /// (the LDBC judge over IC 14, 2026-10-15). EF Core therefore writes such a concatenation
     /// under a guard over the values the mapping does not vouch for, which the provider
     /// translates to a CASE over IS NULL, and the LINQ reader takes the guard back as the
-    /// bare concatenation, with no loss; a guard over anything else is the CASE it is. Over
-    /// columns that hold no NULL nothing changes.
+    /// bare concatenation; a guard over anything else is the CASE it is. A value no guard
+    /// tests is read with its NULL as the empty string, as C# concatenates it (decision 228),
+    /// so no reading loses anything. Over columns that hold no NULL nothing changes.
     /// </summary>
     [Fact]
     public void AConcatenationOverAValueThatMayBeNullIsGuardedInLinq()
@@ -841,14 +843,15 @@ public class ExpressionVocabularyTest
         Assert.Contains(guarded, Text(Linq(ORMEnum.EFCore, "Select(s => new { SaleId = s.SaleId, Label = s.Notes == null ? null : s.Code + \" (\" + s.Notes + \")\" })")), StringComparison.Ordinal);
 
         var other = Linq(ORMEnum.Dapper, "Select(s => new { SaleId = s.SaleId, Label = s.Code == null ? null : \"x\" + s.Notes })");
-        Assert.Contains("CASE WHEN s.Code IS NULL THEN null ELSE 'x' + s.Notes END AS Label", Text(other), StringComparison.Ordinal);
-        Assert.Contains(other.Records, r => r.Kind == ConversionRecordKind.Loss && r.Feature == QueryFeature.Expression);
+        Assert.Contains("CASE WHEN s.Code IS NULL THEN null ELSE 'x' + COALESCE(s.Notes, '') END AS Label", Text(other), StringComparison.Ordinal);
+        Assert.DoesNotContain(other.Records, r => r.Kind == ConversionRecordKind.Loss);
 
-        // A guard that leaves a value which may be NULL untested is no spelling of SQL's
-        // concatenation: over a NULL Notes the source yields the text without it, SQL NULL.
+        // A guard that leaves a value which may be NULL untested: over a NULL Notes the source
+        // yields the text without it, and so does the value read with its NULL as the empty
+        // string - the guard over the rest is then SQL's own NULL and the bare concatenation.
         var partial = Linq(ORMEnum.Dapper, "Select(s => new { SaleId = s.SaleId, Label = s.Code == null ? null : s.Code + \" (\" + s.Notes + \")\" })");
-        Assert.Contains("CASE WHEN s.Code IS NULL THEN null ELSE s.Code + ' (' + s.Notes + ')' END AS Label", Text(partial), StringComparison.Ordinal);
-        Assert.Contains(partial.Records, r => r.Kind == ConversionRecordKind.Loss && r.Feature == QueryFeature.Expression);
+        Assert.Contains("s.Code + ' (' + COALESCE(s.Notes, '') + ')' AS Label", Text(partial), StringComparison.Ordinal);
+        Assert.DoesNotContain(partial.Records, r => r.Kind == ConversionRecordKind.Loss);
 
         Assert.Contains(
             "Label = s.Code + \":\" + s.Quantity.ToString()",

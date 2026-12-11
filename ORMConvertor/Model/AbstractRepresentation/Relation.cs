@@ -17,4 +17,23 @@ public sealed class Relation
     public string? SourceNavigationProperty { get; set; }
 
     public string? InverseRelationName { get; set; }   // pairs Owning <-> Inverse
+
+    /// <summary>
+    /// A filter the source framework puts on the rows of the collection this relation stands
+    /// for and the representation does not carry (decision 225) - NHibernate's <c>where</c>
+    /// and <c>&lt;filter&gt;</c> of a collection, Hibernate's <c>@SQLRestriction</c> on one -,
+    /// as the source shows it; null where none is known. A fact of this side alone: the
+    /// reference back reads every row. A parser refuses a query that navigates the relation.
+    /// </summary>
+    public string? RowFilter { get; set; }
+
+    /// <summary>
+    /// How the source says the foreign key of the relation references another column than the
+    /// primary key of the referenced entity (decision 226) - NHibernate's <c>property-ref</c>,
+    /// JPA's <c>referencedColumnName</c>, EF Core's <c>HasPrincipalKey</c> -, while
+    /// <see cref="ColumnPairs"/> pair it with the key (decision 012); null where it references
+    /// the key. A fact of the foreign key, so of both sides of the relation, whichever states
+    /// it: a parser refuses a query that navigates the relation from either.
+    /// </summary>
+    public string? AlternateKey { get; set; }
 }

@@ -452,7 +452,7 @@ public class JpaAnnotationReader
     private static bool IsJakarta(JavaAnnotation annotation)
         => annotation.Qualifier is null || annotation.Qualifier == Jakarta;
 
-    private static string Spelling(JavaAnnotation annotation) => "@" + annotation.Name;
+    protected static string Spelling(JavaAnnotation annotation) => "@" + annotation.Name;
 
     private static bool IsRelation(JpaAttributeKind kind)
         => kind is JpaAttributeKind.ManyToOne or JpaAttributeKind.OneToOne or JpaAttributeKind.OneToMany or JpaAttributeKind.ManyToMany;

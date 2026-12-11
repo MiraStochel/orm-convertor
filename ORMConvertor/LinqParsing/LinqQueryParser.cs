@@ -180,12 +180,11 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     private (string What, QueryFeature? Category)? unread;
 
     /// <summary>
-    /// The depth of null guards whose else is being read (<see cref="ReadNullGuarded"/>),
-    /// and the columns concatenated inside them, whose loss is decided when the guard is.
+    /// The values the null guards whose else is being read test (<see cref="ReadNullGuarded"/>),
+    /// innermost last: a value a guard tests holds no NULL in its else, so a concatenation
+    /// there takes it as it stands (<see cref="AsConcatenated"/>).
     /// </summary>
-    private int nullGuards;
-
-    private readonly List<QueryOperand> concatenatedUnderGuard = [];
+    private readonly List<List<QueryOperand>> guardedValues = [];
 
     /// <summary>
     /// The limits this parser reads its input under (decision 092). The orchestration sets
@@ -2300,6 +2299,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return null;
         }
 
+        if (RelationJoin.Uncarried(relation, owner, target) is { } uncarried)
+        {
+            failure = $"The explicit load of '{load.Written}' {uncarried}; {consequence}";
+            return null;
+        }
+
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
@@ -2322,6 +2327,13 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// </summary>
     private static IReadOnlyList<ColumnPair> ColumnPairsOf(Relation relation, EntityMap owner, EntityMap target)
     {
+        // A join the source makes over other rows than the pairs say is not derived from them
+        // (decisions 225, 226); the caller names why.
+        if (RelationJoin.Uncarried(relation, owner, target) is not null)
+        {
+            return [];
+        }
+
         if (relation.ColumnPairs.Count > 0)
         {
             return relation.ColumnPairs;
@@ -3959,6 +3971,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return null;
         }
 
+        if (RelationJoin.Uncarried(relation, owner.Map, target) is { } uncarried)
+        {
+            failure = $"The join along the association path '{written}' {uncarried}; {consequence}";
+            return null;
+        }
+
         var pairs = ColumnPairsOf(relation, owner.Map, target);
         if (pairs.Count == 0)
         {
@@ -4408,6 +4426,34 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             : leftAlias;
 
     private void HandleSelect(InvocationExpressionSyntax node)
+    {
+        var enclosing = readingFinalProjection;
+        readingFinalProjection = nestedScopes == 0;
+        try
+        {
+            ReadSelect(node);
+        }
+        finally
+        {
+            readingFinalProjection = enclosing;
+        }
+    }
+
+    /// <summary>The scopes of nested queries being read, a subquery operand each.</summary>
+    private int nestedScopes;
+
+    /// <summary>Whether the projection of the outermost query is being read - the one a provider may compute on the client (<see cref="ConcatenatesNullAsEmpty"/>).</summary>
+    private bool readingFinalProjection;
+
+    /// <summary>
+    /// Whether the provider computes a concatenation as C# does, a NULL as the empty string
+    /// (decision 228). EF Core 10 does everywhere, by the COALESCE it writes
+    /// (<c>EFCoreNullConcatenationProviderTest</c>), which is the base; a provider that hands
+    /// the concatenation to the database where the database evaluates it says where it does not.
+    /// </summary>
+    protected virtual bool ConcatenatesNullAsEmpty(bool inFinalProjection) => true;
+
+    private void ReadSelect(InvocationExpressionSyntax node)
     {
         if (!TryReadLambdaBody(node, out var body))
         {
@@ -5975,7 +6021,16 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var enclosingAlias = sourceAlias;
 
         queryBuilder.Push();
-        EmitChain(root, steps, beforeClose, elementParameter, afterSource);
+        nestedScopes++;
+        try
+        {
+            EmitChain(root, steps, beforeClose, elementParameter, afterSource);
+        }
+        finally
+        {
+            nestedScopes--;
+        }
+
         sourceAlias = enclosingAlias;
 
         return queryBuilder.PopOperand();
@@ -6079,6 +6134,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         if (target is null)
         {
             unread ??= ($"'{written}', a navigation to the entity '{relation.TargetEntity}', which is not part of the conversion", QueryFeature.Subquery);
+            return false;
+        }
+
+        if (RelationJoin.Uncarried(relation, owner, target) is { } uncarried)
+        {
+            unread ??= ($"'{written}', which {uncarried}", QueryFeature.Subquery);
             return false;
         }
 
@@ -6651,6 +6712,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return null;
         }
 
+        if (RelationJoin.Uncarried(relation, ownerMap, target) is { } uncarried)
+        {
+            unread ??= ($"'{key}' in the path '{path}', which {uncarried}", QueryFeature.Join);
+            return null;
+        }
+
         var pairs = ColumnPairsOf(relation, ownerMap, target);
         if (pairs.Count == 0)
         {
@@ -6823,9 +6890,9 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// The arithmetic operators and <c>??</c> as COALESCE; <c>+</c> is a concatenation where
     /// a side is a string literal or an expression that yields a string, and an addition
     /// otherwise, which the builder's gate resolves where the mapping says a side is a
-    /// string. C# takes a null operand of a string concatenation as the empty string, where
-    /// SQL and JPQL yield NULL; the model does not carry the difference (decision 048), so a
-    /// concatenation over a column says so in a record.
+    /// string, or a column the mapping types as text. C# takes a null operand of a string
+    /// concatenation as the empty string, where SQL, HQL and JPQL yield NULL, so the
+    /// concatenation is read with that written out (<see cref="Concatenation"/>).
     /// </summary>
     private QueryOperand? ReadBinary(BinaryExpressionSyntax binary)
     {
@@ -6874,7 +6941,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return null;
         }
 
-        if (op == ExpressionOperator.Add && (ReadsAsString(left) || ReadsAsString(right)))
+        if (op == ExpressionOperator.Add && (ReadsAsString(left) || ReadsAsString(right) || IsTextColumn(left) || IsTextColumn(right)))
         {
             return Concatenation(left, right);
         }
@@ -6883,33 +6950,72 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     }
 
     /// <summary>
-    /// A concatenation, with the loss a column in it means (decision 107): C# takes its NULL
-    /// as the empty string where the targets yield NULL. Inside the else of a null guard the
-    /// loss waits (<see cref="ReadNullGuarded"/>): the guard may be the one the LINQ writer
-    /// spells SQL's NULL with, and then there is nothing lost.
+    /// A concatenation as C# computes it (decision 228): a NULL in a side is the empty string,
+    /// where the concatenation of SQL, HQL and JPQL is NULL, so a side that may be NULL is
+    /// read as <c>COALESCE(side, '')</c> - the very thing EF Core 10 writes for it
+    /// (<c>EFCoreNullConcatenationProviderTest</c>) - and the representation carries the
+    /// value of the source. A column that is not text and may be NULL has no such reading -
+    /// the empty string is no value of its type - and the concatenation is not read.
     /// </summary>
-    private QueryOperand Concatenation(QueryOperand left, QueryOperand right)
+    private QueryOperand? Concatenation(QueryOperand left, QueryOperand right)
     {
-        if (new[] { left, right }.FirstOrDefault(side => side.IsColumn) is { } column)
+        foreach (var side in (QueryOperand[])[left, right])
         {
-            if (nullGuards > 0)
+            if (MappedColumn(side) is { Property.Type.ScalarType: not null and not (ScalarType.String or ScalarType.Char) }
+                && !ReferenceEquals(AsConcatenated(side), side))
             {
-                concatenatedUnderGuard.Add(column);
-            }
-            else
-            {
-                ReportConcatenationLoss(column);
+                unread ??= ($"a concatenation of '{side}', which is not text and may be NULL: C# takes its NULL as the empty string, SQL makes the whole text NULL, and the empty string has no form in a value that is not text", QueryFeature.Expression);
+                return null;
             }
         }
 
-        return QueryOperand.Computed(QueryExpression.Binary(ExpressionOperator.Concat, left, right));
+        return QueryOperand.Computed(QueryExpression.Binary(ExpressionOperator.Concat, AsConcatenated(left), AsConcatenated(right)));
     }
 
-    private void ReportConcatenationLoss(QueryOperand column)
-        => Report(
-            ConversionRecordKind.Loss,
-            $"The concatenation over the column '{column}' takes a NULL as the empty string in C#, where SQL, HQL and JPQL yield NULL; the query representation does not carry the difference, and the targets concatenate as their language does.",
-            QueryFeature.Expression);
+    /// <summary>
+    /// A side of a concatenation with its NULL taken as the empty string
+    /// (<see cref="Concatenation"/>). Left as it stands is what holds no NULL - a literal, a
+    /// column the mapping declares not nullable in a row that cannot be absent, a COALESCE
+    /// ending in such a value, a value an enclosing null guard tests, a concatenation, whose
+    /// own sides are already read so - and a parameter, whose value is the caller's to bind
+    /// (decision 107).
+    /// </summary>
+    private QueryOperand AsConcatenated(QueryOperand side)
+    {
+        if (!ConcatenatesNullAsEmpty(readingFinalProjection && nestedScopes == 0)
+            || side.IsConstant
+            || side.IsParameter
+            || side is { IsExpression: true, IsAggregate: false, Expression.Operator: ExpressionOperator.Concat }
+            || IsNeverNull(side)
+            || guardedValues.Any(tested => tested.Any(value => OperandStructure.Same(value, side))))
+        {
+            return side;
+        }
+
+        return OrEmpty(side);
+    }
+
+    /// <summary>COALESCE(value, ''), which is how C# reads a null text.</summary>
+    private static QueryOperand OrEmpty(QueryOperand value)
+        => QueryOperand.Computed(QueryExpression.Call(QueryFunction.Coalesce, [value, QueryOperand.Value(QueryConstant.Of(string.Empty, ScalarType.String))]));
+
+    /// <summary>The map of the property a column operand names, in the row its alias stands for; null for anything else.</summary>
+    private PropertyMap? MappedColumn(QueryOperand column)
+    {
+        if (!column.IsColumn || column.IsAggregate || column.Property is null or "*")
+        {
+            return null;
+        }
+
+        var map = column.Table is { } alias ? EntityRowOf(alias)?.Map : (row as EntityRow)?.Map;
+        return map?.PropertyMaps.FirstOrDefault(p =>
+            string.Equals(p.ColumnName ?? p.Property.Name, column.Property, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(p.Property.Name, column.Property, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>Whether the operand is a column the mapping types as text.</summary>
+    private bool IsTextColumn(QueryOperand operand)
+        => MappedColumn(operand)?.Property.Type?.ScalarType is ScalarType.String or ScalarType.Char;
 
     private static bool ReadsAsString(QueryOperand operand)
     {
@@ -7099,22 +7205,20 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// A conditional in the shape of a null guard. When its else is a concatenation, every
     /// tested value is one a NULL in which makes that concatenation NULL, and every such value
     /// it does not test holds no NULL - a literal, a parameter, a column the mapping declares
-    /// not nullable in a row that cannot be absent -, the guard says in C# what SQL's
-    /// concatenation says by itself - it is the spelling the LINQ writer gives a concatenation
-    /// that may be NULL -, so it is read as the bare concatenation, with no loss over its
-    /// columns. Any other guard is the CASE it is - one that leaves a value that may be NULL
-    /// untested yields the text that value is missing from where SQL yields NULL -, and the
-    /// columns concatenated inside it get the loss they get anywhere.
+    /// not nullable in a row that cannot be absent, a value read with its NULL as the empty
+    /// string -, the guard says in C# what SQL's concatenation says by itself - it is the
+    /// spelling the LINQ writer gives a concatenation that may be NULL -, so it is read as the
+    /// bare concatenation. Any other guard is the CASE it is. Either way the values the guard
+    /// tests stand in the else as they are, since they hold no NULL there, and the others are
+    /// read as any concatenated value is (<see cref="AsConcatenated"/>).
     /// </summary>
     private QueryOperand? ReadNullGuarded(ConditionalExpressionSyntax conditional, List<ExpressionSyntax> guard)
     {
         var when = ReadCondition(conditional.Condition);
-        var mark = concatenatedUnderGuard.Count;
-        nullGuards++;
+        var tested = guard.Select(ReadLeaf).ToList();
+        guardedValues.Add([.. tested.OfType<QueryOperand>()]);
         var otherwise = ReadLeaf(conditional.WhenFalse);
-        nullGuards--;
-        var concatenated = concatenatedUnderGuard.GetRange(mark, concatenatedUnderGuard.Count - mark);
-        concatenatedUnderGuard.RemoveRange(mark, concatenatedUnderGuard.Count - mark);
+        guardedValues.RemoveAt(guardedValues.Count - 1);
 
         if (when is null || otherwise is null)
         {
@@ -7122,7 +7226,6 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return null;
         }
 
-        var tested = guard.Select(ReadLeaf).ToList();
         if (otherwise is { IsExpression: true, IsAggregate: false }
             && otherwise.Expression!.Operator is ExpressionOperator.Concat or ExpressionOperator.Add
             && OperandStructure.NullSources(otherwise.Expression).ToList() is var sources
@@ -7130,11 +7233,6 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             && sources.All(source => source.IsParameter || IsNeverNull(source) || tested.Any(value => OperandStructure.Same(value!, source))))
         {
             return otherwise;
-        }
-
-        foreach (var column in concatenated)
-        {
-            ReportConcatenationLoss(column);
         }
 
         return QueryOperand.Computed(QueryExpression.Case([new CaseBranch(when, ReadLeaf(conditional.WhenTrue)!)], otherwise));
@@ -7164,7 +7262,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                 && value is { Table: { } alias, Property: { } column and not "*" }
                 && EntityRowOf(alias) is { Optional: false, Map: { } map }
                 && map.PropertyMaps.FirstOrDefault(p => string.Equals(p.ColumnName ?? p.Property.Name, column, StringComparison.OrdinalIgnoreCase)) is { } mapped
-                && (mapped.IsNullable ?? mapped.Property.Type?.IsNullable) == false;
+                && DeclaredNullable(mapped) == false;
         }
 
         if (!value.IsExpression || value.IsAggregate)
@@ -7239,6 +7337,10 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                 }
 
                 result = result is null ? value : Concatenation(result, value);
+                if (result is null)
+                {
+                    return null;
+                }
             }
 
             return result;
@@ -7497,9 +7599,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// the query states, its ordering the OrderBy and ThenBy steps before the Select, whose
     /// lambdas range over the elements - a row of the source, as in a group aggregate.
     /// EF Core translates it to STRING_AGG over values it first turns from NULL into the empty
-    /// string, and the whole from NULL into the empty string too; over a column that may hold
-    /// NULL the representation, which carries STRING_AGG, does not carry the difference, and
-    /// the record says so. Over anything but the elements of a group - a chain over a query
+    /// string (<c>EFCoreNullConcatenationProviderTest</c>), where STRING_AGG leaves a NULL
+    /// out; a text value that may be NULL is therefore read as <c>COALESCE(value, '')</c>
+    /// (decision 228), and one that is not text and may be NULL is not read. The whole is
+    /// never the list of none: a group is never empty, and the one group of a correlated
+    /// subquery is no group where the chain selects nothing, in C# as in SQL. Over anything
+    /// but the elements of a group - a chain over a query
     /// root, which EF Core 10 does not translate at all - it is not read; the one group of a
     /// correlated subquery grouped by a constant is a group (<see cref="ReadOneGroupSubQuery"/>).
     /// </summary>
@@ -7554,12 +7659,16 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return null;
         }
 
-        if (value.IsColumn && !IsNonNullableColumn(value))
+        if (ConcatenatesNullAsEmpty(readingFinalProjection && nestedScopes == 0)
+            && !value.IsConstant && !IsNeverNull(value) && !(value.IsColumn && IsNonNullableColumn(value)))
         {
-            Report(
-                ConversionRecordKind.Loss,
-                $"string.Join over the column '{value}' takes a NULL as the empty string and a list of none as the empty string, where STRING_AGG leaves a NULL out and yields NULL for none; the query representation does not carry the difference, and the targets join as their language does.",
-                QueryFeature.ListAggregation);
+            if (!IsTextColumn(value) && !ReadsAsString(value))
+            {
+                unread ??= ($"'{invocation}', a string.Join over the value '{value}', which may be NULL and is not text: C# joins its NULL as the empty string, STRING_AGG leaves it out, and the empty string has no form in a value that is not text", QueryFeature.ListAggregation);
+                return null;
+            }
+
+            value = OrEmpty(value);
         }
 
         return QueryOperand.Computed(QueryExpression.ListAggregate(value, separator, ordering));
@@ -7598,8 +7707,38 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         => row is EntityRow { Map: { } map } entity
            && (column.Table is null || string.Equals(column.Table, entity.Alias, StringComparison.OrdinalIgnoreCase))
            && map.PropertyMaps.FirstOrDefault(p => string.Equals(p.Property.Name, column.Property, StringComparison.OrdinalIgnoreCase)
-                                                    || string.Equals(p.ColumnName, column.Property, StringComparison.OrdinalIgnoreCase))
-               ?.Property.Type is { IsNullable: false };
+                                                    || string.Equals(p.ColumnName, column.Property, StringComparison.OrdinalIgnoreCase)) is { } mapped
+           && DeclaredNullable(mapped) == false;
+
+    /// <summary>
+    /// Whether the source's framework takes a reference type written without a question mark
+    /// as a column that holds no NULL. EF Core does, by its convention over nullable reference
+    /// types, which is the base; a framework whose mapping alone says what a column holds says
+    /// no, and a text column its mapping is silent about may then hold NULL.
+    /// </summary>
+    protected virtual bool ReferenceTypeWithoutAnnotationHoldsNoNull => true;
+
+    /// <summary>
+    /// Whether the column of a property may hold NULL, as far as the source says: what the
+    /// mapping states, else what the language type states - a value type always, a reference
+    /// type only for a framework that reads it so
+    /// (<see cref="ReferenceTypeWithoutAnnotationHoldsNoNull"/>); null where nothing says.
+    /// </summary>
+    private bool? DeclaredNullable(PropertyMap mapped)
+    {
+        if (mapped.IsNullable is { } stated)
+        {
+            return stated;
+        }
+
+        if (mapped.Property.Type is not { } type)
+        {
+            return null;
+        }
+
+        var isReference = type.ScalarType is null or ScalarType.String or ScalarType.ByteArray or ScalarType.Object;
+        return !type.IsNullable && isReference && !ReferenceTypeWithoutAnnotationHoldsNoNull ? null : type.IsNullable;
+    }
 
     /// <summary>
     /// Reads <c>new DateTime(2025, 1, 1)</c> in operand position as a DateTime constant

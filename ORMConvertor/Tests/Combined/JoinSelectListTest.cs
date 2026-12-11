@@ -350,15 +350,17 @@ public class JoinSelectListTest
     {
         const string jpql = "select o from Customer c join Invoice o on o.CustomerId = c.CustomerId where c.Name = 'A'";
 
+        // The joined side selected alone is one entity over a root that may repeat it, which
+        // Hibernate hands over once per entity: read as DISTINCT (decision 227).
         var dapper = FromJpql(new DapperSqlQueryBuilder(), jpql);
-        Assert.StartsWith("SELECT o.*", Sql(dapper));
+        Assert.StartsWith("SELECT DISTINCT o.*", Sql(dapper));
         Assert.Contains("connection.Query<Invoice>(", Artifact(dapper, ConversionContentType.CSharpQuery));
         Assert.DoesNotContain(dapper.Records, r => r.Kind is ConversionRecordKind.Loss or ConversionRecordKind.Failure);
 
         var nhibernate = FromJpql(new NHibernateHqlQueryBuilder(), jpql);
         var hql = Artifact(nhibernate, ConversionContentType.HqlQuery);
         Assert.True(hql is not null, Records(nhibernate));
-        Assert.StartsWith("select o from Customer c inner join Invoice o with", Flat(hql));
+        Assert.StartsWith("select distinct o from Customer c inner join Invoice o with", Flat(hql));
     }
 
     /// <summary>The root's own row stays the absence of a projection: rule Q3, as before.</summary>

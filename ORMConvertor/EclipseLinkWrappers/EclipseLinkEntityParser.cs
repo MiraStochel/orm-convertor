@@ -12,7 +12,9 @@ namespace EclipseLinkWrappers;
 /// @AdditionalCriteria and @Multitenant are filters on the model, @CacheIndex and
 /// @BatchFetch are about the cache and about loading, @PrivateOwned is cascading - so the
 /// reader recognizes none and the shared reading reports each as dropped, exactly as it
-/// does for a Hibernate annotation on the way to EclipseLink (decision 080). What it does
+/// does for a Hibernate annotation on the way to EclipseLink (decision 080);
+/// @AdditionalCriteria, which leaves rows out of every query over the entity, is also kept
+/// as a fact for the queries (decision 225). What it does
 /// add is the one warning no artifact can show: a lazy reference under this implementation,
 /// and the one fact of reading no annotation states: the value of a fixed-width column comes
 /// to the program without its trailing spaces (decision 169).
@@ -41,6 +43,22 @@ public sealed class EclipseLinkEntityParser(AbstractEntityBuilder entityBuilder,
 
 public sealed class EclipseLinkAnnotationReader : JpaAnnotationReader
 {
+    /// <summary>
+    /// @AdditionalCriteria leaves rows out of every query over the entity (decision 225,
+    /// AdditionalCriteriaClaimsTest of the Java suite). It is not carried: the annotation
+    /// stays unread, with its loss, and the fact goes to the queries.
+    /// </summary>
+    protected override bool ReadVendorAnnotation(JavaAnnotation annotation, JpaEntityFacts? entity, JpaAttributeFacts? attribute)
+    {
+        if (entity is not null && annotation.SimpleName == "AdditionalCriteria"
+            && (annotation.Qualifier is null || annotation.Qualifier == EclipseLinkDescriptor.Profile.VendorAnnotationPackage))
+        {
+            entity.RowFilter ??= Spelling(annotation);
+        }
+
+        return false;
+    }
+
     /// <summary>
     /// The loading strategy stays out of the model (the paper, §5.4) and Hibernate says
     /// nothing about it (decision 077). Here the same line is not merely dropped from the

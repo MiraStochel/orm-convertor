@@ -307,13 +307,17 @@ public class ExpressionOperandTest
         Assert.Contains("SUM(p.UnitPrice * p.Quantity) AS Total", ToSql(Linq(new DapperSqlQueryBuilder(), "GroupBy(p => p.Sku).Select(g => new { Sku = g.Key, Total = g.Sum(x => x.UnitPrice * x.Quantity) })")), StringComparison.Ordinal);
     }
 
-    /// <summary>A concatenation over a column read from C# says that C# and SQL disagree about NULL (decision 048).</summary>
+    /// <summary>
+    /// A concatenation over a column read from C# loses nothing (decision 228): a column the
+    /// mapping declares not nullable stands as it is, and one that may be NULL is read with
+    /// its NULL as the empty string (<c>LinqNullConcatenationTest</c>).
+    /// </summary>
     [Fact]
-    public void AConcatenationOverAColumnInCSharpIsRecorded()
+    public void AConcatenationOverAColumnThatHoldsNoNullStandsAsItIs()
     {
         var read = Linq(new DapperSqlQueryBuilder(), "Select(p => new { Label = p.ProductName + \"!\" })");
         Assert.Contains("p.ProductName + '!' AS Label", ToSql(read), StringComparison.Ordinal);
-        Assert.Contains(read.Records, r => r.Kind == ConversionRecordKind.Loss && r.Feature == QueryFeature.Expression && r.Reason.Contains("NULL", StringComparison.Ordinal));
+        Assert.DoesNotContain(read.Records, r => r.Kind == ConversionRecordKind.Loss);
     }
 
     // ---- refused, by name, under the category of expressions ------------------------------

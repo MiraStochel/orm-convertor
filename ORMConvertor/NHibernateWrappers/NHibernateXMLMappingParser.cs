@@ -230,6 +230,7 @@ public class NHibernateXMLMappingParser(
         }
 
         ReportUnmodelledAttributes(classElement, UnmodelledClassAttributes, propertyName: null);
+        RecordClassRowFilters(classElement);
 
         ParsePrimaryKey(classElement);
         ParseVersion(classElement);
@@ -343,6 +344,49 @@ public class NHibernateXMLMappingParser(
                         holdsValue: mapped.Name.LocalName == "component",
                         valueClass: mapped.Attribute("class")?.Value);
                 }
+            }
+        }
+    }
+
+    /// <summary>
+    /// The filters the mapping puts on every load of the entity (decision 225): the where
+    /// attribute of the class, which NHibernate adds to every query over it, and a
+    /// &lt;filter&gt; under the class, which it adds once the session enables the filter -
+    /// and whether one does, no query says. Neither is carried, each has its loss where it
+    /// stands, and the fact on the map is what the query builder refuses a query over the
+    /// entity by.
+    /// </summary>
+    private void RecordClassRowFilters(XElement classElement)
+    {
+        if (classElement.Attribute("where")?.Value is { } where && !string.IsNullOrWhiteSpace(where))
+        {
+            entityBuilder.SetRowFilter($"where=\"{where}\" of its <class>");
+        }
+
+        if (classElement.Elements().FirstOrDefault(e => e.Name.LocalName == "filter") is { } filter)
+        {
+            entityBuilder.SetRowFilter($"{Opening(filter)} of its <class>, which applies whenever a session enables it");
+        }
+    }
+
+    /// <summary>
+    /// The same for a collection (decision 225): where on the collection or on its
+    /// &lt;many-to-many&gt; and a &lt;filter&gt; under either restrict the rows the collection
+    /// holds, so a query that navigates it would return other rows without them.
+    /// </summary>
+    private void RecordCollectionRowFilters(XElement collection, XElement association, string propertyName)
+    {
+        foreach (var element in new[] { collection, association })
+        {
+            if (element.Attribute("where")?.Value is { } where && !string.IsNullOrWhiteSpace(where))
+            {
+                entityBuilder.SetCollectionRowFilter(propertyName, $"where=\"{where}\" of its <{element.Name.LocalName}>");
+            }
+
+            if (element.Elements().FirstOrDefault(e => e.Name.LocalName == "filter") is { } filter)
+            {
+                entityBuilder.SetCollectionRowFilter(
+                    propertyName, $"{Opening(filter)} of its <{element.Name.LocalName}>, which applies whenever a session enables it");
             }
         }
     }
@@ -1712,6 +1756,16 @@ public class NHibernateXMLMappingParser(
                     columns);
             }
 
+            // On a <many-to-one> property-ref names the property of the referenced entity the
+            // foreign key points at instead of its key (decision 226); on a <one-to-one> it
+            // names the reference back, which is no other key.
+            if (relation.Name.LocalName == "many-to-one"
+                && relation.Attribute("property-ref")?.Value is { } referenced
+                && !string.IsNullOrWhiteSpace(referenced))
+            {
+                entityBuilder.AddStatedReferencedColumns(propName, [referenced], namesProperties: true, reported: true);
+            }
+
             // The generated mapping writes a reference over key columns read-only itself, so
             // there insert="false" and update="false" are derived from the model rather than
             // lost (decision 067).
@@ -1747,6 +1801,8 @@ public class NHibernateXMLMappingParser(
                 if (!string.IsNullOrEmpty(target))
                 {
                     entityBuilder.AddForeignKey(Cardinality.OneToMany, propName, target, foreignKeyColumns: keyColumns);
+                    RecordCollectionRowFilters(collection, oneToMany, propName);
+                    RecordCollectionAlternateKey(keyElement, association: null, propName);
                     ApplyCollectionShape(collection, propName);
                     ReportCollectionAttributes(collection, keyElement, oneToMany, UnmodelledOneToManyAttributes, propName);
                 }
@@ -1787,9 +1843,30 @@ public class NHibernateXMLMappingParser(
                         collection.Attribute("table")?.Value,
                         collection.Attribute("schema")?.Value,
                         ReadRelationColumns(manyToMany)));
+                RecordCollectionRowFilters(collection, manyToMany, propName);
+                RecordCollectionAlternateKey(keyElement, manyToMany, propName);
                 ApplyCollectionShape(collection, propName);
                 ReportCollectionAttributes(collection, keyElement, manyToMany, UnmodelledManyToManyAttributes, propName);
             }
+        }
+    }
+
+    /// <summary>
+    /// property-ref on the &lt;key&gt; of a collection makes the foreign key reference a
+    /// property of the owner other than its key, and on a &lt;many-to-many&gt; a property of
+    /// the associated entity (decision 226). Each has its loss among the unmodelled
+    /// attributes; whether the property is the key after all is judged once the key is known.
+    /// </summary>
+    private void RecordCollectionAlternateKey(XElement? key, XElement? association, string propertyName)
+    {
+        if (key?.Attribute("property-ref")?.Value is { } ofOwner && !string.IsNullOrWhiteSpace(ofOwner))
+        {
+            entityBuilder.AddStatedReferencedColumns(propertyName, [ofOwner], ownKey: true, namesProperties: true, reported: true);
+        }
+
+        if (association?.Attribute("property-ref")?.Value is { } ofTarget && !string.IsNullOrWhiteSpace(ofTarget))
+        {
+            entityBuilder.AddStatedReferencedColumns(propertyName, [ofTarget], namesProperties: true, reported: true);
         }
     }
 

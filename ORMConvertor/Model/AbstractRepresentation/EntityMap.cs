@@ -33,10 +33,13 @@ public class EntityMap
 
     /// <summary>
     /// A filter the source framework puts on every query over the entity and the
-    /// representation does not carry (decision 222) - EF Core's global query filter, stated by
-    /// <c>HasQueryFilter</c> or revealed by <c>IgnoreQueryFilters()</c> over the entity -, as
-    /// the source shows it; null where none is known. A fact about the rows, not a condition:
-    /// the query builder refuses a query over the entity that does not ignore it.
+    /// representation does not carry - EF Core's global query filter, stated by
+    /// <c>HasQueryFilter</c> or revealed by <c>IgnoreQueryFilters()</c> over the entity
+    /// (decision 222), NHibernate's <c>where</c> and <c>&lt;filter&gt;</c> of a class,
+    /// Hibernate's <c>@SQLRestriction</c>, <c>@SoftDelete</c> and <c>@Filter</c>, EclipseLink's
+    /// <c>@AdditionalCriteria</c> (decision 225) -, as the source shows it; null where none is
+    /// known. A fact about the rows, not a condition: the query builder refuses a query over
+    /// the entity that does not ignore it.
     /// </summary>
     public string? RowFilter { get; set; }
 

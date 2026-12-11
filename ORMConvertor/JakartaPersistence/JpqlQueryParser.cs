@@ -212,6 +212,7 @@ public abstract class JpqlQueryParser(
         definitionOfAlias.Clear();
         definitionColumns.Clear();
         unread = null;
+        entityResult = null;
         var composed = false;
 
         queryBuilder.Push();
@@ -257,6 +258,11 @@ public abstract class JpqlQueryParser(
                 {
                     throw Error("expected the end of the query");
                 }
+
+                if (!composed)
+                {
+                    ReadEntityResult(slice);
+                }
             }
         }
         catch (JpqlParseError error)
@@ -273,6 +279,69 @@ public abstract class JpqlQueryParser(
 
         queryBuilder.Pop();
     }
+
+    /// <summary>
+    /// Whether the implementation hands a result of one entity over with each entity once,
+    /// whatever repeated its row (decision 227). Hibernate 7.4.5 does - over a collection with
+    /// fetch and without it, an entity join and a second root alike - and EclipseLink 5.0.0
+    /// hands the rows over as SQL returns them (<c>EntityResultClaimsTest</c> of the Java
+    /// suite, in both packages), so the base says no and Hibernate's profile yes.
+    /// </summary>
+    protected virtual bool HandsAnEntityOverOncePerResult => false;
+
+    /// <summary>
+    /// The shape of the body read last, where its select clause is one whole entity: the
+    /// alias selected, whether a row source of the body may repeat its row, and what the body
+    /// says that the reading as DISTINCT depends on. The outermost body finishes last, so
+    /// after the query is read this is its shape; null where it selects anything else.
+    /// </summary>
+    private sealed record EntityResult(string Alias, bool MayRepeat, bool Distinct, bool Grouped, bool Sliced, bool OrderedOutside);
+
+    private EntityResult? entityResult;
+
+    /// <summary>The row sources of the body being read that may repeat the row of another: every join and further root but a join along a single-valued association.</summary>
+    private int repeatingJoins;
+
+    /// <summary>
+    /// A result of one entity under an implementation that hands each entity over once
+    /// (decision 227): where a row source of the query may repeat the entity's row, the
+    /// result is what SQL calls DISTINCT over that row - the rows of an entity differ by its
+    /// key -, and the query is read so, with a record. Two shapes have no such reading and
+    /// are refused: a slice, which the implementation applies to the repeated rows before it
+    /// makes the entities one, so the result is shorter than the slice by the rows repeated;
+    /// and an ordering by a value outside the entity, which SQL does not admit beside
+    /// DISTINCT. A set operation hands its rows over one by one and is not read here.
+    /// </summary>
+    private void ReadEntityResult(QueryObjectSlice? slice)
+    {
+        if (!HandsAnEntityOverOncePerResult || entityResult is not { MayRepeat: true, Distinct: false, Grouped: false } result)
+        {
+            return;
+        }
+
+        var once = $"The query selects the entity '{result.Alias}' alone over a row source that may repeat its row, and {Framework} hands each entity of such a result over once";
+
+        if (result.Sliced || slice is { Offset: not null } or { Limit: not null })
+        {
+            Report(ConversionRecordKind.Failure,
+                $"{once} - after the rows are sliced, so the result is shorter than the slice by the rows repeated, which no query of the representation returns; no artifact was generated.",
+                QueryFeature.Pagination);
+        }
+        else if (result.OrderedOutside)
+        {
+            Report(ConversionRecordKind.Failure,
+                $"{once}, which is DISTINCT in SQL, and SQL does not order a DISTINCT result by a value outside the selected row; no artifact was generated.",
+                QueryFeature.Ordering);
+        }
+        else
+        {
+            queryBuilder.Distinct();
+            Report(ConversionRecordKind.Convention, $"{once}; the query was read as select distinct, which returns those rows.", QueryFeature.Projection);
+        }
+    }
+
+    /// <summary>The implementation as a record names it.</summary>
+    protected virtual string Framework => "the implementation";
 
     /// <summary>
     /// The native SQL a Java unit hands createNativeQuery (decision 113), read by the shared
@@ -1675,9 +1744,11 @@ public abstract class JpqlQueryParser(
         var enclosingImplicitJoins = implicitJoins;
         var enclosingJoinCondition = readingJoinCondition;
         var enclosingRootMayBeAbsent = rootMayBeAbsent;
+        var enclosingRepeatingJoins = repeatingJoins;
         implicitJoins = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         readingJoinCondition = false;
         rootMayBeAbsent = false;
+        repeatingJoins = 0;
 
         try
         {
@@ -1688,6 +1759,7 @@ public abstract class JpqlQueryParser(
             implicitJoins = enclosingImplicitJoins;
             readingJoinCondition = enclosingJoinCondition;
             rootMayBeAbsent = enclosingRootMayBeAbsent;
+            repeatingJoins = enclosingRepeatingJoins;
         }
     }
 
@@ -1698,10 +1770,14 @@ public abstract class JpqlQueryParser(
         // resolves its attributes through the aliases the same way a condition does, and the
         // tokens are a list, so the reader comes back to the clause by position.
         int? selectStart = null;
+        var distinct = false;
+        string? selectedEntity = null;
+        bool grouped = false, sliced = false, orderedOutside = false;
         if (TryConsumeKeyword("select"))
         {
             if (TryConsumeKeyword("distinct"))
             {
+                distinct = true;
                 queryBuilder.Distinct();
             }
 
@@ -1723,6 +1799,7 @@ public abstract class JpqlQueryParser(
             {
                 var (crossed, crossedAlias) = ParseEntityReference();
                 queryBuilder.Join(JoinKind.Cross, sourceAlias, crossed, null, crossedAlias);
+                repeatingJoins++;
                 continue;
             }
 
@@ -1766,6 +1843,12 @@ public abstract class JpqlQueryParser(
                     projections.Add(ParseProjection());
                 }
                 while (TryConsumeSymbol(","));
+
+                // One bare identification variable is a result of one entity (decision 227).
+                if (projections is [{ Operand: { IsColumn: true, IsAggregate: false, Property: "*" } entity }])
+                {
+                    selectedEntity = entity.Table ?? sourceAlias;
+                }
             }
 
             if (!AtKeyword("from"))
@@ -1792,6 +1875,7 @@ public abstract class JpqlQueryParser(
 
         if (TryConsumeKeyword("group"))
         {
+            grouped = true;
             ConsumeKeyword("by");
             do
             {
@@ -1862,6 +1946,9 @@ public abstract class JpqlQueryParser(
                     TryConsumeKeyword("asc");
                 }
 
+                orderedOutside |= key is not { IsColumn: true, IsAggregate: false, Property: not "*" }
+                    || !string.Equals(key.Table ?? sourceAlias, selectedEntity, StringComparison.OrdinalIgnoreCase);
+
                 if (key is null || key.IsConstant || key.IsParameter)
                 {
                     var (what, category) = unread ?? ("a construct that is not an attribute reference", null);
@@ -1889,7 +1976,18 @@ public abstract class JpqlQueryParser(
 
         while (TryReadDialectClause())
         {
+            sliced = true;
         }
+
+        entityResult = selectedEntity is null
+            ? null
+            : new EntityResult(
+                selectedEntity,
+                repeatingJoins > 0 || !string.Equals(selectedEntity, sourceAlias, StringComparison.OrdinalIgnoreCase),
+                distinct,
+                grouped,
+                sliced,
+                orderedOutside);
     }
 
     /// <summary>
@@ -2031,6 +2129,7 @@ public abstract class JpqlQueryParser(
             ConsumeKeyword("join");
             var (crossed, crossedAlias) = ParseEntityReference();
             queryBuilder.Join(JoinKind.Cross, sourceAlias, crossed, null, crossedAlias);
+            repeatingJoins++;
             return;
         }
 
@@ -2061,6 +2160,7 @@ public abstract class JpqlQueryParser(
 
         // Under a right or a full join the root's row may be absent too.
         rootMayBeAbsent |= kind is JoinKind.Right or JoinKind.Full;
+        repeatingJoins++;
 
         ConsumeKeyword("join");
 
@@ -2130,7 +2230,58 @@ public abstract class JpqlQueryParser(
             return;
         }
 
+        // An inner or a left join onto the whole key of the joined entity brings at most one
+        // row for each row so far, as a join along a single-valued association does (decision 227).
+        if (kind is JoinKind.Inner or JoinKind.Left && JoinsOntoTheKey(condition, alias, map))
+        {
+            repeatingJoins--;
+        }
+
         queryBuilder.Join(kind, sourceAlias, TableFor(map, entity), condition, alias);
+    }
+
+    /// <summary>
+    /// Whether the condition of an entity join equates every column of the joined entity's
+    /// primary key with a value of another row - conjuncts beside the equalities only narrow -,
+    /// so that the join brings at most one row of the entity for each row so far.
+    /// </summary>
+    private static bool JoinsOntoTheKey(ConditionNode condition, string alias, EntityMap? map)
+    {
+        if (map?.PrimaryKey is not { Parts.Count: > 0 } key)
+        {
+            return false;
+        }
+
+        var equated = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var pending = new Stack<ConditionNode>();
+        pending.Push(condition);
+
+        while (pending.Count > 0)
+        {
+            switch (pending.Pop())
+            {
+                case LogicalCondition { Operator: LogicalOperator.And } all:
+                    foreach (var operand in all.Operands)
+                    {
+                        pending.Push(operand);
+                    }
+
+                    break;
+
+                case ComparisonCondition { Operator: ComparisonOperator.Equal, Right: { } right } equality:
+                    bool OfTheEntity(QueryOperand side)
+                        => side is { IsColumn: true, IsAggregate: false } && string.Equals(side.Table, alias, StringComparison.OrdinalIgnoreCase);
+
+                    if (OfTheEntity(equality.Left) != OfTheEntity(right))
+                    {
+                        equated.Add((OfTheEntity(equality.Left) ? equality.Left : right).Property!);
+                    }
+
+                    break;
+            }
+        }
+
+        return key.Parts.All(part => equated.Contains(part.PropertyMap.ColumnName ?? part.PropertyMap.Property.Name));
     }
 
     /// <summary>
@@ -2192,6 +2343,14 @@ public abstract class JpqlQueryParser(
         {
             Report(ConversionRecordKind.Failure, failure!, QueryFeature.Join);
             return;
+        }
+
+        // An inner or a left join along a single-valued association brings at most one row
+        // for each row so far, so it repeats none (decision 227).
+        if (kind is JoinKind.Inner or JoinKind.Left
+            && association.Relation.Cardinality is Cardinality.ManyToOne or Cardinality.OneToOne)
+        {
+            repeatingJoins--;
         }
 
         var condition = AssociationCondition(association.Relation, association.Pairs, association.PathAlias, alias, written);
@@ -2256,6 +2415,12 @@ public abstract class JpqlQueryParser(
             return null;
         }
 
+        if (RelationJoin.Uncarried(relation, owner, target) is { } uncarried)
+        {
+            failure = $"The join along the association path '{path}' {uncarried}; {consequence}";
+            return null;
+        }
+
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
@@ -2279,6 +2444,13 @@ public abstract class JpqlQueryParser(
     /// </summary>
     private static IReadOnlyList<ColumnPair> ColumnPairsOf(Relation relation, EntityMap owner, EntityMap target)
     {
+        // A join the source makes over other rows than the pairs say is not derived from them
+        // (decisions 225, 226); the caller names why.
+        if (RelationJoin.Uncarried(relation, owner, target) is not null)
+        {
+            return [];
+        }
+
         if (relation.ColumnPairs.Count > 0)
         {
             return relation.ColumnPairs;
@@ -2454,6 +2626,12 @@ public abstract class JpqlQueryParser(
         if (target is null)
         {
             unread ??= ($"'{key}' in the path '{path}', which leads to the entity '{relation.TargetEntity}', which is not part of the conversion", QueryFeature.Join);
+            return null;
+        }
+
+        if (RelationJoin.Uncarried(relation, owner, target) is { } uncarried)
+        {
+            unread ??= ($"'{key}' in the path '{path}', which {uncarried}", QueryFeature.Join);
             return null;
         }
 

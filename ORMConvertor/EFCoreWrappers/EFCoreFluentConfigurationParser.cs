@@ -847,6 +847,7 @@ public sealed class EFCoreFluentConfigurationParser(
 
         IReadOnlyList<string>? foreignKey = null;
         string? dependent = null;
+        IReadOnlyList<string>? principalKey = null;
 
         for (var i = at + 2; i < calls.Count; i++)
         {
@@ -869,6 +870,15 @@ public sealed class EFCoreFluentConfigurationParser(
 
             if (UnreadRelationshipCalls.Contains(next.Name))
             {
+                // The properties HasPrincipalKey names are what the foreign key references
+                // (decision 226): the call is not carried and has its loss, and whether the
+                // properties are another key than the primary one is judged once that is known.
+                // Properties the subset does not read are taken for another key.
+                if (next.Name == "HasPrincipalKey")
+                {
+                    principalKey = Members(next.Arguments) is { Count: > 0 } named ? named : [Spelled(next)];
+                }
+
                 ReportUnread(next, entity.Name, navigation);
                 continue;
             }
@@ -891,7 +901,8 @@ public sealed class EFCoreFluentConfigurationParser(
         context.AddRelationship(new FluentRelationship(
             entity.Name, navigation, navigationIsCollection, inverse, inverseIsCollection,
             navigationIsCollection && inverseIsCollection ? null : foreignKey,
-            dependent));
+            dependent,
+            principalKey));
     }
 
     /// <summary>

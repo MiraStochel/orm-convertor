@@ -9,7 +9,9 @@ namespace HibernateWrappers;
 /// third hook of decision 076. @Nationalized has a place in the model (the unicode facet
 /// of decision 019); every other org.hibernate.annotations annotation - @Formula,
 /// @NaturalId, @JdbcTypeCode, @ColumnDefault, @Type - has none and is reported as
-/// dropped, as it would be between NHibernate and EF Core.
+/// dropped, as it would be between NHibernate and EF Core. Of those, the ones that leave
+/// rows out of what the entity or a collection reads - @SQLRestriction, @SoftDelete, @Filter
+/// and @Filters - are also kept as a fact for the queries (decision 225).
 /// </summary>
 public sealed class HibernateEntityParser(AbstractEntityBuilder entityBuilder, JpaReadingContext context)
     : JpaEntityParser(entityBuilder, context, new HibernateAnnotationReader());
@@ -25,6 +27,32 @@ public sealed class HibernateAnnotationReader : JpaAnnotationReader
             return true;
         }
 
+        // A restriction of the rows (decision 225): @SQLRestriction and @SoftDelete leave rows
+        // out of every query over the entity or through the collection, @Filter once a session
+        // enables it (RowRestrictionClaimsTest of the Java suite). None is carried: the
+        // annotation stays unread, with its loss, and the fact goes to the queries.
+        if (RowRestrictions.Contains(annotation.SimpleName)
+            && (annotation.Qualifier is null || annotation.Qualifier == HibernateDescriptor.Profile.VendorAnnotationPackage))
+        {
+            var filter = annotation.SimpleName is "Filter" or "Filters"
+                ? $"{Spelling(annotation)}, which applies whenever a session enables it"
+                : Spelling(annotation);
+
+            if (entity is not null)
+            {
+                entity.RowFilter ??= filter;
+            }
+
+            // A collection is restricted by @SQLRestriction and by a filter; @SoftDelete on an
+            // attribute is about a collection table, which the model does not carry at all.
+            if (attribute is not null && annotation.SimpleName != "SoftDelete")
+            {
+                attribute.RowFilter ??= filter;
+            }
+        }
+
         return false;
     }
+
+    private static readonly HashSet<string> RowRestrictions = ["SQLRestriction", "SoftDelete", "Filter", "Filters"];
 }

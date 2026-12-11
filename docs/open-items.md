@@ -6,16 +6,15 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Trvalý filtr entity a kolekce](#trvalý-filtr-entity-a-kolekce-dotaz-se-vydá-bez-filtru) | Nalezené problémy | rozhodnutí | F11, F13 |
-| [Odkaz na alternativní klíč](#odkaz-na-alternativní-klíč-se-přeloží-jako-odkaz-na-primární-klíč) | Nalezené problémy | rozhodnutí | F3, F11, F13 |
-| [`fetch` u joinu kolekce](#fetch-u-joinu-kolekce-může-měnit-řádky) | Nalezené problémy | práce | F7, F13 |
-| [Zřetězení a `string.Join` nad NULL](#zřetězení-a-stringjoin-nad-null-ze-zdroje-linq-vyjdou-s-jinou-hodnotou) | Nalezené problémy | rozhodnutí | F13 |
+| [Výsledek s jedinou entitou do Hibernatu](#výsledek-s-jedinou-entitou-psaný-do-hibernatu-má-méně-řádků-než-zdroj) | Nalezené problémy | rozhodnutí | F7, F13 |
+| [Oddělení nájemců anotací](#oddělení-nájemců-anotací-se-nečte-jako-filtr) | Nalezené problémy | práce | F11, F13 |
 | [Dotaz nad vypuštěnou částí modelu](#dotaz-nad-vlastností-nebo-entitou-kterou-nástroj-z-modelu-vypustil) | Nalezené problémy | práce | F11 |
 | [První řádek skupiny v LINQ](#první-řádek-skupiny-v-linq-vyjde-jako-sql-které-server-odmítne) | Nalezené problémy | práce | F11 |
 | [Nedeklarovaný výčet v entitě](#entita-si-nechá-typ-výčtu-který-výstup-nedeklaruje) | Nalezené problémy | rozhodnutí | F11, F10 |
 | [Sloupec pojmenovaný jako navigace](#sloupec-pojmenovaný-jako-navigace-rozbije-artefakt-ef-core) | Nalezené problémy | práce | F11 |
 | [`nameof` a dva cizí klíče](#nameof-v-anotaci-ef-core-se-nečte-a-dva-cizí-klíče-mezi-týmiž-tabulkami-se-překříží) | Nalezené problémy | práce | F3, F4, F5 |
 | [Bitový sloupec proti číslu v HQL](#bitový-sloupec-porovnaný-s-číslem-odmítne-hibernate) | Nalezené problémy | práce | F7, F11 |
+| [Cesta k entitě v projekci JPQL](#cesta-k-entitě-v-projekci-jpql-vyjde-jako-sloupec) | Nalezené problémy | práce | F11 |
 | [`COALESCE` okamžiku s textem](#coalesce-okamžiku-s-textovým-literálem-se-odmítá) | Nalezené problémy | práce | F11 |
 | [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
 | [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
@@ -49,29 +48,19 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 ## Nalezené problémy
 
-Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
+Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
 
-### Záznam `Loss` u mapování, dotaz s jinými řádky
+### Dotaz s jinými řádky
 
-#### Trvalý filtr entity a kolekce: dotaz se vydá bez filtru
-*Rozhodnutí. Podklad: [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), rozpory 6 a 7; [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), řádek qa4 `FindProductsAbovePrice`; [`TOOL-DEFECTS-f3.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-f3.md), řádek 2; vstupy [`F2c-hibernate-nhibernate`](../.claude-work/llm-traps/final/F2c-hibernate-nhibernate/README.md) a [`F3b-nhibernate-dapper`](../.claude-work/llm-traps/final/F3b-nhibernate-dapper/README.md). Plochá třída rozh. [030](./decisions/030-scope-of-version-1-0.md). Požadavky F11, F13.*
+#### Výsledek s jedinou entitou psaný do Hibernatu má méně řádků než zdroj
+*Rozhodnutí. Čtení téhož tvaru ze zdroje Hibernate rozh. [227](./decisions/227-hibernate-hands-a-result-of-one-entity-over-once-per-entity-and-the-query-is-read-as-distinct-fetch-changes-no-rows.md); fakt `hibernate/EntityResultClaimsTest` javové sady. Požadavky F7, F13.*
 
-Filtr, který zdroj přikládá ke každému čtení entity či kolekce — NHibernate `<class where>` a `<bag where>`, Hibernate `@SQLRestriction`, NHibernate `<filter>` zapínaný v kódu —, dostane `Loss` u mapování a každý dotaz nad entitou vyjde bez filtru a bez vlastního záznamu, takže vrací řádky navíc (změřeno u `@SQLRestriction` a `<filter>`; `<class where>` a `<bag where>` čtením artefaktu, protože se odpověď nástroje v těch buňkách nezkompilovala kvůli výčtu). `subset.md` 2.2 u těchto atributů sama říká, že mění, co entita čte, a přesto je vede jako `Loss`. Je třeba rozhodnout mezi dvěma cestami: dotaz nad entitou s trvalým filtrem odmítat (`Failure`), nebo filtr nést — protějšek je mezi NHibernatem a Hibernatem jedna ku jedné a pro cíle se SQL a LINQ je to podmínka přidaná do dotazu. U `<filter>`, jehož zapnutí vstup nenese, zbývá jen odmítnutí nebo záznam u dotazu. Globální filtr EF Core už je faktem mapy entity (`EntityMap.RowFilter`), nad nímž šablona dotaz odmítá (rozh. [222](./decisions/222-a-global-query-filter-of-ef-core-is-a-fact-of-the-entity-and-a-query-over-the-entity-that-does-not-ignore-it-is-refused.md)); odmítnutí ostatních trvalých filtrů by stálo na témž faktu.
+Hibernate 7.4.5 předá výsledek, jehož výběr je jediná entita, s každou entitou jednou, ať její řádek zopakoval kterýkoli join či další kořen (změřeno). Dotaz jiného zdroje, který vybírá celý řádek jedné tabulky nad joinem, jenž ho opakuje — `SELECT c.* FROM Customers c JOIN Orders o ON …` z Dapperu, `SelectMany` z LINQ —, vyjde do HQL Hibernatu jako `select c from Customer c join Order o on …` a Hibernate z něj vrátí méně řádků než zdroj; záznam nevznikne (čtením artefaktu; běh překladu nad daty chybí a javová diferenční sada rozdíl nehlásí, takže tvar s opakovaným řádkem celé entity buď nemá, nebo ho neodliší). Je třeba rozhodnout, co builder HQL Hibernatu s takovým tvarem udělá — celý dotaz nativním SQL se záznamem `Fallback`, nebo odmítnutí —, a tvar doložit diferenčním testem.
 
-#### Odkaz na alternativní klíč se přeloží jako odkaz na primární klíč
-*Rozhodnutí. Podklad: [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), rozpor 9; [`COMPARISON-mapping-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2B.md), řádek mb1 `FindOrdersWithCustomer`; buňky [`ma2-hibernate-nhibernate`](../.claude-work/llm-traps/task2/ma2-hibernate-nhibernate/) a [`ma4-nhibernate-dapper`](../.claude-work/llm-traps/task2/ma4-nhibernate-dapper/). Párování cizího klíče rozh. [012](./decisions/012-foreign-key-rendering.md). Požadavky F3, F11, F13.*
+#### Oddělení nájemců anotací se nečte jako filtr
+*Práce. Trvalý filtr rozh. [225](./decisions/225-a-permanent-filter-of-an-entity-or-a-collection-is-a-fact-of-the-map-or-the-relation-and-a-query-over-it-is-refused.md). Požadavky F11, F13.*
 
-NHibernate `property-ref` a JPA `referencedColumnName`, které jmenují jiný unikátní sloupec než klíč odkazované entity, dostanou `Loss` „translated as one onto the key“ a join dotazu jde na primární klíč: dotaz vrací jiné protějšky (změřeno do NHibernatu, pět řádků místo čtyř; do Dapperu a EF Core čtením). Je třeba rozhodnout, zda se dotaz přes takový vztah odmítá, nebo zda model odkazovaný sloupec nese — cíle se SQL ho vysloví v `ON`, NHibernate `property-ref`, JPA `referencedColumnName`.
-
-#### `fetch` u joinu kolekce může měnit řádky
-*Práce. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), řádek qa4 `FindCustomersWithOrders`; buňka [`qa4-hibernate-nhibernate`](../.claude-work/llm-traps/task2/qa4-hibernate-nhibernate/). Požadavky F7, F13.*
-
-`join fetch c.Orders` se čte jako join bez `fetch` se záznamem `Loss` a `subset.md` 2.6 uvádí, že `fetch` mění načítání, ne řádky. Hibernate od verze 6 vrací u `join fetch` kolekce kořen jednou, kdežto join bez `fetch` násobně; běh buňky dal sedm řádků místo čtyř proti referenci psané podle průvodce migrací, zdroj sám v Hibernatu spuštěn nebyl. Práce začíná javovým testem tvrzení nad Hibernatem 7.4.5 a EclipseLinkem 5.0.0; potvrdí-li rozdíl, `fetch` kolekce patří pod pravidlo 2.12 a řádek 2.6 se mění.
-
-#### Zřetězení a `string.Join` nad NULL ze zdroje LINQ vyjdou s jinou hodnotou
-*Rozhodnutí. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), rozpory 5 a 6; buňka [`qa2-efcore-dapper`](../.claude-work/llm-traps/task2/qa2-efcore-dapper/). Výraz jako operand rozh. [107](./decisions/107-an-expression-is-the-sixth-operand-shape-and-stands-wherever-an-operand-stands.md). Požadavek F13.*
-
-Zřetězení nad nulovatelným sloupcem mimo stráž a `string.Join` nad ním vycházejí ze zdroje LINQ se záznamem `Loss` jako holé `+` a holé `STRING_AGG`, a hodnota je jiná než u zdroje (NULL místo textu, vynechaný prvek; změřeno). Je to vyslovená mez (`subset.md` 2.8 a 2.9), jenže `Loss` podle legendy slibuje tytéž řádky a kompenzace je mechanická: `COALESCE(sloupec, N'')` píše sám EF Core. Je třeba rozhodnout, zda parser LINQ kompenzaci do modelu vkládá, jak to rozh. [156](./decisions/156-a-linq-predicate-carries-sql-three-valued-logic-in-both-directions.md) dělá u predikátů.
+`@TenantId` Hibernatu a `@Multitenant` EclipseLinku přidávají ke každému dotazu nad entitou podmínku na nájemce, stejně jako filtry, nad nimiž rozhodnutí 225 dotaz odmítá; dostanou ale jen `Loss` anotace výrobce a dotaz nad entitou se vydá. Chování obou změřené není. Práce začíná javovým testem tvrzení s nájemcem nastaveným v konfiguraci a končí zápisem faktu `EntityMap.RowFilter` v háčku anotací výrobce.
 
 ### Artefakt, který cíl odmítne
 
@@ -114,6 +103,11 @@ Dvě vady, které se v jedné buňce sešly. (1) `[InverseProperty(nameof(Typ.Č
 *Práce. Podklad: [`TOOL-DEFECTS-java.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-java.md), část 1, se sondou [`tool-defects-probe`](../.claude-work/llm-traps/final/tool-defects-probe/); buňka [`j4-dapper-hibernate`](../.claude-work/llm-traps/task1/j4-dapper-hibernate/). Požadavky F7, F11.*
 
 T-SQL `WHERE u.IsActive = 1` nad sloupcem `BIT`, který entita nese jako `Boolean`, vyjde do HQL Hibernatu jako `u.IsActive = 1`; Hibernate 7.4.5 dotaz odmítne (`SemanticException`, uvnitř člena množinové operace `InterpretationException`), záznam nevznikne (změřeno; s `= true` a `= false` je týž výstup ve shodě). Literál porovnaný s logickou vlastností má builder HQL Hibernatu psát jako `true`/`false`. Co s týmž tvarem udělá EclipseLink a NHibernate, změřeno není a patří k práci.
+
+#### Cesta k entitě v projekci JPQL vyjde jako sloupec
+*Práce. Cesta přes asociaci mimo `join` rozh. [144](./decisions/144-a-path-through-an-association-outside-join-is-an-implicit-join-or-the-foreign-key-column.md). Požadavek F11.*
+
+`select c.parent from Child c` se čte jako projekce sloupce jména navigace a vyjde do Dapperu jako `SELECT c.parent FROM Children AS c` bez záznamu; takový sloupec neexistuje a dotaz odmítne až server (čtením artefaktu). Cesta, která končí jednohodnotovou asociací, má být celým řádkem implicitního joinu, nebo odmítnutím jmenovitě; ze zdroje Hibernate se na ni pak vztahuje i čtení výsledku s jedinou entitou jako `DISTINCT` (rozh. 227).
 
 ### Odmítnutí platného zdroje a záznamy
 
@@ -161,8 +155,6 @@ Chování nástroje je u těchto konstrukcí v pořádku nebo ho vede jiná polo
 | 2.1, `<natural-id>` | model nese jen plochou třídu | vlastnost je sloupcem ploché třídy (rozh. 177), sloupcová fakta nečte parser |
 | 2.2, typ mimo slovník: výčet | cíl v druhém ekosystému ho nezkompiluje | nezkompiluje ho ani cíl v témže ekosystému |
 | 2.2, sloupec pevné šířky, o kterém nástroj neví | chybí katalog a zdroj typ nevysloví | katalog i `sql-type` typ uvádějí a hodnota se přesto ořeže |
-| 2.2 a legenda `Loss` | řádky dotazu tytéž | filtry, alternativní klíč, převod hodnoty, formule: jiné řádky nebo odmítnutý artefakt |
-| 2.6, `fetch` u joinu | mění načítání, ne řádky | u kolekce v Hibernatu 6+ sporné, viz [položku](#fetch-u-joinu-kolekce-může-měnit-řádky) |
 
 #### Odmítané konstrukce, jejichž překlad existuje
 *Rozhodnutí. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), *Mez IR*; [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), rozpory 1–4; vstupy [`F2a-mybatis-efcore`](../.claude-work/llm-traps/final/F2a-mybatis-efcore/README.md), [`F2b-efcore-dapper`](../.claude-work/llm-traps/final/F2b-efcore-dapper/README.md), [`F2c-hibernate-nhibernate`](../.claude-work/llm-traps/final/F2c-hibernate-nhibernate/README.md) s ručně psaným překladem ve shodě. Dynamický příkaz rozh. [084](./decisions/084-mybatis-wrapper-over-the-shared-sql-reading.md), proměnná dotazu rozh. [109](./decisions/109-a-code-unit-carries-every-query-it-hands-over.md), vyňatá oblast mapování rozh. [030](./decisions/030-scope-of-version-1-0.md) a [177](./decisions/177-a-property-of-an-excluded-construct-leaves-the-model-and-ef-core-does-not-map-a-navigation-without-a-principal-key.md). Požadavky F7, F8, F10.*

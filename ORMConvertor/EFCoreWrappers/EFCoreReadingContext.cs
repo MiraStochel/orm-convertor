@@ -209,8 +209,9 @@ public sealed class EFCoreReadingContext
 /// <summary>
 /// One relationship as the fluent configuration states it, from the side it was configured
 /// on (decision 132): the navigation of HasOne or HasMany, the far end WithOne or WithMany
-/// names, the foreign key properties HasForeignKey lists in their order, and for a
-/// one-to-one the entity HasForeignKey&lt;T&gt; names as the one holding the key.
+/// names, the foreign key properties HasForeignKey lists in their order, for a
+/// one-to-one the entity HasForeignKey&lt;T&gt; names as the one holding the key, and the
+/// properties HasPrincipalKey says the foreign key references (decision 226).
 /// </summary>
 public sealed record FluentRelationship(
     string Entity,
@@ -219,7 +220,8 @@ public sealed record FluentRelationship(
     string? Inverse,
     bool InverseIsCollection,
     IReadOnlyList<string>? ForeignKey,
-    string? Dependent)
+    string? Dependent,
+    IReadOnlyList<string>? PrincipalKey = null)
 {
     /// <summary>The cardinality seen from the configured navigation.</summary>
     public Cardinality Cardinality => (NavigationIsCollection, InverseIsCollection) switch

@@ -957,6 +957,12 @@ public class NHibernateHqlQueryParser(
             return null;
         }
 
+        if (RelationJoin.Uncarried(relation, owner, target) is { } uncarried)
+        {
+            failure = $"The join along the association path '{path}' {uncarried}; {consequence}";
+            return null;
+        }
+
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
@@ -981,6 +987,13 @@ public class NHibernateHqlQueryParser(
     /// </summary>
     private static IReadOnlyList<ColumnPair> ColumnPairsOf(Relation relation, EntityMap owner, EntityMap target)
     {
+        // A join the source makes over other rows than the pairs say is not derived from them
+        // (decisions 225, 226); the caller names why.
+        if (RelationJoin.Uncarried(relation, owner, target) is not null)
+        {
+            return [];
+        }
+
         if (relation.ColumnPairs.Count > 0)
         {
             return relation.ColumnPairs;
@@ -1155,6 +1168,12 @@ public class NHibernateHqlQueryParser(
         if (target is null)
         {
             unread ??= ($"'{key}' in the path '{path}', which leads to the entity '{relation.TargetEntity}', which is not part of the conversion", QueryFeature.Join);
+            return null;
+        }
+
+        if (RelationJoin.Uncarried(relation, owner, target) is { } uncarried)
+        {
+            unread ??= ($"'{key}' in the path '{path}', which {uncarried}", QueryFeature.Join);
             return null;
         }
 

@@ -64,6 +64,20 @@ public class NHibernateLinqQueryParser(
     protected override bool ProviderCoalescesSum => false;
 
     /// <summary>
+    /// The provider of NHibernate 5.7.0 computes the projection of the outermost query on the
+    /// client, where C# takes a NULL in a concatenation as the empty string, and hands a
+    /// concatenation in a filter, an ordering or a grouping to the database as it stands,
+    /// where it is NULL (decision 228, <c>NHibernateLinqProviderTest</c>).
+    /// </summary>
+    protected override bool ConcatenatesNullAsEmpty(bool inFinalProjection) => inFinalProjection;
+
+    /// <summary>
+    /// NHibernate reads what a column holds from the mapping alone: a text property the
+    /// mapping does not declare not-null may hold NULL, whatever its C# type is written as.
+    /// </summary>
+    protected override bool ReferenceTypeWithoutAnnotationHoldsNoNull => false;
+
+    /// <summary>
     /// NHibernate 5.7.0 turns a navigation's left outer join inner after a Where whose
     /// predicate cannot be true without the joined row (decision 220), by the rules of
     /// <see cref="NHibernateFilterJoins"/> - under <c>!=</c> too, although its SQL for

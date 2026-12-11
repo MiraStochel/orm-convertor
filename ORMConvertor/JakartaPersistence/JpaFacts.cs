@@ -33,6 +33,12 @@ public sealed class JpaEntityFacts
     public List<string> Unread { get; } = [];
 
     /// <summary>
+    /// A vendor annotation that puts a filter on every query over the entity, as written, or
+    /// null (decision 225). The annotation stays among the unread ones.
+    /// </summary>
+    public string? RowFilter { get; set; }
+
+    /// <summary>
     /// The source declared the class a mapped superclass, which says it is not an entity
     /// at all. Kept apart from <see cref="Unread"/> because the loss is a different one -
     /// see the record the writer emits for it.
@@ -73,6 +79,12 @@ public sealed class JpaAttributeFacts
 {
     /// <summary>The @Convert annotation of the attribute as written, or null (decision 223).</summary>
     public string? ValueConversion { get; set; }
+
+    /// <summary>
+    /// A vendor annotation that puts a filter on the rows of the collection the attribute
+    /// holds, as written, or null (decision 225). The annotation stays among the unread ones.
+    /// </summary>
+    public string? RowFilter { get; set; }
 
     public required string Name { get; init; }
 

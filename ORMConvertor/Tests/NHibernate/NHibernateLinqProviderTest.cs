@@ -261,6 +261,22 @@ public class NHibernateLinqProviderTest
         Assert.Contains(join == "inner" ? "inner join Sales.Customers" : "left outer join Sales.Customers", sql);
     }
 
+    /// <summary>
+    /// Where the provider leaves a concatenation to C# and where to the database (decision
+    /// 228): in the projection of the query it selects the columns and concatenates on the
+    /// client, a NULL as the empty string; in a filter it writes the concatenation into the
+    /// SQL as it stands, where a NULL makes it NULL.
+    /// </summary>
+    [Fact]
+    public void AConcatenationIsComputedOnTheClientInTheProjectionAndByTheDatabaseInAFilter()
+    {
+        var projected = Translate("a projected concatenation", "session.Query<Customer>().Select(c => new { c.CustomerId, Label = c.CustomerName + \"x\" })");
+        Assert.True(projected.Contains("customer0_.CustomerName as col_1_0_", StringComparison.Ordinal) && !projected.Contains('+'), projected);
+
+        var filtered = Translate("a concatenation in a filter", "session.Query<Customer>().Where(c => c.CustomerName + \"x\" == \"Ax\").Select(c => c.CustomerId)");
+        Assert.True(filtered.Contains("customer0_.CustomerName+", StringComparison.Ordinal) && !filtered.Contains("coalesce", StringComparison.OrdinalIgnoreCase), filtered);
+    }
+
     private static string Translate(string shape, string chain) => Translate(shape, chain, Entities, Mapping, "Probe");
 
     private static string Translate(string shape, string chain, string entities, string mapping, string ns)

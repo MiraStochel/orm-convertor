@@ -128,6 +128,11 @@ public sealed class JpaMappingWriter(
                 $"The class annotation {unread} has no counterpart in the intermediate representation and was dropped.");
         }
 
+        if (facts.RowFilter is { } rowFilter)
+        {
+            entityBuilder.SetRowFilter($"the annotation {rowFilter} of its class");
+        }
+
         if (facts.IsMappedSuperclass)
         {
             // The companion of the record a stated base type gets (decision 048): that one
@@ -753,6 +758,8 @@ public sealed class JpaMappingWriter(
                 break;
         }
 
+        StateCollectionRowFilter(attribute);
+
         if (attribute.Nullable is { } nullable || attribute.Optional is { } optional)
         {
             // optional = false on the relation, or nullable on its join column, is a claim
@@ -976,6 +983,18 @@ public sealed class JpaMappingWriter(
         if (Referenced(attribute.JoinColumns) is { Count: > 0 } referenced)
         {
             entityBuilder.AddStatedReferencedColumns(attribute.Name, referenced, ownKey: attribute.Kind == JpaAttributeKind.OneToMany);
+        }
+    }
+
+    /// <summary>
+    /// The filter a vendor annotation puts on the rows of the collection (decision 225), kept
+    /// on the relation the attribute just became.
+    /// </summary>
+    private void StateCollectionRowFilter(JpaAttributeFacts attribute)
+    {
+        if (attribute.RowFilter is { } filter)
+        {
+            entityBuilder.SetCollectionRowFilter(attribute.Name, $"the annotation {filter} of the collection");
         }
     }
 

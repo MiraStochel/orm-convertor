@@ -97,7 +97,7 @@ public class HibernateJpqlQueryParserTest
     [Fact]
     public void AnEntityJoinRoundTrips()
         => AssertFixedPoint("""
-            select o
+            select o.CustomerID, o.Total
             from Order o
                 join Customer c on o.CustomerID = c.CustomerID
             where c.CreditLimit > 2000

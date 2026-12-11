@@ -27,6 +27,10 @@ namespace HibernateWrappers;
 /// of a native query say how rows are materialized; its own lock calls lock; its own
 /// ways of binding a parameter and of running the query say nothing the artifact would lose;
 /// and a hint to the database carries the limit of recursion (decision 139).
+///
+/// And one fact of how Hibernate hands a result over (decision 227): a result of one entity
+/// holds each entity once, so a query that selects one entity over a row source that may
+/// repeat its row is read as DISTINCT.
 /// </summary>
 public sealed class HibernateJpqlQueryParser(
     Func<AbstractQueryBuilder> queryBuilders,
@@ -69,6 +73,10 @@ public sealed class HibernateJpqlQueryParser(
     protected override bool ReadsHqlFunctions => true;
 
     protected override bool AveragesWholeNumbersInFloatingPoint => true;
+
+    protected override bool HandsAnEntityOverOncePerResult => true;
+
+    protected override string Framework => "Hibernate";
 
     protected override bool TryReadDialectClause()
     {

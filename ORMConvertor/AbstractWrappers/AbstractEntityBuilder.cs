@@ -407,6 +407,36 @@ public abstract class AbstractEntityBuilder
     public void SetRowFilter(string filter) => EntityMap.RowFilter ??= filter;
 
     /// <summary>
+    /// Records a filter the source framework puts on the rows of the collection behind a
+    /// navigation and the representation does not carry (decision 225), as the source shows
+    /// it. The relation is the one the navigation already carries; the first statement stands.
+    /// </summary>
+    public void SetCollectionRowFilter(string navigation, string filter)
+    {
+        if (RelationNamed(navigation) is { } relation)
+        {
+            relation.RowFilter ??= filter;
+        }
+    }
+
+    /// <summary>
+    /// Records that the foreign key of the relation behind a navigation references another
+    /// column than the primary key of the referenced entity (decision 226), as the source
+    /// shows it. The relation is the one the navigation already carries; the first statement
+    /// stands.
+    /// </summary>
+    public void SetAlternateKey(string navigation, string reference)
+    {
+        if (RelationNamed(navigation) is { } relation)
+        {
+            relation.AlternateKey ??= reference;
+        }
+    }
+
+    private Relation? RelationNamed(string navigation)
+        => EntityMap.Relations.FirstOrDefault(r => string.Equals(r.SourceNavigationProperty, navigation, StringComparison.Ordinal));
+
+    /// <summary>
     /// Records that code converts the value of the property between its column and the object
     /// (decision 223), as the source states it; the first statement stands.
     /// </summary>
@@ -1353,9 +1383,19 @@ public abstract class AbstractEntityBuilder
     /// target's: the join column of a unidirectional one-to-many sits in the target's table
     /// and points back, and the owning columns of a join table point at the owner.
     /// </param>
-    public void AddStatedReferencedColumns(string navigationProperty, IReadOnlyList<string> referencedColumns, bool ownKey = false)
+    /// <param name="namesProperties">
+    /// True where the source names properties of the referenced entity rather than its columns -
+    /// NHibernate's property-ref, EF Core's HasPrincipalKey -, which are compared with the
+    /// properties of the key.
+    /// </param>
+    /// <param name="reported">
+    /// True where the reader has a record of its own for the statement, so that the judgement
+    /// only keeps the fact on the relation (decision 226) and says nothing twice.
+    /// </param>
+    public void AddStatedReferencedColumns(
+        string navigationProperty, IReadOnlyList<string> referencedColumns, bool ownKey = false, bool namesProperties = false, bool reported = false)
     {
-        var claim = new StatedReferencedColumns(EntityMap, navigationProperty, [.. referencedColumns], ownKey);
+        var claim = new StatedReferencedColumns(EntityMap, navigationProperty, [.. referencedColumns], ownKey, namesProperties, reported);
 
         if (!statedReferencedColumns.Any(c => c.Entity == claim.Entity && c.Navigation == claim.Navigation
                 && c.OwnKey == claim.OwnKey && c.Columns.SequenceEqual(claim.Columns, StringComparer.Ordinal)))
@@ -1394,11 +1434,31 @@ public abstract class AbstractEntityBuilder
             }
 
             var keyColumns = key.Parts
-                .Select(p => p.PropertyMap.ColumnName ?? p.PropertyMap.Property.Name)
+                .Select(p => claim.NamesProperties ? p.PropertyMap.Property.Name : p.PropertyMap.ColumnName ?? p.PropertyMap.Property.Name)
                 .ToList();
 
             if (claim.Columns.Count == keyColumns.Count
                 && claim.Columns.All(c => keyColumns.Contains(c, StringComparer.OrdinalIgnoreCase)))
+            {
+                continue;
+            }
+
+            // The mapping keeps the relation, paired with the key; a query that navigates it
+            // would join onto another row than the source's, so the fact stays on the relation
+            // for the query parsers to refuse by (decision 226).
+            if (relation is not null)
+            {
+                var what = (claim.NamesProperties, claim.Columns.Count == 1) switch
+                {
+                    (true, true) => "the property",
+                    (true, false) => "the properties",
+                    (false, true) => "the column",
+                    (false, false) => "the columns",
+                };
+                relation.AlternateKey ??= $"{what} {string.Join(", ", claim.Columns.Select(c => $"'{c}'"))} of {referenced.Entity.Name}";
+            }
+
+            if (claim.Reported)
             {
                 continue;
             }
@@ -1413,7 +1473,8 @@ public abstract class AbstractEntityBuilder
                     + $"{string.Join(", ", claim.Columns.Select(c => $"'{c}'"))} of {referenced.Entity.Name}, whose primary key is "
                     + $"{string.Join(", ", keyColumns.Select(c => $"'{c}'"))}. The intermediate representation pairs a foreign key "
                     + "with the referenced entity's primary key (decision 012) and has no place for a reference to another "
-                    + "column, so the referenced columns are dropped and the relation is translated as one onto the key.",
+                    + "column, so the referenced columns are dropped and the relation is translated as one onto the key; "
+                    + "a query that navigates the relation would reach other rows and is refused (decision 226).",
             });
         }
     }
@@ -1421,7 +1482,8 @@ public abstract class AbstractEntityBuilder
     /// <summary>
     /// One pending claim about referenced columns; see <see cref="AddStatedReferencedColumns"/>.
     /// </summary>
-    private sealed record StatedReferencedColumns(EntityMap Entity, string Navigation, IReadOnlyList<string> Columns, bool OwnKey);
+    private sealed record StatedReferencedColumns(
+        EntityMap Entity, string Navigation, IReadOnlyList<string> Columns, bool OwnKey, bool NamesProperties, bool Reported);
 
     /// <summary>
     /// Stated referenced columns waiting for the entities of the conversion to be known.

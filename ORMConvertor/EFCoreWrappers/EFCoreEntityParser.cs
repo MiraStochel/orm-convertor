@@ -1112,6 +1112,19 @@ public class EFCoreEntityParser : CSharpEntityParser
                 : null,
             namesProperties: true);
 
+        // The principal is the side that holds no foreign key: the entity being read where
+        // the navigation is its collection or the inverse end of a one-to-one, the target
+        // otherwise (decision 226).
+        if (relationship.PrincipalKey is { } principalKey)
+        {
+            entityBuilder.AddStatedReferencedColumns(
+                navigation,
+                principalKey,
+                ownKey: cardinality == Cardinality.OneToMany || (cardinality == Cardinality.OneToOne && role == RelationRole.Inverse),
+                namesProperties: true,
+                reported: true);
+        }
+
         if (annotatedForeignKey is not null || annotatedInverse is not null)
         {
             entityBuilder.AddForeignKey(
