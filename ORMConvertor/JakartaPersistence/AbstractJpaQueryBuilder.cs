@@ -897,13 +897,29 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
 
         // An implementation that writes the value of a parameter into the text once it writes its
         // literals inline (EclipseLink 5.0.0, measured) writes a temporal one as the JDBC escape,
-        // which SQL Server reads as a datetime; the native SQL binds it (decision 113).
-        if (inline && Profile.InlineLiteralsWriteTemporalParameters
-            && Parameters.FirstOrDefault(p => JpaTemporalCasts.IsTemporal(p.Type)) is { } temporal)
+        // which SQL Server reads as a datetime, and a string as a literal without N, which loses
+        // a character outside the code page of the column; the native SQL binds both (decision 113).
+        if (inline && Profile.InlineLiteralsWriteParametersInexactly is { } inexact
+            && Parameters.FirstOrDefault(p => p.Type is { } scalar && inexact.Contains(scalar)) is { } written)
+        {
+            var name = QueryParameterNaming.IdentifierFor(written);
+            var how = JpaTemporalCasts.IsTemporal(written.Type)
+                ? $"the temporal parameter '{name}' into the text as a JDBC escape, which SQL Server reads as a datetime"
+                : $"the string parameter '{name}' into the text as a literal without N, which loses a character outside the code page of the column's collation";
+            ReportUnspoken(
+                $"{Profile.Implementation} writes the literals of this query inline for its grouping key and then writes {how}",
+                QueryFeature.QueryParameter);
+            return [];
+        }
+
+        // An implementation that binds a string constant but writes it inline without N once it
+        // writes its literals inline (EclipseLink 5.0.0, measured) loses a character outside
+        // ASCII to the code page of the database; the native SQL writes N'…' (decision 239).
+        if (inline && Profile.InlineLiteralsWithoutN && HoldsNationalText)
         {
             ReportUnspoken(
-                $"{Profile.Implementation} writes the literals of this query inline for its grouping key and then writes the temporal parameter '{QueryParameterNaming.IdentifierFor(temporal)}' into the text as a JDBC escape, which SQL Server reads as a datetime",
-                QueryFeature.QueryParameter);
+                $"{Profile.Implementation} writes the literals of this query inline for its grouping key and then writes a text outside ASCII as a literal without N, which the server reads in the code page of the database",
+                QueryFeature.Expression);
             return [];
         }
 

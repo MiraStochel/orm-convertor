@@ -41,9 +41,12 @@ import org.junit.jupiter.api.Test;
  * alone a date of 2025 is found and an offset moment of whole seconds is not, after the other
  * temporal claims tests in the same JVM the other way round - so those two are not asserted.
  * Native SQL with the same grouping literal binds each value exactly, so the JPQL builder sends
- * a query that needs the hint and has a temporal parameter there. A string it writes as a
- * literal without the N of a national one, as it writes a string constant, so a character
- * outside the code page of the column's collation is lost.
+ * a query that needs the hint and has a temporal parameter there. A string and a character it
+ * writes as a literal without the N of a national one, as it writes a string constant, so a
+ * character outside the code page of the column's collation is lost; the platform's
+ * {@code UseNationalCharacterVaryingTypeForString} does not change the literal. Native SQL
+ * binds both exactly, so such a query goes there too; a string constant written in native SQL
+ * without N loses the character the same way, with N it keeps it.
  */
 @Tag("integration")
 class InlineParameterClaimsTest {
@@ -72,6 +75,9 @@ class InlineParameterClaimsTest {
 
         @Column(name = "label")
         private String label;
+
+        @Column(name = "initial")
+        private Character initial;
     }
 
     private static final LocalDateTime SEVEN = LocalDateTime.of(2025, 3, 31, 10, 20, 30, 123_456_700);
@@ -98,11 +104,11 @@ class InlineParameterClaimsTest {
         String schema = TestDatabase.schemaName();
         try (Connection connection = TestDatabase.open(); Statement statement = connection.createStatement()) {
             statement.execute("CREATE TABLE " + schema + ".ElInlineParameters (id int PRIMARY KEY, moment datetime2(7), legacy datetime, "
-                    + "since date, clock time(7), stamp datetimeoffset(7), label nvarchar(20))");
+                    + "since date, clock time(7), stamp datetimeoffset(7), label nvarchar(20), initial nchar(1))");
             statement.execute("INSERT INTO " + schema + ".ElInlineParameters VALUES "
-                    + "(1, '2025-03-31T10:20:30.1234567', '2025-03-31T10:20:30.127', '2025-03-31', '08:30:00.1234567', '2025-03-31 10:20:30.1234567 +02:00', N'Žluťoučký'), "
-                    + "(2, '2025-03-30T02:30:00', '2025-03-30T02:30:00', '1500-01-01', '08:30:00', '1500-01-01 00:00:00 +00:00', N'plain'), "
-                    + "(3, '2025-03-31T10:20:30.125', '2025-03-31T10:20:30.123', '2025-04-01', '08:30:00.125', '2025-03-31 10:20:30 +02:00', NULL)");
+                    + "(1, '2025-03-31T10:20:30.1234567', '2025-03-31T10:20:30.127', '2025-03-31', '08:30:00.1234567', '2025-03-31 10:20:30.1234567 +02:00', N'Žluťoučký', N'ť'), "
+                    + "(2, '2025-03-30T02:30:00', '2025-03-30T02:30:00', '1500-01-01', '08:30:00', '1500-01-01 00:00:00 +00:00', N'plain', N'p'), "
+                    + "(3, '2025-03-31T10:20:30.125', '2025-03-31T10:20:30.123', '2025-04-01', '08:30:00.125', '2025-03-31 10:20:30 +02:00', NULL, NULL)");
         }
 
         factory = EclipseLinkBootstrap.build(
@@ -163,6 +169,8 @@ class InlineParameterClaimsTest {
         assertEquals(List.of(2), nativeIds("since = ?1", OLD_DATE));
         assertEquals(List.of(3), nativeIds("stamp = ?1", STAMP));
         assertEquals(List.of(1), nativeIds("stamp = ?1", STAMP_SEVEN));
+        assertEquals(List.of(1), nativeIds("label = ?1", "Žluťoučký"));
+        assertEquals(List.of(1), nativeIds("initial = ?1", 'ť'));
         assertEquals(List.of(1, 3), work(em -> em.createNativeQuery(nativeSql("moment in (?1, ?2)"))
                 .setParameter(1, SEVEN).setParameter(2, MILLIS).getResultList()));
     }
@@ -171,8 +179,37 @@ class InlineParameterClaimsTest {
     void aNationalStringLosesItsCharacters() {
         assertEquals(List.of(1), bound("x.label = :p", "Žluťoučký"));
         assertEquals(List.of(), inline("x.label = :p", "Žluťoučký"));
+        assertEquals(List.of(1), bound("x.initial = :p", 'ť'));
+        assertEquals(List.of(), inline("x.initial = :p", 'ť'));
         assertEquals(List.of(), work(em -> em.createQuery("select x.id from ElInlineParameter x where x.label = 'Žluťoučký' order by x.id")
                 .setHint("eclipselink.jdbc.bind-parameters", "false").getResultList()));
+        assertEquals(List.of(1), work(em -> em.createQuery("select x.id from ElInlineParameter x where x.label = 'Žluťoučký' order by x.id")
+                .getResultList()));
+        assertEquals(List.of(), work(em -> em.createNativeQuery(nativeSql("label = 'Žluťoučký'")).getResultList()));
+        assertEquals(List.of(1), work(em -> em.createNativeQuery(nativeSql("label = N'Žluťoučký'")).getResultList()));
+    }
+
+    /** The platform's switch to national types changes the DDL, not the literal it writes. */
+    @Test
+    void theNationalTypeOfThePlatformKeepsTheLiteralWithoutN() {
+        EntityManagerFactory national = EclipseLinkBootstrap.build(
+                "none",
+                InlineParameterClaimsTest.class.getClassLoader(),
+                null,
+                List.of(ElInlineParameter.class),
+                Map.of("eclipselink.session.customizer", JoinedHavingClaimsTest.SuiteSchema.class.getName(),
+                        "eclipselink.target-database-properties", "UseNationalCharacterVaryingTypeForString=true"));
+        try {
+            EntityManager manager = national.createEntityManager();
+            try {
+                assertEquals(List.of(), manager.createQuery("select x.id from ElInlineParameter x where x.label = :p order by x.id")
+                        .setParameter("p", "Žluťoučký").setHint("eclipselink.jdbc.bind-parameters", "false").getResultList());
+            } finally {
+                manager.close();
+            }
+        } finally {
+            national.close();
+        }
     }
 
     private static Object inline(String where, Object value) {

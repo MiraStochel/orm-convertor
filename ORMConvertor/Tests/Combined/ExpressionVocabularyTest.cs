@@ -270,6 +270,38 @@ public class ExpressionVocabularyTest
         Assert.Contains("group by case when s.Quantity > 2 then 1 else 0 end", Text(Sql(ORMEnum.NHibernate, byBand)), StringComparison.Ordinal);
     }
 
+    /// <summary>
+    /// Under the hint EclipseLink writes a string parameter into the text as a literal without
+    /// N, which loses a character outside the code page of the column's collation
+    /// (eclipselink/InlineParameterClaimsTest): the query goes out in native SQL, which binds
+    /// it, a collection included. A parameter of a number stays JPQL under the hint, and
+    /// Hibernate, which needs no hint, keeps the string in JPQL.
+    /// </summary>
+    [Theory]
+    [InlineData("s.Code = @code", "code", "s.Code = @code")]
+    [InlineData("s.Notes LIKE @pattern", "pattern", "s.Notes LIKE @pattern")]
+    [InlineData("s.Code IN @codes", "codes", "s.Code IN ")]
+    public void AStringParameterUnderTheHintGoesToNativeSqlInEclipseLink(string predicate, string name, string native)
+    {
+        var sql = $"SELECT CASE WHEN s.Quantity > 2 THEN 1 ELSE 0 END AS Band, COUNT(*) AS Sold FROM Sales AS s WHERE {predicate} GROUP BY CASE WHEN s.Quantity > 2 THEN 1 ELSE 0 END";
+
+        var builder = Sql(ORMEnum.EclipseLink, sql);
+        Assert.Contains(native, FellBack(builder, QueryFeature.QueryParameter), StringComparison.Ordinal);
+        Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Fallback
+            && r.Reason.Contains($"writes the string parameter '{name}' into the text as a literal without N", StringComparison.Ordinal));
+
+        Assert.DoesNotContain("setHint", Method(Sql(ORMEnum.Hibernate, sql)), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ANumberParameterUnderTheHintStaysJpqlInEclipseLink()
+    {
+        const string sql = "SELECT CASE WHEN s.Quantity > 2 THEN 1 ELSE 0 END AS Band, COUNT(*) AS Sold FROM Sales AS s WHERE s.CustomerId = @customer GROUP BY CASE WHEN s.Quantity > 2 THEN 1 ELSE 0 END";
+
+        Assert.Contains("where s.CustomerId = :customer", Text(Sql(ORMEnum.EclipseLink, sql)), StringComparison.Ordinal);
+        Assert.Contains(".setHint(QueryHints.BIND_PARAMETERS, HintValues.FALSE)", Method(Sql(ORMEnum.EclipseLink, sql)), StringComparison.Ordinal);
+    }
+
     /// <summary>The Java method a JPA target writes beside its JPQL - the calls on the query object live there, not in the bare text.</summary>
     private static string Method(AbstractQueryBuilder builder)
     {

@@ -52,6 +52,11 @@ public static class HibernateDescriptor
         // Measured by TypedConstantClaimsTest: HQL 7.4 has no literal of a UUID, and its literal of a
         // duration is a count of nanoseconds, not the time of decision 233.
         Constants = ConstantVocabulary.AllBut(ScalarType.Guid, ScalarType.Duration),
+        // Measured by NationalConstantClaimsTest (decision 239): HQL 7.4 writes a string literal
+        // as '…' also against a @Nationalized attribute, N'…' is a syntax error, sql('N''…''')
+        // is refused in a comparison and hibernate.use_nationalized_character_data leaves the
+        // literal as it is; a query with a text outside ASCII goes to native SQL.
+        NationalStrings = false,
         NativeSqlApi = JakartaPersistenceDescriptor.NativeSqlApi,
     };
 

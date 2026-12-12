@@ -175,6 +175,19 @@ public sealed class TargetFrameworkDescriptor
     public bool WritesConstantOf(ScalarType scalar) => Constants.Contains(scalar);
 
     /// <summary>
+    /// Whether the target's query language delivers a string constant with a character outside
+    /// ASCII to SQL Server whole (decision 239): it writes the national literal, or binds the
+    /// constant, where a run measured that it does. Where it hands the constant over as
+    /// <c>'…'</c> without N and has no national form - NHibernate 5.7.0's HQL, Hibernate 7.4.5's
+    /// JPQL, measured by <c>Combined/NationalConstantTest</c> and
+    /// <c>hibernate/NationalConstantClaimsTest</c> - the server reads it in the code page of
+    /// the database and may lose the character, so the query goes to native SQL, which writes
+    /// <c>N'…'</c>. True by default: the T-SQL of Dapper and MyBatis writes the national literal
+    /// itself (<see cref="NationalText"/>).
+    /// </summary>
+    public bool NationalStrings { get; init; } = true;
+
+    /// <summary>
     /// Whether the framework hands a value whose result column is fixed-width text - a
     /// <c>CHAR(n)</c> or <c>NCHAR(n)</c> column, a MIN, MAX, COALESCE or CASE over one -
     /// over without its trailing characters up to U+0020, where a run measured that it does

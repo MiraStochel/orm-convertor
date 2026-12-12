@@ -246,10 +246,20 @@ public static class EclipseLinkDescriptor
         InlineLiteralsConvertValueLists: true,
 
         // Measured against 5.0.0 with mssql-jdbc 13.4.0 by eclipselink/InlineParameterClaimsTest:
-        // under BIND_PARAMETERS false the value of a temporal parameter is written into the
-        // text as well, as a JDBC escape converted through java.sql in a zone, which SQL Server
-        // reads as a datetime. Native SQL binds it exactly, so such a query goes out there.
-        InlineLiteralsWriteTemporalParameters: true,
+        // under BIND_PARAMETERS false the value of a parameter is written into the text as
+        // well - a temporal one as a JDBC escape converted through java.sql in a zone, which
+        // SQL Server reads as a datetime, a string and a character as a literal without N,
+        // which loses a character outside the code page of the column's collation, also with
+        // UseNationalCharacterVaryingTypeForString. Native SQL binds each exactly, so such a
+        // query goes out there.
+        InlineLiteralsWriteParametersInexactly: new HashSet<ScalarType>
+        {
+            ScalarType.DateTime, ScalarType.Date, ScalarType.TimeOfDay, ScalarType.DateTimeOffset, ScalarType.String, ScalarType.Char,
+        },
+
+        // Measured by the same class (decision 239): a string constant, which EclipseLink binds
+        // otherwise, is written under BIND_PARAMETERS false as '…' without N as well.
+        InlineLiteralsWithoutN: true,
 
         // Measured against 5.0.0 with mssql-jdbc 13.4.0 by eclipselink/TimeOfDayFractionClaimsTest
         // (decision 236): a LocalTime attribute is read, written and bound whole under either

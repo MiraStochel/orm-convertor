@@ -171,6 +171,10 @@ public static class NHibernateDescriptor
         // either and refuses the query.
         Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff),
         Constants = ConstantVocabulary.All,
+        // Measured by Combined/NationalConstantTest (decision 239): HQL hands a string literal to
+        // SQL Server as '…', which the server reads in the code page of the database, and its
+        // parser refuses N'…'; a query with a text outside ASCII goes to native SQL.
+        NationalStrings = false,
 
         // What HQL cannot say goes out as native SQL with a scalar or the entity declared
         // per column (decision 113).

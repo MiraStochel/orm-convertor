@@ -4144,6 +4144,7 @@ public abstract partial class AbstractQueryBuilder
     private bool GateExpressions(IReadOnlyList<QueryInstruction> body)
     {
         Expressions.Clear();
+        HoldsNationalText = false;
 
         // The bodies of the intermediate results are scopes of the query like any other
         // (decision 112); each stands on its own, seeing nothing of the query around it.
@@ -4217,6 +4218,11 @@ public abstract partial class AbstractQueryBuilder
         switch (node)
         {
             case ComparisonCondition comparison:
+                if (comparison.Escape is { } escape)
+                {
+                    GateNationalText(escape, "escape character");
+                }
+
                 var left = GateOperand(comparison.Left, aliases);
                 var right = comparison.Right is null || GateOperand(comparison.Right, aliases);
                 return left && right && GateComparedScalars(comparison, aliases);
@@ -4257,6 +4263,36 @@ public abstract partial class AbstractQueryBuilder
         return false;
     }
 
+    /// <summary>
+    /// Whether the query being built writes a text outside ASCII - a string constant, the
+    /// separator of a list aggregate, the escape character of a like -, at the top of the query
+    /// or in any scope of it (decision 239): set by the gate, read by a builder whose language
+    /// delivers such a text whole only under conditions of its own (EclipseLink, which binds a
+    /// constant unless it writes its literals inline).
+    /// </summary>
+    protected bool HoldsNationalText { get; private set; }
+
+    /// <summary>
+    /// A text outside ASCII is lost where the target's query language hands it to SQL Server
+    /// without N (decision 239): the target writes the query in native SQL, which writes the
+    /// national literal, or refuses (decision 113).
+    /// </summary>
+    private void GateNationalText(string text, string what)
+    {
+        if (!NationalText.Holds(text))
+        {
+            return;
+        }
+
+        HoldsNationalText = true;
+        if (!writesNativeSql && !Descriptor.NationalStrings)
+        {
+            ReportUnspoken(
+                $"The {what} '{text}' holds a character outside ASCII, which the query language of {Descriptor.Framework} hands to SQL Server without the N of a national literal, so the server reads it in the code page of the database",
+                QueryFeature.Expression);
+        }
+    }
+
     private static bool IsTemporal(ScalarType? scalar)
         => scalar is ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay or ScalarType.DateTimeOffset;
 
@@ -4284,6 +4320,11 @@ public abstract partial class AbstractQueryBuilder
             ReportUnspoken(
                 $"The constant '{operand.Constant.Text}' is a {constantScalar}, for which the query language of {Descriptor.Framework} has no literal",
                 QueryFeature.Expression);
+        }
+
+        if (operand is { IsConstant: true, Constant.Type: ScalarType.String or ScalarType.Char })
+        {
+            GateNationalText(operand.Constant.Text, "string constant");
         }
 
         if (!operand.IsExpression)
@@ -4362,6 +4403,11 @@ public abstract partial class AbstractQueryBuilder
 
         if (expression.IsListAggregate)
         {
+            if (expression.Separator is { } separator)
+            {
+                GateNationalText(separator, "separator");
+            }
+
             if (expression.Leaves().Any(OperandStructure.ContainsAggregate))
             {
                 Report(

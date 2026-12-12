@@ -6,7 +6,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Národní text pod vypsanými literály EclipseLinku](#národní-text-pod-vypsanými-literály-eclipselinku-ztratí-znaky) | Nalezené problémy | práce | F9, F11 |
 | [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
 | [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
 | [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
@@ -41,13 +40,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 ## Nalezené problémy
 
 Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
-
-### Artefakt, který vrátí jiné řádky
-
-#### Národní text pod vypsanými literály EclipseLinku ztratí znaky
-*Práce. Podklad: `eclipselink/InlineParameterClaimsTest.aNationalStringLosesItsCharacters`. Požadavky F9, F11.*
-
-Dotaz, jehož grupovací klíč nese literál, píše EclipseLink pod nápovědou `BIND_PARAMETERS false` (`InlineLiteralsCall`, rozh. [113](./decisions/113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md)), a pod ní vypíše do textu textový parametr i textovou konstantu jako literál bez `N` (`'Žluťoučký'`). Znak mimo kódovou stránku kolace sloupce se ztratí a dotaz vrátí jiné řádky bez záznamu (změřeno nad `nvarchar` a kolací `SQL_Latin1_General_CP1_CI_AS`). Časový parametr pod nápovědou jde do nativního SQL (§5 [`architecture.md`](./architecture.md)); je třeba změřit, zda EclipseLink národní literál vypsat umí, a jinak takový dotaz psát nativním SQL stejně.
 
 ### Odmítnutí platného zdroje a záznamy
 

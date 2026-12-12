@@ -112,7 +112,7 @@ public class SqlQueryVisitor(
 
         // The escape character of a LIKE goes out as the clause T-SQL spells (decision 102);
         // the template has already held it to LIKE and to one character.
-        var escape = cond.Escape is null ? string.Empty : $" ESCAPE '{cond.Escape.Replace("'", "''")}'";
+        var escape = cond.Escape is null ? string.Empty : $" ESCAPE {NationalText.SqlLiteral(cond.Escape)}";
         return $"{left} {MapOperator(cond.Operator)} {right}{escape}";
     }
 
@@ -325,7 +325,7 @@ public class SqlQueryVisitor(
         if (expression.IsListAggregate)
         {
             var within = expression.Ordering!.Count == 0 ? string.Empty : $" WITHIN GROUP (ORDER BY {Ordered(expression.Ordering)})";
-            return $"STRING_AGG({BuildOperand(expression.Listed!)}, '{expression.Separator!.Replace("'", "''")}'){within}";
+            return $"STRING_AGG({BuildOperand(expression.Listed!)}, {NationalText.SqlLiteral(expression.Separator!)}){within}";
         }
 
         if (expression.IsBinary)
@@ -365,7 +365,7 @@ public class SqlQueryVisitor(
                 QueryFunction.Month => $"MONTH({arguments[0]})",
                 QueryFunction.Day => $"DAY({arguments[0]})",
                 QueryFunction.CurrentTimestamp => "CURRENT_TIMESTAMP",
-                QueryFunction.EscapePattern => ExpressionSpelling.EscapePattern(arguments[0], patternEscape ?? "!", "REPLACE"),
+                QueryFunction.EscapePattern => ExpressionSpelling.EscapePattern(arguments[0], patternEscape ?? "!", "REPLACE", national: true),
                 QueryFunction.DateAdd => $"DATEADD({DatePart(expression.Unit!.Value)}, {arguments[0]}, {arguments[1]})",
                 QueryFunction.DateDiff => $"DATEDIFF({DatePart(expression.Unit!.Value)}, {arguments[0]}, {arguments[1]})",
                 QueryFunction.Round => $"ROUND({arguments[0]}, {arguments[1]})",
@@ -486,7 +486,8 @@ public class SqlQueryVisitor(
     /// Writes a constant the way T-SQL wants it (decision 024). The model carries the value
     /// undecorated, so quoting is decided here from the scalar type rather than guessed from
     /// the shape of the text. A value whose type nobody recognized goes out verbatim - that
-    /// is what the parser already reported as a gap.
+    /// is what the parser already reported as a gap. A string outside ASCII is a national
+    /// literal, which SQL Server does not read in the code page of the database (decision 239).
     /// </summary>
     private static string Literal(QueryConstant constant) => constant.Type switch
     {
@@ -496,7 +497,8 @@ public class SqlQueryVisitor(
         // A byte array is not - a 0x… literal is already the SQL spelling.
         // A moment goes out with a T, the form datetime and smalldatetime read the same under
         // every language of the connection (decision 234).
-        ScalarType.String or ScalarType.Char or ScalarType.Guid or ScalarType.DateTime
+        ScalarType.String or ScalarType.Char => NationalText.SqlLiteral(constant.Text),
+        ScalarType.Guid or ScalarType.DateTime
             or ScalarType.Date or ScalarType.TimeOfDay or ScalarType.DateTimeOffset or ScalarType.Duration
             => $"'{ConstantSpelling.ForSql(constant.Text, constant.Type).Replace("'", "''")}'",
         ScalarType.Bool => string.Equals(constant.Text, "true", StringComparison.OrdinalIgnoreCase) ? "1" : "0",

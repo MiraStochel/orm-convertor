@@ -40,15 +40,18 @@ public static class ExpressionSpelling
     /// The value with every wildcard of SQL Server made literal (decision 107): the escape
     /// character first, so that one already in the value stays literal, then <c>%</c>,
     /// <c>_</c> and <c>[</c>, each put behind the escape. Written as the replace function of
-    /// the language the caller names, over the escape the comparison declares.
+    /// the language the caller names, over the escape the comparison declares. In SQL
+    /// (<paramref name="national"/>) an escape outside ASCII is written as a national literal
+    /// (decision 239).
     /// </summary>
-    public static string EscapePattern(string value, string escape, string replace)
+    public static string EscapePattern(string value, string escape, string replace, bool national = false)
     {
-        var quoted = escape.Replace("'", "''");
-        var text = $"{replace}({value}, '{quoted}', '{quoted}{quoted}')";
+        string Quoted(string text) => national ? NationalText.SqlLiteral(text) : $"'{text.Replace("'", "''")}'";
+
+        var text = $"{replace}({value}, {Quoted(escape)}, {Quoted(escape + escape)})";
         foreach (var wildcard in new[] { "%", "_", "[" })
         {
-            text = $"{replace}({text}, '{wildcard}', '{quoted}{wildcard}')";
+            text = $"{replace}({text}, '{wildcard}', {Quoted(escape + wildcard)})";
         }
 
         return text;

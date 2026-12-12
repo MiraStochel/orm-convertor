@@ -243,6 +243,7 @@ Jedno rozhodnutí = jeden soubor. Číslování je chronologické a stabilní, �
 | 236 | [Čas dne do Hibernatu: atribut čte celý anotace, parametr se váže textem ISO a převádí v dotazu, celý zápis je nastavením ovladače konzumenta](236-a-time-of-day-in-hibernate-is-read-whole-by-an-annotation-and-bound-as-the-conversion-of-its-iso-text.md) | platí; zápis vazby parametru času dne nahrazuje 237 | F10, F11, F7–F9, S1 |
 | 237 | [Časový parametr Hibernatu se váže textem ISO, okamžik proti sloupci `datetime` se v cílech Javy převádí na `datetime`; pásmo s letním časem a rok před 1582 jsou meze](237-a-temporal-parameter-of-hibernate-is-bound-as-iso-text-and-a-moment-against-a-datetime-column-is-converted-into-a-datetime.md) | platí; nahrazuje zápis vazby parametru času dne rozh. 236 | F7–F9, F10, F11, S1 |
 | 238 | [Okamžik v cílech .NET: Dapper váže okamžik proti uvedenému `datetime2` jako `DateTime2`, NHibernate převádí okamžik proti `datetime` v nativním SQL; bez typu sloupce váže cíl jako zdroj](238-dapper-binds-a-moment-against-a-stated-datetime2-as-datetime2-and-nhibernate-converts-a-moment-against-a-datetime-in-native-sql.md) | platí | F10, F11, F13, S1 |
+| 239 | [Textová konstanta je text, který píše: SQL ji píše národním literálem, kde opouští ASCII, a dotazový jazyk bez národního literálu jde nativním SQL](239-a-string-constant-is-the-text-it-spells-sql-writes-it-national-outside-ascii-and-a-query-language-without-a-national-literal-writes-native-sql.md) | platí |
 
 ## Formát
 
