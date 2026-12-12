@@ -412,7 +412,7 @@ public class ExpressionVocabularyTest
         const string sql = "SELECT DATEDIFF(hour, '2025-01-01', s.SoldAt) AS Hours FROM Sales AS s";
 
         Assert.Contains("EF.Functions.DateDiffHour(DateTime.Parse(\"2025-01-01 00:00:00\"), s.SoldAt)", Text(Sql(ORMEnum.EFCore, sql)), StringComparison.Ordinal);
-        Assert.Contains("timestampdiff(hour, {ts '2025-01-01 00:00:00'}, s.SoldAt)", Text(Sql(ORMEnum.Hibernate, sql)), StringComparison.Ordinal);
+        Assert.Contains("timestampdiff(hour, cast('2025-01-01T00:00:00' as LocalDateTime), s.SoldAt)", Text(Sql(ORMEnum.Hibernate, sql)), StringComparison.Ordinal);
         Assert.Contains("DATEDIFF(hour, '2025-01-01T00:00:00', s.SoldAt)", Text(Sql(ORMEnum.Dapper, sql)), StringComparison.Ordinal);
 
         Refused(Sql(ORMEnum.Dapper, "SELECT DATEDIFF(hour, 'soon', s.SoldAt) AS Hours FROM Sales AS s"), QueryFeature.Expression);

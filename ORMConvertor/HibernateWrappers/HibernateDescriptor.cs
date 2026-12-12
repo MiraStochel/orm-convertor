@@ -144,5 +144,13 @@ public static class HibernateDescriptor
         // repeated its row, and a native query handed the entity class holds it row by row.
         // So the parser reads such a source as select distinct, and the builder sends a
         // query that has to keep the repeated rows of one whole entity to native SQL.
-        HandsAnEntityOverOncePerResult: true);
+        HandsAnEntityOverOncePerResult: true,
+
+        // Measured against 7.4.5.Final by hibernate/TemporalConstantClaimsTest (decision 235):
+        // the JDBC escapes go through the types of java.sql in the zone of the JVM - under
+        // Europe/Prague {ts '2025-03-30 02:30:00'} is written 03:30 and an offset escape as the
+        // local time without its offset -, {ts} is typed datetimeoffset and cut to six digits,
+        // {t} loses its fraction. cast('…' as LocalDateTime) and its kin reach SQL Server as
+        // cast('…' as datetime2(7)), date, time and datetimeoffset(7) with the text unchanged.
+        TemporalCasts: new JpaTemporalCasts("LocalDateTime", "LocalDate", "LocalTime", "OffsetDateTime"));
 }

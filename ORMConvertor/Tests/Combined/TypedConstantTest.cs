@@ -156,15 +156,20 @@ public class TypedConstantTest
     }
 
     /// <summary>
-    /// Hibernate writes a moment with an offset in the timestamp escape with the offset joined
-    /// to the time, the form HQL 7.4 compares as an instant (TypedConstantClaimsTest).
+    /// Both JPA targets write a moment with an offset as the conversion of its text, which each
+    /// delivers whole whatever the zone of the JVM (decision 235, TemporalConstantClaimsTest):
+    /// Hibernate into OffsetDateTime, EclipseLink into the datetimeoffset of SQL Server.
     /// </summary>
-    [Fact]
-    public void HibernateWritesAMomentWithAnOffsetInTheTimestampEscape()
+    [Theory]
+    [InlineData(ORMEnum.Hibernate, "OffsetDateTime")]
+    [InlineData(ORMEnum.EclipseLink, "datetimeoffset")]
+    public void AJpaTargetWritesAMomentWithAnOffsetAsAConversion(ORMEnum target, string type)
     {
+        AbstractQueryBuilder builder = target == ORMEnum.Hibernate ? new HibernateJpqlQueryBuilder() : new EclipseLinkJpqlQueryBuilder();
+
         Assert.Contains(
-            "c.Stamp > {ts '2025-03-31 10:20:30.5+01:00'}",
-            Artifact(Sql(new HibernateJpqlQueryBuilder(), "c.Stamp > '2025-03-31 10:20:30.5 +01:00'"), ConversionContentType.JpqlQuery));
+            $"c.Stamp > cast('2025-03-31 10:20:30.5 +01:00' as {type})",
+            Artifact(Sql(builder, "c.Stamp > '2025-03-31 10:20:30.5 +01:00'"), ConversionContentType.JpqlQuery));
     }
 
     /// <summary>
@@ -174,7 +179,6 @@ public class TypedConstantTest
     [Theory]
     [InlineData(ORMEnum.Hibernate, "c.Token = '" + Guid + "'", "Guid")]
     [InlineData(ORMEnum.Hibernate, "c.Elapsed < '01:30:00'", "Duration")]
-    [InlineData(ORMEnum.EclipseLink, "c.Stamp > '2025-03-31 10:20:30 +01:00'", "DateTimeOffset")]
     [InlineData(ORMEnum.EclipseLink, "c.Token = '" + Guid + "'", "Guid")]
     [InlineData(ORMEnum.EclipseLink, "c.Elapsed < '01:30:00'", "Duration")]
     public void AConstantWithoutALiteralInTheQueryLanguageGoesToNativeSql(ORMEnum target, string predicate, string scalar)
@@ -187,24 +191,35 @@ public class TypedConstantTest
         Assert.Contains(built, s => s.ContentType == ConversionContentType.SqlQuery && s.Content.Contains(predicate, StringComparison.Ordinal));
     }
 
-    /// <summary>Hibernate writes a moment with an offset itself, so only the two without a literal go to native SQL.</summary>
-    [Fact]
-    public void HibernateKeepsAMomentWithAnOffsetInItsLanguage()
-    {
-        Assert.Contains(
-            "{ts '2025-03-31 10:20:30+01:00'}",
-            Artifact(Sql(new HibernateJpqlQueryBuilder(), "c.Stamp > '2025-03-31 10:20:30 +01:00'"), ConversionContentType.JpqlQuery));
-    }
-
     // ---- The JPQL reader takes back what the builder writes -------------------------
 
-    /// <summary>The timestamp escape with an offset reads as a moment with an offset, so Hibernate → Hibernate comes back as written.</summary>
+    /// <summary>
+    /// The conversion each JPA target writes reads back as the constant (decision 235), so
+    /// Hibernate → Hibernate and EclipseLink → EclipseLink come back as written.
+    /// </summary>
+    [Theory]
+    [InlineData("OffsetDateTime", ORMEnum.Hibernate)]
+    [InlineData("datetimeoffset", ORMEnum.EclipseLink)]
+    public void TheConversionOfAMomentWithAnOffsetReadsBack(string type, ORMEnum target)
+    {
+        var predicate = $"c.Stamp > cast('2025-03-31 10:20:30 +01:00' as {type})";
+        AbstractQueryBuilder builder = target == ORMEnum.Hibernate ? new HibernateJpqlQueryBuilder() : new EclipseLinkJpqlQueryBuilder();
+
+        Assert.Contains(predicate, Artifact(Jpql(builder, predicate), ConversionContentType.JpqlQuery));
+        Assert.Contains(
+            "c.Stamp > '2025-03-31 10:20:30 +01:00'",
+            Artifact(Jpql(new DapperSqlQueryBuilder(), predicate), ConversionContentType.SqlQuery));
+    }
+
+    /// <summary>The timestamp escape with an offset, which a source may write, reads as a moment with an offset.</summary>
     [Fact]
     public void TheTimestampEscapeWithAnOffsetReadsBack()
     {
         const string predicate = "c.Stamp > {ts '2025-03-31 10:20:30+01:00'}";
 
-        Assert.Contains(predicate, Artifact(Jpql(new HibernateJpqlQueryBuilder(), predicate), ConversionContentType.JpqlQuery));
+        Assert.Contains(
+            "c.Stamp > cast('2025-03-31 10:20:30 +01:00' as OffsetDateTime)",
+            Artifact(Jpql(new HibernateJpqlQueryBuilder(), predicate), ConversionContentType.JpqlQuery));
         Assert.Contains(
             "c.Stamp > '2025-03-31 10:20:30 +01:00'",
             Artifact(Jpql(new DapperSqlQueryBuilder(), predicate), ConversionContentType.SqlQuery));
@@ -227,7 +242,7 @@ public class TypedConstantTest
         Writes(EFCoreDescriptor.Instance, measured, measured);
         Writes(NHibernateDescriptor.Instance, measured, measured);
         Writes(HibernateDescriptor.Instance, measured, ScalarType.DateTimeOffset);
-        Writes(EclipseLinkDescriptor.Instance, measured);
+        Writes(EclipseLinkDescriptor.Instance, measured, ScalarType.DateTimeOffset);
         Assert.All(
             [DapperDescriptor.Instance, MyBatisWrappers.MyBatisDescriptor.Instance, EFCoreDescriptor.Instance, NHibernateDescriptor.Instance, HibernateDescriptor.Instance, EclipseLinkDescriptor.Instance],
             descriptor => Assert.All(Enum.GetValues<ScalarType>().Except(measured), scalar => Assert.True(descriptor.WritesConstantOf(scalar))));

@@ -204,10 +204,10 @@ public class LegacyMomentTest(TestSchemaFixture fixture)
     }
 
     /// <summary>
-    /// What is left open (decision 234): SQL Server reads the ODBC escape the JPQL target
-    /// writes, <c>{ts '…'}</c>, as a datetime literal and rounds its fraction to three
-    /// hundredths of a second. Whether EclipseLink hands the escape to the server unchanged is
-    /// not measured; where it does, a datetime2 column is compared with the rounded value.
+    /// SQL Server reads the ODBC escape <c>{ts '…'}</c> as a datetime literal and rounds its
+    /// fraction to three hundredths of a second. EclipseLink hands the JDBC escape of JPQL to
+    /// it unchanged (eclipselink/TemporalConstantClaimsTest), so neither JPQL target writes the
+    /// escape (decision 235).
     /// </summary>
     [Fact]
     public void TheServerReadsAnOdbcTimestampAsADatetime()
@@ -315,7 +315,7 @@ public class LegacyMomentTest(TestSchemaFixture fixture)
             Artifact(Filtering(new EFCoreLinqQueryBuilder(), Predicate), ConversionContentType.CSharpQuery));
 
         Assert.Contains(
-            "{ts '2025-03-31 10:21:00'}",
+            "cast('2025-03-31T10:21:00' as LocalDateTime)",
             Artifact(Filtering(new HibernateJpqlQueryBuilder(), Predicate), ConversionContentType.JpqlQuery));
 
         Assert.Contains(

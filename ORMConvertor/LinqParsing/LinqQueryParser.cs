@@ -7837,8 +7837,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     ///
     /// The value goes into the model undecorated, in the spelling of
     /// <see cref="ConstantSpelling"/>: a moment always with its time of day - a .NET DateTime
-    /// has one even when the source left it at midnight, and the JDBC escape the JPQL builder
-    /// writes it into (<c>{ts '…'}</c>) is defined for no shorter form -, milliseconds where
+    /// has one even when the source left it at midnight -, milliseconds where
     /// the source wrote them. Quoting is each target's own, as decision 024 divided the work.
     /// </summary>
     private static QueryConstant? ReadConstruction(ObjectCreationExpressionSyntax creation)

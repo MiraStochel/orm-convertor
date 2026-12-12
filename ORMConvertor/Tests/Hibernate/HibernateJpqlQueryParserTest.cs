@@ -144,12 +144,25 @@ public class HibernateJpqlQueryParserTest
             """, Customers());
 
     [Fact]
-    public void ATemporalLiteralRoundTripsInTheJdbcEscapeSyntax()
+    public void ATemporalLiteralRoundTripsAsTheConversionOfItsText()
         => AssertFixedPoint("""
+            select c
+            from Customer c
+            where c.OpenedOn >= cast('2025-01-01' as LocalDate)
+            """, Customers());
+
+    /// <summary>The JDBC escape a source may write is read and comes out as the conversion Hibernate delivers whole (decision 235).</summary>
+    [Fact]
+    public void ATemporalLiteralInTheJdbcEscapeSyntaxComesOutAsTheConversion()
+    {
+        var (jpql, _) = RoundTrip("""
             select c
             from Customer c
             where c.OpenedOn >= {d '2025-01-01'}
             """, Customers());
+
+        Assert.Contains("where c.OpenedOn >= cast('2025-01-01' as LocalDate)", jpql);
+    }
 
     [Fact]
     public void ASetOperationRoundTrips()

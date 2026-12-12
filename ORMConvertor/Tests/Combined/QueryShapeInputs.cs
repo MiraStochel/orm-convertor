@@ -452,7 +452,8 @@ public static class QueryShapeInputs
             sql: ["o.PlacedAt > '2025-01-01T00:00:00'"],
             linq: ["o.PlacedAt > DateTime.Parse(\"2025-01-01 00:00:00\")"],
             hql: ["o.PlacedAt > '2025-01-01T00:00:00'"],
-            jpa: ["o.PlacedAt > {ts '2025-01-01 00:00:00'}"],
+            jpa: ["o.PlacedAt > cast('2025-01-01T00:00:00' as LocalDateTime)"],
+            eclipseLink: ["o.PlacedAt > cast('2025-01-01T00:00:00' as datetime2)"],
             myBatis: ["o.PlacedAt &gt; '2025-01-01T00:00:00'"]),
 
         // The LINQ target gets the translated form of decision 051.
@@ -525,7 +526,8 @@ public static class QueryShapeInputs
             sql: ["COALESCE(o.PlacedAt, '2024-12-24T18:30:00') AS LastOrderAt", "o.PlacedAt > '2025-01-01T00:00:00'"],
             linq: ["t.o.PlacedAt ?? DateTime.Parse(\"2024-12-24 18:30:00\")", "o.PlacedAt > DateTime.Parse(\"2025-01-01 00:00:00\")"],
             hql: ["coalesce(o.PlacedAt, '2024-12-24T18:30:00') as LastOrderAt", "o.PlacedAt > '2025-01-01T00:00:00'"],
-            jpa: ["coalesce(o.PlacedAt, {ts '2024-12-24 18:30:00'}) as LastOrderAt", "o.PlacedAt > {ts '2025-01-01 00:00:00'}"],
+            jpa: ["coalesce(o.PlacedAt, cast('2024-12-24T18:30:00' as LocalDateTime)) as LastOrderAt", "o.PlacedAt > cast('2025-01-01T00:00:00' as LocalDateTime)"],
+            eclipseLink: ["coalesce(o.PlacedAt, cast('2024-12-24T18:30:00' as datetime2)) as LastOrderAt", "o.PlacedAt > cast('2025-01-01T00:00:00' as datetime2)"],
             myBatis: ["COALESCE(o.PlacedAt, '2024-12-24T18:30:00') AS LastOrderAt", "o.PlacedAt &gt; '2025-01-01T00:00:00'"]),
 
         ["CaseInAProjection"] = Hallmarks(
@@ -663,7 +665,7 @@ public static class QueryShapeInputs
         ["DateArithmetic"] = Hallmarks(
             sql: ["DATEADD(day, 30, o.PlacedAt) AS DueAt", "DATEDIFF(hour, '2025-01-01T00:00:00', o.PlacedAt) AS HoursFromNewYear", "WHERE DATEDIFF(day, o.PlacedAt, '2025-03-01T00:00:00') > 0"],
             linq: ["DueAt = o.PlacedAt.", "AddDays(30)", "HoursFromNewYear = EF.Functions.DateDiffHour(DateTime.Parse(\"2025-01-01 00:00:00\"), o.PlacedAt)", ".Where(o => EF.Functions.DateDiffDay(o.PlacedAt, DateTime.Parse(\"2025-03-01 00:00:00\")) > 0)"],
-            jpa: ["timestampadd(day, 30, o.PlacedAt) as DueAt", "timestampdiff(hour, {ts '2025-01-01 00:00:00'}, o.PlacedAt) as HoursFromNewYear", "where timestampdiff(day, o.PlacedAt, {ts '2025-03-01 00:00:00'}) > 0"]),
+            jpa: ["timestampadd(day, 30, o.PlacedAt) as DueAt", "timestampdiff(hour, cast('2025-01-01T00:00:00' as LocalDateTime), o.PlacedAt) as HoursFromNewYear", "where timestampdiff(day, o.PlacedAt, cast('2025-03-01T00:00:00' as LocalDateTime)) > 0"]),
 
         ["RoundingAndSquareRoot"] = Hallmarks(
             sql: ["ROUND(p.UnitPrice, 0) AS RoundedPrice", "SQRT(", " AS PriceRoot", "WHERE ROUND(p.UnitPrice, 0) > 50"],

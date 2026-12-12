@@ -136,21 +136,21 @@ public class DateTimeConstantTest
     }
 
     /// <summary>
-    /// The JDBC escape the specification names for a timestamp literal, and the reason the
-    /// constant carries the time of day even when the source stopped at the date: the escape
-    /// is defined for no shorter form.
+    /// The conversion of the ISO text each implementation delivers whole (decision 235):
+    /// Hibernate into its Java type, EclipseLink into the type of SQL Server, the moment with
+    /// the T it takes in SQL.
     /// </summary>
     [Theory]
-    [InlineData("Hibernate")]
-    [InlineData("EclipseLink")]
-    public void AMomentBecomesAJdbcTimestampEscape(string profile)
+    [InlineData("Hibernate", "LocalDateTime")]
+    [InlineData("EclipseLink", "datetime2")]
+    public void AMomentBecomesAConversionOfItsText(string profile, string type)
     {
         AbstractQueryBuilder builder = profile == "Hibernate"
             ? new HibernateJpqlQueryBuilder()
             : new EclipseLinkJpqlQueryBuilder();
 
         Assert.Contains(
-            "where c.AccountOpenedDate > {ts '2025-01-01 00:00:00'}",
+            $"where c.AccountOpenedDate > cast('2025-01-01T00:00:00' as {type})",
             Artifact(ParseLinq(builder, ByDate), ConversionContentType.JpqlQuery));
     }
 
@@ -249,7 +249,7 @@ public class DateTimeConstantTest
             : ParseHql(new HibernateJpqlQueryBuilder(), "c.AccountOpenedDate > '2025-01-01'");
 
         Assert.Contains(
-            "c.AccountOpenedDate > {ts '2025-01-01 00:00:00'}",
+            "c.AccountOpenedDate > cast('2025-01-01T00:00:00' as LocalDateTime)",
             Artifact(jpql, ConversionContentType.JpqlQuery));
 
         var sql = source == "Dapper"
@@ -263,7 +263,7 @@ public class DateTimeConstantTest
 
     /// <summary>
     /// The ISO 8601 forms accepted, and the one spelling they all become: the time of day
-    /// always (the JDBC escape knows no shorter form), the fraction of a second only when
+    /// always, the fraction of a second only when
     /// the source wrote one, and the T of the source read as the space of the model.
     /// </summary>
     [Theory]
@@ -292,13 +292,106 @@ public class DateTimeConstantTest
         Assert.Contains("c.Since >= DateOnly.Parse(\"2024-01-31\")", Artifact(date, ConversionContentType.CSharpQuery));
 
         var dateJpql = ParseSql(new HibernateJpqlQueryBuilder(), "c.Since >= '2024-01-31'");
-        Assert.Contains("c.Since >= {d '2024-01-31'}", Artifact(dateJpql, ConversionContentType.JpqlQuery));
+        Assert.Contains("c.Since >= cast('2024-01-31' as LocalDate)", Artifact(dateJpql, ConversionContentType.JpqlQuery));
 
         var time = ParseSql(new EFCoreLinqQueryBuilder(), "c.OpensAt < '08:30'");
         Assert.Contains("c.OpensAt < TimeOnly.Parse(\"08:30:00\")", Artifact(time, ConversionContentType.CSharpQuery));
 
         var timeJpql = ParseSql(new HibernateJpqlQueryBuilder(), "c.OpensAt < '08:30'");
-        Assert.Contains("c.OpensAt < {t '08:30:00'}", Artifact(timeJpql, ConversionContentType.JpqlQuery));
+        Assert.Contains("c.OpensAt < cast('08:30:00' as LocalTime)", Artifact(timeJpql, ConversionContentType.JpqlQuery));
+    }
+
+    /// <summary>
+    /// EclipseLink converts into the types of SQL Server, which it hands through (decision
+    /// 235): a time of day as time - its escape is a datetime SQL Server refuses beside time -
+    /// and a date as date, the fraction of a second kept whole.
+    /// </summary>
+    [Fact]
+    public void EclipseLinkWritesEveryTemporalConstantAsAConversionIntoTheTypeOfSqlServer()
+    {
+        Assert.Contains(
+            "c.Since >= cast('2024-01-31' as date)",
+            Artifact(ParseSql(new EclipseLinkJpqlQueryBuilder(), "c.Since >= '2024-01-31'"), ConversionContentType.JpqlQuery));
+        Assert.Contains(
+            "c.OpensAt < cast('08:30:00.5' as time)",
+            Artifact(ParseSql(new EclipseLinkJpqlQueryBuilder(), "c.OpensAt < '08:30:00.5'"), ConversionContentType.JpqlQuery));
+        Assert.Contains(
+            "c.AccountOpenedDate >= cast('2025-03-31T10:20:30.1250001' as datetime2)",
+            Artifact(ParseSql(new EclipseLinkJpqlQueryBuilder(), "c.AccountOpenedDate >= '2025-03-31 10:20:30.1250001'"), ConversionContentType.JpqlQuery));
+    }
+
+    /// <summary>
+    /// The conversions both JPA targets write read back as the constants they carry (decision
+    /// 235): the type names of Java and of SQL Server alike, in any case.
+    /// </summary>
+    [Theory]
+    [InlineData("c.AccountOpenedDate > cast('2025-01-01T00:00:00' as LocalDateTime)", "c.AccountOpenedDate > '2025-01-01T00:00:00'")]
+    [InlineData("c.AccountOpenedDate > cast('2025-01-01 10:20:30.125' as DATETIME2)", "c.AccountOpenedDate > '2025-01-01T10:20:30.125'")]
+    [InlineData("c.Since >= cast('2024-01-31' as LocalDate)", "c.Since >= '2024-01-31'")]
+    [InlineData("c.Since >= cast('2024-01-31' as date)", "c.Since >= '2024-01-31'")]
+    [InlineData("c.OpensAt < cast('08:30:00.5' as LocalTime)", "c.OpensAt < '08:30:00.5'")]
+    [InlineData("c.OpensAt < cast('08:30:00.5' as time)", "c.OpensAt < '08:30:00.5'")]
+    public void AConversionOfATemporalTextReadsAsTheConstant(string predicate, string sql)
+    {
+        var builder = new DapperSqlQueryBuilder { EntityMaps = [Customers()] };
+        new HibernateJpqlQueryParser(() => builder).Parse(
+            ConversionContentType.JpqlQuery,
+            $"select c.CustomerID from Customer c where {predicate}",
+            [Customers()]);
+
+        Assert.Contains(sql, Artifact(builder, ConversionContentType.SqlQuery));
+    }
+
+    /// <summary>A conversion of a text that does not read as the type is refused by name, as an unreadable constant is.</summary>
+    [Fact]
+    public void AConversionOfATextThatIsNoMomentIsRefused()
+    {
+        var builder = new DapperSqlQueryBuilder { EntityMaps = [Customers()] };
+        new HibernateJpqlQueryParser(() => builder).Parse(
+            ConversionContentType.JpqlQuery,
+            "select c.CustomerID from Customer c where c.Since >= cast('31.01.2024' as LocalDate)",
+            [Customers()]);
+
+        Assert.Empty(builder.Build());
+        Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Failure && r.Reason.Contains("'31.01.2024' into LocalDate", StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// A query whose grouping key carries a literal has EclipseLink write its literals inline,
+    /// and then it converts the members of a value list by the attribute's type into its
+    /// escape, inside the conversion as well (decision 235, measured): such a query goes out
+    /// in native SQL. Without the grouping literal, or for Hibernate, it stays JPQL.
+    /// </summary>
+    [Fact]
+    public void AValueListOfMomentsUnderInlineLiteralsGoesToNativeSqlInEclipseLink()
+    {
+        const string Grouped = """
+            SELECT CASE WHEN c.CustomerID = 1 THEN 1 ELSE 0 END AS KeyAccount, COUNT(*) AS Opened
+            FROM Sales.Customers AS c
+            WHERE c.AccountOpenedDate IN ('2025-01-01 10:20:30.125', '2025-02-01')
+            GROUP BY CASE WHEN c.CustomerID = 1 THEN 1 ELSE 0 END
+            """;
+        const string Ungrouped = "SELECT c.CustomerID FROM Sales.Customers AS c WHERE c.AccountOpenedDate IN ('2025-01-01 10:20:30.125', '2025-02-01')";
+
+        static AbstractQueryBuilder Parse(AbstractQueryBuilder builder, string sql)
+        {
+            builder.EntityMaps = [Customers()];
+            new DapperSqlQueryParser(() => builder).Parse(ConversionContentType.SqlQuery, sql);
+            return builder;
+        }
+
+        var grouped = Parse(new EclipseLinkJpqlQueryBuilder(), Grouped);
+        Assert.Contains(
+            "c.AccountOpenedDate IN ('2025-01-01T10:20:30.125', '2025-02-01T00:00:00')",
+            Artifact(grouped, ConversionContentType.SqlQuery));
+        Assert.Contains(grouped.Records, r => r.Kind == ConversionRecordKind.Fallback && r.Reason.Contains("converts a temporal constant of a value list", StringComparison.Ordinal));
+
+        Assert.Contains(
+            "c.AccountOpenedDate in (cast('2025-01-01T10:20:30.125' as datetime2), cast('2025-02-01T00:00:00' as datetime2))",
+            Artifact(Parse(new EclipseLinkJpqlQueryBuilder(), Ungrouped), ConversionContentType.JpqlQuery));
+        Assert.Contains(
+            "c.AccountOpenedDate in (cast('2025-01-01T10:20:30.125' as LocalDateTime), cast('2025-02-01T00:00:00' as LocalDateTime))",
+            Artifact(Parse(new HibernateJpqlQueryBuilder(), Grouped), ConversionContentType.JpqlQuery));
     }
 
     /// <summary>
@@ -344,7 +437,7 @@ public class DateTimeConstantTest
             Artifact(Parse(new EFCoreLinqQueryBuilder()), ConversionContentType.CSharpQuery));
 
         Assert.Contains(
-            ") > {ts '2025-01-01 00:00:00'}",
+            ") > cast('2025-01-01T00:00:00' as LocalDateTime)",
             Artifact(Parse(new HibernateJpqlQueryBuilder()), ConversionContentType.JpqlQuery));
     }
 

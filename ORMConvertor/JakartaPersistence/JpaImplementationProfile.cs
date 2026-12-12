@@ -45,6 +45,8 @@ namespace JakartaPersistence;
 /// <param name="NativeSqlIdentifierEscape">The character that, written before a character of <paramref name="NativeSqlReadsInIdentifiers"/>, makes the implementation pass it as text, so that the name reaches the database as the source wrote it (decision 217). Hibernate 7.4.5: the backslash, measured over each of the five and beside bound positional parameters; null for EclipseLink 5.0.0, where <c>??</c> and <c>\?</c> fail as the bare <c>?</c> does and the query is refused.</param>
 /// <param name="HandsAnEntityOverOncePerResult">Whether the implementation hands a result whose select clause is one entity over with each entity once, whatever repeated its row, where a run measured that it does (decisions 227 and 229): a join over a collection, an entity join and a second root alike, the entities made one after the rows are limited. The parser then reads such a query of the source as select distinct (decision 227), and the builder writes a query that selects one whole entity over a row source that may repeat its row - without DISTINCT, so the source returns the entity once for each row - in native SQL (decision 113), because a native query handed the entity class holds the entity once for each row the SQL returns. Hibernate 7.4.5 does both (hibernate/EntityResultClaimsTest); EclipseLink 5.0.0 hands the rows over as SQL returns them (eclipselink/EntityResultClaimsTest).</param>
 /// <param name="ProjectedAssociationJoinsOuter">Whether the implementation returns a path that ends in a single-valued association in the select list (<c>select c.parent from Child c</c>) through an outer join - a null for a row without the associated entity - where a run measured that it does: the specification gives the path the semantics of an inner join (Jakarta Persistence 3.2 §4.4.4), which leaves such a row out, and the parser reads the path as the whole row of that implicit join. Under this profile it refuses the query naming the path, because no row of the joined entity stands for the null. EclipseLink 5.0.0 returns the null (eclipselink/ProjectedAssociationClaimsTest); Hibernate 7.4.5 leaves the row out and hands each entity over once (hibernate/ProjectedAssociationClaimsTest).</param>
+/// <param name="TemporalCasts">The type names under which the implementation writes a constant of a moment, a date, a time of day and a moment with an offset as a conversion of its ISO text, <c>cast('…' as T)</c>, where a run measured that the text reaches the database as written and is converted there into a type that holds the value whole (decision 235). Neither implementation delivers the JDBC escapes of JPQL exactly: EclipseLink 5.0.0 hands <c>{ts}</c>, <c>{d}</c> and <c>{t}</c> to SQL Server unchanged, which reads each as a datetime - a fraction rounded to three hundredths, a time of day incompatible with time -, and Hibernate 7.4.5 reads them through the types of java.sql in the zone of the JVM, cuts the fraction of a moment to six digits and of a time of day off, and types a moment as datetimeoffset (eclipselink/ and hibernate/TemporalConstantClaimsTest). Null where none is measured, and the visitor writes the escapes of the specification.</param>
+/// <param name="InlineLiteralsConvertValueLists">Whether, under <paramref name="InlineLiteralsCall"/>, the implementation converts each member of a value list compared with an attribute into the attribute's type and writes it in its own spelling, inside a conversion as well, where a run measured that it does (decision 235): a temporal constant then becomes the JDBC escape again, which SQL Server rounds as a datetime. A query that needs the call and carries a temporal constant in a value list goes out in native SQL (decision 113). EclipseLink 5.0.0 does it (eclipselink/TemporalConstantClaimsTest).</param>
 public sealed record JpaImplementationProfile(
     ORMEnum Implementation,
     string SpecificationLevel,
@@ -80,7 +82,9 @@ public sealed record JpaImplementationProfile(
     string NativeSqlReadsInIdentifiers = "",
     char? NativeSqlIdentifierEscape = null,
     bool HandsAnEntityOverOncePerResult = false,
-    bool ProjectedAssociationJoinsOuter = false);
+    bool ProjectedAssociationJoinsOuter = false,
+    JpaTemporalCasts? TemporalCasts = null,
+    bool InlineLiteralsConvertValueLists = false);
 
 /// <summary>
 /// The type names a Jakarta Persistence implementation converts an average into so that it
@@ -92,6 +96,32 @@ public sealed record JpaImplementationProfile(
 /// <param name="Long">The long: Hibernate <c>Long</c>, EclipseLink <c>BIGINT</c>.</param>
 /// <param name="Decimal">The decimal: Hibernate <c>BigDecimal({0},{1})</c>, EclipseLink <c>DECIMAL({0},{1})</c>.</param>
 public sealed record JpaAverageCasts(string Int, string Long, string Decimal);
+
+/// <summary>
+/// The type names a Jakarta Persistence implementation converts the ISO text of a temporal
+/// constant into (decision 235), each measured against SQL Server: the moment, the date, the
+/// time of day and the moment with an offset.
+/// </summary>
+/// <param name="DateTime">The moment: Hibernate 7.4.5 <c>LocalDateTime</c> (written as datetime2(7)), EclipseLink 5.0.0 <c>datetime2</c>.</param>
+/// <param name="Date">The date: Hibernate <c>LocalDate</c>, EclipseLink <c>date</c>.</param>
+/// <param name="TimeOfDay">The time of day: Hibernate <c>LocalTime</c>, EclipseLink <c>time</c>.</param>
+/// <param name="DateTimeOffset">The moment with an offset: Hibernate <c>OffsetDateTime</c> (written as datetimeoffset(7)), EclipseLink <c>datetimeoffset</c>.</param>
+public sealed record JpaTemporalCasts(string DateTime, string Date, string TimeOfDay, string DateTimeOffset)
+{
+    /// <summary>The type name for a constant of the scalar, or null where the scalar is not one of the four.</summary>
+    public string? For(ScalarType? scalar) => scalar switch
+    {
+        ScalarType.DateTime => DateTime,
+        ScalarType.Date => Date,
+        ScalarType.TimeOfDay => TimeOfDay,
+        ScalarType.DateTimeOffset => DateTimeOffset,
+        _ => null,
+    };
+
+    /// <summary>Whether the scalar is one of the four whose constant takes a type name.</summary>
+    public static bool IsTemporal(ScalarType? scalar)
+        => scalar is ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay or ScalarType.DateTimeOffset;
+}
 
 /// <summary>
 /// The table behind a TABLE generator, as the implementation would create it from its own

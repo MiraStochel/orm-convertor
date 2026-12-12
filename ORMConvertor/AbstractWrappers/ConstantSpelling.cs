@@ -15,9 +15,8 @@ namespace AbstractWrappers;
 /// by the DATEFORMAT of the language; the tool reads them as ISO, as English does, and writes
 /// a moment into SQL with a T (<see cref="ForSql"/>, decision 234):
 /// <list type="bullet">
-/// <item>a moment always with its time of day, because the JDBC escape the JPQL builder
-/// writes it into knows no shorter form, a fraction of a second only when the source wrote
-/// one; extended ISO 8601, a date, a date with a time of day after a space or a T;</item>
+/// <item>a moment always with its time of day, one form every writer derives its own from,
+/// a fraction of a second only when the source wrote one; extended ISO 8601, a date, a date with a time of day after a space or a T;</item>
 /// <item>a date and time with an offset only with the offset - SQL Server reads a string
 /// without one as UTC, .NET as the offset of the machine -, written as SQL Server writes
 /// it, the offset after a space;</item>
@@ -83,8 +82,8 @@ public static class ConstantSpelling
     /// between the date and the time of day, the one separated form datetime and
     /// smalldatetime read the same under every language of the connection - with a space they
     /// read it by its DATEFORMAT, under British English, German or Czech as year, day,
-    /// month. The model keeps the space, because the JDBC escape of JPQL knows no other form;
-    /// every other scalar is written as the model carries it.
+    /// month. The model keeps the space, which the readers of LINQ take as
+    /// well; every other scalar is written as the model carries it.
     /// </summary>
     public static string ForSql(string text, ScalarType? scalar)
         => scalar == ScalarType.DateTime && text.Length > 10 && text[10] == ' '

@@ -14,14 +14,17 @@ namespace JakartaPersistence;
 /// <summary>
 /// Writes query instructions as JPQL (decision 077). Shaped like the HQL visitor of
 /// NHibernate - JPQL names entities and attributes rather than tables and columns, so
-/// every reference goes through the mapping IR - and standard where JPQL 3.2 has a form:
-/// temporal literals in the JDBC escape syntax the specification prescribes, count over
-/// the alias instead of count(*). The entity join with on is the one form outside the
-/// standard, which both implementations add (decision 077).
+/// every reference goes through the mapping IR - and standard where JPQL 3.2 has a form
+/// both implementations deliver: count over the alias instead of count(*). A temporal
+/// constant is the conversion of its text the profile names rather than the JDBC escape the
+/// specification prescribes, which neither implementation delivers exactly (decision 235).
+/// The entity join with on is the one form outside the standard, which both implementations
+/// add (decision 077).
 /// </summary>
 /// <param name="typing">The typed view of the query's expressions the builder's gate filled (decision 107): which <c>+</c> stands over a string, because JPQL spells a concatenation with a word of its own.</param>
 /// <param name="intermediate">The aliases whose rows are an intermediate result of the query (decision 112), over which HQL counts with <c>count(*)</c>: a derived row has no identity for <c>count(d)</c> to count.</param>
 /// <param name="profile">The implementation the JPQL is written for, where its spelling of a construct is measured to differ (<see cref="JpaImplementationProfile.KeyThroughReferenceJoins"/>).</param>
+/// <param name="temporalValueList">Called when a value list with a temporal constant in it is written, for the builder, which alone knows whether the query writes its literals inline (<see cref="JpaImplementationProfile.InlineLiteralsConvertValueLists"/>).</param>
 public sealed class JpqlQueryVisitor(
     Dictionary<string, EntityMap> entities,
     string sourceAlias,
@@ -29,7 +32,8 @@ public sealed class JpqlQueryVisitor(
     Func<SubQueryInstruction, ComparisonOperator, string?> renderSubQuery,
     ExpressionTyping typing,
     IReadOnlySet<string>? intermediate = null,
-    JpaImplementationProfile? profile = null) : IQueryVisitor
+    JpaImplementationProfile? profile = null,
+    Action? temporalValueList = null) : IQueryVisitor
 {
     /// <summary>The escape character of the like whose pattern is being written (decision 107); null outside a pattern.</summary>
     private string? patternEscape;
@@ -369,6 +373,11 @@ public sealed class JpqlQueryVisitor(
     {
         if (operand.IsValueList)
         {
+            if (operand.Values!.Any(value => value is { IsConstant: true, Constant.Type: var scalar } && JpaTemporalCasts.IsTemporal(scalar)))
+            {
+                temporalValueList?.Invoke();
+            }
+
             return $"({string.Join(", ", operand.Values!.Select(Operand))})";
         }
 
@@ -833,15 +842,23 @@ public sealed class JpqlQueryVisitor(
     }
 
     /// <summary>
-    /// A constant the way JPQL wants it (decision 024): strings quoted, numbers bare, and
-    /// the temporal families in the JDBC escape syntax the specification names for date,
-    /// time and timestamp literals (Jakarta Persistence 3.2 §4.6.1). A moment with an offset
-    /// takes the timestamp escape with the offset joined to the time, the one of the three
-    /// spellings Hibernate 7.4.5 compares correctly that the JPQL parser reads back (decision
-    /// 233). A GUID and a duration reach no JPQL builder - neither descriptor writes their
-    /// constant, so the query goes to native SQL -, and the branch keeps the visitor total.
+    /// A constant the way JPQL wants it (decision 024): strings quoted, numbers bare. A
+    /// moment, a date, a time of day and a moment with an offset are the conversion of their
+    /// ISO text into the type the profile names (decision 235) - the text reaches the database
+    /// as written and is converted there, whole, whatever the zone of the JVM and the language
+    /// of the connection; a moment takes the T between date and time it takes in SQL
+    /// (<see cref="ConstantSpelling.ForSql"/>). Without such names, the JDBC escape syntax the
+    /// specification names for date, time and timestamp literals (Jakarta Persistence 3.2
+    /// §4.6.1), a moment with an offset joined to the time. A GUID and a duration reach no
+    /// JPQL builder - neither descriptor writes their constant, so the query goes to native
+    /// SQL (decision 233) -, and the branch keeps the visitor total.
     /// </summary>
-    public static string Literal(QueryConstant constant) => constant.Type switch
+    public string Literal(QueryConstant constant)
+        => profile?.TemporalCasts?.For(constant.Type) is { } type
+            ? $"cast('{ConstantSpelling.ForSql(constant.Text, constant.Type)}' as {type})"
+            : Escaped(constant);
+
+    private static string Escaped(QueryConstant constant) => constant.Type switch
     {
         ScalarType.String or ScalarType.Char or ScalarType.Guid => $"'{constant.Text.Replace("'", "''")}'",
         ScalarType.Date => $"{{d '{constant.Text}'}}",

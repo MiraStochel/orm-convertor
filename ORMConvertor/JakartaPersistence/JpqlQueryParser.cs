@@ -3891,7 +3891,8 @@ public abstract class JpqlQueryParser(
     /// writers write to restore SQL's average are read back as that average (decision 161):
     /// Hibernate's Integer, Long and BigDecimal(p,s), EclipseLink's INTEGER, BIGINT and
     /// DECIMAL(p,s), the last two names of SQL Server's types, which EclipseLink hands through.
-    /// Any other type is refused by name.
+    /// A string converted into a temporal type is the constant the JPQL writers write that way
+    /// (decision 235, <see cref="TemporalCast"/>). Any other type is refused by name.
     /// </summary>
     private QueryOperand? ParseCast()
     {
@@ -3927,6 +3928,17 @@ public abstract class JpqlQueryParser(
             return restored;
         }
 
+        if (!sized && value is { IsConstant: true, Constant: { Type: ScalarType.String } text } && TemporalCast(type) is { } temporal)
+        {
+            if (ConstantSpelling.Of(text.Text, temporal) is not { } spelled)
+            {
+                unread ??= ($"the conversion of '{text.Text}' into {type}, which is not {ConstantSpelling.Expected(temporal)}", QueryFeature.Expression);
+                return null;
+            }
+
+            return QueryOperand.Value(QueryConstant.Of(spelled, temporal));
+        }
+
         ScalarType? scalar = sized ? null : type.ToLowerInvariant() switch
         {
             "integer" => ScalarType.Int,
@@ -3945,6 +3957,21 @@ public abstract class JpqlQueryParser(
 
         return value is null || !IsLeaf(value) ? null : QueryOperand.Computed(QueryExpression.Call(QueryFunction.Cast, [value], castTo: scalar));
     }
+
+    /// <summary>
+    /// The scalar of a temporal constant written as the conversion of its text (decision 235):
+    /// the type names of Java Hibernate converts into and those of SQL Server EclipseLink
+    /// hands through, in any case - what the JPQL builders write for the two implementations.
+    /// Null for any other type.
+    /// </summary>
+    private static ScalarType? TemporalCast(string type) => type.ToLowerInvariant() switch
+    {
+        "localdatetime" or "datetime2" => ScalarType.DateTime,
+        "localdate" or "date" => ScalarType.Date,
+        "localtime" or "time" => ScalarType.TimeOfDay,
+        "offsetdatetime" or "datetimeoffset" => ScalarType.DateTimeOffset,
+        _ => null,
+    };
 
     /// <summary>
     /// A conversion over an average - with a window or without - that restores SQL's average,

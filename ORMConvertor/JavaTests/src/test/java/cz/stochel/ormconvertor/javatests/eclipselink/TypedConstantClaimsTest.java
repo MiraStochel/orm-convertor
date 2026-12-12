@@ -28,8 +28,10 @@ import org.junit.jupiter.api.Test;
  * duration (decision 233). A moment with an offset written as a string it converts itself and
  * drops the offset, returning other rows without an error; the timestamp escape with an offset
  * fails. A GUID string it fails to convert, and a duration it stores serialized, so no literal
- * compares with one. The descriptor therefore leaves all three out, and native SQL, in which
- * SQL Server converts the quoted constant, returns the rows.
+ * compares with one. The descriptor therefore leaves the GUID and the duration out, and native
+ * SQL, in which SQL Server converts the quoted constant, returns the rows; a moment with an
+ * offset it writes as the conversion into datetimeoffset, which EclipseLink hands through
+ * (decision 235, TemporalConstantClaimsTest).
  */
 @Tag("integration")
 class TypedConstantClaimsTest {

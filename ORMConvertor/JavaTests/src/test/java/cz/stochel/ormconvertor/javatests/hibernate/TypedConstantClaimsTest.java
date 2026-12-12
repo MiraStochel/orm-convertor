@@ -26,7 +26,9 @@ import org.junit.jupiter.api.Test;
  * What Hibernate 7.4.5 makes of a constant of a date and time with an offset, a GUID and a
  * duration (decision 233). A string beside any of the three it refuses. A moment with an
  * offset it compares as an instant in the timestamp escape with the offset joined to the
- * time, which is what the JPQL visitor writes. A UUID has no literal in HQL - a string is
+ * time - in a JVM in UTC, as this suite runs; in another zone it writes the local time without
+ * the offset (TemporalConstantClaimsTest), so the JPQL visitor writes the conversion into
+ * OffsetDateTime instead (decision 235). A UUID has no literal in HQL - a string is
  * refused, a cast into UUID unknown -, and the literal of a duration is a count of
  * nanoseconds, which matches only the number Duration is stored as and not the time of
  * decision 233; so the descriptor leaves both out, and native SQL, in which SQL Server

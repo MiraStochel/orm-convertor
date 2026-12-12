@@ -132,7 +132,7 @@ public class MomentAmongValuesTest(TestSchemaFixture fixture)
             Artifact(Projecting(new EFCoreLinqQueryBuilder(), Value), ConversionContentType.CSharpQuery));
 
         Assert.Contains(
-            "coalesce(c.AccountClosedDate, {ts '2025-03-31 00:00:00'})",
+            "coalesce(c.AccountClosedDate, cast('2025-03-31T00:00:00' as LocalDateTime))",
             Artifact(Projecting(new HibernateJpqlQueryBuilder(), Value), ConversionContentType.JpqlQuery));
 
         Assert.Contains(
@@ -229,8 +229,8 @@ public class MomentAmongValuesTest(TestSchemaFixture fixture)
         Assert.DoesNotContain("\"2025-01-01\"", linq);
 
         var jpql = Artifact(Filtering(new HibernateJpqlQueryBuilder(), predicate), ConversionContentType.JpqlQuery);
-        Assert.Contains("{ts '2025-01-01 00:00:00'}", jpql);
-        Assert.DoesNotContain("'2025-01-01'", jpql.Replace("{ts '2025-01-01 00:00:00'}", string.Empty));
+        Assert.Contains("cast('2025-01-01T00:00:00' as LocalDateTime)", jpql);
+        Assert.DoesNotContain("'2025-01-01'", jpql.Replace("cast('2025-01-01T00:00:00' as LocalDateTime)", string.Empty));
     }
 
     /// <summary>A value that is no moment leaves the string a string: a count of days is a number.</summary>

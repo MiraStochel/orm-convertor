@@ -45,9 +45,10 @@ public static class EclipseLinkDescriptor
         // cast(x as Integer) through to SQL Server, which knows no type Integer, Long or
         // String and refuses the query (decision 113, measured).
         Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Cast),
-        // Measured by TypedConstantClaimsTest: EclipseLink 5.0.0 drops the offset of a moment it
-        // converts from a string, fails on a GUID and serializes a duration (decision 233).
-        Constants = ConstantVocabulary.AllBut(ScalarType.DateTimeOffset, ScalarType.Guid, ScalarType.Duration),
+        // Measured by TypedConstantClaimsTest: EclipseLink 5.0.0 fails on a GUID and serializes a
+        // duration (decision 233). A moment with an offset it carries under the conversion of
+        // its text into datetimeoffset (decision 235, TemporalConstantClaimsTest).
+        Constants = ConstantVocabulary.AllBut(ScalarType.Guid, ScalarType.Duration),
         NativeSqlApi = JakartaPersistenceDescriptor.NativeSqlApi,
 
         // Under its default session EclipseLink 5.0.0 cuts the trailing characters up to
@@ -232,5 +233,15 @@ public static class EclipseLinkDescriptor
         // without the associated entity comes back as a null, where Hibernate and the
         // specification leave the row out. No row of the joined entity stands for that null,
         // so the parser refuses the path by name.
-        ProjectedAssociationJoinsOuter: true);
+        ProjectedAssociationJoinsOuter: true,
+
+        // Measured against 5.0.0 by eclipselink/TemporalConstantClaimsTest (decision 235): the
+        // JDBC escapes reach SQL Server unchanged and it reads each as a datetime - {ts} rounded
+        // to three hundredths, {t} incompatible with time, a year before 1753 an error. The type
+        // name of cast(… as T) reaches it as written, so cast('…' as datetime2) and its kin
+        // carry the value whole. Under BIND_PARAMETERS false the members of a value list
+        // compared with an attribute are converted by its type even inside the cast and
+        // written as the escape again, so such a query goes out in native SQL.
+        TemporalCasts: new JpaTemporalCasts("datetime2", "date", "time", "datetimeoffset"),
+        InlineLiteralsConvertValueLists: true);
 }

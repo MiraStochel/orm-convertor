@@ -95,7 +95,8 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
             RenderSubQuery,
             Expressions,
             intermediate,
-            Profile);
+            Profile,
+            () => writesTemporalValueList = true);
 
         // The entity the query materializes: the source's, or the one behind the range variable
         // a whole-row projection names (select c from R r join C c …).
@@ -321,6 +322,13 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
     /// belongs to the one query object both are written into; consumed by the final step.
     /// </summary>
     private bool writesLiteralsInline;
+
+    /// <summary>
+    /// Whether the query being built writes a value list with a temporal constant in it, at
+    /// the top of the query or inside a subquery alike: set by the visitor, consumed with
+    /// <see cref="writesLiteralsInline"/> by the final step (decision 235).
+    /// </summary>
+    private bool writesTemporalValueList;
 
     /// <summary>Whether a constant stands anywhere in the operand short of a subquery, the conditions of a CASE included.</summary>
     private static bool ContainsConstant(QueryOperand operand)
@@ -847,8 +855,24 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
     /// </summary>
     private List<ConversionSource> FinalizeText(string jpql, string? resultEntity, string pagination)
     {
-        var hints = writesLiteralsInline ? $"\n        {Profile.InlineLiteralsCall}" : string.Empty;
+        var inline = writesLiteralsInline;
+        var temporalValueList = writesTemporalValueList;
         writesLiteralsInline = false;
+        writesTemporalValueList = false;
+
+        // An implementation that converts the members of a value list by the attribute's type
+        // once it writes its literals inline (EclipseLink 5.0.0, measured) writes a temporal
+        // constant there as the JDBC escape again, inside the conversion as well, and SQL
+        // Server rounds it as a datetime; the native SQL keeps the value (decisions 113, 235).
+        if (inline && temporalValueList && Profile.InlineLiteralsConvertValueLists)
+        {
+            ReportUnspoken(
+                $"{Profile.Implementation} writes the literals of this query inline for its grouping key and then converts a temporal constant of a value list by the attribute's type into a datetime",
+                QueryFeature.Expression);
+            return [];
+        }
+
+        var hints = inline ? $"\n        {Profile.InlineLiteralsCall}" : string.Empty;
 
         if (RecursionLimit is { } limit && Profile.RecursionLimitCall is { } limitCall)
         {

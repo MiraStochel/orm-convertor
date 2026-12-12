@@ -1,7 +1,7 @@
 # 233 — Konstanta `DateTimeOffset`, `Guid` a `Duration` je konstantou modelu jako okamžik; cíl, jehož jazyk pro ni literál nemá, píše dotaz nativním SQL
 
 Datum: 2026-12-12
-Stav: platí; nahrazuje výčet skalárů typovaného řetězce rozh. 232
+Stav: platí; nahrazuje výčet skalárů typovaného řetězce rozh. 232; zápis konstanty `DateTimeOffset` v JPQL nahrazuje 235
 Požadavky: F7–F10, F11, S1, S2
 Podklad: rozhodnutí [024](024-typed-query-operand.md), [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [067](067-a-derived-convention-is-a-statement-a-default-is-not.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [071](071-five-scalars-with-a-counterpart-in-both-ecosystems.md), [113](113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md), [232](232-a-string-among-the-values-of-a-coalesce-or-a-case-beside-moments-is-the-moment-the-server-converts-it-into.md); měření `Combined/TypedConstantServerTest`, `EFCore/EFCoreTypedConstantProviderTest`, `NHibernate/NHibernateTypedConstantProviderTest` a javové `TypedConstantClaimsTest` obou implementací JPA
 
