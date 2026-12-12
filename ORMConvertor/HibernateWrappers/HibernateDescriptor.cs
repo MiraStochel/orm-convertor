@@ -49,6 +49,9 @@ public static class HibernateDescriptor
         // the number of boundaries, as T-SQL counts them (decision 113, verified against
         // 7.4.5 with moments whose count of boundaries and length differ).
         Functions = QueryFunctionVocabulary.All,
+        // Measured by TypedConstantClaimsTest: HQL 7.4 has no literal of a UUID, and its literal of a
+        // duration is a count of nanoseconds, not the time of decision 233.
+        Constants = ConstantVocabulary.AllBut(ScalarType.Guid, ScalarType.Duration),
         NativeSqlApi = JakartaPersistenceDescriptor.NativeSqlApi,
     };
 

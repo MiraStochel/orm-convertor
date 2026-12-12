@@ -4217,6 +4217,16 @@ public abstract partial class AbstractQueryBuilder
             return operand.Values!.Aggregate(true, (admitted, value) => GateOperand(value, aliases) && admitted);
         }
 
+        // A constant the target's query language has no literal for is not invented a
+        // spelling either (decision 233): the target writes the query in native SQL, or
+        // refuses (decision 113).
+        if (operand is { IsConstant: true, Constant.Type: { } constantScalar } && !writesNativeSql && !Descriptor.WritesConstantOf(constantScalar))
+        {
+            ReportUnspoken(
+                $"The constant '{operand.Constant.Text}' is a {constantScalar}, for which the query language of {Descriptor.Framework} has no literal",
+                QueryFeature.Expression);
+        }
+
         if (!operand.IsExpression)
         {
             return true;
@@ -4700,7 +4710,7 @@ public abstract partial class AbstractQueryBuilder
                     continue;
                 }
 
-                if (SpellMoment(constant.Text) is not { } spelled)
+                if (ConstantSpelling.Moment(constant.Text) is not { } spelled)
                 {
                     Report(
                         ConversionRecordKind.Failure,
@@ -4745,7 +4755,9 @@ public abstract partial class AbstractQueryBuilder
     /// and HQL carry the literal as a string, as they do beside a comparison (decision 024),
     /// and the gate of decision 107 would refuse the two scalars as ones that do not unify.
     /// Typed are the literals of an expression whose other values that have a scalar all have
-    /// one, and that one a DateTime, a Date or a TimeOfDay; anything else - no typed value
+    /// one, and that one a scalar of <see cref="ConstantSpelling"/> (decision 233: the
+    /// datetimeoffset, uniqueidentifier and time of a GUID and a duration precede a string
+    /// too); anything else - no typed value
     /// beside the string, a value of another scalar, two temporal scalars - is left to the
     /// gate. The expression is typed after its leaves, so a value that is itself a COALESCE or
     /// a CASE already answers with the moment its own literals became. Null when a string
@@ -4769,7 +4781,7 @@ public abstract partial class AbstractQueryBuilder
             .Distinct()
             .ToList();
 
-        if (beside is not [(ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay) and { } scalar])
+        if (beside is not [{ } scalar] || !ConstantSpelling.Covers(scalar))
         {
             return expression;
         }
@@ -4783,11 +4795,11 @@ public abstract partial class AbstractQueryBuilder
                 continue;
             }
 
-            if (Spell(value.Constant!.Text, scalar) is not { } spelled)
+            if (ConstantSpelling.Of(value.Constant!.Text, scalar) is not { } spelled)
             {
                 Report(
                     ConversionRecordKind.Failure,
-                    $"The string '{value.Constant.Text}' stands among the values of '{expression}', the others of which are {scalar}, and does not read as {Expected(scalar)} in the ISO 8601 form; no artifact was generated.",
+                    $"The string '{value.Constant.Text}' stands among the values of '{expression}', the others of which are {scalar}, and does not read as {ConstantSpelling.Expected(scalar)}; no artifact was generated.",
                     QueryFeature.Expression);
                 return null;
             }
@@ -4814,9 +4826,11 @@ public abstract partial class AbstractQueryBuilder
     }
 
     /// <summary>
-    /// The temporal scalar of the column on the other side of a comparison, or of the one
-    /// value a subquery there projects (decision 061) - <c>(SELECT MAX(o.PlacedAt) …) &gt;
-    /// '2025-01-01'</c> compares a moment as much as the column does. Null when there is no
+    /// The scalar of <see cref="ConstantSpelling"/> - a moment, a date, a time of day, a date
+    /// and time with an offset, a GUID, a duration (decisions 024, 233) - of the column on the
+    /// other side of a comparison, or of the one value a subquery there projects (decision 061)
+    /// - <c>(SELECT MAX(o.PlacedAt) …) &gt; '2025-01-01'</c> compares a moment as much as the
+    /// column does. Null when there is no
     /// such value: the other side is neither, is COUNT (which answers with a count), or its
     /// scalar is another one or none. The subquery's scope is resolved the way this walk
     /// resolves, through the naming convention as well, because its column renders that way
@@ -4850,87 +4864,26 @@ public abstract partial class AbstractQueryBuilder
             return null;
         }
 
-        return scalar is ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay ? scalar : null;
+        return ConstantSpelling.Covers(scalar) ? scalar : null;
     }
 
     /// <summary>
-    /// The constant in the scalar of its column and in the spelling the model carries - the
-    /// one the LINQ reader produces and every visitor writes: a moment always with its time
-    /// of day, because the JDBC escape the JPQL builder writes it into knows no shorter
-    /// form, and a fraction of a second only when the source wrote one. Accepted are the
-    /// extended ISO 8601 forms T-SQL and HQL both read unambiguously - a date, a date with
-    /// a time of day after a space or a T, a time of day, each with an optional fraction -
-    /// and nothing else: the value would fail in the database at run time, and here it
-    /// fails with a record naming the column, or the subquery, and the scalar.
+    /// The constant in the scalar of its column and in the spelling the model carries
+    /// (<see cref="ConstantSpelling"/>): the value would fail in the database at run time,
+    /// and here it fails with a record naming the column, or the subquery, and the scalar.
     /// </summary>
     private QueryConstant? Retype(QueryConstant constant, ScalarType scalar, QueryOperand other)
     {
-        if (Spell(constant.Text, scalar) is not { } spelled)
+        if (ConstantSpelling.Of(constant.Text, scalar) is not { } spelled)
         {
             Report(
                 ConversionRecordKind.Failure,
-                $"The string '{constant.Text}' is compared with {(other.IsSubQuery ? "the value a subquery projects" : other.IsExpression ? $"the value '{other}'" : $"the column {other}")}, which is {scalar}, and does not read as {Expected(scalar)} in the ISO 8601 form; no artifact was generated.",
+                $"The string '{constant.Text}' is compared with {(other.IsSubQuery ? "the value a subquery projects" : other.IsExpression ? $"the value '{other}'" : $"the column {other}")}, which is {scalar}, and does not read as {ConstantSpelling.Expected(scalar)}; no artifact was generated.",
                 QueryFeature.Filtering);
             return null;
         }
 
         return QueryConstant.Of(spelled, scalar);
-    }
-
-    /// <summary>The text in the spelling the model carries for a DateTime, a Date or a TimeOfDay, or null where it does not read as one.</summary>
-    private static string? Spell(string text, ScalarType scalar) => scalar switch
-    {
-        ScalarType.DateTime => SpellMoment(text),
-        ScalarType.Date => SpellDate(text),
-        _ => SpellTimeOfDay(text),
-    };
-
-    /// <summary>What a string has to read as to be a constant of the scalar, in the words of a record.</summary>
-    private static string Expected(ScalarType scalar) => scalar switch
-    {
-        ScalarType.DateTime => "a date or a date with a time of day",
-        ScalarType.Date => "a date",
-        _ => "a time of day",
-    };
-
-    private static readonly string[] MomentForms =
-    [
-        "yyyy-MM-dd",
-        "yyyy-MM-dd HH:mm",
-        "yyyy-MM-dd'T'HH:mm",
-        "yyyy-MM-dd HH:mm:ss",
-        "yyyy-MM-dd'T'HH:mm:ss",
-        "yyyy-MM-dd HH:mm:ss.FFFFFFF",
-        "yyyy-MM-dd'T'HH:mm:ss.FFFFFFF",
-    ];
-
-    private static readonly string[] TimeOfDayForms =
-    [
-        "HH:mm",
-        "HH:mm:ss",
-        "HH:mm:ss.FFFFFFF",
-    ];
-
-    private static string? SpellMoment(string text)
-        => DateTime.TryParseExact(text, MomentForms, CultureInfo.InvariantCulture, DateTimeStyles.None, out var moment)
-            ? moment.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + Fraction(moment.Ticks)
-            : null;
-
-    private static string? SpellDate(string text)
-        => DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
-            ? date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
-            : null;
-
-    private static string? SpellTimeOfDay(string text)
-        => TimeOnly.TryParseExact(text, TimeOfDayForms, CultureInfo.InvariantCulture, DateTimeStyles.None, out var time)
-            ? time.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + Fraction(time.Ticks)
-            : null;
-
-    /// <summary>The fraction of a second when there is one, without the trailing zeros the source did not write.</summary>
-    private static string Fraction(long ticks)
-    {
-        var rest = ticks % TimeSpan.TicksPerSecond;
-        return rest == 0 ? string.Empty : "." + rest.ToString("D7", CultureInfo.InvariantCulture).TrimEnd('0');
     }
 
     private static string KeyOf(QueryParameter parameter)

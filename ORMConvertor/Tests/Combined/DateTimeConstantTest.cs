@@ -193,7 +193,7 @@ public class DateTimeConstantTest
     [InlineData("new DateTime(638000000000000000L)")]
     [InlineData("new DateTime(2025, 13, 1)")]
     [InlineData("new DateTime(2025, 2, 30)")]
-    [InlineData("new TimeSpan(1, 0, 0)")]
+    [InlineData("new TimeSpan(25, 0, 0)")]
     public void AConstructionTheParserCannotEvaluateStillRefusesTheArtifact(string construction)
     {
         var builder = ParseLinq(new DapperSqlQueryBuilder(), $"c.AccountOpenedDate > {construction}");

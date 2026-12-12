@@ -95,6 +95,7 @@ public static class DapperDescriptor
         // decision 113 that is the measure of the vocabulary itself.
 
         Functions = QueryFunctionVocabulary.All,
+        Constants = ConstantVocabulary.All,
 
         // The query language is the native SQL of the dialect, so there is nothing to fall
         // back from (decision 113): a construct the writer does not take is a refusal.

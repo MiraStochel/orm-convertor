@@ -4276,7 +4276,9 @@ public abstract class JpqlQueryParser(
 
     /// <summary>
     /// The JDBC escape syntax JPQL prescribes for temporal literals (§4.6.1): {d '…'},
-    /// {t '…'} and {ts '…'}, read into the Date, TimeOfDay and DateTime scalars.
+    /// {t '…'} and {ts '…'}, read into the Date, TimeOfDay and DateTime scalars. A timestamp
+    /// with an offset - the form the JPQL builder writes a DateTimeOffset in for Hibernate
+    /// (decision 233) - is that scalar, in the spelling of <see cref="ConstantSpelling"/>.
     /// </summary>
     private QueryOperand ParseJdbcEscape()
     {
@@ -4305,6 +4307,11 @@ public abstract class JpqlQueryParser(
             "ts" => ScalarType.DateTime,
             _ => throw Error($"unknown JDBC escape '{marker}'"),
         };
+
+        if (scalar == ScalarType.DateTime && ConstantSpelling.MomentWithOffset(text) is { } withOffset)
+        {
+            return QueryOperand.Value(QueryConstant.Of(withOffset, ScalarType.DateTimeOffset));
+        }
 
         return QueryOperand.Value(QueryConstant.Of(text, scalar));
     }

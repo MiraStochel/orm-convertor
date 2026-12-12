@@ -1,5 +1,6 @@
 ﻿using Model;
 using Model.AbstractRepresentation;
+using Model.AbstractRepresentation.Enums;
 using Model.QueryInstructions.Conditions;
 
 namespace AbstractWrappers.Descriptors;
@@ -160,6 +161,18 @@ public sealed class TargetFrameworkDescriptor
     public IReadOnlySet<QueryFunction> Functions { get; init; } = new HashSet<QueryFunction>();
 
     public bool Speaks(QueryFunction function) => Functions.Contains(function);
+
+    /// <summary>
+    /// The scalars whose constant the target's query language writes as a literal (decision
+    /// 233) - the same check as <see cref="Functions"/> for the one leaf of the vocabulary that
+    /// is not a column: a moment with an offset, a GUID or a duration has a literal in some
+    /// query languages and none in others, measured against the pinned release. Silence is
+    /// the safe side here too: a query with a constant of a scalar left out goes to native SQL,
+    /// or is refused where the framework has no API for that.
+    /// </summary>
+    public IReadOnlySet<ScalarType> Constants { get; init; } = new HashSet<ScalarType>();
+
+    public bool WritesConstantOf(ScalarType scalar) => Constants.Contains(scalar);
 
     /// <summary>
     /// Whether the framework hands a value whose result column is fixed-width text - a

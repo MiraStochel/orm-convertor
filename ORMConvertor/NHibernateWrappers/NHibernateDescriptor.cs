@@ -170,6 +170,7 @@ public static class NHibernateDescriptor
         // 113, verified), but neither datediff nor dateadd: the HQL parser finds no type for
         // either and refuses the query.
         Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff),
+        Constants = ConstantVocabulary.All,
 
         // What HQL cannot say goes out as native SQL with a scalar or the entity declared
         // per column (decision 113).

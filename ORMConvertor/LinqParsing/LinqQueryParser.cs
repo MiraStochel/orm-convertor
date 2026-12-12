@@ -4549,11 +4549,13 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var operand = ReadOperand(expression);
         if (operand is null || (operand.IsConstant && !operand.IsAggregate && alias is null) || operand.IsParameter || operand.IsValueList)
         {
-            var (what, category) = unread ?? ($"'{expression}'", QueryFeature.Projection);
+            var (what, category) = (unread?.What, unread?.Category);
             unread = null;
             Report(
                 ConversionRecordKind.Loss,
-                $"The projected expression {what} is not a column, an aggregate or an expression the query representation carries, and was dropped.",
+                what is null
+                    ? $"The projected expression '{expression}' is not a column, an aggregate or an expression the query representation carries, and was dropped."
+                    : $"The projected expression '{expression}' uses {what}, and was dropped.",
                 category ?? QueryFeature.Projection);
             return;
         }
@@ -4600,11 +4602,13 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var key = ReadOperand(body!);
         if (key is null || key.IsConstant || key.IsParameter || key.IsValueList)
         {
-            var (what, category) = unread ?? ($"'{body}'", QueryFeature.Ordering);
+            var (what, category) = (unread?.What, unread?.Category);
             unread = null;
             Report(
                 ConversionRecordKind.Loss,
-                $"The ordering key {what} is not a column, an aggregate or an expression the query representation carries, and was dropped.",
+                what is null
+                    ? $"The ordering key '{body}' is not a column, an aggregate or an expression the query representation carries, and was dropped."
+                    : $"The ordering key '{body}' uses {what}, and was dropped.",
                 category ?? QueryFeature.Ordering);
             return;
         }
@@ -6341,8 +6345,18 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                                                           && negation.Operand is LiteralExpressionSyntax inner:
                 return QueryOperand.Value(Negate(ReadConstant(inner)));
 
-            case ObjectCreationExpressionSyntax creation when ReadMoment(creation) is { } moment:
-                return QueryOperand.Value(moment);
+            case ObjectCreationExpressionSyntax creation:
+                if (ReadConstruction(creation) is { } constructed)
+                {
+                    return QueryOperand.Value(constructed);
+                }
+
+                if (LiteralLessScalar(TypeName(creation.Type)) is { } created)
+                {
+                    unread ??= ($"the construction '{creation}', which is not one of the constructions of a {created.Name} from literals that the parser evaluates without running the program", null);
+                }
+
+                return null;
 
             case BinaryExpressionSyntax binary:
                 return ReadBinary(binary);
@@ -7379,6 +7393,13 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return ReadListAggregate(invocation);
         }
 
+        // DateTime.Parse("…") and its kin: a constant of a type C# has no literal for, in the
+        // form the LINQ writer gives it.
+        if (LiteralLessScalar(WrittenName(member.Expression)) is { } parsed)
+        {
+            return ReadParsedConstant(invocation, name, parsed);
+        }
+
         // The provider's own functions of the vocabulary - EF Core's DateDiff of decision 113.
         if (TryReadProviderFunction(invocation, ReadLeaf) is { } provided)
         {
@@ -7564,9 +7585,11 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         // The lift the LINQ writer puts on a moment C# types as holding a value where the row
         // may be absent - the left side of ?? over the outer side of a join (decision 232):
         // (DateTime?)x converts nothing, C# casts into it from a DateTime alone, and SQL has
-        // one type for both, so the cast reads as the value it stands over.
+        // one type for both, so the cast reads as the value it stands over. The same holds
+        // for every value type of the vocabulary C# has no literal for, the writer lifting
+        // each of them alike.
         if (cast.Type is NullableTypeSyntax { ElementType: var lifted }
-            && WrittenName(lifted) is "DateTime" or "System.DateTime" or "DateOnly" or "System.DateOnly" or "TimeOnly" or "System.TimeOnly")
+            && LiteralLessScalar(TypeName(lifted)) is not null)
         {
             return ReadLeaf(cast.Expression);
         }
@@ -7763,36 +7786,89 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     }
 
     /// <summary>
-    /// Reads <c>new DateTime(2025, 1, 1)</c> in operand position as a DateTime constant
-    /// (decision 024). The constructor is the one way C# spells a moment inside a
-    /// predicate, so until it was read the filter around it stayed unread and decision 070
-    /// refused the whole artifact - which is what took the date filter out of the EF Core
-    /// sample. Three spellings of the type are the same type (<c>DateTime</c>,
-    /// <c>System.DateTime</c>, <c>global::System.DateTime</c>) and three arities are read:
-    /// the date, the date with a time of day, and the same with milliseconds.
-    ///
-    /// Every argument has to be a non-negative integer literal. Anything computed is a
-    /// value this parser cannot evaluate without running the program, and components that
-    /// do not make a real date - month 13 - stay unread rather than leaving as text no
-    /// target could use; both keep the refusal they have today instead of inventing a
-    /// moment. Other arities stay unread too: <c>new DateTime(ticks)</c> says the same
-    /// thing in a unit no target writes, and the overloads taking a DateTimeKind or a
-    /// Calendar carry a fact the model has no place for.
-    ///
-    /// The value goes into the model undecorated, in the ISO spelling and always with the
-    /// time of day - a .NET DateTime has one even when the source left it at midnight, and
-    /// the JDBC escape the JPQL builder writes it into (<c>{ts '…'}</c>) is defined for no
-    /// shorter form. Quoting is each target's own, as decision 024 divided the work.
+    /// The value types of the vocabulary C# has no literal for, by the name a source writes
+    /// them under - bare, after <c>System.</c> or after <c>global::System.</c> - with the C#
+    /// name a record calls them by; null for any other name. A constant of one is written
+    /// as a construction or a call, which is where the parser meets it.
     /// </summary>
-    private static QueryConstant? ReadMoment(ObjectCreationExpressionSyntax creation)
+    private static (ScalarType Scalar, string Name)? LiteralLessScalar(string? written)
     {
-        if (TypeName(creation.Type) is not ("DateTime" or "System.DateTime" or "global::System.DateTime"))
+        var name = written switch
+        {
+            null => null,
+            _ when written.StartsWith("global::System.", StringComparison.Ordinal) => written["global::System.".Length..],
+            _ when written.StartsWith("System.", StringComparison.Ordinal) => written["System.".Length..],
+            _ => written,
+        };
+
+        ScalarType? scalar = name switch
+        {
+            "DateTime" => ScalarType.DateTime,
+            "DateOnly" => ScalarType.Date,
+            "TimeOnly" => ScalarType.TimeOfDay,
+            "DateTimeOffset" => ScalarType.DateTimeOffset,
+            "TimeSpan" => ScalarType.Duration,
+            "Guid" => ScalarType.Guid,
+            _ => null,
+        };
+
+        return scalar is { } found ? (found, name!) : null;
+    }
+
+    /// <summary>
+    /// Reads a construction in operand position as a constant (decisions 024, 233): a moment
+    /// <c>new DateTime(2025, 1, 1)</c>, a date <c>new DateOnly(2025, 1, 1)</c>, a time of day
+    /// <c>new TimeOnly(8, 30)</c>, a duration <c>new TimeSpan(1, 30, 0)</c>, a GUID
+    /// <c>new Guid("…")</c>. The constructor is the way C# spells such a value inside a
+    /// predicate, and unread, the filter around it would refuse the whole artifact (decision
+    /// 070). Three spellings of each type are the same type (<see cref="LiteralLessScalar"/>).
+    /// Read are the date, the date with a time of day and the same with milliseconds for a
+    /// moment; the date for a date; hours and minutes, with seconds, with milliseconds, for a
+    /// time of day; hours, minutes and seconds under a day for a duration; one string literal
+    /// for a GUID.
+    ///
+    /// Every number has to be a non-negative integer literal. Anything computed is a value
+    /// this parser cannot evaluate without running the program, and components that do not
+    /// make a real value - month 13, a duration of a day - stay unread rather than leaving as
+    /// text no target could use; both refuse instead of inventing a value. Other arities stay
+    /// unread too: <c>new DateTime(ticks)</c> says the same thing in a unit no target writes,
+    /// the overloads taking a DateTimeKind or a Calendar carry a fact the model has no place
+    /// for, and a DateTimeOffset is built with an offset that is a TimeSpan, not a literal.
+    ///
+    /// The value goes into the model undecorated, in the spelling of
+    /// <see cref="ConstantSpelling"/>: a moment always with its time of day - a .NET DateTime
+    /// has one even when the source left it at midnight, and the JDBC escape the JPQL builder
+    /// writes it into (<c>{ts '…'}</c>) is defined for no shorter form -, milliseconds where
+    /// the source wrote them. Quoting is each target's own, as decision 024 divided the work.
+    /// </summary>
+    private static QueryConstant? ReadConstruction(ObjectCreationExpressionSyntax creation)
+    {
+        if (LiteralLessScalar(TypeName(creation.Type)) is not { } type)
         {
             return null;
         }
 
         var arguments = creation.ArgumentList?.Arguments ?? default;
-        if (arguments.Count is not (3 or 6 or 7))
+
+        if (type.Scalar == ScalarType.Guid)
+        {
+            return arguments.Count == 1
+                   && arguments[0].Expression is LiteralExpressionSyntax { Token.Value: string written }
+                   && ConstantSpelling.Guid(written) is { } guid
+                ? QueryConstant.Of(guid, ScalarType.Guid)
+                : null;
+        }
+
+        int[] arities = type.Scalar switch
+        {
+            ScalarType.DateTime => [3, 6, 7],
+            ScalarType.Date => [3],
+            ScalarType.TimeOfDay => [2, 3, 4],
+            ScalarType.Duration => [3],
+            _ => [],
+        };
+
+        if (!arities.Contains(arguments.Count))
         {
             return null;
         }
@@ -7810,24 +7886,64 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             parts[i] = part;
         }
 
-        DateTime moment;
+        int Part(int index) => index < parts.Length ? parts[index] : 0;
+
         try
         {
-            moment = arguments.Count == 3
-                ? new DateTime(parts[0], parts[1], parts[2])
-                : new DateTime(parts[0], parts[1], parts[2], parts[3], parts[4], parts[5],
-                    arguments.Count == 7 ? parts[6] : 0);
+            var text = type.Scalar switch
+            {
+                ScalarType.DateTime => new DateTime(parts[0], parts[1], parts[2], Part(3), Part(4), Part(5), Part(6))
+                    .ToString(parts.Length == 7 ? "yyyy-MM-dd HH:mm:ss.fff" : "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+                ScalarType.Date => new DateOnly(parts[0], parts[1], parts[2])
+                    .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                ScalarType.Duration => new TimeSpan(parts[0], parts[1], parts[2]) is { Days: 0 } duration
+                    ? duration.ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture)
+                    : null,
+                _ => new TimeOnly(parts[0], parts[1], Part(2), Part(3))
+                    .ToString(parts.Length == 4 ? "HH:mm:ss.fff" : "HH:mm:ss", CultureInfo.InvariantCulture),
+            };
+
+            return text is null ? null : QueryConstant.Of(text, type.Scalar);
         }
         catch (ArgumentOutOfRangeException)
         {
             return null;
         }
+    }
 
-        var text = moment.ToString(
-            arguments.Count == 7 ? "yyyy-MM-dd HH:mm:ss.fff" : "yyyy-MM-dd HH:mm:ss",
-            CultureInfo.InvariantCulture);
+    /// <summary>
+    /// Reads <c>DateTime.Parse("…")</c> and its kin over the six types without a literal -
+    /// <c>DateOnly</c>, <c>TimeOnly</c>, <c>DateTimeOffset</c>, <c>TimeSpan</c>, <c>Guid</c> -
+    /// as a constant: the form the LINQ writer gives such a constant (decisions 024, 071, 233),
+    /// so that what the tool writes it reads back. The one argument has to be a string literal
+    /// in a form of <see cref="ConstantSpelling"/>, and the value goes into the model in its
+    /// spelling: any other string .NET would parse by the culture or the offset of the machine
+    /// running the program, which is no value the parser can know, and a duration of a day or
+    /// more EF Core would write without its days. A call of another member of these types is
+    /// refused by name.
+    /// </summary>
+    private QueryOperand? ReadParsedConstant(InvocationExpressionSyntax invocation, string method, (ScalarType Scalar, string Name) type)
+    {
+        if (method != "Parse")
+        {
+            unread ??= ($"the method {method}() in '{invocation}', which is outside the vocabulary of expressions the query representation carries", QueryFeature.Expression);
+            return null;
+        }
 
-        return QueryConstant.Of(text, ScalarType.DateTime);
+        var arguments = invocation.ArgumentList.Arguments;
+        if (arguments.Count != 1 || arguments[0].Expression is not LiteralExpressionSyntax { Token.Value: string text })
+        {
+            unread ??= ($"'{invocation}', which is not a {type.Name}.Parse of one string literal, the one call of it the parser evaluates without running the program", null);
+            return null;
+        }
+
+        if (ConstantSpelling.Of(text, type.Scalar) is not { } spelled)
+        {
+            unread ??= ($"the string '{text}' of '{invocation}', which does not read as {ConstantSpelling.Expected(type.Scalar)}", null);
+            return null;
+        }
+
+        return QueryOperand.Value(QueryConstant.Of(spelled, type.Scalar));
     }
 
     /// <summary>

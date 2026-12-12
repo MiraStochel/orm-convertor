@@ -656,6 +656,7 @@ public class NativeSqlTest
                 feature => feature,
                 feature => feature == QueryFeature.SetOperation ? FactSupport.NotExpressible : FactSupport.Expressible),
             Functions = QueryFunctionVocabulary.All,
+            Constants = ConstantVocabulary.All,
             NativeSqlApi = null,
         };
 

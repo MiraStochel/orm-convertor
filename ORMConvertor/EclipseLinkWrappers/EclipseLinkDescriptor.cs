@@ -45,6 +45,9 @@ public static class EclipseLinkDescriptor
         // cast(x as Integer) through to SQL Server, which knows no type Integer, Long or
         // String and refuses the query (decision 113, measured).
         Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Cast),
+        // Measured by TypedConstantClaimsTest: EclipseLink 5.0.0 drops the offset of a moment it
+        // converts from a string, fails on a GUID and serializes a duration (decision 233).
+        Constants = ConstantVocabulary.AllBut(ScalarType.DateTimeOffset, ScalarType.Guid, ScalarType.Duration),
         NativeSqlApi = JakartaPersistenceDescriptor.NativeSqlApi,
 
         // Under its default session EclipseLink 5.0.0 cuts the trailing characters up to

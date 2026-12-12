@@ -8,7 +8,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 |---|---|---|---|
 | [Řetězec okamžiku proti `smalldatetime`](#řetězec-okamžiku-proti-sloupci-smalldatetime-zaokrouhlí-jen-server) | Nalezené problémy | rozhodnutí | F10, F11 |
 | [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
-| [Typovaná konstanta ve zdroji LINQ](#typovanou-konstantu-čte-zdroj-linq-jen-jako-new-datetime) | Nalezené problémy | práce | F7, F10, S6 |
 | [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
 | [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
 | [Důvody katalogu, které neobstály](#důvody-katalogu-podmnožiny-které-měření-vyvrátilo) | Nalezené problémy | práce, rozhodnutí | F11 |
@@ -56,22 +55,6 @@ Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překlad
 *Práce. Podklad: [`TOOL-DEFECTS-java.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-java.md), část 3; buňka [`j2-hibernate-eclipselink`](../.claude-work/llm-traps/task1/j2-hibernate-eclipselink/). Požadavek F7.*
 
 Zdroj HQL `A union (B intersect C)` Hibernate čte (`hibernate/SetOperationChainClaimsTest.aParenthesizedRightOperandGroupsTheRightSide`) a nástroj stejné seskupení do HQL sám píše, parser JPQL ho ale ve zdroji odmítne: „expected 'from', found '('“ (změřeno). Parser má číst tvar, který builder vydává.
-
-#### Typovanou konstantu čte zdroj LINQ jen jako `new DateTime`
-*Práce. Podklad: `LinqParsing/LinqQueryParser` (`ReadMoment`, zdvih v `ReadOperand`), `LinqBuilding/LinqQueryVisitor` (`Literal`); rozh. [024](./decisions/024-typed-query-operand.md), [071](./decisions/071-five-scalars-with-a-counterpart-in-both-ecosystems.md), [232](./decisions/232-a-string-among-the-values-of-a-coalesce-or-a-case-beside-moments-is-the-moment-the-server-converts-it-into.md). Požadavky F7, F10, S6.*
-
-Čtečka LINQ (EF Core i NHibernate) čte z typovaných konstant jedinou: `new DateTime(…)` s celočíselnými literály. Změřeno převodem do Dapperu nad sloupci všech šesti skalárů:
-
-| Zápis konstanty ve zdroji | Kdo ho píše | V podmínce | V projekci |
-|---|---|---|---|
-| `new DateTime(2025, 3, 31)` | uživatel | čte se | čte se |
-| `DateTime.Parse("…")`, `DateOnly.Parse("…")`, `TimeOnly.Parse("…")`, `DateTimeOffset.Parse("…")`, `TimeSpan.Parse("…")`, `Guid.Parse("…")` | zapisovatel LINQ nástroje | `Failure` (`Filtering`), bez artefaktu | `Loss` (`Projection`), sloupec vypadne |
-| `new DateOnly(…)`, `new TimeOnly(…)`, `new DateTimeOffset(…)`, `new TimeSpan(…)`, `new Guid("…")`, `DateOnly.FromDateTime(…)` | uživatel | totéž | totéž |
-
-Nic neprojde mlčky, čtečka ale nevezme zpět tvar, který zapisovatel sám vydává: dotaz přeložený do LINQ s konstantou data, času či GUID se jako zdroj nepřeloží. Čtečka má číst šest tvarů `Parse` s řetězcovým literálem ve tvaru, v jakém je model nese, a konstruktory `DateOnly` a `TimeOnly` stejně jako `DateTime`. Dvě věci vedle toho:
-
-- Zdvih `(T?)sloupec ?? …` se čte pro `DateTime`, `DateOnly` a `TimeOnly`; u `DateTimeOffset`, `TimeSpan` a `Guid` je odmítnut jako přetypování mimo slovník, ačkoli nic nepřevádí.
-- Záznam o tom zdvihu má slepenou větu: „The projected expression the cast '(Guid?)c.Token', which is not one of the conversions the vocabulary of expressions carries is not a column, …“. Záznam podmínky konstrukci nejmenuje vůbec („uses a construct the condition tree cannot carry“).
 
 #### Záznam odmítnutí jmenuje jiný důvod než konstrukci
 *Práce. Podklad: [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), řádek ma3 `FindProductsOfSupplier`; [`COMPARISON-queries-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2B.md), řádek qb2 `FindSampleLines`. Požadavky S6, F11.*

@@ -1007,8 +1007,12 @@ public class SqlQueryReader(
         if (operand is null)
         {
             unreadable = true;
-            var (what, category) = unread ?? ($"'{Describe(expression)}'", QueryFeature.Projection);
+            var (what, category) = (unread?.What, unread?.Category);
             unread = null;
+
+            var reason = what is null
+                ? $"The projected expression '{Describe(expression)}' is not a column, an aggregate or an expression the query representation carries"
+                : $"The projected expression '{Describe(expression)}' uses {what}";
 
             // A column of a definition or a derived table is a column the query around it
             // reads by name; dropped, it would leave that query naming a column that does not
@@ -1017,14 +1021,14 @@ public class SqlQueryReader(
             {
                 Report(
                     ConversionRecordKind.Failure,
-                    $"The projected expression {what} is not a column, an aggregate or an expression the query representation carries, and it is a column of an intermediate result the query reads; no artifact was generated.",
+                    $"{reason}, and it is a column of an intermediate result the query reads; no artifact was generated.",
                     category ?? QueryFeature.Projection);
                 return null;
             }
 
             Report(
                 ConversionRecordKind.Loss,
-                $"The projected expression {what} is not a column, an aggregate or an expression the query representation carries, and was dropped.",
+                $"{reason}, and was dropped.",
                 category ?? QueryFeature.Projection);
             return null;
         }
@@ -1154,7 +1158,7 @@ public class SqlQueryReader(
                       && index >= 1 && index <= selectList.Positions.Count
                     ? selectList.Positions[index - 1]
                     : null;
-                lost = key is null ? $"'{position.Value}', the position of an element of the select list the query representation does not carry" : null;
+                lost = key is null ? $"the position '{position.Value}' of an element of the select list, which the query representation does not carry" : null;
             }
             else if (written is StringLiteral literal && selectList.Aliases.TryGetValue(literal.Value, out var spelled))
             {
@@ -1168,7 +1172,7 @@ public class SqlQueryReader(
                 {
                     if (selectList.Dropped.Contains(bare.Property!) && !selectList.Aliases.ContainsKey(bare.Property!))
                     {
-                        lost = $"'{bare.Property}', the alias of a projection that was dropped";
+                        lost = $"the alias '{bare.Property}' of a projection that was dropped";
                         key = null;
                     }
                     else if (selectList.Aliases.TryGetValue(bare.Property!, out var declared))
@@ -1191,21 +1195,27 @@ public class SqlQueryReader(
 
             var (what, category) = lost is not null
                 ? (lost, QueryFeature.Ordering)
-                : unread ?? ($"'{Print(element.Expression)}'", QueryFeature.Ordering);
+                : (unread?.What, unread?.Category);
             unread = null;
+
+            // What the key is, then why it is not carried - in one sentence whether or not the
+            // reading named the construct.
+            var reason = what is null
+                ? $"The ordering key '{Print(element.Expression)}' is not a column, an aggregate or an expression the query representation carries"
+                : $"The ordering key '{Print(element.Expression)}' uses {what}";
 
             if (sliced)
             {
                 Report(
                     ConversionRecordKind.Failure,
-                    $"The ordering key {what} is not a column, an aggregate or an expression the query representation carries, and the query slices its rows with TOP or OFFSET, so without the key it would keep other rows; no artifact was generated.",
+                    $"{reason}, and the query slices its rows with TOP or OFFSET, so without the key it would keep other rows; no artifact was generated.",
                     category ?? QueryFeature.Ordering);
                 continue;
             }
 
             Report(
                 ConversionRecordKind.Loss,
-                $"The ordering key {what} is not a column, an aggregate or an expression the query representation carries, and was dropped.",
+                $"{reason}, and was dropped.",
                 category ?? QueryFeature.Ordering);
         }
     }

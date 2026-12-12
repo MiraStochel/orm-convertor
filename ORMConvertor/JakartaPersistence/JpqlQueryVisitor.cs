@@ -835,7 +835,11 @@ public sealed class JpqlQueryVisitor(
     /// <summary>
     /// A constant the way JPQL wants it (decision 024): strings quoted, numbers bare, and
     /// the temporal families in the JDBC escape syntax the specification names for date,
-    /// time and timestamp literals (Jakarta Persistence 3.2 §4.6.1).
+    /// time and timestamp literals (Jakarta Persistence 3.2 §4.6.1). A moment with an offset
+    /// takes the timestamp escape with the offset joined to the time, the one of the three
+    /// spellings Hibernate 7.4.5 compares correctly that the JPQL parser reads back (decision
+    /// 233). A GUID and a duration reach no JPQL builder - neither descriptor writes their
+    /// constant, so the query goes to native SQL -, and the branch keeps the visitor total.
     /// </summary>
     public static string Literal(QueryConstant constant) => constant.Type switch
     {
@@ -843,7 +847,8 @@ public sealed class JpqlQueryVisitor(
         ScalarType.Date => $"{{d '{constant.Text}'}}",
         ScalarType.TimeOfDay => $"{{t '{constant.Text}'}}",
         ScalarType.DateTime => $"{{ts '{constant.Text}'}}",
-        ScalarType.DateTimeOffset or ScalarType.Duration => $"'{constant.Text}'",
+        ScalarType.DateTimeOffset => $"{{ts '{constant.Text.Replace(" +", "+", StringComparison.Ordinal).Replace(" -", "-", StringComparison.Ordinal)}'}}",
+        ScalarType.Duration => $"'{constant.Text}'",
         ScalarType.Bool => constant.Text.ToLowerInvariant(),
         _ => constant.Text,
     };

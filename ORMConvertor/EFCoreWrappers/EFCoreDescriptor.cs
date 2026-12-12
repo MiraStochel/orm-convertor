@@ -116,6 +116,7 @@ public static class EFCoreDescriptor
         // since decision 113 the Add methods of DateTime, EF.Functions.DateDiff…, Math.Round,
         // Math.Sqrt, ToString() and the numeric casts (verified against 10.0.10).
         Functions = QueryFunctionVocabulary.All,
+        Constants = ConstantVocabulary.All,
 
         // What a LINQ chain cannot say - an aggregate over the whole result, a scalar
         // subquery that is not one aggregate - goes out as native SQL (decision 113):
