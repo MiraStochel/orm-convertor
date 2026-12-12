@@ -7561,6 +7561,16 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return ReadMathFunction(rounding, "Round");
         }
 
+        // The lift the LINQ writer puts on a moment C# types as holding a value where the row
+        // may be absent - the left side of ?? over the outer side of a join (decision 232):
+        // (DateTime?)x converts nothing, C# casts into it from a DateTime alone, and SQL has
+        // one type for both, so the cast reads as the value it stands over.
+        if (cast.Type is NullableTypeSyntax { ElementType: var lifted }
+            && WrittenName(lifted) is "DateTime" or "System.DateTime" or "DateOnly" or "System.DateOnly" or "TimeOnly" or "System.TimeOnly")
+        {
+            return ReadLeaf(cast.Expression);
+        }
+
         var target = cast.Type is NullableTypeSyntax nullable ? nullable.ElementType : cast.Type;
         ScalarType? scalar = target is PredefinedTypeSyntax predefined
             ? predefined.Keyword.Text switch

@@ -389,6 +389,19 @@ Hibernate = hibernate/FindCoalesceInAFilter.jpql
 EclipseLink = eclipselink/FindCoalesceInAFilter.jpql
 MyBatis = mybatis/FindCoalesceInAFilterMapper.xml
 
+# A string beside a moment among the values of a COALESCE is the moment SQL Server converts
+# it into (decision 232): T-SQL and HQL write it as a string, which takes the scalar of the
+# value beside it as the string of a comparison takes the scalar of its column; LINQ and
+# JPQL state the moment themselves. The moment is absent on the outer side of a left join,
+# which is where the constant becomes the value.
+[CoalesceOfAMomentWithAString]
+Dapper = dapper/FindCoalesceOfAMomentWithAString.sql
+EFCore = efcore/FindCoalesceOfAMomentWithAString.query.cs
+NHibernate = nhibernate/FindCoalesceOfAMomentWithAString.hql
+Hibernate = hibernate/FindCoalesceOfAMomentWithAString.jpql
+EclipseLink = eclipselink/FindCoalesceOfAMomentWithAString.jpql
+MyBatis = mybatis/FindCoalesceOfAMomentWithAStringMapper.xml
+
 [CaseInAProjection]
 Dapper = dapper/FindCaseInAProjection.sql
 EFCore = efcore/FindCaseInAProjection.query.cs

@@ -383,6 +383,17 @@ shape = entity
 orderingKey = none
 mutations = filter
 
+# Every customer with the orders placed after the start of 2025, or with a constant moment
+# where there is none: one customer has no such order and shows the constant, which a target
+# that wrote the string as text would hand over as text or refuse. Flipped, the filter of the
+# join keeps the earlier orders, and another customer shows the constant.
+[CoalesceOfAMomentWithAString]
+category = CoalesceOfAMomentWithAString
+fields = Name, LastOrderAt
+shape = projection
+orderingKey = none
+mutations = operator
+
 [CaseInAProjection]
 category = CaseInAProjection
 fields = LineNumber, Volume

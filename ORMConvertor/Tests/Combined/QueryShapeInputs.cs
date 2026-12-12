@@ -518,6 +518,16 @@ public static class QueryShapeInputs
             hql: ["coalesce(c.Notes, 'none') = 'none'"],
             jpa: ["coalesce(c.Notes, 'none') = 'none'"]),
 
+        // The string beside the moment is written as a moment by every target (decision 232). The
+        // LINQ mark leaves out the lift of the left side: a source that leaves the column nullable
+        // (MyBatis) gets none.
+        ["CoalesceOfAMomentWithAString"] = Hallmarks(
+            sql: ["COALESCE(o.PlacedAt, '2024-12-24 18:30:00') AS LastOrderAt", "o.PlacedAt > '2025-01-01 00:00:00'"],
+            linq: ["t.o.PlacedAt ?? DateTime.Parse(\"2024-12-24 18:30:00\")", "o.PlacedAt > DateTime.Parse(\"2025-01-01 00:00:00\")"],
+            hql: ["coalesce(o.PlacedAt, '2024-12-24 18:30:00') as LastOrderAt", "o.PlacedAt > '2025-01-01 00:00:00'"],
+            jpa: ["coalesce(o.PlacedAt, {ts '2024-12-24 18:30:00'}) as LastOrderAt", "o.PlacedAt > {ts '2025-01-01 00:00:00'}"],
+            myBatis: ["COALESCE(o.PlacedAt, '2024-12-24 18:30:00') AS LastOrderAt", "o.PlacedAt &gt; '2025-01-01 00:00:00'"]),
+
         ["CaseInAProjection"] = Hallmarks(
             sql: ["CASE WHEN ol.Quantity > 5 THEN 'bulk' ELSE 'single' END AS Volume"],
             linq: ["Volume = (ol.Quantity > 5 ? \"bulk\" : \"single\")"],

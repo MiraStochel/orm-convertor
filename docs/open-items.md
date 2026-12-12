@@ -6,8 +6,9 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [`COALESCE` okamžiku s textem](#coalesce-okamžiku-s-textovým-literálem-se-odmítá) | Nalezené problémy | práce | F11 |
+| [Řetězec okamžiku proti `smalldatetime`](#řetězec-okamžiku-proti-sloupci-smalldatetime-zaokrouhlí-jen-server) | Nalezené problémy | rozhodnutí | F10, F11 |
 | [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
+| [Typovaná konstanta ve zdroji LINQ](#typovanou-konstantu-čte-zdroj-linq-jen-jako-new-datetime) | Nalezené problémy | práce | F7, F10, S6 |
 | [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
 | [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
 | [Důvody katalogu, které neobstály](#důvody-katalogu-podmnožiny-které-měření-vyvrátilo) | Nalezené problémy | práce, rozhodnutí | F11 |
@@ -42,17 +43,35 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
 
+### Jiné řádky bez záznamu
+
+#### Řetězec okamžiku proti sloupci `smalldatetime` zaokrouhlí jen server
+*Rozhodnutí. Podklad: `Combined/MomentAmongValuesTest` (`TheServerRoundsAStringComparedWithASmallDateTimeToTheMinute`); rozh. [024](./decisions/024-typed-query-operand.md), [232](./decisions/232-a-string-among-the-values-of-a-coalesce-or-a-case-beside-moments-is-the-moment-the-server-converts-it-into.md). Požadavky F10, F11.*
+
+Řetězec porovnaný se sloupcem `smalldatetime` převede SQL Server na typ sloupce a zaokrouhlí ho na minutu: `PlacedAt > '2025-03-31 10:20:31'` je pro hodnotu `10:21` nepravda, proti typované konstantě téhož okamžiku pravda (změřeno). Nástroj řetězec typuje jako okamžik s přesností zápisu (rozh. 024) a cíl, který konstantu píše typovaně, ji nezaokrouhlí; Hibernate 7.4.5 píše `cast('…' as datetimeoffset)` (změřeno výpisem SQL kategorie `CoalesceOfAMomentWithAString`), EF Core a EclipseLink změřeny nejsou. Překlad dotazu s vteřinami v řetězci tak nad sloupcem `smalldatetime` může vrátit jiné řádky než zdroj, bez záznamu; přes nástroj celý směr spuštěn nebyl, fixture takový sloupec nemá. Totéž platí pro řetězec mezi hodnotami `COALESCE` a `CASE` vedle takového sloupce (rozh. 232). Model nese skalár `DateTime` pro `datetime2`, `datetime` i `smalldatetime` stejně; je třeba rozhodnout, zda řetězec s vteřinami odmítat tam, kde mapování nebo katalog říká `smalldatetime`, nebo ho zaokrouhlit při typování.
+
 ### Odmítnutí platného zdroje a záznamy
-
-#### `COALESCE` okamžiku s textovým literálem se odmítá
-*Práce. Podklad: [`TOOL-DEFECTS-java.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-java.md), část 2. Požadavek F11.*
-
-`COALESCE(i.PaidAt, '2025-03-31')` nad `DATETIME2` SQL Server přijme a literál převede; nástroj dotaz odmítne záznamem `Failure Expression` „scalars that do not unify into one“. Odmítnutí je hlasité a řádky nemění; je třeba rozhodnout v rámci práce, zda textový literál vedle okamžiku dostane skalár druhého argumentu, jak ho typuje server, a `subset.md` 2.8 tvar jmenovitě neuvádí.
 
 #### Uzávorkovaný pravý operand množinové operace ve zdroji HQL se nepřečte
 *Práce. Podklad: [`TOOL-DEFECTS-java.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-java.md), část 3; buňka [`j2-hibernate-eclipselink`](../.claude-work/llm-traps/task1/j2-hibernate-eclipselink/). Požadavek F7.*
 
 Zdroj HQL `A union (B intersect C)` Hibernate čte (`hibernate/SetOperationChainClaimsTest.aParenthesizedRightOperandGroupsTheRightSide`) a nástroj stejné seskupení do HQL sám píše, parser JPQL ho ale ve zdroji odmítne: „expected 'from', found '('“ (změřeno). Parser má číst tvar, který builder vydává.
+
+#### Typovanou konstantu čte zdroj LINQ jen jako `new DateTime`
+*Práce. Podklad: `LinqParsing/LinqQueryParser` (`ReadMoment`, zdvih v `ReadOperand`), `LinqBuilding/LinqQueryVisitor` (`Literal`); rozh. [024](./decisions/024-typed-query-operand.md), [071](./decisions/071-five-scalars-with-a-counterpart-in-both-ecosystems.md), [232](./decisions/232-a-string-among-the-values-of-a-coalesce-or-a-case-beside-moments-is-the-moment-the-server-converts-it-into.md). Požadavky F7, F10, S6.*
+
+Čtečka LINQ (EF Core i NHibernate) čte z typovaných konstant jedinou: `new DateTime(…)` s celočíselnými literály. Změřeno převodem do Dapperu nad sloupci všech šesti skalárů:
+
+| Zápis konstanty ve zdroji | Kdo ho píše | V podmínce | V projekci |
+|---|---|---|---|
+| `new DateTime(2025, 3, 31)` | uživatel | čte se | čte se |
+| `DateTime.Parse("…")`, `DateOnly.Parse("…")`, `TimeOnly.Parse("…")`, `DateTimeOffset.Parse("…")`, `TimeSpan.Parse("…")`, `Guid.Parse("…")` | zapisovatel LINQ nástroje | `Failure` (`Filtering`), bez artefaktu | `Loss` (`Projection`), sloupec vypadne |
+| `new DateOnly(…)`, `new TimeOnly(…)`, `new DateTimeOffset(…)`, `new TimeSpan(…)`, `new Guid("…")`, `DateOnly.FromDateTime(…)` | uživatel | totéž | totéž |
+
+Nic neprojde mlčky, čtečka ale nevezme zpět tvar, který zapisovatel sám vydává: dotaz přeložený do LINQ s konstantou data, času či GUID se jako zdroj nepřeloží. Čtečka má číst šest tvarů `Parse` s řetězcovým literálem ve tvaru, v jakém je model nese, a konstruktory `DateOnly` a `TimeOnly` stejně jako `DateTime`. Dvě věci vedle toho:
+
+- Zdvih `(T?)sloupec ?? …` se čte pro `DateTime`, `DateOnly` a `TimeOnly`; u `DateTimeOffset`, `TimeSpan` a `Guid` je odmítnut jako přetypování mimo slovník, ačkoli nic nepřevádí.
+- Záznam o tom zdvihu má slepenou větu: „The projected expression the cast '(Guid?)c.Token', which is not one of the conversions the vocabulary of expressions carries is not a column, …“. Záznam podmínky konstrukci nejmenuje vůbec („uses a construct the condition tree cannot carry“).
 
 #### Záznam odmítnutí jmenuje jiný důvod než konstrukci
 *Práce. Podklad: [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), řádek ma3 `FindProductsOfSupplier`; [`COMPARISON-queries-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2B.md), řádek qb2 `FindSampleLines`. Požadavky S6, F11.*

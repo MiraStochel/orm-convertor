@@ -4575,19 +4575,28 @@ public abstract partial class AbstractQueryBuilder
 
     private ComparisonCondition? TypeTemporalLiterals(ComparisonCondition comparison, Dictionary<string, EntityMap> aliases)
     {
-        var left = TypeTemporalLiteral(comparison.Left, comparison.Right, comparison.Operator, aliases);
-        if (left is null)
-        {
-            return null;
-        }
-
         if (comparison.Right is null)
         {
-            return comparison with { Left = left };
+            return TypeTemporalLiteral(comparison.Left, null, comparison.Operator, aliases) is { } tested
+                ? comparison with { Left = tested }
+                : null;
         }
 
-        var right = TypeTemporalLiteral(comparison.Right, comparison.Left, comparison.Operator, aliases);
-        return right is null ? null : comparison with { Left = left, Right = right };
+        // A side that is an expression is typed first: the string on the other side takes the
+        // scalar the expression has once the strings inside it are moments (decision 232).
+        QueryOperand? left, right;
+        if (comparison.Right.IsExpression)
+        {
+            right = TypeTemporalLiteral(comparison.Right, comparison.Left, comparison.Operator, aliases);
+            left = right is null ? null : TypeTemporalLiteral(comparison.Left, right, comparison.Operator, aliases);
+        }
+        else
+        {
+            left = TypeTemporalLiteral(comparison.Left, comparison.Right, comparison.Operator, aliases);
+            right = left is null ? null : TypeTemporalLiteral(comparison.Right, left, comparison.Operator, aliases);
+        }
+
+        return left is null || right is null ? null : comparison with { Left = left, Right = right };
     }
 
     /// <summary>
@@ -4710,9 +4719,98 @@ public abstract partial class AbstractQueryBuilder
             }
         }
 
+        // A string among the values of a COALESCE or a CASE whose other values are moments
+        // is the moment the server converts it into (decision 232).
+        if (expression.Function == QueryFunction.Coalesce || expression.IsCase)
+        {
+            expression = TypeMomentsAmongValues(expression, aliases);
+            if (expression is null)
+            {
+                return null;
+            }
+        }
+
         return ReferenceEquals(expression, operand.Expression)
             ? operand
             : QueryOperand.Computed(expression, operand.Function, operand.Distinct);
+    }
+
+    /// <summary>
+    /// A COALESCE or a CASE with every string literal among its values typed as the moment
+    /// the other values are (decision 232). SQL Server gives the value of either the type of
+    /// highest precedence among its arguments, and a date, a time of day and a date with a
+    /// time of day all precede a string, so <c>COALESCE(i.PaidAt, '2025-03-31')</c> converts
+    /// the string wherever it stands among the arguments
+    /// (<c>Combined/MomentAmongValuesTest</c> holds the server to it). The readers of T-SQL
+    /// and HQL carry the literal as a string, as they do beside a comparison (decision 024),
+    /// and the gate of decision 107 would refuse the two scalars as ones that do not unify.
+    /// Typed are the literals of an expression whose other values that have a scalar all have
+    /// one, and that one a DateTime, a Date or a TimeOfDay; anything else - no typed value
+    /// beside the string, a value of another scalar, two temporal scalars - is left to the
+    /// gate. The expression is typed after its leaves, so a value that is itself a COALESCE or
+    /// a CASE already answers with the moment its own literals became. Null when a string
+    /// there does not read as that scalar or carries a fraction of a second, having reported it.
+    /// </summary>
+    private QueryExpression? TypeMomentsAmongValues(QueryExpression expression, Dictionary<string, EntityMap> aliases)
+    {
+        static bool IsStringLiteral(QueryOperand value)
+            => value is { Constant.Type: ScalarType.String, IsAggregate: false };
+
+        var values = expression.Leaves().ToList();
+        if (!values.Any(IsStringLiteral))
+        {
+            return expression;
+        }
+
+        var beside = values
+            .Where(value => !IsStringLiteral(value))
+            .Select(value => ScalarOf(value, aliases))
+            .Where(s => s is not null)
+            .Distinct()
+            .ToList();
+
+        if (beside is not [(ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay) and { } scalar])
+        {
+            return expression;
+        }
+
+        var typed = new Queue<QueryOperand>(values.Count);
+        foreach (var value in values)
+        {
+            if (!IsStringLiteral(value))
+            {
+                typed.Enqueue(value);
+                continue;
+            }
+
+            if (Spell(value.Constant!.Text, scalar) is not { } spelled)
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The string '{value.Constant.Text}' stands among the values of '{expression}', the others of which are {scalar}, and does not read as {Expected(scalar)} in the ISO 8601 form; no artifact was generated.",
+                    QueryFeature.Expression);
+                return null;
+            }
+
+            // The value has the type of the moments beside the string, their scale included,
+            // and the server rounds the converted string to it ('…30.1239' beside a
+            // datetime2(3) is …30.124, beside a datetime2(0) the next second); a target that
+            // writes a typed constant keeps the fraction (Hibernate 7.4.5 casts it into a
+            // datetimeoffset). The scale is nothing the model carries, so a fraction of a
+            // second is refused where it would have to be rounded by it.
+            if (spelled.Contains('.', StringComparison.Ordinal))
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The string '{value.Constant.Text}' stands among the values of '{expression}', the others of which are {scalar}, and carries a fraction of a second, which SQL Server rounds to the scale of those values and a target that writes a typed constant does not; no artifact was generated. Write the moment to the second.",
+                    QueryFeature.Expression);
+                return null;
+            }
+
+            typed.Enqueue(QueryOperand.Value(QueryConstant.Of(spelled, scalar)));
+        }
+
+        return expression.Rebuilt(_ => typed.Dequeue(), condition => condition);
     }
 
     /// <summary>
@@ -4741,6 +4839,12 @@ public abstract partial class AbstractQueryBuilder
         {
             scalar = ScalarOfColumn(aliases, other.Table, other.Property!);
         }
+        else if (other.IsExpression)
+        {
+            // A value computed from moments - DATEADD, a COALESCE or a CASE over them - is
+            // compared as the column is (decision 232).
+            scalar = ScalarOf(other, aliases);
+        }
         else
         {
             return null;
@@ -4761,31 +4865,33 @@ public abstract partial class AbstractQueryBuilder
     /// </summary>
     private QueryConstant? Retype(QueryConstant constant, ScalarType scalar, QueryOperand other)
     {
-        var spelled = scalar switch
+        if (Spell(constant.Text, scalar) is not { } spelled)
         {
-            ScalarType.DateTime => SpellMoment(constant.Text),
-            ScalarType.Date => SpellDate(constant.Text),
-            _ => SpellTimeOfDay(constant.Text),
-        };
-
-        if (spelled is null)
-        {
-            var expected = scalar switch
-            {
-                ScalarType.DateTime => "a date or a date with a time of day",
-                ScalarType.Date => "a date",
-                _ => "a time of day",
-            };
-
             Report(
                 ConversionRecordKind.Failure,
-                $"The string '{constant.Text}' is compared with {(other.IsSubQuery ? "the value a subquery projects" : $"the column {other}")}, which is {scalar}, and does not read as {expected} in the ISO 8601 form; no artifact was generated.",
+                $"The string '{constant.Text}' is compared with {(other.IsSubQuery ? "the value a subquery projects" : other.IsExpression ? $"the value '{other}'" : $"the column {other}")}, which is {scalar}, and does not read as {Expected(scalar)} in the ISO 8601 form; no artifact was generated.",
                 QueryFeature.Filtering);
             return null;
         }
 
         return QueryConstant.Of(spelled, scalar);
     }
+
+    /// <summary>The text in the spelling the model carries for a DateTime, a Date or a TimeOfDay, or null where it does not read as one.</summary>
+    private static string? Spell(string text, ScalarType scalar) => scalar switch
+    {
+        ScalarType.DateTime => SpellMoment(text),
+        ScalarType.Date => SpellDate(text),
+        _ => SpellTimeOfDay(text),
+    };
+
+    /// <summary>What a string has to read as to be a constant of the scalar, in the words of a record.</summary>
+    private static string Expected(ScalarType scalar) => scalar switch
+    {
+        ScalarType.DateTime => "a date or a date with a time of day",
+        ScalarType.Date => "a date",
+        _ => "a time of day",
+    };
 
     private static readonly string[] MomentForms =
     [

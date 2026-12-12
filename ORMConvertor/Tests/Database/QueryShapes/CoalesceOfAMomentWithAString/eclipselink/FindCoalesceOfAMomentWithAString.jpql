@@ -1,0 +1,3 @@
+select c.Name as Name, coalesce(o.PlacedAt, {ts '2024-12-24 18:30:00'}) as LastOrderAt
+from ShopCustomer c
+left join ShopOrder o on o.CustomerId = c.CustomerId and o.PlacedAt > {ts '2025-01-01 00:00:00'}

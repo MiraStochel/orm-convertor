@@ -236,6 +236,7 @@ Jedno rozhodnutí = jeden soubor. Číslování je chronologické a stabilní, �
 | 229 | [Dotaz, který vybírá jedinou celou entitu nad zdrojem řádků, jenž její řádek může opakovat, píše cíl Hibernate celý nativním SQL; jeho HQL by vrátilo méně řádků](229-a-result-of-one-entity-over-a-row-source-that-may-repeat-it-is-written-for-hibernate-in-native-sql.md) | platí | F7, F10, F11, F13, S1 |
 | 230 | [Člen, který opustil model, si entita pamatuje, a entita čtená přes hierarchii nebo `<subselect>` nese zdroj svých řádků; dotaz, který takový člen jmenuje nebo takovou entitu čte, se odmítá, a vlastnost nad vzorcem odchází z modelu jako člen vyňaté konstrukce](230-an-entity-remembers-the-members-that-left-the-model-and-states-a-row-source-other-than-its-table-and-a-query-over-either-is-refused.md) | platí | F11, F13, S1 |
 | 231 | [Vlastnost typu výčet vychází skalárem, který její sloupec drží, a stejně typ mimo převod nad celočíselným či textovým sloupcem; výčet se nenese, ani jeho deklarace v témže jazyce](231-a-property-typed-by-an-enumeration-is-written-as-the-scalar-its-column-holds-the-enumeration-is-not-carried.md) | platí | F11, F10, F13, S1 |
+| 232 | [Textový literál mezi hodnotami `COALESCE` a `CASE`, jejichž ostatní hodnoty jsou okamžik, je okamžik, na který ho server převede; řetězec porovnaný s výrazem-okamžikem také](232-a-string-among-the-values-of-a-coalesce-or-a-case-beside-moments-is-the-moment-the-server-converts-it-into.md) | platí | F11, F7–F10, S2 |
 
 ## Formát
 

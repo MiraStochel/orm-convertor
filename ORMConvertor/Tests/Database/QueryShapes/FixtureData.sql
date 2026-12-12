@@ -59,6 +59,9 @@
 --   IN (1, 2, 3)    five lines; IN (1, 2, 5) another five;
 --   collection      products 2 and 4 have four lines between them;
 --   moment          three orders are placed after 2025-01-01 and three before it;
+--   moment or text  the three later orders belong to three customers and Carol has none, so
+--                   the constant beside the moment is her value; of the three earlier ones
+--                   Bob has none;
 --   LIKE 'W%'       three product names start with W; LIKE 'W!_%' ESCAPE '!' matches only
 --                   W_Bolt, and would match Whistle too if the escape were lost;
 --   pagination      ORDER BY LineNumber OFFSET 2 FETCH NEXT 3 is a proper slice of ten, and
