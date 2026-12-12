@@ -944,6 +944,13 @@ public abstract partial class AbstractQueryBuilder
             return [];
         }
 
+        // A member that left the model with its construct has no column to be read from
+        // (decision 230): once every column has its row, before anything types it.
+        if (!GateExcludedMembers(body))
+        {
+            return [];
+        }
+
         // What the program receives of a fixed-width column is what the source's program
         // received (decision 169): once every column has its row and before the expressions
         // are typed, so that the rewritten projections are typed and gated like any other.
@@ -1011,21 +1018,41 @@ public abstract partial class AbstractQueryBuilder
     /// representation does not carry (<see cref="EntityMap.RowFilter"/>, decision 222) returns,
     /// without it, rows the source leaves out, so it is refused naming the entity and the
     /// filter - wherever the entity stands in the query, a subquery and an intermediate result
-    /// included - unless the query ignores the filters itself.
+    /// included - unless the query ignores the filters itself. An entity whose rows the source
+    /// reads from elsewhere than the table of its map (<see cref="EntityMap.RowSource"/>,
+    /// decision 230) - a subclass of a mapped hierarchy, an entity over a query - is refused
+    /// the same way and first, whatever the query ignores: that is no filter to switch off.
     /// </summary>
     private bool GateRowFilters()
     {
+        var read = QueryTables.Of([.. definitions, .. instructions])
+            .Select(EntityFor)
+            .OfType<EntityMap>()
+            .Distinct()
+            .ToList();
+
+        // Rows the source reads from elsewhere than the table the entity would be translated
+        // over (decision 230): no query lifts that, so it is asked before the filters are.
+        var elsewhere = read.Where(map => map.RowSource is not null).ToList();
+        foreach (var map in elsewhere)
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"The query reads the entity '{map.Entity.Name}', whose rows the source reads through {map.RowSource}, which the query representation does not carry; the table the entity would be read from as a flat class holds other rows, or does not exist; no artifact was generated.",
+                QueryFeature.Filtering);
+        }
+
+        if (elsewhere.Count > 0)
+        {
+            return false;
+        }
+
         if (IgnoresRowFilters)
         {
             return true;
         }
 
-        var filtered = QueryTables.Of([.. definitions, .. instructions])
-            .Select(EntityFor)
-            .OfType<EntityMap>()
-            .Where(map => map.RowFilter is not null)
-            .Distinct()
-            .ToList();
+        var filtered = read.Where(map => map.RowFilter is not null).ToList();
 
         foreach (var map in filtered)
         {

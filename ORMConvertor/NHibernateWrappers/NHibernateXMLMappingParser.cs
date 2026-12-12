@@ -125,8 +125,15 @@ public class NHibernateXMLMappingParser(
             }
 
             // <subclass> and its joined and union forms can sit here with an extends
-            // attribute, next to imports; none of them is read (decision 030).
+            // attribute, next to imports; none of them is read (decision 030). What a subclass
+            // form says of the rows of its class and of its base goes to the queries
+            // (decision 230).
             ReportUnreadElement(element, entity: null);
+
+            if (IsSubclassForm(element) && element.Attribute("extends")?.Value is { Length: > 0 } extended)
+            {
+                StateSubclass(element, extended);
+            }
         }
 
         foreach (var classElement in mapping.Elements().Where(e => e.Name.LocalName == "class"))
@@ -231,6 +238,7 @@ public class NHibernateXMLMappingParser(
 
         ReportUnmodelledAttributes(classElement, UnmodelledClassAttributes, propertyName: null);
         RecordClassRowFilters(classElement);
+        RecordClassRowSources(classElement);
 
         ParsePrimaryKey(classElement);
         ParseVersion(classElement);
@@ -332,6 +340,20 @@ public class NHibernateXMLMappingParser(
                 continue;
             }
 
+            if (element.Name.LocalName == "natural-id")
+            {
+                // Its properties are columns of the flat class and are read as such, with the
+                // uniqueness the natural key implies (decision 177); what is lost is that they
+                // are the natural key.
+                var unreadMembers = element.Elements().Where(e => e.Name.LocalName != "property").Select(Opening).ToList();
+                ReportUnreadElement(
+                    element,
+                    entityBuilder.EntityMap.Entity.Name,
+                    $"{Opening(element)} is read for the columns of the properties under it and as a unique constraint over them; that they are the natural key of the entity - immutable unless it says otherwise, a key of the second-level cache - has no place in the intermediate representation and is dropped (decision 030)"
+                    + (unreadMembers.Count == 0 ? "." : $", and so is {string.Join(", ", unreadMembers)} under it, which the parser reads only as a child of <class>."));
+                continue;
+            }
+
             ReportUnreadElement(element, entityBuilder.EntityMap.Entity.Name);
 
             if (element.Name.LocalName == "join")
@@ -366,6 +388,57 @@ public class NHibernateXMLMappingParser(
         if (classElement.Elements().FirstOrDefault(e => e.Name.LocalName == "filter") is { } filter)
         {
             entityBuilder.SetRowFilter($"{Opening(filter)} of its <class>, which applies whenever a session enables it");
+        }
+    }
+
+    /// <summary>
+    /// What the mapping reads the rows of a class from where that is not its table
+    /// (decision 230): a SQL query in place of the table - the subselect attribute or
+    /// element -, and the place of a subclass in a hierarchy, by any of the three forms,
+    /// nested here or standing beside the class with extends. None is carried, each keeps
+    /// its loss where it stands, and the fact on the map is what the query builder refuses a
+    /// query over the entity by: read as a flat class, a subclass is a table of its own name
+    /// and a subselect a table that need not exist.
+    /// </summary>
+    private void RecordClassRowSources(XElement classElement)
+    {
+        if (classElement.Attribute("subselect") is not null || classElement.Elements().Any(e => e.Name.LocalName == "subselect"))
+        {
+            entityBuilder.SetRowSource("the subselect of its <class>, a SQL query in place of a table");
+        }
+
+        foreach (var subclass in classElement.Elements().Where(IsSubclassForm))
+        {
+            StateSubclass(subclass, entityBuilder.EntityMap.Entity.Name);
+        }
+    }
+
+    private static bool IsSubclassForm(XElement element)
+        => element.Name.LocalName is "subclass" or "joined-subclass" or "union-subclass";
+
+    /// <summary>
+    /// States the row source of the class a subclass form names, of the classes nested under
+    /// it, and - for a union - of the base class, whose query unites the tables of its
+    /// subclasses with its own. The classes are declared by other units, so the statements
+    /// wait for the entity set (<see cref="AbstractEntityBuilder.StateRowSourceOf"/>).
+    /// </summary>
+    private void StateSubclass(XElement subclass, string baseName)
+    {
+        if (subclass.Attribute("name")?.Value is not { Length: > 0 } name)
+        {
+            return;
+        }
+
+        entityBuilder.StateRowSourceOf(name, $"{Opening(subclass)} in the hierarchy of '{baseName}'");
+
+        if (subclass.Name.LocalName == "union-subclass")
+        {
+            entityBuilder.StateRowSourceOf(baseName, $"the tables of its subclasses, which {Opening(subclass)} unites with its own");
+        }
+
+        foreach (var nested in subclass.Elements().Where(IsSubclassForm))
+        {
+            StateSubclass(nested, name);
         }
     }
 
@@ -862,11 +935,35 @@ public class NHibernateXMLMappingParser(
         var elements = new Dictionary<string, XElement>(StringComparer.Ordinal);
         var relationColumns = RelationColumns(classElement);
 
-        foreach (var prop in classElement.Elements().Where(e => e.Name.LocalName == "property"))
+        // The properties under <natural-id> are columns of the flat class like any other
+        // (decision 177).
+        var naturalIds = classElement.Elements().Where(e => e.Name.LocalName == "natural-id").ToList();
+
+        foreach (var prop in classElement.Elements().Concat(naturalIds.SelectMany(n => n.Elements())).Where(e => e.Name.LocalName == "property"))
         {
             var propertyName = prop.Attribute("name")?.Value;
             if (string.IsNullOrEmpty(propertyName))
             {
+                continue;
+            }
+
+            // A formula is a SQL expression in place of a column: the property has no column
+            // the model could name, so it leaves the model like a member of an excluded
+            // construct, and a query that names it is refused (decisions 177 and 230).
+            // An attribute written without a value states nothing.
+            var formula = prop.Attribute("formula")?.Value is { } stated && !string.IsNullOrWhiteSpace(stated)
+                ? $"formula=\"{stated}\" of its <property>"
+                : prop.Elements().FirstOrDefault(e => e.Name.LocalName == "formula") is { } element
+                    ? $"<formula>{element.Value.Trim()}</formula> of its <property>"
+                    : null;
+
+            if (formula is not null)
+            {
+                using (Scope(prop))
+                {
+                    entityBuilder.ExcludeProperty(propertyName, $"{formula}, a SQL expression in place of a column");
+                }
+
                 continue;
             }
 
@@ -922,6 +1019,21 @@ public class NHibernateXMLMappingParser(
         {
             using var scope = Scope(elements[propertyName]);
             entityBuilder.AddUniqueConstraint(null, [propertyName]);
+        }
+
+        // The natural key is unique: over the properties under it, where it holds nothing else.
+        foreach (var naturalId in naturalIds)
+        {
+            var members = naturalId.Elements()
+                .Where(e => e.Name.LocalName == "property" && e.Attribute("name")?.Value is { Length: > 0 } member && elements.ContainsKey(member) && !singles.Contains(member))
+                .Select(e => e.Attribute("name")!.Value)
+                .ToList();
+
+            if (members.Count > 0 && members.Count == naturalId.Elements().Count())
+            {
+                using var scope = Scope(naturalId);
+                entityBuilder.AddUniqueConstraint(null, [.. members]);
+            }
         }
     }
 
@@ -1054,6 +1166,21 @@ public class NHibernateXMLMappingParser(
 
         if (string.IsNullOrWhiteSpace(typeAttr))
         {
+            if (sqlType is not null)
+            {
+                entityBuilder.SetPropertyDatabaseType(propertyName, null, sourceSqlType: sqlType);
+            }
+
+            return;
+        }
+
+        // EnumStringType stores an enumeration by the name of its value (decision 231): a
+        // fact about the property's language type, not a database type with a spelling to
+        // keep - the type's own name on the escape path named no type of any database.
+        if (typeAttr.Contains("EnumStringType", StringComparison.Ordinal))
+        {
+            entityBuilder.MarkEnumeration(propertyName, storedAsText: true, $"type=\"{typeAttr.Trim()}\"");
+
             if (sqlType is not null)
             {
                 entityBuilder.SetPropertyDatabaseType(propertyName, null, sourceSqlType: sqlType);
@@ -1497,16 +1624,12 @@ public class NHibernateXMLMappingParser(
     /// The same for a &lt;property&gt;, whose read attributes are name, column, type and the
     /// facets <see cref="ReadFacetsInto"/> and <see cref="ParseProperties"/> take.
     ///
-    /// formula is the one that changes what the artifact means: a property read from a SQL
-    /// expression has no column at all, while the model requires one, so the output does
-    /// not merely lose the expression - it invents a column in its place. The framework
-    /// comparison (docs/analysis/orm-frameworks-comparison.md) names it as an expressive
-    /// capability of NHibernate, which is exactly the kind of fact F11 asks to be told
-    /// about rather than left to be discovered in the output.
+    /// formula is not among them: a property read from a SQL expression has no column at
+    /// all, so it leaves the model with its loss in <see cref="ParseProperties"/>
+    /// (decisions 177 and 230) and never gets here.
     /// </summary>
     private static readonly (string Name, string Consequence)[] UnmodelledPropertyAttributes =
     [
-        ("formula", "reads the property from a SQL expression instead of a column, so it has no column of its own; the model requires one and the output names it after the property"),
         ("access", "chooses how the framework reaches the member, and without it the target goes through the property"),
         ("insert", "says whether the column takes part in the generated INSERT, and without it the target writes it"),
         ("update", "says whether the column takes part in the generated UPDATE, and without it the target writes it"),
@@ -1583,10 +1706,9 @@ public class NHibernateXMLMappingParser(
         UnreadMeta,
     ];
 
-    /// <summary>The children of &lt;property&gt;; formula is the attribute's fact in element form.</summary>
+    /// <summary>The children of &lt;property&gt;; a formula child takes the property out of the model before these are asked.</summary>
     private static readonly (string Name, string Consequence)[] UnreadPropertyChildren =
     [
-        ("formula", "reads the property from a SQL expression instead of a column, so it has no column of its own; the model requires one and the output names it after the property"),
         ("type", "states the NHibernate type of the member - a custom one, with its parameters - which the parser reads only from the type attribute, so the output types the column by the member's type"),
         UnreadMeta,
     ];

@@ -22,11 +22,28 @@ public abstract partial class AbstractQueryBuilder
     private bool GateConvertedValues(IReadOnlyList<QueryInstruction> body)
     {
         var read = new List<(EntityMap Map, PropertyMap Property)>();
-        ReadConvertedValues(body, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), top: true, read);
+
+        void Whole(EntityMap map)
+        {
+            foreach (var property in map.PropertyMaps.Where(p => p.ValueConversion is not null))
+            {
+                read.Add((map, property));
+            }
+        }
+
+        void Column(EntityMap map, string column)
+        {
+            if (ColumnMember.ScalarOf(map, column) is { ValueConversion: not null } property)
+            {
+                read.Add((map, property));
+            }
+        }
+
+        ReadColumns(body, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), top: true, Column, Whole);
 
         foreach (var definition in gatedDefinitions)
         {
-            ReadConvertedValues(Unwrap(definition.Body.Instructions), new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), top: false, read);
+            ReadColumns(Unwrap(definition.Body.Instructions), new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), top: false, Column, Whole);
         }
 
         foreach (var (map, property) in read.Distinct())
@@ -42,21 +59,63 @@ public abstract partial class AbstractQueryBuilder
         return read.Count == 0;
     }
 
-    private void ReadConvertedValues(
+    /// <summary>
+    /// A member of an entity that left the model with the construct that maps it
+    /// (<see cref="EntityMap.ExcludedMembers"/>, decisions 177 and 230) - a formula, a column
+    /// of a secondary table, a component, a member inherited from a class the source maps as
+    /// no entity: the entity has no property and no column of the name, and a query that
+    /// names it would go out naming a column no table has, for the compiler, the framework or
+    /// the server to refuse. It is refused here, naming the member and the construct, wherever
+    /// the name stands. A query that hands the whole entity over is not: it returns the rows
+    /// of the source as an entity poorer by the member, which the loss at the mapping says.
+    /// </summary>
+    private bool GateExcludedMembers(IReadOnlyList<QueryInstruction> body)
+    {
+        var named = new List<(EntityMap Map, string Member)>();
+
+        void Column(EntityMap map, string column)
+        {
+            if (map.ExcludedMembers.ContainsKey(column) && ColumnMember.TypedBy(map, column) is null)
+            {
+                named.Add((map, map.ExcludedMembers.Keys.First(key => string.Equals(key, column, StringComparison.OrdinalIgnoreCase))));
+            }
+        }
+
+        ReadColumns(body, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), top: true, Column, _ => { });
+
+        foreach (var definition in gatedDefinitions)
+        {
+            ReadColumns(Unwrap(definition.Body.Instructions), new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), top: false, Column, _ => { });
+        }
+
+        foreach (var (map, member) in named.Distinct())
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"The query names '{map.Entity.Name}.{member}', a member the entity does not carry in the model: it is mapped by {map.ExcludedMembers[member]}. The entity has no column of that name, and a query emitted over it would name a column no table has; no artifact was generated.",
+                QueryFeature.Expression,
+                map.Entity.Name,
+                member);
+        }
+
+        return named.Count == 0;
+    }
+
+    /// <summary>
+    /// Walks every place of a query that reads a column of an entity - a condition, a key, a
+    /// projection, a subquery, the bodies a set operation joins - and tells
+    /// <paramref name="column"/> the entity and the name, and <paramref name="whole"/> the
+    /// entity the query hands over whole at the top: the projection of the row, or a body
+    /// without a projection (rule Q3).
+    /// </summary>
+    private void ReadColumns(
         IReadOnlyList<QueryInstruction> body,
         Dictionary<string, EntityMap> enclosing,
         bool top,
-        List<(EntityMap, PropertyMap)> read)
+        Action<EntityMap, string> column,
+        Action<EntityMap> whole)
     {
         var aliases = ScopeAliases(body, enclosing, EntityFor);
-
-        void Whole(EntityMap map)
-        {
-            foreach (var property in map.PropertyMaps.Where(p => p.ValueConversion is not null))
-            {
-                read.Add((map, property));
-            }
-        }
 
         void Operand(QueryOperand? operand)
         {
@@ -71,18 +130,18 @@ public abstract partial class AbstractQueryBuilder
                 {
                     if (top && !operand.IsAggregate)
                     {
-                        Whole(map);
+                        whole(map);
                     }
                 }
-                else if (ColumnMember.ScalarOf(map, operand.Property!) is { ValueConversion: not null } property)
+                else
                 {
-                    read.Add((map, property));
+                    column(map, operand.Property!);
                 }
             }
 
             if (operand.SubQuery is { } nested)
             {
-                ReadConvertedValues(Unwrap(nested.Instructions), aliases, top: false, read);
+                ReadColumns(Unwrap(nested.Instructions), aliases, top: false, column, whole);
             }
 
             if (operand.Expression is { } expression)
@@ -148,11 +207,11 @@ public abstract partial class AbstractQueryBuilder
                     Condition(join.OnCondition);
                     break;
                 case SubQueryInstruction nested:
-                    ReadConvertedValues(Unwrap(nested.Instructions), aliases, top, read);
+                    ReadColumns(Unwrap(nested.Instructions), aliases, top, column, whole);
                     break;
                 case SetOperationInstruction operation:
-                    ReadConvertedValues(Unwrap(operation.Left.Instructions), aliases, top, read);
-                    ReadConvertedValues(Unwrap(operation.Right.Instructions), aliases, top, read);
+                    ReadColumns(Unwrap(operation.Left.Instructions), aliases, top, column, whole);
+                    ReadColumns(Unwrap(operation.Right.Instructions), aliases, top, column, whole);
                     break;
             }
         }
@@ -164,7 +223,7 @@ public abstract partial class AbstractQueryBuilder
             && body.OfType<FromInstruction>().FirstOrDefault() is { } source
             && aliases.TryGetValue(source.Alias ?? source.Table, out var root))
         {
-            Whole(root);
+            whole(root);
         }
     }
 }

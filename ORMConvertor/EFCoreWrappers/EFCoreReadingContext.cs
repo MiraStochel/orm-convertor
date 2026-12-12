@@ -77,6 +77,20 @@ public sealed class EFCoreReadingContext
         return dbSets[entity];
     }
 
+    private readonly HashSet<string> modelEntities = new(StringComparer.Ordinal);
+
+    /// <summary>Records that a context of the conversion makes the class an entity type of its model - by a DbSet or by Entity&lt;T&gt;().</summary>
+    public void AddModelEntity(string entity) => modelEntities.Add(entity);
+
+    /// <summary>
+    /// Whether a context of the conversion names its entity types and leaves this class out:
+    /// a base class no set and no configuration names is not an entity type of the model, and
+    /// EF Core maps its members into the entities deriving from it instead of a hierarchy
+    /// (decision 230). False where no context was read - then nothing says which classes the
+    /// model holds, and every class of the conversion is taken for one.
+    /// </summary>
+    public bool LeavesOut(string entity) => modelEntities.Count > 0 && !modelEntities.Contains(entity);
+
     /// <summary>The name of the DbSet property that exposes the entity, or null.</summary>
     public string? DbSetOf(string entity) => dbSets.GetValueOrDefault(entity);
 

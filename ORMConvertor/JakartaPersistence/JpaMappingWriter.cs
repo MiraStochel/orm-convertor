@@ -138,8 +138,15 @@ public sealed class JpaMappingWriter(
             entityBuilder.SetRowFilter($"the annotation {filtering.EntityRowFilter} of its attribute '{filtering.Name}'");
         }
 
+        if (facts.RowSource is { } rowSource)
+        {
+            entityBuilder.SetRowSource(rowSource);
+        }
+
         if (facts.IsMappedSuperclass)
         {
+            entityBuilder.MarkUnmappedBaseClass();
+
             // The companion of the record a stated base type gets (decision 048): that one
             // says the hierarchy is gone, this one says what the hierarchy was carrying.
             // A mapped superclass is not an entity, and the attributes it declares belong
@@ -240,6 +247,23 @@ public sealed class JpaMappingWriter(
         if (attribute.ValueConversion is { } conversion)
         {
             entityBuilder.SetValueConversion(attribute.Name, $"the converter {conversion}");
+        }
+
+        if (attribute.Enumerated)
+        {
+            var enumerated = attribute.EnumeratedAsText ? "@Enumerated(EnumType.STRING)" : "@Enumerated";
+
+            // Over an attribute whose type the vocabulary knows - a String, an Integer - the
+            // annotation has no enumeration to speak of, and is dropped with its loss.
+            if (attribute.TypeText is { } typeText && JavaTypeConvertor.FromString(typeText).Category != LangTypeCategory.Unknown)
+            {
+                Report(ConversionRecordKind.Loss, attribute.Name, null,
+                    $"The annotation {enumerated} reads the attribute as an enumeration, and its type {typeText} is none; the annotation has nothing to apply to and was dropped.");
+            }
+            else
+            {
+                entityBuilder.MarkEnumeration(attribute.Name, attribute.EnumeratedAsText, enumerated);
+            }
         }
 
         if (attribute.Nationalized is { } unicode)

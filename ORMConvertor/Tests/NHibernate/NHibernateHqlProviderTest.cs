@@ -383,6 +383,40 @@ public class NHibernateHqlProviderTest
     }
 
     /// <summary>
+    /// A Boolean property compared with a whole number - the form T-SQL gives the test of a BIT
+    /// column, which the HQL visitor writes as the source wrote it: the provider reads it and
+    /// compares the column with the number, where Hibernate refuses a Boolean beside an Integer
+    /// (BooleanComparedWithANumberClaimsTest of the Java suite). The truth value is read too.
+    /// </summary>
+    [Fact]
+    public void ABooleanComparedWithANumberIsRead()
+    {
+        const string entities = """
+            namespace HqlBit;
+
+            public class Flagged
+            {
+                public virtual int Id { get; set; }
+                public virtual bool IsActive { get; set; }
+            }
+            """;
+        const string mapping = """
+            <?xml version="1.0" encoding="utf-8" ?>
+            <hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" namespace="HqlBit">
+              <class name="Flagged" table="Flags">
+                <id name="Id" type="Int32"><generator class="assigned" /></id>
+                <property name="IsActive" type="Boolean" />
+              </class>
+            </hibernate-mapping>
+            """;
+        var compiled = GeneratedEntityCompiler.CompileOrFail("NHibernateHqlBit", [entities], GeneratedEntityCompiler.NHibernateConsumerReferences);
+
+        Assert.Contains("where flagged0_.IsActive=1", NHibernateQueryAcceptance.Sql(compiled, [mapping], "select f.Id from Flagged f where f.IsActive = 1"));
+        Assert.Contains("where flagged0_.IsActive=0", NHibernateQueryAcceptance.Sql(compiled, [mapping], "select f.Id from Flagged f where f.IsActive = 0"));
+        Assert.Contains("where flagged0_.IsActive=1", NHibernateQueryAcceptance.Sql(compiled, [mapping], "select f.Id from Flagged f where f.IsActive = true"));
+    }
+
+    /// <summary>
     /// AnsiString and String hand a text value over as the reader returns it (decision 224): a
     /// value SQL Server pads to the width of a CHAR column stays padded, whatever variable text
     /// type the mapping binds the column as - only EclipseLink of the six trims it (decision 169).

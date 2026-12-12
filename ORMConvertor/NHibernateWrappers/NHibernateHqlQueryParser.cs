@@ -492,6 +492,8 @@ public class NHibernateHqlQueryParser(
             }
             while (TryConsumeSymbol(","));
 
+            ReadProjectedAssociations(projections);
+
             if (!AtKeyword("from"))
             {
                 throw Error("expected 'from' after the select clause");
@@ -526,7 +528,7 @@ public class NHibernateHqlQueryParser(
                     throw Error("expected a grouping key");
                 }
 
-                if (key is { IsColumn: true, IsAggregate: false } && key.Property != "*")
+                if (key is { IsColumn: true, IsAggregate: false } && key.Property != "*" && !IsEntity(key))
                 {
                     queryBuilder.GroupBy(key.Table ?? sourceAlias, key.Property!);
                 }
@@ -540,6 +542,11 @@ public class NHibernateHqlQueryParser(
                 else
                 {
                     // Grouping decides which rows come back (decision 070).
+                    if (key is not null && key.Property != "*" && IsEntity(key))
+                    {
+                        unread ??= ($"the association '{key.Table}.{key.Property}' as a grouping key, a whole entity, which the query representation groups by only through the columns a query names", QueryFeature.Grouping);
+                    }
+
                     var (what, category) = unread ?? ("a grouping key that is neither a property reference nor an expression", QueryFeature.Grouping);
                     unread = null;
                     Report(
@@ -589,7 +596,13 @@ public class NHibernateHqlQueryParser(
                     TryConsumeKeyword("asc");
                 }
 
-                if (key is null || key.IsConstant || key.IsParameter)
+                var association = key is not null && key.Property != "*" && IsEntity(key);
+                if (association)
+                {
+                    unread ??= ($"the association '{key!.Table}.{key.Property}', a whole entity rather than a value", QueryFeature.Ordering);
+                }
+
+                if (key is null || key.IsConstant || key.IsParameter || association)
                 {
                     var (what, category) = unread ?? ("a construct that is not a property reference", null);
                     unread = null;
@@ -665,6 +678,40 @@ public class NHibernateHqlQueryParser(
         }
 
         return new Projection(operand, alias);
+    }
+
+    /// <summary>
+    /// A path that ends in a single-valued association in the select list -
+    /// <c>select c.Parent from Child c</c> - is the associated entity, not a value: the whole
+    /// row of an implicit inner join along the association, made the way a path through one
+    /// is (decision 144), one row for each row that has the associated entity (measured in
+    /// <c>NHibernateRowsProviderTest</c>). Read as a column it went out under the name of the
+    /// navigation, a column no table has. Where the join cannot be derived - a collection, an
+    /// entity outside the conversion, no foreign key columns - the query is refused naming
+    /// the path.
+    /// </summary>
+    private void ReadProjectedAssociations(List<Projection> projections)
+    {
+        for (var index = projections.Count - 1; index >= 0; index--)
+        {
+            var operand = projections[index].Operand;
+            if (operand is not { IsColumn: true, IsAggregate: false, Table: { } holder } || operand.Property == "*" || !IsEntity(operand))
+            {
+                continue;
+            }
+
+            var path = $"{holder}.{operand.Property}";
+            if (ImplicitJoin(holder, operand.Property!, path) is not { } joined)
+            {
+                var (what, _) = unread ?? ($"'{path}'", null);
+                unread = null;
+                Report(ConversionRecordKind.Failure, PathNotDropped("A projected path", what), QueryFeature.Join);
+                projections.RemoveAt(index);
+                continue;
+            }
+
+            projections[index] = projections[index] with { Operand = QueryOperand.Column(joined, "*") };
+        }
     }
 
     private void EmitProjections(List<Projection> projections)
@@ -1631,7 +1678,8 @@ public class NHibernateHqlQueryParser(
            && (operand.Property == "*"
                || (map is not null
                    && map.Relations.Any(r => string.Equals(r.SourceNavigationProperty, operand.Property, StringComparison.OrdinalIgnoreCase))
-                   && !map.PropertyMaps.Any(p => string.Equals(p.Property.Name, operand.Property, StringComparison.OrdinalIgnoreCase))));
+                   && !map.PropertyMaps.Any(p => !ColumnMember.IsNavigation(map, p)
+                       && string.Equals(p.ColumnName ?? p.Property.Name, operand.Property, StringComparison.OrdinalIgnoreCase))));
 
     /// <summary>
     /// <c>is null</c> or <c>is not null</c> over a whole entity. Over a single-valued

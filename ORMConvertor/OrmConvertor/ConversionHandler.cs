@@ -127,6 +127,7 @@ public static class ConversionHandler
 
                 var recordsBefore = entityBuilder.Records.Count;
                 var mapsBefore = entityBuilder.EntityMaps.Count;
+                var enumerationsBefore = entityBuilder.DeclaredEnumerations.ToList();
 
                 IReadOnlyCollection<EntityMap> read;
                 try
@@ -158,6 +159,10 @@ public static class ConversionHandler
                 // artifacts of those maps will name the unit, and so will the ledger.
                 entityBuilder.AttributeFacts(read, unit.Reference);
 
+                // What a unit that declares an enumeration and nothing else gave the conversion
+                // is the fact a property is typed by (decision 231); whether one is, the build
+                // of the entities says.
+                unit.Enumerations.AddRange(entityBuilder.DeclaredEnumerations.Except(enumerationsBefore));
                 unit.Yielded |= read.Count > 0;
             }
         }
@@ -387,7 +392,7 @@ public static class ConversionHandler
                     unit.Reference,
                     $"{sourceOrm} has no parser for a {unit.Source.ContentType} unit, so it was not read.{hint}"));
             }
-            else if (!unit.Yielded && !unit.Refused)
+            else if (!unit.Yielded && !unit.Refused && !unit.Enumerations.Any(entityBuilder.TypesAProperty))
             {
                 runRecords.Add(NotTranslated(
                     targetOrm,
@@ -495,6 +500,9 @@ public static class ConversionHandler
 
         /// <summary>An entity map or a query came of it.</summary>
         public bool Yielded { get; set; }
+
+        /// <summary>The enumerations the unit was the first to declare (decision 231).</summary>
+        public List<string> Enumerations { get; } = [];
 
         /// <summary>
         /// Its reading ran out of stack (decision 191) or met a defect of the tool (decision

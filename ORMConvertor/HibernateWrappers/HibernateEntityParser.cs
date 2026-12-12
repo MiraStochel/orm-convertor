@@ -28,6 +28,16 @@ public sealed class HibernateAnnotationReader : JpaAnnotationReader
             return true;
         }
 
+        // @Formula reads the attribute from a SQL expression in place of a column: the
+        // attribute has no column the model could name and leaves it like a member of an
+        // excluded construct, with the one loss that says so (decisions 177 and 230).
+        if (attribute is not null && annotation.SimpleName == "Formula"
+            && (annotation.Qualifier is null || annotation.Qualifier == HibernateDescriptor.Profile.VendorAnnotationPackage))
+        {
+            attribute.ExcludedConstruct ??= $"{Spelling(annotation)}, a SQL expression in place of a column";
+            return true;
+        }
+
         // A restriction of the rows (decision 225): @SQLRestriction and @SoftDelete leave rows
         // out of every query over the entity or through the collection, @Filter once a session
         // enables it (RowRestrictionClaimsTest of the Java suite). None is carried: the

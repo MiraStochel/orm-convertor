@@ -29,6 +29,9 @@ public abstract class JpaEntityParser(
     /// </summary>
     protected override IEnumerable<int> FindHandovers(string source) => JpqlQueryParser.FindHandovers(source);
 
+    /// <summary>An entity extending an entity is a mapped hierarchy (Jakarta Persistence 3.2, section 2.12; decision 230).</summary>
+    protected override bool MapsHierarchies => true;
+
     protected override void ParseClassBody(JavaClass cls)
     {
         var access = AccessTypeOf(cls);

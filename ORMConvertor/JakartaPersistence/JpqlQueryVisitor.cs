@@ -237,7 +237,7 @@ public sealed class JpqlQueryVisitor(
             return left is null || right is null ? string.Empty : $"{left} {Operator(cond.Operator)} {quantifier}{right}";
         }
 
-        var operand = Operand(cond.Left);
+        var operand = Beside(cond.Left, cond.Right);
 
         if (cond.Operator == ComparisonOperator.IsNull)
         {
@@ -256,10 +256,31 @@ public sealed class JpqlQueryVisitor(
         }
 
         patternEscape = cond.Operator == ComparisonOperator.Like ? cond.Escape : null;
-        var rightText = Operand(cond.Right);
+        var rightText = Beside(cond.Right, cond.Left);
         patternEscape = null;
 
         return $"{operand} {Operator(cond.Operator)} {rightText}{Escape(cond)}";
+    }
+
+    /// <summary>
+    /// An operand written beside the other operand of its comparison. T-SQL tests a BIT column
+    /// against 0 or 1 and reads any other number as 1, so a query read from SQL compares a
+    /// Boolean attribute with a whole number; Hibernate 7.4.5 refuses a Boolean beside an
+    /// Integer, at the top of a query and inside a member of a set operation, and both
+    /// implementations read the truth value in its place and return the same rows
+    /// (BooleanComparedWithANumberClaimsTest of both packages), so the number is written as
+    /// the truth value it stands for - the rule the LINQ visitor has for C#.
+    /// </summary>
+    private string Beside(QueryOperand operand, QueryOperand? other)
+    {
+        if (other is not null
+            && operand is { IsConstant: true, IsAggregate: false, Constant.Type: ScalarType.Byte or ScalarType.Short or ScalarType.Int or ScalarType.Long }
+            && LeafScalar(other) == ScalarType.Bool)
+        {
+            return operand.Constant!.Text.Trim().TrimStart('+', '-').TrimStart('0').Length == 0 ? "false" : "true";
+        }
+
+        return Operand(operand);
     }
 
     /// <summary>The escape clause of a like (decision 102); the template holds it to like and to one character.</summary>

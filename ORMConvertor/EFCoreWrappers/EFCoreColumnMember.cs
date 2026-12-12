@@ -94,7 +94,7 @@ internal static class EFCoreColumnMember
         }
 
         var existing = map.PropertyMaps.FirstOrDefault(pm =>
-            pm.Property.Name == held.Pair.Source.Property.Name && pm.Property.Type is not null);
+            pm.Property.Name == held.Pair.Source.Property.Name && pm.Property.Type is not null && !ColumnMember.IsNavigation(map, pm));
         if (existing is not null)
         {
             return (existing.Property.Name, existing.Property.Type);

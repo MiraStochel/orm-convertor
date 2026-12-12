@@ -147,14 +147,17 @@ public class NHibernateUnreadElementTest
                     </join>
         """));
 
-        // Nothing inside an unread element becomes a property of the entity.
-        Assert.Single(builder.EntityMap.PropertyMaps);
+        // Nothing inside a component or a joined table becomes a property of the entity; the
+        // property under <natural-id> is a column of the flat class and is read (decision 230),
+        // with the uniqueness the natural key implies.
+        Assert.Equal(["Id", "Code"], builder.EntityMap.PropertyMaps.Select(p => p.Property.Name));
+        Assert.Equal(["Code"], Assert.Single(builder.EntityMap.UniqueConstraints).PropertyNames);
 
         var losses = builder.Records.Where(r => r.Kind == ConversionRecordKind.Loss).ToList();
         Assert.Equal(4, losses.Count);
         Assert.All(losses, r => Assert.Equal("Product", r.Entity));
 
-        Assert.Contains(losses, r => r.Property is null && r.Reason.Contains("<natural-id>"));
+        Assert.Contains(losses, r => r.Property is null && r.Reason.Contains("<natural-id> is read for the columns of the properties under it"));
         Assert.Contains(losses, r => r.Property is null && r.Reason.Contains("<join>"));
 
         // The component maps a property of the entity, and so does <join> for each it moves

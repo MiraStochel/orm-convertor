@@ -1836,6 +1836,7 @@ public abstract class JpqlQueryParser(
                 while (TryConsumeSymbol(","));
 
                 ConsumeSymbol(")");
+                ReadProjectedAssociations(projections);
             }
             else
             {
@@ -1844,6 +1845,8 @@ public abstract class JpqlQueryParser(
                     projections.Add(ParseProjection());
                 }
                 while (TryConsumeSymbol(","));
+
+                ReadProjectedAssociations(projections);
 
                 // One bare identification variable is a result of one entity (decision 227).
                 if (projections is [{ Operand: { IsColumn: true, IsAggregate: false, Property: "*" } entity }])
@@ -1887,7 +1890,7 @@ public abstract class JpqlQueryParser(
                     throw Error("expected a grouping key");
                 }
 
-                if (key is { IsColumn: true, IsAggregate: false } && key.Property != "*")
+                if (key is { IsColumn: true, IsAggregate: false } && key.Property != "*" && !IsEntity(key))
                 {
                     queryBuilder.GroupBy(key.Table ?? sourceAlias, key.Property!);
                 }
@@ -1899,6 +1902,11 @@ public abstract class JpqlQueryParser(
                 }
                 else
                 {
+                    if (key is not null && key.Property != "*" && IsEntity(key))
+                    {
+                        unread ??= ($"the association '{key.Table}.{key.Property}' as a grouping key, a whole entity, which the query representation groups by only through the columns a query names", QueryFeature.Grouping);
+                    }
+
                     var (what, category) = unread ?? ("a grouping key that is neither an attribute reference nor an expression", QueryFeature.Grouping);
                     unread = null;
                     Report(ConversionRecordKind.Failure,
@@ -1950,7 +1958,13 @@ public abstract class JpqlQueryParser(
                 orderedOutside |= key is not { IsColumn: true, IsAggregate: false, Property: not "*" }
                     || !string.Equals(key.Table ?? sourceAlias, selectedEntity, StringComparison.OrdinalIgnoreCase);
 
-                if (key is null || key.IsConstant || key.IsParameter)
+                var association = key is not null && key.Property != "*" && IsEntity(key);
+                if (association)
+                {
+                    unread ??= ($"the association '{key!.Table}.{key.Property}', a whole entity rather than a value", QueryFeature.Ordering);
+                }
+
+                if (key is null || key.IsConstant || key.IsParameter || association)
                 {
                     var (what, category) = unread ?? ("a construct that is not an attribute reference", null);
                     unread = null;
@@ -2054,6 +2068,63 @@ public abstract class JpqlQueryParser(
         }
 
         return new Projection(operand, alias);
+    }
+
+    /// <summary>
+    /// Whether the implementation returns a path that ends in a single-valued association in
+    /// the select list through an outer join - a null where the row has no associated entity -
+    /// instead of leaving the row out as the specification's inner join does
+    /// (<see cref="JpaImplementationProfile.ProjectedAssociationJoinsOuter"/>).
+    /// </summary>
+    protected virtual bool ProjectedAssociationJoinsOuter => false;
+
+    /// <summary>
+    /// A path that ends in a single-valued association in the select list -
+    /// <c>select c.parent from Child c</c> - is the associated entity, not a value: the whole
+    /// row of an implicit inner join along the association, made the way a path through one
+    /// is (decision 144; Jakarta Persistence 3.2, section 4.4.4; Hibernate 7.4.5 measured by
+    /// ProjectedAssociationClaimsTest of the Java suite). Read as a column it went out under
+    /// the name of the navigation, a column no table has. Where the join cannot be derived -
+    /// a collection, an entity outside the conversion, no foreign key columns - and under an
+    /// implementation that returns a null for a row without the association, which no row of
+    /// the joined entity stands for, the query is refused naming the path.
+    /// </summary>
+    private void ReadProjectedAssociations(List<Projection> projections)
+    {
+        for (var index = projections.Count - 1; index >= 0; index--)
+        {
+            var operand = projections[index].Operand;
+            if (operand is not { IsColumn: true, IsAggregate: false, Table: { } holder } || operand.Property == "*" || !IsEntity(operand))
+            {
+                continue;
+            }
+
+            var path = $"{holder}.{operand.Property}";
+            string? joined = null;
+
+            if (ProjectedAssociationJoinsOuter)
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The projected path '{path}' ends in an association, which {Framework} returns through an outer join - a null where the row has no associated entity -, and no row of the joined entity stands for that null; no artifact was generated.",
+                    QueryFeature.Join);
+                projections.RemoveAt(index);
+                continue;
+            }
+
+            joined = ImplicitJoin(holder, operand.Property!, path);
+
+            if (joined is null)
+            {
+                var (what, _) = unread ?? ($"'{path}'", null);
+                unread = null;
+                Report(ConversionRecordKind.Failure, PathNotDropped("A projected path", what), QueryFeature.Join);
+                projections.RemoveAt(index);
+                continue;
+            }
+
+            projections[index] = projections[index] with { Operand = QueryOperand.Column(joined, "*") };
+        }
     }
 
     private void EmitProjections(List<Projection> projections)
@@ -2985,7 +3056,10 @@ public abstract class JpqlQueryParser(
         => operand is { IsColumn: true, IsAggregate: false, Table: { } alias }
            && aliases.TryGetValue(alias, out var map)
            && (operand.Property == "*"
-               || map?.Relations.Any(r => string.Equals(r.SourceNavigationProperty, operand.Property, StringComparison.OrdinalIgnoreCase)) == true);
+               || (map is not null
+                   && map.Relations.Any(r => string.Equals(r.SourceNavigationProperty, operand.Property, StringComparison.OrdinalIgnoreCase))
+                   && !map.PropertyMaps.Any(p => !ColumnMember.IsNavigation(map, p)
+                       && string.Equals(p.ColumnName ?? p.Property.Name, operand.Property, StringComparison.OrdinalIgnoreCase))));
 
     /// <summary>
     /// The equalities a single-valued association compared with a row stands for, or null

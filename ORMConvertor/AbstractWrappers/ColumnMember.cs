@@ -57,10 +57,21 @@ public static class ColumnMember
     public static PropertyMap? TypedBy(EntityMap? map, string column)
         => map is null ? null : ScalarOf(map, column) ?? HeldBy(map, column)?.Pair.Target;
 
-    /// <summary>The scalar property of the entity that maps the column, by its column name or, where none is stated, by its own name.</summary>
+    /// <summary>
+    /// The scalar property of the entity that maps the column, by its column name or, where
+    /// none is stated, by its own name. A navigation is not one: a foreign key column named as
+    /// the reference that holds it (NHibernate's default for a many-to-one without a column)
+    /// belongs to the reference, and <see cref="HeldBy"/> answers for it.
+    /// </summary>
     public static PropertyMap? ScalarOf(EntityMap map, string column)
         => map.PropertyMaps.FirstOrDefault(p =>
-            string.Equals(p.ColumnName ?? p.Property.Name, column, StringComparison.OrdinalIgnoreCase));
+            string.Equals(p.ColumnName ?? p.Property.Name, column, StringComparison.OrdinalIgnoreCase)
+            && !IsNavigation(map, p));
+
+    /// <summary>Whether the property is a navigation of the entity: a relation names it, or its type is an entity or a collection.</summary>
+    public static bool IsNavigation(EntityMap map, PropertyMap property)
+        => property.Property.Type?.Category is LangTypeCategory.Reference or LangTypeCategory.Collection
+           || map.Relations.Any(r => string.Equals(r.SourceNavigationProperty, property.Property.Name, StringComparison.Ordinal));
 
     /// <summary>
     /// The conjuncts of a join condition that together say an owning reference of one row

@@ -323,7 +323,7 @@ public class NHibernateUnmodelledAttributeTest
     }
 
     [Theory]
-    [InlineData("<property name=\"Total\" type=\"Decimal\"><formula>Quantity * UnitPrice</formula></property>", "Total", "<formula>", "<property>")]
+
     [InlineData("<property name=\"Code\"><type name=\"Shop.CodeType, Shop\"><param name=\"Length\">8</param></type></property>", "Code", "<type name=\"Shop.CodeType, Shop\">", "<property>")]
     [InlineData("<property name=\"Code\" type=\"String\"><meta attribute=\"field-description\">Code</meta></property>", "Code", "<meta>", "<property>")]
     [InlineData("<property name=\"Code\" type=\"String\"><column name=\"Code\"><comment>The stock code</comment></column></property>", "Code", "<comment>", "<column>")]
@@ -457,19 +457,29 @@ public class NHibernateUnmodelledAttributeTest
     }
 
     [Fact]
-    public void FormulaSaysThatTheOutputInventsAColumn()
+    public void AFormulaTakesThePropertyOutOfTheModel()
     {
-        var builder = ParseMapping(Mapping(string.Empty, """
-                    <property name="Total" type="Decimal" formula="Quantity * UnitPrice" />
-        """));
+        // A property read from a SQL expression has no column the model could name: it
+        // leaves the model with the one loss that says so, in the attribute form and in the
+        // element form alike, and the entity remembers it for the queries (decision 230).
+        foreach (var property in new[]
+                 {
+                     "<property name=\"Total\" type=\"Decimal\" formula=\"Quantity * UnitPrice\" />",
+                     "<property name=\"Total\" type=\"Decimal\"><formula>Quantity * UnitPrice</formula></property>",
+                 })
+        {
+            var builder = ParseMapping(Mapping(string.Empty, property));
 
-        // The property is read - what is lost is the expression behind it, not the member.
-        var map = builder.EntityMap.PropertyMaps.Single(pm => pm.Property.Name == "Total");
-        Assert.Null(map.ColumnName);
+            var loss = Assert.Single(Losses(builder));
+            Assert.Equal("Total", loss.Property);
+            Assert.Contains("Quantity * UnitPrice", loss.Reason);
+            Assert.Contains("a SQL expression in place of a column", loss.Reason);
+            Assert.Contains("left out of the entity", loss.Reason);
 
-        var loss = Assert.Single(Losses(builder));
-        Assert.Contains("Quantity * UnitPrice", loss.Reason);
-        Assert.Contains("names it after the property", loss.Reason);
+            builder.DropExcludedMembers();
+            Assert.DoesNotContain(builder.EntityMap.PropertyMaps, pm => pm.Property.Name == "Total");
+            Assert.Contains("Total", builder.EntityMap.ExcludedMembers.Keys);
+        }
     }
 
     [Fact]

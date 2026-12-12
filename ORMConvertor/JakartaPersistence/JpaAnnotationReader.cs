@@ -127,6 +127,17 @@ public class JpaAnnotationReader
 
                 break;
 
+            // A table-per-class root reads the tables of its subclasses united with its own
+            // (decision 230); the annotation stays unread, with its loss, like every strategy.
+            case "Inheritance":
+                if (annotation["strategy"]?.Text.EndsWith("TABLE_PER_CLASS", StringComparison.Ordinal) == true)
+                {
+                    facts.RowSource = "the tables of its subclasses, which @Inheritance(strategy = TABLE_PER_CLASS) unites with its own";
+                }
+
+                facts.Unread.Add(Spelling(annotation));
+                break;
+
             case "MappedSuperclass":
                 // Not an Unread entry: the class is not an entity at all, which is a
                 // heavier statement than an annotation the model cannot keep, and the
@@ -339,6 +350,13 @@ public class JpaAnnotationReader
             // A converter (decision 223): the value of the attribute is not its column's. The
             // annotation stays unread - the representation carries no converter -, and the
             // fact goes on the property for the query builder.
+            // The attribute is an enumeration, stored by the name of the value or by its
+            // position (decision 231): the fact the scalar of the property follows.
+            case "Enumerated":
+                facts.Enumerated = true;
+                facts.EnumeratedAsText = annotation["value"]?.Text.EndsWith("STRING", StringComparison.Ordinal) == true;
+                break;
+
             case "Convert":
                 facts.ValueConversion = Spelling(annotation);
                 facts.Unread.Add(Spelling(annotation));

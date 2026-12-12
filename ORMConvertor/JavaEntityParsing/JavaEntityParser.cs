@@ -72,6 +72,13 @@ public abstract class JavaEntityParser(AbstractEntityBuilder entityBuilder) : IE
 
         Imports = unit.Imports;
 
+        // An enumeration is no entity, but that its name is one decides how a property typed
+        // by it leaves (decision 231).
+        foreach (var enumeration in unit.Enumerations)
+        {
+            entityBuilder.DeclareEnumeration(enumeration);
+        }
+
         var classes = Flatten(unit.Classes).ToList();
 
         // Asked only where there is a class to ask about: a fragment holding a method alone
@@ -114,7 +121,7 @@ public abstract class JavaEntityParser(AbstractEntityBuilder entityBuilder) : IE
             // are not candidates and never have to be resolved away.
             if (cls.Extends is { } baseType)
             {
-                entityBuilder.AddStatedBaseType(baseType, StatedBaseTypeKind.Class);
+                entityBuilder.AddStatedBaseType(baseType, StatedBaseTypeKind.Class, MapsHierarchies);
             }
 
             ParseClassBody(cls);
@@ -136,6 +143,13 @@ public abstract class JavaEntityParser(AbstractEntityBuilder entityBuilder) : IE
     /// the base finds none.
     /// </summary>
     protected virtual IEnumerable<int> FindHandovers(string source) => [];
+
+    /// <summary>
+    /// Whether the framework maps a hierarchy over an entity class and the entity class it
+    /// extends (decision 230). Jakarta Persistence does - one table for the hierarchy unless
+    /// the mapping says another strategy; MyBatis maps no class.
+    /// </summary>
+    protected virtual bool MapsHierarchies => false;
 
     /// <summary>
     /// The member of the class in which the first handover in its own members stands - a

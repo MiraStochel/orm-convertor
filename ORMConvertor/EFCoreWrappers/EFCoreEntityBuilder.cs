@@ -228,9 +228,11 @@ public class EFCoreEntityBuilder : AbstractEntityBuilder
         foreach (var pair in relation.ColumnPairs)
         {
             // A column is not a property until it has a language type, so a property map carrying
-            // only the column does not count as one the entity already has.
+            // only the column does not count as one the entity already has - and neither does a
+            // navigation the column shares its name with: [ForeignKey] naming the navigation
+            // itself is a model EF Core refuses.
             var existing = entityMap.PropertyMaps.FirstOrDefault(pm =>
-                pm.Property.Name == pair.Source.Property.Name && pm.Property.Type is not null);
+                pm.Property.Name == pair.Source.Property.Name && pm.Property.Type is not null && !ColumnMember.IsNavigation(entityMap, pm));
 
             if (existing is not null)
             {
@@ -449,9 +451,10 @@ public class EFCoreEntityBuilder : AbstractEntityBuilder
         foreach (var pair in relation.ColumnPairs)
         {
             // A column is not a property until it has a language type, so a property map carrying
-            // only the column does not count as one the entity already has.
+            // only the column does not count as one the entity already has, nor does the navigation
+            // itself where the column shares its name.
             var existing = entityMap.PropertyMaps.FirstOrDefault(pm =>
-                pm.Property.Name == pair.Source.Property.Name && pm.Property.Type is not null);
+                pm.Property.Name == pair.Source.Property.Name && pm.Property.Type is not null && !ColumnMember.IsNavigation(entityMap, pm));
 
             if (existing is not null)
             {

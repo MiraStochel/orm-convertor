@@ -104,6 +104,13 @@ public abstract class CSharpEntityParser(AbstractEntityBuilder entityBuilder) : 
 
         var root = parsed.Tree!.GetCompilationUnitRoot();
 
+        // An enumeration is no entity, but that its name is one decides how a property typed
+        // by it leaves (decision 231).
+        foreach (var enumeration in root.DescendantNodes().OfType<EnumDeclarationSyntax>())
+        {
+            entityBuilder.DeclareEnumeration(enumeration.Identifier.Text);
+        }
+
         var classes = root.DescendantNodes()
             .OfType<ClassDeclarationSyntax>()
             .Where(cls => !IsWrapper(cls))
@@ -417,6 +424,13 @@ public abstract class CSharpEntityParser(AbstractEntityBuilder entityBuilder) : 
     protected virtual string FieldNote => string.Empty;
 
     /// <summary>
+    /// Whether the framework maps a hierarchy over an entity class and its base class where
+    /// both are entities (decision 230). EF Core does, by convention; NHibernate maps each
+    /// class by its own document and says so there, Dapper maps no class.
+    /// </summary>
+    protected virtual bool MapsHierarchies => false;
+
+    /// <summary>
     /// Where a syntax node stands in the unit, as the builder's reading scopes take it
     /// (decision 125): the node's own span, without the trivia around it, counted in the text
     /// the client sent - the text Roslyn parsed, less the wrapper's head where a fragment was
@@ -591,7 +605,8 @@ public abstract class CSharpEntityParser(AbstractEntityBuilder entityBuilder) : 
             {
                 entityBuilder.AddStatedBaseType(
                     baseList.Types[i].Type.ToString(),
-                    i == 0 ? StatedBaseTypeKind.ClassOrInterface : StatedBaseTypeKind.Interface);
+                    i == 0 ? StatedBaseTypeKind.ClassOrInterface : StatedBaseTypeKind.Interface,
+                    mapsHierarchy: i == 0 && MapsHierarchies);
             }
         }
     }

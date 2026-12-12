@@ -6,13 +6,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Dotaz nad vypuštěnou částí modelu](#dotaz-nad-vlastností-nebo-entitou-kterou-nástroj-z-modelu-vypustil) | Nalezené problémy | práce | F11 |
-| [První řádek skupiny v LINQ](#první-řádek-skupiny-v-linq-vyjde-jako-sql-které-server-odmítne) | Nalezené problémy | práce | F11 |
-| [Nedeklarovaný výčet v entitě](#entita-si-nechá-typ-výčtu-který-výstup-nedeklaruje) | Nalezené problémy | rozhodnutí | F11, F10 |
-| [Sloupec pojmenovaný jako navigace](#sloupec-pojmenovaný-jako-navigace-rozbije-artefakt-ef-core) | Nalezené problémy | práce | F11 |
-| [`nameof` a dva cizí klíče](#nameof-v-anotaci-ef-core-se-nečte-a-dva-cizí-klíče-mezi-týmiž-tabulkami-se-překříží) | Nalezené problémy | práce | F3, F4, F5 |
-| [Bitový sloupec proti číslu v HQL](#bitový-sloupec-porovnaný-s-číslem-odmítne-hibernate) | Nalezené problémy | práce | F7, F11 |
-| [Cesta k entitě v projekci JPQL](#cesta-k-entitě-v-projekci-jpql-vyjde-jako-sloupec) | Nalezené problémy | práce | F11 |
 | [`COALESCE` okamžiku s textem](#coalesce-okamžiku-s-textovým-literálem-se-odmítá) | Nalezené problémy | práce | F11 |
 | [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
 | [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
@@ -41,59 +34,13 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [Vazba výkladové stránky na katalog](#výkladová-stránka-není-vázaná-na-katalog-příkladů) | Užitečné | práce | S7 |
 | [Citace nahrazených rozhodnutí](#citace-nahrazených-rozhodnutí-nemá-pravidlo) | Užitečné | rozhodnutí | — |
 | [Schéma a generátor klíče neoddělené](#jméno-schématu-a-jména-generátoru-klíče-jdou-do-mapování-neoddělená) | Užitečné | práce, rozhodnutí | F7, F9, F11 |
+| [Výčet jako typ modelu](#výčet-jako-typ-modelu) | Užitečné | rozhodnutí | F10, F11 |
 
 ---
 
 ## Nalezené problémy
 
 Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
-
-### Artefakt, který cíl odmítne
-
-#### Dotaz nad vlastností nebo entitou, kterou nástroj z modelu vypustil
-*Práce. Podklad: [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), rozpory 2, 3, 5 a 8; [`COMPARISON-mapping-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2B.md), řádky mb1 `FindBuyers`, `FindProductDescriptions` a mb2 `FindLargeOrders`, `FindBusyCustomers`. Vypuštění vlastnosti rozh. [177](./decisions/177-a-property-of-an-excluded-construct-leaves-the-model-and-ef-core-does-not-map-a-navigation-without-a-principal-key.md). Požadavek F11.*
-
-Konstrukce vyňaté oblasti mapování dostane `Loss`, vlastnost či entita z modelu vypadne nebo zůstane nad sloupcem, který neexistuje, a dotaz, který ji jmenuje, se přesto vydá bez záznamu; odmítne ho až kompilátor, framework nebo server.
-
-| Konstrukce zdroje | Co vyjde | Kdo odmítne (změřeno, není-li řečeno jinak) |
-|---|---|---|
-| `formula`, `@Formula` | vlastnost nad sloupcem jména vlastnosti | server: *Invalid column name* |
-| dědičnost (`<subclass>`, `@Inheritance(SINGLE_TABLE)`, TPH) | podtřídy bez klíče nevzniknou (`Failure PrimaryKey`) nebo vzniknou nad tabulkou jména třídy; dotaz nad podtřídou vydán | NHibernate „is not mapped“; Dapper neexistující tabulka; EF Core kompilátor |
-| `@SecondaryTable` s `@Column(table)` | vlastnost vypuštěna, dotaz ji projektuje | NHibernate „could not resolve property“; EF Core kompilátor |
-| `<natural-id>` se sloupcem jiného jména | vlastnost bez `[Column]` | server (čtením) |
-| `<subselect>` třídy | `@Table` se jménem třídy | server: *Invalid object name* (čtením) |
-
-Dotaz nad vypuštěnou vlastností nástroj jinde odmítá (cesta přes komponentu, `Failure`); tady chybí táž kontrola. U `<natural-id>` jde o mezeru parseru: rozh. 177 říká, že vlastnost pod ním je sloupcem ploché třídy, sloupcová fakta se ale nečtou. Popis dědičnosti v `subset.md` 2.1 („nesouvisející entity“) chování neodpovídá.
-
-#### První řádek skupiny v LINQ vyjde jako SQL, které server odmítne
-*Práce. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), rozpor 7; buňka [`qa2-efcore-dapper`](../.claude-work/llm-traps/task2/qa2-efcore-dapper/). Požadavek F11.*
-
-`GroupBy(…).Select(g => g.OrderBy(…).First())` vyjde do Dapperu se záznamem `Loss` „the whole entity is materialized instead“ jako `SELECT * … GROUP BY`, které SQL Server odmítne (změřeno). `subset.md` 2.9 říká jen, že se tvar jako okenní funkce nečte. Dotaz má být odmítnut záznamem `Failure`; pořadovou funkci a mezivýsledek, kterými by se dal vyslovit, model nese.
-
-#### Entita si nechá typ výčtu, který výstup nedeklaruje
-*Rozhodnutí. Podklad: [`TOOL-DEFECTS-f3.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-f3.md), řádek 4; [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), rozpory 11 a 12; buňky [`m5-hibernate-efcore`](../.claude-work/llm-traps/task1/m5-hibernate-efcore/), [`ma1-nhibernate-efcore`](../.claude-work/llm-traps/task2/ma1-nhibernate-efcore/), [`ma4-nhibernate-dapper`](../.claude-work/llm-traps/task2/ma4-nhibernate-dapper/), [`ma3-efcore-hibernate`](../.claude-work/llm-traps/task2/ma3-efcore-hibernate/), [`qb1-efcore-dapper`](../.claude-work/llm-traps/task2/qb1-efcore-dapper/). Požadavky F11, F10.*
-
-Vlastnost typu výčet dostane `Incompleteness` a entita si typ ponechá, deklarace výčtu se ale do výstupu nepřenese, ani když ji zdrojová jednotka obsahuje. Výstup se pak nezkompiluje celý, i s dotazy, které výčet nečtou, a i v témže ekosystému (NHibernate → EF Core a Dapper; změřeno). `subset.md` 2.2 uvádí jen cíl v druhém ekosystému a text záznamu říká totéž. V jedné buňce nesl `TypeName` navíc jméno typu NHibernatu, ačkoli katalog dodal `VarChar`. Je třeba rozhodnout: přenést deklaraci výčtu v témže jazyce, nebo vydat skalár podle sloupce se záznamem; pro druhý ekosystém je protějškem konvertor (`AttributeConverter`), který by rozšířil podmnožinu.
-
-#### Sloupec pojmenovaný jako navigace rozbije artefakt EF Core
-*Práce. Podklad: [`FINDINGS-n4-n5-m1-m4-m5.md`](../.claude-work/llm-traps/task1/FINDINGS-n4-n5-m1-m4-m5.md), (b) 4; buňka [`m4-nhibernate-efcore`](../.claude-work/llm-traps/task1/m4-nhibernate-efcore/). Požadavek F11.*
-
-Má-li cizí klíč sloupec téhož jména jako navigace (`Parent`), vezme `EFCoreEntityBuilder.AppendForeignKeyProperties` navigaci za existující vlastnost cizího klíče a napíše `[ForeignKey("Parent")]` na navigaci `Parent` samotnou. EF Core model odmítne a dotaz s `LeftJoin` se nezkompiluje (CS0411); záznam nevznikne (změřeno; s ručně opravenou vlastností má odpověď nástroje všechny dotazy ve shodě). Hledání existující vlastnosti má rozlišit navigaci od skalární vlastnosti, ne jít jen po jménu.
-
-#### `nameof` v anotaci EF Core se nečte a dva cizí klíče mezi týmiž tabulkami se překříží
-*Práce. Podklad: [`FINDINGS-n4-n5-m1-m4-m5.md`](../.claude-work/llm-traps/task1/FINDINGS-n4-n5-m1-m4-m5.md), (b) 2 a 3; buňka [`m1-efcore-nhibernate`](../.claude-work/llm-traps/task1/m1-efcore-nhibernate/). Požadavky F3, F4, F5.*
-
-Dvě vady, které se v jedné buňce sešly. (1) `[InverseProperty(nameof(Typ.Člen))]` — a podle čtení i `[Index]` a `[PrimaryKey]` s `nameof` kvalifikovaným typem — `EFCoreEntityParser.ReadPropertyName` nepřečte a vydá chybný záznam `Incompleteness`, že `[InverseProperty]` chybí (změřeno). (2) Vedou-li mezi dvěma tabulkami dva cizí klíče, dá doplnění z katalogu (`CatalogCompletion.CompleteInverseCollections`) první klíč první volné kolekci; kolekce vyjdou překřížené se záznamem `Supplied` a matoucím `Conflict` (čtením). Druhá vada potřebuje test, který ji změří samostatně, a pravidlo párování: bez jednoznačné stopy ve zdroji kolekci nepřiřazovat a ohlásit.
-
-#### Bitový sloupec porovnaný s číslem odmítne Hibernate
-*Práce. Podklad: [`TOOL-DEFECTS-java.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-java.md), část 1, se sondou [`tool-defects-probe`](../.claude-work/llm-traps/final/tool-defects-probe/); buňka [`j4-dapper-hibernate`](../.claude-work/llm-traps/task1/j4-dapper-hibernate/). Požadavky F7, F11.*
-
-T-SQL `WHERE u.IsActive = 1` nad sloupcem `BIT`, který entita nese jako `Boolean`, vyjde do HQL Hibernatu jako `u.IsActive = 1`; Hibernate 7.4.5 dotaz odmítne (`SemanticException`, uvnitř člena množinové operace `InterpretationException`), záznam nevznikne (změřeno; s `= true` a `= false` je týž výstup ve shodě). Literál porovnaný s logickou vlastností má builder HQL Hibernatu psát jako `true`/`false`. Co s týmž tvarem udělá EclipseLink a NHibernate, změřeno není a patří k práci.
-
-#### Cesta k entitě v projekci JPQL vyjde jako sloupec
-*Práce. Cesta přes asociaci mimo `join` rozh. [144](./decisions/144-a-path-through-an-association-outside-join-is-an-implicit-join-or-the-foreign-key-column.md). Požadavek F11.*
-
-`select c.parent from Child c` se čte jako projekce sloupce jména navigace a vyjde do Dapperu jako `SELECT c.parent FROM Children AS c` bez záznamu; takový sloupec neexistuje a dotaz odmítne až server (čtením artefaktu). Cesta, která končí jednohodnotovou asociací, má být celým řádkem implicitního joinu, nebo odmítnutím jmenovitě; ze zdroje Hibernate se na ni pak vztahuje i čtení výsledku s jedinou entitou jako `DISTINCT` (rozh. 227).
 
 ### Odmítnutí platného zdroje a záznamy
 
@@ -124,7 +71,6 @@ Chování nástroje je u těchto konstrukcí v pořádku nebo ho vede jiná polo
 | T-SQL `PIVOT` | `Failure` | 2.3 |
 | HQL a JPQL `size()` | `Failure` (funkce mimo slovník), jmenovitě neuvedeno | 2.8 |
 | výřez bez řazení | `Convention`, doplní `ORDER BY (SELECT NULL)` | 2.7 |
-| NHibernate `<subselect>` třídy (uvedena jen kolekce) | `Loss` | 2.2 |
 
 #### Důvody katalogu podmnožiny, které měření vyvrátilo
 *Práce a rozhodnutí. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2B.md). Požadavek F11.*
@@ -137,9 +83,7 @@ Chování nástroje je u těchto konstrukcí v pořádku nebo ho vede jiná polo
 | 2.9, cíl EF Core: agregát přes celý výsledek | LINQ ho vysloví jen vykonávacím voláním | `GroupBy(o => 1)…DefaultIfEmpty()` jako `IQueryable` s jedním řádkem i bez shody |
 | 2.8, `DATEDIFF` s týdnem | „mohly by změnit hodnotu“ | pro cíle s T-SQL (EF Core `DateDiffWeek`, Dapper, MyBatis) se hodnota nemění; platí pro NHibernate a EclipseLink |
 | 2.3, dynamický příkaz MyBatisu | `<bind>` jako rodina příkazů | `<bind>` nevětví, příkaz je jeden |
-| 2.1, dědičnost | hierarchie vyjde jako nesouvisející entity | podtřídy nevzniknou nebo vzniknou nad neexistující tabulkou |
-| 2.1, `<natural-id>` | model nese jen plochou třídu | vlastnost je sloupcem ploché třídy (rozh. 177), sloupcová fakta nečte parser |
-| 2.2, typ mimo slovník: výčet | cíl v druhém ekosystému ho nezkompiluje | nezkompiluje ho ani cíl v témže ekosystému |
+
 | 2.2, sloupec pevné šířky, o kterém nástroj neví | chybí katalog a zdroj typ nevysloví | katalog i `sql-type` typ uvádějí a hodnota se přesto ořeže |
 
 #### Odmítané konstrukce, jejichž překlad existuje
@@ -278,6 +222,11 @@ Překladová obrazovka vykreslí každou jednotku z archivu hned jako editor se 
 *Rozhodnutí. Zjištění revize [2026-11-13](./audits/2026-11-13-pre-release-2-4-1-audit.md), nález 3.5; stavy nahrazení podle rozh. [150](./decisions/150-a-part-of-a-decision-is-replaced-by-a-new-file-and-both-statuses-say-so.md).*
 
 Rozhodnutí se stavem `nahrazeno` (033, 055, 099, 124, 125, 127, 135, 213) citují komentáře kódu a frontendu i živé dokumenty jako podklad dnešního chování; čtenář dojde k platnému znění přes řetěz stavů. Je třeba rozhodnout, zda se cituje rozhodnutí, které volbu udělalo, nebo hlava řetězu nahrazení. Nezávisle na pravidle míří tři citace v `architecture.md` na část, kterou jiné rozhodnutí nahradilo, a patří jim cíl, který platí: §5 na rozh. 029 pro výklad S4 (nahrazuje 160), §6.2 na tabulku os rozh. 182 (190) a na tabulku databází rozh. 174 (208).
+
+#### Výčet jako typ modelu
+*Rozhodnutí. Dnešní stav rozh. [231](./decisions/231-a-property-typed-by-an-enumeration-is-written-as-the-scalar-its-column-holds-the-enumeration-is-not-carried.md); převod hodnoty rozh. [223](./decisions/223-a-value-conversion-of-a-property-is-a-fact-of-its-map-and-a-query-that-reads-the-property-is-refused.md). Požadavky F10, F11.*
+
+Vlastnost typu výčet vychází skalárem uložené hodnoty a výčet se nenese. Rozšířením podmnožiny by byl výčet jako typ modelu: deklarace přenesená v témže jazyce a přeložená mezi C# a Javou, způsob uložení (číslo, pořadí, jméno členu) jako fakt vlastnosti a jeho zápis prostředkem každého cíle (`@Enumerated`, `EnumStringType`, `HasConversion`, u Dapperu a MyBatisu převod v dotazu). Je třeba rozhodnout, zda deklarace je nový druh artefaktu, jak se čte výčet z jiného sestavení a co s literálem výčtu v dotazu.
 
 #### Jméno schématu a jména generátoru klíče jdou do mapování neoddělená
 *Práce a rozhodnutí. Oddělování jmen tabulek a sloupců v [`architecture.md`](./architecture.md) §5 (jméno, které je klíčovým slovem cíle); vzor odmítnutí tam, kde oddělený tvar není, rozh. [217](./decisions/217-what-the-host-of-native-sql-reads-inside-a-bracketed-name-goes-out-behind-its-escape-and-refuses-the-query-where-it-has-none.md). Požadavky F7, F9, F11.*

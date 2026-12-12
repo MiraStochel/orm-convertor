@@ -407,6 +407,189 @@ public abstract class AbstractEntityBuilder
     public void SetRowFilter(string filter) => EntityMap.RowFilter ??= filter;
 
     /// <summary>
+    /// Records what the source framework reads the rows of the entity from where that is not
+    /// the table the map names (decision 230), as the source shows it. The first statement
+    /// stands; the model does not validate.
+    /// </summary>
+    public void SetRowSource(string source) => EntityMap.RowSource ??= source;
+
+    /// <summary>
+    /// The same statement about a class the mapping names rather than the one being read -
+    /// NHibernate's &lt;subclass name="…"&gt;, whose class another unit declares. Whether it is
+    /// an entity of the conversion is known once every unit is read, so the statement waits
+    /// for <see cref="ReportStatedBaseTypes"/>.
+    /// </summary>
+    public void StateRowSourceOf(string entityName, string source)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(entityName);
+
+        if (!statedRowSources.Contains((entityName, source)))
+        {
+            statedRowSources.Add((entityName, source));
+        }
+    }
+
+    /// <summary>
+    /// Records that the source maps the class being read as no entity although the conversion
+    /// reads it as one - Jakarta Persistence's @MappedSuperclass, a base class no set and no
+    /// configuration of an EF Core context names. An entity deriving from it is no subclass of
+    /// a mapped hierarchy (decision 230).
+    /// </summary>
+    public void MarkUnmappedBaseClass() => unmappedBaseClasses.Add(EntityMap);
+
+    /// <summary>The classes <see cref="MarkUnmappedBaseClass"/> was stated of.</summary>
+    private readonly HashSet<EntityMap> unmappedBaseClasses = [];
+
+    /// <summary>
+    /// Records that a unit of the conversion declares an enumeration of this name
+    /// (decision 231). The declaration itself is not read; the name is what
+    /// <see cref="PlaceEnumerations"/> recognizes a property typed by it with.
+    /// </summary>
+    public void DeclareEnumeration(string name)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        declaredEnumerations.Add(SimpleEntityName(name));
+    }
+
+    /// <summary>
+    /// Records that the mapping reads the property as an enumeration (decision 231) - JPA's
+    /// @Enumerated, NHibernate's EnumStringType - and, where it says so, whether the column
+    /// holds the name of the value rather than its number.
+    /// </summary>
+    /// <param name="construct">The statement as the source spells it, for the record of one that found no enumeration to apply to.</param>
+    public void MarkEnumeration(string propertyName, bool? storedAsText, string construct)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(propertyName);
+        markedEnumerations[(EntityMap, propertyName)] = (storedAsText ?? markedEnumerations.GetValueOrDefault((EntityMap, propertyName)).StoredAsText, construct);
+    }
+
+    /// <summary>
+    /// Notes the database type the catalog read for the column of a property, where the model
+    /// does not take it as a fact (decision 231): <see cref="PlaceEnumerations"/> types a
+    /// property of a type outside the vocabulary by what its column holds.
+    /// </summary>
+    public void NoteColumnType(EntityMap entityMap, string propertyName, DatabaseType type)
+        => notedColumnTypes[(entityMap, propertyName)] = type;
+
+    private readonly Dictionary<(EntityMap Entity, string Property), DatabaseType> notedColumnTypes = [];
+
+    private readonly HashSet<string> declaredEnumerations = new(StringComparer.Ordinal);
+
+    /// <summary>The enumerations the units read so far declare.</summary>
+    public IReadOnlyCollection<string> DeclaredEnumerations => declaredEnumerations;
+
+    /// <summary>Whether a property of the conversion was typed by the enumeration - what a unit declaring nothing else gave it.</summary>
+    public bool TypesAProperty(string enumeration) => placedEnumerations.Contains(enumeration);
+
+    private readonly HashSet<string> placedEnumerations = new(StringComparer.Ordinal);
+
+    private readonly Dictionary<(EntityMap Entity, string Property), (bool? StoredAsText, string Construct)> markedEnumerations = [];
+
+    /// <summary>
+    /// Gives every property typed by an enumeration the scalar its column holds
+    /// (decision 231). The model carries neither the declaration of an enumeration nor how
+    /// the source stores its values, so the name written into the output named a type the
+    /// output did not declare - nothing of it compiled, in the source's own language either -
+    /// and in the other ecosystem a type that language does not have. The scalar is the
+    /// stored value: text where the mapping stores the name, else the family of the column's
+    /// database type where the mapping or the catalog states one, else the whole number every
+    /// source framework stores an enumeration as. One loss per property says so. Runs once
+    /// the catalog has spoken and before the names resolve, so the property is a scalar for
+    /// everything that reads its type after - the query parsers among them, which type a
+    /// parameter compared with it by the stored value.
+    /// </summary>
+    private void PlaceEnumerations()
+    {
+        foreach (var entityMap in EntityMaps)
+        {
+            foreach (var propertyMap in entityMap.PropertyMaps)
+            {
+                var marked = markedEnumerations.TryGetValue((entityMap, propertyMap.Property.Name), out var mark);
+                var storedAsText = mark.StoredAsText;
+
+                if (propertyMap.Property.Type is not { Category: LangTypeCategory.Unknown, SourceName: { } written } type)
+                {
+                    // The mapping reads as an enumeration a property whose type is none: the
+                    // statement has nothing to apply to, and saying so is all that is left (decision 048).
+                    if (marked && markedEnumerations.Remove((entityMap, propertyMap.Property.Name)))
+                    {
+                        Report(new ConversionRecord
+                        {
+                            Kind = ConversionRecordKind.Loss,
+                            Framework = Descriptor.Framework,
+                            Entity = entityMap.Entity.Name,
+                            Property = propertyMap.Property.Name,
+                            Reason = $"{mark.Construct} reads the property as an enumeration, and its type is no enumeration; "
+                                + "the statement has nothing to apply to and is dropped (decision 231).",
+                        });
+                    }
+
+                    continue;
+                }
+
+                var name = SimpleEntityName(written.TrimEnd('?'));
+
+                // A type no unit declares and no mapping marks, over a column the mapping or the
+                // catalog types as a whole number or a text: that is how a framework stores an
+                // enumeration declared elsewhere - the usual case, the declaration being no
+                // mapping unit -, so the property is the stored value all the same. A navigation
+                // is not asked: its type names a class, whatever column shares its name.
+                var known = marked || declaredEnumerations.Contains(name);
+                DatabaseType? columnType = propertyMap.Type
+                    ?? (notedColumnTypes.TryGetValue((entityMap, propertyMap.Property.Name), out var noted) ? noted : null);
+                var storedAsScalar = !known
+                    && columnType is DatabaseType.Char or DatabaseType.VarChar or DatabaseType.Text
+                        or DatabaseType.TinyInt or DatabaseType.SmallInt or DatabaseType.Integer or DatabaseType.BigInt
+                    && !ColumnMember.IsNavigation(entityMap, propertyMap);
+
+                if ((!known && !storedAsScalar) || FindEntityMap(name) is not null)
+                {
+                    continue;
+                }
+
+                var (scalar, origin) = (storedAsText, columnType) switch
+                {
+                    (true, _) => (ScalarType.String, "the name of the value, as the mapping stores it"),
+                    (_, DatabaseType.Char or DatabaseType.VarChar or DatabaseType.Text) => (ScalarType.String, $"the name of the value, the column being {columnType}"),
+                    (_, DatabaseType.TinyInt) => (ScalarType.Byte, "the number of the value, the column being TinyInt"),
+                    (_, DatabaseType.SmallInt) => (ScalarType.Short, "the number of the value, the column being SmallInt"),
+                    (_, DatabaseType.BigInt) => (ScalarType.Long, "the number of the value, the column being BigInt"),
+                    (_, DatabaseType.Integer) => (ScalarType.Int, "the number of the value, the column being Integer"),
+                    _ => (ScalarType.Int, "the number of the value, which every source framework stores where nothing says otherwise"),
+                };
+
+                propertyMap.Property.Type = LangType.Scalar(scalar, type.IsNullable || written.EndsWith('?'));
+                placedEnumerations.Add(name);
+
+                // The framework's own type name for the enumeration is no type of the database.
+                if (propertyMap.SourceSqlType is { } literal && literal.Contains(name, StringComparison.Ordinal))
+                {
+                    propertyMap.SourceSqlType = null;
+                }
+
+                Report(new ConversionRecord
+                {
+                    Kind = ConversionRecordKind.Loss,
+                    Framework = Descriptor.Framework,
+                    Entity = entityMap.Entity.Name,
+                    Property = propertyMap.Property.Name,
+                    Reason = (known
+                            ? $"The property is typed by the enumeration '{name}', and the intermediate representation carries neither "
+                                + "the declaration of an enumeration nor how the source stores its values, so the output types the property by "
+                            : $"The property is typed by '{name}', which no unit of the conversion declares, over a column of a whole number "
+                                + "or a text - the way an enumeration declared elsewhere is stored; the intermediate representation carries "
+                                + "neither such a type nor its conversion, so the output types the property by ")
+                        + $"the stored value - {scalar}, {origin} - and a query compares it with that value (decision 231). The "
+                        + "type and its conversion are the consumer's to declare in the target's own terms.",
+                });
+            }
+        }
+    }
+
+    /// <summary>Row sources stated by name, waiting for <see cref="ReportStatedBaseTypes"/>.</summary>
+    private readonly List<(string EntityName, string Source)> statedRowSources = [];
+
+    /// <summary>
     /// Records a filter the source framework puts on the rows of the collection behind a
     /// navigation and the representation does not carry (decision 225), as the source shows
     /// it. The relation is the one the navigation already carries; the first statement stands.
@@ -510,7 +693,7 @@ public abstract class AbstractEntityBuilder
             return; // the same statement twice is not an event
         }
 
-        excludedProperties.Add(new ExcludedProperty(EntityMap, propertyName, holdsValue, valueClass));
+        excludedProperties.Add(new ExcludedProperty(EntityMap, propertyName, holdsValue, valueClass, construct));
         Report(new ConversionRecord
         {
             Kind = ConversionRecordKind.Loss,
@@ -541,7 +724,7 @@ public abstract class AbstractEntityBuilder
         }
     }
 
-    private sealed record ExcludedProperty(EntityMap Entity, string PropertyName, bool HoldsValue, string? ValueClass);
+    private sealed record ExcludedProperty(EntityMap Entity, string PropertyName, bool HoldsValue, string? ValueClass, string Construct);
 
     /// <summary>Properties waiting for <see cref="DropExcludedMembers"/>; builder state like the pending key classes.</summary>
     private readonly List<ExcludedProperty> excludedProperties = [];
@@ -1255,9 +1438,16 @@ public abstract class AbstractEntityBuilder
     /// one (the first entry of a C# base list), or an interface. It decides what is said
     /// about a name no unit of the conversion declares.
     /// </param>
-    public void AddStatedBaseType(string baseTypeName, StatedBaseTypeKind kind)
+    /// <param name="mapsHierarchy">
+    /// Whether the source framework maps a hierarchy over a class and its base class where both
+    /// are entities - EF Core by convention, Jakarta Persistence by the specification; the
+    /// deriving entity then reads its rows through the hierarchy (decision 230). A source that
+    /// maps each class by a document of its own (NHibernate) says so where the document does,
+    /// and one that maps no class (Dapper, MyBatis) never.
+    /// </param>
+    public void AddStatedBaseType(string baseTypeName, StatedBaseTypeKind kind, bool mapsHierarchy = false)
     {
-        var claim = new StatedBaseType(EntityMap, baseTypeName, kind);
+        var claim = new StatedBaseType(EntityMap, baseTypeName, kind, mapsHierarchy);
 
         if (!statedBaseTypes.Contains(claim))
         {
@@ -1296,6 +1486,16 @@ public abstract class AbstractEntityBuilder
         var pending = statedBaseTypes.ToList();
         statedBaseTypes.Clear();
 
+        foreach (var (entityName, source) in statedRowSources)
+        {
+            if (FindEntityMap(entityName) is { } stated)
+            {
+                stated.RowSource ??= source;
+            }
+        }
+
+        statedRowSources.Clear();
+
         foreach (var claim in pending)
         {
             var entity = claim.Entity.Entity.Name;
@@ -1308,6 +1508,46 @@ public abstract class AbstractEntityBuilder
 
             if (baseEntity is not null)
             {
+                // The deriving entity reads its rows through the hierarchy - the rows of the
+                // base class's table its discriminator names, or its own table joined with the
+                // base's - and as a flat class it would be read over a table of its own name
+                // (decision 230).
+                // A base class the source maps as no entity - a mapped superclass - makes no
+                // hierarchy: the deriving entity reads its own table, and what the model does
+                // not carry is the members it inherits, which it remembers as it does the
+                // members a construct took out.
+                if (claim.MapsHierarchy && unmappedBaseClasses.Contains(baseEntity))
+                {
+                    var ancestor = baseEntity;
+                    while (ancestor is not null && unmappedBaseClasses.Contains(ancestor))
+                    {
+                        foreach (var member in ancestor.Entity.Properties)
+                        {
+                            if (claim.Entity.Entity.Properties.All(own => own.Name != member.Name))
+                            {
+                                claim.Entity.ExcludedMembers.TryAdd(
+                                    member.Name,
+                                    $"its base class '{ancestor.Entity.Name}', which the source maps as no entity and whose members the model leaves on that class");
+                            }
+                        }
+
+                        var next = pending.FirstOrDefault(c => ReferenceEquals(c.Entity, ancestor) && c.Kind != StatedBaseTypeKind.Interface);
+                        var above = next is null ? null : FindEntityMap(next.BaseTypeName);
+                        ancestor = ReferenceEquals(above, ancestor) ? null : above;
+                    }
+
+                    // Above the classes the source maps as no entity stands one it does: the
+                    // hierarchy reaches the deriving entity through them.
+                    if (ancestor is not null)
+                    {
+                        claim.Entity.RowSource ??= $"the hierarchy the source maps over it and its base class '{ancestor.Entity.Name}'";
+                    }
+                }
+                else if (claim.MapsHierarchy)
+                {
+                    claim.Entity.RowSource ??= $"the hierarchy the source maps over it and its base class '{baseEntity.Entity.Name}'";
+                }
+
                 Report(new ConversionRecord
                 {
                     Kind = ConversionRecordKind.Loss,
@@ -1357,7 +1597,7 @@ public abstract class AbstractEntityBuilder
     /// <summary>
     /// One pending base type claim; see <see cref="AddStatedBaseType"/>.
     /// </summary>
-    private sealed record StatedBaseType(EntityMap Entity, string BaseTypeName, StatedBaseTypeKind Kind);
+    private sealed record StatedBaseType(EntityMap Entity, string BaseTypeName, StatedBaseTypeKind Kind, bool MapsHierarchy);
 
     /// <summary>
     /// Stated base types waiting for the entities of the conversion to be known. Emptied by
@@ -1684,7 +1924,10 @@ public abstract class AbstractEntityBuilder
                 held.Add((SimpleEntityName(valueClass), mark.Entity, mark.PropertyName));
             }
 
+            // The entity remembers the member it lost, for the queries that still name it
+            // (decision 230).
             RemoveProperty(mark.Entity, mark.PropertyName);
+            mark.Entity.ExcludedMembers[mark.PropertyName] = mark.Construct;
             removed.Add((mark.Entity, mark.PropertyName));
         }
 
@@ -1768,6 +2011,7 @@ public abstract class AbstractEntityBuilder
                         + "entity (decision 177).",
                 });
                 RemoveProperty(entityMap, property.Name);
+                entityMap.ExcludedMembers[property.Name] = $"the value type '{SimpleEntityName(named)}' of the source";
                 removed.Add((entityMap, property.Name));
             }
         }
@@ -3838,6 +4082,10 @@ public abstract class AbstractEntityBuilder
         DissolveKeyClasses();
         DropExcludedMembers();
         ResolveConventionNavigations();
+
+        // An enumeration is typed by the value its column holds (decision 231): here, after
+        // the catalog has had its say about the column and before any name resolves.
+        PlaceEnumerations();
 
         // The two steps here that change nothing in the model: a base type naming another
         // entity of the conversion is a mapped hierarchy, the model has no place for one,

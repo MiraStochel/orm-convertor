@@ -122,6 +122,29 @@ public sealed class JavaClassReader
         return true;
     }
 
+    /// <summary>
+    /// Consumes the word enum and notes the name that follows it: the declaration is skipped
+    /// whole, but that the name is an enumeration is a fact the entity reading needs
+    /// (decision 231).
+    /// </summary>
+    private bool TryConsumeEnum()
+    {
+        if (!TryConsumeWord("enum"))
+        {
+            return false;
+        }
+
+        if (Current.Kind == JavaTokenKind.Identifier)
+        {
+            enumerations.Add(Current.Text);
+        }
+
+        return true;
+    }
+
+    /// <summary>The names of the enumerations the unit declares, at any depth.</summary>
+    private readonly List<string> enumerations = [];
+
     private string ConsumeIdentifier(string expectation)
     {
         if (Current.Kind != JavaTokenKind.Identifier)
@@ -205,7 +228,7 @@ public sealed class JavaClassReader
             }
         }
 
-        return new JavaCompilationUnit(package, imports, classes, interfaces);
+        return new JavaCompilationUnit(package, imports, classes, interfaces) { Enumerations = [.. enumerations] };
     }
 
     private string ReadQualifiedName()
@@ -279,7 +302,7 @@ public sealed class JavaClassReader
             return (null, ReadInterfaceBody(annotations, modifiers, line));
         }
 
-        if (TryConsumeWord("enum") || TryConsumeWord("record"))
+        if (TryConsumeEnum() || TryConsumeWord("record"))
         {
             ConsumeIdentifier("expected a name");
             SkipUntilBlock();
@@ -363,7 +386,7 @@ public sealed class JavaClassReader
             return;
         }
 
-        if (TryConsumeWord("class") || TryConsumeWord("interface") || TryConsumeWord("enum") || TryConsumeWord("record"))
+        if (TryConsumeWord("class") || TryConsumeWord("interface") || TryConsumeEnum() || TryConsumeWord("record"))
         {
             ConsumeIdentifier("expected a name");
             SkipUntilBlock();
@@ -498,7 +521,7 @@ public sealed class JavaClassReader
             return;
         }
 
-        if (TryConsumeWord("interface") || TryConsumeWord("enum") || TryConsumeWord("record"))
+        if (TryConsumeWord("interface") || TryConsumeEnum() || TryConsumeWord("record"))
         {
             ConsumeIdentifier("expected a name");
             SkipUntilBlock();

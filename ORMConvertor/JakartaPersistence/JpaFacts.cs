@@ -38,6 +38,9 @@ public sealed class JpaEntityFacts
     /// </summary>
     public string? RowFilter { get; set; }
 
+    /// <summary>What the entity reads its rows from where that is not its table, or null (decision 230).</summary>
+    public string? RowSource { get; set; }
+
     /// <summary>
     /// The source declared the class a mapped superclass, which says it is not an entity
     /// at all. Kept apart from <see cref="Unread"/> because the loss is a different one -
@@ -77,6 +80,12 @@ public enum JpaAttributeKind
 
 public sealed class JpaAttributeFacts
 {
+    /// <summary>Whether @Enumerated states the attribute is an enumeration (decision 231).</summary>
+    public bool Enumerated { get; set; }
+
+    /// <summary>Whether @Enumerated stores the name of the value (EnumType.STRING) rather than its position.</summary>
+    public bool EnumeratedAsText { get; set; }
+
     /// <summary>The @Convert annotation of the attribute as written, or null (decision 223).</summary>
     public string? ValueConversion { get; set; }
 

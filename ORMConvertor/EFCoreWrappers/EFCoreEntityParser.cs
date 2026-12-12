@@ -104,8 +104,18 @@ public class EFCoreEntityParser : CSharpEntityParser
     protected override string FieldNote
         => "EF Core maps no field by convention, so no column is lost with it, only the member.";
 
+    /// <summary>EF Core maps a class and its base class as one hierarchy where both are entity types - one table by convention (decision 230).</summary>
+    protected override bool MapsHierarchies => true;
+
     protected override void ParseClassAttributes(ClassDeclarationSyntax classDeclaration)
     {
+        // A class the contexts of the conversion name no set and no configuration for is no
+        // entity type of the model: deriving from it maps no hierarchy (decision 230).
+        if (context.LeavesOut(classDeclaration.Identifier.Text))
+        {
+            entityBuilder.MarkUnmappedBaseClass();
+        }
+
         foreach (var attr in classDeclaration.AttributeLists.SelectMany(l => l.Attributes))
         {
             var name = TrimAttribute(attr.Name.ToString());
@@ -306,14 +316,23 @@ public class EFCoreEntityParser : CSharpEntityParser
     /// A property named either through nameof or as a plain string, the two spellings
     /// [Index] and [PrimaryKey] both admit.
     /// </summary>
+    /// <summary>
+    /// The member an annotation names: a string literal, or nameof over the member - bare, or
+    /// qualified by its type (<c>nameof(Dispatch.Origin)</c>), which is how an annotation
+    /// names a member of another class; the name is the last part either way.
+    /// </summary>
     private static string? ReadPropertyName(ExpressionSyntax expression) => expression switch
     {
-        InvocationExpressionSyntax inv
-            when inv.Expression is IdentifierNameSyntax id
-              && id.Identifier.Text == "nameof"
-              && inv.ArgumentList.Arguments.Count == 1
-              && inv.ArgumentList.Arguments[0].Expression is IdentifierNameSyntax propName
-            => propName.Identifier.Text,
+        InvocationExpressionSyntax
+        {
+            Expression: IdentifierNameSyntax { Identifier.Text: "nameof" },
+            ArgumentList.Arguments: [{ Expression: var named }],
+        } => named switch
+        {
+            IdentifierNameSyntax identifier => identifier.Identifier.Text,
+            MemberAccessExpressionSyntax member => member.Name.Identifier.Text,
+            _ => null,
+        },
         _ => GetString(expression),
     };
 
@@ -1150,17 +1169,7 @@ public class EFCoreEntityParser : CSharpEntityParser
     {
         var argument = attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression;
 
-        var value = argument switch
-        {
-            null => null,
-            InvocationExpressionSyntax inv
-                when inv.Expression is IdentifierNameSyntax id
-                  && id.Identifier.Text == "nameof"
-                  && inv.ArgumentList.Arguments.Count == 1
-                  && inv.ArgumentList.Arguments[0].Expression is IdentifierNameSyntax propName
-                => propName.Identifier.Text,
-            _ => GetString(argument),
-        };
+        var value = argument is null ? null : ReadPropertyName(argument);
 
         if (string.IsNullOrWhiteSpace(value))
         {

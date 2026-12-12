@@ -266,4 +266,37 @@ public class GroupedQueryTest
             Assert.Contains(result.Sources, s => s.ContentType.IsQuery());
         }
     }
+    private const string FirstOfEachGroupLinq = """
+        public void Query()
+        {
+            var q = ctx.Customers
+                .GroupBy(c => c.CustomerName)
+                .Select(g => g.OrderByDescending(c => c.CustomerID).First())
+                .ToList();
+        }
+        """;
+
+    /// <summary>
+    /// The first row of each group - <c>GroupBy(…).Select(g =&gt; g.OrderBy(…).First())</c> - is
+    /// not read as the ranking function over an intermediate result it would be in SQL, and a
+    /// group has no whole entity to hand over in its place: left as a loss of the projection it
+    /// came out as <c>SELECT * … GROUP BY</c>, which SQL Server refuses (run over data
+    /// 2026-12-08). The query is refused in every target, naming the projection.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(TargetsOfALinqSource))]
+    public void TheFirstRowOfEachGroupIsRefused(ORMEnum target)
+    {
+        var result = ConversionHandler.Convert(
+            ORMEnum.EFCore,
+            target,
+            [.. CrossFrameworkInputs.MappingUnits(ORMEnum.EFCore), new ConversionSource { Content = FirstOfEachGroupLinq, ContentType = ConversionContentType.CSharp }]);
+
+        var refusal = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Failure && r.Feature == QueryFeature.Projection);
+        Assert.Contains("of a group is not a shape the query representation carries", refusal.Reason, StringComparison.Ordinal);
+        Assert.Contains("OrderByDescending(c => c.CustomerID).First()", refusal.Reason, StringComparison.Ordinal);
+        Assert.DoesNotContain(result.Sources, s => s.ContentType.IsQuery());
+    }
+
+    public static TheoryData<ORMEnum> TargetsOfALinqSource() => [.. Enum.GetValues<ORMEnum>()];
 }

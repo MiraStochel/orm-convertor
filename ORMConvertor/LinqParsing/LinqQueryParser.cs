@@ -4482,6 +4482,18 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                 row = ReadMaterializedShape(member, TryResolveInScope, AliasesOf(row), "projection");
                 return;
 
+            // A group has no whole entity to fall back on: a projection of the group the
+            // representation does not carry - g.OrderBy(…).First(), the first row of each
+            // group - would leave SELECT * beside GROUP BY, which no server reads, so the
+            // query is refused (the rule of decision 070; the reading as a ranking function
+            // over an intermediate result is not made, subset.md 2.9).
+            case var _ when groupingKeys.Count > 0:
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The projection '{body}' of a group is not a shape the query representation carries, and a grouped query has no whole entity to hand over in its place - the whole row beside a grouping is SQL no server reads; no artifact was generated.",
+                    QueryFeature.Projection);
+                return;
+
             default:
                 Report(
                     ConversionRecordKind.Loss,

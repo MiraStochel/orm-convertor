@@ -44,6 +44,24 @@ public class EntityMap
     public string? RowFilter { get; set; }
 
     /// <summary>
+    /// What the source framework reads the rows of the entity from where that is not the table
+    /// the map names and the representation does not carry it (decision 230) - the place of a
+    /// subclass in a mapped hierarchy, the tables of the subclasses a table-per-class root
+    /// unites, NHibernate's <c>&lt;subselect&gt;</c> -, as the source shows it; null where the
+    /// entity reads its table. A fact about the rows like <see cref="RowFilter"/>, which no
+    /// query lifts: the query builder refuses every query over the entity.
+    /// </summary>
+    public string? RowSource { get; set; }
+
+    /// <summary>
+    /// The members of the class that left the model with the construct that maps them
+    /// (decision 177), each with the construct as the source spells it. The entity has no
+    /// property of the name any more, and a query of the conversion may still name it: the
+    /// query builder refuses a query that does (decision 230).
+    /// </summary>
+    public Dictionary<string, string> ExcludedMembers { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
     /// The relation a member of a unique constraint stands for when the member names a
     /// navigation rather than a property (decision 130): an owning N:1 or 1:1, the only
     /// relations whose foreign key columns lie in this entity's table. Null when the name

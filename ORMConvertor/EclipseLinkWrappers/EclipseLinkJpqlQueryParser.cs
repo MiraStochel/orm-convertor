@@ -52,4 +52,8 @@ public sealed class EclipseLinkJpqlQueryParser(
     };
 
     protected override IReadOnlyDictionary<string, QueryObjectCall> ImplementationHints => Hints;
+
+    protected override bool ProjectedAssociationJoinsOuter => EclipseLinkDescriptor.Profile.ProjectedAssociationJoinsOuter;
+
+    protected override string Framework => "EclipseLink";
 }

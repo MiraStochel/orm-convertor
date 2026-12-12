@@ -177,4 +177,8 @@ public sealed record JavaCompilationUnit(
     string? Package,
     IReadOnlyList<string> Imports,
     IReadOnlyList<JavaClass> Classes,
-    IReadOnlyList<JavaInterface> Interfaces);
+    IReadOnlyList<JavaInterface> Interfaces)
+{
+    /// <summary>The names of the enumerations the unit declares, at any depth; their bodies are not read.</summary>
+    public IReadOnlyList<string> Enumerations { get; init; } = [];
+}

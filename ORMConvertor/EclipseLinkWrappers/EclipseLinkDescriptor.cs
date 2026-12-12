@@ -222,5 +222,12 @@ public static class EclipseLinkDescriptor
         // join written after a comma-separated range variable may name any root of the from
         // clause in its condition, before the comma and after it alike, and answers the rows
         // the same T-SQL answers.
-        JoinBindsToTheLastRangeVariable: false);
+        JoinBindsToTheLastRangeVariable: false,
+
+        // Measured against 5.0.0 by eclipselink/ProjectedAssociationClaimsTest: a path that
+        // ends in a single-valued association in the select list is joined outer, so a row
+        // without the associated entity comes back as a null, where Hibernate and the
+        // specification leave the row out. No row of the joined entity stands for that null,
+        // so the parser refuses the path by name.
+        ProjectedAssociationJoinsOuter: true);
 }

@@ -442,6 +442,20 @@ public sealed class EFCoreFluentConfigurationParser(
                     ReportUnread(call, entity.Name, null);
                     break;
 
+                // Rows the entity reads from elsewhere than its table (decision 230): the tables
+                // of its subclasses a table-per-class root unites, a SQL query or a function in
+                // place of the table. The call stays a fact the artifact leaves out, and the
+                // fact on the map is what a query over the entity is refused by.
+                case "UseTpcMappingStrategy":
+                    Write(entity, call, () => entityBuilder.SetRowSource("the tables of its subclasses, which UseTpcMappingStrategy() of its configuration unites with its own"));
+                    ReportUnread(call, entity.Name, null);
+                    break;
+
+                case "ToSqlQuery" or "ToFunction":
+                    Write(entity, call, () => entityBuilder.SetRowSource($"{Spelled(call)} of its configuration, in place of a table"));
+                    ReportUnread(call, entity.Name, null);
+                    break;
+
                 case "HasNoKey" when call.Arguments.Count == 0:
                     Write(entity, call, entityBuilder.MarkNoKey);
                     break;
@@ -933,6 +947,8 @@ public sealed class EFCoreFluentConfigurationParser(
     /// </summary>
     private EntityMap Entity(EntityRef entity)
     {
+        context.AddModelEntity(entity.Name);
+
         var existing = entityBuilder.EntityMaps.FirstOrDefault(em =>
                 string.Equals(em.Entity.Name, entity.Name, StringComparison.Ordinal)
                 && entity.Namespace is not null

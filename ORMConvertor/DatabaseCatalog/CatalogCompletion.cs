@@ -106,9 +106,64 @@ public static class CatalogCompletion
             }
         }
 
+        // A target whose demand is empty - Dapper, MyBatis - asks the catalog for no fact, and
+        // a property of a type outside the vocabulary is still typed by what its column holds
+        // (decision 231): the tables of the entities that have such a property are read for
+        // that alone. Nothing is written into the model and nothing is said: the record of
+        // the property names the column type it was given by.
+        else if (reader is not null && builder.EntityMaps.Any(em => HasAnUnplacedScalarType(builder, em)))
+        {
+            var stopwatch = Stopwatch.StartNew();
+            try
+            {
+                NoteColumnTypes(builder, reader);
+                state = CatalogConnectionState.Reached;
+            }
+            catch (Exception)
+            {
+                state = CatalogConnectionState.Unreachable;
+            }
+
+            stopwatch.Stop();
+            elapsed = stopwatch.Elapsed;
+        }
+
         InferLanguageTypes(builder);
 
         return new CatalogPhaseResult(state, elapsed);
+    }
+
+    private static bool HasAnUnplacedScalarType(AbstractEntityBuilder builder, EntityMap em)
+        => em.Entity.Name.Length > 0 && em.PropertyMaps.Any(pm => IsAnUnplacedScalar(builder, em, pm));
+
+    private static bool IsAnUnplacedScalar(AbstractEntityBuilder builder, EntityMap em, PropertyMap pm)
+        => !pm.IsTransient && pm.Property.Type is { Category: LangTypeCategory.Unknown } && !IsNavigation(builder, em, pm);
+
+    /// <summary>The column types of the properties of a type outside the vocabulary, read from the tables of their entities.</summary>
+    private static void NoteColumnTypes(AbstractEntityBuilder builder, ICatalogReader reader)
+    {
+        var entities = builder.EntityMaps.Where(em => HasAnUnplacedScalarType(builder, em)).ToList();
+
+        var lookups = reader.ReadTables([.. entities.Select(em => new TableRequest(
+            em.Entity.Name,
+            em.Schema,
+            em.Table is not null ? [em.Table] : EntityTableNaming.TableCandidatesFor(em.Entity.Name)))]);
+
+        foreach (var em in entities)
+        {
+            if (lookups.GetValueOrDefault(em.Entity.Name)?.Image is not { } image)
+            {
+                continue;
+            }
+
+            foreach (var pm in em.PropertyMaps.Where(pm => IsAnUnplacedScalar(builder, em, pm)))
+            {
+                if (image.FindColumn(pm.ColumnName ?? pm.Property.Name)?.Type is { } observed)
+                {
+                    builder.NoteColumnType(em, pm.Property.Name, observed);
+                }
+            }
+        }
     }
 
     /// <summary>
@@ -423,7 +478,11 @@ public static class CatalogCompletion
     /// phase upgrades before generation.
     /// </summary>
     private static Property? FindCollectionNavigation(EntityMap em, string targetName)
-        => em.Entity.Properties.FirstOrDefault(p =>
+        => OpenCollectionNavigations(em, targetName).FirstOrDefault();
+
+    /// <summary>Every collection navigation towards the named entity that no relation claims yet, in the order the class declares them.</summary>
+    private static IEnumerable<Property> OpenCollectionNavigations(EntityMap em, string targetName)
+        => em.Entity.Properties.Where(p =>
             p.Type is { Category: LangTypeCategory.Collection } type
             && ((type.ElementType is { Category: LangTypeCategory.Reference } reference && reference.TargetEntity == targetName)
                 || (type.ElementType is { Category: LangTypeCategory.Unknown } unknown && unknown.SourceName == targetName))
@@ -655,6 +714,15 @@ public static class CatalogCompletion
             pm.ColumnName = column.Name;
             ReportSupplied(builder, em, pm.Property.Name, MappingFactCategory.ColumnName,
                 $"Column name '{column.Name}' supplied by the database catalog from '{image.QualifiedName}'.");
+        }
+
+        // What the column holds, for a property whose language type is outside the vocabulary
+        // (decision 231): the scalar such a property leaves as follows the column whether or
+        // not the target can state a database type, so this is noted beside the model, not
+        // written into it - a fact the target cannot express would only be dropped again.
+        if (column.Type is { } observed && pm.Property.Type is { Category: LangTypeCategory.Unknown })
+        {
+            builder.NoteColumnType(em, pm.Property.Name, observed);
         }
 
         if (demand.Contains(MappingFactCategory.DatabaseType) && column.Type is not null)
@@ -1115,6 +1183,40 @@ public static class CatalogCompletion
         Dictionary<(string Schema, string Table), EntityMap> entityByTable,
         HashSet<(EntityMap, EntityMap)> ambiguousPairs)
     {
+        // Keys no trace of the source pairs with a collection, said once every key between the
+        // two tables has had its chance: a later key may still name one of the collections.
+        var unpaired = new List<(EntityMap Parent, EntityMap Child, int Keys)>();
+
+        CompleteInverseCollectionsByKey(builder, imageByEntity, entityByTable, ambiguousPairs, unpaired);
+
+        foreach (var (parent, child, keys) in unpaired.Distinct())
+        {
+            var open = OpenCollectionNavigations(parent, child.Entity.Name).ToList();
+
+            foreach (var collection in open)
+            {
+                builder.Report(new ConversionRecord
+                {
+                    Kind = ConversionRecordKind.Incompleteness,
+                    Framework = builder.Descriptor.Framework,
+                    Entity = parent.Entity.Name,
+                    Property = collection.Name,
+                    Category = MappingFactCategory.ForeignKeyColumns,
+                    Reason = $"The schema holds {(keys > 1 ? $"{keys} foreign keys" : "a foreign key")} from the table of '{child.Entity.Name}' to this entity's and the class "
+                        + $"{(open.Count > 1 ? $"{open.Count} collections" : "a collection")} of '{child.Entity.Name}' no relation claims; nothing in the source says which collection goes over "
+                        + "which key, so the catalog supplied the collection no relation (decision 015). An [InverseProperty] or a configured relationship names the pair.",
+                });
+            }
+        }
+    }
+
+    private static void CompleteInverseCollectionsByKey(
+        AbstractEntityBuilder builder,
+        Dictionary<EntityMap, TableImage> imageByEntity,
+        Dictionary<(string Schema, string Table), EntityMap> entityByTable,
+        HashSet<(EntityMap, EntityMap)> ambiguousPairs,
+        List<(EntityMap Parent, EntityMap Child, int Keys)> unpaired)
+    {
         foreach (var (child, image) in imageByEntity)
         {
             foreach (var fk in image.ForeignKeys)
@@ -1145,7 +1247,16 @@ public static class CatalogCompletion
                         && SimpleEntityName(r.TargetEntity) == child.Entity.Name)
                     .ToList();
 
-                if (existing.Count > 0)
+                // The relations the source or an earlier key of this pass gave the parent answer
+                // for this key where one of them carries its columns or still waits for some;
+                // a key none of them speaks of, beside a collection no relation claims yet, is
+                // that collection's to take - the second key between the two tables.
+                if (existing.Count > 0
+                    && (!OpenCollectionNavigations(parent, child.Entity.Name).Any()
+                        || existing.Any(r => (r.ColumnPairs.Count > 0
+                                ? r.ColumnPairs.Select(p => p.Source.ColumnName ?? p.Source.Property.Name)
+                                : builder.StatedForeignKeyColumns(r))
+                            is not { } columns || columns.SequenceEqual(orderedColumns, StringComparer.OrdinalIgnoreCase))))
                 {
                     CompleteExistingInverseRelation(builder, parent, child, existing, orderedColumns, fk);
                     continue;
@@ -1156,7 +1267,12 @@ public static class CatalogCompletion
                 // many-to-many detection reported the state.
                 if (!ambiguousPairs.Contains((parent, child)))
                 {
-                    SynthesizeInverseRelation(builder, parent, child, orderedColumns, fk);
+                    var keysBetween = image.ForeignKeys.Count(other =>
+                        !CoversWholeKey(image, other)
+                        && entityByTable.TryGetValue((other.ReferencedSchema.ToLowerInvariant(), other.ReferencedTable.ToLowerInvariant()), out var referenced)
+                        && ReferenceEquals(referenced, parent));
+
+                    SynthesizeInverseRelation(builder, parent, child, orderedColumns, fk, keysBetween, unpaired);
                 }
             }
         }
@@ -1265,7 +1381,8 @@ public static class CatalogCompletion
     }
 
     private static void SynthesizeInverseRelation(
-        AbstractEntityBuilder builder, EntityMap parent, EntityMap child, List<string> orderedColumns, ForeignKeyImage fk)
+        AbstractEntityBuilder builder, EntityMap parent, EntityMap child, List<string> orderedColumns, ForeignKeyImage fk, int keysBetween,
+        List<(EntityMap Parent, EntityMap Child, int Keys)> unpaired)
     {
         var navigation = FindCollectionNavigation(parent, child.Entity.Name);
 
@@ -1274,6 +1391,33 @@ public static class CatalogCompletion
             // A unidirectional relation seen from its far side - the owning side carries
             // it, so a parent without a collection is a fact, not a gap.
             return;
+        }
+
+        // Several foreign keys between the two tables, or several collections no relation
+        // claims: which collection goes over which key the schema does not say, and taking
+        // them in the order met crossed them. The source says it where the owning reference
+        // over these columns names the collection as its far end; without that trace no
+        // collection is given the key, and the record says so instead of a guess (decision 015).
+        var open = OpenCollectionNavigations(parent, child.Entity.Name).ToList();
+
+        if (keysBetween > 1 || open.Count > 1)
+        {
+            var named = child.Relations
+                .Where(r => r is { Role: RelationRole.Owning, InverseRelationName: not null }
+                    && SimpleEntityName(r.TargetEntity) == parent.Entity.Name
+                    && (r.ColumnPairs.Count > 0
+                        ? r.ColumnPairs.Select(p => p.Source.ColumnName ?? p.Source.Property.Name)
+                        : builder.StatedForeignKeyColumns(r) ?? []).SequenceEqual(orderedColumns, StringComparer.OrdinalIgnoreCase))
+                .Select(r => open.FirstOrDefault(p => p.Name == r.InverseRelationName))
+                .FirstOrDefault(p => p is not null);
+
+            if (named is null)
+            {
+                unpaired.Add((parent, child, keysBetween));
+                return;
+            }
+
+            navigation = named;
         }
 
         // The stated columns pair with the parent's key in the resolution phase, like any
