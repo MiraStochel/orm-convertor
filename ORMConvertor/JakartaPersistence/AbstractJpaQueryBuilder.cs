@@ -895,6 +895,18 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
             return [];
         }
 
+        // An implementation that writes the value of a parameter into the text once it writes its
+        // literals inline (EclipseLink 5.0.0, measured) writes a temporal one as the JDBC escape,
+        // which SQL Server reads as a datetime; the native SQL binds it (decision 113).
+        if (inline && Profile.InlineLiteralsWriteTemporalParameters
+            && Parameters.FirstOrDefault(p => JpaTemporalCasts.IsTemporal(p.Type)) is { } temporal)
+        {
+            ReportUnspoken(
+                $"{Profile.Implementation} writes the literals of this query inline for its grouping key and then writes the temporal parameter '{QueryParameterNaming.IdentifierFor(temporal)}' into the text as a JDBC escape, which SQL Server reads as a datetime",
+                QueryFeature.QueryParameter);
+            return [];
+        }
+
         // A moment compared with a datetime column needs a conversion into datetime, which JPQL of
         // an implementation without one cannot write; its native SQL can (decision 237).
         if (Profile.DatetimeCast is null && Parameters.Any(p => !p.IsCollection && ComparisonWithDatetime(p) == DatetimeComparison.Datetime))

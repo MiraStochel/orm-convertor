@@ -147,6 +147,50 @@ public class MomentParameterTest
         Assert.Contains("s.LoggedAt >= cast(?1 as datetime)", Artifact(Hql(Native(ORMEnum.EclipseLink), "from Shipment s where s.LoggedAt >= :at"), ConversionContentType.JavaQuery));
     }
 
+    // ---- under the call that writes literals inline, EclipseLink writes the parameter too ----
+
+    private static string Grouped(string predicate)
+        => $"select case when s.ShipmentID = 1 then 1 else 0 end as KeyAccount, count(*) as Shipped from Shipment s where {predicate} group by case when s.ShipmentID = 1 then 1 else 0 end";
+
+    /// <summary>
+    /// A grouping key with a literal has EclipseLink write the literals of the query inline, and
+    /// then it writes a temporal parameter into the text as the JDBC escape, which SQL Server
+    /// reads as a datetime (eclipselink/InlineParameterClaimsTest): the query goes out in native
+    /// SQL, which binds the parameter as it does without the call - a datetime column's still
+    /// converted into a datetime, a collection expanded by the method.
+    /// </summary>
+    [Theory]
+    [InlineData("s.PlacedAt > :since", "since", "s.PlacedAt > ?1")]
+    [InlineData("s.Due = :day", "day", "s.Due = ?1")]
+    [InlineData("s.SentAt < :until", "until", "s.SentAt < ?1")]
+    [InlineData("s.LoggedAt = :logged", "logged", "s.LoggedAt = cast(?1 as datetime)")]
+    [InlineData("s.PlacedAt in :days", "days", "s.PlacedAt IN ")]
+    public void ATemporalParameterUnderInlineLiteralsGoesToNativeSqlInEclipseLink(string predicate, string name, string native)
+    {
+        var builder = Jpql(new EclipseLinkJpqlQueryBuilder(), Grouped(predicate));
+
+        var method = Artifact(builder, ConversionContentType.JavaQuery);
+        Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Fallback
+            && r.Feature == QueryFeature.QueryParameter
+            && r.Reason.Contains($"writes the temporal parameter '{name}' into the text as a JDBC escape", StringComparison.Ordinal));
+        Assert.Contains("em.createNativeQuery(", method);
+        Assert.Contains(native, method);
+        Assert.DoesNotContain("setHint", method);
+    }
+
+    /// <summary>A parameter of another scalar under the call stays JPQL, and so does a temporal one in Hibernate, which writes its literals inline without a call.</summary>
+    [Fact]
+    public void AnotherParameterUnderInlineLiteralsAndHibernateStayJpql()
+    {
+        var number = Jpql(new EclipseLinkJpqlQueryBuilder(), Grouped("s.ShipmentID > :id"));
+        Assert.Contains("where s.ShipmentID > :id", Artifact(number, ConversionContentType.JpqlQuery));
+        Assert.Contains(".setHint(QueryHints.BIND_PARAMETERS, HintValues.FALSE)", Artifact(number, ConversionContentType.JavaQuery));
+
+        var hibernate = Jpql(new HibernateJpqlQueryBuilder(), Grouped("s.Due = :day"));
+        Assert.Contains("where s.Due = :day", Artifact(hibernate, ConversionContentType.JpqlQuery));
+        Assert.DoesNotContain(hibernate.Records, r => r.Kind == ConversionRecordKind.Fallback);
+    }
+
     [Fact]
     public void HibernateWritesAMomentAgainstADatetimeInNativeSql()
     {

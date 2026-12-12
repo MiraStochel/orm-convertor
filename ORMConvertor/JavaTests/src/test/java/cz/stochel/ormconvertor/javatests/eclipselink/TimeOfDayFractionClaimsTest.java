@@ -1,7 +1,6 @@
 package cz.stochel.ormconvertor.javatests.eclipselink;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import cz.stochel.ormconvertor.javatests.TestDatabase;
 import cz.stochel.ormconvertor.javatests.TestSchema;
@@ -34,8 +33,7 @@ import org.junit.jupiter.api.Test;
  * min and case, in native SQL with the entity class, as a parameter of JPQL and of native SQL.
  * A coalesce over the attribute and a time of day projected by native SQL it returns as
  * java.sql.Time, at milliseconds - the type the driver reports for the column. A parameter of
- * a query that writes its literals inline (decision 113) it writes as a JDBC escape, which SQL
- * Server reads as a datetime and refuses to compare with a time.
+ * a query that writes its literals inline is InlineParameterClaimsTest.
  */
 @Tag("integration")
 class TimeOfDayFractionClaimsTest {
@@ -141,12 +139,6 @@ class TimeOfDayFractionClaimsTest {
                     "select id from " + TestDatabase.schemaName() + ".ElClocks where clock = ?1 order by id")
                     .setParameter(1, WHOLE).getResultList()));
         }
-    }
-
-    @Test
-    void anInlineParameterIsADatetime() {
-        assertThrows(RuntimeException.class, () -> work(asDatetime, em -> em.createQuery("select x.id from ElClock x where x.clock = :t order by x.id")
-                .setParameter("t", WHOLE).setHint("eclipselink.jdbc.bind-parameters", "false").getResultList()));
     }
 
     /** A java.sql.Time with its milliseconds, which its own toLocalTime drops. */

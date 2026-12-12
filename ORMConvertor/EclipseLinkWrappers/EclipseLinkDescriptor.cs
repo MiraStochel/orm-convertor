@@ -245,6 +245,12 @@ public static class EclipseLinkDescriptor
         TemporalCasts: new JpaTemporalCasts("datetime2", "date", "time", "datetimeoffset"),
         InlineLiteralsConvertValueLists: true,
 
+        // Measured against 5.0.0 with mssql-jdbc 13.4.0 by eclipselink/InlineParameterClaimsTest:
+        // under BIND_PARAMETERS false the value of a temporal parameter is written into the
+        // text as well, as a JDBC escape converted through java.sql in a zone, which SQL Server
+        // reads as a datetime. Native SQL binds it exactly, so such a query goes out there.
+        InlineLiteralsWriteTemporalParameters: true,
+
         // Measured against 5.0.0 with mssql-jdbc 13.4.0 by eclipselink/TimeOfDayFractionClaimsTest
         // (decision 236): a LocalTime attribute is read, written and bound whole under either
         // setting of sendTimeAsDatetime; a coalesce over it in the select list and a time of day
