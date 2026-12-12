@@ -449,11 +449,11 @@ public static class QueryShapeInputs
             myBatis: ["<foreach"]),
 
         ["ConstantOfAMoment"] = Hallmarks(
-            sql: ["o.PlacedAt > '2025-01-01 00:00:00'"],
+            sql: ["o.PlacedAt > '2025-01-01T00:00:00'"],
             linq: ["o.PlacedAt > DateTime.Parse(\"2025-01-01 00:00:00\")"],
-            hql: ["o.PlacedAt > '2025-01-01 00:00:00'"],
+            hql: ["o.PlacedAt > '2025-01-01T00:00:00'"],
             jpa: ["o.PlacedAt > {ts '2025-01-01 00:00:00'}"],
-            myBatis: ["o.PlacedAt &gt; '2025-01-01 00:00:00'"]),
+            myBatis: ["o.PlacedAt &gt; '2025-01-01T00:00:00'"]),
 
         // The LINQ target gets the translated form of decision 051.
         ["LikeWithAnAnchoredPattern"] = Hallmarks(
@@ -522,11 +522,11 @@ public static class QueryShapeInputs
         // LINQ mark leaves out the lift of the left side: a source that leaves the column nullable
         // (MyBatis) gets none.
         ["CoalesceOfAMomentWithAString"] = Hallmarks(
-            sql: ["COALESCE(o.PlacedAt, '2024-12-24 18:30:00') AS LastOrderAt", "o.PlacedAt > '2025-01-01 00:00:00'"],
+            sql: ["COALESCE(o.PlacedAt, '2024-12-24T18:30:00') AS LastOrderAt", "o.PlacedAt > '2025-01-01T00:00:00'"],
             linq: ["t.o.PlacedAt ?? DateTime.Parse(\"2024-12-24 18:30:00\")", "o.PlacedAt > DateTime.Parse(\"2025-01-01 00:00:00\")"],
-            hql: ["coalesce(o.PlacedAt, '2024-12-24 18:30:00') as LastOrderAt", "o.PlacedAt > '2025-01-01 00:00:00'"],
+            hql: ["coalesce(o.PlacedAt, '2024-12-24T18:30:00') as LastOrderAt", "o.PlacedAt > '2025-01-01T00:00:00'"],
             jpa: ["coalesce(o.PlacedAt, {ts '2024-12-24 18:30:00'}) as LastOrderAt", "o.PlacedAt > {ts '2025-01-01 00:00:00'}"],
-            myBatis: ["COALESCE(o.PlacedAt, '2024-12-24 18:30:00') AS LastOrderAt", "o.PlacedAt &gt; '2025-01-01 00:00:00'"]),
+            myBatis: ["COALESCE(o.PlacedAt, '2024-12-24T18:30:00') AS LastOrderAt", "o.PlacedAt &gt; '2025-01-01T00:00:00'"]),
 
         ["CaseInAProjection"] = Hallmarks(
             sql: ["CASE WHEN ol.Quantity > 5 THEN 'bulk' ELSE 'single' END AS Volume"],
@@ -661,7 +661,7 @@ public static class QueryShapeInputs
             eclipseLink: ["extract(year from o.PlacedAt) as PlacedYear", "case when o.CustomerId = 1 then 1 else 0 end as KeyAccount", "where o.CustomerId > 0", "group by extract(year from o.PlacedAt), o.CompanyId, case when o.CustomerId = 1 then 1 else 0 end", ".setHint(QueryHints.BIND_PARAMETERS, HintValues.FALSE)"]),
 
         ["DateArithmetic"] = Hallmarks(
-            sql: ["DATEADD(day, 30, o.PlacedAt) AS DueAt", "DATEDIFF(hour, '2025-01-01 00:00:00', o.PlacedAt) AS HoursFromNewYear", "WHERE DATEDIFF(day, o.PlacedAt, '2025-03-01 00:00:00') > 0"],
+            sql: ["DATEADD(day, 30, o.PlacedAt) AS DueAt", "DATEDIFF(hour, '2025-01-01T00:00:00', o.PlacedAt) AS HoursFromNewYear", "WHERE DATEDIFF(day, o.PlacedAt, '2025-03-01T00:00:00') > 0"],
             linq: ["DueAt = o.PlacedAt.", "AddDays(30)", "HoursFromNewYear = EF.Functions.DateDiffHour(DateTime.Parse(\"2025-01-01 00:00:00\"), o.PlacedAt)", ".Where(o => EF.Functions.DateDiffDay(o.PlacedAt, DateTime.Parse(\"2025-03-01 00:00:00\")) > 0)"],
             jpa: ["timestampadd(day, 30, o.PlacedAt) as DueAt", "timestampdiff(hour, {ts '2025-01-01 00:00:00'}, o.PlacedAt) as HoursFromNewYear", "where timestampdiff(day, o.PlacedAt, {ts '2025-03-01 00:00:00'}) > 0"]),
 

@@ -120,36 +120,6 @@ public class MomentAmongValuesTest(TestSchemaFixture fixture)
         Assert.Equal(converted, reader.GetString(1));
     }
 
-    /// <summary>
-    /// What the typing of a string as a moment does not carry: against a smalldatetime the
-    /// server converts the string into the type of the column and rounds it to the minute, so
-    /// the comparison differs from the one with a typed constant of the same moment, which is
-    /// how Hibernate writes it. Against a datetime2 it does not round the string to the scale
-    /// of the column, which is why a fraction of a second stays in a comparison and is
-    /// refused among the values of a COALESCE or a CASE only.
-    /// </summary>
-    [Fact]
-    public void TheServerRoundsAStringComparedWithASmallDateTimeToTheMinute()
-    {
-        fixture.SkipIfUnavailable();
-
-        using var connection = fixture.OpenConnection();
-        using var command = connection.CreateCommand();
-        command.CommandText =
-            """
-            DECLARE @held smalldatetime = '2025-03-31 10:21', @second datetime2(0) = '2025-03-31 10:20:31';
-            SELECT CASE WHEN @held > '2025-03-31 10:20:31' THEN 1 ELSE 0 END,
-                   CASE WHEN @held > CAST('2025-03-31 10:20:31.000000' AS datetimeoffset) THEN 1 ELSE 0 END,
-                   CASE WHEN @second > '2025-03-31 10:20:30.5' THEN 1 ELSE 0 END;
-            """;
-
-        using var reader = command.ExecuteReader();
-        Assert.True(reader.Read());
-        Assert.Equal(0, reader.GetInt32(0));
-        Assert.Equal(1, reader.GetInt32(1));
-        Assert.Equal(1, reader.GetInt32(2));
-    }
-
     // ---- The literal becomes the moment in every target ---------------------------
 
     [Fact]
@@ -166,11 +136,11 @@ public class MomentAmongValuesTest(TestSchemaFixture fixture)
             Artifact(Projecting(new HibernateJpqlQueryBuilder(), Value), ConversionContentType.JpqlQuery));
 
         Assert.Contains(
-            "COALESCE(c.AccountClosedDate, '2025-03-31 00:00:00')",
+            "COALESCE(c.AccountClosedDate, '2025-03-31T00:00:00')",
             Artifact(Projecting(new DapperSqlQueryBuilder(), Value), ConversionContentType.SqlQuery));
 
         Assert.Contains(
-            "coalesce(c.AccountClosedDate, '2025-03-31 00:00:00')",
+            "coalesce(c.AccountClosedDate, '2025-03-31T00:00:00')",
             Artifact(Projecting(new NHibernateHqlQueryBuilder(), Value), ConversionContentType.HqlQuery));
     }
 
@@ -192,10 +162,10 @@ public class MomentAmongValuesTest(TestSchemaFixture fixture)
     /// reader takes back the form the writer gives.
     /// </summary>
     [Theory]
-    [InlineData("(DateTime?)c.AccountOpenedDate ?? new DateTime(2025, 3, 31)", "COALESCE(c.AccountOpenedDate, '2025-03-31 00:00:00')")]
+    [InlineData("(DateTime?)c.AccountOpenedDate ?? new DateTime(2025, 3, 31)", "COALESCE(c.AccountOpenedDate, '2025-03-31T00:00:00')")]
     [InlineData("(DateOnly?)c.Since ?? c.Since", "COALESCE(c.Since, c.Since)")]
     [InlineData("(TimeOnly?)c.OpensAt ?? c.OpensAt", "COALESCE(c.OpensAt, c.OpensAt)")]
-    [InlineData("c.AccountClosedDate ?? new DateTime(2025, 3, 31)", "COALESCE(c.AccountClosedDate, '2025-03-31 00:00:00')")]
+    [InlineData("c.AccountClosedDate ?? new DateTime(2025, 3, 31)", "COALESCE(c.AccountClosedDate, '2025-03-31T00:00:00')")]
     public void TheLiftOfAMomentInLinqReadsAsTheValue(string value, string written)
     {
         var builder = new DapperSqlQueryBuilder { EntityMaps = [Customers()] };

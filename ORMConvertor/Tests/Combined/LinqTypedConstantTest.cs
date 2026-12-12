@@ -88,10 +88,10 @@ public class LinqTypedConstantTest
     /// the model carries, which T-SQL writes quoted.
     /// </summary>
     [Theory]
-    [InlineData("c.OpenedAt > DateTime.Parse(\"2025-03-31 10:20:30\")", "c.OpenedAt > '2025-03-31 10:20:30'")]
-    [InlineData("c.OpenedAt > DateTime.Parse(\"2025-03-31\")", "c.OpenedAt > '2025-03-31 00:00:00'")]
-    [InlineData("c.OpenedAt > System.DateTime.Parse(\"2025-03-31T10:20:30.1234567\")", "c.OpenedAt > '2025-03-31 10:20:30.1234567'")]
-    [InlineData("c.OpenedAt > new DateTime(2025, 3, 31, 10, 20, 30)", "c.OpenedAt > '2025-03-31 10:20:30'")]
+    [InlineData("c.OpenedAt > DateTime.Parse(\"2025-03-31 10:20:30\")", "c.OpenedAt > '2025-03-31T10:20:30'")]
+    [InlineData("c.OpenedAt > DateTime.Parse(\"2025-03-31\")", "c.OpenedAt > '2025-03-31T00:00:00'")]
+    [InlineData("c.OpenedAt > System.DateTime.Parse(\"2025-03-31T10:20:30.1234567\")", "c.OpenedAt > '2025-03-31T10:20:30.1234567'")]
+    [InlineData("c.OpenedAt > new DateTime(2025, 3, 31, 10, 20, 30)", "c.OpenedAt > '2025-03-31T10:20:30'")]
     [InlineData("c.Since >= DateOnly.Parse(\"2025-03-31\")", "c.Since >= '2025-03-31'")]
     [InlineData("c.Since >= new DateOnly(2025, 3, 31)", "c.Since >= '2025-03-31'")]
     [InlineData("c.Since >= new global::System.DateOnly(2025, 3, 31)", "c.Since >= '2025-03-31'")]

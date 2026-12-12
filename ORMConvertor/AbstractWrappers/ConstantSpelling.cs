@@ -9,8 +9,11 @@ namespace AbstractWrappers;
 /// and the forms a source may write it in (decisions 024, 233). One place for both readers
 /// of such a constant: the builder template, which types a string by the column it is
 /// compared with, and the LINQ reader, which reads the string of a <c>DateTime.Parse("…")</c>
-/// and its kin. Accepted are only forms T-SQL, HQL, C# and SQL Server all read the same,
-/// whatever the language of the connection or the machine:
+/// and its kin. Accepted are only forms T-SQL, HQL and C# all read the same whatever the
+/// language of the machine, and SQL Server whatever the language of the connection - with the
+/// one exception of datetime and smalldatetime, which read a date and a moment with a space
+/// by the DATEFORMAT of the language; the tool reads them as ISO, as English does, and writes
+/// a moment into SQL with a T (<see cref="ForSql"/>, decision 234):
 /// <list type="bullet">
 /// <item>a moment always with its time of day, because the JDBC escape the JPQL builder
 /// writes it into knows no shorter form, a fraction of a second only when the source wrote
@@ -74,6 +77,19 @@ public static class ConstantSpelling
         ScalarType.Duration => "a duration under a day in the form hh:mm:ss",
         _ => "a time of day in the ISO 8601 form",
     };
+
+    /// <summary>
+    /// The constant as T-SQL and HQL write it into SQL (decision 234): a moment with a T
+    /// between the date and the time of day, the one separated form datetime and
+    /// smalldatetime read the same under every language of the connection - with a space they
+    /// read it by its DATEFORMAT, under British English, German or Czech as year, day,
+    /// month. The model keeps the space, because the JDBC escape of JPQL knows no other form;
+    /// every other scalar is written as the model carries it.
+    /// </summary>
+    public static string ForSql(string text, ScalarType? scalar)
+        => scalar == ScalarType.DateTime && text.Length > 10 && text[10] == ' '
+            ? string.Concat(text.AsSpan(0, 10), "T", text.AsSpan(11))
+            : text;
 
     public static string? Moment(string text)
         => DateTime.TryParseExact(text, MomentForms, CultureInfo.InvariantCulture, DateTimeStyles.None, out var moment)

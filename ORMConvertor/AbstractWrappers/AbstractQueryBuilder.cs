@@ -4635,9 +4635,13 @@ public abstract partial class AbstractQueryBuilder
             return operand;
         }
 
+        // Against a smalldatetime or a datetime the server converts the string into that type,
+        // and the model carries what it converts it into (decision 234).
+        var legacy = scalar == ScalarType.DateTime ? LegacyMomentOf(other, aliases) : null;
+
         if (operand.Constant is { Type: ScalarType.String } constant)
         {
-            return Retype(constant, scalar, other!) is { } typed ? QueryOperand.Value(typed, operand.Function) : null;
+            return Retype(constant, scalar, other!, legacy) is { } typed ? QueryOperand.Value(typed, operand.Function) : null;
         }
 
         // A parameter among the values (decision 102) is left as it is - its scalar comes
@@ -4655,7 +4659,7 @@ public abstract partial class AbstractQueryBuilder
                     continue;
                 }
 
-                if (Retype(value.Constant!, scalar, other!) is not { } typed)
+                if (Retype(value.Constant!, scalar, other!, legacy) is not { } typed)
                 {
                     return null;
                 }
@@ -4786,6 +4790,11 @@ public abstract partial class AbstractQueryBuilder
             return expression;
         }
 
+        // Beside a smalldatetime or a datetime the value has that type and the server converts
+        // the string into it, a fraction of a second included; the model carries the result
+        // (decision 234).
+        var legacy = scalar == ScalarType.DateTime ? GoverningLegacyMoment(values.Where(v => !IsStringLiteral(v)), aliases) : null;
+
         var typed = new Queue<QueryOperand>(values.Count);
         foreach (var value in values)
         {
@@ -4808,9 +4817,24 @@ public abstract partial class AbstractQueryBuilder
             // and the server rounds the converted string to it ('…30.1239' beside a
             // datetime2(3) is …30.124, beside a datetime2(0) the next second); a target that
             // writes a typed constant keeps the fraction (Hibernate 7.4.5 casts it into a
-            // datetimeoffset). The scale is nothing the model carries, so a fraction of a
-            // second is refused where it would have to be rounded by it.
-            if (spelled.Contains('.', StringComparison.Ordinal))
+            // datetimeoffset). Beside a smalldatetime or a datetime the conversion is known and the
+            // model carries its result (decision 234); the scale of a datetime2 is nothing the
+            // model carries, so there a fraction of a second is refused where it would have to
+            // be rounded by it.
+            if (legacy is { } type)
+            {
+                if (LegacyMoment.Convert(value.Constant.Text, type, out var refusal) is not { } converted)
+                {
+                    Report(
+                        ConversionRecordKind.Failure,
+                        $"The string '{value.Constant.Text}' stands among the values of '{expression}', the others of which are a {LegacyName(type)}, and {refusal}; no artifact was generated.",
+                        QueryFeature.Expression);
+                    return null;
+                }
+
+                spelled = converted;
+            }
+            else if (spelled.Contains('.', StringComparison.Ordinal))
             {
                 Report(
                     ConversionRecordKind.Failure,
@@ -4872,18 +4896,120 @@ public abstract partial class AbstractQueryBuilder
     /// (<see cref="ConstantSpelling"/>): the value would fail in the database at run time,
     /// and here it fails with a record naming the column, or the subquery, and the scalar.
     /// </summary>
-    private QueryConstant? Retype(QueryConstant constant, ScalarType scalar, QueryOperand other)
+    private QueryConstant? Retype(QueryConstant constant, ScalarType scalar, QueryOperand other, LegacyMomentType? legacy)
     {
+        var compared = other.IsSubQuery ? "the value a subquery projects" : other.IsExpression ? $"the value '{other}'" : $"the column {other}";
         if (ConstantSpelling.Of(constant.Text, scalar) is not { } spelled)
         {
             Report(
                 ConversionRecordKind.Failure,
-                $"The string '{constant.Text}' is compared with {(other.IsSubQuery ? "the value a subquery projects" : other.IsExpression ? $"the value '{other}'" : $"the column {other}")}, which is {scalar}, and does not read as {ConstantSpelling.Expected(scalar)}; no artifact was generated.",
+                $"The string '{constant.Text}' is compared with {compared}, which is {scalar}, and does not read as {ConstantSpelling.Expected(scalar)}; no artifact was generated.",
                 QueryFeature.Filtering);
             return null;
         }
 
+        if (legacy is { } type)
+        {
+            if (LegacyMoment.Convert(constant.Text, type, out var refusal) is not { } converted)
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The string '{constant.Text}' is compared with {compared}, which is a {LegacyName(type)}, and {refusal}; no artifact was generated.",
+                    QueryFeature.Filtering);
+                return null;
+            }
+
+            spelled = converted;
+        }
+
         return QueryConstant.Of(spelled, scalar);
+    }
+
+    private static string LegacyName(LegacyMomentType type) => type == LegacyMomentType.SmallDateTime ? "smalldatetime" : "datetime";
+
+    /// <summary>
+    /// The SQL Server type of a moment where it is one of the two a string is converted into
+    /// (decision 234): a column whose literal type names smalldatetime or datetime, under MIN
+    /// and MAX as well; a subquery by its one projection; DATEADD by its moment; a COALESCE or
+    /// a CASE by the type of highest precedence among its moments
+    /// (<see cref="GoverningLegacyMoment"/>). Null for everything else - a datetime2, which is
+    /// what a column without the literal is (decision 019), a constant, a parameter, and
+    /// CURRENT_TIMESTAMP, which each provider of HQL and JPQL writes in its own way.
+    /// </summary>
+    private LegacyMomentType? LegacyMomentOf(QueryOperand? operand, Dictionary<string, EntityMap> aliases)
+    {
+        if (operand is null || string.Equals(operand.Function, "COUNT", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        if (operand.IsColumn)
+        {
+            return operand.Property == "*" ? null : LegacyMoment.Of(PropertyMapOfColumn(aliases, operand.Table, operand.Property!)?.SourceSqlType);
+        }
+
+        if (operand.IsSubQuery)
+        {
+            var body = Unwrap(operand.SubQuery!.Instructions);
+            return SingleProjection(body) is { } projection
+                ? LegacyMomentOf(projection, ScopeAliases(body, aliases, (aliases as Scope)?.Resolve ?? EntityFor))
+                : null;
+        }
+
+        if (!operand.IsExpression)
+        {
+            return null;
+        }
+
+        var expression = operand.Expression!;
+        if (expression.Function == QueryFunction.DateAdd)
+        {
+            return LegacyMomentOf(expression.Arguments![1], aliases);
+        }
+
+        return expression.Function == QueryFunction.Coalesce || expression.IsCase
+            ? GoverningLegacyMoment(expression.Leaves(), aliases)
+            : null;
+    }
+
+    /// <summary>
+    /// The type SQL Server gives a COALESCE or a CASE over moments, where it is a legacy one:
+    /// the type of highest precedence among the values that are moments - datetime2 before
+    /// datetime before smalldatetime -, so a single datetime2 among them leaves none. Constants
+    /// and parameters do not count: the string a source wrote there has the lowest precedence
+    /// of all, and a parameter takes its type from the column.
+    /// </summary>
+    private LegacyMomentType? GoverningLegacyMoment(IEnumerable<QueryOperand> values, Dictionary<string, EntityMap> aliases)
+    {
+        LegacyMomentType? governing = null;
+        foreach (var value in values)
+        {
+            if (value.IsConstant || value.IsParameter || ScalarOf(value, aliases) != ScalarType.DateTime)
+            {
+                continue;
+            }
+
+            if (LegacyMomentOf(value, aliases) is not { } type)
+            {
+                return null;
+            }
+
+            governing = governing == LegacyMomentType.DateTime ? governing : type;
+        }
+
+        return governing;
+    }
+
+    /// <summary>The property map of a column, resolved the way <see cref="ScalarOfColumn"/> resolves it.</summary>
+    private PropertyMap? PropertyMapOfColumn(Dictionary<string, EntityMap> aliases, string? table, string column)
+    {
+        if (table is not null)
+        {
+            return ColumnMember.TypedBy(aliases.GetValueOrDefault(table) ?? EntityFor(table), column);
+        }
+
+        return aliases.Values.Select(map => ColumnMember.TypedBy(map, column)).FirstOrDefault(p => p is not null)
+               ?? EntityMaps.Select(map => ColumnMember.TypedBy(map, column)).FirstOrDefault(p => p is not null);
     }
 
     private static string KeyOf(QueryParameter parameter)

@@ -6,7 +6,7 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Řetězec okamžiku proti `smalldatetime`](#řetězec-okamžiku-proti-sloupci-smalldatetime-zaokrouhlí-jen-server) | Nalezené problémy | rozhodnutí | F10, F11 |
+| [Escape `{ts}` EclipseLinku](#escape-ts-eclipselinku-může-na-sql-serveru-zaokrouhlit-okamžik-na-trojsetiny) | Nalezené problémy | práce, rozhodnutí | F10, F11 |
 | [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
 | [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
 | [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
@@ -44,10 +44,10 @@ Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překlad
 
 ### Jiné řádky bez záznamu
 
-#### Řetězec okamžiku proti sloupci `smalldatetime` zaokrouhlí jen server
-*Rozhodnutí. Podklad: `Combined/MomentAmongValuesTest` (`TheServerRoundsAStringComparedWithASmallDateTimeToTheMinute`); rozh. [024](./decisions/024-typed-query-operand.md), [232](./decisions/232-a-string-among-the-values-of-a-coalesce-or-a-case-beside-moments-is-the-moment-the-server-converts-it-into.md). Požadavky F10, F11.*
+#### Escape `{ts}` EclipseLinku může na SQL Serveru zaokrouhlit okamžik na trojsetiny
+*Práce, potom rozhodnutí. Podklad: `Combined/LegacyMomentTest` (`TheServerReadsAnOdbcTimestampAsADatetime`); rozh. [234](./decisions/234-a-string-against-a-datetime-or-a-smalldatetime-is-the-value-the-server-converts-it-into-and-sql-gets-a-moment-in-the-form-every-language-reads-alike.md). Požadavky F10, F11.*
 
-Řetězec porovnaný se sloupcem `smalldatetime` převede SQL Server na typ sloupce a zaokrouhlí ho na minutu: `PlacedAt > '2025-03-31 10:20:31'` je pro hodnotu `10:21` nepravda, proti typované konstantě téhož okamžiku pravda (změřeno). Nástroj řetězec typuje jako okamžik s přesností zápisu (rozh. 024) a cíl, který konstantu píše typovaně, ji nezaokrouhlí; Hibernate 7.4.5 píše `cast('…' as datetimeoffset)` (změřeno výpisem SQL kategorie `CoalesceOfAMomentWithAString`), EF Core a EclipseLink změřeny nejsou. Překlad dotazu s vteřinami v řetězci tak nad sloupcem `smalldatetime` může vrátit jiné řádky než zdroj, bez záznamu; přes nástroj celý směr spuštěn nebyl, fixture takový sloupec nemá. Totéž platí pro řetězec mezi hodnotami `COALESCE` a `CASE` vedle takového sloupce (rozh. 232). Model nese skalár `DateTime` pro `datetime2`, `datetime` i `smalldatetime` stejně; je třeba rozhodnout, zda řetězec s vteřinami odmítat tam, kde mapování nebo katalog říká `smalldatetime`, nebo ho zaokrouhlit při typování.
+Cíl JPQL píše konstantu okamžiku escapem JDBC `{ts '…'}`. Hibernate 7.4.5 ho čte sám a píše `cast(… as datetimeoffset)`; co z něj udělá EclipseLink 5.0.0 a ovladač JDBC, změřeno není. SQL Server sám čte escape ODBC `{ts '…'}` jako literál typu `datetime` (změřeno). Dojde-li k serveru beze změny, porovná se sloupec `datetime2` s konstantou zaokrouhlenou na trojsetiny sekundy (`.125` jako `.127`) a konstanta s víc než třemi číslicemi zlomku selže za běhu; první je jiný řádek bez záznamu. Je třeba změřit výpisem SQL EclipseLinku a porovnáním nad daty, co server dostane, a podle toho rozhodnout.
 
 ### Odmítnutí platného zdroje a záznamy
 

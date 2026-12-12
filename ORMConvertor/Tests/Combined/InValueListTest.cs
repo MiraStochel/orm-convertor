@@ -384,7 +384,7 @@ public class InValueListTest
             ConversionContentType.SqlQuery,
             "SELECT * FROM Sales.Orders AS o WHERE o.PlacedAt IN ('2025-01-01', @d)");
 
-        Assert.Contains("o.PlacedAt IN ('2025-01-01 00:00:00', @d)", Sql(builder));
+        Assert.Contains("o.PlacedAt IN ('2025-01-01T00:00:00', @d)", Sql(builder));
         Assert.Contains("DateTime d", Artifact(builder, ConversionContentType.CSharpQuery));
     }
 

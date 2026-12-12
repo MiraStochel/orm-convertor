@@ -494,9 +494,11 @@ public class SqlQueryVisitor(
         // The temporal scalars are quoted like DateTime: T-SQL reads a date, a time, a
         // datetimeoffset and a time-typed interval from a string literal (decision 071).
         // A byte array is not - a 0x… literal is already the SQL spelling.
+        // A moment goes out with a T, the form datetime and smalldatetime read the same under
+        // every language of the connection (decision 234).
         ScalarType.String or ScalarType.Char or ScalarType.Guid or ScalarType.DateTime
             or ScalarType.Date or ScalarType.TimeOfDay or ScalarType.DateTimeOffset or ScalarType.Duration
-            => $"'{constant.Text.Replace("'", "''")}'",
+            => $"'{ConstantSpelling.ForSql(constant.Text, constant.Type).Replace("'", "''")}'",
         ScalarType.Bool => string.Equals(constant.Text, "true", StringComparison.OrdinalIgnoreCase) ? "1" : "0",
         _ => constant.Text,
     };

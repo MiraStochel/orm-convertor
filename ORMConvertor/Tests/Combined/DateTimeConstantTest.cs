@@ -121,7 +121,7 @@ public class DateTimeConstantTest
         var builder = ParseLinq(new DapperSqlQueryBuilder(), ByDate);
 
         Assert.Contains(
-            "WHERE c.AccountOpenedDate > '2025-01-01 00:00:00'",
+            "WHERE c.AccountOpenedDate > '2025-01-01T00:00:00'",
             Artifact(builder, ConversionContentType.SqlQuery));
     }
 
@@ -131,7 +131,7 @@ public class DateTimeConstantTest
         var builder = ParseLinq(new NHibernateHqlQueryBuilder(), ByDate);
 
         Assert.Contains(
-            "where c.AccountOpenedDate > '2025-01-01 00:00:00'",
+            "where c.AccountOpenedDate > '2025-01-01T00:00:00'",
             Artifact(builder, ConversionContentType.HqlQuery));
     }
 
@@ -167,11 +167,11 @@ public class DateTimeConstantTest
     // ---- The spellings of the constructor the parser accepts -----------------------
 
     [Theory]
-    [InlineData("new DateTime(2025, 1, 1)", "2025-01-01 00:00:00")]
-    [InlineData("new System.DateTime(2025, 1, 1)", "2025-01-01 00:00:00")]
-    [InlineData("new global::System.DateTime(2025, 1, 1)", "2025-01-01 00:00:00")]
-    [InlineData("new DateTime(2025, 12, 31, 23, 59, 58)", "2025-12-31 23:59:58")]
-    [InlineData("new DateTime(2025, 12, 31, 23, 59, 58, 123)", "2025-12-31 23:59:58.123")]
+    [InlineData("new DateTime(2025, 1, 1)", "2025-01-01T00:00:00")]
+    [InlineData("new System.DateTime(2025, 1, 1)", "2025-01-01T00:00:00")]
+    [InlineData("new global::System.DateTime(2025, 1, 1)", "2025-01-01T00:00:00")]
+    [InlineData("new DateTime(2025, 12, 31, 23, 59, 58)", "2025-12-31T23:59:58")]
+    [InlineData("new DateTime(2025, 12, 31, 23, 59, 58, 123)", "2025-12-31T23:59:58.123")]
     public void EveryAcceptedSpellingYieldsTheSameIsoConstant(string construction, string expected)
     {
         var builder = ParseLinq(new DapperSqlQueryBuilder(), $"c.AccountOpenedDate > {construction}");
@@ -218,7 +218,7 @@ public class DateTimeConstantTest
             SampleData.CustomerSampleEFCore.Query,
             [Customers()]);
 
-        Assert.Contains("'2025-01-01 00:00:00'", Artifact(builder, ConversionContentType.SqlQuery));
+        Assert.Contains("'2025-01-01T00:00:00'", Artifact(builder, ConversionContentType.SqlQuery));
     }
 
     // ---- The other direction: the string T-SQL and HQL write a moment as ----------------
@@ -257,7 +257,7 @@ public class DateTimeConstantTest
             : ParseHql(new DapperSqlQueryBuilder(), "c.AccountOpenedDate > '2025-01-01'");
 
         Assert.Contains(
-            "c.AccountOpenedDate > '2025-01-01 00:00:00'",
+            "c.AccountOpenedDate > '2025-01-01T00:00:00'",
             Artifact(sql, ConversionContentType.SqlQuery));
     }
 

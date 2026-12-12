@@ -614,9 +614,10 @@ public sealed class NHibernateHqlQueryVisitor(
     {
         ScalarType.String or ScalarType.Char or ScalarType.Guid
             => $"'{constant.Text.Replace("'", "''")}'",
-        // HQL reads every temporal literal from a quoted string (decision 071).
+        // HQL reads every temporal literal from a quoted string (decision 071) and hands it to
+        // SQL as written, so a moment goes out with a T, as T-SQL writes it (decision 234).
         ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay
-            or ScalarType.DateTimeOffset or ScalarType.Duration => $"'{constant.Text}'",
+            or ScalarType.DateTimeOffset or ScalarType.Duration => $"'{ConstantSpelling.ForSql(constant.Text, constant.Type)}'",
         ScalarType.Bool => constant.Text.ToLowerInvariant(),
         _ when constant.Text.IndexOfAny(['e', 'E']) >= 0
             && decimal.TryParse(constant.Text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var number)

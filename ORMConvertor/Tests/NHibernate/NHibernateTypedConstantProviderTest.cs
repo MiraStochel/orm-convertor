@@ -7,8 +7,9 @@ namespace Tests.NHibernate;
 /// duration (decision 233), measured by its own query plan over a mapped model without a
 /// connection: HQL hands the quoted constant to SQL as written, so SQL Server converts it as it
 /// converted the source (Combined/TypedConstantServerTest) - against a duration stored as ticks
-/// too, where the server then refuses it -, and the LINQ provider binds a parsed constant as a
-/// parameter of the property's own type, whatever the column stores.
+/// too, where the server then refuses it, and a moment in the form with a T (decision 234) -,
+/// and the LINQ provider binds a parsed constant as a parameter of the property's own type,
+/// whatever the column stores.
 /// </summary>
 public class NHibernateTypedConstantProviderTest
 {
@@ -22,6 +23,7 @@ public class NHibernateTypedConstantProviderTest
             public virtual System.TimeSpan Elapsed { get; set; }
             public virtual System.TimeSpan Waited { get; set; }
             public virtual System.Guid Token { get; set; }
+            public virtual System.DateTime Placed { get; set; }
         }
         """;
 
@@ -34,6 +36,7 @@ public class NHibernateTypedConstantProviderTest
             <property name="Elapsed" type="TimeSpan" />
             <property name="Waited" type="TimeAsTimeSpan" />
             <property name="Token" type="Guid" />
+            <property name="Placed" type="DateTime" />
           </class>
         </hibernate-mapping>
         """;
@@ -43,6 +46,7 @@ public class NHibernateTypedConstantProviderTest
     [InlineData("c.Token = '6f9619ff-8b86-d011-b42d-00c04fc964ff'", "where customer0_.Token='6f9619ff-8b86-d011-b42d-00c04fc964ff'")]
     [InlineData("c.Waited > '01:30:00'", "where customer0_.Waited>'01:30:00'")]
     [InlineData("c.Elapsed > '01:30:00'", "where customer0_.Elapsed>'01:30:00'")]
+    [InlineData("c.Placed > '2025-03-31T10:20:30'", "where customer0_.Placed>'2025-03-31T10:20:30'")]
     public void HqlHandsTheQuotedConstantToSqlAsWritten(string predicate, string sql)
     {
         var compiled = GeneratedEntityCompiler.CompileOrFail(
