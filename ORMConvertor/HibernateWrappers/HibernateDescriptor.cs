@@ -163,11 +163,16 @@ public static class HibernateDescriptor
         TemporalCasts: new JpaTemporalCasts("LocalDateTime", "LocalDate", "LocalTime", "OffsetDateTime"),
 
         // Measured against 7.4.5.Final with mssql-jdbc 13.4.0 by hibernate/TimeOfDayFractionClaimsTest
-        // (decision 236): a LocalTime passed to setParameter is a datetime under the driver's
-        // default, which SQL Server refuses to compare with time(7), and is cut to milliseconds with
-        // sendTimeAsDatetime off, whatever the mapping and hibernate.type.java_time_use_direct_jdbc;
-        // cast(:t as LocalTime) over the ISO text compares it whole. A time of day projected by
-        // native SQL comes through java.sql.Time, at milliseconds.
-        BindsTimeOfDayAtMilliseconds: true,
+        // and hibernate/MomentClaimsTest (decisions 236 and 237): a LocalTime passed to setParameter
+        // is a datetime under the driver's default, which SQL Server refuses to compare with time(7),
+        // and is cut to milliseconds with sendTimeAsDatetime off; a LocalDateTime goes through
+        // java.sql.Timestamp in the zone of the JVM, so a moment in the hour Europe/Prague skips is
+        // moved by an hour (hibernate.type.java_time_use_direct_jdbc mends that in JPQL only, not in
+        // native SQL); an OffsetDateTime before 1582-10-15 goes through the Julian calendar. The conversion of the
+        // ISO text in the query compares each whole. A LocalDate binds exactly. A time of day
+        // projected by native SQL comes through java.sql.Time, at milliseconds. No name of HQL
+        // converts into datetime, and sql('cast(? as datetime)', :p) is refused in a comparison, so
+        // DatetimeCast stays null.
+        TemporalParametersAsText: new HashSet<ScalarType> { ScalarType.TimeOfDay, ScalarType.DateTime, ScalarType.DateTimeOffset },
         NativeSqlReadsTimeOfDayAtMilliseconds: true);
 }

@@ -1824,26 +1824,56 @@ public class SqlQueryReader(
     }
 
     /// <summary>
+    /// The scalar of a parameter's conversion the writers of the Java targets write (decisions
+    /// 236 and 237): time, datetime2 and datetimeoffset without a precision or with 7, datetime,
+    /// and datetime over a datetime2 - each over a bare variable. Null for anything else, which
+    /// <see cref="ReadCast"/> then reads as any other conversion.
+    /// </summary>
+    private static ScalarType? ParameterCast(CastCall cast)
+    {
+        static bool Full(SqlDataTypeReference type) => type.Parameters.Count == 0 || type.Parameters is [IntegerLiteral { Value: "7" }];
+
+        var scalar = cast.DataType switch
+        {
+            SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.Time } t when Full(t) => ScalarType.TimeOfDay,
+            SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.DateTime2 } t when Full(t) => ScalarType.DateTime,
+            SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.DateTimeOffset } t when Full(t) => ScalarType.DateTimeOffset,
+            SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.DateTime, Parameters.Count: 0 } => ScalarType.DateTime,
+            _ => (ScalarType?)null,
+        };
+
+        var operand = Unparenthesize(cast.Parameter);
+        var bare = operand is VariableReference
+            || (cast.DataType is SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.DateTime }
+                && operand is CastCall { DataType: SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.DateTime2 } through } inner
+                && Full(through) && Unparenthesize(inner.Parameter) is VariableReference);
+
+        return bare ? scalar : null;
+    }
+
+    /// <summary>
     /// <c>CAST(x AS type)</c> (decision 113), read only where the type is one the writer of
     /// the escape path writes back for a scalar of the vocabulary: <c>INT</c>, <c>BIGINT</c>,
     /// <c>REAL</c>, bare <c>FLOAT</c> and <c>NVARCHAR(MAX)</c>. A conversion with a length, a
     /// precision or into text that is not unicode could cut or change the value, which the
     /// model - carrying the scalar and not the type - would not carry, so it is refused by
-    /// name; so is a conversion into anything else. A parameter converted into <c>time</c> of
-    /// full precision is read as the parameter, a time of day (decision 236).
+    /// name; so is a conversion into anything else. A parameter converted into a temporal type the
+    /// Java targets write is read as the parameter (<see cref="ParameterCast"/>).
     /// </summary>
     private QueryOperand? ReadCast(CastCall cast)
     {
-        // A parameter converted into time of full precision is that parameter, typed as a
-        // time of day: the native SQL of a JPA target writes a time of day the implementation
-        // binds at milliseconds that way, its ISO text bound (decision 236).
-        if (cast.DataType is SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.Time } time
-            && (time.Parameters.Count == 0 || time.Parameters is [IntegerLiteral { Value: "7" }])
-            && Unparenthesize(cast.Parameter) is VariableReference)
+        // A parameter converted into time, datetime2 or datetimeoffset of full precision, into
+        // datetime, or through a datetime2 into a datetime, is that parameter, typed: the native
+        // SQL of the Java targets writes a temporal value the implementation binds inexactly that
+        // way, its ISO text bound, and a moment compared with a datetime column as its conversion
+        // into datetime (decisions 236 and 237).
+        if (ParameterCast(cast) is { } converted)
         {
-            if (ReadOperand(cast.Parameter) is { IsParameter: true, Function: null, Parameter: { IsCollection: false, Type: null or ScalarType.TimeOfDay } parameter })
+            var inner = Unparenthesize(cast.Parameter) is CastCall through && converted == ScalarType.DateTime ? through.Parameter : cast.Parameter;
+            if (ReadOperand(inner) is { IsParameter: true, Function: null, Parameter: { IsCollection: false } parameter }
+                && (parameter.Type is null || parameter.Type == converted))
             {
-                return QueryOperand.Bound(parameter.WithType(ScalarType.TimeOfDay));
+                return QueryOperand.Bound(parameter.WithType(converted));
             }
 
             unread ??= ($"the conversion '{Print(cast)}', whose type is not one the vocabulary converts into without a length or a precision that could change the value", QueryFeature.Expression);

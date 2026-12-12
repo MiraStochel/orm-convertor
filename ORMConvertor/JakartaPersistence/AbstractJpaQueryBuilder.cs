@@ -97,7 +97,7 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
             intermediate,
             Profile,
             () => writesTemporalValueList = true,
-            parameter => JpaTimeOfDay.BoundAsText(Profile, Parameters, parameter));
+            ConversionOf);
 
         // The entity the query materializes: the source's, or the one behind the range variable
         // a whole-row projection names (select c from R r join C c …).
@@ -847,6 +847,28 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
     }
 
     /// <summary>
+    /// The type a parameter is converted into in JPQL (decisions 236 and 237): datetime against
+    /// a datetime column where the implementation names it, the type of its ISO text where the
+    /// implementation binds the scalar inexactly, nothing otherwise. The parameter comes as the
+    /// query names it; its scalar is the resolved one of that name.
+    /// </summary>
+    private string? ConversionOf(QueryParameter named)
+    {
+        var identifier = QueryParameterNaming.IdentifierFor(named);
+        if (Parameters.FirstOrDefault(p => QueryParameterNaming.IdentifierFor(p) == identifier) is not { } parameter)
+        {
+            return null;
+        }
+
+        if (ComparisonWithDatetime(parameter) == DatetimeComparison.Datetime && Profile.DatetimeCast is { } datetime)
+        {
+            return datetime;
+        }
+
+        return JpaTemporalParameters.BoundAsText(Profile, parameter) ? Profile.TemporalCasts?.For(parameter.Type) : null;
+    }
+
+    /// <summary>
     /// The two artifacts: a method returning the typed query for a whole-entity result and
     /// the untyped Query otherwise, and the bare JPQL in a text block. The call that has the
     /// implementation write its literals inline and the one that limits the recursion
@@ -873,10 +895,18 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
             return [];
         }
 
-        // A collection of times of day the implementation would bind at milliseconds or as a
-        // datetime, with no conversion to stand in IN's place; its native SQL binds it alike
-        // (decision 236).
-        if (JpaTimeOfDay.RefusedCollection(Profile, Parameters) is { } refused)
+        // A moment compared with a datetime column needs a conversion into datetime, which JPQL of
+        // an implementation without one cannot write; its native SQL can (decision 237).
+        if (Profile.DatetimeCast is null && Parameters.Any(p => !p.IsCollection && ComparisonWithDatetime(p) == DatetimeComparison.Datetime))
+        {
+            ReportUnspoken(
+                $"JPQL in {Profile.Implementation} has no conversion of a parameter into datetime, which a moment compared with a datetime column needs, because the driver binds it as a datetime2",
+                QueryFeature.QueryParameter);
+            return [];
+        }
+
+        // A parameter no spelling of JPQL or of the native SQL reaches (decisions 236 and 237).
+        if (JpaTemporalParameters.Refused(Profile, Parameters, ComparisonWithDatetime) is { } refused)
         {
             Report(ConversionRecordKind.Failure, refused, QueryFeature.QueryParameter);
             return [];
@@ -884,7 +914,7 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
 
         // A coalesce over times of day the implementation returns at milliseconds (decision 236).
         if (Profile.CoalesceReadsTimeOfDayAtMilliseconds
-            && JpaTimeOfDay.ProjectedAtMilliseconds(ResultColumns(), JpaTimeOfDay.HoldsCoalesce, $"A coalesce in the select list of {Profile.Implementation}") is { } lost)
+            && JpaTemporalParameters.ProjectedAtMilliseconds(ResultColumns(), JpaTemporalParameters.HoldsCoalesce, $"A coalesce in the select list of {Profile.Implementation}") is { } lost)
         {
             Report(ConversionRecordKind.Loss, lost, QueryFeature.Projection);
         }
@@ -905,15 +935,15 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
         // collection for a collection parameter without a call of its own (decision 083).
         // Only the parameters the JPQL names are bound: the slice lives on the query object,
         // so a row count is an argument of setMaxResults and binding it by name again would
-        // name a parameter the query does not have, which JPA rejects (decision 085). A time of
-        // day the implementation binds at milliseconds goes as its ISO text, which the JPQL
-        // converts (decision 236).
+        // name a parameter the query does not have, which JPA rejects (decision 085). A temporal
+        // value the implementation binds inexactly goes as its ISO text, which the JPQL converts
+        // (decisions 236 and 237).
         var bound = BoundParameters.ToList();
         var binding = string.Concat(Parameters.Where(p => bound.Contains(p) || boundInText.Contains(QueryParameterNaming.IdentifierFor(p))).Select(p =>
         {
             var name = QueryParameterNaming.IdentifierFor(p);
             var key = p.IsPositional ? p.Position!.Value.ToString() : $"\"{p.Name}\"";
-            return $"\n        .setParameter({key}, {JpaTimeOfDay.BoundValue(Profile, p, name)})";
+            return $"\n        .setParameter({key}, {JpaTemporalParameters.BoundValue(Profile, p, name)})";
         }));
 
         var method =

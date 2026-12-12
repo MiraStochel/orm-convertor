@@ -2829,6 +2829,58 @@ public abstract partial class AbstractQueryBuilder
     private readonly HashSet<string> rowCountOnly = new(StringComparer.Ordinal);
 
     /// <summary>
+    /// Whether each moment parameter stands against a column of SQL Server's datetime, keyed
+    /// as <see cref="KeyOf"/> keys it (decision 237).
+    /// </summary>
+    private readonly Dictionary<string, DatetimeComparison> datetimeComparisons = new(StringComparer.Ordinal);
+
+    /// <summary>The moment parameters every occurrence of which stands against a column stated as a datetime2 (decision 238).</summary>
+    private readonly HashSet<string> statedDatetime2Only = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Whether every place the parameter stands in has a column on its other side whose mapping
+    /// states a moment that is no legacy one - a datetime2 (decision 238). A target whose
+    /// framework binds a moment as a datetime binds this one as a datetime2; where the mapping
+    /// states no type, as for a Dapper source the catalog completes no type for, the target
+    /// binds it as its framework does. Valid once the gates of Build have run.
+    /// </summary>
+    protected bool ComparedWithStatedDatetime2Only(QueryParameter parameter) => statedDatetime2Only.Contains(KeyOf(parameter));
+
+    /// <summary>Whether the operand is a column whose mapping states the Timestamp family without a legacy literal (decision 019).</summary>
+    private bool StatesDatetime2(QueryOperand? operand, Dictionary<string, EntityMap> aliases)
+        => operand is { IsColumn: true, Function: null } && operand.Property != "*"
+           && PropertyMapOfColumn(aliases, operand.Table, operand.Property!) is { Type: DatabaseType.Timestamp } map
+           && LegacyMoment.Of(map.SourceSqlType) is null;
+
+    /// <summary>
+    /// How the parameter stands against a datetime column (decision 237): a target whose driver
+    /// binds a moment as a datetime2 compares it with a datetime only after the server has
+    /// converted the column into a datetime2, and a datetime holds three hundredths of a second
+    /// that no decimal fraction of milliseconds equals. Valid once the gates of Build have run.
+    /// </summary>
+    protected DatetimeComparison ComparisonWithDatetime(QueryParameter parameter)
+        => datetimeComparisons.TryGetValue(KeyOf(parameter), out var comparison) ? comparison : DatetimeComparison.None;
+
+    /// <summary>
+    /// The comparison of one resolved parameter with datetime columns: none where it is no
+    /// moment or no occurrence stands against a datetime; against datetime alone where every
+    /// occurrence that has a moment on its other side has a datetime or a smalldatetime there
+    /// (a smalldatetime converts into a datetime exactly); mixed where another moment - a
+    /// datetime2, an expression, a parameter beside it - stands against it too.
+    /// </summary>
+    private static DatetimeComparison DatetimeComparisonOf(QueryParameter parameter, List<ParameterOccurrence> group)
+    {
+        if (parameter.Type != ScalarType.DateTime || !group.Any(o => o.Against == LegacyMomentType.DateTime))
+        {
+            return DatetimeComparison.None;
+        }
+
+        return group.All(o => o.Against is not null)
+            ? DatetimeComparison.Datetime
+            : DatetimeComparison.DatetimeAndAnotherMoment;
+    }
+
+    /// <summary>
     /// Whether the target writes a bound row count into the query text. The two targets
     /// whose queries are SQL do - <c>FETCH NEXT @take</c> is part of the statement - while
     /// the three that take the slice on the query object do not, and a LINQ chain captures
@@ -2876,6 +2928,8 @@ public abstract partial class AbstractQueryBuilder
         // used to double every parameter of the signature.
         parameters.Clear();
         rowCountOnly.Clear();
+        datetimeComparisons.Clear();
+        statedDatetime2Only.Clear();
 
         // The definitions before the body, because that is where the text of every target
         // that writes them puts them - WITH before the statement, the variables before the
@@ -2927,6 +2981,11 @@ public abstract partial class AbstractQueryBuilder
             if (Resolve(grouped[key], out var parameter))
             {
                 parameters.Add(parameter!);
+                datetimeComparisons[key] = DatetimeComparisonOf(parameter!, grouped[key]);
+                if (grouped[key].All(o => o.AgainstStatedDatetime2))
+                {
+                    statedDatetime2Only.Add(key);
+                }
             }
             else
             {
@@ -3239,7 +3298,7 @@ public abstract partial class AbstractQueryBuilder
 
         if (operand.IsParameter)
         {
-            found.Add(new ParameterOccurrence(operand.Parameter!, ScalarOfOther(other, op, aliases)));
+            found.Add(new ParameterOccurrence(operand.Parameter!, ScalarOfOther(other, op, aliases), Against: LegacyMomentOf(other, aliases), AgainstStatedDatetime2: StatesDatetime2(other, aliases)));
             return;
         }
 
@@ -3252,7 +3311,7 @@ public abstract partial class AbstractQueryBuilder
             {
                 if (value.IsParameter)
                 {
-                    found.Add(new ParameterOccurrence(value.Parameter!, ScalarOfOther(other, op, aliases)));
+                    found.Add(new ParameterOccurrence(value.Parameter!, ScalarOfOther(other, op, aliases), Against: LegacyMomentOf(other, aliases), AgainstStatedDatetime2: StatesDatetime2(other, aliases)));
                 }
             }
 
@@ -5027,12 +5086,17 @@ public abstract partial class AbstractQueryBuilder
     /// <paramref name="IsRowCount"/> tells the two places apart: a condition operand takes
     /// its scalar from the other side of the comparison and yields to a scalar the source
     /// stated, whereas a row count takes it from the clause, which is not a guess and
-    /// therefore does not yield (decision 085).
+    /// therefore does not yield (decision 085). <paramref name="Against"/> is the legacy type of
+    /// the moment on the other side of the comparison, where it is one (decision 237).
+    /// <paramref name="AgainstStatedDatetime2"/> says that the other side is a column whose mapping
+    /// states a moment that is no legacy one - a datetime2 (decision 238).
     /// </summary>
     private readonly record struct ParameterOccurrence(
         QueryParameter Parameter,
         ScalarType? Derived,
-        bool IsRowCount = false);
+        bool IsRowCount = false,
+        LegacyMomentType? Against = null,
+        bool AgainstStatedDatetime2 = false);
 
     /// <summary>
     /// The parameters as C# declarations, each appended after the fixed first argument of

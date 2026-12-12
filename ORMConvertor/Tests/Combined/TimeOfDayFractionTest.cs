@@ -82,7 +82,7 @@ public class TimeOfDayFractionTest
         Assert.Contains("where c.OpensAt > cast(:t as LocalTime) and c.CustomerID = :id", Artifact(builder, ConversionContentType.JpqlQuery));
         var method = Artifact(builder, ConversionContentType.JavaQuery);
         Assert.Contains("(EntityManager em, LocalTime t, int id)", method);
-        Assert.Contains(".setParameter(\"t\", t.toString())", method);
+        Assert.Contains(".setParameter(\"t\", java.time.format.DateTimeFormatter.ISO_LOCAL_TIME.format(t))", method);
         Assert.Contains(".setParameter(\"id\", id)", method);
     }
 
@@ -92,7 +92,7 @@ public class TimeOfDayFractionTest
         var builder = Jpql(new HibernateJpqlQueryBuilder(), "select c from Customer c where c.OpensAt = ?1");
 
         Assert.Contains("where c.OpensAt = cast(?1 as LocalTime)", Artifact(builder, ConversionContentType.JpqlQuery));
-        Assert.Contains(".setParameter(1, p1.toString())", Artifact(builder, ConversionContentType.JavaQuery));
+        Assert.Contains(".setParameter(1, java.time.format.DateTimeFormatter.ISO_LOCAL_TIME.format(p1))", Artifact(builder, ConversionContentType.JavaQuery));
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public class TimeOfDayFractionTest
 
         var method = Artifact(builder, ConversionContentType.JavaQuery);
         Assert.Contains("c.OpensAt > cast(?1 as time)", method);
-        Assert.Contains(".setParameter(1, t.toString())", method);
+        Assert.Contains(".setParameter(1, java.time.format.DateTimeFormatter.ISO_LOCAL_TIME.format(t))", method);
     }
 
     [Fact]

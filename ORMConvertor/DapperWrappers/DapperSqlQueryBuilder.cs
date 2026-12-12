@@ -1,6 +1,10 @@
+using AbstractWrappers;
+using AbstractWrappers.Diagnostics;
 using Common.Naming;
 using AbstractWrappers.Descriptors;
 using Model;
+using Model.AbstractRepresentation.Enums;
+using Model.QueryInstructions.Conditions;
 using TransactSql;
 
 namespace DapperWrappers;
@@ -23,11 +27,33 @@ public class DapperSqlQueryBuilder : AbstractSqlQueryBuilder
     {
         var indented = string.Join("\n", sql.Split('\n').Select(line => "        " + line));
 
+        // Dapper binds a DateTime as a datetime, which SQL Server compares with a datetime2 only
+        // after rounding the value to three hundredths of a second (decision 238): a moment that
+        // stands against columns stated as datetime2 is bound as a DateTime2, and what no binding
+        // reaches is refused.
+        if (RefusedMoment() is { } refused)
+        {
+            Report(ConversionRecordKind.Failure, refused, QueryFeature.QueryParameter);
+            return [];
+        }
+
+        var exact = Parameters.Where(BoundAsDateTime2).ToList();
+
         // Dapper binds from an anonymous object whose members are the placeholders of the
-        // text, so the binding is the parameter list spelled once more (decision 083).
+        // text, so the binding is the parameter list spelled once more (decision 083); where a
+        // moment has to name its type, from DynamicParameters, one Add per parameter.
+        var declared = exact.Count == 0 ? string.Empty : "var parameters = new DynamicParameters();\n" + string.Concat(Parameters.Select(p =>
+        {
+            var name = QueryParameterNaming.IdentifierFor(p);
+            return exact.Contains(p)
+                ? $"        parameters.Add(\"{name}\", {name}, DbType.DateTime2);\n"
+                : $"        parameters.Add(\"{name}\", {name});\n";
+        })) + "        ";
         var binding = Parameters.Count == 0
             ? string.Empty
-            : $", new {{ {string.Join(", ", Parameters.Select(QueryParameterNaming.IdentifierFor))} }}";
+            : exact.Count > 0
+                ? ", parameters"
+                : $", new {{ {string.Join(", ", Parameters.Select(QueryParameterNaming.IdentifierFor))} }}";
 
         // A query over the whole entity materializes into it; a projection materializes as
         // Dapper's own untyped row - Query without a type parameter, a dynamic per row whose
@@ -41,7 +67,7 @@ public class DapperSqlQueryBuilder : AbstractSqlQueryBuilder
             $$""""
             public static {{returns}} {{MethodName}}(IDbConnection connection{{CSharpParameters()}})
             {
-                return {{call}}
+                {{declared}}return {{call}}
                     """
             {{indented}}
                     """{{binding}}).ToList();
@@ -53,5 +79,41 @@ public class DapperSqlQueryBuilder : AbstractSqlQueryBuilder
             new() { Content = method, ContentType = ConversionContentType.CSharpQuery },
             new() { Content = sql, ContentType = ConversionContentType.SqlQuery },
         ];
+    }
+
+    /// <summary>
+    /// Whether the parameter is a moment Dapper binds as a DateTime2 (decision 238): a single
+    /// one every place of which stands against a column the mapping states as a datetime2.
+    /// Against a datetime the datetime Dapper binds by default is the comparison the column
+    /// makes; where the mapping states no type - a Dapper source, whose types the catalog does
+    /// not complete for this target (decision 015) - the binding stays the one the source had.
+    /// </summary>
+    private bool BoundAsDateTime2(QueryParameter parameter)
+        => parameter is { Type: ScalarType.DateTime, IsCollection: false } && ComparedWithStatedDatetime2Only(parameter);
+
+    /// <summary>
+    /// The reason a query with a moment no binding of Dapper reaches is refused, or null: a
+    /// collection of moments against columns stated as datetime2 - Dapper binds
+    /// its members as a datetime and takes no type for a list (DbType.DateTime2 on it is
+    /// "No mapping exists") -, and a moment against a datetime column and another moment at once.
+    /// </summary>
+    private string? RefusedMoment()
+    {
+        foreach (var parameter in Parameters.Where(p => p.Type == ScalarType.DateTime))
+        {
+            var name = QueryParameterNaming.IdentifierFor(parameter);
+            var comparison = ComparisonWithDatetime(parameter);
+            if (comparison == DatetimeComparison.DatetimeAndAnotherMoment)
+            {
+                return $"The moment parameter '{name}' is compared with a datetime column, against which Dapper's datetime is exact, and with another moment, against which it is rounded to three hundredths of a second; one binding cannot answer both, so no artifact was generated.";
+            }
+
+            if (parameter.IsCollection && ComparedWithStatedDatetime2Only(parameter))
+            {
+                return $"Dapper binds the members of the collection parameter '{name}' as a datetime, which SQL Server compares with a datetime2 only after rounding them to three hundredths of a second, and takes no type for a list; no artifact was generated.";
+            }
+        }
+
+        return null;
     }
 }

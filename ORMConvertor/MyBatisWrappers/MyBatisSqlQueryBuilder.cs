@@ -35,6 +35,18 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
 
     protected override List<ConversionSource> Emit(string sql, string? resultEntity)
     {
+        // A moment compared with a datetime column and with another moment at once: the driver's
+        // datetime2 has to be converted into a datetime against the one and must not be against
+        // the other, which one placeholder cannot answer (decision 237).
+        if (Parameters.FirstOrDefault(p => ComparisonWithDatetime(p) == AbstractWrappers.DatetimeComparison.DatetimeAndAnotherMoment) is { } mixed)
+        {
+            Report(
+                AbstractWrappers.Diagnostics.ConversionRecordKind.Failure,
+                $"The moment parameter '{QueryParameterNaming.IdentifierFor(mixed)}' is compared with a datetime column, against which the driver's datetime2 has to be converted into a datetime, and with another moment, against which it must not be; one binding cannot answer both, so no artifact was generated.",
+                QueryFeature.QueryParameter);
+            return [];
+        }
+
         // The package the artifacts go into is the entities' - the one of the materialized
         // entity, or of any entity of the conversion where the query materializes none.
         var materialized = EntityMaps.FirstOrDefault(m => m.Entity.Name == resultEntity);
@@ -127,14 +139,19 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
     ///
     /// Substituted with the string literals of the SQL skipped, so that a value holding an @
     /// is not read as a name (<see cref="TransactSql.SqlPlaceholders"/>); run after the
-    /// escaping, so that the markup written here is the only markup in the element.
+    /// escaping, so that the markup written here is the only markup in the element. A moment
+    /// compared with a datetime column is converted into a datetime, inside the &lt;foreach&gt; as
+    /// well: the driver binds it as a datetime2, which SQL Server compares with a datetime only
+    /// after converting the column (decision 237).
     /// </summary>
     private string Placeholders(string sql)
         => TransactSql.SqlPlaceholders.Respell(sql, Parameters, parameter =>
         {
             var name = QueryParameterNaming.IdentifierFor(parameter);
+            var datetime = ComparisonWithDatetime(parameter) == AbstractWrappers.DatetimeComparison.Datetime;
+            var item = datetime ? "CAST(#{item} AS datetime)" : "#{item}";
             return parameter.IsCollection
-                ? $"<foreach item=\"item\" collection=\"{name}\" open=\"(\" separator=\",\" close=\")\">#{{item}}</foreach>"
-                : $"#{{{name}}}";
+                ? $"<foreach item=\"item\" collection=\"{name}\" open=\"(\" separator=\",\" close=\")\">{item}</foreach>"
+                : datetime ? $"CAST(#{{{name}}} AS datetime)" : $"#{{{name}}}";
         });
 }

@@ -1,3 +1,4 @@
+using AbstractWrappers;
 using AbstractWrappers.Descriptors;
 using AbstractWrappers.Diagnostics;
 using Common.Naming;
@@ -49,8 +50,18 @@ public sealed class NHibernateNativeSqlQueryBuilder : AbstractSqlQueryBuilder
             ? $"\n        .AddEntity(typeof({resultEntity}))"
             : Scalars();
 
+        if (NHibernateMoments.Refused(Parameters, ComparisonWithDatetime) is { } refused)
+        {
+            Report(ConversionRecordKind.Failure, refused, QueryFeature.QueryParameter);
+            return [];
+        }
+
+        // A moment against a datetime column is converted into a datetime: NHibernate binds it
+        // as a datetime2 (decision 238).
         var respelled = SqlPlaceholders.Respell(sql, Parameters, p =>
-            p.IsCollection ? $"(:{QueryParameterNaming.IdentifierFor(p)})" : $":{QueryParameterNaming.IdentifierFor(p)}");
+            p.IsCollection ? $"(:{QueryParameterNaming.IdentifierFor(p)})"
+            : ComparisonWithDatetime(p) == DatetimeComparison.Datetime ? $"CAST(:{QueryParameterNaming.IdentifierFor(p)} AS datetime)"
+            : $":{QueryParameterNaming.IdentifierFor(p)}");
 
         if (SpellBracketedNamesFor(respelled, ReadInBracketedNames, null) is not { } text)
         {

@@ -48,17 +48,16 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
             return [];
         }
 
-        // A collection of times of day the implementation binds at milliseconds or as a
-        // datetime, and a time of day it reads at milliseconds without the entity class
-        // (decision 236).
-        if (JpaTimeOfDay.RefusedCollection(profile, Parameters) is { } refused)
+        // A parameter no spelling of the native SQL reaches, and a time of day the implementation
+        // reads at milliseconds without the entity class (decisions 236 and 237).
+        if (JpaTemporalParameters.Refused(profile, Parameters, ComparisonWithDatetime) is { } refused)
         {
             Report(ConversionRecordKind.Failure, refused, QueryFeature.QueryParameter);
             return [];
         }
 
         if (resultEntity is null && profile.NativeSqlReadsTimeOfDayAtMilliseconds
-            && JpaTimeOfDay.ProjectedAtMilliseconds(ResultColumns(), _ => true, $"Native SQL of {profile.Implementation} without an entity class") is { } lost)
+            && JpaTemporalParameters.ProjectedAtMilliseconds(ResultColumns(), _ => true, $"Native SQL of {profile.Implementation} without an entity class") is { } lost)
         {
             Report(ConversionRecordKind.Loss, lost, QueryFeature.Projection);
         }
@@ -84,11 +83,11 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
                 return $"(?{name})";
             }
 
-            // A time of day the implementation binds at milliseconds is bound as its ISO text and
-            // converted here (decision 236).
+            // A temporal value the implementation binds inexactly is bound as its ISO text and
+            // converted here, a moment against a datetime column converted into a datetime
+            // (decisions 236 and 237).
             return p.IsCollection ? $"(?{position})"
-                : JpaTimeOfDay.BoundAsText(profile, p) ? $"cast(?{position} as time)"
-                : $"?{position}";
+                : JpaTemporalParameters.NativePlaceholder(profile, p, $"?{position}", ComparisonWithDatetime(p));
         });
 
         // Inside a bracketed identifier - the only delimited form the shared writer writes -
@@ -132,7 +131,7 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
         var binding = string.Concat(fixedParameters.Select(p =>
         {
             var name = QueryParameterNaming.IdentifierFor(p);
-            return $"\n        .setParameter({positions[name]}, {JpaTimeOfDay.BoundValue(profile, p, name)})";
+            return $"\n        .setParameter({positions[name]}, {JpaTemporalParameters.BoundValue(profile, p, name)})";
         }));
 
         if (expanded.Count == 0)

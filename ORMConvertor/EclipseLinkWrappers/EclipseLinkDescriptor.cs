@@ -250,5 +250,11 @@ public static class EclipseLinkDescriptor
         // setting of sendTimeAsDatetime; a coalesce over it in the select list and a time of day
         // projected by native SQL come as java.sql.Time, at milliseconds.
         CoalesceReadsTimeOfDayAtMilliseconds: true,
+
+        // Measured against 5.0.0 by eclipselink/MomentClaimsTest (decision 237): a LocalDateTime
+        // parameter binds as a datetime2, which SQL Server compares with a datetime column only after
+        // converting the column; cast(:p as datetime) reaches the server as written and compares the
+        // value as the column holds it.
+        DatetimeCast: "datetime",
         NativeSqlReadsTimeOfDayAtMilliseconds: true);
 }

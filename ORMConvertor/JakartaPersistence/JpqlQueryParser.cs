@@ -3940,13 +3940,14 @@ public abstract class JpqlQueryParser(
             return QueryOperand.Value(QueryConstant.Of(spelled, temporal));
         }
 
-        // A parameter converted into a time of day is that parameter, typed: the JPQL builder
-        // writes a time of day Hibernate binds at milliseconds that way, its ISO text bound
-        // (decision 236).
-        if (!sized && value is { IsParameter: true, Function: null, Parameter: { IsCollection: false, Type: null or ScalarType.TimeOfDay } parameter }
-            && TemporalCast(type) == ScalarType.TimeOfDay)
+        // A parameter converted into a time of day, a moment or a moment with an offset is that
+        // parameter, typed: the JPQL builders write a temporal value an implementation binds
+        // inexactly that way, its ISO text bound, and a moment compared with a datetime column as
+        // its conversion into datetime (decisions 236 and 237).
+        if (!sized && value is { IsParameter: true, Function: null, Parameter: { IsCollection: false } parameter }
+            && ParameterCast(type) is { } converted && (parameter.Type is null || parameter.Type == converted))
         {
-            return QueryOperand.Bound(parameter.WithType(ScalarType.TimeOfDay));
+            return QueryOperand.Bound(parameter.WithType(converted));
         }
 
         ScalarType? scalar = sized ? null : type.ToLowerInvariant() switch
@@ -3974,6 +3975,16 @@ public abstract class JpqlQueryParser(
     /// hands through, in any case - what the JPQL builders write for the two implementations.
     /// Null for any other type.
     /// </summary>
+    /// <summary>
+    /// The scalar of a parameter written as a conversion (decisions 236 and 237): the temporal
+    /// names but the date, and datetime, into which a moment compared with a datetime column is
+    /// converted. Null for any other type.
+    /// </summary>
+    private static ScalarType? ParameterCast(string type)
+        => type.Equals("datetime", StringComparison.OrdinalIgnoreCase) ? ScalarType.DateTime
+            : TemporalCast(type) is { } scalar and not ScalarType.Date ? scalar
+            : null;
+
     private static ScalarType? TemporalCast(string type) => type.ToLowerInvariant() switch
     {
         "localdatetime" or "datetime2" => ScalarType.DateTime,

@@ -1,7 +1,7 @@
 # 236 — Čas dne do Hibernatu: atribut čte celý anotace, parametr se váže textem ISO a převádí v dotazu, celý zápis je nastavením ovladače konzumenta
 
 Datum: 2026-12-12
-Stav: platí
+Stav: platí; zápis vazby parametru času dne (`t.toString()`) nahrazuje [237](237-a-temporal-parameter-of-hibernate-is-bound-as-iso-text-and-a-moment-against-a-datetime-column-is-converted-into-a-datetime.md)
 Požadavky: F10, F11, F7–F9, S1
 Podklad: rozhodnutí [040](040-boundary-of-the-handed-over-artifact.md), [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [079](079-fractional-second-precision-as-second-precision.md), [083](083-parameter-as-the-fifth-operand-shape.md), [113](113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md), [235](235-a-temporal-constant-in-jpql-is-a-cast-of-its-iso-text-hibernate-into-the-java-type-eclipselink-into-the-sql-server-type.md); měření 2026-12-12 nad sloupcem `time(7)` v SQL Serveru 2022 kontejneru sady s ovladačem mssql-jdbc 13.4.0 (javové `TimeOfDayFractionClaimsTest` obou balíků); otevřená položka *Čas dne se zlomkem pod milisekundu čtou a píší cíle JPA zkráceně*
 

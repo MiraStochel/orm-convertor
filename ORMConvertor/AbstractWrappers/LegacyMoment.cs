@@ -16,6 +16,18 @@ public enum LegacyMomentType
 }
 
 /// <summary>
+/// How a moment parameter stands against a datetime column (decision 237): not at all, only
+/// against legacy moments with a datetime among them, or against a datetime and another
+/// moment besides - a datetime2, an expression -, where one binding cannot answer both.
+/// </summary>
+public enum DatetimeComparison
+{
+    None,
+    Datetime,
+    DatetimeAndAnotherMoment,
+}
+
+/// <summary>
 /// The moment SQL Server converts a string into for a <see cref="LegacyMomentType"/>
 /// (decision 234), as <c>Combined/LegacyMomentTest</c> measures it against the server: a
 /// smalldatetime rounds to the minute, 29.998 s down and 29.999 s up; a datetime rounds the

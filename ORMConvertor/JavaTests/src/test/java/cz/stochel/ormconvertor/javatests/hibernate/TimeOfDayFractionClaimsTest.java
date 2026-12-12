@@ -14,6 +14,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -37,8 +38,9 @@ import org.junit.jupiter.api.Test;
  * setting off in the connection URL the annotated attribute is stored whole. A LocalTime bound
  * as a parameter is a datetime under the driver's default - which SQL Server refuses to compare
  * with a time - and is cut to milliseconds with the setting off, whatever the mapping and the
- * configuration. The ISO text of the value bound as a string and converted in the query - what
- * the JPQL and native builders write for Hibernate - compares the value whole under both.
+ * configuration. The ISO text of the value bound as a string - by the formatter of java.time,
+ * which writes the seconds - and converted in the query, what the JPQL and native builders
+ * write for Hibernate (decisions 236 and 237), compares the value whole under both.
  */
 @Tag("integration")
 class TimeOfDayFractionClaimsTest {
@@ -185,15 +187,15 @@ class TimeOfDayFractionClaimsTest {
         for (SessionFactory factory : new SessionFactory[] {asDatetime, asTime, direct}) {
             for (String entity : new String[] {"HbPlainClock", "HbWholeClock"}) {
                 String jpql = "select x.id from " + entity + " x where x.clock = cast(:t as LocalTime) order by x.id";
-                assertEquals(List.of(1), work(factory, em -> em.createQuery(jpql).setParameter("t", WHOLE.toString()).getResultList()));
-                assertEquals(List.of(4), work(factory, em -> em.createQuery(jpql).setParameter("t", LocalTime.of(8, 30).toString()).getResultList()));
+                assertEquals(List.of(1), work(factory, em -> em.createQuery(jpql).setParameter("t", DateTimeFormatter.ISO_LOCAL_TIME.format(WHOLE)).getResultList()));
+                assertEquals(List.of(4), work(factory, em -> em.createQuery(jpql).setParameter("t", DateTimeFormatter.ISO_LOCAL_TIME.format(LocalTime.of(8, 30))).getResultList()));
                 assertEquals(List.of(3), work(factory, em -> em.createQuery("select x.id from " + entity + " x where x.clock > cast(:t as LocalTime) "
                         + "and x.clock < cast(:u as LocalTime) order by x.id")
-                        .setParameter("t", MILLISECONDS.toString()).setParameter("u", WHOLE.toString()).getResultList()));
+                        .setParameter("t", DateTimeFormatter.ISO_LOCAL_TIME.format(MILLISECONDS)).setParameter("u", DateTimeFormatter.ISO_LOCAL_TIME.format(WHOLE)).getResultList()));
             }
 
             String sql = "select id from " + TestDatabase.schemaName() + ".HbClocks where clock = cast(?1 as time) order by id";
-            assertEquals(List.of(1), work(factory, em -> em.createNativeQuery(sql).setParameter(1, WHOLE.toString()).getResultList()));
+            assertEquals(List.of(1), work(factory, em -> em.createNativeQuery(sql).setParameter(1, DateTimeFormatter.ISO_LOCAL_TIME.format(WHOLE)).getResultList()));
         }
     }
 

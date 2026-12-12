@@ -295,6 +295,23 @@ public class NHibernateHqlQueryBuilder : AbstractQueryBuilder
 
     protected override List<ConversionSource> FinalizeQuery(QueryClauses clauses, QueryArtifact artifact)
     {
+        // NHibernate binds a DateTime as a datetime2, which SQL Server compares with a datetime
+        // column only after converting the column; HQL has no conversion of a parameter into a
+        // datetime, the native SQL has (decision 238).
+        if (NHibernateMoments.Refused(Parameters, ComparisonWithDatetime) is { } refused)
+        {
+            Report(ConversionRecordKind.Failure, refused, QueryFeature.QueryParameter);
+            return [];
+        }
+
+        if (Parameters.Any(p => !p.IsCollection && ComparisonWithDatetime(p) == DatetimeComparison.Datetime))
+        {
+            ReportUnspoken(
+                "HQL in NHibernate 5.7.0 has no conversion of a parameter into datetime, which a moment compared with a datetime column needs, because NHibernate binds it as a datetime2",
+                QueryFeature.QueryParameter);
+            return [];
+        }
+
         // HQL clause order is SQL's, so the projection moves back to the front here - the
         // steps themselves ran in relational order (decision 023).
         var parts = new[]
