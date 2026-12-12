@@ -787,10 +787,54 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
 
     protected override List<ConversionSource> FinalizeQuery(QueryClauses clauses, QueryArtifact artifact)
     {
+        // An implementation that hands each entity of a result of one entity over once
+        // (Hibernate 7.4.5, measured) would return fewer rows than the query asks for where a
+        // row source repeats the entity's row; a native query handed the entity class holds
+        // the entity once for each row, so the query goes out in native SQL (decision 229).
+        if (Profile.HandsAnEntityOverOncePerResult && RepeatedEntityResult(clauses) is { } repeated)
+        {
+            ReportUnspoken(
+                $"{Profile.Implementation} hands each entity of a result of one entity over once, and the query selects the entity '{repeated.Entity}' alone over {repeated.By}, which may repeat its row, so its JPQL would return fewer rows",
+                QueryFeature.Projection);
+            return [];
+        }
+
         var jpql = Lines(artifact);
         return WithClause() is { } with
             ? FinalizeText(with + jpql, clauses.ProjectsWholeEntity ? artifact.ResultEntity : null, artifact.Pagination.ToString())
             : [];
+    }
+
+    /// <summary>
+    /// The entity a query selects alone and the first row source that may repeat its row
+    /// (decision 229), or null where the result is no single whole entity, says DISTINCT or
+    /// groups, or where no row source can repeat it. The shape is the one the parser reads a
+    /// source of such an implementation by (decision 227): every join repeats but an inner or
+    /// a left one onto the whole key of the joined entity, and an entity selected from the
+    /// joined side is repeated by the root already. Asked of the top of a query only: a
+    /// subquery and a member of a set operation hand their rows over as SQL returns them,
+    /// and the whole row of an intermediate result is written as its columns.
+    /// </summary>
+    private (string Entity, string By)? RepeatedEntityResult(QueryClauses clauses)
+    {
+        if (!clauses.ProjectsWholeEntity || clauses.Distinct || clauses.GroupBys.Count > 0
+            || IsDefinition(clauses.MaterializedTable ?? clauses.From.Table))
+        {
+            return null;
+        }
+
+        var selected = clauses.MaterializedAlias ?? clauses.SourceAlias;
+        if (!clauses.MaterializesTheSource)
+        {
+            return (selected, $"the rows of '{clauses.From.Table}', which it is joined onto");
+        }
+
+        var repeating = clauses.Joins.FirstOrDefault(join =>
+            join.Kind is not (JoinKind.Inner or JoinKind.Left)
+            || IsDefinition(join.RightTable)
+            || !EntityJoinKey.IsJoinedOnto(join.OnCondition, join.RightTableAlias ?? join.RightTable, EntityFor(join.RightTable)));
+
+        return repeating is null ? null : (selected, $"a join onto '{repeating.RightTable}'");
     }
 
     /// <summary>

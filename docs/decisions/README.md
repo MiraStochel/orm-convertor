@@ -233,6 +233,7 @@ Jedno rozhodnutí = jeden soubor. Číslování je chronologické a stabilní, �
 | 226 | [Cizí klíč, který odkazuje na jiný sloupec než primární klíč, je fakt vztahu a dotaz, který vztah naviguje, se odmítá; odkazovaný sloupec se nenese](226-a-foreign-key-that-references-another-column-than-the-key-is-a-fact-of-the-relation-and-a-query-that-navigates-it-is-refused.md) | platí | F3, F11, F13, S1 |
 | 227 | [Hibernate předá výsledek s jedinou entitou bez duplicit a dotaz se čte jako `DISTINCT`; `fetch` u joinu řádky nemění v žádném ze tří frameworků a zůstává ztrátou](227-hibernate-hands-a-result-of-one-entity-over-once-per-entity-and-the-query-is-read-as-distinct-fetch-changes-no-rows.md) | platí | F7, F10, F13, S1 |
 | 228 | [NULL ve zřetězení a ve `string.Join` zdroje LINQ se čte jako prázdný řetězec, který zdroj počítá: `COALESCE(hodnota, '')` v modelu, ne záznam o rozdílu](228-a-null-in-a-linq-concatenation-and-in-string-join-is-read-as-the-empty-string-the-source-computes.md) | platí; nahrazuje větu rozh. 107, že čtečka LINQ u konkatenace nad sloupcem vydá `Loss` | F10, F13, S1 |
+| 229 | [Dotaz, který vybírá jedinou celou entitu nad zdrojem řádků, jenž její řádek může opakovat, píše cíl Hibernate celý nativním SQL; jeho HQL by vrátilo méně řádků](229-a-result-of-one-entity-over-a-row-source-that-may-repeat-it-is-written-for-hibernate-in-native-sql.md) | platí | F7, F10, F11, F13, S1 |
 
 ## Formát
 

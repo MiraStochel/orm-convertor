@@ -669,3 +669,13 @@ fields = CustomerId, Label
 shape = projection
 orderingKey = none
 mutations =
+
+# Every customer once for each of its orders with a number under three: Alice twice, Bob
+# and Carol once (decision 229). A target that handed each entity over once - Hibernate's
+# HQL does - would answer three rows for four.
+[WholeEntityOverARepeatingJoin]
+category = WholeEntityOverARepeatingJoin
+fields = CustomerId, Name, Notes
+shape = entity
+orderingKey = none
+mutations = filter, operator

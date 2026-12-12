@@ -1,0 +1,4 @@
+select c
+from ShopCustomer c
+inner join ShopOrder o on o.CustomerId = c.CustomerId
+where o.OrderId < 3

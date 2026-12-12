@@ -677,6 +677,15 @@ public static class QueryShapeInputs
             hql: ["concat(c.Name, ' (', c.Notes, ')') as Label"],
             jpa: ["concat(c.Name, ' (', c.Notes, ')') as Label"]),
 
+        // One whole entity over a join that repeats its row (decision 229): the whole row of
+        // the customer and the join, without DISTINCT anywhere. Hibernate falls back and
+        // carries the SQL marks; the JPQL ones are EclipseLink's.
+        ["WholeEntityOverARepeatingJoin"] = Hallmarks(
+            sql: ["SELECT c.*", $"INNER JOIN {Schema}.", ".CustomerId = ", "WHERE o.OrderId < 3"],
+            linq: [".Join(", "ctx.Set<ShopOrder>()", ".CustomerId", "o.OrderId < 3"],
+            hql: ["select c", "inner join ShopOrder o", " with ", ".CustomerId = ", "where o.OrderId < 3"],
+            jpa: ["select c", "join ShopOrder o", " on ", ".CustomerId = ", "where o.OrderId < 3"]),
+
         ["BestRowPerGroup"] = Hallmarks(
             sql: ["WITH Ranked AS (", "ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber", "WHERE r.RowNumber = 1"],
             jpa: ["with Ranked as (", "row_number() over (partition by ol.ProductId order by ol.Quantity desc, ol.LineNumber asc) as RowNumber", "where r.RowNumber = 1"]),

@@ -11,7 +11,8 @@ namespace HibernateWrappers;
 /// @NaturalId, @JdbcTypeCode, @ColumnDefault, @Type - has none and is reported as
 /// dropped, as it would be between NHibernate and EF Core. Of those, the ones that leave
 /// rows out of what the entity or a collection reads - @SQLRestriction, @SoftDelete, @Filter
-/// and @Filters - are also kept as a fact for the queries (decision 225).
+/// and @Filters, and @TenantId on an attribute - are also kept as a fact for the queries
+/// (decision 225).
 /// </summary>
 public sealed class HibernateEntityParser(AbstractEntityBuilder entityBuilder, JpaReadingContext context)
     : JpaEntityParser(entityBuilder, context, new HibernateAnnotationReader());
@@ -49,6 +50,16 @@ public sealed class HibernateAnnotationReader : JpaAnnotationReader
             {
                 attribute.RowFilter ??= filter;
             }
+        }
+
+        // The tenant (decision 225): a query over an entity with a @TenantId attribute - at the
+        // root and in an entity join - reads the rows of the tenant the consumer's resolver
+        // names and of no other, and without a tenant no session opens (TenantIdClaimsTest of
+        // the Java suite). The annotation stands on an attribute and filters its entity.
+        if (attribute is not null && annotation.SimpleName == "TenantId"
+            && (annotation.Qualifier is null || annotation.Qualifier == HibernateDescriptor.Profile.VendorAnnotationPackage))
+        {
+            attribute.EntityRowFilter ??= Spelling(annotation);
         }
 
         return false;

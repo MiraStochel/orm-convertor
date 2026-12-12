@@ -134,5 +134,12 @@ public static class HibernateDescriptor
         // predicate referred to SqmRoot … other than the join's root"; the same join written
         // before the comma, or naming the range variable itself, is read. So the JPQL builder
         // sends a query whose entity join names a root the comma has left behind to native SQL.
-        JoinBindsToTheLastRangeVariable: true);
+        JoinBindsToTheLastRangeVariable: true,
+
+        // Measured against 7.4.5.Final over SQL Server by hibernate/EntityResultClaimsTest
+        // (decisions 227 and 229): a result of one entity holds each entity once, whatever
+        // repeated its row, and a native query handed the entity class holds it row by row.
+        // So the parser reads such a source as select distinct, and the builder sends a
+        // query that has to keep the repeated rows of one whole entity to native SQL.
+        HandsAnEntityOverOncePerResult: true);
 }

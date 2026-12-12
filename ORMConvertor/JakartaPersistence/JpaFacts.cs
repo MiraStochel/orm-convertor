@@ -86,6 +86,13 @@ public sealed class JpaAttributeFacts
     /// </summary>
     public string? RowFilter { get; set; }
 
+    /// <summary>
+    /// A vendor annotation of the attribute that puts a filter on every query over the entity
+    /// that declares it - the tenant of Hibernate's @TenantId -, as written, or null (decision
+    /// 225). The annotation stays among the unread ones.
+    /// </summary>
+    public string? EntityRowFilter { get; set; }
+
     public required string Name { get; init; }
 
     public JpaAttributeKind Kind { get; set; } = JpaAttributeKind.Basic;

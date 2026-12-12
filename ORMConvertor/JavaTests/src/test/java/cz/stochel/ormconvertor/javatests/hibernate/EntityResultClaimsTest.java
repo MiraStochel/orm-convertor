@@ -135,6 +135,28 @@ class EntityResultClaimsTest {
         assertEquals(List.of(1), parents("select p from HbFetchParent p join p.children c order by p.id limit 2", 0));
     }
 
+    /**
+     * The way out for a query written into Hibernate that has to keep the repeated rows
+     * (decision 229): a native query handed the entity class holds the entity once for each
+     * row the SQL returns.
+     */
+    @Test
+    void aNativeQueryWithTheEntityClassHandsTheEntityOverRowByRow() {
+        String schema = TestDatabase.schemaName();
+        try (Session session = factory.openSession()) {
+            List<Integer> ids = new ArrayList<>();
+            for (Object parent : session.createNativeQuery(
+                            "SELECT p.* FROM " + schema + ".HbFetchParents p INNER JOIN " + schema
+                                    + ".HbFetchChildren c ON c.parentId = p.id ORDER BY p.id",
+                            HbFetchParent.class)
+                    .getResultList()) {
+                ids.add(((HbFetchParent) parent).id);
+            }
+
+            assertEquals(List.of(1, 1, 2), ids);
+        }
+    }
+
     private static List<Integer> parents(String hql, int limit) {
         try (Session session = factory.openSession()) {
             var query = session.createSelectionQuery(hql, HbFetchParent.class);

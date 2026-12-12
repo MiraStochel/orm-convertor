@@ -74,7 +74,7 @@ public sealed class HibernateJpqlQueryParser(
 
     protected override bool AveragesWholeNumbersInFloatingPoint => true;
 
-    protected override bool HandsAnEntityOverOncePerResult => true;
+    protected override bool HandsAnEntityOverOncePerResult => HibernateDescriptor.Profile.HandsAnEntityOverOncePerResult;
 
     protected override string Framework => "Hibernate";
 

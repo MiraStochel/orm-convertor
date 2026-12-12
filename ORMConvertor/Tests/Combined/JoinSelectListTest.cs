@@ -3,6 +3,7 @@ using AbstractWrappers;
 using AbstractWrappers.Descriptors;
 using AbstractWrappers.Diagnostics;
 using DapperWrappers;
+using EclipseLinkWrappers;
 using EFCoreWrappers;
 using HibernateWrappers;
 using Model;
@@ -306,9 +307,17 @@ public class JoinSelectListTest
         Assert.Matches(new Regex(@"\.Select\((\w+) => \1\.o\)"), linq);
         Assert.Contains("IQueryable<Invoice>", linq);
 
-        var jpa = FromSql(new HibernateJpqlQueryBuilder(), sql);
+        // EclipseLink hands the rows over as SQL returns them and keeps the query in JPQL;
+        // Hibernate would hand each invoice over once, so it writes the query in native SQL
+        // (decision 229).
+        var jpa = FromSql(new EclipseLinkJpqlQueryBuilder(), sql);
         Assert.StartsWith("select o from Customer c join Invoice o on o.CustomerId = c.CustomerId", Flat(Artifact(jpa, ConversionContentType.JpqlQuery)));
         Assert.DoesNotContain(jpa.Records, r => r.Kind is ConversionRecordKind.Loss or ConversionRecordKind.Failure or ConversionRecordKind.Fallback);
+
+        var hibernate = FromSql(new HibernateJpqlQueryBuilder(), sql);
+        Assert.StartsWith("SELECT o.*", Sql(hibernate), StringComparison.Ordinal);
+        Assert.Contains(hibernate.Records, r => r.Kind == ConversionRecordKind.Fallback && r.Feature == QueryFeature.Projection);
+        Assert.DoesNotContain(hibernate.Records, r => r.Kind is ConversionRecordKind.Loss or ConversionRecordKind.Failure);
 
         var nhibernate = FromSql(new NHibernateHqlQueryBuilder(), sql);
         Assert.StartsWith("select o from Customer c inner join Invoice o with o.CustomerId = c.CustomerId", Flat(Artifact(nhibernate, ConversionContentType.HqlQuery)));

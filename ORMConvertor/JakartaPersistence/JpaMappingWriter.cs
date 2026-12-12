@@ -133,6 +133,11 @@ public sealed class JpaMappingWriter(
             entityBuilder.SetRowFilter($"the annotation {rowFilter} of its class");
         }
 
+        if (facts.Attributes.FirstOrDefault(attribute => attribute.EntityRowFilter is not null) is { } filtering)
+        {
+            entityBuilder.SetRowFilter($"the annotation {filtering.EntityRowFilter} of its attribute '{filtering.Name}'");
+        }
+
         if (facts.IsMappedSuperclass)
         {
             // The companion of the record a stated base type gets (decision 048): that one

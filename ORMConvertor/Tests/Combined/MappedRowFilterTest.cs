@@ -255,4 +255,66 @@ public class MappedRowFilterTest
         Assert.Equal(QueryFeature.Filtering, refusal.Feature);
         Assert.Contains("whose rows the source filters by the annotation @AdditionalCriteria of its class", refusal.Reason, StringComparison.Ordinal);
     }
+
+    private const string JavaTenantProduct = """
+        package shop;
+
+        import jakarta.persistence.*;
+        import org.hibernate.annotations.TenantId;
+
+        @Entity
+        @Table(name = "Products")
+        public class Product {
+            @Id
+            @Column(name = "Id")
+            private Integer id;
+
+            @Column(name = "Name")
+            private String name;
+
+            @TenantId
+            @Column(name = "CompanyId")
+            private Integer companyId;
+        }
+        """;
+
+    /// <summary>The tenant of Hibernate stands on an attribute and filters every query over its entity (<c>hibernate/TenantIdClaimsTest</c>).</summary>
+    [Theory]
+    [InlineData("select p.name from Product p")]
+    [InlineData("select o.id from Owner o join Product p on p.id = o.id")]
+    public void TheTenantOfAHibernateEntityRefusesTheQueriesOverIt(string jpql)
+    {
+        var result = FromJava(ORMEnum.Hibernate, jpql, JavaTenantProduct, JavaOwner, JavaItem);
+        var refusal = Refusal(result);
+
+        Assert.Equal(QueryFeature.Filtering, refusal.Feature);
+        Assert.Contains("The query reads the entity 'Product', whose rows the source filters by the annotation @TenantId of its attribute 'companyId'", refusal.Reason, StringComparison.Ordinal);
+        Assert.Contains(result.Records, r => r.Kind == ConversionRecordKind.Loss && r.Reason.Contains("@TenantId", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void AnEntityBesideTheTenantsIsTranslated()
+    {
+        var result = FromJava(ORMEnum.Hibernate, "select i.id from Owner o join o.items i", JavaTenantProduct, JavaOwner, JavaItem);
+
+        Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Contains(result.Sources, IsAQuery);
+    }
+
+    /// <summary>Either type of EclipseLink's multitenancy reads other rows than the table holds (<c>eclipselink/MultitenantClaimsTest</c>).</summary>
+    [Theory]
+    [InlineData("@Multitenant\n@TenantDiscriminatorColumn(name = \"CompanyId\")")]
+    [InlineData("@Multitenant(MultitenantType.TABLE_PER_TENANT)")]
+    public void MultitenancyOfEclipseLinkRefusesTheQueriesOverTheEntity(string annotations)
+    {
+        var result = FromJava(
+            ORMEnum.EclipseLink,
+            "select p.name from Product p",
+            JavaRestricted("org.eclipse.persistence.annotations.*", annotations));
+        var refusal = Refusal(result);
+
+        Assert.Equal(QueryFeature.Filtering, refusal.Feature);
+        Assert.Contains("whose rows the source filters by the annotation @Multitenant of its class", refusal.Reason, StringComparison.Ordinal);
+        Assert.Contains(result.Records, r => r.Kind == ConversionRecordKind.Loss && r.Reason.Contains("@Multitenant", StringComparison.Ordinal));
+    }
 }

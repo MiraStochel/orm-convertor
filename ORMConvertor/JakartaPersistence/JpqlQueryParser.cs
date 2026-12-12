@@ -285,7 +285,8 @@ public abstract class JpqlQueryParser(
     /// whatever repeated its row (decision 227). Hibernate 7.4.5 does - over a collection with
     /// fetch and without it, an entity join and a second root alike - and EclipseLink 5.0.0
     /// hands the rows over as SQL returns them (<c>EntityResultClaimsTest</c> of the Java
-    /// suite, in both packages), so the base says no and Hibernate's profile yes.
+    /// suite, in both packages), so the base says no and Hibernate's profile yes
+    /// (<see cref="JpaImplementationProfile.HandsAnEntityOverOncePerResult"/>).
     /// </summary>
     protected virtual bool HandsAnEntityOverOncePerResult => false;
 
@@ -2232,56 +2233,12 @@ public abstract class JpqlQueryParser(
 
         // An inner or a left join onto the whole key of the joined entity brings at most one
         // row for each row so far, as a join along a single-valued association does (decision 227).
-        if (kind is JoinKind.Inner or JoinKind.Left && JoinsOntoTheKey(condition, alias, map))
+        if (kind is JoinKind.Inner or JoinKind.Left && EntityJoinKey.IsJoinedOnto(condition, alias, map))
         {
             repeatingJoins--;
         }
 
         queryBuilder.Join(kind, sourceAlias, TableFor(map, entity), condition, alias);
-    }
-
-    /// <summary>
-    /// Whether the condition of an entity join equates every column of the joined entity's
-    /// primary key with a value of another row - conjuncts beside the equalities only narrow -,
-    /// so that the join brings at most one row of the entity for each row so far.
-    /// </summary>
-    private static bool JoinsOntoTheKey(ConditionNode condition, string alias, EntityMap? map)
-    {
-        if (map?.PrimaryKey is not { Parts.Count: > 0 } key)
-        {
-            return false;
-        }
-
-        var equated = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var pending = new Stack<ConditionNode>();
-        pending.Push(condition);
-
-        while (pending.Count > 0)
-        {
-            switch (pending.Pop())
-            {
-                case LogicalCondition { Operator: LogicalOperator.And } all:
-                    foreach (var operand in all.Operands)
-                    {
-                        pending.Push(operand);
-                    }
-
-                    break;
-
-                case ComparisonCondition { Operator: ComparisonOperator.Equal, Right: { } right } equality:
-                    bool OfTheEntity(QueryOperand side)
-                        => side is { IsColumn: true, IsAggregate: false } && string.Equals(side.Table, alias, StringComparison.OrdinalIgnoreCase);
-
-                    if (OfTheEntity(equality.Left) != OfTheEntity(right))
-                    {
-                        equated.Add((OfTheEntity(equality.Left) ? equality.Left : right).Property!);
-                    }
-
-                    break;
-            }
-        }
-
-        return key.Parts.All(part => equated.Contains(part.PropertyMap.ColumnName ?? part.PropertyMap.Property.Name));
     }
 
     /// <summary>

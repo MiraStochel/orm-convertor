@@ -291,6 +291,7 @@ public class HibernateJpqlQueryParserTest
             Table = "Customers",
             Schema = "Sales",
             PropertyMaps = [customerKeyMap, new PropertyMap { Property = name, ColumnName = "CustomerName" }],
+            PrimaryKey = new PrimaryKey { Parts = [new PrimaryKeyPart { PropertyMap = customerKeyMap, Order = 1 }] },
         };
 
         var orderCustomer = new Property { Name = "CustomerID", Type = LangType.Scalar(ScalarType.Int) };
@@ -446,6 +447,7 @@ public class HibernateJpqlQueryParserTest
             Table = "Regions",
             Schema = "Sales",
             PropertyMaps = [regionKeyMap, new PropertyMap { Property = regionName, ColumnName = "RegionName" }],
+            PrimaryKey = new PrimaryKey { Parts = [new PrimaryKeyPart { PropertyMap = regionKeyMap, Order = 1 }] },
         };
 
         var customerRegionMap = new PropertyMap { Property = new Property { Name = "RegionID", Type = LangType.Scalar(ScalarType.Int) }, ColumnName = "RegionID" };

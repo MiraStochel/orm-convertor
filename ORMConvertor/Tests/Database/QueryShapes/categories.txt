@@ -728,3 +728,17 @@ NHibernate = nhibernate/FindConcatenationOverANullableColumn.hql
 Hibernate = hibernate/FindConcatenationOverANullableColumn.jpql
 EclipseLink = eclipselink/FindConcatenationOverANullableColumn.jpql
 MyBatis = mybatis/FindConcatenationOverANullableColumnMapper.xml
+
+# One whole entity over a join that repeats its row (decision 229): every customer once for
+# each of its orders with a number under three, so Alice comes twice. Hibernate hands each
+# entity of such a result over once and cannot state the query in its language - as a
+# source it would state the DISTINCT one, which decision 227 reads it as -, and as a target
+# it writes the query in native SQL, whose result holds the entity once for each row (its
+# claims test EntityResultClaimsTest). The fourth level sees a target that lost the row.
+[WholeEntityOverARepeatingJoin]
+Dapper = dapper/FindWholeEntityOverARepeatingJoin.sql
+EFCore = efcore/FindWholeEntityOverARepeatingJoin.query.cs
+NHibernate = nhibernate/FindWholeEntityOverARepeatingJoin.hql
+EclipseLink = eclipselink/FindWholeEntityOverARepeatingJoin.jpql
+MyBatis = mybatis/FindWholeEntityOverARepeatingJoinMapper.xml
+fallbackBy = Hibernate:Projection

@@ -6,8 +6,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Výsledek s jedinou entitou do Hibernatu](#výsledek-s-jedinou-entitou-psaný-do-hibernatu-má-méně-řádků-než-zdroj) | Nalezené problémy | rozhodnutí | F7, F13 |
-| [Oddělení nájemců anotací](#oddělení-nájemců-anotací-se-nečte-jako-filtr) | Nalezené problémy | práce | F11, F13 |
 | [Dotaz nad vypuštěnou částí modelu](#dotaz-nad-vlastností-nebo-entitou-kterou-nástroj-z-modelu-vypustil) | Nalezené problémy | práce | F11 |
 | [První řádek skupiny v LINQ](#první-řádek-skupiny-v-linq-vyjde-jako-sql-které-server-odmítne) | Nalezené problémy | práce | F11 |
 | [Nedeklarovaný výčet v entitě](#entita-si-nechá-typ-výčtu-který-výstup-nedeklaruje) | Nalezené problémy | rozhodnutí | F11, F10 |
@@ -49,18 +47,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 ## Nalezené problémy
 
 Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
-
-### Dotaz s jinými řádky
-
-#### Výsledek s jedinou entitou psaný do Hibernatu má méně řádků než zdroj
-*Rozhodnutí. Čtení téhož tvaru ze zdroje Hibernate rozh. [227](./decisions/227-hibernate-hands-a-result-of-one-entity-over-once-per-entity-and-the-query-is-read-as-distinct-fetch-changes-no-rows.md); fakt `hibernate/EntityResultClaimsTest` javové sady. Požadavky F7, F13.*
-
-Hibernate 7.4.5 předá výsledek, jehož výběr je jediná entita, s každou entitou jednou, ať její řádek zopakoval kterýkoli join či další kořen (změřeno). Dotaz jiného zdroje, který vybírá celý řádek jedné tabulky nad joinem, jenž ho opakuje — `SELECT c.* FROM Customers c JOIN Orders o ON …` z Dapperu, `SelectMany` z LINQ —, vyjde do HQL Hibernatu jako `select c from Customer c join Order o on …` a Hibernate z něj vrátí méně řádků než zdroj; záznam nevznikne (čtením artefaktu; běh překladu nad daty chybí a javová diferenční sada rozdíl nehlásí, takže tvar s opakovaným řádkem celé entity buď nemá, nebo ho neodliší). Je třeba rozhodnout, co builder HQL Hibernatu s takovým tvarem udělá — celý dotaz nativním SQL se záznamem `Fallback`, nebo odmítnutí —, a tvar doložit diferenčním testem.
-
-#### Oddělení nájemců anotací se nečte jako filtr
-*Práce. Trvalý filtr rozh. [225](./decisions/225-a-permanent-filter-of-an-entity-or-a-collection-is-a-fact-of-the-map-or-the-relation-and-a-query-over-it-is-refused.md). Požadavky F11, F13.*
-
-`@TenantId` Hibernatu a `@Multitenant` EclipseLinku přidávají ke každému dotazu nad entitou podmínku na nájemce, stejně jako filtry, nad nimiž rozhodnutí 225 dotaz odmítá; dostanou ale jen `Loss` anotace výrobce a dotaz nad entitou se vydá. Chování obou změřené není. Práce začíná javovým testem tvrzení s nájemcem nastaveným v konfiguraci a končí zápisem faktu `EntityMap.RowFilter` v háčku anotací výrobce.
 
 ### Artefakt, který cíl odmítne
 
