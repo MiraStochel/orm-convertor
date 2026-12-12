@@ -56,6 +56,14 @@ public static class HibernateDescriptor
     };
 
     /// <summary>
+    /// The JDBC type an attribute of a time of day names with @JdbcType to be read whole
+    /// (decision 236): it reads and writes java.time directly instead of through java.sql.Time,
+    /// which carries milliseconds (measured against 7.4.5.Final by hibernate/TimeOfDayFractionClaimsTest).
+    /// The builder writes it and the reader takes it as stating nothing the model lacks.
+    /// </summary>
+    public const string WholeTimeOfDayJdbcType = "org.hibernate.type.descriptor.jdbc.LocalTimeJdbcType";
+
+    /// <summary>
     /// Verified in the Hibernate tutorial and the comparison of the Java frameworks: implicit
     /// names follow the JPA-compliant strategy with no physical transformation (Spring Boot's
     /// snake_case is its own doing), and a String is varchar unless @Nationalized says
@@ -152,5 +160,14 @@ public static class HibernateDescriptor
         // local time without its offset -, {ts} is typed datetimeoffset and cut to six digits,
         // {t} loses its fraction. cast('…' as LocalDateTime) and its kin reach SQL Server as
         // cast('…' as datetime2(7)), date, time and datetimeoffset(7) with the text unchanged.
-        TemporalCasts: new JpaTemporalCasts("LocalDateTime", "LocalDate", "LocalTime", "OffsetDateTime"));
+        TemporalCasts: new JpaTemporalCasts("LocalDateTime", "LocalDate", "LocalTime", "OffsetDateTime"),
+
+        // Measured against 7.4.5.Final with mssql-jdbc 13.4.0 by hibernate/TimeOfDayFractionClaimsTest
+        // (decision 236): a LocalTime passed to setParameter is a datetime under the driver's
+        // default, which SQL Server refuses to compare with time(7), and is cut to milliseconds with
+        // sendTimeAsDatetime off, whatever the mapping and hibernate.type.java_time_use_direct_jdbc;
+        // cast(:t as LocalTime) over the ISO text compares it whole. A time of day projected by
+        // native SQL comes through java.sql.Time, at milliseconds.
+        BindsTimeOfDayAtMilliseconds: true,
+        NativeSqlReadsTimeOfDayAtMilliseconds: true);
 }

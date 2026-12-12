@@ -465,6 +465,49 @@ public class HibernateEntityBuilderTest
     }
 
     /// <summary>
+    /// Decision 236: Hibernate reads a LocalTime attribute at milliseconds unless it names the
+    /// JDBC type that reads java.time directly, so a time of day whose column holds a finer
+    /// fraction - time(4) to time(7), or a time of no stated precision, which SQL Server makes
+    /// time(7) - carries the annotation, and one of a millisecond or coarser does not.
+    /// </summary>
+    [Theory]
+    [InlineData(7, true)]
+    [InlineData(4, true)]
+    [InlineData(null, true)]
+    [InlineData(3, false)]
+    [InlineData(0, false)]
+    public void ATimeOfDayFinerThanAMillisecondIsReadWhole(int? precision, bool annotated)
+    {
+        var (code, _) = Build(builder =>
+        {
+            Customer(builder);
+            builder.AddProperty("TimeOnly", "OpensAt", "public", hasGetter: true, hasSetter: true);
+            builder.SetPropertyDatabaseType("OpensAt", DatabaseType.Time, precision: precision);
+        });
+
+        var lines = code.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n').Select(l => l.Trim()).ToList();
+        var column = lines.FindIndex(l => l.StartsWith("@Column(name = \"OpensAt\"", StringComparison.Ordinal));
+        Assert.Equal(annotated, lines[column + 1] == "@JdbcType(LocalTimeJdbcType.class)");
+        Assert.Equal(annotated, code.Contains("import org.hibernate.annotations.JdbcType;", StringComparison.Ordinal));
+        Assert.Equal(annotated, code.Contains("import org.hibernate.type.descriptor.jdbc.LocalTimeJdbcType;", StringComparison.Ordinal));
+    }
+
+    /// <summary>A time of day whose map states no family at all is read whole too; nothing else is annotated.</summary>
+    [Fact]
+    public void ATimeOfDayWithoutAFamilyIsReadWholeAndNothingElseIsAnnotated()
+    {
+        var (code, _) = Build(builder =>
+        {
+            Customer(builder);
+            builder.AddProperty("TimeOnly", "OpensAt", "public", hasGetter: true, hasSetter: true);
+            builder.AddProperty("DateTime", "PlacedAt", "public", hasGetter: true, hasSetter: true);
+            builder.SetPropertyDatabaseType("PlacedAt", DatabaseType.Timestamp, precision: 7);
+        });
+
+        Assert.Single(code.Split("@JdbcType(LocalTimeJdbcType.class)").Skip(1));
+    }
+
+    /// <summary>
     /// Where the map states no family, the language type answers the same question - it is
     /// what the implementation itself consults when nothing names the SQL type (decision 079).
     /// </summary>

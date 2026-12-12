@@ -243,5 +243,12 @@ public static class EclipseLinkDescriptor
         // compared with an attribute are converted by its type even inside the cast and
         // written as the escape again, so such a query goes out in native SQL.
         TemporalCasts: new JpaTemporalCasts("datetime2", "date", "time", "datetimeoffset"),
-        InlineLiteralsConvertValueLists: true);
+        InlineLiteralsConvertValueLists: true,
+
+        // Measured against 5.0.0 with mssql-jdbc 13.4.0 by eclipselink/TimeOfDayFractionClaimsTest
+        // (decision 236): a LocalTime attribute is read, written and bound whole under either
+        // setting of sendTimeAsDatetime; a coalesce over it in the select list and a time of day
+        // projected by native SQL come as java.sql.Time, at milliseconds.
+        CoalesceReadsTimeOfDayAtMilliseconds: true,
+        NativeSqlReadsTimeOfDayAtMilliseconds: true);
 }

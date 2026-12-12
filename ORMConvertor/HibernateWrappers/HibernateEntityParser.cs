@@ -12,7 +12,8 @@ namespace HibernateWrappers;
 /// dropped, as it would be between NHibernate and EF Core. Of those, the ones that leave
 /// rows out of what the entity or a collection reads - @SQLRestriction, @SoftDelete, @Filter
 /// and @Filters, and @TenantId on an attribute - are also kept as a fact for the queries
-/// (decision 225).
+/// (decision 225). @JdbcType(LocalTimeJdbcType.class), which the builder writes on a time of
+/// day, is read without a record (decision 236).
 /// </summary>
 public sealed class HibernateEntityParser(AbstractEntityBuilder entityBuilder, JpaReadingContext context)
     : JpaEntityParser(entityBuilder, context, new HibernateAnnotationReader());
@@ -70,6 +71,17 @@ public sealed class HibernateAnnotationReader : JpaAnnotationReader
             && (annotation.Qualifier is null || annotation.Qualifier == HibernateDescriptor.Profile.VendorAnnotationPackage))
         {
             attribute.EntityRowFilter ??= Spelling(annotation);
+        }
+
+        // The JDBC type that reads a time of day whole (decision 236): it says how Hibernate
+        // reads the column, which the model's time of day already says, so it is taken without
+        // a record. Any other @JdbcType stays unread with its loss.
+        if (attribute is not null && annotation.SimpleName == "JdbcType"
+            && (annotation.Qualifier is null || annotation.Qualifier == HibernateDescriptor.Profile.VendorAnnotationPackage)
+            && annotation["value"] is { Kind: JavaAnnotationValueKind.ClassLiteral } type
+            && (type.Text == HibernateDescriptor.WholeTimeOfDayJdbcType || type.Text == HibernateDescriptor.WholeTimeOfDayJdbcType.Split('.')[^1]))
+        {
+            return true;
         }
 
         return false;

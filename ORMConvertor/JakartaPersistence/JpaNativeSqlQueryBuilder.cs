@@ -48,6 +48,21 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
             return [];
         }
 
+        // A collection of times of day the implementation binds at milliseconds or as a
+        // datetime, and a time of day it reads at milliseconds without the entity class
+        // (decision 236).
+        if (JpaTimeOfDay.RefusedCollection(profile, Parameters) is { } refused)
+        {
+            Report(ConversionRecordKind.Failure, refused, QueryFeature.QueryParameter);
+            return [];
+        }
+
+        if (resultEntity is null && profile.NativeSqlReadsTimeOfDayAtMilliseconds
+            && JpaTimeOfDay.ProjectedAtMilliseconds(ResultColumns(), _ => true, $"Native SQL of {profile.Implementation} without an entity class") is { } lost)
+        {
+            Report(ConversionRecordKind.Loss, lost, QueryFeature.Projection);
+        }
+
         // Where the implementation expands a collection itself (Hibernate 7.4.5), every
         // parameter takes the next position in the order of the signature and is bound once.
         // Where it does not (EclipseLink 5.0.0), the method expands the collection (decision
@@ -69,7 +84,11 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
                 return $"(?{name})";
             }
 
-            return p.IsCollection ? $"(?{position})" : $"?{position}";
+            // A time of day the implementation binds at milliseconds is bound as its ISO text and
+            // converted here (decision 236).
+            return p.IsCollection ? $"(?{position})"
+                : JpaTimeOfDay.BoundAsText(profile, p) ? $"cast(?{position} as time)"
+                : $"?{position}";
         });
 
         // Inside a bracketed identifier - the only delimited form the shared writer writes -
@@ -113,7 +132,7 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
         var binding = string.Concat(fixedParameters.Select(p =>
         {
             var name = QueryParameterNaming.IdentifierFor(p);
-            return $"\n        .setParameter({positions[name]}, {name})";
+            return $"\n        .setParameter({positions[name]}, {JpaTimeOfDay.BoundValue(profile, p, name)})";
         }));
 
         if (expanded.Count == 0)

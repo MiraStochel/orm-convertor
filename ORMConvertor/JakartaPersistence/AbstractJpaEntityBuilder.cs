@@ -55,6 +55,18 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
     protected abstract void AppendNationalization(
         EntityMap entityMap, PropertyMap propertyMap, List<string> arguments, List<string> annotations);
 
+    /// <summary>
+    /// How the implementation reads a time of day whole from a column that holds a fraction
+    /// finer than a millisecond (decision 236). Hibernate 7.4.5 reads a LocalTime attribute
+    /// through java.sql.Time, at milliseconds, unless the attribute names the JDBC type that
+    /// reads java.time directly (hibernate/TimeOfDayFractionClaimsTest); EclipseLink 5.0.0
+    /// reads it whole and writes nothing (eclipselink/TimeOfDayFractionClaimsTest).
+    /// </summary>
+    /// <param name="annotations">Lines to write after the @Column.</param>
+    protected virtual void AppendWholeTimeOfDay(EntityMap entityMap, PropertyMap propertyMap, List<string> annotations)
+    {
+    }
+
     /// <summary>Adds an import the artifact needs; called by the hooks as well.</summary>
     protected void Import(string qualifiedName) => imports.Add(qualifiedName);
 
@@ -1272,6 +1284,15 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
             var beforeNationalization = arguments.Count;
             AppendNationalization(entityMap, propertyMap, arguments, annotations);
             categories.AddRange(arguments.Skip(beforeNationalization).Select(a => (a, MappingFactCategory.DatabaseType)));
+        }
+
+        // A time of day whose column may hold a fraction finer than a millisecond: time(4) to
+        // time(7), or a time whose precision nobody stated, which SQL Server makes time(7).
+        if (propertyMap.Property.Type?.ScalarType == ScalarType.TimeOfDay
+            && propertyMap.Type is null or DatabaseType.Time
+            && propertyMap.Precision is not <= 3)
+        {
+            AppendWholeTimeOfDay(entityMap, propertyMap, annotations);
         }
 
         // A fixed-width column states its literal type (decisions 086 and 169): @Column has no

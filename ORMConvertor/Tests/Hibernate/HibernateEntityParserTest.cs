@@ -667,6 +667,42 @@ public class HibernateEntityParserTest
         Assert.Equal("CustomerName", Map(map, "name").ColumnName);
     }
 
+    /// <summary>
+    /// The JDBC type the builder writes on a time of day to have it read whole (decision 236)
+    /// says nothing the model lacks and is read without a record, bare or qualified; any other
+    /// @JdbcType stays unread with its loss.
+    /// </summary>
+    [Fact]
+    public void TheJdbcTypeThatReadsATimeOfDayWholeIsReadWithoutARecord()
+    {
+        var (builder, _) = Parse("""
+            import jakarta.persistence.*;
+            import org.hibernate.annotations.JdbcType;
+            import org.hibernate.type.descriptor.jdbc.LocalTimeJdbcType;
+            import org.hibernate.type.descriptor.jdbc.VarcharJdbcType;
+
+            @Entity
+            public class Shop {
+                @Id private Integer id;
+
+                @Column(name = "OpensAt", secondPrecision = 7)
+                @JdbcType(LocalTimeJdbcType.class)
+                private java.time.LocalTime opensAt;
+
+                @org.hibernate.annotations.JdbcType(org.hibernate.type.descriptor.jdbc.LocalTimeJdbcType.class)
+                private java.time.LocalTime closesAt;
+
+                @JdbcType(VarcharJdbcType.class)
+                private java.time.LocalTime note;
+            }
+            """);
+
+        var map = builder.EntityMaps.Single();
+        Assert.Equal(7, Map(map, "opensAt").Precision);
+        Assert.DoesNotContain(builder.Records, r => r.Property is "opensAt" or "closesAt");
+        Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Loss && r.Property == "note" && r.Reason.Contains("@JdbcType", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void NationalizedIsTheUnicodeFacetAndColumnDefinitionTheLiteralType()
     {

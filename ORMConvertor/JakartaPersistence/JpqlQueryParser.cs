@@ -3892,7 +3892,8 @@ public abstract class JpqlQueryParser(
     /// Hibernate's Integer, Long and BigDecimal(p,s), EclipseLink's INTEGER, BIGINT and
     /// DECIMAL(p,s), the last two names of SQL Server's types, which EclipseLink hands through.
     /// A string converted into a temporal type is the constant the JPQL writers write that way
-    /// (decision 235, <see cref="TemporalCast"/>). Any other type is refused by name.
+    /// (decision 235, <see cref="TemporalCast"/>), and a parameter converted into a time of day
+    /// is that parameter, typed (decision 236). Any other type is refused by name.
     /// </summary>
     private QueryOperand? ParseCast()
     {
@@ -3937,6 +3938,15 @@ public abstract class JpqlQueryParser(
             }
 
             return QueryOperand.Value(QueryConstant.Of(spelled, temporal));
+        }
+
+        // A parameter converted into a time of day is that parameter, typed: the JPQL builder
+        // writes a time of day Hibernate binds at milliseconds that way, its ISO text bound
+        // (decision 236).
+        if (!sized && value is { IsParameter: true, Function: null, Parameter: { IsCollection: false, Type: null or ScalarType.TimeOfDay } parameter }
+            && TemporalCast(type) == ScalarType.TimeOfDay)
+        {
+            return QueryOperand.Bound(parameter.WithType(ScalarType.TimeOfDay));
         }
 
         ScalarType? scalar = sized ? null : type.ToLowerInvariant() switch

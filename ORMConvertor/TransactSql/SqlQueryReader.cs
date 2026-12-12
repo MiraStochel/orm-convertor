@@ -1829,10 +1829,27 @@ public class SqlQueryReader(
     /// <c>REAL</c>, bare <c>FLOAT</c> and <c>NVARCHAR(MAX)</c>. A conversion with a length, a
     /// precision or into text that is not unicode could cut or change the value, which the
     /// model - carrying the scalar and not the type - would not carry, so it is refused by
-    /// name; so is a conversion into anything else.
+    /// name; so is a conversion into anything else. A parameter converted into <c>time</c> of
+    /// full precision is read as the parameter, a time of day (decision 236).
     /// </summary>
     private QueryOperand? ReadCast(CastCall cast)
     {
+        // A parameter converted into time of full precision is that parameter, typed as a
+        // time of day: the native SQL of a JPA target writes a time of day the implementation
+        // binds at milliseconds that way, its ISO text bound (decision 236).
+        if (cast.DataType is SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.Time } time
+            && (time.Parameters.Count == 0 || time.Parameters is [IntegerLiteral { Value: "7" }])
+            && Unparenthesize(cast.Parameter) is VariableReference)
+        {
+            if (ReadOperand(cast.Parameter) is { IsParameter: true, Function: null, Parameter: { IsCollection: false, Type: null or ScalarType.TimeOfDay } parameter })
+            {
+                return QueryOperand.Bound(parameter.WithType(ScalarType.TimeOfDay));
+            }
+
+            unread ??= ($"the conversion '{Print(cast)}', whose type is not one the vocabulary converts into without a length or a precision that could change the value", QueryFeature.Expression);
+            return null;
+        }
+
         ScalarType? scalar = cast.DataType switch
         {
             SqlDataTypeReference { SqlDataTypeOption: SqlDataTypeOption.Int, Parameters.Count: 0 } => ScalarType.Int,

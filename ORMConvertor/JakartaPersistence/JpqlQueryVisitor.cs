@@ -25,6 +25,7 @@ namespace JakartaPersistence;
 /// <param name="intermediate">The aliases whose rows are an intermediate result of the query (decision 112), over which HQL counts with <c>count(*)</c>: a derived row has no identity for <c>count(d)</c> to count.</param>
 /// <param name="profile">The implementation the JPQL is written for, where its spelling of a construct is measured to differ (<see cref="JpaImplementationProfile.KeyThroughReferenceJoins"/>).</param>
 /// <param name="temporalValueList">Called when a value list with a temporal constant in it is written, for the builder, which alone knows whether the query writes its literals inline (<see cref="JpaImplementationProfile.InlineLiteralsConvertValueLists"/>).</param>
+/// <param name="boundAsText">Whether a parameter is bound as the ISO text of its value and written as the conversion of that text (decision 236, <see cref="JpaImplementationProfile.BindsTimeOfDayAtMilliseconds"/>): the builder alone knows the scalar the gate resolved.</param>
 public sealed class JpqlQueryVisitor(
     Dictionary<string, EntityMap> entities,
     string sourceAlias,
@@ -33,7 +34,8 @@ public sealed class JpqlQueryVisitor(
     ExpressionTyping typing,
     IReadOnlySet<string>? intermediate = null,
     JpaImplementationProfile? profile = null,
-    Action? temporalValueList = null) : IQueryVisitor
+    Action? temporalValueList = null,
+    Func<QueryParameter, bool>? boundAsText = null) : IQueryVisitor
 {
     /// <summary>The escape character of the like whose pattern is being written (decision 107); null outside a pattern.</summary>
     private string? patternEscape;
@@ -411,15 +413,27 @@ public sealed class JpqlQueryVisitor(
     /// so a positional parameter keeps its order here instead of being renamed. A collection
     /// parameter is written without parentheses: the grammar of Jakarta Persistence 3.2
     /// puts a collection-valued input parameter in IN's place itself, and parentheses there
-    /// would make it one item of a list.
+    /// would make it one item of a list. A time of day the implementation binds at
+    /// milliseconds is bound as its ISO text and converted here, into the type the profile names
+    /// for a temporal constant (decision 236).
     /// </summary>
-    private static string Parameter(QueryParameter parameter, string? function)
+    private string Parameter(QueryParameter parameter, string? function)
     {
         var placeholder = parameter.IsPositional
             ? $"?{parameter.Position}"
             : $":{parameter.Name}";
 
-        return parameter.IsCollection ? placeholder : Wrap(placeholder, function);
+        if (parameter.IsCollection)
+        {
+            return placeholder;
+        }
+
+        if (boundAsText?.Invoke(parameter) == true && profile?.TemporalCasts?.TimeOfDay is { } type)
+        {
+            placeholder = $"cast({placeholder} as {type})";
+        }
+
+        return Wrap(placeholder, function);
     }
 
     private static string Wrap(string value, string? function, bool distinct = false)

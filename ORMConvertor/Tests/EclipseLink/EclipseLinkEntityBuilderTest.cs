@@ -40,6 +40,21 @@ public class EclipseLinkEntityBuilderTest
         builder.AddPrimaryKey(strategy, "CustomerId");
     }
 
+    /// <summary>EclipseLink reads a time of day whole, so its attribute carries nothing beside the column (decision 236).</summary>
+    [Fact]
+    public void ATimeOfDayFinerThanAMillisecondNeedsNoAnnotation()
+    {
+        var (code, _) = Build(builder =>
+        {
+            Customer(builder);
+            builder.AddProperty("TimeOnly", "OpensAt", "public", hasGetter: true, hasSetter: true);
+            builder.SetPropertyDatabaseType("OpensAt", DatabaseType.Time, precision: 7);
+        });
+
+        Assert.Contains("@Column(name = \"OpensAt\", secondPrecision = 7)", code);
+        Assert.DoesNotContain("JdbcType", code);
+    }
+
     /// <summary>
     /// The shared layer writes the same explicit JPA artifact for both implementations -
     /// that is the claim of decision 076 that makes this wrapper thin, so it is asserted

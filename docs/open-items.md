@@ -6,7 +6,7 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Čas dne pod milisekundu v cílech JPA](#čas-dne-se-zlomkem-pod-milisekundu-čtou-a-píší-cíle-jpa-zkráceně) | Nalezené problémy | rozhodnutí, práce | F10, F11 |
+| [Parametr času pod vypsanými literály EclipseLinku](#parametr-času-dne-pod-vypsanými-literály-eclipselinku-selže) | Nalezené problémy | práce | F7–F9, F11 |
 | [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
 | [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
 | [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
@@ -42,12 +42,12 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
 
-### Jiné hodnoty bez záznamu
+### Artefakt, který selže za běhu
 
-#### Čas dne se zlomkem pod milisekundu čtou a píší cíle JPA zkráceně
-*Rozhodnutí a práce. Podklad: sonda 2026-12-12 při rozhodnutí [235](./decisions/235-a-temporal-constant-in-jpql-is-a-cast-of-its-iso-text-hibernate-into-the-java-type-eclipselink-into-the-sql-server-type.md) nad sloupcem `time(7)` v SQL Serveru kontejneru sady; test zatím nestojí. Požadavky F10, F11.*
+#### Parametr času dne pod vypsanými literály EclipseLinku selže
+*Práce. Podklad: `eclipselink/TimeOfDayFractionClaimsTest.anInlineParameterIsADatetime`, změřeno při rozhodnutí [236](./decisions/236-a-time-of-day-in-hibernate-is-read-whole-by-an-annotation-and-bound-as-the-conversion-of-its-iso-text.md). Požadavky F7–F9, F11.*
 
-Model nese čas dne s přesností `time(7)` a nástroj ho do Hibernatu i EclipseLinku píše jako `LocalTime` bez dalšího. Hibernate 7.4.5 ho čte přes `java.sql.Time`, tedy na milisekundy (`08:30:00.1234567` jako `.123`), v atributu, pod `max` i `coalesce`; s `@JdbcType(LocalTimeJdbcType.class)` na atributu ho čte celý. Zapisuje ho přes ovladač mssql-jdbc, který čas ve výchozím nastavení posílá jako `datetime` (`sendTimeAsDatetime`), takže s anotací i bez ní uloží `.1233333`; s `sendTimeAsDatetime=false` v adrese připojení uloží s anotací hodnotu celou, bez ní `.123`. EclipseLink 5.0.0 atribut čte i ukládá celý, `coalesce` nad časem a nativní dotaz ale vrací `java.sql.Time` na milisekundy. Porovnání se to netýká (konstantu převádí server, rozh. 235); mění se hodnota, kterou artefakt vrátí nebo uloží. Je třeba rozhodnout, zda Hibernatu psát anotaci a nastavení ovladače uvést jako fakt konfigurace konzumenta (rozh. [040](./decisions/040-boundary-of-the-handed-over-artifact.md)), nebo mez uvést v `subset.md`.
+Dotaz, jehož grupovací klíč nese literál, píše EclipseLink pod nápovědou `BIND_PARAMETERS false` (`InlineLiteralsCall`, rozh. [113](./decisions/113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md)). Pod ní vypíše do textu i hodnotu parametru, čas dne escapem JDBC, který SQL Server čte jako `datetime` a s `time` neporovná: dotaz selže za běhu (změřeno pro čas dne). Týž escape u časové konstanty ve výčtu `IN` řeší rozh. [235](./decisions/235-a-temporal-constant-in-jpql-is-a-cast-of-its-iso-text-hibernate-into-the-java-type-eclipselink-into-the-sql-server-type.md) nativním SQL; parametr okamžiku a data pod nápovědou změřený není a escape `{ts}` server zaokrouhlí na trojsetiny sekundy. Je třeba změřit ostatní časové parametry a dotaz s takovým parametrem pod nápovědou psát nativním SQL jako výčet z rozh. 235.
 
 ### Odmítnutí platného zdroje a záznamy
 
