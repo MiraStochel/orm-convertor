@@ -1,5 +1,6 @@
 using AbstractWrappers;
 using AbstractWrappers.Descriptors;
+using AbstractWrappers.Diagnostics;
 using JakartaPersistence;
 using Model.QueryInstructions;
 
@@ -80,38 +81,107 @@ public sealed class HibernateJpqlQueryParser(
 
     protected override string Framework => "Hibernate";
 
+    /// <summary>
+    /// The slice HQL states in the text (decision 076, measured by <c>SliceSpellingClaimsTest</c>
+    /// of the Java suite): <c>limit n</c>, <c>offset n [row|rows]</c> and the standard
+    /// <c>fetch first|next n row|rows only</c>, which states the same count as <c>limit</c>
+    /// and is refused beside it as Hibernate refuses it. The two forms of the fetch clause
+    /// the representation has no place for - <c>with ties</c> and a percentage - choose other
+    /// rows than a count does, so they refuse the artifact by name.
+    /// </summary>
     protected override bool TryReadDialectClause()
     {
         RowCount? limit = null, offset = null;
         var read = false;
+        var limited = false;
+        string? uncarried = null;
 
-        while (AtKeyword("limit") || AtKeyword("offset"))
+        while (AtKeyword("limit") || AtKeyword("offset") || AtKeyword("fetch"))
         {
             if (TryConsumeKeyword("limit"))
             {
-                if (limit is not null)
+                if (limited)
                 {
                     throw Error("a second limit clause");
                 }
 
                 limit = ConsumeRowCount();
+                limited = true;
             }
-            else
+            else if (TryConsumeKeyword("offset"))
             {
-                ConsumeKeyword("offset");
                 if (offset is not null)
                 {
                     throw Error("a second offset clause");
                 }
 
                 offset = ConsumeRowCount();
-                TryConsumeKeyword("rows");
+                if (!TryConsumeKeyword("rows"))
+                {
+                    TryConsumeKeyword("row");
+                }
+            }
+            else
+            {
+                ConsumeKeyword("fetch");
+                if (!TryConsumeKeyword("first") && !TryConsumeKeyword("next"))
+                {
+                    throw Error("expected 'first' or 'next'");
+                }
+
+                if (limited)
+                {
+                    throw Error("a fetch clause beside another limit of the rows");
+                }
+
+                limited = true;
+
+                // A count is a whole number or a parameter; a number with a fraction is a
+                // percentage only, and Hibernate takes it nowhere else.
+                RowCount? count = null;
+                if (Current.Kind == TokenKind.Number && !long.TryParse(Current.Text, out _))
+                {
+                    Advance();
+                    ConsumeKeyword("percent");
+                    uncarried = "a percentage of the rows";
+                }
+                else
+                {
+                    count = ConsumeRowCount();
+                    if (TryConsumeKeyword("percent"))
+                    {
+                        uncarried = "a percentage of the rows";
+                    }
+                }
+
+                if (!TryConsumeKeyword("rows"))
+                {
+                    ConsumeKeyword("row");
+                }
+
+                if (TryConsumeKeyword("with"))
+                {
+                    ConsumeKeyword("ties");
+                    uncarried ??= "the rows tied with the last one (with ties)";
+                }
+                else
+                {
+                    ConsumeKeyword("only");
+                }
+
+                limit = uncarried is null ? count : null;
             }
 
             read = true;
         }
 
-        if (read)
+        if (uncarried is not null)
+        {
+            Report(ConversionRecordKind.Failure,
+                $"A fetch clause that takes {uncarried} has no place in the query representation, and reading it as a count would change which rows the query returns; no artifact was generated.",
+                QueryFeature.Pagination);
+        }
+        else if (read)
         {
             queryBuilder.Paginate(offset, limit);
         }

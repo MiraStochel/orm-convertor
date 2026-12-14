@@ -1499,7 +1499,7 @@ public abstract class JpqlQueryParser(
     /// parameter it leaves to the caller (decision 085). JPQL itself has no clause that
     /// takes a row count - the slice is setFirstResult and setMaxResults on the query object
     /// (decision 060) - so the only caller is the dialect hook of a profile whose language
-    /// does have one, which is HQL's limit and offset (decision 076).
+    /// does have one, which is HQL's limit, offset and fetch (decision 076).
     /// </summary>
     protected RowCount ConsumeRowCount()
     {
