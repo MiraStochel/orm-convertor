@@ -106,6 +106,22 @@ class SetOperationChainClaimsTest {
         assertThrows(IllegalArgumentException.class, () -> rows(A + " except (" + B + " except " + C + ")"));
     }
 
+    /** One query in parentheses is refused like a parenthesized operand, so the JPQL parser reads none in an EclipseLink source. */
+    @Test
+    void aParenthesizedQueryIsRefused() {
+        assertThrows(IllegalArgumentException.class, () -> rows("(" + A + ")"));
+    }
+
+    /**
+     * An ordering after the last operand is refused as a malformed ending (measured 2026-12-14), so the builder
+     * writes no ordering into an operand; one without a slice decides no row and is dropped (decision 240).
+     */
+    @Test
+    void anOrderingAfterTheLastOperandIsRefused() {
+        assertThrows(IllegalArgumentException.class, () -> rows(A + " union " + B + " order by v.id desc"));
+        assertThrows(IllegalArgumentException.class, () -> rows(A + " union " + B + " order by 1 desc"));
+    }
+
     private static List<Integer> rows(String jpql) {
         EntityManager manager = factory.createEntityManager();
         try {

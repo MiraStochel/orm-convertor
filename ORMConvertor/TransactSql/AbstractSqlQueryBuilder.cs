@@ -66,19 +66,7 @@ public abstract class AbstractSqlQueryBuilder : AbstractQueryBuilder
                 "T-SQL does not allow ORDER BY inside a subquery without TOP or OFFSET; the ordering was dropped, which does not change which rows the outer query returns.",
                 QueryFeature.Ordering);
 
-            clauses = new QueryClauses
-            {
-                From = clauses.From,
-                Projections = clauses.Projections,
-                Joins = clauses.Joins,
-                Filter = clauses.Filter,
-                GroupBys = clauses.GroupBys,
-                PostFilter = clauses.PostFilter,
-                OrderBys = [],
-                Offset = clauses.Offset,
-                Limit = clauses.Limit,
-                Distinct = clauses.Distinct,
-            };
+            clauses = WithoutOrdering(clauses);
         }
 
         return RenderSelect(Compose(clauses)).Replace("\n", " ");
@@ -457,6 +445,17 @@ public abstract class AbstractSqlQueryBuilder : AbstractQueryBuilder
     /// operation rendered recursively. The nested case is parenthesized, because T-SQL
     /// evaluates INTERSECT before UNION and EXCEPT and same-precedence operators left to
     /// right, so a nested operand written bare could regroup into a different row set.
+    ///
+    /// An ORDER BY has no place in a bare operand (decision 240, measured by
+    /// SetOperandSliceTest over SQL Server): before an operator it is a syntax error, and
+    /// after the last operand it orders the composed rows, so a TOP beside it would take its
+    /// rows in no order - other rows than the operand's slice, without an error. An operand
+    /// whose text carries one - an ordered slice, and an offset, which T-SQL writes only after
+    /// an ORDER BY - is therefore written as the rows of a derived table, in which its
+    /// ordering and slice are its own. An ordering without a slice decides no row of the
+    /// operation and is dropped with a record (<see cref="AbstractQueryBuilder.WithoutUnslicedOrdering"/>);
+    /// a TOP without an ordering stays in the bare operand, where it is legal and means what
+    /// it says.
     /// </summary>
     private string? RenderOperand(SubQueryInstruction operand, out string? resultEntity)
     {
@@ -475,14 +474,15 @@ public abstract class AbstractSqlQueryBuilder : AbstractQueryBuilder
             return null;
         }
 
-        // TOP is legal inside a set operation operand, OFFSET/FETCH is not: T-SQL has no
-        // way to write it there, and emitting the operand without it would compose a
-        // different row set (decision 060).
-        if (clauses.Offset is not null)
+        clauses = WithoutUnslicedOrdering(clauses);
+
+        var derived = clauses.Offset is not null || (clauses.Limit is not null && clauses.OrderBys.Count > 0);
+
+        if (derived && UnnamedAsDerivedTable(clauses) is { } unnamed)
         {
             Report(
                 ConversionRecordKind.Failure,
-                "T-SQL cannot write an OFFSET/FETCH clause inside a set operation operand; no artifact was generated.",
+                $"The operand of the set operation carries an ordered slice, which T-SQL writes there only as a derived table, and {unnamed}, so the derived table would not have one name per column; no artifact was generated.",
                 QueryFeature.Pagination);
             resultEntity = null;
             return null;
@@ -490,7 +490,55 @@ public abstract class AbstractSqlQueryBuilder : AbstractQueryBuilder
 
         var artifact = Compose(clauses);
         resultEntity = artifact.ResultEntity;
-        return RenderSelect(artifact);
+        var select = RenderSelect(artifact);
+
+        if (!derived)
+        {
+            return select;
+        }
+
+        var indented = string.Join("\n", select.Split('\n').Select(line => line.Length == 0 ? line : "    " + line));
+        return $"SELECT {SlicedOperand}.*\nFROM (\n{indented}\n) AS {SlicedOperand}";
+    }
+
+    /// <summary>The alias of the derived table an operand with an ordered slice is written as; the only range variable of the SELECT around it.</summary>
+    private const string SlicedOperand = "sliced";
+
+    /// <summary>
+    /// Why the columns of an operand could not be the columns of a derived table, which SQL
+    /// Server gives one name each: every column of several joined tables, a whole row beside
+    /// other columns, a column without a name, or a name twice. Null where each column has
+    /// its own name.
+    /// </summary>
+    private static string? UnnamedAsDerivedTable(QueryClauses clauses)
+    {
+        if (clauses.Projections.Count == 0)
+        {
+            return clauses.Joins.Count > 0 ? "the operand selects every column of its joined tables" : null;
+        }
+
+        if (clauses.Projections is [{ IsWholeRow: true }])
+        {
+            return null;
+        }
+
+        if (clauses.Projections.Any(p => p.IsWholeRow))
+        {
+            return "the operand selects a whole row beside other columns";
+        }
+
+        var names = clauses.Projections
+            .Select(p => p.Alias ?? (p.Operand is { IsColumn: true, IsAggregate: false } column ? column.Property : null))
+            .ToList();
+
+        if (names.Contains(null))
+        {
+            return "a column of the operand has no name";
+        }
+
+        return names.GroupBy(name => name!, StringComparer.OrdinalIgnoreCase).FirstOrDefault(group => group.Count() > 1) is { } twice
+            ? $"two columns of the operand are named '{twice.Key}'"
+            : null;
     }
 
     /// <summary>

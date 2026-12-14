@@ -222,6 +222,24 @@ public class SharedSqlReadingTest
     }
 
     /// <summary>
+    /// The refused text is read on, each placeholder as the T-SQL its braces enclose, so that
+    /// what else refuses the query is named beside the placeholder (decision 070): a reader
+    /// of the records learns every construct that stands behind the refusal, not the first.
+    /// </summary>
+    [Fact]
+    public void WhatElseRefusesAQueryWithAPlaceholderIsNamedToo()
+    {
+        var builder = FromNativeQuery("  <sql-query name=\"sample\">SELECT {c.*} FROM Sales.Customers c TABLESAMPLE (50 PERCENT)</sql-query>");
+
+        var refusals = builder.Records.Where(r => r.Kind == ConversionRecordKind.Failure).ToList();
+
+        Assert.Equal(2, refusals.Count);
+        Assert.Contains("the NHibernate placeholder '{c.*}'", refusals[0].Reason);
+        Assert.Contains("TABLESAMPLE", refusals[1].Reason);
+        Assert.Empty(builder.Build());
+    }
+
+    /// <summary>
     /// A document may carry both forms at once, and neither reading disturbs the other: a
     /// fresh builder and a fresh reader per query is what keeps two queries of one file
     /// apart.

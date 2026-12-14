@@ -70,9 +70,25 @@ public class MomentBindingTest(TestSchemaFixture fixture)
     private string Ids(ORMEnum target, string column, object value, string? method = null, ConversionContentType form = ConversionContentType.CSharpQuery)
     {
         CreateTheTable();
-        using var prepared = PreparedQuery.Prepare(
-            $"MomentBinding{Interlocked.Increment(ref assemblies)}", target, Translate(target, column), TestDatabase.ConnectionString!, mutated: method, form: form);
-        return string.Join(",", prepared.Run("moment-binding", [value], ["MomentId"], projection: false).Select(row => row[0]));
+        try
+        {
+            using var prepared = PreparedQuery.Prepare(
+                $"MomentBinding{Interlocked.Increment(ref assemblies)}", target, Translate(target, column), TestDatabase.ConnectionString!, mutated: method, form: form);
+            return string.Join(",", prepared.Run("moment-binding", [value], ["MomentId"], projection: false).Select(row => row[0]));
+        }
+        finally
+        {
+            DropTheTable();
+        }
+    }
+
+    /// <summary>The table leaves the schema with the test, which other tests of the collection read as the fixture left it.</summary>
+    private void DropTheTable()
+    {
+        using var connection = fixture.OpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = $"IF OBJECT_ID('{Table}') IS NOT NULL DROP TABLE {Table};";
+        command.ExecuteNonQuery();
     }
 
     private string Dapper(string condition, string arguments) => $$""""

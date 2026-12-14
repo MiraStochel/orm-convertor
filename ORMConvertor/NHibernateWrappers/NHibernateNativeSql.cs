@@ -21,7 +21,11 @@ internal static class NHibernateNativeSql
     /// The placeholders NHibernate substitutes into a native query before handing it to the
     /// database: {alias}, {alias.property} and {alias.*}. They are not T-SQL and the grammar
     /// must not be taught them (decision 082), so a query that carries one is refused by
-    /// name instead of failing as a syntax error at some column.
+    /// name instead of failing as a syntax error at some column. The refused text is read on
+    /// all the same, each placeholder as the T-SQL its braces enclose - the alias, the column
+    /// of the alias, every column of the alias -, so that whatever else refuses the query is
+    /// named beside the placeholder (decision 070): the query stays refused, and the reading
+    /// only finds the further reasons.
     /// </summary>
     private static readonly Regex Placeholder = new(
         @"\{[A-Za-z_][A-Za-z0-9_]*(\.([A-Za-z_][A-Za-z0-9_]*|\*))?\}",
@@ -51,7 +55,7 @@ internal static class NHibernateNativeSql
                 ConversionRecordKind.Failure,
                 $"{what} contains the NHibernate placeholder '{placeholder.Value}', which is not T-SQL and which only NHibernate itself could resolve; no artifact was generated.",
                 null);
-            return;
+            sql = Placeholder.Replace(sql, match => match.Value[1..^1]);
         }
 
         if (SqlPlaceholders.FromHost(sql, out var facts, out var unread) is not { } text)

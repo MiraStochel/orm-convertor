@@ -64,7 +64,7 @@ Jedno rozhodnutí = jeden soubor. Číslování je chronologické a stabilní, �
 | 057 | [Nasazovací pohled bydlí v provozní příručce, ne v architektuře](057-deployment-view-in-the-operating-manual.md) | nahrazeno [058](058-only-the-operational-half-of-the-deployment-view-moves.md) | žádné |
 | 058 | [Do provozní příručky patří jen provozní polovina nasazovacího pohledu](058-only-the-operational-half-of-the-deployment-view-moves.md) | platí; místo naměřených čísel sad nahrazuje 167 | žádné |
 | 059 | [Odpověď Advisoru nese změřené překlady](059-advisor-response-carries-the-measured-translations.md) | platí | F15, S2, S7, T7 |
-| 060 | [Stránkování jako nesená dotazová instrukce](060-pagination-as-a-query-instruction.md) | platí | F7–F10, F11, T2, T3, S1, S2 |
+| 060 | [Stránkování jako nesená dotazová instrukce](060-pagination-as-a-query-instruction.md) | platí; větu o `OFFSET` v operandu množinové operace nahrazuje 240 | F7–F10, F11, T2, T3, S1, S2 |
 | 061 | [Poddotaz jako operand podmínky](061-subquery-as-a-condition-operand.md) | platí; odrážku o těle poddotazu tvořeném množinovou operací nahrazuje 120; odrážku o klauzuli `ON` joinu nahrazuje 162 | F7–F10, F11, T2, T3, S1, S2 |
 | 062 | [HQL se čte vlastním sestupným parserem v NHibernate wrapperu](062-hql-read-by-a-hand-written-parser.md) | platí | F7–F10, F11, T2, T3, S1, S2 |
 | 063 | [Vyslovená bezklíčovost je nesený fakt a rozpor s klíčem soudí sémantika zdroje](063-stated-keylessness-as-a-carried-fact.md) | platí | F5, F11, S2 |
@@ -244,6 +244,7 @@ Jedno rozhodnutí = jeden soubor. Číslování je chronologické a stabilní, �
 | 237 | [Časový parametr Hibernatu se váže textem ISO, okamžik proti sloupci `datetime` se v cílech Javy převádí na `datetime`; pásmo s letním časem a rok před 1582 jsou meze](237-a-temporal-parameter-of-hibernate-is-bound-as-iso-text-and-a-moment-against-a-datetime-column-is-converted-into-a-datetime.md) | platí; nahrazuje zápis vazby parametru času dne rozh. 236 | F7–F9, F10, F11, S1 |
 | 238 | [Okamžik v cílech .NET: Dapper váže okamžik proti uvedenému `datetime2` jako `DateTime2`, NHibernate převádí okamžik proti `datetime` v nativním SQL; bez typu sloupce váže cíl jako zdroj](238-dapper-binds-a-moment-against-a-stated-datetime2-as-datetime2-and-nhibernate-converts-a-moment-against-a-datetime-in-native-sql.md) | platí | F10, F11, F13, S1 |
 | 239 | [Textová konstanta je text, který píše: SQL ji píše národním literálem, kde opouští ASCII, a dotazový jazyk bez národního literálu jde nativním SQL](239-a-string-constant-is-the-text-it-spells-sql-writes-it-national-outside-ascii-and-a-query-language-without-a-national-literal-writes-native-sql.md) | platí |
+| 240 | [Člen množinové operace s řazeným výřezem píše T-SQL jako odvozenou tabulku a řazení bez výřezu se ve členu vypouští](240-an-operand-of-a-set-operation-with-an-ordered-slice-is-written-in-t-sql-as-a-derived-table-and-an-ordering-without-a-slice-is-dropped.md) | platí; nahrazuje větu o `OFFSET` v operandu množinové operace rozh. 060 | F7–F10, F11, S1 |
 
 ## Formát
 

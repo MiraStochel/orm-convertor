@@ -209,9 +209,12 @@ public class PaginationQueryTest
         Assert.Contains("UNION", sql);
     }
 
-    /// <summary>T-SQL has no way to write OFFSET/FETCH inside a set operation operand.</summary>
+    /// <summary>
+    /// T-SQL writes OFFSET/FETCH inside a set operation operand only in a derived table
+    /// (decision 240, measured by SetOperandSliceTest), so that is how the operand goes out.
+    /// </summary>
     [Fact]
-    public void AnOffsetInsideASetOperationOperandRefusesTheSqlTarget()
+    public void AnOffsetInsideASetOperationOperandIsWrittenInADerivedTable()
     {
         const string linq = """
         public void Query()
@@ -222,7 +225,13 @@ public class PaginationQueryTest
         }
         """;
 
-        AssertRefused(ParseLinq(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, linq, Customers()));
+        var builder = ParseLinq(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, linq, Customers());
+        var sql = Sql(builder);
+
+        Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Contains("SELECT sliced.*", sql);
+        Assert.Contains("OFFSET 5 ROWS", sql);
+        Assert.Contains(") AS sliced", sql);
     }
 
     [Fact]

@@ -55,5 +55,7 @@ public sealed class EclipseLinkJpqlQueryParser(
 
     protected override bool ProjectedAssociationJoinsOuter => EclipseLinkDescriptor.Profile.ProjectedAssociationJoinsOuter;
 
+    protected override bool ReadsParenthesizedSetOperands => !EclipseLinkDescriptor.Profile.RefusesParenthesizedSetOperands;
+
     protected override string Framework => "EclipseLink";
 }

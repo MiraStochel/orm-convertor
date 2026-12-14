@@ -36,4 +36,14 @@ public sealed class Relation
     /// it: a parser refuses a query that navigates the relation from either.
     /// </summary>
     public string? AlternateKey { get; set; }
+
+    /// <summary>
+    /// The entity the collection holds in the source where the relation was stated as a
+    /// many-to-many and the synthesis of decision 005 turned it into the one-to-many towards
+    /// the junction entity, which <see cref="TargetEntity"/> names since; null for every other
+    /// relation. A query of the source that navigates the collection reaches the rows of this
+    /// entity, two joins away, not the rows of the junction entity the relation now leads to:
+    /// a parser refuses a query that navigates the relation.
+    /// </summary>
+    public string? ManyToManyTarget { get; set; }
 }

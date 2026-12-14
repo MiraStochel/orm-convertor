@@ -70,6 +70,8 @@ public sealed class HibernateJpqlQueryParser(
 
     protected override bool ReadsIntermediateResults => true;
 
+    protected override bool ReadsParenthesizedSetOperands => !HibernateDescriptor.Profile.RefusesParenthesizedSetOperands;
+
     protected override bool ReadsHqlFunctions => true;
 
     protected override bool AveragesWholeNumbersInFloatingPoint => true;

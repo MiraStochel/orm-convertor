@@ -2561,12 +2561,15 @@ public abstract class AbstractEntityBuilder
     /// Turns a side's many-to-many collection into the inverse one-to-many towards the
     /// junction entity - the shape decision 005 gives the model. The element type of the
     /// collection follows; the stated key columns stay pending on the relation and pair
-    /// with the junction's properties in the resolution phase.
+    /// with the junction's properties in the resolution phase. The entity the collection held
+    /// stays on the relation (<see cref="Relation.ManyToManyTarget"/>): a query of the source
+    /// that navigates the collection means its rows, and the query parsers refuse it by that.
     /// </summary>
     private void RetargetCollection(EntityMap entityMap, Relation relation, string junctionName)
     {
         relation.Cardinality = Cardinality.OneToMany;
         relation.Role = RelationRole.Inverse;
+        relation.ManyToManyTarget = relation.TargetEntity;
         relation.TargetEntity = junctionName;
 
         var propertyMap = entityMap.PropertyMaps.FirstOrDefault(pm =>

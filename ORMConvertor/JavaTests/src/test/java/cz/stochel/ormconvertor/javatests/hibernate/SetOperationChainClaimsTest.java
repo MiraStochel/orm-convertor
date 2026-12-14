@@ -1,6 +1,7 @@
 package cz.stochel.ormconvertor.javatests.hibernate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import cz.stochel.ormconvertor.javatests.TestDatabase;
 import cz.stochel.ormconvertor.javatests.TestSchema;
@@ -29,6 +30,14 @@ import org.junit.jupiter.api.Test;
  * other half of the measurement is the EclipseLink test of the same name, whose parser takes
  * no parenthesized operand.
  *
+ * <p>The same parentheses are what the JPQL parser reads in a Hibernate source (measured
+ * 2026-12-14): around one query and around a set operation, on either side, in a subquery
+ * and in a derived table. An ordering and a slice belong to the query they follow - the last
+ * operand of a bare chain, the query inside parentheses, and after a closing parenthesis what
+ * the parentheses enclose -, so HQL slices an operand in place, which T-SQL writes only as a
+ * derived table (decision 240; {@code SetOperandSliceTest} of the .NET suite runs the SQL the
+ * tool writes for the queries here).
+ *
  * <p>The sets: a = {1, 2, 3}, b = {2}, c = {2, 3} over the rows 1 to 4, so that the two
  * groupings of every mixed chain differ: (a union b) intersect c is {2, 3} where
  * a union (b intersect c) is {1, 2, 3}, and (a except b) except c is {1} where
@@ -48,6 +57,7 @@ class SetOperationChainClaimsTest {
     static final String A = "select v.id from ScValue v where v.id <= 3";
     static final String B = "select v.id from ScValue v where v.id = 2";
     static final String C = "select v.id from ScValue v where v.id >= 2 and v.id <= 3";
+    static final String D = "select v.id from ScValue v where v.id = 4";
 
     private static SessionFactory factory;
     private static Session session;
@@ -101,7 +111,65 @@ class SetOperationChainClaimsTest {
         assertEquals(List.of(1, 2, 3), rows(A + " except (" + B + " except " + C + ")"));
     }
 
+    /** One query in parentheses is that query: alone, on both sides of an operator, doubled and in the middle of a chain. */
+    @Test
+    void aParenthesizedQueryIsRead() {
+        assertEquals(List.of(1, 2, 3), rows("(" + A + ")"));
+        assertEquals(List.of(1, 2, 3), rows("(" + A + ") union (" + B + ")"));
+        assertEquals(List.of(1, 2, 3), rows("((" + A + " union " + B + "))"));
+        assertEquals(List.of(1, 2, 3), rows(A + " union ((" + B + " intersect " + C + "))"));
+        assertEquals(List.of(1, 2, 3), rows(A + " union (" + B + ") union " + C));
+        assertEquals(List.of(1), rows(A + " except (" + B + " union " + C + ")"));
+        assertEquals(List.of(1, 2, 3), rows(A + " except " + B + " union " + C));
+    }
+
+    /** A parenthesized operand is read in a subquery, as its first operand too, and in a derived table. */
+    @Test
+    void aParenthesizedOperandIsReadInASubqueryAndInADerivedTable() {
+        assertEquals(List.of(1), rows("select w.id from ScValue w where w.id in (" + A + " except (" + B + " union " + C + "))"));
+        assertEquals(List.of(1, 3), rows("select w.id from ScValue w where w.id in ((" + A + ") except (" + B + "))"));
+        assertEquals(List.of(1, 2, 3), rows("select d.id from (select v.id as id from ScValue v where v.id <= 3"
+                + " union (select v.id as id from ScValue v where v.id = 2 intersect select v.id as id from ScValue v where v.id >= 2)) d"));
+    }
+
+    /** An ordering and a slice after the last operand of a bare chain are that operand's, not the chain's. */
+    @Test
+    void anOrderingAndASliceAfterABareChainBelongToTheLastOperand() {
+        assertEquals(List.of(3, 4), rows(D + " union " + A + " order by v.id desc limit 1"));
+        assertEquals(List.of(3, 4), rows(D + " union " + A + " order by 1 desc limit 1"));
+        assertEquals(List.of(1, 2, 3), rows(A + " union " + B + " limit 1"));
+        assertEquals(List.of(1, 2, 3), rows(A + " union " + B + " order by v.id desc"));
+    }
+
+    /** An operand is sliced in place: before an operator bare, and inside parentheses on either side. */
+    @Test
+    void anOperandIsSlicedInPlace() {
+        assertEquals(List.of(3), rows(A + " order by v.id desc limit 2 except " + B));
+        assertEquals(List.of(2, 3), rows("(" + A + " order by v.id desc limit 1) union " + B));
+        assertEquals(List.of(3, 4), rows(D + " union (" + A + " order by v.id desc limit 1)"));
+        assertEquals(List.of(2, 3, 4), rows(D + " union (" + A + " order by v.id desc limit 1) union " + B));
+    }
+
+    /** After a closing parenthesis a slice is the enclosed query's own, and an ordering orders the rows of the enclosed set operation. */
+    @Test
+    void whatFollowsAClosingParenthesisBelongsToWhatItEncloses() {
+        assertEquals(List.of(3), ordered("(" + A + " order by v.id desc) limit 1"));
+        assertEquals(List.of(3, 2, 1), ordered("(" + A + " union " + B + ") order by 1 desc"));
+        assertEquals(List.of(4, 3), ordered("(" + A + " union " + D + ") order by 1 desc limit 2 union " + B));
+    }
+
+    /** An ordering or a slice after a parenthesized right operand is refused before the query runs. */
+    @Test
+    void aClauseAfterAParenthesizedRightOperandIsRefused() {
+        assertThrows(RuntimeException.class, () -> rows(D + " union (" + A + ") limit 1"));
+        assertThrows(RuntimeException.class, () -> rows(D + " union (" + A + ") order by 1 desc"));
+    }
+
     private static List<Integer> rows(String hql) {
-        return List.copyOf(new TreeSet<>(session.createSelectionQuery(hql, Integer.class).getResultList()));
+        return List.copyOf(new TreeSet<>(ordered(hql)));
+    }
+
+    private static List<Integer> ordered(String hql) {
+        return session.createSelectionQuery(hql, Integer.class).getResultList();
     }
 }

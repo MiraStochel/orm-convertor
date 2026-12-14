@@ -2723,6 +2723,32 @@ public abstract partial class AbstractQueryBuilder
         return clauses;
     }
 
+    /// <summary>
+    /// The clauses of an operand of a set operation, without an ordering that has no slice to
+    /// decide (decision 240): the order of an operand's rows does not change which rows the
+    /// operation returns, and neither language that writes an operation takes the clause
+    /// there - T-SQL refuses an ORDER BY before an operator and reads one after the last
+    /// operand as the ordering of the composed rows (SetOperandSliceTest), EclipseLink 5.0.0
+    /// refuses one after the last operand (eclipselink/SetOperationChainClaimsTest of the Java
+    /// suite). Dropped with a record, as in a definition and in a subquery operand.
+    /// </summary>
+    protected QueryClauses WithoutUnslicedOrdering(QueryClauses clauses)
+    {
+        ArgumentNullException.ThrowIfNull(clauses);
+
+        if (clauses.OrderBys.Count == 0 || clauses.Offset is not null || clauses.Limit is not null)
+        {
+            return clauses;
+        }
+
+        Report(
+            ConversionRecordKind.Loss,
+            "The ordering of an operand of a set operation has no slice to decide, and the order of an operand's rows does not change which rows the operation returns; it was dropped.",
+            QueryFeature.Ordering);
+
+        return WithoutOrdering(clauses);
+    }
+
     /// <summary>The same clauses without their ordering keys.</summary>
     protected static QueryClauses WithoutOrdering(QueryClauses clauses)
     {

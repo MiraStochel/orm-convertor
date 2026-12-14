@@ -6,8 +6,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Uzávorkovaný operand množinové operace](#uzávorkovaný-pravý-operand-množinové-operace-ve-zdroji-hql-se-nepřečte) | Nalezené problémy | práce | F7 |
-| [Záznam jmenuje jiný důvod](#záznam-odmítnutí-jmenuje-jiný-důvod-než-konstrukci) | Nalezené problémy | práce | S6, F11 |
 | [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
 | [Důvody katalogu, které neobstály](#důvody-katalogu-podmnožiny-které-měření-vyvrátilo) | Nalezené problémy | práce, rozhodnutí | F11 |
 | [Odmítané konstrukce s existujícím překladem](#odmítané-konstrukce-jejichž-překlad-existuje) | Nalezené problémy | rozhodnutí | F7, F8, F10 |
@@ -40,18 +38,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 ## Nalezené problémy
 
 Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
-
-### Odmítnutí platného zdroje a záznamy
-
-#### Uzávorkovaný pravý operand množinové operace ve zdroji HQL se nepřečte
-*Práce. Podklad: [`TOOL-DEFECTS-java.md`](../.claude-work/llm-traps/final/TOOL-DEFECTS-java.md), část 3; buňka [`j2-hibernate-eclipselink`](../.claude-work/llm-traps/task1/j2-hibernate-eclipselink/). Požadavek F7.*
-
-Zdroj HQL `A union (B intersect C)` Hibernate čte (`hibernate/SetOperationChainClaimsTest.aParenthesizedRightOperandGroupsTheRightSide`) a nástroj stejné seskupení do HQL sám píše, parser JPQL ho ale ve zdroji odmítne: „expected 'from', found '('“ (změřeno). Parser má číst tvar, který builder vydává.
-
-#### Záznam odmítnutí jmenuje jiný důvod než konstrukci
-*Práce. Podklad: [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), řádek ma3 `FindProductsOfSupplier`; [`COMPARISON-queries-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2B.md), řádek qb2 `FindSampleLines`. Požadavky S6, F11.*
-
-Dotaz s `Any` nad kolekcí odmítne nástroj záznamem `QueryParameter` o parametru `supplierName`, ačkoli `subset.md` 2.12 vede `Any` jako odmítané jmenovitě; nativní dotaz s `TABLESAMPLE` a zástupným symbolem `{l.*}` jmenuje jen zástupný symbol. Odmítnutí je správné, uživatel se ale nedozví, která konstrukce za ním stojí. Parser čte dál, aby jmenoval všechny důvody (2.12); tady první důvod ostatní zakryl.
 
 ### Dokumentace a vstupy
 

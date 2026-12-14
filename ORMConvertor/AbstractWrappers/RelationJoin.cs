@@ -6,12 +6,15 @@ namespace AbstractWrappers;
 /// <summary>
 /// What keeps the join a query makes by navigating a relation from being derived from the
 /// column pairs of the mapping, although the pairs are there: the source joins other rows
-/// than the pairs say. Two facts of a relation say so - a filter on the rows of the
-/// collection (<see cref="Relation.RowFilter"/>, decision 225), which holds for the side that
-/// states it, and a foreign key that references another column than the primary key
-/// (<see cref="Relation.AlternateKey"/>, decision 226), which holds for both sides of the
-/// relation whichever states it. The query parsers that navigate relations - HQL, JPQL and
-/// LINQ - ask here and refuse the query by the answer (decision 070).
+/// than the pairs say. Three facts of a relation say so - a many-to-many the model holds as
+/// the one-to-many towards its junction entity (<see cref="Relation.ManyToManyTarget"/>,
+/// decision 005), where the source reaches the entity behind the junction and the pairs only
+/// the junction; a filter on the rows of the collection (<see cref="Relation.RowFilter"/>,
+/// decision 225), which holds for the side that states it; and a foreign key that references
+/// another column than the primary key (<see cref="Relation.AlternateKey"/>, decision 226),
+/// which holds for both sides of the relation whichever states it. The query parsers that
+/// navigate relations - HQL, JPQL and LINQ - ask here and refuse the query by the answer
+/// (decision 070).
 /// </summary>
 public static class RelationJoin
 {
@@ -24,6 +27,12 @@ public static class RelationJoin
         ArgumentNullException.ThrowIfNull(relation);
         ArgumentNullException.ThrowIfNull(owner);
         ArgumentNullException.ThrowIfNull(target);
+
+        if (relation.ManyToManyTarget is { } held)
+        {
+            return $"crosses the many-to-many relation to '{held}', whose rows are reached over the junction entity '{relation.TargetEntity}' by two joins, "
+                + "and that is not derived";
+        }
 
         if (relation.RowFilter is { } filter)
         {

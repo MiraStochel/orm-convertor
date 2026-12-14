@@ -243,16 +243,7 @@ public abstract class JpqlQueryParser(
             {
                 position = 0;
                 ParseWithClause();
-                ParseQueryBody();
-
-                while (TryParseSetOperator() is { } operation)
-                {
-                    composed = true;
-                    queryBuilder.Pop();
-                    queryBuilder.SetOperation(operation);
-                    queryBuilder.Push();
-                    ParseQueryBody();
-                }
+                composed = ParseSetChain();
 
                 if (Current.Kind != TokenKind.End)
                 {
@@ -1531,6 +1522,138 @@ public abstract class JpqlQueryParser(
 
     /* ---- clauses -------------------------------------------------------------------- */
 
+    /// <summary>
+    /// Whether the dialect reads an operand of a set operation in parentheses. A fact of the
+    /// implementation, measured by the Java suite's SetOperationChainClaimsTest of each:
+    /// Hibernate 7.4.5 reads one on either side, around one query or around a set operation,
+    /// and EclipseLink 5.0.0 refuses one anywhere - the same fact the builder writes by
+    /// (<see cref="JpaImplementationProfile.RefusesParenthesizedSetOperands"/>). The base reads
+    /// none, so a parenthesis where a query begins is refused by name.
+    /// </summary>
+    protected virtual bool ReadsParenthesizedSetOperands => false;
+
+    /// <summary>
+    /// One query expression into the scope the caller opened: a query, or a chain of operands
+    /// under set operators, folded from the left as both implementations read a bare chain
+    /// (<see cref="AbstractJpaQueryBuilder"/>, the same measurement). The last operand's
+    /// scope is left open for the caller to close, which completes the last operation. True
+    /// where the expression is a set operation, in parentheses or not.
+    /// </summary>
+    private bool ParseSetChain()
+    {
+        var composed = ParseSetOperand(rightSide: false);
+
+        while (TryParseSetOperator() is { } operation)
+        {
+            composed = true;
+            queryBuilder.Pop();
+            queryBuilder.SetOperation(operation);
+            queryBuilder.Push();
+            ParseSetOperand(rightSide: true);
+        }
+
+        return composed;
+    }
+
+    /// <summary>
+    /// One operand of a set operation: a query body, or a query expression in parentheses -
+    /// the grouping the builder writes for a nested right operand and Hibernate reads
+    /// (hibernate/SetOperationChainClaimsTest). On the left the parentheses group what the
+    /// fold from the left groups anyway, so the expression is read into the scope that is
+    /// open. On the right it gets a scope of its own, as in the SQL reader, so that an
+    /// operation inside it closes at a deeper mark and cannot complete the outer one early;
+    /// a single query there is wrapped twice, which every reader of a body unwraps.
+    ///
+    /// What stands after the closing parenthesis belongs to what the parentheses enclose
+    /// (the same test): after one query it is that query's own ordering and slice, and after
+    /// a set operation it applies to the composed rows, for which the representation has no
+    /// place - the ordering is a loss and the slice refuses the query, as the SQL reader
+    /// answers the same clauses (decisions 053 and 060).
+    /// </summary>
+    private bool ParseSetOperand(bool rightSide)
+    {
+        if (!AtSymbol("("))
+        {
+            ParseQueryBody();
+            return false;
+        }
+
+        if (!ReadsParenthesizedSetOperands)
+        {
+            throw Error($"a parenthesized operand of a set operation, which {Framework} does not read");
+        }
+
+        Advance();
+
+        if (rightSide)
+        {
+            queryBuilder.Push();
+        }
+
+        var composed = ParseSetChain();
+        ConsumeSymbol(")");
+
+        if (!composed)
+        {
+            var enclosed = lastBody!;
+            ReadOrderingAndSlice(enclosed);
+            lastBody = enclosed;
+        }
+        else
+        {
+            ReadClausesOverASetOperation();
+        }
+
+        if (rightSide)
+        {
+            queryBuilder.Pop();
+        }
+
+        return composed;
+    }
+
+    /// <summary>
+    /// An ordering and a slice after the parentheses of a set operation. The keys of the
+    /// ordering are skipped rather than read - they name the columns of the composed rows,
+    /// which no scope of the reader holds - and the slice is read into a scope that is thrown
+    /// away, because the scope that is open is the last operand's.
+    /// </summary>
+    private void ReadClausesOverASetOperation()
+    {
+        if (TryConsumeKeyword("order"))
+        {
+            ConsumeKeyword("by");
+
+            var depth = 0;
+            while (Current.Kind != TokenKind.End
+                   && (depth > 0 || !(AtSymbol(")") || IsSetOperator(Current) || AtKeyword("limit") || AtKeyword("offset") || AtKeyword("fetch"))))
+            {
+                depth += AtSymbol("(") ? 1 : AtSymbol(")") ? -1 : 0;
+                Advance();
+            }
+
+            Report(ConversionRecordKind.Loss,
+                "An order by over a parenthesized set operation has no place in the query representation; it was dropped.",
+                QueryFeature.Ordering);
+        }
+
+        queryBuilder.Push();
+        var sliced = false;
+        while (TryReadDialectClause())
+        {
+            sliced = true;
+        }
+
+        queryBuilder.PopOperand();
+
+        if (sliced)
+        {
+            Report(ConversionRecordKind.Failure,
+                "A slice over a parenthesized set operation cannot be carried, and dropping it would change which rows the query returns; no artifact was generated.",
+                QueryFeature.Pagination);
+        }
+    }
+
     private SetOperationType? TryParseSetOperator()
     {
         if (TryConsumeKeyword("union"))
@@ -1661,16 +1784,7 @@ public abstract class JpqlQueryParser(
 
         queryBuilder.Push();
         queryBuilder.Push();
-        ParseQueryBody();
-
-        while (TryParseSetOperator() is { } operation)
-        {
-            queryBuilder.Pop();
-            queryBuilder.SetOperation(operation);
-            queryBuilder.Push();
-            ParseQueryBody();
-        }
-
+        ParseSetChain();
         queryBuilder.Pop();
         var body = queryBuilder.PopOperand();
 
@@ -1773,7 +1887,7 @@ public abstract class JpqlQueryParser(
         int? selectStart = null;
         var distinct = false;
         string? selectedEntity = null;
-        bool grouped = false, sliced = false, orderedOutside = false;
+        var grouped = false;
         if (TryConsumeKeyword("select"))
         {
             if (TryConsumeKeyword("distinct"))
@@ -1930,9 +2044,58 @@ public abstract class JpqlQueryParser(
             }
         }
 
-        if (TryConsumeKeyword("order"))
+        var body = new BodyShape
         {
+            SelectedEntity = selectedEntity,
+            MayRepeat = repeatingJoins > 0 || !string.Equals(selectedEntity, sourceAlias, StringComparison.OrdinalIgnoreCase),
+            Distinct = distinct,
+            Grouped = grouped,
+        };
+        ReadOrderingAndSlice(body);
+
+        // After its ordering, whose keys may hold a subquery with a body of its own.
+        lastBody = body;
+    }
+
+    /// <summary>What a query body said that its ordering and slice are read against - its own, and those after the parentheses around it.</summary>
+    private sealed class BodyShape
+    {
+        public string? SelectedEntity { get; init; }
+
+        public bool MayRepeat { get; init; }
+
+        public bool Distinct { get; init; }
+
+        public bool Grouped { get; init; }
+
+        public bool Ordered { get; set; }
+
+        public bool OrderedOutside { get; set; }
+
+        public bool Sliced { get; set; }
+    }
+
+    /// <summary>The body read last; a body inside another finishes first, so after a body is read this is its shape.</summary>
+    private BodyShape? lastBody;
+
+    /// <summary>
+    /// The ordering and the slice of a query body into the scope that is open, which is the
+    /// body's: at the end of its clauses, and again after the parentheses around it, where
+    /// Hibernate reads a slice as that query's own (hibernate/SetOperationChainClaimsTest).
+    /// The shape of a result of one entity (decision 227) follows what was read.
+    /// </summary>
+    private void ReadOrderingAndSlice(BodyShape body)
+    {
+        if (AtKeyword("order"))
+        {
+            if (body.Ordered)
+            {
+                throw Error("a second order by of one query");
+            }
+
+            Advance();
             ConsumeKeyword("by");
+            body.Ordered = true;
             do
             {
                 // An attribute, an aggregate (order by count(e) desc), an expression or a
@@ -1955,8 +2118,8 @@ public abstract class JpqlQueryParser(
                     TryConsumeKeyword("asc");
                 }
 
-                orderedOutside |= key is not { IsColumn: true, IsAggregate: false, Property: not "*" }
-                    || !string.Equals(key.Table ?? sourceAlias, selectedEntity, StringComparison.OrdinalIgnoreCase);
+                body.OrderedOutside |= key is not { IsColumn: true, IsAggregate: false, Property: not "*" }
+                    || !string.Equals(key.Table ?? sourceAlias, body.SelectedEntity, StringComparison.OrdinalIgnoreCase);
 
                 var association = key is not null && key.Property != "*" && IsEntity(key);
                 if (association)
@@ -1991,18 +2154,12 @@ public abstract class JpqlQueryParser(
 
         while (TryReadDialectClause())
         {
-            sliced = true;
+            body.Sliced = true;
         }
 
-        entityResult = selectedEntity is null
+        entityResult = body.SelectedEntity is null
             ? null
-            : new EntityResult(
-                selectedEntity,
-                repeatingJoins > 0 || !string.Equals(selectedEntity, sourceAlias, StringComparison.OrdinalIgnoreCase),
-                distinct,
-                grouped,
-                sliced,
-                orderedOutside);
+            : new EntityResult(body.SelectedEntity, body.MayRepeat, body.Distinct, body.Grouped, body.Sliced, body.OrderedOutside);
     }
 
     /// <summary>
@@ -3228,10 +3385,65 @@ public abstract class JpqlQueryParser(
         return op;
     }
 
+    /// <summary>
+    /// Whether the parenthesis the reader stands at opens a subquery: a query follows it, or -
+    /// where the dialect reads parenthesized operands - the first operand of a set operation
+    /// in parentheses of its own, <c>((A) except (B))</c>. The second shape is told from a
+    /// parenthesized expression that begins with a scalar subquery, <c>((select …) + 1)</c>,
+    /// by what follows the operand: a set operator and nothing else.
+    /// </summary>
     private bool NextIsSubQuery()
-        => Next.Kind == TokenKind.Identifier
-           && (string.Equals(Next.Text, "select", StringComparison.OrdinalIgnoreCase)
-               || string.Equals(Next.Text, "from", StringComparison.OrdinalIgnoreCase));
+    {
+        if (StartsQuery(Next))
+        {
+            return true;
+        }
+
+        if (!ReadsParenthesizedSetOperands || !IsSymbol(Next, "("))
+        {
+            return false;
+        }
+
+        var first = position + 1;
+        var query = first;
+        while (query < tokens.Count && IsSymbol(tokens[query], "("))
+        {
+            query++;
+        }
+
+        if (query >= tokens.Count || !StartsQuery(tokens[query]))
+        {
+            return false;
+        }
+
+        var depth = 0;
+        for (var i = first; i < tokens.Count - 1; i++)
+        {
+            if (IsSymbol(tokens[i], "("))
+            {
+                depth++;
+            }
+            else if (IsSymbol(tokens[i], ")") && --depth == 0)
+            {
+                return IsSetOperator(tokens[i + 1]);
+            }
+        }
+
+        return false;
+    }
+
+    private static bool StartsQuery(Token token)
+        => token.Kind == TokenKind.Identifier
+           && (string.Equals(token.Text, "select", StringComparison.OrdinalIgnoreCase)
+               || string.Equals(token.Text, "from", StringComparison.OrdinalIgnoreCase));
+
+    private static bool IsSymbol(Token token, string symbol) => token.Kind == TokenKind.Symbol && token.Text == symbol;
+
+    private static bool IsSetOperator(Token token)
+        => token.Kind == TokenKind.Identifier
+           && (string.Equals(token.Text, "union", StringComparison.OrdinalIgnoreCase)
+               || string.Equals(token.Text, "intersect", StringComparison.OrdinalIgnoreCase)
+               || string.Equals(token.Text, "except", StringComparison.OrdinalIgnoreCase));
 
     private SubQueryInstruction ParseParenthesizedSubQuery()
     {
@@ -3252,16 +3464,7 @@ public abstract class JpqlQueryParser(
         // the double wrapping is what every reader of a body unwraps.
         queryBuilder.Push();
         queryBuilder.Push();
-        ParseQueryBody();
-
-        while (TryParseSetOperator() is { } operation)
-        {
-            queryBuilder.Pop();
-            queryBuilder.SetOperation(operation);
-            queryBuilder.Push();
-            ParseQueryBody();
-        }
-
+        ParseSetChain();
         queryBuilder.Pop();
 
         sourceAlias = enclosingAlias;

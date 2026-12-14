@@ -759,7 +759,7 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
             return null;
         }
 
-        var artifact = Compose(clauses);
+        var artifact = Compose(WithoutUnslicedOrdering(clauses));
         return spread ? Lines(artifact) : OneLine(artifact, withOrdering: true);
     }
 
