@@ -6,9 +6,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
-| [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
-| [Důvody katalogu, které neobstály](#důvody-katalogu-podmnožiny-které-měření-vyvrátilo) | Nalezené problémy | práce | F11 |
-| [Schéma výpisu bez cizích klíčů](#schéma-výpisu-vstupů-nenese-cizí-klíče-katalogů-fiben-a-ldbc) | Nalezené problémy | práce | T4, T6 |
 | [Srovnání s jazykovým modelem](#srovnání-s-jazykovým-modelem-nemá-varianty-s-nástroji) | Experimenty | práce, rozhodnutí | T4, T5, T6 |
 | [SEDE jako čtvrtá doména](#sede-jako-čtvrtá-referenční-doména) | Experimenty | práce | T1, T2, T3, T4, T5, F4, F6 |
 | [Advisor nad všemi frameworky](#advisor-měří-jen-dapper-a-ef-core) | Advisor | práce | F15, T7 |
@@ -33,38 +30,6 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [Výčet jako typ modelu](#výčet-jako-typ-modelu) | Užitečné | rozhodnutí | F10, F11 |
 
 ---
-
-## Nalezené problémy
-
-Vady nástroje 2.4.2 a rozpory dokumentace, které ukázalo spuštění překladů nástroje vedle pokusů jazykového modelu nad malými vstupy s daty (2026-12-07 a 2026-12-08, strom `a2d23c0`). Podklad není v gitu: leží ve složce `.claude-work/llm-traps` pracovní kopie měřicího stroje a odkazy `../.claude-work/llm-traps/…` vedou tam. Souhrn je [`RESULTS.md`](../.claude-work/llm-traps/RESULTS.md), část 5, průběh [`LOG.md`](../.claude-work/llm-traps/LOG.md). Položka bez podkladu v té složce se opírá o test, který jmenuje. U každé položky stojí, zda je změřená během, nebo jen přečtená z artefaktu; „buňka“ je složka vstupu se zdrojem, schématem, překladem nástroje (`tool/`) a verdiktem běhu. Pravidlo, o které se položky opírají: `Loss` znamená tytéž řádky a konstrukce, bez níž by dotaz vrátil jiné řádky, artefakt odmítne ([`subset.md`](./subset.md#212-obecné-pravidlo-dotaz-který-by-vrátil-jiné-řádky-se-nevydá) 2.12, rozh. [070](./decisions/070-a-parser-refuses-what-would-change-the-row-set.md)).
-
-### Dokumentace a vstupy
-
-#### Meze, které katalog podmnožiny neuvádí
-*Práce v [`subset.md`](./subset.md). Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), [`COMPARISON-queries-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2B.md), [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), [`COMPARISON-mapping-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2B.md). Požadavek F11.*
-
-Chování nástroje je u těchto konstrukcí v pořádku nebo ho vede jiná položka; v záporné půlce `subset.md` chybí řádek:
-
-| Konstrukce | Co nástroj dělá | Kam patří |
-|---|---|---|
-| T-SQL `PIVOT` | `Failure` | 2.3 |
-| výřez bez řazení | `Convention`, doplní `ORDER BY (SELECT NULL)` | 2.7 |
-
-#### Důvody katalogu podmnožiny, které měření vyvrátilo
-*Práce. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2B.md). Požadavek F11.*
-
-Řádky `subset.md`, jejichž sloupec *proč* neobstál proti překladu, který běh potvrdil ve shodě se zdrojem.
-
-| Řádek | Tvrzení | Co ukázal běh |
-|---|---|---|
-| 2.9, cíl EF Core: agregát přes celý výsledek | LINQ ho vysloví jen vykonávacím voláním | `GroupBy(o => 1)…DefaultIfEmpty()` jako `IQueryable` s jedním řádkem i bez shody |
-| 2.8, `DATEDIFF` s týdnem | „mohly by změnit hodnotu“ | pro cíle s T-SQL (EF Core `DateDiffWeek`, Dapper, MyBatis) se hodnota nemění; platí pro NHibernate a EclipseLink |
-| 2.2, sloupec pevné šířky, o kterém nástroj neví | chybí katalog a zdroj typ nevysloví | katalog i `sql-type` typ uvádějí a hodnota se přesto ořeže |
-
-#### Schéma výpisu vstupů nenese cizí klíče katalogů FIBEN a LDBC
-*Práce. Šablona `schema` a `schema.sql` výpisu rozh. [207](./decisions/207-the-prompt-states-the-schema-the-schema-variant-carries-the-ddl-the-judge-compiles-with-the-promised-project-and-sets-the-assembly-name.md). Požadavky T4, T6.*
-
-Výpis vstupů klade vedle jednotek `schema.sql` jako DDL katalogu, který nástroj pro klíč čte, s klíči a cizími klíči (`Tests/Foreign/ForeignInputs.cs`). Pro klíče `fiben:` a `ldbc:` ho skládá jen ze `schema.sql` katalogu (`database/fiben`, `database/ldbc`), které nese tabulky bez cizích klíčů; ty jsou v `constraints.sql` vedle něj a výpis je nepřikládá. Model s variantou `schema` tak dostane méně, než nástroj přečte z katalogu. Výpis má `constraints.sql` obou katalogů přiložit.
 
 ## Experimenty
 

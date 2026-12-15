@@ -31,8 +31,10 @@ public sealed class EFCoreLinqQueryVisitor(
             : $"EF.Functions.Like({left}, {pattern}, {StringLiteral(escape)})";
 
     /// <summary>
-    /// DATEDIFF as EF.Functions.DateDiffYear through DateDiffSecond, which EF Core 10
-    /// translates to DATEDIFF with that unit. Each overload takes two values of one type - a
+    /// DATEDIFF as EF.Functions.DateDiffYear through DateDiffSecond, DateDiffWeek and
+    /// DateDiffMillisecond, which EF Core 10 translates to DATEDIFF with that unit; a quarter
+    /// has no such method, and the query goes out in native SQL (decision 247, measured by
+    /// <c>EFCore/EFCoreDateUnitProviderTest</c>). Each overload takes two values of one type - a
     /// moment, a moment with an offset, a date, each also nullable - so a date against a moment
     /// has no overload C# can choose and the call does not compile (measured against
     /// Microsoft.EntityFrameworkCore.SqlServer 10.0.10); the query goes out in native SQL. A
@@ -42,6 +44,12 @@ public sealed class EFCoreLinqQueryVisitor(
     protected override string DateDiff(QueryExpression expression)
     {
         var (start, end) = (expression.Arguments![0], expression.Arguments[1]);
+        if (expression.Unit == DateUnit.Quarter)
+        {
+            Report(ConversionRecordKind.Fallback, "EF.Functions has no date difference in quarters", QueryFeature.Expression);
+            return string.Empty;
+        }
+
         if (ScalarOf(start) is { } from && ScalarOf(end) is { } to && from != to)
         {
             Report(ConversionRecordKind.Fallback, $"EF.Functions.DateDiff{expression.Unit} has no overload over a {from} and a {to}", QueryFeature.Expression);

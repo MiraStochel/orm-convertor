@@ -64,6 +64,15 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
     /// </summary>
     private ComparisonOperator? operandContext;
 
+    /// <summary>
+    /// How many parts of a larger query are being composed: a definition the query reads, a
+    /// member of a set operation. The one group of an aggregate over a whole result is written
+    /// for the query itself only (decision 246): joined as a definition, EF Core 10.0.10 reads
+    /// the row DefaultIfEmpty() supplies into the value type of the count and fails over no
+    /// rows (measured, <c>Combined/WholeResultAggregateTest</c>).
+    /// </summary>
+    private int partsOfAQuery;
+
     /* ---- what a target supplies (decision 118) ----------------------------------------- */
 
     /// <summary>The provider and its version, as the records name it: "EF Core 10", "NHibernate 5.7.0".</summary>
@@ -107,6 +116,17 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
     /// </summary>
     protected virtual bool OrdersAfterDistinct => true;
 
+    /// <summary>
+    /// Whether the provider translates an aggregate over a whole result as a query (decision
+    /// 246): the chain grouped by a constant, the aggregates projected from that one group in
+    /// types that hold NULL, <c>DefaultIfEmpty()</c>, and a second projection - which EF Core
+    /// 10.0.10 writes as a one-row source left-joined to the grouped query, so the result has
+    /// its one row over no rows too (measured, <c>EFCore/EFCoreWholeResultAggregateProviderTest</c>).
+    /// A provider the chain was not measured against keeps the answer of decision 113: the
+    /// aggregate has no form as a query and the visitor says so.
+    /// </summary>
+    protected virtual bool WritesAggregateOverWholeResult => false;
+
     /* ---- the steps -------------------------------------------------------------------- */
 
     private LinqQueryVisitor NewVisitor(LinqScope of, LinqQueryVisitor? outer)
@@ -118,6 +138,7 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
         // lookup by name is the builder's to lend.
         created.EntityByName = EntityFor;
         created.Limits = Limits;
+        created.WritesWholeResultAggregates = WritesAggregateOverWholeResult;
         return created;
     }
 
@@ -552,7 +573,9 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
         var savedJoinAliases = joinAliases;
         var savedOrderingAfter = orderingAfterProjection;
 
+        partsOfAQuery++;
         var artifact = Compose(clauses);
+        partsOfAQuery--;
         var chain = Chain(artifact);
 
         scope = savedScope;
@@ -698,6 +721,17 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
     {
         if (clauses.GroupBys.Count == 0)
         {
+            // An aggregate over the whole result (decision 246): the one group a grouping by a
+            // constant makes, which the projection step completes with the row SQL answers
+            // with over no rows.
+            if (operandContext is null && partsOfAQuery == 0 && WritesAggregateOverWholeResult && IsAggregateOverWholeResult(clauses))
+            {
+                artifact.Grouping.Append($"\n        .GroupBy({scope.Param} => 1)");
+                EnterGroup([]);
+                scope.OneGroup = true;
+                scope.WholeResult = true;
+            }
+
             return;
         }
 
@@ -762,6 +796,23 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
         artifact.Grouping.Append($"\n        .GroupBy({scope.Param} => {selector})");
         EnterGroup(keys);
     }
+
+    /// <summary>
+    /// Whether the query is nothing but aggregates over all its rows (decision 246): no
+    /// grouping, every projection an aggregate or the COALESCE(SUM(x), 0) that is the
+    /// provider's own Sum (decision 155), and nothing after them - a filter of the one row, an
+    /// ordering, a slice or a collapse has no place in the form and the query goes out in
+    /// native SQL as before. So does the aggregate of a part of a larger query, a definition
+    /// or a member of a set operation, which the caller rules out.
+    /// </summary>
+    private bool IsAggregateOverWholeResult(QueryClauses clauses)
+        => clauses.Projections.Count > 0
+           && clauses.Projections.All(p => visitor.AggregatesAllRows(p.Operand))
+           && clauses.PostFilter is null
+           && clauses.OrderBys.Count == 0
+           && clauses.Offset is null
+           && clauses.Limit is null
+           && !clauses.Distinct;
 
     /// <summary>
     /// From here on the lambda parameter holds a grouping, which is why the projection step
@@ -1051,6 +1102,37 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
             ReportUnspoken(
                 $"Two columns of the result are named '{twice.Key}', and an anonymous type has one member of one name",
                 QueryFeature.Projection);
+            return;
+        }
+
+        // The one group of an aggregate over the whole result (decision 246): each value in a
+        // type that holds NULL, then the row DefaultIfEmpty() supplies where there is no group
+        // - every value NULL there -, and over it the values SQL answers with: 0 for a count
+        // and for the provider's own Sum, NULL for any other aggregate.
+        if (scope.WholeResult)
+        {
+            var row = FreshName("r");
+            var grouped = new List<string>(clauses.Projections.Count);
+            var answered = new List<string>(clauses.Projections.Count);
+
+            visitor.InProjection = true;
+            for (var i = 0; i < clauses.Projections.Count; i++)
+            {
+                if (visitor.OverWholeResult(clauses.Projections[i].Operand, out var zeroOverNoRows) is not { } value)
+                {
+                    visitor.InProjection = false;
+                    return;
+                }
+
+                grouped.Add($"{names[i]} = {value}");
+                answered.Add(zeroOverNoRows ? $"{names[i]} = {row}.{names[i]} ?? 0" : $"{names[i]} = {row}.{names[i]}");
+            }
+
+            visitor.InProjection = false;
+
+            artifact.Projection.Append($"\n        .Select({scope.Param} => new {{ {string.Join(", ", grouped)} }})");
+            artifact.Projection.Append("\n        .DefaultIfEmpty()");
+            artifact.Projection.Append($"\n        .Select({row} => new {{ {string.Join(", ", answered)} }})");
             return;
         }
 
@@ -1378,7 +1460,9 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
             return null;
         }
 
+        partsOfAQuery++;
         var artifact = Compose(clauses);
+        partsOfAQuery--;
         elementEntity = YieldsAnEntity(clauses) ? artifact.ResultEntity : null;
 
         return Chain(artifact);

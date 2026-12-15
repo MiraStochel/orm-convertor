@@ -34,6 +34,9 @@ public class EFCoreLinqQueryBuilder : AbstractLinqQueryBuilder
 
     protected override ILinqMembers Members => EFCoreLinqMembers.Instance;
 
+    /// <summary>EF Core 10.0.10 translates the one group completed by DefaultIfEmpty() to a query of exactly one row (decision 246, measured).</summary>
+    protected override bool WritesAggregateOverWholeResult => true;
+
     protected override LinqQueryVisitor CreateVisitor(
         LinqScope scope,
         Action<ConversionRecordKind, string, QueryFeature?> report,

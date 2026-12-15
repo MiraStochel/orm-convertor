@@ -510,18 +510,18 @@ fallbackBy = NHibernate:IntermediateResult, EclipseLink:IntermediateResult
 
 # ---- the rows of decision 113, native SQL ----
 #
-# A count and a sum over every row the filter keeps, without a grouping: one row. A LINQ
-# chain says it only by ending in the aggregate call, which runs the query instead of being
-# one, and no other chain returns the same rows - a grouping by a constant answers an empty
-# table with no row where SQL answers with a zero -, so EF Core is no source here and writes
-# the shape in native SQL as a target.
+# A count and a sum over every row the filter keeps, without a grouping: one row. A grouping
+# by a constant alone answers an empty table with no row where SQL answers with a zero; the
+# chain EF Core is given says the one group, DefaultIfEmpty() and over the row it supplies
+# the zero of the count, which the provider translates to a query of exactly one row
+# (decision 246) - the form the EF Core target writes and its source states.
 [AggregateOverTheWholeResult]
 Dapper = dapper/FindAggregateOverTheWholeResult.sql
+EFCore = efcore/FindAggregateOverTheWholeResult.query.cs
 NHibernate = nhibernate/FindAggregateOverTheWholeResult.hql
 Hibernate = hibernate/FindAggregateOverTheWholeResult.jpql
 EclipseLink = eclipselink/FindAggregateOverTheWholeResult.jpql
 MyBatis = mybatis/FindAggregateOverTheWholeResultMapper.xml
-fallbackBy = EFCore:Aggregation
 
 # Native SQL handed over in code: SqlQuery in EF Core, CreateSQLQuery in NHibernate,
 # createNativeQuery in both JPA implementations, each with the parameter in the form its API

@@ -203,6 +203,27 @@ public class WebAttemptTest(ITestOutputHelper output)
         Assert.False(File.Exists(Path.Combine(forTheTool, ForeignInputs.SchemaFileName)));
     }
 
+    /// <summary>
+    /// The DDL of the LDBC and of the FIBEN catalog carries the foreign keys beside the tables:
+    /// the catalog the tool reads declares them, in a script of their own, and a model handed the
+    /// variant schema is given no less than the tool reads (T4).
+    /// </summary>
+    [Theory]
+    [InlineData(ForeignKey.Ldbc, "FK_Person_LocationCity", "{{schema}}_ldbc")]
+    [InlineData(ForeignKey.Fiben, "FK_DISCLOSURE_ACCOUNTSPAYABLEANDACCRUEDLIABILITIES", "{{schema}}")]
+    public void TheDdlOfACatalogCarriesItsForeignKeys(string kind, string constraint, string schema)
+    {
+        var ddl = ForeignInputs.SchemaScript(new ForeignKey(kind, "any"));
+
+        Assert.NotNull(ddl);
+        Assert.Contains("CREATE TABLE", ddl);
+        Assert.Contains("FOREIGN KEY", ddl);
+        Assert.Contains(constraint, ddl);
+        Assert.Contains($"REFERENCES [{schema}].", ddl);
+        Assert.True(ddl.IndexOf("CREATE TABLE", StringComparison.Ordinal) < ddl.IndexOf("FOREIGN KEY", StringComparison.Ordinal));
+        Assert.DoesNotContain("INSERT", ddl, StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>The variant schema is zero-shot with the DDL as one more section (decision 207); a key without DDL has no prompt of it, by name.</summary>
     [Fact]
     public void ASchemaPromptCarriesTheDdlAndAKeyWithoutOneHasNoPromptOfIt()

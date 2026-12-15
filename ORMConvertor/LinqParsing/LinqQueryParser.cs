@@ -1496,6 +1496,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                 },
                 closing.ElementParameter);
         }
+        else if (PlanWholeResultGroup(steps) is { } whole)
+        {
+            // The aggregates over the whole result written as a query (decision 246): the one
+            // group is the form's, not the query's, so no grouping is recorded.
+            EmitChain(queryRoot!, steps, () => ProjectWholeResult(whole), whole.Element);
+        }
         else
         {
             EmitChain(queryRoot!, steps);
@@ -7743,7 +7749,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         switch (name)
         {
             // x.AddDays(n) and its kin (decision 113): DATEADD with the unit the method names.
-            case "AddYears" or "AddMonths" or "AddDays" or "AddHours" or "AddMinutes" or "AddSeconds" when arguments.Count == 1:
+            case "AddYears" or "AddMonths" or "AddDays" or "AddHours" or "AddMinutes" or "AddSeconds" or "AddMilliseconds" when arguments.Count == 1:
                 {
                     var receiver = ReadLeaf(member.Expression);
                     var count = receiver is null ? null : ReadLeaf(arguments[0].Expression);
@@ -7759,6 +7765,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                         "AddDays" => DateUnit.Day,
                         "AddHours" => DateUnit.Hour,
                         "AddMinutes" => DateUnit.Minute,
+                        "AddMilliseconds" => DateUnit.Millisecond,
                         _ => DateUnit.Second,
                     };
 
@@ -8395,6 +8402,146 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         // as it reports any operand outside the vocabulary.
         return value is null ? null : QueryOperand.Nested(sub);
     }
+
+    /// <summary>One value of the one group of an aggregate over the whole result: its name, how the group computes it, and whether the row after DefaultIfEmpty() answers 0 in its place over no rows.</summary>
+    private sealed record WholeResultMember(string Name, ExpressionSyntax Value, bool OrZero);
+
+    /// <summary>The tail of a chain that says an aggregate over the whole result as a query (decision 246): the parameter the grouping ranges over and the values of the one group.</summary>
+    private sealed record WholeResultGroup(string Element, IReadOnlyList<WholeResultMember> Members);
+
+    /// <summary>
+    /// The aggregates over a whole result written as a query, in the form the EF Core builder
+    /// writes them in (decision 246): <c>….GroupBy(x =&gt; 1).Select(g =&gt; new { N = …, S = … })
+    /// .DefaultIfEmpty().Select(r =&gt; new { N = r.N ?? 0, S = r.S })</c> - the chain grouped by
+    /// a constant, the values of that one group, the row DefaultIfEmpty() supplies where there
+    /// is none, and over it each value again under its name, a 0 in place of the NULL of that
+    /// row where SQL answers 0. The four steps are taken off the chain, which is then read as
+    /// the rows the aggregates range over. A tail of another shape - a member renamed, computed
+    /// or left out by the last projection, a default other than 0 - is not this form, and the
+    /// chain is read step by step as before.
+    /// </summary>
+    private static WholeResultGroup? PlanWholeResultGroup(List<ChainStep> steps)
+    {
+        // A call that hands the rows over - ToList() and its kin - may close the chain.
+        var end = steps.Count;
+        while (end > 0 && WithoutAsync(steps[end - 1].Name) is "ToList" or "ToArray")
+        {
+            end--;
+        }
+
+        if (end < 4
+            || steps[end - 1] is not { Name: "Select" } answered
+            || steps[end - 2] is not { Name: "DefaultIfEmpty" } completed
+            || completed.Node.ArgumentList.Arguments.Count != 0
+            || steps[end - 3] is not { Name: "Select" } grouped
+            || steps[end - 4] is not { Name: "GroupBy" } groupBy
+            || groupBy.Node.ArgumentList.Arguments is not [{ Expression: SimpleLambdaExpressionSyntax { Body: LiteralExpressionSyntax } groupLambda }]
+            || grouped.Node.ArgumentList.Arguments is not [{ Expression: SimpleLambdaExpressionSyntax { Body: AnonymousObjectCreationExpressionSyntax values } }]
+            || answered.Node.ArgumentList.Arguments is not [{ Expression: SimpleLambdaExpressionSyntax { Body: AnonymousObjectCreationExpressionSyntax answers } answeredLambda }]
+            || values.Initializers.Count == 0
+            || values.Initializers.Count != answers.Initializers.Count)
+        {
+            return null;
+        }
+
+        var row = answeredLambda.Parameter.Identifier.Text;
+        var members = new List<WholeResultMember>(values.Initializers.Count);
+        for (var i = 0; i < values.Initializers.Count; i++)
+        {
+            if (values.Initializers[i].NameEquals?.Name.Identifier.Text is not { } name)
+            {
+                return null;
+            }
+
+            var answer = Unparenthesized(answers.Initializers[i].Expression);
+            var orZero = false;
+            if (answer is BinaryExpressionSyntax coalesce && coalesce.IsKind(SyntaxKind.CoalesceExpression))
+            {
+                if (coalesce.Right is not LiteralExpressionSyntax { Token.ValueText: "0" })
+                {
+                    return null;
+                }
+
+                orZero = true;
+                answer = Unparenthesized(coalesce.Left);
+            }
+
+            if (answer is not MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax of } read
+                || of.Identifier.Text != row
+                || read.Name.Identifier.Text != name
+                || (answers.Initializers[i].NameEquals?.Name.Identifier.Text ?? name) != name)
+            {
+                return null;
+            }
+
+            members.Add(new WholeResultMember(name, values.Initializers[i].Expression, orZero));
+        }
+
+        steps.RemoveRange(end - 4, 4);
+        return new WholeResultGroup(groupLambda.Parameter.Identifier.Text, members);
+    }
+
+    /// <summary>
+    /// Projects the values of the one group as the aggregates over the rows the chain selects
+    /// (decision 246). What the form answers with over no rows is what is read: a value under
+    /// <c>?? 0</c> is the count it is, or COALESCE(value, 0); a value without it is NULL there,
+    /// which a count and a sum the provider answers 0 for are not in SQL - such a member has
+    /// no aggregate that answers as the chain does, and the query is refused naming it
+    /// (decision 070).
+    /// </summary>
+    private void ProjectWholeResult(WholeResultGroup whole)
+    {
+        foreach (var member in whole.Members)
+        {
+            scopeProjections.Add(member.Name);
+
+            // The cast into a nullable type is the form's - it makes room for the NULL of the
+            // row DefaultIfEmpty() supplies - and converts nothing; over an Average it is also
+            // the integer SQL's AVG answers in (decision 161), which the average reads itself.
+            var written = Unparenthesized(member.Value);
+            while (written is CastExpressionSyntax { Type: NullableTypeSyntax } lifted && !IsAverageCall(lifted.Expression))
+            {
+                written = Unparenthesized(lifted.Expression);
+            }
+
+            if (!TryReadAggregate(written, out var value))
+            {
+                value = ReadOperand(written);
+            }
+
+            if (value is null || value.IsParameter || value.IsValueList || !AggregatesAllRows(value))
+            {
+                var what = unread?.What;
+                unread = null;
+                Report(
+                    ConversionRecordKind.Failure,
+                    what is null
+                        ? $"The value '{member.Name} = {member.Value}' of the one group the chain aggregates its whole result over is not an aggregate the query representation carries, and the row the query answers with would lack it or hold another value; no artifact was generated."
+                        : $"The value '{member.Name} = {member.Value}' of the one group the chain aggregates its whole result over uses {what}; no artifact was generated.",
+                    QueryFeature.Aggregation);
+                continue;
+            }
+
+            var zeroOverNoRows = string.Equals(value.Function, "COUNT", StringComparison.OrdinalIgnoreCase)
+                || (value is { IsExpression: true, IsAggregate: false } && value.Expression!.Function == QueryFunction.Coalesce);
+
+            if (!member.OrZero && zeroOverNoRows)
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The value '{member.Name}' of the one group the chain aggregates its whole result over is NULL in the row DefaultIfEmpty() supplies over no rows, where the aggregate '{value}' it would be read as answers 0; no artifact was generated.",
+                    QueryFeature.Aggregation);
+                continue;
+            }
+
+            queryBuilder.Project(member.OrZero && !zeroOverNoRows ? CoalescedToZero(value) : value, member.Name);
+        }
+    }
+
+    /// <summary>Whether the value ranges over all the rows of the scope: an aggregate, or a COALESCE over one.</summary>
+    private static bool AggregatesAllRows(QueryOperand value)
+        => value.IsAggregate
+           || (value.IsExpression && value.Expression!.Function == QueryFunction.Coalesce && value.Expression.Arguments![0].IsAggregate);
 
     /// <summary>
     /// The parameter standing for the one group of a correlated subquery while its value is

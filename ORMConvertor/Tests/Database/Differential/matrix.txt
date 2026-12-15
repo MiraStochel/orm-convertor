@@ -481,8 +481,8 @@ orderingKey = none
 arguments = ids:int[]=2;4
 mutations = projection
 
-# A count and a sum without a grouping (decision 113), one row, which EF Core writes in
-# native SQL. Five lines have a quantity above five and sum to 55; flipped, the other five
+# A count and a sum without a grouping (decision 113), one row, which EF Core writes over
+# one group completed by DefaultIfEmpty() (decision 246). Five lines have a quantity above five and sum to 55; flipped, the other five
 # sum to 11; dropped, all ten sum to 66.
 [AggregateOverTheWholeResult]
 category = AggregateOverTheWholeResult

@@ -22361,7 +22361,9 @@
         "TagName",
         "QuestionCount"
       ],
-      "orderingKey": [],
+      "orderingKey": [
+        "PostWeek"
+      ],
       "sql": "SELECT \n  dateadd(wk, datediff(wk, 0, Posts.CreationDate), 0) AS PostWeek,\n  Tags.TagName,\n  COUNT(Posts.Id) as QuestionCount\nFROM Posts \nJOIN PostTags ON Posts.Id = PostTags.PostId\nJOIN Tags ON PostTags.TagId = Tags.Id\nWHERE Tags.TagName IN ('clojurescript')\nGROUP BY dateadd(wk, datediff(wk, 0, Posts.CreationDate), 0), Tags.TagName\nORDER BY dateadd(wk, datediff(wk, 0, Posts.CreationDate), 0) ASC",
       "sedeSql": "SELECT \n  dateadd(wk, datediff(wk, 0, Posts.CreationDate), 0) AS PostWeek,\n  Tags.TagName,\n  COUNT(Posts.Id) as QuestionCount\nFROM Posts \nJOIN PostTags ON Posts.Id = PostTags.PostId\nJOIN Tags ON PostTags.TagId = Tags.Id\nWHERE Tags.TagName IN ('clojurescript')\nGROUP BY dateadd(wk, datediff(wk, 0, Posts.CreationDate), 0), Tags.TagName\nORDER BY dateadd(wk, datediff(wk, 0, Posts.CreationDate), 0) ASC",
       "translation": "AsSpecified",

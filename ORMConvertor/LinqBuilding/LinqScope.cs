@@ -32,6 +32,13 @@ public sealed class LinqScope
     /// </summary>
     public bool OneGroup { get; set; }
 
+    /// <summary>
+    /// True when the one group is that of an aggregate over the whole result of the query
+    /// itself (decision 246): the projection step completes it with the row
+    /// <c>DefaultIfEmpty()</c> supplies over no rows.
+    /// </summary>
+    public bool WholeResult { get; set; }
+
     /// <summary>Parameter used inside an aggregate lambda, which ranges over group elements.</summary>
     public string ElementParam { get; set; } = "e";
 

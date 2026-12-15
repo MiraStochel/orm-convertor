@@ -1,7 +1,7 @@
 # 019 — Neutrální slovník databázových typů
 
 Datum: 2026-08-18
-Stav: platí
+Stav: platí; že `sql-type` jde jen doslova únikovou cestou, nahrazuje pro `char(n)` a `nchar(n)` 248
 Požadavky: F2, F5, F7–F10, F11, S2
 Podklad: audit 2026-08-02, nálezy 2.1–2.4 a 4.5; NHibernate 5.7.0 — referenční tabulka typů
 

@@ -137,6 +137,9 @@ public abstract class LinqQueryVisitor(
     /// </summary>
     public bool WritesCoalescedSum { get; private set; }
 
+    /// <summary>Whether the builder writes a query of nothing but aggregates over one group (decision 246), which decides what the record of an ungrouped aggregate says; the builder sets it.</summary>
+    public bool WritesWholeResultAggregates { get; set; }
+
     /// <summary>Puts a record on the builder's channel; a Fallback says the provider does not translate the shape (decision 113).</summary>
     protected void Report(ConversionRecordKind kind, string reason, QueryFeature? feature) => report(kind, reason, feature);
 
@@ -1110,19 +1113,22 @@ public abstract class LinqQueryVisitor(
         var coalesced = WritesCoalescedSum;
         WritesCoalescedSum = false;
 
-        // An aggregate over an ungrouped scope has no place inside a LINQ projection: the
-        // chain must end in the aggregate call, which is not the IQueryable this builder
-        // emits. Writing the bare column instead answers with every row where the source
-        // answered with one number - a different result, not a poorer one (decision 053) -
-        // and over COUNT(*) it wrote `c.*`, which is not even valid C#; a grouping by a
-        // constant returns no row over an empty table where SQL returns one with a zero. So
-        // the query goes out in native SQL (decision 113). The same shape inside a subquery
-        // operand goes the same way from RenderSubQuery.
+        // An aggregate over an ungrouped scope has no place inside a LINQ projection. Writing
+        // the bare column instead answers with every row where the source answered with one
+        // number - a different result, not a poorer one (decision 053) - and over COUNT(*) it
+        // wrote `c.*`, which is not even valid C#; a grouping by a constant alone returns no
+        // row over an empty table where SQL returns one with a zero. A query that is nothing
+        // but aggregates the builder writes over one group completed by DefaultIfEmpty(), for
+        // a provider measured to translate it (decision 246), and never arrives here
+        // ungrouped; any other goes out in native SQL (decision 113). The same shape inside a
+        // subquery operand goes the same way from RenderSubQuery.
         if (!Scope.Grouped)
         {
             report(
                 ConversionRecordKind.Fallback,
-                $"{function} is projected without a grouping, which a LINQ chain can only express by ending in the aggregate call rather than by a query",
+                WritesWholeResultAggregates
+                    ? $"{function} is projected without a grouping in a query that is more than aggregates over all its rows - a value beside them, a filter of the one row, an ordering, a slice or a collapse - or is a part of a larger one, a definition or a member of a set operation, which the one group a LINQ chain says such a query by does not carry"
+                    : $"{function} is projected without a grouping, and {Provider} has no chain measured to answer with the one row of such a query over no rows",
                 QueryFeature.Aggregation);
             return string.Empty;
         }
@@ -1284,6 +1290,76 @@ public abstract class LinqQueryVisitor(
         }
 
         return valued ? $"({type}?){sum}" : $"({CountOf(bare)} > 0 ? ({type}?){sum} : null)";
+    }
+
+    /// <summary>
+    /// Whether the operand is a value over all the rows of an ungrouped query (decision 246):
+    /// an aggregate, or the COALESCE(SUM(x), 0) that is the provider's own Sum (decision 155).
+    /// </summary>
+    public bool AggregatesAllRows(QueryOperand operand)
+        => operand.IsAggregate || IsCoalescedSum(operand);
+
+    private bool IsCoalescedSum(QueryOperand operand)
+        => CoalescesSum
+           && operand is { IsExpression: true, IsAggregate: false }
+           && operand.Expression!.Function == QueryFunction.Coalesce
+           && operand.Expression.Arguments is [{ Function: "SUM" }, { IsConstant: true } zero]
+           && IsZero(zero.Constant!);
+
+    /// <summary>
+    /// A value projected from the one group of an aggregate over the whole result (decision
+    /// 246), in a type that holds NULL - the row <c>DefaultIfEmpty()</c> supplies where there
+    /// is no group hands every value over as NULL, and a member typed as a value that cannot be
+    /// null would fail to read it. <paramref name="zeroOverNoRows"/> says the value SQL answers
+    /// with over no rows is 0 - a count, and the provider's own Sum -, where any other aggregate
+    /// answers NULL. Null, after a Fallback record, where the value has no form or its C# type
+    /// does not follow from the mapping.
+    /// </summary>
+    public string? OverWholeResult(QueryOperand operand, out bool zeroOverNoRows)
+    {
+        var count = string.Equals(operand.Function, "COUNT", StringComparison.OrdinalIgnoreCase);
+        var coalescedSum = IsCoalescedSum(operand);
+        zeroOverNoRows = count || coalescedSum;
+
+        var value = Operand(operand);
+        if (value.Length == 0)
+        {
+            return null;
+        }
+
+        var bare = coalescedSum ? operand.Expression!.Arguments![0].Bare() : operand.Bare();
+        var function = coalescedSum ? "SUM" : operand.Function!.ToUpperInvariant();
+        var scalar = ScalarOf(bare);
+
+        var type = function switch
+        {
+            "COUNT" => "int",
+            "SUM" => SumType(bare),
+            "AVG" => SqlAverage.RestorationOf(scalar) switch
+            {
+                AverageRestoration.IntoInt => "int",
+                AverageRestoration.IntoLong => "long",
+                AverageRestoration.Unknown => null,
+                _ => CSharpTypeConvertor.ToString(LangType.Scalar(scalar!.Value)),
+            },
+            _ => scalar switch
+            {
+                null => null,
+                ScalarType.String or ScalarType.ByteArray or ScalarType.Object => string.Empty,
+                _ => CSharpTypeConvertor.ToString(LangType.Scalar(scalar.Value)),
+            },
+        };
+
+        if (type is null)
+        {
+            report(
+                ConversionRecordKind.Fallback,
+                $"{operand} over the whole result is NULL over no rows, and the C# type of the value, which would hold that NULL, does not follow from the mapping",
+                QueryFeature.Aggregation);
+            return null;
+        }
+
+        return type.Length == 0 || value.StartsWith($"({type}?)", StringComparison.Ordinal) ? value : $"({type}?)({value})";
     }
 
     /// <summary>The C# type Sum yields over a value: int over the whole numbers up to int, which C# widens to it, otherwise the value's own number type; null for anything else.</summary>
@@ -1578,12 +1654,27 @@ public abstract class LinqQueryVisitor(
     /// <summary>
     /// DATEADD as the Add method of the moment's type - AddYears through AddSeconds, which
     /// the provider translates to DATEADD with that unit. A date without a time of day has
-    /// no AddHours, AddMinutes or AddSeconds, and the query goes out in native SQL.
+    /// no AddHours, AddMinutes, AddSeconds or AddMilliseconds, and .NET has no method that
+    /// adds weeks or quarters (decision 247); the query goes out in native SQL.
     /// </summary>
     private string DateAdd(QueryExpression expression)
     {
         var (count, moment) = (expression.Arguments![0], expression.Arguments[1]);
-        if (ScalarOf(moment) == ScalarType.Date && expression.Unit is DateUnit.Hour or DateUnit.Minute or DateUnit.Second)
+        if (expression.Unit is DateUnit.Week or DateUnit.Quarter)
+        {
+            report(ConversionRecordKind.Fallback, $"A moment has no Add{expression.Unit}s in .NET", QueryFeature.Expression);
+            return string.Empty;
+        }
+
+        // A whole number where the moment stands - T-SQL reads it as a day counted from
+        // 1900-01-01 (decision 249) - is no moment in C#, and has no Add method.
+        if (moment is { IsConstant: true, IsAggregate: false, Constant.Type: ScalarType.Byte or ScalarType.Short or ScalarType.Int or ScalarType.Long })
+        {
+            report(ConversionRecordKind.Fallback, "A number stands where the moment of DATEADD stands, which T-SQL reads as a day counted from 1900-01-01 and .NET has no moment for", QueryFeature.Expression);
+            return string.Empty;
+        }
+
+        if (ScalarOf(moment) == ScalarType.Date && expression.Unit is DateUnit.Hour or DateUnit.Minute or DateUnit.Second or DateUnit.Millisecond)
         {
             report(ConversionRecordKind.Fallback, $"A date without a time of day has no Add{expression.Unit}s in .NET", QueryFeature.Expression);
             return string.Empty;

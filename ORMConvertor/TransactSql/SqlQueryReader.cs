@@ -1405,6 +1405,14 @@ public class SqlQueryReader(
             var ascending = element.SortOrder != SortOrder.Descending;
             var written = Unparenthesize(element.Expression);
 
+            // ORDER BY (SELECT NULL): the key T-SQL is given where OFFSET wants an ORDER BY and
+            // the query has no ordering to state - the form the SQL builder itself writes. It
+            // orders by one constant, which is no ordering, and is read as none.
+            if (IsOrderNeutral(written))
+            {
+                continue;
+            }
+
             QueryOperand? key;
             string? lost = null;
 
@@ -1475,6 +1483,23 @@ public class SqlQueryReader(
                 category ?? QueryFeature.Ordering);
         }
     }
+
+    /// <summary>
+    /// Whether an ordering key is a scalar subquery that selects one literal from no table -
+    /// <c>(SELECT NULL)</c>, <c>(SELECT 1)</c> -, the same value for every row: T-SQL takes it
+    /// where it refuses a bare constant, and it states no ordering.
+    /// </summary>
+    private static bool IsOrderNeutral(ScalarExpression key)
+        => key is ScalarSubquery
+        {
+            QueryExpression: QuerySpecification
+            {
+                FromClause: null,
+                WhereClause: null,
+                TopRowFilter: null,
+                SelectElements: [SelectScalarExpression { Expression: Literal }],
+            },
+        };
 
     private ConditionNode? ReadCondition(BooleanExpression? expression)
     {
@@ -2015,8 +2040,8 @@ public class SqlQueryReader(
     /// <summary>
     /// <c>DATEADD</c> or <c>DATEDIFF</c> (decision 113): the datepart, a keyword T-SQL hands
     /// over as an identifier, read into the unit of the vocabulary - its abbreviations too -,
-    /// and the two arguments after it. A datepart outside the six units - a week, a quarter, a
-    /// millisecond - is refused by name.
+    /// and the two arguments after it. A datepart outside the units of the vocabulary - a day
+    /// of the year, a weekday, a microsecond, a nanosecond - is refused by name.
     /// </summary>
     private QueryOperand? ReadDateFunction(QueryFunction function, FunctionCall call)
     {
@@ -2034,6 +2059,9 @@ public class SqlQueryReader(
             "hour" or "hh" => DateUnit.Hour,
             "minute" or "mi" or "n" => DateUnit.Minute,
             "second" or "ss" or "s" => DateUnit.Second,
+            "quarter" or "qq" or "q" => DateUnit.Quarter,
+            "week" or "wk" or "ww" => DateUnit.Week,
+            "millisecond" or "ms" => DateUnit.Millisecond,
             _ => null,
         };
 

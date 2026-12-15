@@ -196,7 +196,8 @@ public class EFCoreLinqQueryParser(
     }
 
     /// <summary>
-    /// <c>EF.Functions.DateDiffYear</c> through <c>DateDiffSecond</c> (decision 113): the
+    /// <c>EF.Functions.DateDiffYear</c> through <c>DateDiffSecond</c> (decision 113),
+    /// <c>DateDiffWeek</c> and <c>DateDiffMillisecond</c> (decision 247): the
     /// provider's own date difference, which SQL Server's provider maps onto DATEDIFF with the
     /// unit the method names - verified against EF Core 10.0.10 -, so it counts boundaries as
     /// the vocabulary's DateDiff does.
@@ -220,6 +221,8 @@ public class EFCoreLinqQueryParser(
             "DateDiffHour" => DateUnit.Hour,
             "DateDiffMinute" => DateUnit.Minute,
             "DateDiffSecond" => DateUnit.Second,
+            "DateDiffWeek" => DateUnit.Week,
+            "DateDiffMillisecond" => DateUnit.Millisecond,
             _ => null,
         };
 

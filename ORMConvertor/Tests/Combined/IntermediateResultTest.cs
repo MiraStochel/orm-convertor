@@ -666,14 +666,15 @@ public class IntermediateResultTest
     /// <summary>
     /// MAX, MIN, SUM and AVG over a column of a definition that counts rows answer in SQL
     /// Server with the int of the count, and EF Core reads a column with the getter of the
-    /// property's type, which does not widen: a long would fail on the first row.
+    /// property's type, which does not widen: a long would fail on the first row. The constant
+    /// beside the aggregates keeps the query in native SQL (decision 246).
     /// </summary>
     [Fact]
     public void EFCoreTypesAnAggregateOverACountedColumnAsTheIntSqlServerAnswers()
     {
         const string sql = """
             WITH oc AS (SELECT o.CustomerId AS CustomerId, COUNT(*) AS Orders FROM Orders AS o GROUP BY o.CustomerId)
-            SELECT MAX(oc.Orders) AS MostOrders, MIN(oc.Orders) AS FewestOrders, SUM(oc.Orders) AS AllOrders, AVG(oc.Orders) AS AverageOrders
+            SELECT MAX(oc.Orders) AS MostOrders, MIN(oc.Orders) AS FewestOrders, SUM(oc.Orders) AS AllOrders, AVG(oc.Orders) AS AverageOrders, 1 AS Shape
             FROM oc AS oc
             """;
 

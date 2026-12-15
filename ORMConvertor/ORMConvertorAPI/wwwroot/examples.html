@@ -902,9 +902,9 @@
         <code>Sum</code> over a conditional, ordered by <code>g.Count()</code>. The native
         SQL of the report is read as a query like any other. Two queries aggregate over all
         their rows without a grouping &mdash; the clash count and that native report &mdash;,
-        which LINQ can say only by the call that runs the query, so they go out as native SQL
-        through <code>Database.SqlQuery</code> with a row class, and three Fallback records
-        name why. Left alone: <code>em.find</code> and <code>em.persist</code>, which hand
+        which LINQ says as a query of one row: the chain grouped by a constant and completed
+        by <code>DefaultIfEmpty()</code>, with the zero of a count over the row that
+        supplies, so the row comes back where nothing matches as well. Left alone: <code>em.find</code> and <code>em.persist</code>, which hand
         no query over; a SQL-looking string constant used for logging; the callback, the
         loops and the streams. The <code>@Email</code> validation annotation is a Loss
         record, because the mapping has no place for it.

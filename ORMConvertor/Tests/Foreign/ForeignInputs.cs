@@ -39,6 +39,8 @@ internal static class ForeignInputs
 
     private const string FibenSchemaResourceName = "Tests.Database.Fiben.schema.sql";
 
+    private const string FibenConstraintsResourceName = "Tests.Database.Fiben.constraints.sql";
+
     /// <summary>A statement that writes rows, at the start of a line of a batch: the batch is data, not schema.</summary>
     private static readonly Regex DataStatement = new(@"^\s*(INSERT|UPDATE|DELETE|MERGE|SET\s+IDENTITY_INSERT)\b", RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
@@ -143,7 +145,8 @@ internal static class ForeignInputs
     /// <summary>
     /// The DDL of the catalog the tool reads for the key (decision 207), the schema as the
     /// placeholder: the fixture's tables for a key of the matrix, a scenario or a point of a
-    /// series, the LDBC tables in the fixture's LDBC schema, the FIBEN tables, the excerpted
+    /// series, the LDBC tables in the fixture's LDBC schema and the FIBEN tables, each with the
+    /// foreign keys its catalog declares in a script of their own, the excerpted
     /// project's tables for a case study; null where the tool reads no catalog (an example
     /// written for the tool, decision 099). Statements that carry data are left out: the catalog
     /// has none.
@@ -153,8 +156,14 @@ internal static class ForeignInputs
         ForeignKey.Matrix or ForeignKey.Cross or ForeignKey.Series => string.Join("\nGO\n",
             new[] { TestSchemaFixture.ScriptResourceName, TestSchemaFixture.ShapesDataResourceName, TestSchemaFixture.DataResourceName }
                 .SelectMany(resource => Ddl(TestSchemaFixture.ReadScript(resource, SchemaPlaceholder)))) + "\nGO\n",
-        ForeignKey.Ldbc => string.Join("\nGO\n", Ddl(TestSchemaFixture.ReadScript(TestSchemaFixture.LdbcSchemaResourceName, SchemaPlaceholder + "_ldbc"))) + "\nGO\n",
-        ForeignKey.Fiben => string.Join("\nGO\n", Ddl(TestSchemaFixture.ReadScript(FibenSchemaResourceName, SchemaPlaceholder))) + "\nGO\n",
+        // The tables of a catalog and its foreign keys are two scripts, because the image loads
+        // the data between them; the catalog the tool reads has both.
+        ForeignKey.Ldbc => string.Join("\nGO\n",
+            new[] { TestSchemaFixture.LdbcSchemaResourceName, TestSchemaFixture.LdbcConstraintsResourceName }
+                .SelectMany(resource => Ddl(TestSchemaFixture.ReadScript(resource, SchemaPlaceholder + "_ldbc")))) + "\nGO\n",
+        ForeignKey.Fiben => string.Join("\nGO\n",
+            new[] { FibenSchemaResourceName, FibenConstraintsResourceName }
+                .SelectMany(resource => Ddl(TestSchemaFixture.ReadScript(resource, SchemaPlaceholder)))) + "\nGO\n",
         ForeignKey.Example when ORMConvertorAPI.Data.Examples.RealProjectKeys.Contains(key.Id)
             => ThirdPartySources.Schema(CaseStudySchemaTest.ProjectOf(key.Id)).Replace("\r\n", "\n", StringComparison.Ordinal),
         _ => null,

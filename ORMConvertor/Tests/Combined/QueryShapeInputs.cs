@@ -627,6 +627,7 @@ public static class QueryShapeInputs
         // hallmarks leave the name out.
         ["AggregateOverTheWholeResult"] = Hallmarks(
             sql: ["COUNT(*) AS Lines", "SUM(ol.Quantity) AS Quantity", "WHERE ol.Quantity > 5"],
+            linq: [".Where(ol => ol.Quantity > 5)", ".GroupBy(ol => 1)", "Lines = (int?)(g.Count())", "Quantity = (int?)g.Sum(ol => ol.Quantity)", ".DefaultIfEmpty()", "Lines = r.Lines ?? 0, Quantity = r.Quantity"],
             hql: ["count(*) as Lines", "sum(ol.Quantity) as Quantity", "where ol.Quantity > 5"],
             jpa: ["count(ol) as Lines", "sum(ol.Quantity) as Quantity", "where ol.Quantity > 5"]),
 

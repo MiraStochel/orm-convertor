@@ -747,7 +747,8 @@ public static class CatalogCompletion
                 pm.IsUnicode ??= column.IsUnicode;
                 ReportConflict(builder, em, pm.Property.Name, MappingFactCategory.DatabaseType,
                     $"The source maps the property as {DatabaseType.VarChar}, the catalog column '{column.Name}' is {column.Type}; "
-                    + "the column pads its value to its width whatever text type the source binds it as, so the fixed width of the catalog stands.");
+                    + "the column pads its value to its width whatever text type the source binds it as, so the fixed width of the catalog stands (decision 224).",
+                    sourceKept: false);
             }
             else if (pm.Type != column.Type)
             {
@@ -1538,7 +1539,7 @@ public static class CatalogCompletion
             Reason = reason,
         });
 
-    private static void ReportConflict(AbstractEntityBuilder builder, EntityMap em, string? property, MappingFactCategory category, string reason)
+    private static void ReportConflict(AbstractEntityBuilder builder, EntityMap em, string? property, MappingFactCategory category, string reason, bool sourceKept = true)
         => builder.Report(new ConversionRecord
         {
             Kind = ConversionRecordKind.Conflict,
@@ -1546,6 +1547,6 @@ public static class CatalogCompletion
             Entity = em.Entity.Name,
             Property = property,
             Category = category,
-            Reason = reason + " The source outranks the catalog (rule E9, decision 015), so the source value is kept.",
+            Reason = sourceKept ? reason + " The source outranks the catalog (rule E9, decision 015), so the source value is kept." : reason,
         });
 }

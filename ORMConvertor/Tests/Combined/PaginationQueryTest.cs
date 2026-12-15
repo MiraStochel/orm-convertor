@@ -119,6 +119,38 @@ public class PaginationQueryTest
             r => r.Kind == ConversionRecordKind.Convention && r.Feature == QueryFeature.Pagination);
     }
 
+    /// <summary>
+    /// The carrier is read back as what it says: a key that is one literal for every row is no
+    /// ordering, so a slice written with it is a slice without an ordering again - the SQL
+    /// builder writes the same text with the same convention, and a LINQ target gets no
+    /// OrderBy. It used to be read as a subquery without a FROM, which refused the query.
+    /// </summary>
+    [Theory]
+    [InlineData("(SELECT NULL)")]
+    [InlineData("(SELECT 1)")]
+    public void AnOrderNeutralCarrierIsReadAsNoOrdering(string carrier)
+    {
+        var source = $"SELECT c.CustomerName FROM Sales.Customers AS c ORDER BY {carrier} OFFSET 10 ROWS FETCH NEXT 5 ROWS ONLY";
+
+        var builder = ParseSql(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, source);
+
+        string expected = """
+        SELECT c.CustomerName
+        FROM Sales.Customers AS c
+        ORDER BY (SELECT NULL)
+        OFFSET 10 ROWS FETCH NEXT 5 ROWS ONLY
+        """;
+
+        Assert.Equal(expected, Sql(builder), ignoreWhiteSpaceDifferences: true, ignoreLineEndingDifferences: true);
+        Assert.DoesNotContain(builder.Records, r => r.Kind is ConversionRecordKind.Failure or ConversionRecordKind.Loss or ConversionRecordKind.Incompleteness);
+        Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Convention && r.Feature == QueryFeature.Pagination);
+
+        var linq = Artifact(ParseSql(new EFCoreLinqQueryBuilder { EntityMaps = [Customers()] }, source), ConversionContentType.CSharpQuery);
+        Assert.Contains(".Skip(10)", linq);
+        Assert.Contains(".Take(5)", linq);
+        Assert.DoesNotContain("OrderBy", linq);
+    }
+
     [Fact]
     public void SqlOffsetFetchRoundTripsThroughDapper()
     {

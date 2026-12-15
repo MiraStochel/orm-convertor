@@ -572,6 +572,33 @@ public sealed class JpqlQueryVisitor(
 
         if (expression.IsCall)
         {
+            // HQL counts in years, quarters, months, weeks, days, hours, minutes and seconds;
+            // a millisecond is no unit of it - Hibernate 7.4.5 reads the word as a path that
+            // names nothing (decision 247, measured by hibernate/DateUnitClaimsTest).
+            if (expression.Function is QueryFunction.DateAdd or QueryFunction.DateDiff && expression.Unit == DateUnit.Millisecond)
+            {
+                report(
+                    ConversionRecordKind.Fallback,
+                    $"{profile.Implementation} has no millisecond among the units of timestampadd and timestampdiff",
+                    QueryFeature.Expression);
+                return string.Empty;
+            }
+
+            // A whole number where a moment stands - DATEDIFF(day, 0, x), which T-SQL reads as
+            // the datetime that many days after 1900-01-01, converting the other moment into a
+            // datetime with it - is no temporal value in HQL: Hibernate 7.4.5 refuses the
+            // argument (decision 249, measured by hibernate/DateUnitClaimsTest). The native SQL
+            // writes the number as the source did.
+            if (expression.Function is QueryFunction.DateAdd or QueryFunction.DateDiff
+                && expression.Arguments!.Skip(expression.Function == QueryFunction.DateAdd ? 1 : 0).Any(IsWholeNumber))
+            {
+                report(
+                    ConversionRecordKind.Fallback,
+                    $"{profile.Implementation} takes no number where a moment of timestampadd or timestampdiff stands, and T-SQL reads the number as a day counted from 1900-01-01",
+                    QueryFeature.Expression);
+                return string.Empty;
+            }
+
             var arguments = expression.Arguments!.Select(Operand).ToList();
             return expression.Function!.Value switch
             {
@@ -818,7 +845,11 @@ public sealed class JpqlQueryVisitor(
         _ => throw new ArgumentOutOfRangeException(nameof(scalar), scalar, null),
     };
 
-    /// <summary>The temporal unit of HQL's timestampadd and timestampdiff (decision 113).</summary>
+    /// <summary>Whether the operand is a whole number the query states - a constant of an integral scalar.</summary>
+    private static bool IsWholeNumber(QueryOperand operand)
+        => operand is { IsConstant: true, IsAggregate: false, Constant.Type: ScalarType.Byte or ScalarType.Short or ScalarType.Int or ScalarType.Long };
+
+    /// <summary>The temporal unit of HQL's timestampadd and timestampdiff (decision 113); the quarter and the week count as T-SQL counts them (decision 247), a millisecond is no unit of HQL.</summary>
     public static string Unit(DateUnit unit) => unit switch
     {
         DateUnit.Year => "year",
@@ -827,6 +858,8 @@ public sealed class JpqlQueryVisitor(
         DateUnit.Hour => "hour",
         DateUnit.Minute => "minute",
         DateUnit.Second => "second",
+        DateUnit.Quarter => "quarter",
+        DateUnit.Week => "week",
         _ => throw new ArgumentOutOfRangeException(nameof(unit), unit, null),
     };
 

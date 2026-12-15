@@ -452,6 +452,9 @@ public class SqlQueryVisitor(
         DateUnit.Hour => "hour",
         DateUnit.Minute => "minute",
         DateUnit.Second => "second",
+        DateUnit.Quarter => "quarter",
+        DateUnit.Week => "week",
+        DateUnit.Millisecond => "millisecond",
         _ => throw new ArgumentOutOfRangeException(nameof(unit), unit, null),
     };
 

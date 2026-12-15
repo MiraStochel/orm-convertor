@@ -238,7 +238,8 @@
         definitions, and a window inside one is a column of it like any other. Where a
         target's language stops short of the tree, the query goes out in native SQL, as the
         next paragraph says: LINQ has no form for a scalar subquery that is not a single
-        ungrouped aggregate and queries no aggregate projected without a grouping, HQL of
+        ungrouped aggregate, nor for an aggregate projected without a grouping beside
+        anything but aggregates, HQL of
         NHibernate&nbsp;5.7 has no <code>TOP</code> inside a subquery, no <code>UNION</code>
         and no intermediate result &mdash; and the documented run below counts what that came
         to in each target.
@@ -288,8 +289,9 @@
         <li>
           <strong>Where a target left its language.</strong> No query was refused: all 237,
           131 of them nested, reached all five targets. EF Core wrote 61 of them in native SQL:
-          36 that project an aggregate without a grouping, which a LINQ chain can only end in,
-          not query; 23 for a scalar subquery that is not a single ungrouped aggregate, where
+          36 that project an aggregate without a grouping, a shape the EF Core target has
+          written in LINQ since, as one group completed by <code>DefaultIfEmpty()</code>; 23
+          for a scalar subquery that is not a single ungrouped aggregate, where
           <code>First()</code> would silently pick one of several rows that SQL refuses; and 2
           for an aggregate or a ranking over a window (queries 99 and 237). It stayed in LINQ
           for 80 of the 106 single-block queries but for only 12 of the 27 correlated queries

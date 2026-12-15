@@ -80,8 +80,9 @@ public class NativeSqlTest
             r => r.Kind == ConversionRecordKind.Failure && r.Feature == feature && r.Reason.Contains(named, StringComparison.Ordinal));
     }
 
-    // Four shapes, each one a target's language does not speak.
-    private const string Count = "SELECT COUNT(*) AS Customers FROM Customers AS c WHERE c.CreditLimit > @limit";
+    // Four shapes, each one a target's language does not speak. A count over the whole result
+    // alone EF Core writes in LINQ (decision 246); with a value beside it, it does not.
+    private const string Count = "SELECT COUNT(*) AS Customers, 1 AS Shape FROM Customers AS c WHERE c.CreditLimit > @limit";
 
     private const string FullJoin = """
         SELECT c.Name AS Name, o.Total AS Total
@@ -248,9 +249,9 @@ public class NativeSqlTest
     [Fact]
     public void AListParameterIsRefusedWhereTheNativeApiCannotExpandIt()
     {
-        // LINQ speaks a slice inside a subquery, so EF Core falls back over a count instead.
+        // LINQ speaks a slice inside a subquery, so EF Core falls back over a count beside a constant instead.
         AssertRefused(
-            FromSql(new EFCoreLinqQueryBuilder(), "SELECT COUNT(*) AS Orders FROM Orders AS o WHERE o.OrderId IN @ids"),
+            FromSql(new EFCoreLinqQueryBuilder(), "SELECT COUNT(*) AS Orders, 1 AS Shape FROM Orders AS o WHERE o.OrderId IN @ids"),
             QueryFeature.QueryParameter,
             "binds an interpolated collection as one value");
 

@@ -118,8 +118,9 @@ public static class EFCoreDescriptor
         Functions = QueryFunctionVocabulary.All,
         Constants = ConstantVocabulary.All,
 
-        // What a LINQ chain cannot say - an aggregate over the whole result, a scalar
-        // subquery that is not one aggregate - goes out as native SQL (decision 113):
+        // What a LINQ chain cannot say - an aggregate over the whole result beside anything
+        // but aggregates or inside a larger query (decision 246), a scalar subquery that is
+        // not one aggregate - goes out as native SQL (decision 113):
         // SqlQuery into a row class generated beside the method, FromSql for an entity.
         NativeSqlApi = "DatabaseFacade.SqlQuery and DbSet.FromSql",
     };

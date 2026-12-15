@@ -1140,6 +1140,13 @@ public class NHibernateXMLMappingParser(
     /// the same kind of claim: sql-type names a type of one database system, whereas type
     /// names a registered NHibernate IType - "AnsiString" is the framework's own vocabulary
     /// and means the same over every system, so the declaration has nothing to say about it.
+    ///
+    /// One fact of sql-type is read all the same (decision 248): a fixed width. A column of
+    /// <c>char(n)</c> or <c>nchar(n)</c> pads its value whatever type NHibernate binds it as -
+    /// <c>AnsiString</c> over <c>CHAR(5)</c> hands over 'EUR  ' (measured, decision 224) - and
+    /// the value is what the targets are held to (decision 169), so where sql-type names such a
+    /// column and the type attribute is absent or binds variable text, the family is Char with
+    /// the width the literal states; the literal itself still travels verbatim.
     /// </summary>
     private void ApplyTypeFacts(XElement element, string propertyName)
     {
@@ -1162,13 +1169,17 @@ public class NHibernateXMLMappingParser(
             sqlType = null;
         }
 
+        var fixedWidth = sqlType is not null && SqlTypeSpelling.Read(sqlType, declaredSourceDialect) is { Type: DatabaseType.Char } width
+            ? width
+            : (SqlTypeReading?)null;
+
         var typeAttr = element.Attribute("type")?.Value;
 
         if (string.IsNullOrWhiteSpace(typeAttr))
         {
             if (sqlType is not null)
             {
-                entityBuilder.SetPropertyDatabaseType(propertyName, null, sourceSqlType: sqlType);
+                entityBuilder.SetPropertyDatabaseType(propertyName, fixedWidth?.Type, fixedWidth?.IsUnicode, sqlType, fixedWidth?.Length);
             }
 
             return;
@@ -1196,12 +1207,13 @@ public class NHibernateXMLMappingParser(
         // takes the escape path over the type attribute's name, being the database-side
         // spelling of the two - the same precedence ReadColumnFacts gives the nested
         // <column> form.
+        var bindsVariableText = reading.Type == DatabaseType.VarChar && fixedWidth is not null;
         entityBuilder.SetPropertyDatabaseType(
             propertyName,
-            reading.Type,
-            reading.IsUnicode,
+            bindsVariableText ? DatabaseType.Char : reading.Type,
+            reading.IsUnicode ?? fixedWidth?.IsUnicode,
             sqlType ?? reading.SourceType,
-            reading.Length,
+            reading.Length ?? (bindsVariableText ? fixedWidth!.Value.Length : null),
             reading.Precision,
             reading.Scale);
 

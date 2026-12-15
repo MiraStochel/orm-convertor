@@ -4318,6 +4318,8 @@ public abstract class JpqlQueryParser(
             "hour" => DateUnit.Hour,
             "minute" => DateUnit.Minute,
             "second" => DateUnit.Second,
+            "quarter" => DateUnit.Quarter,
+            "week" => DateUnit.Week,
             _ => null,
         };
 

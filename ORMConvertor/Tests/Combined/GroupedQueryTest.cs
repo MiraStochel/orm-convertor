@@ -228,33 +228,42 @@ public class GroupedQueryTest
     }
 
     /// <summary>
-    /// An aggregate with no grouping behind it is a query that answers with one number. A
-    /// LINQ chain says that by ending in the aggregate call, which is not the IQueryable the
-    /// builder emits, and no other chain returns the same rows - a grouping by a constant
-    /// answers an empty table with no row instead of a zero. It used to write the bare column
-    /// back, and over COUNT(*) that was the unusable <c>c.*</c>; then it refused (decision
-    /// 053); since decision 113 it goes out in native SQL, into a row whose COUNT is the int
-    /// SQL Server answers with.
+    /// An aggregate with no grouping behind it is a query that answers with one row. A
+    /// grouping by a constant alone answers an empty table with no row instead of a zero; it
+    /// used to write the bare column back, and over COUNT(*) that was the unusable
+    /// <c>c.*</c>; then it refused (decision 053), then went out in native SQL (decision 113).
+    /// Since decision 246 the EF Core target writes it as a query: the one group completed by
+    /// DefaultIfEmpty(), which has its one row over no rows too
+    /// (<c>Combined/WholeResultAggregateTest</c> runs it). What stands beside the aggregates
+    /// still goes out in native SQL, into a row whose COUNT is the int SQL Server answers with.
     /// </summary>
     [Fact]
-    public void AnUngroupedAggregateGoesOutInNativeSqlFromTheLinqTargetAndIsCarriedByTheOthers()
+    public void AnUngroupedAggregateIsOneGroupCompletedInTheLinqTargetAndIsCarriedByTheOthers()
     {
         const string sql = "SELECT COUNT(*) AS N FROM Sales.Customers AS c";
 
-        List<ConversionSource> Units() =>
+        List<ConversionSource> Units(string query = sql) =>
         [
             .. CrossFrameworkInputs.MappingUnits(ORMEnum.Dapper),
-            new ConversionSource { Content = sql, ContentType = ConversionContentType.SqlQuery },
+            new ConversionSource { Content = query, ContentType = ConversionContentType.SqlQuery },
         ];
 
         var efCore = ConversionHandler.Convert(ORMEnum.Dapper, ORMEnum.EFCore, Units());
         var method = efCore.Sources.Single(s => s.ContentType == ConversionContentType.CSharpQuery).Content;
+        Assert.DoesNotContain(efCore.Records, r => r.Kind is ConversionRecordKind.Fallback or ConversionRecordKind.Failure);
+        Assert.Contains(".GroupBy(c => 1)", method);
+        Assert.Contains(".Select(g => new { N = (int?)(g.Count()) })", method);
+        Assert.Contains(".DefaultIfEmpty()", method);
+        Assert.Contains(".Select(r => new { N = r.N ?? 0 })", method);
+
+        var beside = ConversionHandler.Convert(ORMEnum.Dapper, ORMEnum.EFCore, Units("SELECT COUNT(*) AS N, 1 AS One FROM Sales.Customers AS c"));
+        var native = beside.Sources.Single(s => s.ContentType == ConversionContentType.CSharpQuery).Content;
         Assert.Contains(
-            efCore.Records,
+            beside.Records,
             r => r.Kind == ConversionRecordKind.Fallback && r.Feature == QueryFeature.Aggregation);
-        Assert.Contains("return ctx.Database.SqlQuery<QueryRow>(", method);
-        Assert.Contains("SELECT COUNT(*) AS N", method);
-        Assert.Contains("public int? N { get; set; }", method);
+        Assert.Contains("return ctx.Database.SqlQuery<QueryRow>(", native);
+        Assert.Contains("SELECT COUNT(*) AS N, 1 AS One", native);
+        Assert.Contains("public int? N { get; set; }", native);
 
         foreach (var target in new[] { ORMEnum.Dapper, ORMEnum.NHibernate, ORMEnum.Hibernate, ORMEnum.EclipseLink, ORMEnum.MyBatis })
         {

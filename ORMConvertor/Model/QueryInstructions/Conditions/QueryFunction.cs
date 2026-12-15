@@ -100,7 +100,9 @@ public enum QueryFunction
 /// <summary>
 /// The unit of <see cref="QueryFunction.DateAdd"/> and <see cref="QueryFunction.DateDiff"/>
 /// (decision 113): a closed list, because T-SQL writes it as a keyword and every target names
-/// it by a word of its own.
+/// it by a word of its own. The quarter, the week and the millisecond (decision 247) are units
+/// T-SQL counts as it counts the others - boundaries crossed, a week beginning on Sunday
+/// whatever DATEFIRST says -, and a target states by its own word which of them it speaks.
 /// </summary>
 public enum DateUnit
 {
@@ -110,6 +112,9 @@ public enum DateUnit
     Hour = 4,
     Minute = 5,
     Second = 6,
+    Quarter = 7,
+    Week = 8,
+    Millisecond = 9,
 }
 
 /// <summary>

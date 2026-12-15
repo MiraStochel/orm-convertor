@@ -384,6 +384,68 @@ public class ExpressionVocabularyTest
     }
 
     /// <summary>
+    /// The quarter, the week and the millisecond are units of the vocabulary (decision 247): the
+    /// datepart and its abbreviations read into the unit, and T-SQL writes the unit back.
+    /// </summary>
+    [Fact]
+    public void AQuarterAWeekAndAMillisecondRoundTripInTSql()
+    {
+        Assert.Equal(
+            "SELECT DATEDIFF(week, s.SoldAt, CURRENT_TIMESTAMP) AS Weeks, DATEDIFF(quarter, s.SoldAt, CURRENT_TIMESTAMP) AS Quarters, DATEADD(millisecond, 250, s.SoldAt) AS Later FROM Sales AS s",
+            Text(Sql(ORMEnum.Dapper, "SELECT DATEDIFF(WEEK, s.SoldAt, CURRENT_TIMESTAMP) AS Weeks, DATEDIFF(qq, s.SoldAt, CURRENT_TIMESTAMP) AS Quarters, DATEADD(ms, 250, s.SoldAt) AS Later FROM Sales AS s")));
+
+        Assert.Equal(
+            "SELECT DATEADD(week, 2, s.SoldAt) AS Later, DATEADD(quarter, 1, s.SoldAt) AS Next, DATEDIFF(millisecond, s.SoldAt, CURRENT_TIMESTAMP) AS Age FROM Sales AS s",
+            Text(Sql(ORMEnum.Dapper, "SELECT DATEADD(wk, 2, s.SoldAt) AS Later, DATEADD(q, 1, s.SoldAt) AS Next, DATEDIFF(ms, s.SoldAt, CURRENT_TIMESTAMP) AS Age FROM Sales AS s")));
+
+        Refused(Sql(ORMEnum.Dapper, "SELECT s.SaleId AS SaleId FROM Sales AS s WHERE DATEDIFF(dayofyear, s.SoldAt, CURRENT_TIMESTAMP) > 3"), QueryFeature.Expression);
+    }
+
+    /// <summary>
+    /// Each target writes the units its language has (decision 247, measured): EF Core a
+    /// difference in weeks and in milliseconds and an addition of milliseconds - it has no
+    /// difference in quarters, and .NET no method that adds weeks or quarters -, HQL 7.4 the
+    /// week and the quarter and no millisecond. What a target does not have goes out in native
+    /// SQL.
+    /// </summary>
+    [Fact]
+    public void EachTargetWritesTheUnitsItHas()
+    {
+        const string weeks = "SELECT DATEDIFF(week, s.SoldAt, CURRENT_TIMESTAMP) AS Weeks FROM Sales AS s";
+        const string quarters = "SELECT DATEDIFF(quarter, s.SoldAt, CURRENT_TIMESTAMP) AS Quarters FROM Sales AS s";
+        const string milliseconds = "SELECT DATEDIFF(millisecond, s.SoldAt, CURRENT_TIMESTAMP) AS Age, DATEADD(millisecond, 250, s.SoldAt) AS Later FROM Sales AS s";
+        const string added = "SELECT DATEADD(week, 2, s.SoldAt) AS Later, DATEADD(quarter, 1, s.SoldAt) AS Next FROM Sales AS s";
+
+        Assert.Contains("Weeks = EF.Functions.DateDiffWeek(s.SoldAt, DateTime.Now)", Text(Sql(ORMEnum.EFCore, weeks)), StringComparison.Ordinal);
+        var linq = Text(Sql(ORMEnum.EFCore, milliseconds));
+        Assert.Contains("Age = EF.Functions.DateDiffMillisecond(s.SoldAt, DateTime.Now)", linq, StringComparison.Ordinal);
+        Assert.Contains("Later = s.SoldAt.AddMilliseconds(250)", linq, StringComparison.Ordinal);
+        Assert.Equal(quarters, FellBack(Sql(ORMEnum.EFCore, quarters), QueryFeature.Expression));
+        Assert.Equal(added, FellBack(Sql(ORMEnum.EFCore, added), QueryFeature.Expression));
+
+        Assert.Equal("select timestampdiff(week, s.SoldAt, current_timestamp) as Weeks from Sale s", Text(Sql(ORMEnum.Hibernate, weeks)));
+        Assert.Equal("select timestampdiff(quarter, s.SoldAt, current_timestamp) as Quarters from Sale s", Text(Sql(ORMEnum.Hibernate, quarters)));
+        Assert.Equal("select timestampadd(week, 2, s.SoldAt) as Later, timestampadd(quarter, 1, s.SoldAt) as Next from Sale s", Text(Sql(ORMEnum.Hibernate, added)));
+        Assert.Equal(milliseconds, FellBack(Sql(ORMEnum.Hibernate, milliseconds), QueryFeature.Expression));
+
+        Assert.Equal(weeks, FellBack(Sql(ORMEnum.NHibernate, weeks), QueryFeature.Expression));
+        Assert.Equal(weeks, FellBack(Sql(ORMEnum.EclipseLink, weeks), QueryFeature.Expression));
+    }
+
+    /// <summary>What LINQ and HQL 7.4 write over the new units reads back as the same call; a millisecond is no unit HQL reads.</summary>
+    [Fact]
+    public void TheUnitsReadBack()
+    {
+        Assert.Equal(
+            "SELECT DATEDIFF(week, s.SoldAt, CURRENT_TIMESTAMP) AS Weeks, DATEDIFF(millisecond, s.SoldAt, CURRENT_TIMESTAMP) AS Age, DATEADD(millisecond, 250, s.SoldAt) AS Later FROM Sales AS s",
+            Text(Linq(ORMEnum.Dapper, "Select(s => new { Weeks = EF.Functions.DateDiffWeek(s.SoldAt, DateTime.Now), Age = EF.Functions.DateDiffMillisecond(s.SoldAt, DateTime.Now), Later = s.SoldAt.AddMilliseconds(250) })")));
+
+        Assert.Equal(
+            "SELECT DATEDIFF(week, s.SoldAt, CURRENT_TIMESTAMP) AS Weeks, DATEADD(quarter, 1, s.SoldAt) AS Next FROM Sales AS s",
+            Text(Jpql(ORMEnum.Dapper, "select timestampdiff(week, s.SoldAt, current_timestamp) as Weeks, timestampadd(quarter, 1, s.SoldAt) as Next from Sale s")));
+    }
+
+    /// <summary>
     /// EF.Functions.DateDiff… takes two values of one type, so a date against a moment has no
     /// overload C# can choose and the call does not compile (measured against EF Core
     /// 10.0.10): EF Core writes such a query in native SQL, and two values of one type stay
@@ -448,6 +510,34 @@ public class ExpressionVocabularyTest
         Assert.Contains("DATEDIFF(hour, '2025-01-01T00:00:00', s.SoldAt)", Text(Sql(ORMEnum.Dapper, sql)), StringComparison.Ordinal);
 
         Refused(Sql(ORMEnum.Dapper, "SELECT DATEDIFF(hour, 'soon', s.SoldAt) AS Hours FROM Sales AS s"), QueryFeature.Expression);
+    }
+
+    /// <summary>
+    /// A whole number where a moment stands - the idiom that cuts a moment down to the start of
+    /// its day or week - stays the number it is (decision 249): T-SQL reads it as the datetime
+    /// that many days after 1900-01-01 and converts the other moment into a datetime with it,
+    /// so a literal of that day in its place answers with another value where the rounding of
+    /// datetime crosses midnight (<c>Combined/DateUnitTest</c> holds the server to it). The SQL
+    /// targets write the number; LINQ has no overload over a number and a moment, and Hibernate
+    /// 7.4.5 refuses a number there (<c>hibernate/DateUnitClaimsTest</c>), so both write the
+    /// query in native SQL.
+    /// </summary>
+    [Fact]
+    public void AWholeNumberInThePlaceOfAMomentStaysTheNumber()
+    {
+        const string sql = "SELECT DATEDIFF(day, 0, s.SoldAt) AS Days FROM Sales AS s";
+        const string week = "SELECT DATEADD(week, DATEDIFF(week, 0, s.SoldAt), 0) AS WeekStart FROM Sales AS s";
+
+        Assert.Equal(sql, Text(Sql(ORMEnum.Dapper, sql)));
+        Assert.Equal(week, Text(Sql(ORMEnum.Dapper, "SELECT DATEADD(wk, DATEDIFF(wk, 0, s.SoldAt), 0) AS WeekStart FROM Sales AS s")));
+
+        const string added = "SELECT DATEADD(day, 5, 0) AS Fixed FROM Sales AS s";
+
+        Assert.Equal(sql, FellBack(Sql(ORMEnum.EFCore, sql), QueryFeature.Expression));
+        Assert.Equal(added, FellBack(Sql(ORMEnum.EFCore, added), QueryFeature.Expression));
+        Assert.Equal(added, FellBack(Sql(ORMEnum.Hibernate, added), QueryFeature.Expression));
+        Assert.Equal(sql, FellBack(Sql(ORMEnum.Hibernate, sql), QueryFeature.Expression));
+        Assert.Equal(week, FellBack(Sql(ORMEnum.Hibernate, week), QueryFeature.Expression));
     }
 
     /// <summary>A parameter inside a date function takes its scalar from its position: the count is a whole number, a moment a moment.</summary>

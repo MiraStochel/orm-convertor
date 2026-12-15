@@ -312,11 +312,12 @@
       </p>
       <p>
         <strong>EF Core writes <span class="ldbc-fallback-count" data-target="30"></span> in
-        native SQL</strong>: recursion and a window, which LINQ does not have, and a count
-        over the whole result, which ends a LINQ chain instead of forming a query
-        (BI&nbsp;11). An outer join that also filters in its <code>ON</code> clause it writes
-        in LINQ: the filter of the joined table before the join, or the rows of that table
-        that meet the whole condition, row by row. <strong>NHibernate writes
+        native SQL</strong>: recursion and a window, which LINQ does not have. A count over
+        the whole result (BI&nbsp;11) it writes in LINQ as a query of one row: the chain
+        grouped by a constant, completed by <code>DefaultIfEmpty()</code>, with the zero of
+        the count over the row that supplies. An outer join that also filters in its
+        <code>ON</code> clause it writes in LINQ: the filter of the joined table before the
+        join, or the rows of that table that meet the whole condition, row by row. <strong>NHibernate writes
         <span class="ldbc-fallback-count" data-target="20"></span> and EclipseLink
         <span class="ldbc-fallback-count" data-target="50"></span> in native SQL</strong>: the
         queries over the result of another or over themselves &mdash; the five path queries

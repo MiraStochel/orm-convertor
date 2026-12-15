@@ -296,14 +296,6 @@ public static class LdbcSnbSample
     ];
 
     /// <summary>
-    /// A count over the whole result, which LINQ says only by ending the chain in the call,
-    /// and no other chain returns the same rows - so EF Core writes it in native SQL
-    /// (decision 113).
-    /// </summary>
-    private static readonly LdbcFallback EFCoreCount = new(Model.ORMEnum.EFCore,
-        "A count over the whole result is a call that ends a LINQ chain, not a query, so the query goes out as native SQL through SqlQuery.");
-
-    /// <summary>
     /// A query over the result of another query - a common table expression, a derived table -
     /// has no form in two of the six query languages (decision 112), and those two targets
     /// write it in native SQL (decision 113).
@@ -1390,7 +1382,7 @@ public static class LdbcSnbSample
               AND kbc.CreationDate >= @startDate AND kbc.CreationDate <= @endDate
               AND kca.CreationDate >= @startDate AND kca.CreationDate <= @endDate
             """,
-            [new("country", "NVARCHAR(256)", "India"), new("startDate", "DATE", "2010-06-01"), new("endDate", "DATE", "2011-06-01")], FallbackBy: [EFCoreCount]),
+            [new("country", "NVARCHAR(256)", "India"), new("startDate", "DATE", "2010-06-01"), new("endDate", "DATE", "2011-06-01")]),
 
         new("bi12", LdbcWorkload.BusinessIntelligence, 12, "How many persons have a given number of messages", LdbcTranslation.AsSpecified,
             "A histogram: messages per person, then persons per number of messages. The second grouping is over the "

@@ -1,7 +1,7 @@
 # 242 — Výřez z výřezu se stanovenými počty je jeden výřez a agregát, kterým řetěz LINQ končí, je agregát přes celý jeho výsledek
 
 Datum: 2026-12-14
-Stav: platí; nahrazuje odmítnutí `Skip` po `Take` a opakovaného výřezu rozh. 060 pro počty zapsané číslem a odmítnutí koncového agregátu LINQ rozh. 070 pro agregát nad sloupcem a počet řádků
+Stav: platí; nahrazuje odmítnutí `Skip` po `Take` a opakovaného výřezu rozh. 060 pro počty zapsané číslem a odmítnutí koncového agregátu LINQ rozh. 070 pro agregát nad sloupcem a počet řádků; odstavec *Cíl EF Core* nahrazuje 246
 Požadavky: F7, F8, F10, F11, T2, S1, S2
 Podklad: rozhodnutí [060](060-pagination-as-a-query-instruction.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [085](085-a-row-count-is-a-number-or-a-parameter.md), [103](103-a-query-expression-is-read-as-its-rewrite-and-a-single-row-terminal-as-a-slice.md), [112](112-a-query-as-a-row-source-is-a-named-intermediate-result.md), [155](155-sql-sum-in-ef-core-linq-is-the-projection-of-one-group-and-ef-core-sum-is-coalesce.md); měření 2026-12-14: `Combined/LinqNullSemanticsTest` (řádky a hodnoty, které pro tytéž řetězy vrací EF Core 10.0.10)
 
