@@ -22,10 +22,14 @@ namespace MyBatisWrappers;
 /// their keyword and strip the leading AND/OR or the trailing comma, &lt;trim&gt; does the
 /// same by its own attributes. The result is the same text for every set of parameters, so
 /// this is an expansion and not a choice.</item>
-/// <item>A tag whose expansion an OGNL expression decides - &lt;if&gt;, &lt;choose&gt;,
-/// &lt;when&gt;, &lt;otherwise&gt;, &lt;bind&gt; - is a Failure naming it. One statement is
-/// then a family of statements, one member of which has another set of rows than another
-/// (decision 053), and the representation carries no family.</item>
+/// <item>A tag whose expansion an OGNL test decides - &lt;if&gt;, &lt;choose&gt; with its
+/// &lt;when&gt; and &lt;otherwise&gt; - makes one statement a family of statements, one
+/// member of which has another set of rows than another (decision 053). Where the tag adds
+/// a conjunct to the WHERE clause and its test reads only parameters, the family is one
+/// statement all the same: the conjunct "the test does not hold, or the condition does"
+/// returns the rows of every member (decision 241). Any other use of the tag is a Failure
+/// naming it. &lt;bind&gt; branches nothing: the name it binds is a parameter whose value
+/// the caller computes, said in a Loss.</item>
 /// <item>A &lt;foreach&gt; in the canonical form is one collection parameter: its
 /// collection attribute is the parameter's name, its item is used once as #{item}, its
 /// open and close are the parentheses and its separator the comma. Any other
@@ -148,7 +152,7 @@ internal sealed partial class MyBatisStatementText(
                 return;
 
             case "where":
-                AppendTrimmed(element, sql, substitutions, prefix: "WHERE", suffix: null, prefixOverrides: "AND |OR |AND\t|OR\t", suffixOverrides: null);
+                AppendTrimmed(element, sql, substitutions, prefix: "WHERE", suffix: null, prefixOverrides: "AND |OR |AND\t|OR\t", suffixOverrides: null, opensWhere: true);
                 return;
 
             case "set":
@@ -163,25 +167,33 @@ internal sealed partial class MyBatisStatementText(
                     element.Attribute("prefix")?.Value,
                     element.Attribute("suffix")?.Value,
                     element.Attribute("prefixOverrides")?.Value,
-                    element.Attribute("suffixOverrides")?.Value);
+                    element.Attribute("suffixOverrides")?.Value,
+                    opensWhere: string.Equals(element.Attribute("prefix")?.Value.Trim(), "WHERE", StringComparison.OrdinalIgnoreCase)
+                        && Overrides(element.Attribute("prefixOverrides")?.Value).Any(o => o.TrimEnd().Equals("AND", StringComparison.OrdinalIgnoreCase)));
                 return;
 
             case "foreach":
                 AppendForEach(element, sql);
                 return;
 
-            // The tags OGNL decides. Named one by one rather than caught by a default arm,
-            // so that an element nobody has thought about is refused as unknown instead of
-            // being taken for one of these.
+            // The tags OGNL decides (decision 241). Named one by one rather than caught by a
+            // default arm, so that an element nobody has thought about is refused as unknown
+            // instead of being taken for one of these.
             case "if":
+                AppendIf(element, sql, substitutions);
+                return;
+
             case "choose":
+                AppendChoose(element, sql, substitutions);
+                return;
+
+            case "bind":
+                AppendBind(element);
+                return;
+
             case "when":
             case "otherwise":
-            case "bind":
-                Refuse(
-                    $"The statement carries <{element.Name.LocalName}>, whose expansion an OGNL expression decides, so the statement is "
-                    + "a family of statements rather than one; the query representation carries no family and a single member of it would "
-                    + "return other rows; no artifact was generated.");
+                Refuse($"The statement carries <{element.Name.LocalName}> outside a <choose>, where MyBatis reads no such tag; no artifact was generated.");
                 return;
 
             default:
@@ -255,10 +267,14 @@ internal sealed partial class MyBatisStatementText(
         string? prefix,
         string? suffix,
         string? prefixOverrides,
-        string? suffixOverrides)
+        string? suffixOverrides,
+        bool opensWhere = false)
     {
         var inner = new StringBuilder();
+        var enclosingWhere = whereContent;
+        whereContent = opensWhere ? inner : null;
         AppendNodes(element.Nodes(), inner, substitutions);
+        whereContent = enclosingWhere;
 
         var body = inner.ToString().Trim();
 
@@ -301,6 +317,272 @@ internal sealed partial class MyBatisStatementText(
 
         sql.Append('\n');
     }
+
+    /* ---- the tags a test decides (decision 241) ---------------------------------------- */
+
+    /// <summary>
+    /// The content of the innermost &lt;where&gt; being expanded - or of a &lt;trim&gt; that
+    /// writes WHERE and strips a leading AND -, while its direct children are read; null
+    /// elsewhere. The first condition there is the one place MyBatis lets a branch begin
+    /// without AND.
+    /// </summary>
+    private StringBuilder? whereContent;
+
+    /// <summary>
+    /// &lt;if test&gt; over a condition of the WHERE clause. The statement with the tag is a
+    /// family of statements that differ in whether they carry the condition, and the one
+    /// statement that returns the rows of every member carries it as "the test does not
+    /// hold, or the condition does" - the test read as a condition over the parameters
+    /// (<see cref="MyBatisOgnlTest"/>). That is exact for a branch that adds a conjunct:
+    /// <c>AND x</c>, where x has no OR outside parentheses, so the parentheses the rewrite
+    /// puts around it change no precedence, and without it the text before and after joins
+    /// as it does in the member that leaves the branch out. Any other branch - one that
+    /// begins with OR, a clause, a column, a join - is refused by name.
+    /// </summary>
+    private void AppendIf(XElement element, StringBuilder sql, IReadOnlyDictionary<string, string>? substitutions)
+    {
+        var first = StartsWhere(sql);
+
+        if (ReadBranch(element, substitutions, first) is not { } branch
+            || ReadTest(element) is not { } test)
+        {
+            return;
+        }
+
+        sql.Append(branch.Conjoined ? " AND (" : " (").Append(test.Fails).Append(" OR (").Append(branch.Condition).Append("))\n");
+    }
+
+    /// <summary>
+    /// &lt;choose&gt; over conditions of the WHERE clause: the first &lt;when&gt; whose test
+    /// holds contributes its condition, &lt;otherwise&gt; where none does. As one condition
+    /// it is the disjunction of the branches, each under its own test and under the failing
+    /// of every test before it; without an &lt;otherwise&gt; the last disjunct is the failing
+    /// of all, under which MyBatis writes nothing.
+    /// </summary>
+    private void AppendChoose(XElement element, StringBuilder sql, IReadOnlyDictionary<string, string>? substitutions)
+    {
+        var first = StartsWhere(sql);
+
+        if (element.Nodes().Any(node => node is XText text && !string.IsNullOrWhiteSpace(text.Value))
+            || element.Elements().Any(child => child.Name.LocalName is not ("when" or "otherwise"))
+            || !element.Elements().Any(child => child.Name.LocalName == "when")
+            || element.Elements().Count(child => child.Name.LocalName == "otherwise") > 1
+            || element.Elements().SkipWhile(child => child.Name.LocalName == "when").Skip(1).Any())
+        {
+            Refuse("The statement carries a <choose> that is not a run of <when> with at most one <otherwise> after them; no artifact was generated.");
+            return;
+        }
+
+        bool? conjoined = null;
+        var before = new List<string>();
+        var branches = new List<string>();
+
+        foreach (var child in element.Elements())
+        {
+            if (ReadBranch(child, substitutions, first) is not { } branch)
+            {
+                return;
+            }
+
+            if (conjoined is { } others && others != branch.Conjoined)
+            {
+                Refuse("The branches of the <choose> do not all begin alike - some with AND, some without -, so they do not stand for one conjunct of the condition; no artifact was generated.");
+                return;
+            }
+
+            conjoined = branch.Conjoined;
+
+            if (child.Name.LocalName == "otherwise")
+            {
+                branches.Add(string.Join(" AND ", before.Append($"({branch.Condition})")));
+                before.Clear();
+                break;
+            }
+
+            if (ReadTest(child) is not { } test)
+            {
+                return;
+            }
+
+            branches.Add(string.Join(" AND ", before.Append(test.Holds).Append($"({branch.Condition})")));
+            before.Add(test.Fails);
+        }
+
+        if (before.Count > 0)
+        {
+            branches.Add(string.Join(" AND ", before));
+        }
+
+        sql.Append(conjoined == true ? " AND (" : " (").Append(string.Join(" OR ", branches.Select(branch => $"({branch})"))).Append(")\n");
+    }
+
+    /// <summary>
+    /// &lt;bind name value&gt;: a value MyBatis computes in OGNL before the statement and
+    /// binds under the name. It branches nothing - the statement is one - and the name stands
+    /// in the text as any placeholder does, so it is read as the parameter it is there; what
+    /// is not carried is the computation, which the caller of the generated method takes
+    /// over, as the caller of a LINQ query takes over a local the member computed before it.
+    /// </summary>
+    private void AppendBind(XElement element)
+    {
+        var name = element.Attribute("name")?.Value.Trim();
+        var value = element.Attribute("value")?.Value.Trim();
+
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(value))
+        {
+            Refuse("The statement carries a <bind> without the name or the value it binds; no artifact was generated.");
+            return;
+        }
+
+        // What the source stated about a parameter of the same name does not hold for the
+        // value bound over it.
+        Parameters.Remove(name);
+
+        report(
+            ConversionRecordKind.Loss,
+            $"The statement binds '{name}' to the value of the OGNL expression '{value}', which MyBatis computes before the statement; "
+            + "the generated method takes it as a parameter, so its caller computes the value.",
+            QueryFeature.QueryParameter);
+    }
+
+    private bool StartsWhere(StringBuilder sql)
+        => ReferenceEquals(sql, whereContent) && sql.ToString().Trim().Length == 0;
+
+    private MyBatisOgnlTest.Condition? ReadTest(XElement element)
+    {
+        var tag = element.Name.LocalName;
+        var test = element.Attribute("test")?.Value;
+
+        if (string.IsNullOrWhiteSpace(test))
+        {
+            Refuse($"The statement carries <{tag}> without the test that decides it; no artifact was generated.");
+            return null;
+        }
+
+        if (MyBatisOgnlTest.Read(test, Parameters, out var unread) is { } condition)
+        {
+            return condition;
+        }
+
+        Refuse(
+            $"The statement carries <{tag} test=\"{test}\">, whose test {unread}; the branch could not be written as a condition of "
+            + "one statement, and a single member of the family would return other rows; no artifact was generated.");
+        return null;
+    }
+
+    /// <summary>
+    /// The text of a branch as the conjunct it adds: with the AND it begins with, or without
+    /// one where it is the first condition of a &lt;where&gt;. Null, refused by name, for a
+    /// branch that is anything else.
+    /// </summary>
+    private (bool Conjoined, string Condition)? ReadBranch(XElement element, IReadOnlyDictionary<string, string>? substitutions, bool startsWhere)
+    {
+        var tag = element.Name.LocalName;
+        var inner = new StringBuilder();
+        var enclosingWhere = whereContent;
+        whereContent = null;
+        AppendNodes(element.Nodes(), inner, substitutions);
+        whereContent = enclosingWhere;
+
+        if (refused)
+        {
+            return null;
+        }
+
+        var text = inner.ToString().Trim();
+        var leading = LeadingJunction().Match(text);
+        var conjoined = leading.Success && leading.Groups[1].Value.Equals("AND", StringComparison.OrdinalIgnoreCase);
+        var condition = leading.Success ? text[leading.Length..].Trim() : text;
+
+        string? why = null;
+        if (leading.Success && !conjoined)
+        {
+            why = "begins with OR: without the branch the condition after it joins what stands before it, which no single condition repeats";
+        }
+        else if (!leading.Success && !startsWhere)
+        {
+            why = "does not begin with AND and is not the first condition of a <where>, so it stands for a part of the statement that a condition cannot stand for";
+        }
+        else if (condition.Length == 0)
+        {
+            why = "carries no condition";
+        }
+        else if (!IsOneConjunct(condition))
+        {
+            why = "carries an OR outside parentheses, or parentheses that do not pair, so it is not one conjunct the rest of the condition could take or leave";
+        }
+
+        if (why is not null)
+        {
+            Refuse(
+                $"The statement carries <{tag}>, whose branch '{Shortened(text)}' {why}; the statement is a family of statements "
+                + "and a single member of it would return other rows; no artifact was generated.");
+            return null;
+        }
+
+        return (conjoined, condition);
+    }
+
+    private static string Shortened(string text)
+    {
+        var line = WhiteSpace().Replace(text, " ");
+        return line.Length <= 60 ? line : line[..57] + "...";
+    }
+
+    /// <summary>
+    /// Whether the text pairs its parentheses and carries no OR outside them and outside its
+    /// string literals - so that, in parentheses of its own, it is the same condition it is
+    /// as the tail of a conjunction. Whether it is a condition at all is the shared reader's
+    /// to say, over the whole statement.
+    /// </summary>
+    private static bool IsOneConjunct(string condition)
+    {
+        var depth = 0;
+        var inText = false;
+
+        for (var i = 0; i < condition.Length; i++)
+        {
+            var c = condition[i];
+            if (c == '\'')
+            {
+                inText = !inText;
+            }
+            else if (inText)
+            {
+                continue;
+            }
+            else if (c == '(')
+            {
+                depth++;
+            }
+            else if (c == ')')
+            {
+                if (--depth < 0)
+                {
+                    return false;
+                }
+            }
+            else if (depth == 0
+                && (c is 'O' or 'o')
+                && i + 1 < condition.Length
+                && condition[i + 1] is 'R' or 'r'
+                && (i == 0 || !IsWordCharacter(condition[i - 1]))
+                && (i + 2 == condition.Length || !IsWordCharacter(condition[i + 2])))
+            {
+                return false;
+            }
+        }
+
+        return depth == 0 && !inText;
+    }
+
+    private static bool IsWordCharacter(char c) => char.IsLetterOrDigit(c) || c is '_' or '@' or '#' or '$';
+
+    [GeneratedRegex(@"^(AND|OR)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex LeadingJunction();
+
+    [GeneratedRegex(@"\s+", RegexOptions.CultureInvariant)]
+    private static partial Regex WhiteSpace();
 
     /// <summary>
     /// The overrides of a trim, which MyBatis writes pipe-separated. A trailing space in one

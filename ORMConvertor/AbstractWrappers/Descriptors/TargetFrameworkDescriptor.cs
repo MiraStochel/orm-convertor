@@ -188,6 +188,14 @@ public sealed class TargetFrameworkDescriptor
     public bool NationalStrings { get; init; } = true;
 
     /// <summary>
+    /// Whether the query language of the framework writes a slice that takes the rows tying
+    /// with its last one (decision 244): T-SQL's <c>TOP (n) WITH TIES</c>, which Dapper and
+    /// MyBatis write. False by default: a target without the form writes such a query in
+    /// native SQL.
+    /// </summary>
+    public bool SlicesWithTies { get; init; }
+
+    /// <summary>
     /// Whether the framework hands a value whose result column is fixed-width text - a
     /// <c>CHAR(n)</c> or <c>NCHAR(n)</c> column, a MIN, MAX, COALESCE or CASE over one -
     /// over without its trailing characters up to U+0020, where a run measured that it does

@@ -27,8 +27,8 @@ import org.junit.jupiter.api.Test;
  * {@code offset n [row|rows]}; the count is a whole number or a parameter. The clauses stand
  * in one order - limit, offset, fetch -, limit and fetch do not stand together, and nothing
  * follows a fetch. The fetch clause has two forms that take other rows than a count:
- * {@code with ties} and a percentage, which the tool reads and refuses by name
- * ({@code HqlFetchClauseTest} of the .NET suite).
+ * {@code with ties}, which the tool reads as the slice with ties (decision 244), and a
+ * percentage, which it reads and refuses by name ({@code HqlFetchClauseTest} of the .NET suite).
  *
  * <p>The rows: ids 1 to 5 in the groups 1, 2, 2, 3, 3, so that the second row by group is
  * tied with the third.

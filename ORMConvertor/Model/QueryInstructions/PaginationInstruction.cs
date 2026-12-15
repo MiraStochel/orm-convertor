@@ -14,8 +14,14 @@ namespace Model.QueryInstructions;
 /// the ordering as OFFSET/FETCH, at the end of a LINQ chain, or outside the query text
 /// altogether on NHibernate's IQuery and JPA's Query. Normalize sorts the counts into the
 /// clauses and the pagination step of each builder reads them from there.
+///
+/// <paramref name="WithTies"/> says that the slice takes, beside its limit, every row that
+/// ties with the last one by the ordering of the query (decision 244) - T-SQL's
+/// <c>TOP (n) WITH TIES</c>, HQL's <c>fetch first n rows with ties</c>. A fact of the slice,
+/// not of a count: it changes which rows the limit stands for. It stands on a limit without
+/// an offset and on an ordering, which the builder template holds.
 /// </summary>
-public sealed record PaginationInstruction(RowCount? Offset, RowCount? Limit) : QueryInstruction
+public sealed record PaginationInstruction(RowCount? Offset, RowCount? Limit, bool WithTies = false) : QueryInstruction
 {
     public override string Accept(IQueryVisitor visitor) => string.Empty;
 }

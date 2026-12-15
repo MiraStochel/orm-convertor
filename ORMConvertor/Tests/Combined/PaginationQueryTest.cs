@@ -265,9 +265,25 @@ public class PaginationQueryTest
 
     [Theory]
     [InlineData("SELECT TOP (10) PERCENT c.CustomerName FROM Sales.Customers AS c")]
-    [InlineData("SELECT TOP (10) WITH TIES c.CustomerName FROM Sales.Customers AS c ORDER BY c.CustomerName")]
+    [InlineData("SELECT TOP (10) WITH TIES c.CustomerName FROM Sales.Customers AS c")]
     public void SqlPaginationTheRepresentationCannotCarryRefusesTheArtifact(string sql)
         => AssertRefused(ParseSql(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, sql));
+
+    /// <summary>
+    /// TOP … WITH TIES is the slice that takes the rows tying with its last one (decision 244):
+    /// a T-SQL target writes it as it stood, with a bound count too.
+    /// </summary>
+    [Theory]
+    [InlineData("SELECT TOP (10) WITH TIES c.CustomerName FROM Sales.Customers AS c ORDER BY c.CustomerName", "SELECT TOP (10) WITH TIES c.CustomerName")]
+    [InlineData("SELECT TOP (@n) WITH TIES c.CustomerName FROM Sales.Customers AS c ORDER BY c.CustomerName DESC", "SELECT TOP (@n) WITH TIES c.CustomerName")]
+    public void ASliceWithTiesIsWrittenAsItStood(string sql, string expected)
+    {
+        var builder = ParseSql(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, sql);
+        var written = builder.Build().Single(s => s.ContentType == ConversionContentType.SqlQuery).Content;
+
+        Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.StartsWith(expected, written);
+    }
 
     [Fact]
     public void ANonLiteralTakeRefusesTheArtifact()
@@ -295,20 +311,26 @@ public class PaginationQueryTest
         => AssertRefused(ParseSql(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, sql));
 
     /// <summary>
-    /// Take-then-Skip slices differently from the offset-then-limit normal form, and
-    /// rewriting the arithmetic silently would be a reinterpretation, not a translation.
+    /// Take-then-Skip is the slice the two counts compose into (decision 242): the rows 2 to 4
+    /// of the first five are the three rows after an offset of two. With a count the caller
+    /// binds the composed count would be computed, which the representation does not carry,
+    /// and the chain is refused (<c>LinqSingleRowTerminalTest</c>).
     /// </summary>
     [Fact]
-    public void SkipAfterTakeRefusesTheArtifact()
+    public void SkipAfterTakeIsTheSliceTheTwoCompose()
     {
         const string linq = """
         public void Query()
         {
-            var q = ctx.Customers.Take(5).Skip(2).ToList();
+            var q = ctx.Customers.OrderBy(c => c.CustomerId).Take(5).Skip(2).ToList();
         }
         """;
 
-        AssertRefused(ParseLinq(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, linq, Customers()));
+        var builder = ParseLinq(new DapperSqlQueryBuilder { EntityMaps = [Customers()] }, linq, Customers());
+        var sql = builder.Build().Single(s => s.ContentType == ConversionContentType.SqlQuery).Content;
+
+        Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Contains("OFFSET 2 ROWS FETCH NEXT 3 ROWS ONLY", sql);
     }
 
     /// <summary>

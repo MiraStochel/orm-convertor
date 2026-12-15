@@ -95,6 +95,12 @@
 --   sliced ordering four products (1, 2, 4, 6) have two lines each and two have one, so
 --                   TOP (3) by the count and then by the product keeps 1, 2 and 4, a tie
 --                   the second key decides; dropped, the slice is the first three groups.
+--   slice with ties two lines share the second lowest price, 15.50, so TOP (2) WITH TIES by
+--                   the price holds three lines; with the count one less it holds one;
+--   latest by apply both orders of the walk-in customer are cancelled, so the outer apply
+--                   keeps its row without an order; dropped, the filter adds Carol;
+--   guarded filter  five lines have at least five pieces, and the parameter of the second
+--                   filter is left out, so every product stays.
 --
 -- No column carries a default, so nothing unstated can reach a canonical result, and every
 -- DATETIME2 value states its fraction, so the renderer's three digits are the column's.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="Shop.FindLatestRowPerGroupByApplyMapper">
+  <select id="findLatestRowPerGroupByApply" resultType="map">
+    SELECT c.CustomerId AS CustomerId, latest.CompanyId AS CompanyId, latest.OrderId AS OrderId
+    FROM {{schema}}.ShopCustomers AS c
+    OUTER APPLY (SELECT TOP (1) o.CompanyId AS CompanyId, o.OrderId AS OrderId
+                 FROM {{schema}}.ShopOrders AS o
+                 WHERE o.CustomerId = c.CustomerId AND o.IsCancelled = 0
+                 ORDER BY o.PlacedAt DESC) AS latest
+    WHERE c.CustomerId &lt; 3
+  </select>
+</mapper>

@@ -1,7 +1,7 @@
 # 060 — Stránkování jako nesená dotazová instrukce
 
 Datum: 2026-08-25
-Stav: platí; větu, že `OFFSET` v operandu množinové operace T-SQL nezapíše a je `Failure`, nahrazuje 240
+Stav: platí; větu, že `OFFSET` v operandu množinové operace T-SQL nezapíše a je `Failure`, nahrazuje 240; odmítnutí `Skip` po `Take` a opakovaného výřezu pro počty zapsané číslem nahrazuje 242; odmítnutí `TOP … WITH TIES` nahrazuje 244
 Požadavky: F7–F10, F11, T2, T3, S1, S2
 Podklad: rozhodnutí [004](004-unexpressible-facts-as-warnings.md), [022](022-native-query-syntax-in-builders.md), [023](023-query-builder-template-method.md), [028](028-assembly-name-is-not-ours-to-invent.md) a [053](053-a-query-that-would-return-other-rows-is-not-emitted.md); JSS §5.3–5.4, tabulka 2, pravidla Q1 a Q14
 

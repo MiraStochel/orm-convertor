@@ -340,8 +340,10 @@ public class QueryFaithfulnessTest
     /// at Where, Join, GroupBy, Skip and Take, so everything else fell through to the unknown
     /// step and left with a loss record while the artifact went out returning every row:
     /// OfType() is a filter, Last() is the row of a reversed ordering, GroupJoin() is a join
-    /// and a terminal Count() answers with a number rather than with rows - in its async
-    /// form too. Include(), which changes no rows, must stay a loss - that is what decision
+    /// and a terminal aggregate answers with a number rather than with rows - one over a
+    /// column is the aggregate over the whole result since decision 242
+    /// (Combined/LinqSingleRowTerminalTest), one over anything else is refused here.
+    /// Include(), which changes no rows, must stay a loss - that is what decision
     /// 070 kept the unknown step for. First(), Single() and ElementAt() are no longer here:
     /// they are the slices the chain carries (decision 103, Combined/LinqSingleRowTerminalTest).
     /// </summary>
@@ -352,8 +354,8 @@ public class QueryFaithfulnessTest
     [InlineData("DefaultIfEmpty()")]
     [InlineData("Last()")]
     [InlineData("LastOrDefault()")]
-    [InlineData("Count()")]
-    [InlineData("CountAsync()")]
+    [InlineData("Sum(c => c.CreditLimit * 2)")]
+    [InlineData("Aggregate((a, b) => a)")]
     [InlineData("Any()")]
     [InlineData("GroupJoin(ctx.Customers, c => c.Id, d => d.Id, (c, d) => c)")]
     public void ALinqStepThatDecidesWhatComesBackRefusesTheArtifact(string step)

@@ -60,6 +60,19 @@ public class NHibernateHqlProviderTest
             "select c.CustomerId, count(o) from Customer c left join Purchase o with o.CustomerId = c.CustomerId group by c.CustomerId",
             "count(purchase1_.OrderId)"
         },
+        // A distinct count over a variable counts its distinct keys (decision 243).
+        {
+            "distinct count over the variable of a left join",
+            "select c.CustomerId, count(distinct o) from Customer c left join Purchase o with o.CustomerId = c.CustomerId group by c.CustomerId",
+            "count(distinct purchase1_.OrderId)"
+        },
+
+        // A parameter tested for null beside the comparison it guards (decision 241).
+        {
+            "a parameter tested for null",
+            "select c.CustomerName from Customer c where (:id is null or c.CustomerId = :id)",
+            "where ? is null or customer0_.CustomerId=?"
+        },
         {
             "IN over a subquery in an inner join",
             "select c.CustomerName from Customer c inner join Purchase o with o.CustomerId = c.CustomerId and c.CustomerId in (select o2.CustomerId from Purchase o2 where o2.Rating > 3)",
@@ -347,6 +360,52 @@ public class NHibernateHqlProviderTest
 
         Assert.Equal(handedOver, global::NHibernate.NHibernateUtil.Int32.Get(reader, 0, null!));
         Assert.Equal((long)handedOver, global::NHibernate.NHibernateUtil.Int64.Get(reader, 0, null!));
+    }
+
+    /// <summary>
+    /// size() of a collection is the count of the rows the collection holds (decision 243):
+    /// the provider writes it as a correlated scalar subquery over the table of the elements,
+    /// joined by the key of the collection - what the HQL reader reads it as.
+    /// </summary>
+    [Fact]
+    public void SizeOfACollectionIsTheCorrelatedCountOfItsRows()
+    {
+        const string entities = """
+            using System.Collections.Generic;
+
+            namespace HqlSize;
+
+            public class Owner
+            {
+                public virtual int Id { get; set; }
+                public virtual IList<Item> Items { get; set; }
+            }
+
+            public class Item
+            {
+                public virtual int Id { get; set; }
+                public virtual int OwnerId { get; set; }
+            }
+            """;
+        const string mapping = """
+            <?xml version="1.0" encoding="utf-8" ?>
+            <hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" namespace="HqlSize">
+              <class name="Owner" table="Owners">
+                <id name="Id" type="Int32"><generator class="assigned" /></id>
+                <bag name="Items" inverse="true">
+                  <key column="OwnerId" />
+                  <one-to-many class="Item" />
+                </bag>
+              </class>
+              <class name="Item" table="Items">
+                <id name="Id" type="Int32"><generator class="assigned" /></id>
+                <property name="OwnerId" type="Int32" />
+              </class>
+            </hibernate-mapping>
+            """;
+        var compiled = GeneratedEntityCompiler.CompileOrFail("NHibernateHqlSize", [entities], GeneratedEntityCompiler.NHibernateConsumerReferences);
+
+        Assert.Contains("where (select count(items1_.OwnerId) from Items items1_ where owner0_.Id=items1_.OwnerId)<2", NHibernateQueryAcceptance.Sql(compiled, [mapping], "select o.Id from Owner o where size(o.Items) < 2"));
     }
 
     /// <summary>

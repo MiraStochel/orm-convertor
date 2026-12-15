@@ -42,6 +42,13 @@ public sealed class QueryClauses
     public RowCount? Limit { get; init; }
 
     /// <summary>
+    /// True when the slice takes, beside its <see cref="Limit"/> rows, every row that ties
+    /// with the last of them by the ordering (decision 244). Reaches only a writer whose
+    /// language has the form; the template sends every other target to native SQL.
+    /// </summary>
+    public bool WithTies { get; init; }
+
+    /// <summary>
     /// True when the (sub)query collapses duplicate rows of its final projection
     /// (decision 073). A property of the whole projection, which is why it is one flag here
     /// rather than a mark on each ProjectInstruction; the projection step of each builder

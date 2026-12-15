@@ -1,7 +1,7 @@
 # 119 — Kvantifikované porovnání (`ALL`, `ANY`, `SOME`) je porovnání s kvantifikátorem nad poddotazem: `= ANY` je `IN`, `<> ALL` je `NOT IN`, LINQ ho píše jako `All()`/`Any()` nad projekcí a negaci převrací De Morganem
 
 Datum: 2026-10-10
-Stav: platí
+Stav: platí; odmítnutí `All` nad jiným predikátem nahrazuje 243
 Požadavky: F7–F10, F11, F13, T2, T3, S1, S2
 Podklad: rozhodnutí [002](002-is-null-as-comparison-operator.md), [023](023-query-builder-template-method.md), [024](024-typed-query-operand.md), [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [061](061-subquery-as-a-condition-operand.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [074](074-a-list-of-values-as-the-fourth-operand-shape.md), [083](083-parameter-as-the-fifth-operand-shape.md), [089](089-differential-verification-as-the-fourth-level-over-a-query.md), [102](102-aggregate-distinct-like-escape-and-a-parameter-among-listed-values-are-carried.md), [107](107-an-expression-is-the-sixth-operand-shape-and-stands-wherever-an-operand-stands.md), [113](113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md) a [118](118-nhibernate-writes-a-linq-form-beside-its-hql.md); JSS §5.3 (operandy podmínkového stromu) a pravidla Q11, Q14; ISO/IEC 9075-2 (SQL/Foundation), §8.9 *quantified comparison predicate*; dokumentace EF Core *Null semantics* (verze 10) a zdroj `NHibernate.Linq` 5.7.0 (`AllResultOperatorProcessor`)
 

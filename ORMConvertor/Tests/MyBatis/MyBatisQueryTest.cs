@@ -85,6 +85,10 @@ public class MyBatisQueryTest
         return result.Sources.Single(s => s.ContentType == ConversionContentType.SqlQuery).Content.Replace("\r\n", "\n");
     }
 
+    /// <summary>The generated Dapper method, whose signature declares the parameters.</summary>
+    private static string Method(ConversionResult result)
+        => result.Sources.Single(s => s.ContentType == ConversionContentType.CSharpQuery).Content;
+
     /* ---- the statement's text -------------------------------------------------------- */
 
     [Fact]
@@ -237,19 +241,145 @@ public class MyBatisQueryTest
         Assert.Equal("SELECT c.CustomerName\nFROM Sales.Customers AS c\nWHERE c.CreditLimit > 2000", Sql(result));
     }
 
-    /* ---- step 2: the tags OGNL decides ----------------------------------------------- */
+    /* ---- step 2: the tags a test decides (decision 241) ------------------------------- */
 
     /// <summary>
-    /// The heart of decision 084: one &lt;select&gt; with an &lt;if&gt; is a family of
-    /// statements, and two members of that family differ by a whole WHERE clause - a
-    /// different set of rows, which rule 053 forbids emitting in silence. The refusal names
-    /// the tag, so the user knows what to change.
+    /// One &lt;select&gt; with an &lt;if&gt; is a family of statements (decision 084), and where
+    /// the tag adds a conjunct under a test of a parameter the family is one statement after
+    /// all (decision 241): the conjunct "the test does not hold, or the condition does"
+    /// returns the rows of every member. The parameter the test asks for null is declared
+    /// nullable, since the caller may leave it out.
+    /// </summary>
+    [Fact]
+    public void AnIfOverAConjunctIsOneConditionOverItsParameter()
+    {
+        var result = Convert(
+            ORMEnum.Dapper,
+            Interface("    List<Customer> findAll(@Param(\"limit\") BigDecimal limit);"),
+            Mapper("""
+              <select id="findAll" resultType="Customer">
+                SELECT c.CustomerName
+                FROM Sales.Customers AS c
+                WHERE 1 = 1 <if test="limit != null">AND c.CreditLimit &gt; #{limit}</if>
+              </select>
+            """));
+
+        Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Equal(
+            "SELECT c.CustomerName\nFROM Sales.Customers AS c\nWHERE 1 = 1 AND (@limit IS NULL OR c.CreditLimit > @limit)",
+            Sql(result));
+        Assert.Contains("decimal? limit", Method(result));
+    }
+
+    /// <summary>
+    /// The first condition of a &lt;where&gt; is the one place a branch begins without AND, and
+    /// a test of a text against the empty text is read where the signature says the
+    /// parameter is a text: with a character after the value, because SQL pads a text of
+    /// spaces to the empty one and OGNL does not.
+    /// </summary>
+    [Fact]
+    public void AWhereOfIfsIsTheConjunctionOfTheirConditions()
+    {
+        var result = Convert(
+            ORMEnum.Dapper,
+            Interface("    List<Customer> findAll(@Param(\"name\") String name, @Param(\"limit\") BigDecimal limit);"),
+            Mapper("""
+              <select id="findAll" resultType="Customer">
+                SELECT c.CustomerName
+                FROM Sales.Customers AS c
+                <where>
+                  <if test="name != null and name != ''">c.CustomerName = #{name}</if>
+                  <if test="limit != null">AND c.CreditLimit &gt; #{limit}</if>
+                </where>
+              </select>
+            """));
+
+        Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Equal(
+            "SELECT c.CustomerName\nFROM Sales.Customers AS c\n"
+            + "WHERE (@name IS NULL OR (@name IS NOT NULL AND @name + 'x' = 'x') OR c.CustomerName = @name) AND (@limit IS NULL OR c.CreditLimit > @limit)",
+            Sql(result));
+    }
+
+    /// <summary>
+    /// &lt;choose&gt; takes the first branch whose test holds: each branch stands under its own
+    /// test and under the failing of every test before it, and &lt;otherwise&gt; under the
+    /// failing of all.
+    /// </summary>
+    [Fact]
+    public void AChooseIsTheDisjunctionOfItsBranchesEachUnderTheTestsBeforeIt()
+    {
+        var result = Convert(
+            ORMEnum.Dapper,
+            Interface("    List<Customer> findAll(@Param(\"limit\") BigDecimal limit, @Param(\"name\") String name);"),
+            Mapper("""
+              <select id="findAll" resultType="Customer">
+                SELECT c.CustomerName
+                FROM Sales.Customers AS c
+                <where>
+                  <choose>
+                    <when test="limit != null">c.CreditLimit &gt; #{limit}</when>
+                    <when test="name != null">c.CustomerName = #{name}</when>
+                    <otherwise>c.CreditLimit &gt; 0</otherwise>
+                  </choose>
+                </where>
+              </select>
+            """));
+
+        Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Equal(
+            "SELECT c.CustomerName\nFROM Sales.Customers AS c\n"
+            + "WHERE (@limit IS NOT NULL AND c.CreditLimit > @limit) OR (@limit IS NULL AND @name IS NOT NULL AND c.CustomerName = @name) OR (@limit IS NULL AND @name IS NULL AND c.CreditLimit > 0)",
+            Sql(result));
+    }
+
+    /// <summary>
+    /// &lt;bind&gt; branches nothing: the name it binds stands in the text as a placeholder and
+    /// is the parameter it is there, and the computation of its value passes to the caller
+    /// with a loss record, as a local computed before a LINQ query does.
+    /// </summary>
+    [Fact]
+    public void ABindIsAParameterWhoseValueTheCallerComputes()
+    {
+        var result = Convert(
+            ORMEnum.Dapper,
+            Interface("    List<Customer> findAll(@Param(\"text\") String text);"),
+            Mapper("""
+              <select id="findAll" resultType="Customer">
+                <bind name="pattern" value="'%' + text + '%'"/>
+                SELECT c.CustomerName
+                FROM Sales.Customers AS c
+                WHERE c.CustomerName LIKE #{pattern}
+              </select>
+            """));
+
+        Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Equal("SELECT c.CustomerName\nFROM Sales.Customers AS c\nWHERE c.CustomerName LIKE @pattern", Sql(result));
+        Assert.Contains("string pattern", Method(result));
+        var loss = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Loss && r.Reason.Contains("<bind>") == false && r.Reason.Contains("'pattern'"));
+        Assert.Contains("its caller computes the value", loss.Reason);
+    }
+
+    /// <summary>
+    /// What stays a family (decision 241): a branch that is no conjunct - it begins with OR,
+    /// it carries a clause, it has an OR of its own outside parentheses -, and a test that is
+    /// no condition over a bound value - of the list a &lt;foreach&gt; binds, of a text against
+    /// a text, of a flag or a number nothing types, a call, an ordering. Each is refused
+    /// naming the tag and what in it stands in the way.
     /// </summary>
     [Theory]
-    [InlineData("<if test=\"x != null\">AND c.CreditLimit &gt; 2000</if>", "if")]
-    [InlineData("<choose><when test=\"x\">AND c.CreditLimit &gt; 1</when></choose>", "choose")]
-    [InlineData("<bind name=\"p\" value=\"'%'\"/>", "bind")]
-    public void ATagOgnlDecidesRefusesTheStatementByName(string tag, string name)
+    [InlineData("<if test=\"x != null\">OR c.CreditLimit &gt; 2000</if>", "begins with OR")]
+    [InlineData("<if test=\"x != null\">ORDER BY c.CustomerName</if>", "does not begin with AND")]
+    [InlineData("<if test=\"x != null\">AND c.CreditLimit &gt; 1 OR c.CreditLimit &lt; 0</if>", "OR outside parentheses")]
+    [InlineData("<if test=\"x == 'a'\">AND c.CreditLimit &gt; 1</if>", "by equals and the database by its collation")]
+    [InlineData("<if test=\"x\">AND c.CreditLimit &gt; 1</if>", "nothing in the source states that the parameter is a boolean")]
+    [InlineData("<if test=\"x == 1\">AND c.CreditLimit &gt; 1</if>", "nothing in the source states that the parameter is a whole number")]
+    [InlineData("<if test=\"x != ''\">AND c.CreditLimit &gt; 1</if>", "nothing in the source states that the parameter is a text")]
+    [InlineData("<if test=\"x.size() &gt; 0\">AND c.CreditLimit &gt; 1</if>", "a call or a path into an object")]
+    [InlineData("<if test=\"x &gt; 0\">AND c.CreditLimit &gt; 1</if>", "only a test for equality is read")]
+    [InlineData("<if test=\"ids != null\">AND c.CustomerId IN <foreach collection=\"ids\" item=\"id\" open=\"(\" separator=\",\" close=\")\">#{id}</foreach></if>", "the list a <foreach> binds")]
+    [InlineData("<choose><when test=\"x != null\">AND c.CreditLimit &gt; 1</when><otherwise>c.CreditLimit &gt; 0</otherwise></choose>", "does not begin with AND")]
+    public void ABranchThatIsNoConjunctOverAParameterRefusesTheStatementByName(string tag, string reason)
     {
         var result = Convert(ORMEnum.Dapper, null, Mapper($"""
           <select id="findAll" resultType="Customer">
@@ -259,8 +389,8 @@ public class MyBatisQueryTest
           </select>
         """));
 
-        var refusal = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Failure && r.Reason.Contains($"<{name}>"));
-        Assert.Contains("family of statements", refusal.Reason);
+        var refusal = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Contains(reason, refusal.Reason);
         Assert.DoesNotContain(result.Sources, s => s.ContentType.IsQuery());
     }
 

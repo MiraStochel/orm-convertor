@@ -69,6 +69,7 @@ internal sealed class QueryVariables
     private readonly Dictionary<ISymbol, Variable> described = new(SymbolEqualityComparer.Default);
     private readonly Dictionary<ISymbol, ExpressionSyntax?> followable = new(SymbolEqualityComparer.Default);
     private readonly HashSet<ISymbol> following = new(SymbolEqualityComparer.Default);
+    private readonly Dictionary<ISymbol, Composition?> compositions = new(SymbolEqualityComparer.Default);
     private SemanticModel? model;
 
     /// <param name="root">The unit, after the rewrite of its query expressions (decision 103).</param>
@@ -349,16 +350,157 @@ internal sealed class QueryVariables
     /// value are no part of the query and are left behind.
     /// </summary>
     public bool TryFollow(IdentifierNameSyntax head, out ExpressionSyntax? held)
+        => TryFollow(head, out held, out _);
+
+    /// <summary>
+    /// The chain the variable at the head of a chain holds where it is read, with the condition
+    /// over which that value was written (decision 241): a variable assigned once holds its one
+    /// value, without a condition; a variable the code composes a query in holds, at each read,
+    /// the write before it - the continuation that assigned it last, under the condition of the
+    /// <c>if</c> it stands in, and at the head of that continuation the write before, down to
+    /// the value the variable was declared with.
+    /// </summary>
+    public bool TryFollow(IdentifierNameSyntax head, out ExpressionSyntax? held, out ExpressionSyntax? guard)
     {
-        held = null;
+        held = guard = null;
 
         if (!assigned.Contains(head.Identifier.Text) || SymbolOf(head) is not { } symbol)
         {
             return false;
         }
 
+        if (FollowableValue(symbol) is null)
+        {
+            return false;
+        }
+
+        if (CompositionOf(symbol) is { } composition)
+        {
+            (held, guard) = composition.Writes.Last(write => write.Value.Span.End <= head.SpanStart);
+            return true;
+        }
+
         held = FollowableValue(symbol);
         return held is not null;
+    }
+
+    /// <summary>
+    /// The query a local is composed into, where the text fixes it for every run but for
+    /// conditions over values (decision 241): the local is declared with a query not yet run,
+    /// in a block, and every later write is a statement of that block, in order, that assigns
+    /// the local a continuation of itself - <c>q = q.Where(…)</c> -, either as it stands or as
+    /// the one statement of an <c>if</c> without an <c>else</c>; a continuation under an
+    /// <c>if</c> only filters, since a filter is the one step whose absence a condition can
+    /// stand for. Every other read comes after the last write and continues the local. The
+    /// provider then gets one of a family of trees that differ only in which filters they
+    /// carry, and each filter is the condition "its <c>if</c> does not hold, or the predicate
+    /// does". Null for a local written in any other way.
+    /// </summary>
+    private Composition? CompositionOf(ISymbol symbol)
+    {
+        if (compositions.TryGetValue(symbol, out var known))
+        {
+            return known;
+        }
+
+        compositions[symbol] = null;
+        var variable = Describe(symbol);
+
+        if (symbol is not ILocalSymbol
+            || variable.Writes.Count < 2
+            || variable.Writes.Any(write => write is null)
+            || symbol.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax()
+                is not VariableDeclaratorSyntax
+                {
+                    Initializer.Value: { } declared,
+                    Parent: VariableDeclarationSyntax { Parent: LocalDeclarationStatementSyntax { Parent: BlockSyntax block } declaration },
+                }
+            || variable.Writes[0] != declared
+            || IsExecuted(Stripped(declared)))
+        {
+            return null;
+        }
+
+        var writes = new List<(ExpressionSyntax Value, ExpressionSyntax? Guard)> { (Stripped(declared), null) };
+        var heads = new HashSet<IdentifierNameSyntax>();
+        var end = declaration.Span.End;
+
+        foreach (var written in variable.Writes.Skip(1))
+        {
+            if (written!.Parent is not AssignmentExpressionSyntax { Parent: ExpressionStatementSyntax statement })
+            {
+                return null;
+            }
+
+            SyntaxNode placed = statement;
+            ExpressionSyntax? guard = null;
+
+            if (placed.Parent is BlockSyntax { Statements.Count: 1, Parent: IfStatementSyntax } braces)
+            {
+                placed = braces;
+            }
+
+            if (placed.Parent is IfStatementSyntax { Else: null } conditional && conditional.Statement == placed)
+            {
+                guard = conditional.Condition;
+                placed = conditional;
+            }
+
+            if (placed.Parent != block || placed.SpanStart < end)
+            {
+                return null;
+            }
+
+            end = placed.Span.End;
+
+            var value = Stripped(written);
+            if (IsExecuted(value))
+            {
+                return null;
+            }
+
+            var current = value;
+            while (current is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member } call)
+            {
+                if (guard is not null && (member.Name.Identifier.Text != "Where" || call.ArgumentList.Arguments.Count != 1))
+                {
+                    return null;
+                }
+
+                current = Stripped(member.Expression);
+            }
+
+            if (current == value
+                || current is not IdentifierNameSyntax head
+                || !SymbolEqualityComparer.Default.Equals(SymbolOf(head), symbol))
+            {
+                return null;
+            }
+
+            heads.Add(head);
+            writes.Add((value, guard));
+        }
+
+        if (variable.Reads.Any(read => !heads.Contains(read) && (read.SpanStart < end || !block.Span.Contains(read.Span) || !IsContinuation(read))))
+        {
+            return null;
+        }
+
+        // Whether the value the local was declared with is a query is asked last and guarded
+        // as a single value is: deciding it decomposes the value.
+        if (!following.Add(symbol))
+        {
+            return null;
+        }
+
+        try
+        {
+            return compositions[symbol] = isQuery(writes[0].Value) ? new Composition(writes) : null;
+        }
+        finally
+        {
+            following.Remove(symbol);
+        }
     }
 
     /// <summary>
@@ -592,7 +734,9 @@ internal sealed class QueryVariables
 
         if (variable.Writes.Count != 1 || variable.Writes[0] is not { } written)
         {
-            return followable[symbol] = null;
+            // A local the code composes a query in holds the value it was declared with
+            // under the continuations (decision 241).
+            return followable[symbol] = CompositionOf(symbol)?.Writes[0].Value;
         }
 
         var value = Stripped(written);
@@ -708,4 +852,7 @@ internal sealed class QueryVariables
         => Model.GetDeclaredSymbol(declarator) is { } symbol and (ILocalSymbol or IFieldSymbol) ? symbol : null;
 
     private sealed record Variable(IReadOnlyList<ExpressionSyntax?> Writes, IReadOnlyList<IdentifierNameSyntax> Reads);
+
+    /// <summary>The writes of a local a query is composed in, in their order, each with the condition of the <c>if</c> it stands under, or none.</summary>
+    private sealed record Composition(IReadOnlyList<(ExpressionSyntax Value, ExpressionSyntax? Guard)> Writes);
 }

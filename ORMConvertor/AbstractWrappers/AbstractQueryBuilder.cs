@@ -513,14 +513,15 @@ public abstract partial class AbstractQueryBuilder
     /// reduce to this form is theirs to refuse. Each count is a number the source stated or
     /// a parameter the caller binds (decision 085).
     /// </summary>
-    public void Paginate(RowCount? offset, RowCount? limit)
+    /// <param name="withTies">Whether the slice takes the rows that tie with its last one too (decision 244).</param>
+    public void Paginate(RowCount? offset, RowCount? limit, bool withTies = false)
     {
         if (offset is null && limit is null)
         {
             return;
         }
 
-        instructions.Add(new PaginationInstruction(offset, limit));
+        instructions.Add(new PaginationInstruction(offset, limit, withTies));
     }
 
     /// <summary>
@@ -1198,6 +1199,28 @@ public abstract partial class AbstractQueryBuilder
             return null;
         }
 
+        // A slice with ties (decision 244) takes every row that ties with its last one by the
+        // ordering, so it stands on an ordering and on a limit alone - SQL Server writes it
+        // only as TOP … WITH TIES. A language without the form writes the query in native SQL.
+        if (paginations is [{ WithTies: true } tied])
+        {
+            if (tied.Limit is null || tied.Offset is not null || !body.OfType<OrderByInstruction>().Any())
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    "A slice that takes the rows tying with its last one stands on a limit without an offset and on an ordering, which says what ties; no artifact was generated.",
+                    QueryFeature.Pagination);
+                return null;
+            }
+
+            if (!writesNativeSql && !Descriptor.SlicesWithTies)
+            {
+                ReportUnspoken(
+                    $"The query takes with its slice the rows that tie with the last one (WITH TIES), which the query language of {Descriptor.Framework} cannot express",
+                    QueryFeature.Pagination);
+            }
+        }
+
         // The select list and the columns it names, held once for every target: a whole row
         // beside columns, a column whose row nobody knows, an alias that is no identifier.
         if (GateSelectList(body, body.OfType<ProjectInstruction>().ToList()) is not { } gated)
@@ -1239,7 +1262,7 @@ public abstract partial class AbstractQueryBuilder
         {
             Report(
                 ConversionRecordKind.Failure,
-                "An aggregate over the distinct values of the whole row (COUNT(DISTINCT *)) has no form in any target; no artifact was generated.",
+                "An aggregate over the distinct values of the whole row (COUNT(DISTINCT *)) has no form in any target - a distinct count of an entity is carried as the distinct count of its key where the key has one column; no artifact was generated.",
                 QueryFeature.Aggregation);
             return null;
         }
@@ -1308,6 +1331,7 @@ public abstract partial class AbstractQueryBuilder
             OrderBys = orderBys,
             Offset = paginations.FirstOrDefault()?.Offset,
             Limit = paginations.FirstOrDefault()?.Limit,
+            WithTies = paginations.FirstOrDefault()?.WithTies == true,
             Distinct = distinct,
         };
     }
@@ -1506,7 +1530,7 @@ public abstract partial class AbstractQueryBuilder
                 {
                     Report(
                         ConversionRecordKind.Failure,
-                        "An aggregate over the distinct values of the whole row (COUNT(DISTINCT *)) has no form in any target; no artifact was generated.",
+                        "An aggregate over the distinct values of the whole row (COUNT(DISTINCT *)) has no form in any target - a distinct count of an entity is carried as the distinct count of its key where the key has one column; no artifact was generated.",
                         QueryFeature.Aggregation);
                     return false;
                 }
@@ -2765,6 +2789,7 @@ public abstract partial class AbstractQueryBuilder
             OrderBys = [],
             Offset = clauses.Offset,
             Limit = clauses.Limit,
+            WithTies = clauses.WithTies,
             Distinct = clauses.Distinct,
         };
     }
@@ -3006,6 +3031,11 @@ public abstract partial class AbstractQueryBuilder
         {
             if (Resolve(grouped[key], out var parameter))
             {
+                if (grouped[key].Any(o => o.TestedForNull))
+                {
+                    parameter = parameter!.Nullable();
+                }
+
                 parameters.Add(parameter!);
                 datetimeComparisons[key] = DatetimeComparisonOf(parameter!, grouped[key]);
                 if (grouped[key].All(o => o.AgainstStatedDatetime2))
@@ -3324,6 +3354,14 @@ public abstract partial class AbstractQueryBuilder
 
         if (operand.IsParameter)
         {
+            // A parameter under a test for NULL is a value the caller may leave out
+            // (decision 241): the test types nothing, and it says the declaration is nullable.
+            if (op is ComparisonOperator.IsNull or ComparisonOperator.IsNotNull)
+            {
+                found.Add(new ParameterOccurrence(operand.Parameter!, null, TestedForNull: true));
+                return;
+            }
+
             found.Add(new ParameterOccurrence(operand.Parameter!, ScalarOfOther(other, op, aliases), Against: LegacyMomentOf(other, aliases), AgainstStatedDatetime2: StatesDatetime2(other, aliases)));
             return;
         }
@@ -5168,7 +5206,8 @@ public abstract partial class AbstractQueryBuilder
         ScalarType? Derived,
         bool IsRowCount = false,
         LegacyMomentType? Against = null,
-        bool AgainstStatedDatetime2 = false);
+        bool AgainstStatedDatetime2 = false,
+        bool TestedForNull = false);
 
     /// <summary>
     /// The parameters as C# declarations, each appended after the fixed first argument of
@@ -5176,7 +5215,8 @@ public abstract partial class AbstractQueryBuilder
     /// sequence it binds, which is what Dapper expands, what SetParameterList takes and what
     /// EF Core translates back into IN. The scalar goes in non-nullable: a comparison never
     /// tests NULL - that is its own operator (decision 002) - so a nullable property still
-    /// yields a plain parameter.
+    /// yields a plain parameter. A parameter the query itself tests for NULL is the one the
+    /// caller may leave out, and is declared nullable (decision 241).
     /// </summary>
     protected string CSharpParameters()
         => string.Concat(Parameters.Select(p =>
@@ -5185,7 +5225,7 @@ public abstract partial class AbstractQueryBuilder
     private static string CSharpParameterType(QueryParameter parameter)
     {
         var scalar = CSharpTypeConvertor.ToString(LangType.Scalar(parameter.Type!.Value));
-        return parameter.IsCollection ? $"IEnumerable<{scalar}>" : scalar;
+        return parameter.IsCollection ? $"IEnumerable<{scalar}>" : parameter.MayBeNull ? $"{scalar}?" : scalar;
     }
 
     /// <summary>

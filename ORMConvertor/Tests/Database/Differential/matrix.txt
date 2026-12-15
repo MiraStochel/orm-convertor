@@ -690,3 +690,35 @@ fields = CustomerId, Name, Notes
 shape = entity
 orderingKey = none
 mutations = filter, operator
+
+# The two cheapest lines with the line that ties with the second (decision 244): three rows.
+# With the count one less the slice ends before the tie and holds one row.
+[SliceWithTies]
+category = SliceWithTies
+fields = LineNumber, UnitPrice
+shape = projection
+orderingKey = UnitPrice
+decimalScale = 4
+mutations = rowCount
+
+# The latest order of each of the first three customers that is not cancelled (decision
+# 244); the walk-in customer has none and keeps its row. Dropped, the filter adds Carol.
+[LatestRowPerGroupByApply]
+category = LatestRowPerGroupByApply
+fields = CustomerId, CompanyId, OrderId
+shape = projection
+orderingKey = none
+mutations = filter
+
+# The lines of at least five pieces, of whatever product: the first parameter is bound and
+# the second is left out, so one filter applies and the other does not (decision 241). The
+# word null leaves a parameter out. Dropped, the filter returns every line; flipped, it
+# returns the lines under five pieces.
+[FilterUnderATestOfAParameter]
+category = FilterUnderATestOfAParameter
+fields = CompanyId, OrderId, LineNumber, ProductId, Description, Quantity, UnitPrice
+shape = entity
+orderingKey = none
+decimalScale = 4
+arguments = minQuantity:int=5, productId:int=null
+mutations = filter

@@ -1,7 +1,7 @@
 # 156 — Predikát LINQ nese trojhodnotovou logiku SQL v obou směrech: zapisovač píše, kde podmínka platí, a negaci tlačí k porovnáním; čtečka čte, co z predikátu udělá jeho provider
 
 Datum: 2026-10-19
-Stav: platí
+Stav: platí; odmítnutí kvantifikátoru s `==` a `!=` nad hodnotou, která smí být `NULL`, nahrazuje 243
 Požadavky: F7, F10, F13, T2, T3, S1
 Podklad: rozhodnutí [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [040](040-boundary-of-the-handed-over-artifact.md) (nastavení kontextu je věc konzumenta), [061](061-subquery-as-a-condition-operand.md), [074](074-a-list-of-values-as-the-fourth-operand-shape.md), [107](107-an-expression-is-the-sixth-operand-shape-and-stands-wherever-an-operand-stands.md) (co smí být `NULL`: pravidlo stráže konkatenace), [118](118-nhibernate-writes-a-linq-form-beside-its-hql.md), [119](119-quantified-comparison-as-a-comparison-with-a-quantifier.md), [149](149-fiben-as-a-third-reference-domain-run-on-demand-against-a-judge-of-our-own.md); běh katalogu FIBEN z 2026-10-18 (q150, q155); měření 2026-10-19 proti zafixovaným verzím: EF Core 10.0.10 přes `ToQueryString()` (`EFCore/EFCoreNullSemanticsProviderTest`) a provider LINQ NHibernate 5.7.0 jeho vlastním plánem dotazu (`NHibernate/NHibernateLinqProviderTest`)
 

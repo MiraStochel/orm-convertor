@@ -189,12 +189,29 @@ public class LinqSingleRowTerminalTest
         return record;
     }
 
+    /// <summary>A terminal after Take() slices a slice, which is one slice by arithmetic (decision 242): the first row of the first five is the first row.</summary>
     [Fact]
-    public void ATerminalAfterTakeWouldSliceASlice()
-    {
-        var record = AssertRefused(Statement("ctx.Customers.Take(5).First()"), QueryFeature.Pagination);
+    public void ATerminalAfterTakeIsTheSmallerSlice()
+        => AssertSliceOf(
+            Statement("ctx.Customers.OrderBy(c => c.Name).Take(5).First()"),
+            "ctx.Customers.OrderBy(c => c.Name).Take(1)");
 
-        Assert.StartsWith("First() after Take() would slice a slice", record.Reason);
+    /// <summary>A slice of a slice whose count the caller binds has a computed count, which the representation does not carry.</summary>
+    [Fact]
+    public void ASliceOfASliceWithABoundCountIsRefused()
+    {
+        var record = AssertRefused(Statement("ctx.Customers.OrderBy(c => c.Name).Take(pageSize).Skip(1)"), QueryFeature.Pagination);
+
+        Assert.StartsWith("Skip() slices a slice, and with a count the caller binds", record.Reason);
+    }
+
+    /// <summary>A Skip() of every row the Take() before it holds leaves a query without rows, which is refused rather than written.</summary>
+    [Fact]
+    public void ASkipOfTheWholeSliceIsRefused()
+    {
+        var record = AssertRefused(Statement("ctx.Customers.OrderBy(c => c.Name).Take(2).Skip(2)"), QueryFeature.Pagination);
+
+        Assert.StartsWith("Skip() after Take(2) skips every row the slice holds", record.Reason);
     }
 
     /// <summary>The predicate does not commute with the slice before it, and the terminal is refused once, not once per step it expands to.</summary>
@@ -222,13 +239,32 @@ public class LinqSingleRowTerminalTest
         Assert.StartsWith("Last() selects the last row of the ordering", record.Reason);
     }
 
-    /// <summary>The async form of a refused terminal is the same terminal, not an unknown step left out with a loss.</summary>
+    /// <summary>The async form of an aggregate a chain ends in is the same aggregate (decision 242), not an unknown step left out with a loss.</summary>
     [Fact]
-    public void AnAsyncAggregateTerminalIsRefusedNotLost()
+    public void AnAsyncAggregateTerminalIsTheAggregateOverTheWholeResult()
     {
-        var record = AssertRefused(AsyncStatement("ctx.Customers.CountAsync()"), QueryFeature.Aggregation);
+        var builder = Parse(new DapperSqlQueryBuilder(), AsyncStatement("ctx.Customers.CountAsync()"));
 
-        Assert.StartsWith("CountAsync()", record.Reason);
+        AssertSql("SELECT COUNT(*) AS Count\nFROM Sales.Customers AS c", Sql(builder));
+        AssertNoRefusalOrLoss(builder);
+    }
+
+    /// <summary>An aggregate over a value that is no column stays a step that decides the result, refused by name.</summary>
+    [Fact]
+    public void AnAggregateOverAnExpressionIsRefusedNotLost()
+    {
+        var record = AssertRefused(Statement("ctx.Customers.Sum(c => c.CustomerId * 2)"), QueryFeature.Aggregation);
+
+        Assert.StartsWith("Sum()", record.Reason);
+    }
+
+    /// <summary>A count of the rows of a slice over whole rows is refused by name: the scope has no named column to stand the count over.</summary>
+    [Fact]
+    public void ACountAfterASliceOfWholeRowsIsRefused()
+    {
+        var record = AssertRefused(Statement("ctx.Customers.OrderBy(c => c.Name).Take(5).Count()"), QueryFeature.Pagination);
+
+        Assert.StartsWith("Count() after Skip() or Take() over whole rows", record.Reason);
     }
 
     /// <summary>

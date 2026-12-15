@@ -211,7 +211,7 @@ public abstract class AbstractSqlQueryBuilder : AbstractQueryBuilder
 
         if (clauses.Offset is null)
         {
-            artifact.Pagination.Append($"TOP ({Placeholder(clauses.Limit!)})");
+            artifact.Pagination.Append($"TOP ({Placeholder(clauses.Limit!)}){(clauses.WithTies ? " WITH TIES" : string.Empty)}");
             return;
         }
 

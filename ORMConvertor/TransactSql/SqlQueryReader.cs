@@ -324,6 +324,9 @@ public class SqlQueryReader(
     /// nested right side - A UNION (B INTERSECT C) - closes its own operations at deeper
     /// marks and cannot complete the outer one early.
     /// </summary>
+    /// <summary>The SELECT whose clauses are being read, for a clause that has to look at another of them (<see cref="ReadApply"/>).</summary>
+    private QuerySpecification? reading;
+
     private void ReadQueryExpression(QueryExpression expression)
     {
         switch (expression)
@@ -351,6 +354,8 @@ public class SqlQueryReader(
                 // alias; a subquery read on the way has its own and gives this one back.
                 var enclosingList = selectList;
                 selectList = new SelectList();
+                var enclosingReading = reading;
+                reading = query;
 
                 queryBuilder.Push();
                 ReadFrom(query);
@@ -363,6 +368,7 @@ public class SqlQueryReader(
                 queryBuilder.Pop();
 
                 selectList = enclosingList;
+                reading = enclosingReading;
                 break;
 
             case BinaryQueryExpression binary:
@@ -519,9 +525,10 @@ public class SqlQueryReader(
     /// <summary>
     /// TOP and OFFSET/FETCH become the pagination of the (sub)query (decision 060). Two
     /// shapes carry a meaning the representation holds: a non-negative integer literal, and
-    /// a variable, which is the value the caller binds (decision 085). Everything else -
-    /// PERCENT, WITH TIES, an expression - refuses the artifact, because a query emitted
-    /// without its pagination returns a different set of rows.
+    /// a variable, which is the value the caller binds (decision 085). WITH TIES is the
+    /// slice that takes the rows tying with its last one (decision 244). Everything else -
+    /// PERCENT, an expression - refuses the artifact, because a query emitted without its
+    /// pagination returns a different set of rows.
     /// </summary>
     private void ReadPagination(QuerySpecification query)
     {
@@ -536,17 +543,20 @@ public class SqlQueryReader(
 
         RowCount? offset = null;
         RowCount? limit = null;
+        var withTies = false;
 
         if (query.TopRowFilter is { } top)
         {
-            if (top.Percent || top.WithTies)
+            if (top.Percent)
             {
                 Report(
                     ConversionRecordKind.Failure,
-                    $"TOP {(top.Percent ? "PERCENT" : "WITH TIES")} has no counterpart in the query representation, and dropping it would change which rows the query returns; no artifact was generated.",
+                    "TOP PERCENT has no counterpart in the query representation, and dropping it would change which rows the query returns; no artifact was generated.",
                     QueryFeature.Pagination);
                 return;
             }
+
+            withTies = top.WithTies;
 
             if (ReadRowCount(top.Expression) is not { } topCount)
             {
@@ -579,7 +589,7 @@ public class SqlQueryReader(
             }
         }
 
-        queryBuilder.Paginate(offset, limit);
+        queryBuilder.Paginate(offset, limit, withTies);
     }
 
     /// <summary>
@@ -668,8 +678,8 @@ public class SqlQueryReader(
         // A join tree leans left, so walking down the reference reaches the base table and
         // unwinding it emits the joins in the order they were written. CROSS JOIN is a join
         // without a condition (decision 196); CROSS APPLY and OUTER APPLY are lateral and
-        // multiply the rows by a set computed per row, which the representation does not
-        // carry, so a query without them would return different rows (decision 070).
+        // multiply the rows by a set computed per row, read as the join they are where the
+        // set is correlated by equalities, and refused otherwise (decision 244).
         while (true)
         {
             if (current is QualifiedJoin qualified)
@@ -679,15 +689,6 @@ public class SqlQueryReader(
             }
             else if (current is UnqualifiedJoin unqualified)
             {
-                if (unqualified.UnqualifiedJoinType != UnqualifiedJoinType.CrossJoin)
-                {
-                    Report(
-                        ConversionRecordKind.Failure,
-                        $"{(unqualified.UnqualifiedJoinType == UnqualifiedJoinType.CrossApply ? "CROSS APPLY" : "OUTER APPLY")} is a lateral join the query representation does not carry, and a query emitted without it would return different rows; no artifact was generated.",
-                        QueryFeature.Join);
-                    return false;
-                }
-
                 joins.Add(unqualified);
                 current = unqualified.FirstTableReference;
             }
@@ -747,13 +748,268 @@ public class SqlQueryReader(
             {
                 ReadJoin(qualified);
             }
-            else
+            else if (((UnqualifiedJoin)join).UnqualifiedJoinType == UnqualifiedJoinType.CrossJoin)
             {
                 ReadCrossJoin((UnqualifiedJoin)join);
+            }
+            else
+            {
+                ReadApply((UnqualifiedJoin)join);
             }
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// CROSS APPLY and OUTER APPLY onto a SELECT correlated with the rows before it by
+    /// equalities (decision 244). The applied SELECT is computed once per row, and what it
+    /// yields for a row is what a join yields over the same SELECT with the correlation
+    /// taken out of it: the rows of the SELECT whose correlated columns equal the row's
+    /// values. So it is read as that join - inner for CROSS APPLY, left for OUTER APPLY -
+    /// onto a derived table that projects the correlated columns beside its own, with the
+    /// equalities as its ON condition. A <c>TOP (n) … ORDER BY</c> in the applied SELECT is
+    /// the first n rows per value of the correlated columns: ROW_NUMBER() over that
+    /// partition and that ordering, projected as <c>RowNumber</c> and held to n in the ON
+    /// condition - the form "the latest row of each group" has in every language without a
+    /// lateral join.
+    ///
+    /// The rewrite is exact where the correlation is a conjunction of equalities between a
+    /// column of the applied SELECT and a column of the rows before it, nothing else in the
+    /// SELECT names those rows, and the SELECT neither groups nor collapses. Anything else is
+    /// refused by name; so is a star, in the applied SELECT or over its alias, which would
+    /// return the columns the rewrite adds.
+    /// </summary>
+    private void ReadApply(UnqualifiedJoin join)
+    {
+        var outer = join.UnqualifiedJoinType == UnqualifiedJoinType.OuterApply;
+        var spelled = outer ? "OUTER APPLY" : "CROSS APPLY";
+
+        void RefuseApply(string why)
+            => Report(
+                ConversionRecordKind.Failure,
+                $"{spelled} is a lateral join, which the query representation carries only as a join onto rows correlated by equalities, and this one {why}; a query emitted without it would return different rows; no artifact was generated.",
+                QueryFeature.Join);
+
+        if (join.SecondTableReference is not QueryDerivedTable { Alias.Value: { } alias, QueryExpression: QuerySpecification applied } derived
+            || derived.Columns.Count > 0)
+        {
+            RefuseApply("applies something other than one SELECT under an alias");
+            return;
+        }
+
+        if (applied.GroupByClause is not null
+            || applied.HavingClause is not null
+            || applied.UniqueRowFilter == UniqueRowFilter.Distinct
+            || applied.OffsetClause is not null
+            || applied.FromClause is null)
+        {
+            RefuseApply("applies a SELECT that groups, collapses or offsets its rows");
+            return;
+        }
+
+        string? limit = null;
+        if (applied.TopRowFilter is { } top)
+        {
+            if (top.Percent || top.WithTies || Unparenthesize(top.Expression) is not (IntegerLiteral or VariableReference) || applied.OrderByClause is null)
+            {
+                RefuseApply("takes a TOP that is not a count of rows over an ordering");
+                return;
+            }
+
+            limit = Print(Unparenthesize(top.Expression)!);
+        }
+        else if (applied.OrderByClause is not null)
+        {
+            RefuseApply("orders its rows without taking the first of them");
+            return;
+        }
+
+        // The rows the applied SELECT reads itself, by the names it gives them.
+        var own = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var tables = new Stack<TableReference>(applied.FromClause.TableReferences);
+        while (tables.Count > 0)
+        {
+            switch (tables.Pop())
+            {
+                case NamedTableReference named:
+                    own.Add(named.Alias?.Value ?? named.SchemaObject.BaseIdentifier.Value);
+                    break;
+                case QualifiedJoin qualified:
+                    tables.Push(qualified.FirstTableReference);
+                    tables.Push(qualified.SecondTableReference);
+                    break;
+                case UnqualifiedJoin { UnqualifiedJoinType: UnqualifiedJoinType.CrossJoin } crossed:
+                    tables.Push(crossed.FirstTableReference);
+                    tables.Push(crossed.SecondTableReference);
+                    break;
+                default:
+                    RefuseApply("applies a SELECT over something other than tables");
+                    return;
+            }
+        }
+
+        bool IsOwn(ScalarExpression expression)
+            => expression is ColumnReferenceExpression { MultiPartIdentifier.Identifiers: [var qualifier, _] } && own.Contains(qualifier.Value);
+
+        bool IsOfTheRow(ScalarExpression expression)
+            => expression is ColumnReferenceExpression { MultiPartIdentifier.Identifiers: [var qualifier, _] } && !own.Contains(qualifier.Value);
+
+        var conjuncts = new List<BooleanExpression>();
+        void Flatten(BooleanExpression? condition)
+        {
+            switch (condition)
+            {
+                case null:
+                    return;
+                case BooleanParenthesisExpression parenthesized:
+                    Flatten(parenthesized.Expression);
+                    return;
+                case BooleanBinaryExpression { BinaryExpressionType: BooleanBinaryExpressionType.And } both:
+                    Flatten(both.FirstExpression);
+                    Flatten(both.SecondExpression);
+                    return;
+                default:
+                    conjuncts.Add(condition);
+                    return;
+            }
+        }
+
+        Flatten(applied.WhereClause?.SearchCondition);
+
+        var correlations = new List<(ColumnReferenceExpression Own, ScalarExpression OfTheRow)>();
+        var rest = new List<TSqlFragment>();
+        foreach (var conjunct in conjuncts)
+        {
+            if (conjunct is BooleanComparisonExpression { ComparisonType: BooleanComparisonType.Equals } equality)
+            {
+                if (IsOwn(equality.FirstExpression) && IsOfTheRow(equality.SecondExpression))
+                {
+                    correlations.Add(((ColumnReferenceExpression)equality.FirstExpression, equality.SecondExpression));
+                    continue;
+                }
+
+                if (IsOwn(equality.SecondExpression) && IsOfTheRow(equality.FirstExpression))
+                {
+                    correlations.Add(((ColumnReferenceExpression)equality.SecondExpression, equality.FirstExpression));
+                    continue;
+                }
+            }
+
+            rest.Add(conjunct);
+        }
+
+        if (correlations.Count == 0)
+        {
+            RefuseApply("is not correlated with the rows before it by an equality of two columns");
+            return;
+        }
+
+        // Nothing else in the applied SELECT may name a row from outside it: every column is
+        // qualified by a name the SELECT gives its own rows.
+        var columns = new ColumnReferences();
+        foreach (var fragment in rest.Concat(applied.SelectElements).Concat(applied.OrderByClause?.OrderByElements ?? []).Concat(applied.FromClause.TableReferences))
+        {
+            fragment.Accept(columns);
+        }
+
+        if (columns.Found.Any(column => !IsOwn(column)) || columns.Nested)
+        {
+            RefuseApply("names a row from outside it elsewhere than in an equality of its WHERE clause, leaves a column unqualified, or nests a query");
+            return;
+        }
+
+        var projected = new List<(string Name, string? Column)>();
+        foreach (var element in applied.SelectElements)
+        {
+            if (element is not SelectScalarExpression scalar
+                || (scalar.ColumnName?.Value ?? (scalar.Expression as ColumnReferenceExpression)?.MultiPartIdentifier.Identifiers[^1].Value) is not { } name)
+            {
+                RefuseApply("projects a star or a value without a name");
+                return;
+            }
+
+            projected.Add((name, scalar.Expression is ColumnReferenceExpression direct ? Print(direct) : null));
+        }
+
+        if (reading?.SelectElements.OfType<SelectStarExpression>().Any(star => star.Qualifier is null || star.Qualifier.Identifiers[^1].Value.Equals(alias, StringComparison.OrdinalIgnoreCase)) == true)
+        {
+            RefuseApply($"stands under a star that takes every column of '{alias}'");
+            return;
+        }
+
+        var added = new List<string>();
+        var on = new List<string>();
+        foreach (var (column, ofTheRow) in correlations)
+        {
+            var written = Print(column);
+            var name = projected.FirstOrDefault(p => string.Equals(p.Column, written, StringComparison.OrdinalIgnoreCase)).Name;
+            if (name is null)
+            {
+                name = column.MultiPartIdentifier.Identifiers[^1].Value;
+                if (projected.Any(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                {
+                    RefuseApply($"is correlated by the column '{written}', whose name the applied SELECT gives another value");
+                    return;
+                }
+
+                projected.Add((name, written));
+                added.Add(written);
+            }
+
+            on.Add($"[{alias}].[{name}] = {Print(ofTheRow)}");
+        }
+
+        const string rank = "RowNumber";
+        var select = string.Join(", ", applied.SelectElements.Select(Print).Concat(added));
+        if (limit is not null)
+        {
+            if (projected.Any(p => p.Name.Equals(rank, StringComparison.OrdinalIgnoreCase)))
+            {
+                RefuseApply($"projects a column named '{rank}', the name the rank of its rows takes");
+                return;
+            }
+
+            var partition = string.Join(", ", correlations.Select(c => Print(c.Own)).Distinct(StringComparer.OrdinalIgnoreCase));
+            var ordering = string.Join(", ", applied.OrderByClause!.OrderByElements.Select(Print));
+            select += $", ROW_NUMBER() OVER (PARTITION BY {partition} ORDER BY {ordering}) AS {rank}";
+            on.Add($"[{alias}].[{rank}] <= {limit}");
+        }
+
+        var filter = rest.Count == 0 ? string.Empty : $" WHERE {string.Join(" AND ", rest.Select(conjunct => $"({Print(conjunct)})"))}";
+        var source = string.Join(", ", applied.FromClause.TableReferences.Select(Print));
+        var rewritten = $"SELECT 1 FROM r {(outer ? "LEFT" : "INNER")} JOIN (SELECT {select} FROM {source}{filter}) AS [{alias}] ON {string.Join(" AND ", on)}";
+
+        var fragmentRead = new TSql160Parser(initialQuotedIdentifiers: true).Parse(new StringReader(rewritten), out var errors);
+        if (errors.Count > 0
+            || fragmentRead is not TSqlScript { Batches: [{ Statements: [SelectStatement { QueryExpression: QuerySpecification { FromClause.TableReferences: [QualifiedJoin joined] } }] }] })
+        {
+            RefuseApply("could not be written as a join");
+            return;
+        }
+
+        Report(
+            ConversionRecordKind.Convention,
+            limit is null
+                ? $"{spelled} onto '{alias}' is read as {(outer ? "a left" : "an inner")} join onto the applied SELECT, which projects its correlated column{(correlations.Count == 1 ? string.Empty : "s")} for the join condition; the rows are the same."
+                : $"{spelled} onto the first {limit} row(s) of '{alias}' is read as {(outer ? "a left" : "an inner")} join onto the applied SELECT with its rows numbered per value of the correlated column{(correlations.Count == 1 ? string.Empty : "s")}; the number is projected as '{rank}' and held to {limit} in the join condition; the rows are the same.",
+            QueryFeature.Join);
+
+        ReadJoin(joined);
+    }
+
+    /// <summary>The column references of a fragment, and whether it nests a query.</summary>
+    private sealed class ColumnReferences : TSqlFragmentVisitor
+    {
+        public List<ColumnReferenceExpression> Found { get; } = [];
+
+        public bool Nested { get; private set; }
+
+        public override void Visit(ColumnReferenceExpression node) => Found.Add(node);
+
+        public override void Visit(ScalarSubquery node) => Nested = true;
+
+        public override void Visit(QueryDerivedTable node) => Nested = true;
     }
 
     /// <summary>CROSS JOIN onto a table or a derived table: a join without a condition (decision 196).</summary>

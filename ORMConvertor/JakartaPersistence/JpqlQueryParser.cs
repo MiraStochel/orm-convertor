@@ -3678,19 +3678,27 @@ public abstract class JpqlQueryParser(
     /// so a row a left join brought without c counts 0, not 1. COUNT(*) where the variable's
     /// row cannot be absent - the root outside a right or a full join -, which counts the same
     /// rows; the first column of the key otherwise, which a present row never holds NULL in. A
-    /// variable whose key is not known is refused by name. A distinct count and any other
-    /// aggregate over a bare variable keep the whole-row operand, which the gate refuses
-    /// (decisions 073 and 102).
+    /// variable whose key is not known is refused by name. count(distinct c) counts the
+    /// distinct rows of c, which are its distinct keys: over a key of one column it is the
+    /// distinct count of that column, as the providers write it (decision 243). Over a key of
+    /// more columns, and any other aggregate over a bare variable, the whole-row operand
+    /// stays, which the gate refuses (decisions 073 and 102).
     /// </summary>
     private QueryOperand AggregateOfVariable(string? variable, string function, bool distinct)
     {
         var whole = QueryOperand.Column(null, "*", function, distinct);
         if (function != "COUNT"
             || variable is null
-            || distinct
-            || (!rootMayBeAbsent && string.Equals(variable, sourceAlias, StringComparison.OrdinalIgnoreCase)))
+            || (!distinct && !rootMayBeAbsent && string.Equals(variable, sourceAlias, StringComparison.OrdinalIgnoreCase)))
         {
             return whole;
+        }
+
+        if (distinct)
+        {
+            return aliases.TryGetValue(variable, out var counted) && counted?.PrimaryKey?.Parts is [{ PropertyMap: var only }]
+                ? QueryOperand.Column(variable, only.ColumnName ?? only.Property.Name, function, distinct)
+                : whole;
         }
 
         var key = aliases.TryGetValue(variable, out var map) ? map?.PrimaryKey?.Parts : null;
@@ -3900,6 +3908,8 @@ public abstract class JpqlQueryParser(
                 return ParseListAggregate();
             case "timestampadd" or "timestampdiff" when ReadsHqlFunctions:
                 return ParseDateFunction(name == "timestampadd" ? QueryFunction.DateAdd : QueryFunction.DateDiff);
+            case "size":
+                return ParseSize();
         }
 
         Advance();
@@ -3988,6 +3998,58 @@ public abstract class JpqlQueryParser(
         }
 
         return Call(function.Value, arguments, name);
+    }
+
+    /// <summary>
+    /// <c>size(c.orders)</c>, the number of elements of a collection of the row (Jakarta
+    /// Persistence 3.2, §4.6.17.2.2): the count of the rows the relation reaches, read as the
+    /// correlated scalar subquery the implementations write for it (decision 243) -
+    /// <c>(select count(*) from Order orders where orders.customer = c)</c>, the condition
+    /// derived from the relation as a join along the path is (decision 101). The rows of the
+    /// subquery take the name of the collection, the one name the source gave them. What a
+    /// join along the path is refused for refuses the count too.
+    /// </summary>
+    private QueryOperand? ParseSize()
+    {
+        Advance();
+        ConsumeSymbol("(");
+        var parts = ParseDottedName("expected the collection whose size is taken");
+        ConsumeSymbol(")");
+
+        var path = string.Join('.', parts);
+        if (parts.Count < 2 || !aliases.ContainsKey(parts[0]))
+        {
+            unread ??= ($"size({path}), which names no collection of a row the query ranges over", QueryFeature.Subquery);
+            return null;
+        }
+
+        var counted = parts[^1];
+        if (aliases.ContainsKey(counted))
+        {
+            unread ??= ($"size({path}), whose collection has the name of an alias the query declares, so the rows it counts have no name of their own", QueryFeature.Subquery);
+            return null;
+        }
+
+        var association = ResolveAssociation(parts, out var failure);
+        if (association is null)
+        {
+            unread ??= ($"size({path}), whose rows could not be derived from the mapping: {failure}", QueryFeature.Subquery);
+            return null;
+        }
+
+        if (association.Relation.Cardinality is not (Cardinality.OneToMany or Cardinality.ManyToMany))
+        {
+            unread ??= ($"size({path}), which names a reference, not a collection", QueryFeature.Subquery);
+            return null;
+        }
+
+        queryBuilder.Push();
+        queryBuilder.Push();
+        queryBuilder.From(TableFor(association.Target, association.Relation.TargetEntity), counted);
+        queryBuilder.Where(AssociationCondition(association.Relation, association.Pairs, association.PathAlias, counted, null));
+        queryBuilder.Project(counted, "*", null, "COUNT", false);
+        queryBuilder.Pop();
+        return QueryOperand.Nested(queryBuilder.PopOperand());
     }
 
     /// <summary>

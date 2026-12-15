@@ -1,7 +1,7 @@
 # 102 — Agregační `DISTINCT`, únikový znak `LIKE` a parametr uvnitř výčtu hodnot se nesou v mezireprezentaci
 
 Datum: 2026-09-29
-Stav: platí
+Stav: platí; odmítnutí `count(distinct c)` a `Distinct().Count()` pro entitu se známým klíčem nahrazuje 243
 Požadavky: F7–F10, F11, T2, T3, S1, S2
 Podklad: rozhodnutí [004](004-unexpressible-facts-as-warnings.md), [023](023-query-builder-template-method.md), [024](024-typed-query-operand.md), [051](051-like-pattern-translated-not-carried-over.md), [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [065](065-row-set-as-the-boundary-of-rule-053.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [073](073-distinct-as-a-flag-of-the-query-scope.md), [074](074-a-list-of-values-as-the-fourth-operand-shape.md), [083](083-parameter-as-the-fifth-operand-shape.md) a [084](084-mybatis-wrapper-over-the-shared-sql-reading.md); JSS §5.3–5.4, pravidla Q14 a Q15; otevřená položka „Tři konstrukce, které všech šest cílů vyjádří a mezireprezentace nenese"
 

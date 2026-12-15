@@ -274,7 +274,7 @@ public class QueryShapeMatrixTest
                     foreachElement.ReplaceWith(new XText($"(@{foreachElement.Attribute("collection")?.Value})"));
                 }
 
-                bodies.Add(Regex.Replace(select.Value, @"#\{(\w+)\}", "@$1"));
+                bodies.Add(Regex.Replace(select.Value, @"#\{(\w+)(,jdbcType=\w+)?\}", "@$1"));
             }
         }
 

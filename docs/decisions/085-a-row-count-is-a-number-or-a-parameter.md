@@ -1,7 +1,7 @@
 # 085 — Počet řádků je číslo, nebo parametr
 
 Datum: 2026-09-20
-Stav: platí
+Stav: platí; odmítnutí `WITH TIES` nahrazuje 244
 Požadavky: F7–F10, F11, T2, T3, S1, S2
 Podklad: rozhodnutí [010](010-diagnostics-as-returned-data.md), [014](014-language-type-model.md), [023](023-query-builder-template-method.md), [024](024-typed-query-operand.md), [028](028-assembly-name-is-not-ours-to-invent.md), [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [060](060-pagination-as-a-query-instruction.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [074](074-a-list-of-values-as-the-fourth-operand-shape.md), [082](082-t-sql-read-and-written-by-a-shared-project.md), [083](083-parameter-as-the-fifth-operand-shape.md) a [084](084-mybatis-wrapper-over-the-shared-sql-reading.md); JSS §5.3–5.4, tabulka 2, pravidla Q1 a Q14; otevřená položka „Parametr ve stránkovací instrukci"
 

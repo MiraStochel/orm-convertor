@@ -151,10 +151,10 @@ public static class CustomerSampleMyBatis
     /// <summary>
     /// The XML mapper, which is mapping and query in one document: a &lt;resultMap&gt; with
     /// the pairs of column and property, a reusable &lt;sql&gt; fragment, and two statements.
-    /// The &lt;where&gt; and the &lt;include&gt; are the static markup the tool expands,
-    /// whereas an &lt;if&gt; in their place would refuse the statement - one &lt;select&gt;
-    /// would then be a family of statements and no single member of it stands for the rest
-    /// (decision 084).
+    /// The &lt;where&gt; and the &lt;include&gt; are the static markup the tool expands. An
+    /// &lt;if&gt; in their place would make one &lt;select&gt; a family of statements
+    /// (decision 084), which the tool reads as one statement only where the branch adds a
+    /// conjunct under a test of parameters (decision 241).
     /// </summary>
     public const string XmlMapper = """
         <?xml version="1.0" encoding="UTF-8"?>

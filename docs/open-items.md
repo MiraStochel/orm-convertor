@@ -7,8 +7,7 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
 | [Meze, které katalog podmnožiny neuvádí](#meze-které-katalog-podmnožiny-neuvádí) | Nalezené problémy | práce | F11 |
-| [Důvody katalogu, které neobstály](#důvody-katalogu-podmnožiny-které-měření-vyvrátilo) | Nalezené problémy | práce, rozhodnutí | F11 |
-| [Odmítané konstrukce s existujícím překladem](#odmítané-konstrukce-jejichž-překlad-existuje) | Nalezené problémy | rozhodnutí | F7, F8, F10 |
+| [Důvody katalogu, které neobstály](#důvody-katalogu-podmnožiny-které-měření-vyvrátilo) | Nalezené problémy | práce | F11 |
 | [Schéma výpisu bez cizích klíčů](#schéma-výpisu-vstupů-nenese-cizí-klíče-katalogů-fiben-a-ldbc) | Nalezené problémy | práce | T4, T6 |
 | [Srovnání s jazykovým modelem](#srovnání-s-jazykovým-modelem-nemá-varianty-s-nástroji) | Experimenty | práce, rozhodnutí | T4, T5, T6 |
 | [SEDE jako čtvrtá doména](#sede-jako-čtvrtá-referenční-doména) | Experimenty | práce | T1, T2, T3, T4, T5, F4, F6 |
@@ -49,36 +48,18 @@ Chování nástroje je u těchto konstrukcí v pořádku nebo ho vede jiná polo
 | Konstrukce | Co nástroj dělá | Kam patří |
 |---|---|---|
 | T-SQL `PIVOT` | `Failure` | 2.3 |
-| HQL a JPQL `size()` | `Failure` (funkce mimo slovník), jmenovitě neuvedeno | 2.8 |
 | výřez bez řazení | `Convention`, doplní `ORDER BY (SELECT NULL)` | 2.7 |
 
 #### Důvody katalogu podmnožiny, které měření vyvrátilo
-*Práce a rozhodnutí. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2B.md). Požadavek F11.*
+*Práce. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), *Rozpory s dokumentací*; [`COMPARISON-mapping-T2B.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2B.md). Požadavek F11.*
 
-Řádky `subset.md`, jejichž sloupec *proč* neobstál proti překladu, který běh potvrdil ve shodě se zdrojem. Oprava věty je práce; kde věta nesla odmítnutí, rozhoduje se s položkou [Odmítané konstrukce](#odmítané-konstrukce-jejichž-překlad-existuje).
+Řádky `subset.md`, jejichž sloupec *proč* neobstál proti překladu, který běh potvrdil ve shodě se zdrojem.
 
 | Řádek | Tvrzení | Co ukázal běh |
 |---|---|---|
-| 2.5, agregát nad různými celými řádky (`count(distinct c)`, `Distinct().Count()`) | „SQL ten tvar nemá“ | `COUNT(DISTINCT klíč)`, `COUNT(*)` nad `DISTINCT` mezivýsledkem |
 | 2.9, cíl EF Core: agregát přes celý výsledek | LINQ ho vysloví jen vykonávacím voláním | `GroupBy(o => 1)…DefaultIfEmpty()` jako `IQueryable` s jedním řádkem i bez shody |
 | 2.8, `DATEDIFF` s týdnem | „mohly by změnit hodnotu“ | pro cíle s T-SQL (EF Core `DateDiffWeek`, Dapper, MyBatis) se hodnota nemění; platí pro NHibernate a EclipseLink |
-| 2.3, dynamický příkaz MyBatisu | `<bind>` jako rodina příkazů | `<bind>` nevětví, příkaz je jeden |
-
 | 2.2, sloupec pevné šířky, o kterém nástroj neví | chybí katalog a zdroj typ nevysloví | katalog i `sql-type` typ uvádějí a hodnota se přesto ořeže |
-
-#### Odmítané konstrukce, jejichž překlad existuje
-*Rozhodnutí. Podklad: [`COMPARISON-queries-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-queries-T2A.md), *Mez IR*; [`COMPARISON-mapping-T2A.md`](../.claude-work/llm-traps/task2/COMPARISON-mapping-T2A.md), rozpory 1–4; vstupy [`F2a-mybatis-efcore`](../.claude-work/llm-traps/final/F2a-mybatis-efcore/README.md), [`F2b-efcore-dapper`](../.claude-work/llm-traps/final/F2b-efcore-dapper/README.md), [`F2c-hibernate-nhibernate`](../.claude-work/llm-traps/final/F2c-hibernate-nhibernate/README.md) s ručně psaným překladem ve shodě. Dynamický příkaz rozh. [084](./decisions/084-mybatis-wrapper-over-the-shared-sql-reading.md), proměnná dotazu rozh. [109](./decisions/109-a-code-unit-carries-every-query-it-hands-over.md), vyňatá oblast mapování rozh. [030](./decisions/030-scope-of-version-1-0.md) a [177](./decisions/177-a-property-of-an-excluded-construct-leaves-the-model-and-ef-core-does-not-map-a-navigation-without-a-principal-key.md). Požadavky F7, F8, F10.*
-
-Konstrukce, které nástroj odmítá poctivě záznamem `Failure`, ale u nichž běh doložil překlad do toho, co model už nese, nebo protějšek jedna ku jedné v cíli. Nejsou vadou; je třeba rozhodnout, které z nich podmnožina přijme, a u ostatních změnit v `subset.md` „nelze“ na mez reprezentace.
-
-| Skupina | Konstrukce | Doložený překlad |
-|---|---|---|
-| dynamické SQL MyBatisu | `<if>`, `<where>`, `<choose>` s testy jen nad parametry; `<bind>`; `<if>` nad `<foreach>` | jeden statický text `(@p IS NULL OR …)`, výpočet parametru v metodě |
-| skládání dotazu v LINQ | proměnná dotazu přiřazená podmíněně jen podle parametrů | týž jeden text |
-| výřezy | `Take().Skip()`, `Take().Sum()` | složení konstantních výřezů, agregát nad mezivýsledkem |
-| kvantifikátory a počty | `All` nad hodnotou, která smí být NULL; `Distinct().Count()`; `count(distinct c)`; `size()` | `NOT EXISTS` s `IS NULL`; počet nad `DISTINCT` mezivýsledkem; počet různých klíčů; korelovaný počet přes vztah |
-| T-SQL | `OUTER APPLY (SELECT TOP (1) … ORDER BY …)`; `TOP WITH TIES` nad jedním klíčem bez NULL; `GROUP BY ROLLUP` | pořadová funkce, mezivýsledek a levý join; korelovaný počet; sjednocení seskupení (nad prázdnou tabulkou neověřeno) |
-| mapování | komponenta (`<component>`, `@Embedded`, `[Owned]`); dědičnost v jedné tabulce; `@ElementCollection`; `@SecondaryTable` | rozpuštění do sloupců vlastníka nebo protějšek cíle; diskriminátor; kolekce hodnot; `<join optional>` (reference neměřená) |
 
 #### Schéma výpisu vstupů nenese cizí klíče katalogů FIBEN a LDBC
 *Práce. Šablona `schema` a `schema.sql` výpisu rozh. [207](./decisions/207-the-prompt-states-the-schema-the-schema-variant-carries-the-ddl-the-judge-compiles-with-the-promised-project-and-sets-the-assembly-name.md). Požadavky T4, T6.*

@@ -1,0 +1,4 @@
+select ol.LineNumber as LineNumber, ol.UnitPrice as UnitPrice
+from ShopOrderLine ol
+order by ol.UnitPrice asc
+fetch first 2 rows with ties

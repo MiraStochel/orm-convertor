@@ -50,9 +50,14 @@ public record DifferentialQuery(
         /**
          * The value as the generated method's parameter type wants it. A collection is
          * written as its elements separated by semicolons, because the argument list itself
-         * is separated by commas.
+         * is separated by commas. The word null is no value: the caller leaves the parameter
+         * out, which a query that tests it for NULL allows (decision 241).
          */
         public Object materialize() {
+            if (value.equals("null")) {
+                return null;
+            }
+
             return switch (typeName) {
                 case "decimal" -> new BigDecimal(value);
                 case "int" -> Integer.valueOf(value);

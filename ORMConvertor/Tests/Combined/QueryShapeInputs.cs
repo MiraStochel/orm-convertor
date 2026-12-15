@@ -440,6 +440,15 @@ public static class QueryShapeInputs
             jpa: ["ol.Quantity >= :minQuantity", ".setParameter(\"minQuantity\", minQuantity)"],
             myBatis: ["ol.Quantity &gt;= #{minQuantity}", "@Param(\"minQuantity\")"]),
 
+        // A filter under a test of its parameter (decision 241): the disjunction in every
+        // language, and the parameter declared nullable.
+        ["FilterUnderATestOfAParameter"] = Hallmarks(
+            sql: ["(@minQuantity IS NULL OR ol.Quantity >= @minQuantity) AND (@productId IS NULL OR ol.ProductId = @productId)", "int? minQuantity, int? productId"],
+            linq: ["(minQuantity == null || ol.Quantity >= minQuantity) && (productId == null || ol.ProductId == productId)", "int? minQuantity, int? productId"],
+            hql: ["(:minQuantity is null or ol.Quantity >= :minQuantity) and (:productId is null or ol.ProductId = :productId)", "int? minQuantity, int? productId"],
+            jpa: ["(:minQuantity is null or ol.Quantity >= :minQuantity) and (:productId is null or ol.ProductId = :productId)", "Integer minQuantity, Integer productId"],
+            myBatis: ["(#{minQuantity,jdbcType=INTEGER} IS NULL OR ol.Quantity &gt;= #{minQuantity,jdbcType=INTEGER}) AND (#{productId,jdbcType=INTEGER} IS NULL OR ol.ProductId = #{productId,jdbcType=INTEGER})", "@Param(\"minQuantity\") Integer minQuantity"]),
+
         ["CollectionParameter"] = Hallmarks(
             sql: ["ol.ProductId IN @ids"],
             // The member's value where the column is nullable (`ol.ProductId.Value`).
@@ -701,6 +710,16 @@ public static class QueryShapeInputs
         ["BestRowPerGroup"] = Hallmarks(
             sql: ["WITH Ranked AS (", "ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber", "WHERE r.RowNumber = 1"],
             jpa: ["with Ranked as (", "row_number() over (partition by ol.ProductId order by ol.Quantity desc, ol.LineNumber asc) as RowNumber", "where r.RowNumber = 1"]),
+
+        // The slice with ties (decision 244): T-SQL alone writes it, as it stood.
+        ["SliceWithTies"] = Hallmarks(
+            sql: ["SELECT TOP (2) WITH TIES ol.LineNumber AS LineNumber", "ORDER BY ol.UnitPrice ASC"]),
+
+        // OUTER APPLY onto the first row per customer (decision 244): the left join onto the
+        // applied rows numbered per customer, in the two languages that have a window.
+        ["LatestRowPerGroupByApply"] = Hallmarks(
+            sql: ["WITH latest AS (", "ROW_NUMBER() OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt DESC) AS RowNumber", "WHERE o.IsCancelled = 0", "LEFT JOIN latest latest ON latest.CustomerId = c.CustomerId AND latest.RowNumber <= 1", "WHERE c.CustomerId < 3"],
+            jpa: ["with latest as (", "row_number() over (partition by o.CustomerId order by o.PlacedAt desc) as RowNumber", "left join latest latest on (latest.CustomerId = c.CustomerId and latest.RowNumber <= 1)", "where c.CustomerId < 3"]),
 
         // The aggregate over a window (decision 161), in the same two languages.
         ["WindowAggregate"] = Hallmarks(

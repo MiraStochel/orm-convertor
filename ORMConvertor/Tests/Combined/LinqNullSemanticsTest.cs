@@ -108,7 +108,76 @@ public class LinqNullSemanticsTest(TestSchemaFixture fixture)
         { "negated Contains over a subquery with a NULL", "ctx.Set<ShopDepartment>().Where(d => !ctx.Set<ShopDepartment>().Select(e => e.ParentDepartmentId).Contains(d.DepartmentId)).Select(d => new { d.DepartmentId })", ["4", "6", "9"] },
         { "Sum over a correlated subquery without rows", "ctx.Set<ShopProduct>().Where(p => p.ProductId >= ctx.Set<ShopProductLink>().Where(l => l.FromProductId == p.ProductId).Sum(l => l.LinkId)).Select(p => new { p.ProductId })", ["1", "2", "5", "6"] },
         { "Sum over a group without a value", "ctx.Set<ShopDepartment>().GroupBy(d => d.DepartmentId).Select(g => new { DepartmentId = g.Key, Parents = g.Sum(d => d.ParentDepartmentId) })", ["1|0", "2|1", "3|2", "4|3", "5|1", "6|5", "7|0", "8|7", "9|8"] },
+
+        // Any and All over what no quantifier of SQL says (decision 243): EXISTS and NOT EXISTS
+        // over the predicate as the provider compares it, a NULL equal to a NULL.
+        { "Any with an equality over a projected value that may be NULL", "ctx.Set<ShopDepartment>().Where(d => ctx.Set<ShopDepartment>().Select(e => e.ParentDepartmentId).Any(v => v == d.ParentDepartmentId)).Select(d => new { d.DepartmentId })", ["1", "2", "3", "4", "5", "6", "7", "8", "9"] },
+        { "All with an inequality over a value that may be NULL", "ctx.Set<ShopDepartment>().Where(d => ctx.Set<ShopDepartment>().Where(e => e.DepartmentId < 4).All(e => e.ParentDepartmentId != d.ParentDepartmentId)).Select(d => new { d.DepartmentId })", ["4", "6", "8", "9"] },
+        { "All with an equality over a value that may be NULL", "ctx.Set<ShopCustomer>().Where(c => ctx.Set<ShopCustomer>().Where(o => o.CustomerId == c.CustomerId).All(o => o.Notes != \"Prefers email\")).Select(c => new { c.CustomerId })", ["0", "1", "3"] },
+        { "All over a predicate of two comparisons", "ctx.Set<ShopDepartment>().Where(d => ctx.Set<ShopDepartment>().Where(e => e.ParentDepartmentId == d.DepartmentId).All(e => e.DepartmentId > 4 && e.Name != d.Name)).Select(d => new { d.DepartmentId })", ["4", "5", "6", "7", "8", "9"] },
+        { "All over a projected value", "ctx.Set<ShopDepartment>().Where(d => ctx.Set<ShopDepartment>().Select(e => e.ParentDepartmentId).All(v => v != d.DepartmentId)).Select(d => new { d.DepartmentId })", ["4", "6", "9"] },
+
+        // A slice of a slice is one slice by arithmetic (decision 242).
+        { "Skip after Take", "ctx.Set<ShopProduct>().OrderBy(p => p.UnitPrice).ThenBy(p => p.ProductId).Take(4).Skip(1).Select(p => new { p.ProductId })", ["1", "2", "5"] },
+        { "Take after Take after Skip", "ctx.Set<ShopProduct>().OrderBy(p => p.ProductId).Skip(1).Take(4).Take(2).Select(p => new { p.ProductId })", ["2", "3"] },
     };
+
+    /// <summary>
+    /// The aggregate a chain ends in (decision 242): the value EF Core computes for the chain
+    /// against the one row the translated SQL returns. A count of rows counts a NULL among
+    /// them, a count of distinct rows of an entity counts its distinct keys, an aggregate
+    /// after a slice ranges over the slice, and a Sum over no rows is 0 (decision 155).
+    /// </summary>
+    public static TheoryData<string, string, string> Closed => new()
+    {
+        { "Count", "ctx.Set<ShopDepartment>().Count()", "9" },
+        { "Count of a predicate", "ctx.Set<ShopDepartment>().Count(d => d.ParentDepartmentId > 2)", "4" },
+        { "LongCount after a filter", "ctx.Set<ShopDepartment>().Where(d => d.ParentDepartmentId != 1).LongCount()", "7" },
+        { "Count of a projected column that may be NULL", "ctx.Set<ShopDepartment>().Select(d => d.ParentDepartmentId).Count()", "9" },
+        { "Count of the distinct values of a column that may be NULL", "ctx.Set<ShopDepartment>().Select(d => d.ParentDepartmentId).Distinct().Count()", "7" },
+        { "Count of the distinct values of a column that holds no NULL", "ctx.Set<ShopProductLink>().Select(l => l.FromProductId).Distinct().Count()", "5" },
+        { "Count of the distinct rows of an entity over a join", "(from p in ctx.Set<ShopProduct>() join l in ctx.Set<ShopProductLink>() on p.ProductId equals l.FromProductId select p).Distinct().Count()", "5" },
+        { "Count of the distinct rows of an entity", "ctx.Set<ShopProduct>().Where(p => p.ProductId > 2).Distinct().Count()", "4" },
+        { "Sum", "ctx.Set<ShopProduct>().Sum(p => p.UnitPrice)", "1728.5000" },
+        { "Sum over no rows", "ctx.Set<ShopProduct>().Where(p => p.ProductId > 100).Sum(p => p.UnitPrice)", "0.0000" },
+        { "Sum after a slice", "ctx.Set<ShopProduct>().OrderBy(p => p.UnitPrice).ThenBy(p => p.ProductId).Take(3).Sum(p => p.UnitPrice)", "108.0000" },
+        { "Max after a filter", "ctx.Set<ShopProduct>().Where(p => p.ProductId < 6).Max(p => p.UnitPrice)", "250.0000" },
+        { "Min", "ctx.Set<ShopProduct>().Min(p => p.UnitPrice)", "12.5000" },
+        { "Average of a whole number", "ctx.Set<ShopProductLink>().Average(l => l.ToProductId)", "3.3333333333333335" },
+    };
+
+    [Theory]
+    [MemberData(nameof(Closed))]
+    public void AnAggregateAChainOfAnEFCoreSourceEndsInReadsAsTheSqlThatComputesItsValue(string shape, string chain, string value)
+    {
+        fixture.SkipIfUnavailable();
+
+        var entities = QueryShapeInputs.MappingUnits(ORMEnum.EFCore).Single().Content;
+        var assembly = "LinqNullSemantics_Closed_" + string.Concat(shape.Where(char.IsLetterOrDigit));
+
+        // The value EF Core itself computes, as the one row of a list in memory.
+        var own = Run(Compile($"public static IQueryable Query(DbContext ctx) {{ return new[] {{ new {{ Value = {chain} }} }}.AsQueryable(); }}", [entities], assembly));
+        Assert.Equal([value], own);
+
+        var unit = $$"""
+            {{entities}}
+
+            public class Queries(DbContext ctx)
+            {
+                public object Query() => {{chain}};
+            }
+            """;
+
+        var result = ConversionHandler.Convert(ORMEnum.EFCore, ORMEnum.Dapper, [new() { Content = unit, ContentType = ConversionContentType.CSharp, Name = "Queries.cs" }]);
+
+        Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+        var sql = Assert.Single(result.Sources, s => s.ContentType == ConversionContentType.SqlQuery).Content;
+        Assert.Equal(own.Select(Number), Direct(sql).Select(Number));
+    }
+
+    /// <summary>A number as its value, so that 1638.5 of the provider and 1638.5000 of the server are one.</summary>
+    private static string Number(string rendered)
+        => decimal.TryParse(rendered, NumberStyles.Number, CultureInfo.InvariantCulture, out var number) ? number.ToString("G29", CultureInfo.InvariantCulture) : rendered;
 
     [Theory]
     [MemberData(nameof(Read))]
@@ -175,7 +244,6 @@ public class LinqNullSemanticsTest(TestSchemaFixture fixture)
 
     /// <summary>What the representation does not carry exactly is refused by name, not read as IN (decision 070).</summary>
     [Theory]
-    [InlineData("ctx.Set<ShopDepartment>().Where(d => ctx.Set<ShopDepartment>().Select(e => e.ParentDepartmentId).Any(v => v == d.ParentDepartmentId))")]
     [InlineData("ctx.Set<ShopDepartment>().Where(d => !ctx.Set<ShopDepartment>().Select(e => e.ParentDepartmentId).All(v => d.ParentDepartmentId > v))")]
     public void WhatTheRepresentationDoesNotCarryIsRefused(string chain)
     {

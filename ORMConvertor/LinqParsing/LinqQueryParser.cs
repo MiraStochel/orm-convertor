@@ -1474,7 +1474,33 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return;
         }
 
-        EmitChain(queryRoot!, steps);
+        if (PlanClosingAggregate(steps, queryRoot is null ? null : MapFor(queryRoot.Name)) is { } closing)
+        {
+            // The aggregate a chain ends in is the aggregate over the whole result of the
+            // chain (decision 242): the query of one row SQL writes without a grouping.
+            var castInto = closing.Function == "AVG" ? TakeAverageCast() : null;
+            EmitChain(
+                queryRoot!,
+                steps,
+                () =>
+                {
+                    var value = AggregateOver(closing, castInto);
+
+                    // A Sum of the provider is 0 over no rows, which the expression says
+                    // (decision 155). The chain gives the one value no name, and a target
+                    // that fills a row by the names of its columns needs one: it takes the
+                    // name of the column aggregated, else of the call - names the source wrote.
+                    queryBuilder.Project(
+                        closing.Function == "SUM" && ProviderCoalescesSum ? CoalescedToZero(value) : value,
+                        closing.Attribute == "*" ? closing.Terminal : closing.Attribute);
+                },
+                closing.ElementParameter);
+        }
+        else
+        {
+            EmitChain(queryRoot!, steps);
+        }
+
         ReportWorkAroundTheQuery(query.Chain);
 
         foreach (var nested in genericRoots.Distinct().OrderBy(node => node.SpanStart))
@@ -1904,7 +1930,8 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     /// in for (decision 103): a Take(1) that was First(), a Where that was the predicate of
     /// FirstOrDefault(predicate), so that a record about the step names what was written.
     /// </summary>
-    private sealed record ChainStep(string Name, InvocationExpressionSyntax Node, string? RewrittenFrom = null, string? AfterVariable = null)
+    /// <param name="Guard">The condition of the <c>if</c> under which the code adds the step to a query it composes in a variable (decision 241); null for a step every run takes.</param>
+    private sealed record ChainStep(string Name, InvocationExpressionSyntax Node, string? RewrittenFrom = null, string? AfterVariable = null, ExpressionSyntax? Guard = null)
     {
         public string Written => RewrittenFrom ?? Name;
     }
@@ -1954,6 +1981,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var chain = new ChainSteps();
         steps = chain;
         var current = expression;
+        ExpressionSyntax? guard = null;
 
         while (true)
         {
@@ -1989,12 +2017,14 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             if (current is InvocationExpressionSyntax invocation
                 && invocation.Expression is MemberAccessExpressionSyntax member)
             {
-                steps.Add(new ChainStep(member.Name.Identifier.Text, invocation));
+                steps.Add(new ChainStep(member.Name.Identifier.Text, invocation, Guard: guard));
                 current = member.Expression;
                 continue;
             }
 
-            if (current is IdentifierNameSyntax head && variables.TryFollow(head, out var held))
+            // A variable a query is composed in holds, at this read, the write before it, and
+            // the steps of that write stand under the condition of its if (decision 241).
+            if (current is IdentifierNameSyntax head && variables.TryFollow(head, out var held, out guard))
             {
                 // The boundary of the variable, for a step that has to read its rows as an
                 // intermediate result named after it (decision 112). The steps are collected
@@ -2506,6 +2536,8 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var enclosingProjectsRow = scopeProjectsRow;
         var enclosingProjections = scopeProjections;
         var enclosingImplicitJoins = implicitJoins;
+        var enclosingKeysStandForTheRow = keysStandForTheRow;
+        keysStandForTheRow = null;
         groupingKeys = [];
         groupElement = null;
         scopeProjected = false;
@@ -2522,6 +2554,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         {
             groupingKeys = enclosingGroupingKeys;
             groupElement = enclosingGroupElement;
+            keysStandForTheRow = enclosingKeysStandForTheRow;
             row = enclosingRow;
             scopeProjected = enclosingProjected;
             scopeProjectsRow = enclosingProjectsRow;
@@ -2639,6 +2672,47 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         RowCount? pendingLimit = null;
         string? refusedTerminal = null;
 
+        // The chain ends in Distinct() and its rows are only counted (decision 243): taken
+        // here, so that a chain nested in a lambda of this one does not see the flag.
+        var countsDistinct = countsDistinctRows;
+        countsDistinctRows = false;
+        string? countedRows = null;
+
+        // The distinct rows of an entity are its distinct keys: the key columns are projected
+        // in the row's place, under the names of their properties, and the count stands over
+        // the collapsed result. False, with the reason reported, where the key is not known.
+        bool ProjectTheKeys(RowShape counted)
+        {
+            if (counted is not EntityRow { Alias: var alias, Map: var map })
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    "Count() after Distinct() counts the distinct rows of a joined row, which is no single entity whose key could stand for them; no artifact was generated.",
+                    QueryFeature.Aggregation);
+                return false;
+            }
+
+            if (map?.PrimaryKey?.Parts is not { Count: > 0 } parts)
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"Count() after Distinct() counts the distinct rows of '{alias}', which are its distinct keys, and the key of the entity behind it is not known; no artifact was generated.",
+                    QueryFeature.Aggregation);
+                return false;
+            }
+
+            foreach (var part in parts.OrderBy(p => p.Order))
+            {
+                var property = part.PropertyMap.Property.Name;
+                queryBuilder.Project(alias, part.PropertyMap.ColumnName ?? property, property);
+                scopeProjections.Add(property);
+            }
+
+            scopeProjected = true;
+            countedRows = alias;
+            return true;
+        }
+
         // Pagination is recorded when the scope closes, so that Skip and Take collected
         // along the chain end up as one instruction in offset-then-limit normal form
         // (decision 060).
@@ -2705,27 +2779,48 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
 
         bool HandleSkipOrTake(ChainStep step)
         {
-            if (step.Name == "Skip" && pendingLimit is not null)
-            {
-                Report(
-                    ConversionRecordKind.Failure,
-                    $"{step.Written}() after Take() slices differently from the offset-then-limit form the query representation carries; no artifact was generated.",
-                    QueryFeature.Pagination);
-                return false;
-            }
-
-            if ((step.Name == "Skip" ? pendingOffset : pendingLimit) is not null)
-            {
-                Report(
-                    ConversionRecordKind.Failure,
-                    step.RewrittenFrom is null
-                        ? $"A repeated {step.Name}() has no counterpart in the query representation; no artifact was generated."
-                        : $"{step.Written}() after {step.Name}() would slice a slice, which the query representation carries only once; no artifact was generated.",
-                    QueryFeature.Pagination);
-                return false;
-            }
-
             var argument = step.Node.ArgumentList.Arguments.FirstOrDefault()?.Expression;
+
+            // A slice of a slice (decision 242). Where every count involved is a number the
+            // text states, the two are one slice by arithmetic: Skip(m) after Take(n) leaves
+            // the rows m … n-1 of the slice so far, a second Skip() adds to the offset, a
+            // second Take() keeps the smaller limit. A count the caller binds makes the
+            // composed count an expression, which the representation does not carry.
+            if ((step.Name == "Skip" && pendingLimit is not null) || (step.Name == "Skip" ? pendingOffset : pendingLimit) is not null)
+            {
+                var stated = argument is LiteralExpressionSyntax { Token.Value: int number } && number >= 0 ? number : (int?)null;
+                if (stated is not { } next || pendingOffset is { Value: null } || pendingLimit is { Value: null })
+                {
+                    Report(
+                        ConversionRecordKind.Failure,
+                        $"{step.Written}() slices a slice, and with a count the caller binds the composed slice has a computed count, which the query representation does not carry; no artifact was generated.",
+                        QueryFeature.Pagination);
+                    return false;
+                }
+
+                if (step.Name == "Take")
+                {
+                    pendingLimit = RowCount.Literal(Math.Min(pendingLimit!.Value!.Value, next));
+                    return true;
+                }
+
+                if (pendingLimit is { Value: { } limit })
+                {
+                    if (limit - next <= 0)
+                    {
+                        Report(
+                            ConversionRecordKind.Failure,
+                            $"{step.Written}() after Take({limit}) skips every row the slice holds, so the query returns no row whatever the data; no artifact was generated.",
+                            QueryFeature.Pagination);
+                        return false;
+                    }
+
+                    pendingLimit = RowCount.Literal(limit - next);
+                }
+
+                pendingOffset = RowCount.Literal((pendingOffset?.Value ?? 0) + next);
+                return true;
+            }
 
             RowCount? count;
 
@@ -2844,6 +2939,23 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
 
             if (step.Name == "Distinct")
             {
+                if (countsDistinct && i == steps.Count - 1 && !scopeProjected)
+                {
+                    if (scopeProjectsRow)
+                    {
+                        Report(
+                            ConversionRecordKind.Failure,
+                            "Count() after Distinct() counts the distinct rows of a whole row the chain projected before a further step, where the keys cannot take the row's place any more; no artifact was generated.",
+                            QueryFeature.Aggregation);
+                        continue;
+                    }
+
+                    if (!ProjectTheKeys(row))
+                    {
+                        continue;
+                    }
+                }
+
                 queryBuilder.Distinct();
                 distinct = true;
                 continue;
@@ -2868,7 +2980,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                 continue;
             }
 
+            // The step just before the Distinct() of counted rows - a Select, or the result
+            // selector of a join: where it hands over one whole row, the keys of that row are
+            // projected in its place (decision 243).
+            keysStandForTheRow = countsDistinct && i == steps.Count - 2 ? ProjectTheKeys : null;
             EmitStep(step, followsGrouping: i > 0 && steps[i - 1].Name == "GroupBy");
+            keysStandForTheRow = null;
         }
 
         if (!inSetOperation)
@@ -2877,7 +2994,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             // the result of the scope, so it stands over that result (decision 112).
             if (beforeClose is not null && scopeProjected)
             {
-                SplitScope(endsWithVariable ?? elementParameter, endsWithVariable is not null, elementParameter);
+                SplitScope(endsWithVariable ?? elementParameter ?? countedRows, endsWithVariable is not null, elementParameter ?? countedRows);
             }
 
             if (beforeClose is null)
@@ -3039,7 +3156,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                 HandleHaving(step.Node);
                 break;
             case "Where":
-                HandleWhere(step.Node);
+                HandleWhere(step.Node, step.Guard);
                 break;
 
             case "Join":
@@ -3391,7 +3508,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             $"The query calls {method}(), which the query representation does not carry; the call was left out.",
             feature);
 
-    private void HandleWhere(InvocationExpressionSyntax node)
+    private void HandleWhere(InvocationExpressionSyntax node, ExpressionSyntax? guard = null)
     {
         if (!TryReadLambdaBody(node, out var body))
         {
@@ -3411,11 +3528,139 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return;
         }
 
+        // A filter the code adds under an if (decision 241): the rows are those the predicate
+        // holds for, or all of them where the condition of the if does not hold - one
+        // condition, whose first half reads only values the caller supplies. An implicit join
+        // the predicate would make inner stays as it was: without the filter its rows are kept.
+        if (guard is not null)
+        {
+            var absent = ReadGuard(guard, holds: false);
+            if (absent is null)
+            {
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The filter '{body}' is added to the query only if '{guard}' holds, and that condition is not one the query representation reads over the values the caller supplies - a test for null, of a flag, of an empty text, a comparison with a number, and their conjunctions -, so the query that reaches the provider is composed at run time; no artifact was generated.",
+                    QueryFeature.Filtering);
+                return;
+            }
+
+            queryBuilder.Where(absent is LogicalCondition { Operator: LogicalOperator.Or } either ? Or([.. either.Operands, condition]) : Or(absent, condition));
+            return;
+        }
+
         queryBuilder.Where(condition);
 
         foreach (var alias in ImplicitJoinsAFilterMakesInner(body!, ImplicitJoinsCrossedBy))
         {
             MakeImplicitJoinInner(alias);
+        }
+    }
+
+    /// <summary>
+    /// The condition of an <c>if</c> under which the code adds a filter (decision 241), as a
+    /// condition over the values the caller supplies that is true exactly where the C#
+    /// condition holds - or, with <paramref name="holds"/> false, exactly where it does not.
+    /// C# decides it in two values and SQL has three, so every comparison carries its test
+    /// for NULL and the negation is taken by polarity, never written as NOT. What is read: a
+    /// test for null (<c>== null</c>, <c>is null</c>, <c>HasValue</c> and their negations), a
+    /// flag, <c>string.IsNullOrEmpty</c>, a comparison of a value with a number or a boolean,
+    /// and <c>&amp;&amp;</c>, <c>||</c> and <c>!</c> over them. A text compared with a text is
+    /// not: C# compares it by ordinal and the database by its collation. Null for anything
+    /// else, and for a value that is no parameter of the query.
+    /// </summary>
+    private ConditionNode? ReadGuard(ExpressionSyntax guard, bool holds)
+    {
+        guard = Unparenthesized(guard);
+
+        QueryOperand? Supplied(ExpressionSyntax value)
+            => CapturedValueName(Unparenthesized(value)) is not null && ReadOperand(Unparenthesized(value)) is { IsParameter: true, Parameter.IsCollection: false } parameter ? parameter : null;
+
+        // A value the unit declares with a type that holds no null - bool, int - needs no
+        // test for one; any other, and one the unit does not declare, may be null.
+        bool HoldsNoNull(ExpressionSyntax value)
+            => variables.DeclarationOf(Unparenthesized(value))?.Type is PredefinedTypeSyntax { Keyword.Text: not ("string" or "object") }
+                or IdentifierNameSyntax { Identifier.Text: "DateTime" or "DateTimeOffset" or "DateOnly" or "TimeOnly" or "TimeSpan" or "Guid" };
+
+        ConditionNode Compared(ExpressionSyntax written, QueryOperand value, ComparisonOperator op, QueryOperand constant)
+            => HoldsNoNull(written)
+                ? new ComparisonCondition(value, holds ? op : op.Negated(), constant)
+                : holds
+                    ? And(IsNotNull(value), new ComparisonCondition(value, op, constant))
+                    : Or(IsNull(value), new ComparisonCondition(value, op.Negated(), constant));
+
+        switch (guard)
+        {
+            case PrefixUnaryExpressionSyntax negation when negation.IsKind(SyntaxKind.LogicalNotExpression):
+                return ReadGuard(negation.Operand, !holds);
+
+            case BinaryExpressionSyntax junction when junction.IsKind(SyntaxKind.LogicalAndExpression) || junction.IsKind(SyntaxKind.LogicalOrExpression):
+                {
+                    if (ReadGuard(junction.Left, holds) is not { } left || ReadGuard(junction.Right, holds) is not { } right)
+                    {
+                        return null;
+                    }
+
+                    return junction.IsKind(SyntaxKind.LogicalAndExpression) == holds ? And(left, right) : Or(left, right);
+                }
+
+            case IsPatternExpressionSyntax { Pattern: ConstantPatternSyntax { Expression: var constant } } tested when IsNullLiteral(constant):
+                return Supplied(tested.Expression) is { } isNull ? (holds ? IsNull(isNull) : IsNotNull(isNull)) : null;
+
+            case IsPatternExpressionSyntax { Pattern: UnaryPatternSyntax { Pattern: ConstantPatternSyntax { Expression: var constant } } } tested when IsNullLiteral(constant):
+                return Supplied(tested.Expression) is { } isNotNull ? (holds ? IsNotNull(isNotNull) : IsNull(isNotNull)) : null;
+
+            case MemberAccessExpressionSyntax { Name.Identifier.Text: "HasValue" } hasValue:
+                return Supplied(hasValue.Expression) is { } valued ? (holds ? IsNotNull(valued) : IsNull(valued)) : null;
+
+            case InvocationExpressionSyntax
+            {
+                Expression: MemberAccessExpressionSyntax { Name.Identifier.Text: "IsNullOrEmpty", Expression: var owner },
+                ArgumentList.Arguments: [{ Expression: var text }],
+            } when owner.ToString() is "string" or "String":
+                {
+                    if (Supplied(text) is not { } value)
+                    {
+                        return null;
+                    }
+
+                    // The empty text by a comparison the padding of SQL does not blur: a text
+                    // of spaces equals '' there, and with a character after it does not.
+                    var mark = QueryOperand.Value(QueryConstant.Of("x", ScalarType.String));
+                    var marked = QueryOperand.Computed(QueryExpression.Binary(ExpressionOperator.Concat, value, mark));
+                    return holds
+                        ? Or(IsNull(value), new ComparisonCondition(marked, ComparisonOperator.Equal, mark))
+                        : And(IsNotNull(value), new ComparisonCondition(marked, ComparisonOperator.NotEqual, mark));
+                }
+
+            case BinaryExpressionSyntax comparison when MapOperator(comparison.Kind()) is { } op && op.IsRelational():
+                {
+                    var (side, other, oriented) = IsNullLiteral(comparison.Left) || comparison.Left is LiteralExpressionSyntax
+                        ? (comparison.Right, comparison.Left, op.Mirrored())
+                        : (comparison.Left, comparison.Right, op);
+
+                    if (Supplied(side) is not { } value)
+                    {
+                        return null;
+                    }
+
+                    if (IsNullLiteral(other))
+                    {
+                        return oriented switch
+                        {
+                            ComparisonOperator.Equal => holds ? IsNull(value) : IsNotNull(value),
+                            ComparisonOperator.NotEqual => holds ? IsNotNull(value) : IsNull(value),
+                            _ => null,
+                        };
+                    }
+
+                    return other is LiteralExpressionSyntax { Token.Value: bool or int or long or decimal or double or float } literal
+                        ? Compared(side, value, oriented, QueryOperand.Value(ReadConstant(literal)))
+                        : null;
+                }
+
+            default:
+                // A flag: true exactly where it is set, which a nullable one is not when it is null.
+                return Supplied(guard) is { } flag ? Compared(guard, flag, ComparisonOperator.Equal, BooleanConstant(true)) : null;
         }
     }
 
@@ -4121,6 +4366,12 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             // whole-row projection of that alias, which every target materializes into the
             // row's entity; a row the selector composed of several is the joined row, left out
             // members and all, as before.
+            if (keysStandForTheRow is { } projectKeys && endsOnRow is EntityRow)
+            {
+                keysStandForTheRow = null;
+                return projectKeys(endsOnRow) ? new JoinedRow(new Dictionary<string, RowShape>(StringComparer.Ordinal)) : endsOnRow;
+            }
+
             if (endsOnRow is EntityRow { Alias: var alias } && AliasesOf(endsOnRow).Count < reach.Count)
             {
                 queryBuilder.Project(QueryOperand.Column(alias, "*"));
@@ -5784,9 +6035,43 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             // the providers make of it, and a negation over a NULL selects other rows than the
             // quantifier in SQL's logic, so the shape is named and refused rather than guessed.
             case "All":
-                return TryDecomposeNested(member.Expression, out var allRoot, out var allSteps, out var allCorrelate, out var allAlias)
-                    ? ReadQuantifiedCondition(invocation, member, allRoot!, allSteps, allCorrelate, allAlias, Quantifier.All, refuseOtherShapes: true, out _)
-                    : null;
+                {
+                    if (!TryDecomposeNested(member.Expression, out var allRoot, out var allSteps, out var allCorrelate, out var allAlias))
+                    {
+                        return null;
+                    }
+
+                    var named = unread;
+                    if (ReadQuantifiedCondition(invocation, member, allRoot!, [.. allSteps], allCorrelate, allAlias, Quantifier.All, refuseOtherShapes: false, out _) is { } quantified)
+                    {
+                        return quantified;
+                    }
+
+                    // Any other predicate, and == or != over a value that may be NULL: no
+                    // row of the chain fails the predicate, which is how both providers write
+                    // All() - NOT EXISTS over the rows where it does not hold (decision 243).
+                    // The negated predicate is read as the provider negates it, so the rows
+                    // are the source's; EXISTS is two-valued and its negation stands as written.
+                    if (invocation.ArgumentList.Arguments is not [{ Expression: SimpleLambdaExpressionSyntax predicate }]
+                        || predicate.Body is not ExpressionSyntax held)
+                    {
+                        unread ??= ($"'{invocation}', an All() without the one predicate lambda the query representation reads", QueryFeature.Subquery);
+                        return null;
+                    }
+
+                    unread = named;
+                    var fails = predicate.WithBody(SyntaxFactory.PrefixUnaryExpression(SyntaxKind.LogicalNotExpression, SyntaxFactory.ParenthesizedExpression(held)));
+                    if (OverTheRowsOfTheChain(allSteps, fails, "All") is not { } overRows)
+                    {
+                        return null;
+                    }
+
+                    allSteps.Add(new ChainStep(
+                        "Where",
+                        Synthesized(member.Expression, "Where", SyntaxFactory.ArgumentList(SyntaxFactory.SingletonSeparatedList(SyntaxFactory.Argument(overRows))))));
+                    var counterexample = ReadSubQueryOperand(allRoot!, allSteps, elementParameter: allAlias, afterSource: allCorrelate);
+                    return new NotCondition(new ComparisonCondition(QueryOperand.Nested(counterexample), ComparisonOperator.Exists));
+                }
 
             case "Any":
                 {
@@ -5801,16 +6086,30 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                     // Where(predicate).Any(), which selects the same rows.
                     if (steps.Count > 0 && steps[^1].Name == "Select")
                     {
+                        var named = unread;
                         if (ReadQuantifiedCondition(invocation, member, root!, steps, correlate, defaultAlias, Quantifier.Any, refuseOtherShapes: false, out var overNull) is { } quantified)
                         {
                             return quantified;
                         }
 
-                        // A comparison of that shape that pairs a NULL with a NULL is refused,
-                        // not read again as an EXISTS over the projection (decision 156).
+                        // A comparison of that shape that pairs a NULL with a NULL is no
+                        // quantifier of SQL: it is read as the EXISTS over the projection the
+                        // provider writes, with the predicate as the provider compares it
+                        // (decision 243).
                         if (overNull)
                         {
-                            return null;
+                            unread = named;
+                            if (invocation.ArgumentList.Arguments is not [{ Expression: SimpleLambdaExpressionSyntax match }]
+                                || OverTheRowsOfTheChain(steps, match, "Any") is not { } overRows)
+                            {
+                                return null;
+                            }
+
+                            steps.Add(new ChainStep(
+                                "Where",
+                                Synthesized(member.Expression, "Where", SyntaxFactory.ArgumentList(SyntaxFactory.SingletonSeparatedList(SyntaxFactory.Argument(overRows))))));
+                            var matching = ReadSubQueryOperand(root!, steps, elementParameter: defaultAlias, afterSource: correlate);
+                            return new ComparisonCondition(QueryOperand.Nested(matching), ComparisonOperator.Exists);
                         }
                     }
 
@@ -5826,6 +6125,41 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             default:
                 return null;
         }
+    }
+
+    /// <summary>
+    /// The predicate of All() or Any() as a predicate over the rows of the chain, for the
+    /// EXISTS that tests them (decision 243). Over a chain that ends in a projection the
+    /// element is the projected value, not a row: the projection leaves the chain - EXISTS
+    /// reads no value - and the predicate takes the projected expression in the element's
+    /// place, under the projection's own parameter. Null, with the shape named, where the
+    /// projection is not one lambda over one value.
+    /// </summary>
+    private SimpleLambdaExpressionSyntax? OverTheRowsOfTheChain(List<ChainStep> steps, SimpleLambdaExpressionSyntax predicate, string method)
+    {
+        if (steps.Count == 0 || steps[^1].Name != "Select")
+        {
+            return predicate;
+        }
+
+        if (steps[^1].Node.ArgumentList.Arguments is not [{ Expression: SimpleLambdaExpressionSyntax { Body: ExpressionSyntax projected } projection }]
+            || projected is AnonymousObjectCreationExpressionSyntax or ObjectCreationExpressionSyntax or ImplicitObjectCreationExpressionSyntax or TupleExpressionSyntax
+            || predicate.Body is not ExpressionSyntax body)
+        {
+            unread ??= ($"{method}() over the projection '{steps[^1].Node.ArgumentList}', which is not one lambda over one value the predicate could be read over", QueryFeature.Subquery);
+            return null;
+        }
+
+        var element = predicate.Parameter.Identifier.Text;
+        var value = SyntaxFactory.ParenthesizedExpression(projected);
+        var overRows = body.ReplaceNodes(
+            body.DescendantNodesAndSelf()
+                .OfType<IdentifierNameSyntax>()
+                .Where(name => name.Identifier.Text == element
+                    && !(name.Parent is MemberAccessExpressionSyntax access && access.Name == name)),
+            (_, _) => value);
+        steps.RemoveAt(steps.Count - 1);
+        return SyntaxFactory.SimpleLambdaExpression(projection.Parameter, overRows);
     }
 
     /// <summary>
@@ -8105,6 +8439,97 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             return null;
         }
 
+        if (PlanTerminalAggregate(member.Name.Identifier.Text, function, invocation, steps, root is null ? null : MapFor(root.Name)) is not { } aggregate)
+        {
+            return null;
+        }
+
+        // The cast around this Average, where one is being read, is this call's alone; the
+        // average is projected as the provider computes it, in the nested scope that types it
+        // (decision 161).
+        var castInto = function == "AVG" ? TakeAverageCast() : null;
+        var sub = ReadSubQueryOperand(
+            root!,
+            steps,
+            () => queryBuilder.Project(AggregateOver(aggregate, castInto)),
+            aggregate.ElementParameter ?? defaultAlias,
+            correlate);
+
+        // The Sum of a provider whose Sum is 0 over no rows is COALESCE((SELECT SUM(x) …), 0)
+        // (decision 155): a subquery may select nothing.
+        return function == "SUM" && ProviderCoalescesSum
+            ? CoalescedToZero(QueryOperand.Nested(sub))
+            : QueryOperand.Nested(sub);
+    }
+
+    /// <summary>
+    /// The aggregate the chain of a whole query ends in - Count(), LongCount(), Sum(), Average(),
+    /// Min(), Max() and their async forms - taken off the chain and planned (decision 242), or
+    /// null with the chain untouched where it ends in none or in a shape the plan does not
+    /// read; the step then stays and is refused by name as a step that decides the result.
+    /// </summary>
+    private TerminalAggregate? PlanClosingAggregate(List<ChainStep> steps, EntityMap? rootMap)
+    {
+        if (steps.Count == 0)
+        {
+            return null;
+        }
+
+        var terminal = steps[^1];
+        var function = WithoutAsync(terminal.Name) switch
+        {
+            "Max" => "MAX",
+            "Min" => "MIN",
+            "Sum" => "SUM",
+            "Average" => "AVG",
+            "Count" or "LongCount" => "COUNT",
+            _ => null,
+        };
+
+        if (function is null)
+        {
+            return null;
+        }
+
+        // An async form takes a cancellation token after the lambda, which says nothing of the query.
+        var planned = steps.Take(steps.Count - 1).ToList();
+        if (PlanTerminalAggregate(terminal.Name, function, terminal.Node, planned, rootMap) is not { } aggregate)
+        {
+            return null;
+        }
+
+        steps.Clear();
+        steps.AddRange(planned);
+        return aggregate;
+    }
+
+    /// <summary>The aggregate a chain ends in, as its planning left it: what it ranges over and under which name the lambdas know the rows.</summary>
+    private sealed record TerminalAggregate(string Function, string Attribute, string? ElementParameter, bool Distinct, string Terminal);
+
+    /// <summary>The aggregate operand over the rows of the scope it closes, qualified by the alias the scope ended with.</summary>
+    private QueryOperand AggregateOver(TerminalAggregate aggregate, ScalarType? castInto)
+    {
+        var column = aggregate.Attribute == "*" ? aggregate.Attribute : ColumnOf(sourceAlias, aggregate.Attribute);
+        var operand = QueryOperand.Column(sourceAlias, column, aggregate.Function, aggregate.Distinct);
+        return aggregate.Function == "AVG" ? Average(operand, castInto) : operand;
+    }
+
+    /// <summary>
+    /// The aggregate a chain ends in, read off its tail (decisions 061 and 102), with the
+    /// chain left as the rows it ranges over. Count(predicate) folds its predicate into a
+    /// Where the way Any(predicate) does; a one-column Select with an optional Distinct()
+    /// before an aggregate without a lambda is the aggregate's column and modifier.
+    ///
+    /// An aggregate ranges over the rows the chain yields, and where the chain slices or
+    /// collapses them first, those are the rows of an intermediate result (decision 242):
+    /// after Skip() or Take() the column aggregated is projected, so that the scope ends in
+    /// named columns and the aggregate stands over its result; Count() after Distinct() over
+    /// whole rows counts the distinct keys of the entity (decision 243), which the scope
+    /// projects in the rows' place (<see cref="countsDistinctRows"/>). Null, with the shape
+    /// named where it decides the rows, for what is none of these.
+    /// </summary>
+    private TerminalAggregate? PlanTerminalAggregate(string terminal, string function, InvocationExpressionSyntax invocation, List<ChainStep> steps, EntityMap? rootMap)
+    {
         string attribute;
         string? elementParameter = null;
         var distinct = false;
@@ -8114,7 +8539,14 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         // ranges over, and a Distinct() between them is the modifier of the aggregate
         // (decision 102): .Select(o => o.CustomerId).Distinct().Count() is
         // COUNT(DISTINCT CustomerId). Both steps leave the chain, being the aggregate's.
-        if (argument is null && TryTakeSelectedColumn(steps, out var selectedColumn, out var selectedParameter, out distinct))
+        // Count() counts rows, a NULL among them too, where COUNT over a column leaves the
+        // NULL out: the column stands for the rows only where the mapping of the entity the
+        // chain reads says it holds none; any other Count() over a projection counts the
+        // rows of its result (decision 243).
+        if (argument is null
+            && !Slices(steps)
+            && (function != "COUNT" || SelectsAColumnWithoutNull(steps, rootMap))
+            && TryTakeSelectedColumn(steps, out var selectedColumn, out var selectedParameter, out distinct))
         {
             attribute = selectedColumn!;
             elementParameter = selectedParameter;
@@ -8128,6 +8560,14 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             }
 
             attribute = "*";
+
+            // The rows of a projection the count stands over take the name the projection
+            // gave the rows it read - the one name the chain has for them (decision 112).
+            var tail = steps.Count > 0 && steps[^1].Name == "Distinct" ? steps.Count - 2 : steps.Count - 1;
+            if (tail >= 0 && steps[tail].Name == "Select")
+            {
+                elementParameter = LambdaParameterOf(steps[tail]);
+            }
         }
         else if (function == "COUNT" && argument is SimpleLambdaExpressionSyntax)
         {
@@ -8140,67 +8580,110 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         {
             attribute = column;
             elementParameter = lambda.Parameter.Identifier.Text;
+
+            // The aggregate of a column of sliced rows: the column is projected, the slice
+            // stays the last operation of its scope, and the aggregate ranges over the
+            // result (decision 242) - Sum(selector) is Select(selector).Sum().
+            if (Slices(steps) && !steps.Any(s => s.Name is "Select" or "GroupBy" or "Distinct"))
+            {
+                var projection = SyntaxFactory.ParseExpression($"{elementParameter} => new {{ {column} = {body} }}");
+                steps.Add(new ChainStep(
+                    "Select",
+                    Synthesized(invocation.Expression, "Select", SyntaxFactory.ArgumentList(SyntaxFactory.SingletonSeparatedList(SyntaxFactory.Argument(projection))))));
+            }
         }
         else
         {
             return null;
         }
 
-        // A terminal aggregate over a Distinct() of the whole entity (decision 073): Count,
-        // Sum and Average aggregate over the collapsed rows - a count of distinct rows, or a
-        // sum that SUM(DISTINCT ...) is not - and refuse; Max and Min do not depend on the
-        // collapse, so the call is left out with a record. Either way the marker goes, so
-        // that the scope does not also report the collapse over its single-row aggregate
-        // projection. A Distinct() over a one-column Select is the modifier instead, read
-        // above (decision 102).
+        // A count of rows a slice already limits is the smaller of two numbers, which no
+        // clause of the scope says and the representation does not carry.
+        if (attribute == "*" && Slices(steps) && !steps.Any(s => s.Name is "Select"))
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"{terminal}() after Skip() or Take() over whole rows counts the rows of the slice, which the query representation carries only over a projection of named columns; no artifact was generated.",
+                QueryFeature.Pagination);
+        }
+
+        // A terminal aggregate over a Distinct() (decision 073). Count() of the collapsed
+        // rows counts them: over a projection of named columns as the count over its result,
+        // over whole rows of an entity as the count of its distinct keys (decision 243), and
+        // the Distinct() stays the chain's. Sum and Average over the collapsed rows of an
+        // entity are a sum that SUM(DISTINCT ...) is not, and refuse; Max and Min do not
+        // depend on the collapse, so the call is left out with a record. A Distinct() over a
+        // one-column Select is the modifier instead, read above (decision 102).
         if (steps.Any(s => s.Name == "Distinct"))
         {
-            var terminal = member.Name.Identifier.Text;
-            if (function is "MAX" or "MIN")
+            if (function == "COUNT" && argument is null && steps[^1].Name == "Distinct")
             {
-                Report(
-                    ConversionRecordKind.Convention,
-                    $"Distinct() before {terminal}() changes nothing, as the extreme of a set does not depend on duplicates; the call was left out.",
-                    QueryFeature.Aggregation);
+                countsDistinctRows = true;
             }
             else
             {
-                Report(
-                    ConversionRecordKind.Failure,
-                    $"{terminal}() over Distinct() aggregates over the collapsed set - {function}(DISTINCT ...), which the query representation does not carry; no artifact was generated.",
-                    QueryFeature.Aggregation);
-            }
-
-            steps.RemoveAll(s => s.Name == "Distinct");
-        }
-
-        // The cast around this Average, where one is being read, is this call's alone; the
-        // average is projected as the provider computes it, in the nested scope that types it
-        // (decision 161).
-        var castInto = function == "AVG" ? TakeAverageCast() : null;
-        var sub = ReadSubQueryOperand(
-            root!,
-            steps,
-            () =>
-            {
-                var column = attribute == "*" ? attribute : ColumnOf(sourceAlias, attribute);
-                if (function == "AVG")
+                if (function is "MAX" or "MIN")
                 {
-                    queryBuilder.Project(Average(QueryOperand.Column(sourceAlias, column, function, distinct), castInto));
-                    return;
+                    Report(
+                        ConversionRecordKind.Convention,
+                        $"Distinct() before {terminal}() changes nothing, as the extreme of a set does not depend on duplicates; the call was left out.",
+                        QueryFeature.Aggregation);
+                }
+                else
+                {
+                    Report(
+                        ConversionRecordKind.Failure,
+                        $"{terminal}() over Distinct() aggregates over the collapsed set - {function}(DISTINCT ...), which the query representation does not carry; no artifact was generated.",
+                        QueryFeature.Aggregation);
                 }
 
-                queryBuilder.Project(sourceAlias, column, null, function, distinct);
-            },
-            elementParameter ?? defaultAlias,
-            correlate);
+                steps.RemoveAll(s => s.Name == "Distinct");
+            }
+        }
 
-        // The Sum of a provider whose Sum is 0 over no rows is COALESCE((SELECT SUM(x) …), 0)
-        // (decision 155): a subquery may select nothing.
-        return function == "SUM" && ProviderCoalescesSum
-            ? CoalescedToZero(QueryOperand.Nested(sub))
-            : QueryOperand.Nested(sub);
+        return new TerminalAggregate(function, attribute, elementParameter, distinct, WithoutAsync(terminal) == "LongCount" ? "Count" : WithoutAsync(terminal));
     }
+
+    /// <summary>
+    /// While the Select before the Distinct() of counted rows is read (decision 243): what
+    /// projects the keys of the whole row the Select hands over, in the row's place. Null
+    /// everywhere else, and in every chain nested in that Select.
+    /// </summary>
+    private Func<RowShape, bool>? keysStandForTheRow;
+
+    /// <summary>
+    /// Whether the chain ends in a Select of one member, optionally under Distinct(), that is
+    /// a column of the entity the chain reads which the mapping declares not nullable, with
+    /// no step before it that could bring another row or leave this one out - the one case in
+    /// which COUNT over the column counts what Count() over the projection counts.
+    /// </summary>
+    private bool SelectsAColumnWithoutNull(List<ChainStep> steps, EntityMap? rootMap)
+    {
+        var last = steps.Count - 1;
+        if (last >= 0 && steps[last].Name == "Distinct")
+        {
+            last--;
+        }
+
+        return last >= 0
+            && rootMap is not null
+            && steps[last].Name == "Select"
+            && steps[last].Node.ArgumentList.Arguments is [{ Expression: SimpleLambdaExpressionSyntax { Body: MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax row } selected } lambda }]
+            && row.Identifier.Text == lambda.Parameter.Identifier.Text
+            && steps.Take(last).All(s => s.Name is "Where" or "OrderBy" or "OrderByDescending" or "ThenBy" or "ThenByDescending" or "AsNoTracking" or "AsQueryable")
+            && rootMap.PropertyMaps.FirstOrDefault(p => string.Equals(p.Property.Name, selected.Name.Identifier.Text, StringComparison.Ordinal)) is { } mapped
+            && DeclaredNullable(mapped) == false;
+    }
+
+    /// <summary>Whether the chain slices its rows: Skip(), Take(), or a single-row terminal that stands for them.</summary>
+    private static bool Slices(List<ChainStep> steps) => steps.Any(s => s.Name is "Skip" or "Take");
+
+    /// <summary>
+    /// Set by <see cref="PlanTerminalAggregate"/> for the chain it planned: the chain ends in
+    /// Distinct() and its rows are only counted (decision 243). The scope that reads the
+    /// chain takes the flag when it opens, so that no chain nested in a lambda sees it.
+    /// </summary>
+    private bool countsDistinctRows;
 
     /// <summary>
     /// Takes a trailing <c>Select(x =&gt; x.Col)</c>, optionally followed by

@@ -25,13 +25,23 @@ namespace Model.QueryInstructions.Conditions;
 /// </summary>
 public sealed class QueryParameter
 {
-    private QueryParameter(string? name, int? position, ScalarType? type, bool isCollection)
+    private QueryParameter(string? name, int? position, ScalarType? type, bool isCollection, bool mayBeNull = false)
     {
         Name = name;
         Position = position;
         Type = type;
         IsCollection = isCollection;
+        MayBeNull = mayBeNull;
     }
+
+    /// <summary>
+    /// Whether the query tests the value for NULL - <c>:id is null or o.id = :id</c> -, which
+    /// makes it a value the caller may leave out (decision 241). No parser states it: like
+    /// the scalar it follows from the condition tree, and the builder template's gate sets it
+    /// on the parameter it resolved, for the declaration of the generated method to be
+    /// nullable - <c>int?</c>, <c>Integer</c>.
+    /// </summary>
+    public bool MayBeNull { get; }
 
     /// <summary>The name the source gave the parameter, undecorated; null for a positional one.</summary>
     public string? Name { get; }
@@ -79,7 +89,10 @@ public sealed class QueryParameter
     /// instance rather than a setter: the condition tree a parser handed over is not
     /// rewritten, the resolved parameter goes onto the builder's own list.
     /// </summary>
-    public QueryParameter WithType(ScalarType type) => new(Name, Position, type, IsCollection);
+    public QueryParameter WithType(ScalarType type) => new(Name, Position, type, IsCollection, MayBeNull);
+
+    /// <summary>The same parameter as one the query tests for NULL (<see cref="MayBeNull"/>), which the gate produces beside the scalar.</summary>
+    public QueryParameter Nullable() => new(Name, Position, Type, IsCollection, mayBeNull: true);
 
     public override string ToString()
     {

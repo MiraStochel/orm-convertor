@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="Shop.FindFilterUnderATestOfAParameterMapper">
+  <select id="findFilterUnderATestOfAParameter" resultType="ShopOrderLine">
+    SELECT * FROM {{schema}}.ShopOrderLines AS ol
+    <where>
+      <if test="minQuantity != null">ol.Quantity &gt;= #{minQuantity}</if>
+      <if test="productId != null">AND ol.ProductId = #{productId}</if>
+    </where>
+  </select>
+</mapper>

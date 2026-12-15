@@ -11,9 +11,10 @@ internal sealed record DifferentialArgument(string Name, string TypeName, string
     /// <summary>
     /// The value as the generated method's parameter type wants it. A collection is written
     /// as its elements separated by semicolons, because the argument list itself is
-    /// separated by commas.
+    /// separated by commas. The word null is no value: the caller leaves the parameter out,
+    /// which a query that tests it for NULL allows (decision 241).
     /// </summary>
-    public object Materialize() => TypeName switch
+    public object? Materialize() => Value == "null" ? null : TypeName switch
     {
         "decimal" => decimal.Parse(Value, System.Globalization.CultureInfo.InvariantCulture),
         "int" => int.Parse(Value, System.Globalization.CultureInfo.InvariantCulture),

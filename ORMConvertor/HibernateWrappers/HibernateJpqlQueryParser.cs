@@ -85,15 +85,17 @@ public sealed class HibernateJpqlQueryParser(
     /// The slice HQL states in the text (decision 076, measured by <c>SliceSpellingClaimsTest</c>
     /// of the Java suite): <c>limit n</c>, <c>offset n [row|rows]</c> and the standard
     /// <c>fetch first|next n row|rows only</c>, which states the same count as <c>limit</c>
-    /// and is refused beside it as Hibernate refuses it. The two forms of the fetch clause
-    /// the representation has no place for - <c>with ties</c> and a percentage - choose other
-    /// rows than a count does, so they refuse the artifact by name.
+    /// and is refused beside it as Hibernate refuses it. <c>with ties</c> is the slice that
+    /// takes the rows tying with its last one (decision 244). A percentage chooses other
+    /// rows than a count does and the representation has no place for it, so it refuses the
+    /// artifact by name.
     /// </summary>
     protected override bool TryReadDialectClause()
     {
         RowCount? limit = null, offset = null;
         var read = false;
         var limited = false;
+        var withTies = false;
         string? uncarried = null;
 
         while (AtKeyword("limit") || AtKeyword("offset") || AtKeyword("fetch"))
@@ -162,7 +164,7 @@ public sealed class HibernateJpqlQueryParser(
                 if (TryConsumeKeyword("with"))
                 {
                     ConsumeKeyword("ties");
-                    uncarried ??= "the rows tied with the last one (with ties)";
+                    withTies = true;
                 }
                 else
                 {
@@ -183,7 +185,7 @@ public sealed class HibernateJpqlQueryParser(
         }
         else if (read)
         {
-            queryBuilder.Paginate(offset, limit);
+            queryBuilder.Paginate(offset, limit, withTies);
         }
 
         return read;

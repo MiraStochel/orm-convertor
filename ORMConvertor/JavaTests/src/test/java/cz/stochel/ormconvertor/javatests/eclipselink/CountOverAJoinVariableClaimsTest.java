@@ -86,6 +86,14 @@ class CountOverAJoinVariableClaimsTest {
         assertEquals(List.of("1:2", "2:1", "3:0"), jpql("select p.id, count(c.id)" + JOINED));
     }
 
+    /** A distinct count of a variable counts its distinct keys (decision 243): of the joined variable per group, and of the root a join repeats. */
+    @Test
+    void distinctCountOfTheVariableCountsItsDistinctKeys() {
+        assertEquals(List.of("1:2", "2:1", "3:0"), jpql("select p.id, count(distinct c)" + JOINED));
+        assertEquals(List.of("1:2", "2:1", "3:0"), jpql("select p.id, count(distinct c.id)" + JOINED));
+        assertEquals(List.of("2:3"), jpql("select count(distinct p), count(p) from ElCountParent p join ElCountChild c on c.parentId = p.id"));
+    }
+
     private static List<String> jpql(String jpql) {
         EntityManager manager = factory.createEntityManager();
         try {

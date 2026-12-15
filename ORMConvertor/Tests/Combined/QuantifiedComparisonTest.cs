@@ -336,17 +336,18 @@ public class QuantifiedComparisonTest
     // ---- refused ----------------------------------------------------------------------
 
     /// <summary>
-    /// All() over a predicate that is not one comparison against the element is refused by
-    /// name: NOT EXISTS over the negated predicate, which is what the providers make of it,
-    /// selects other rows than SQL's quantifier where a value is NULL, and the
-    /// representation does not guess.
+    /// All() over a predicate that is not one comparison against the element is no quantifier
+    /// of SQL and is read as what both providers make of it (decision 243): NOT EXISTS over
+    /// the rows of the chain the predicate does not hold for, the predicate negated as the
+    /// provider negates it. Over a projected chain the predicate is read over the rows the
+    /// projection read.
     /// </summary>
     [Theory]
-    [InlineData("ctx.Orders.All(o => o.Total > 1 && o.CustomerID == c.CustomerID)", "not one relational comparison")]
-    [InlineData("ctx.Orders.All(o => o.Total > o.OrderID)", "both sides")]
-    [InlineData("ctx.Orders.All(o => c.Credit > 1)", "neither side")]
-    [InlineData("ctx.Orders.Select(o => o.Total).All(v => c.Credit > v.Value)", "projected value itself")]
-    public void LinqAllOverAnotherPredicateIsRefusedByName(string predicate, string reason)
+    [InlineData("ctx.Orders.All(o => o.Total > 1 && o.CustomerID == c.CustomerID)", "WHERE NOT (EXISTS (SELECT * FROM Sales.Orders AS o WHERE NOT (o.Total > 1 AND o.CustomerID = c.CustomerID)))")]
+    [InlineData("ctx.Orders.All(o => o.Total > o.OrderID)", "WHERE NOT (EXISTS (SELECT * FROM Sales.Orders AS o WHERE NOT (o.Total > o.OrderID)))")]
+    [InlineData("ctx.Orders.All(o => c.Credit > 1)", "WHERE NOT (EXISTS (SELECT * FROM Sales.Orders AS o WHERE NOT (c.Credit > 1)))")]
+    [InlineData("ctx.Orders.Select(o => o.Total).All(v => v > 1 || c.Credit > v)", "WHERE NOT (EXISTS (SELECT * FROM Sales.Orders AS o WHERE NOT (o.Total > 1 OR c.Credit > o.Total)))")]
+    public void LinqAllOverAnotherPredicateIsNotExistsOfARowItFailsFor(string predicate, string filter)
     {
         var linq = $$"""
         public void Query()
@@ -355,8 +356,24 @@ public class QuantifiedComparisonTest
         }
         """;
         var builder = ParseLinq(new DapperSqlQueryBuilder(), linq);
-        var record = AssertRefused(builder, QueryFeature.Subquery);
-        Assert.Contains(reason, record.Reason);
+        var sql = builder.Build().Single(s => s.ContentType == ConversionContentType.SqlQuery).Content;
+
+        Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Failure);
+        Assert.Contains(filter, sql.Replace("\r\n", " ").Replace("\n", " "));
+    }
+
+    /// <summary>All() over a projection that is not one value has no row its predicate could be read over, and is refused by name.</summary>
+    [Fact]
+    public void LinqAllOverAProjectionOfSeveralValuesIsRefusedByName()
+    {
+        const string linq = """
+        public void Query()
+        {
+            var q = ctx.Customers.Where(c => ctx.Orders.Select(o => new { o.Total, o.OrderID }).All(v => v.Total > 1 && v.OrderID > c.Credit)).ToList();
+        }
+        """;
+        var record = AssertRefused(ParseLinq(new DapperSqlQueryBuilder(), linq), QueryFeature.Subquery);
+        Assert.Contains("not one lambda over one value", record.Reason);
     }
 
     /// <summary>The template refuses a quantifier on any shape but a relational comparison against a subquery, once for every target.</summary>

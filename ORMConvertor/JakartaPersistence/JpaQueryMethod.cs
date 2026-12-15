@@ -15,8 +15,10 @@ internal static class JpaQueryMethod
     /// <summary>
     /// The parameters as Java declarations, appended after the EntityManager (decision 083).
     /// A scalar goes in as the primitive, because a comparison never tests NULL - that is its
-    /// own operator (decision 002) - and a collection as Collection of the wrapper, which is
-    /// what setParameter binds and the only element form a Java generic takes.
+    /// own operator (decision 002) -, as the wrapper where the query itself tests the
+    /// parameter for NULL and the caller may leave it out (decision 241), and a collection as
+    /// Collection of the wrapper, which is what setParameter binds and the only element form a
+    /// Java generic takes.
     /// </summary>
     public static string Parameters(IEnumerable<QueryParameter> parameters)
         => string.Concat(parameters.Select(p =>
@@ -24,7 +26,7 @@ internal static class JpaQueryMethod
             var element = LangType.Scalar(p.Type!.Value);
             var type = p.IsCollection
                 ? $"Collection<{JavaTypeConvertor.ToString(element, forceWrapper: true)}>"
-                : JavaTypeConvertor.ToString(element);
+                : JavaTypeConvertor.ToString(element, forceWrapper: p.MayBeNull);
 
             return $", {type} {QueryParameterNaming.IdentifierFor(p)}";
         }));

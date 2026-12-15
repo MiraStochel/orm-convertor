@@ -303,24 +303,41 @@ public class CodeQueryUnitTest
     }
 
     /// <summary>
-    /// A variable assigned more than once hands the provider a tree the text does not fix -
-    /// which one runs is decided by a condition at run time -, so the query in it is refused
-    /// naming the variable, where the first chain used to go out without the filter.
+    /// A variable whose value a condition chooses between two queries, or that the code
+    /// rewrites in a way no filter under a condition stands for, hands the provider a tree
+    /// the text does not fix, so the query in it is refused naming the variable, where the
+    /// first chain used to go out without the filter. What the text does fix is the next test.
     /// </summary>
     [Theory]
     [InlineData("""
         public object Filtered(bool onlyRich)
         {
+            var q = onlyRich ? ctx.Customers.Where(c => c.CreditLimit > 2000) : ctx.Customers.AsQueryable();
+            return q.OrderBy(c => c.CustomerName).ToList();
+        }
+        """)]
+    [InlineData("""
+        public object Filtered(bool onlyRich)
+        {
             var q = ctx.Customers.AsQueryable();
-            if (onlyRich) q = q.Where(c => c.CreditLimit > 2000);
+            if (onlyRich) q = q.OrderBy(c => c.CustomerName);
             return q.ToList();
         }
         """)]
     [InlineData("""
         public object Filtered(bool onlyRich)
         {
-            var q = onlyRich ? ctx.Customers.Where(c => c.CreditLimit > 2000) : ctx.Customers.AsQueryable();
-            return q.OrderBy(c => c.CustomerName).ToList();
+            var q = ctx.Customers.AsQueryable();
+            if (onlyRich) q = q.Where(c => c.CreditLimit > 2000); else q = q.Where(c => c.CreditLimit < 10);
+            return q.ToList();
+        }
+        """)]
+    [InlineData("""
+        public object Filtered(bool onlyRich)
+        {
+            var q = ctx.Customers.AsQueryable();
+            while (onlyRich) q = q.Where(c => c.CreditLimit > 2000);
+            return q.ToList();
         }
         """)]
     public void AQueryComposedAtRunTimeIsRefusedNamingTheVariable(string unit)
@@ -334,6 +351,79 @@ public class CodeQueryUnitTest
         Assert.All(failures, f => Assert.Contains("variable 'q'", f.Reason, StringComparison.Ordinal));
     }
 
+    /// <summary>
+    /// A query composed in a variable by filters under conditions over values (decision 241):
+    /// the provider gets one of a family of trees that differ only in which filters they
+    /// carry, and the one query that returns the rows of every member carries each filter as
+    /// "its condition does not hold, or the predicate does". A value the condition asks for
+    /// null is declared nullable; a flag the unit declares as bool needs no test for null.
+    /// </summary>
+    [Fact]
+    public void AQueryComposedByFiltersUnderConditionsIsOneQuery()
+    {
+        var result = Convert(
+            ORMEnum.EFCore,
+            ORMEnum.Dapper,
+            ConversionContentType.CSharp,
+            """
+            public object Filtered(decimal? atLeast, bool named, string prefix)
+            {
+                IQueryable<Customer> q = ctx.Customers;
+                if (atLeast != null)
+                    q = q.Where(c => c.CreditLimit >= atLeast);
+                if (named)
+                {
+                    q = q.Where(c => c.CustomerName != null);
+                }
+                if (!string.IsNullOrEmpty(prefix))
+                    q = q.Where(c => c.CustomerName.StartsWith(prefix));
+                q = q.Where(c => c.CustomerID > 0);
+                return q.OrderBy(c => c.CustomerName).ToList();
+            }
+            """);
+
+        Assert.Empty(Failures(result));
+
+        var method = Assert.Single(Methods(result, ConversionContentType.CSharpQuery));
+        Assert.Contains("decimal? atLeast, bool named, string? prefix", method, StringComparison.Ordinal);
+        Assert.Contains("(@atLeast IS NULL OR c.CreditLimit >= @atLeast)", method, StringComparison.Ordinal);
+        Assert.Contains("(@named <> 1 OR c.CustomerName IS NOT NULL)", method, StringComparison.Ordinal);
+        Assert.Contains("(@prefix IS NULL OR @prefix + 'x' = 'x' OR c.CustomerName LIKE", method, StringComparison.Ordinal);
+        Assert.Contains("c.CustomerID > 0", method, StringComparison.Ordinal);
+        Assert.Contains("ORDER BY c.CustomerName ASC", method, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// The condition of the if is read only where it is one over the values the caller
+    /// supplies that SQL repeats exactly (decision 241). A text compared with a text - C#
+    /// by ordinal, the database by its collation -, a call, a value of the row are not, and
+    /// the query is then composed at run time as far as the tool can say.
+    /// </summary>
+    [Theory]
+    [InlineData("kind == \"rich\"")]
+    [InlineData("Allowed(kind)")]
+    [InlineData("kind.StartsWith(\"r\")")]
+    public void AConditionThatIsNotOneOverSuppliedValuesRefusesTheQuery(string condition)
+    {
+        var result = Convert(
+            ORMEnum.EFCore,
+            ORMEnum.Dapper,
+            ConversionContentType.CSharp,
+            $$"""
+            public object Filtered(string kind)
+            {
+                IQueryable<Customer> q = ctx.Customers;
+                if ({{condition}})
+                    q = q.Where(c => c.CreditLimit > 2000);
+                return q.ToList();
+            }
+            """);
+
+        Assert.Empty(Methods(result, ConversionContentType.CSharpQuery));
+        var failure = Assert.Single(Failures(result));
+        Assert.Contains("is added to the query only if", failure.Reason, StringComparison.Ordinal);
+    }
+
     private static ConversionResult ConvertClass(string content) =>
         ConversionHandler.Convert(ORMEnum.EFCore, ORMEnum.Dapper, [new() { ContentType = ConversionContentType.CSharp, Content = content, Name = Unit }]);
 
@@ -344,10 +434,10 @@ public class CodeQueryUnitTest
     /// without a word and the class around it came out as an entity.
     /// </summary>
     [Theory]
-    [InlineData("IQueryable<Customer> q = ctx.Customers; if (onlyRich) q = q.Where(c => c.CreditLimit > 2000); return q.ToList();", 1)]
-    [InlineData("IQueryable<Customer> q = (IQueryable<Customer>)ctx.Customers; if (onlyRich) q = q.Where(c => c.CreditLimit > 2000); return q.ToList();", 1)]
+    [InlineData("IQueryable<Customer> q = ctx.Customers; if (onlyRich) q = q.OrderBy(c => c.CreditLimit); return q.ToList();", 1)]
+    [InlineData("IQueryable<Customer> q = (IQueryable<Customer>)ctx.Customers; if (onlyRich) q = q.Take(5); return q.ToList();", 1)]
     [InlineData("IQueryable<Customer> q = onlyRich ? ctx.Customers.Where(c => c.CreditLimit > 2000) : ctx.Customers; return q.OrderBy(c => c.CustomerName).ToList();", 2)]
-    [InlineData("var all = ctx.Customers; IQueryable<Customer> q = all; if (onlyRich) q = q.Where(c => c.CreditLimit > 2000); return q.ToList();", 1)]
+    [InlineData("var all = ctx.Customers; IQueryable<Customer> q = all; if (onlyRich) q = q.Where(c => c.CreditLimit > 2000); else q = q.Where(c => c.CreditLimit < 5); return q.ToList();", 1)]
     public void ARootAloneComposedAtRunTimeIsRefusedNamingTheVariable(string body, int refusals)
     {
         var result = ConvertClass($$"""

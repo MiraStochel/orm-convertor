@@ -5,6 +5,7 @@ using Common.Xml;
 using JavaEntityParsing;
 using Model;
 using Model.AbstractRepresentation;
+using Model.AbstractRepresentation.Enums;
 
 namespace MyBatisWrappers;
 
@@ -121,7 +122,7 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
             var element = LangType.Scalar(p.Type!.Value);
             var type = p.IsCollection
                 ? $"Collection<{JavaTypeConvertor.ToString(element, forceWrapper: true)}>"
-                : JavaTypeConvertor.ToString(element);
+                : JavaTypeConvertor.ToString(element, forceWrapper: p.MayBeNull);
 
             return $"@Param(\"{name}\") {type} {name}";
         }));
@@ -150,8 +151,34 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
             var name = QueryParameterNaming.IdentifierFor(parameter);
             var datetime = ComparisonWithDatetime(parameter) == AbstractWrappers.DatetimeComparison.Datetime;
             var item = datetime ? "CAST(#{item} AS datetime)" : "#{item}";
+
+            // A parameter the query tests for NULL may be bound to none (decision 241), and
+            // MyBatis hands a null over without a type, which SQL Server takes for a
+            // varbinary - an error beside a text (measured by MyBatisDynamicStatementClaimsTest).
+            // The placeholder states the JDBC type of the scalar, so the null is typed.
+            var bound = parameter is { MayBeNull: true, IsCollection: false } && JdbcTypeOf(parameter.Type) is { } jdbcType
+                ? $"#{{{name},jdbcType={jdbcType}}}"
+                : $"#{{{name}}}";
             return parameter.IsCollection
                 ? $"<foreach item=\"item\" collection=\"{name}\" open=\"(\" separator=\",\" close=\")\">{item}</foreach>"
-                : datetime ? $"CAST(#{{{name}}} AS datetime)" : $"#{{{name}}}";
+                : datetime ? $"CAST({bound} AS datetime)" : bound;
         });
+
+    /// <summary>The JDBC type MyBatis sets a null of the scalar with, or null for a scalar that has no one type there.</summary>
+    private static string? JdbcTypeOf(ScalarType? scalar) => scalar switch
+    {
+        ScalarType.Bool => "BOOLEAN",
+        ScalarType.Byte => "TINYINT",
+        ScalarType.Short => "SMALLINT",
+        ScalarType.Int => "INTEGER",
+        ScalarType.Long => "BIGINT",
+        ScalarType.Decimal => "DECIMAL",
+        ScalarType.Float => "REAL",
+        ScalarType.Double => "DOUBLE",
+        ScalarType.String or ScalarType.Char => "NVARCHAR",
+        ScalarType.DateTime => "TIMESTAMP",
+        ScalarType.Date => "DATE",
+        ScalarType.TimeOfDay => "TIME",
+        _ => null,
+    };
 }

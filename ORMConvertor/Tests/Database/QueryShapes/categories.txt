@@ -755,3 +755,41 @@ NHibernate = nhibernate/FindWholeEntityOverARepeatingJoin.hql
 EclipseLink = eclipselink/FindWholeEntityOverARepeatingJoin.jpql
 MyBatis = mybatis/FindWholeEntityOverARepeatingJoinMapper.xml
 fallbackBy = Hibernate:Projection
+
+# The two cheapest lines and every line that ties with the second (decision 244): a slice
+# that takes the rows tying with its last one, which changes what the count stands for -
+# two lines share the second price, so the result holds three. T-SQL states it as TOP …
+# WITH TIES and HQL 7.4 as fetch first … rows with ties; LINQ, HQL 5.7 and JPQL have no
+# such slice. T-SQL writes it as it stood; every other target writes the query in native SQL.
+[SliceWithTies]
+Dapper = dapper/FindSliceWithTies.sql
+Hibernate = hibernate/FindSliceWithTies.jpql
+MyBatis = mybatis/FindSliceWithTiesMapper.xml
+fallbackBy = EFCore:Pagination, NHibernate:Pagination, Hibernate:Pagination, EclipseLink:Pagination
+
+# The latest order of every customer that is not cancelled, or none: OUTER APPLY onto a
+# SELECT TOP (1) correlated by an equality (decision 244), which only T-SQL states. It is
+# read as the left join onto the applied rows numbered per customer - the shape of the best
+# row per group above with a join in place of the filter -, so the same three targets write
+# it in native SQL under the first construct their language lacks, and HQL 7.4 joins the
+# intermediate result in its own language. The walk-in customer, whose orders are all
+# cancelled, keeps its row without an order, which an inner join would lose.
+[LatestRowPerGroupByApply]
+Dapper = dapper/FindLatestRowPerGroupByApply.sql
+MyBatis = mybatis/FindLatestRowPerGroupByApplyMapper.xml
+fallbackBy = EFCore:WindowFunction, NHibernate:IntermediateResult, EclipseLink:IntermediateResult
+
+# A filter the caller may leave out (decision 241): each of two conditions holds, or its
+# parameter is NULL. SQL, HQL and JPQL state it as that disjunction; MyBatis as an <if> over
+# the condition and LINQ as a Where the code adds to the query under an if - one statement
+# of a family, read as the one condition that returns the rows of every member. The
+# parameter the query tests for NULL is declared nullable in every target. Dapper states no
+# mapping to type the parameters from, as in the category above.
+[FilterUnderATestOfAParameter]
+Dapper = dapper/FindFilterUnderATestOfAParameter.sql
+EFCore = efcore/FindFilterUnderATestOfAParameter.query.cs
+NHibernate = nhibernate/FindFilterUnderATestOfAParameter.hql
+Hibernate = hibernate/FindFilterUnderATestOfAParameter.jpql
+EclipseLink = eclipselink/FindFilterUnderATestOfAParameter.jpql
+MyBatis = mybatis/FindFilterUnderATestOfAParameterMapper.query.java, mybatis/FindFilterUnderATestOfAParameterMapper.xml
+refusedWithoutCatalog = Dapper:QueryParameter

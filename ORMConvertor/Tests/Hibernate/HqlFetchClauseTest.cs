@@ -133,13 +133,11 @@ public class HqlFetchClauseTest
     }
 
     [Theory]
-    [InlineData(" fetch first 3 rows with ties", "with ties")]
-    [InlineData(" fetch next 3 row with ties", "with ties")]
     [InlineData(" fetch first 50 percent rows only", "a percentage")]
     [InlineData(" fetch first 12.5 percent rows only", "a percentage")]
     [InlineData(" fetch first :share percent rows only", "a percentage")]
     [InlineData(" fetch first 50 percent rows with ties", "a percentage")]
-    [InlineData(" offset 2 rows fetch first 3 rows with ties", "with ties")]
+    [InlineData(" offset 2 rows fetch first 3 rows with ties", "without an offset")]
     public void AFetchClauseThatTakesOtherRowsThanACountRefusesTheArtifact(string clause, string named)
     {
         var builder = FromHql(new DapperSqlQueryBuilder(), Ordered + clause);
@@ -150,6 +148,17 @@ public class HqlFetchClauseTest
             r => r.Kind == ConversionRecordKind.Failure && r.Feature == QueryFeature.Pagination && r.Reason.Contains(named, StringComparison.Ordinal));
         Assert.DoesNotContain(builder.Records, r => r.Reason.Contains("could not be parsed", StringComparison.Ordinal));
     }
+
+    /// <summary>
+    /// With ties is the slice that takes the rows tying with its last one (decision 244,
+    /// measured by <c>hibernate/SliceSpellingClaimsTest</c>): T-SQL writes it as TOP … WITH TIES.
+    /// </summary>
+    [Theory]
+    [InlineData(" fetch first 3 rows with ties", "SELECT TOP (3) WITH TIES o.OrderId")]
+    [InlineData(" fetch next 3 row with ties", "SELECT TOP (3) WITH TIES o.OrderId")]
+    [InlineData(" fetch first :n rows with ties", "SELECT TOP (@n) WITH TIES o.OrderId")]
+    public void AFetchClauseWithTiesIsTheSliceWithTies(string clause, string expected)
+        => Assert.StartsWith(expected, Sql(Ordered + clause));
 
     /// <summary>What Hibernate refuses is not read: a second limit of the rows, and a clause cut short.</summary>
     [Theory]
