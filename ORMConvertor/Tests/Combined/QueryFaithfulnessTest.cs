@@ -280,6 +280,22 @@ public class QueryFaithfulnessTest
         Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Failure && r.Feature == feature);
     }
 
+    /// <summary>The refusal of a grouping with subtotals names the construct the query wrote, not a key it could not read.</summary>
+    [Theory]
+    [InlineData("GROUP BY ROLLUP(c.Country)", "ROLLUP")]
+    [InlineData("GROUP BY CUBE(c.Country, c.City)", "CUBE")]
+    [InlineData("GROUP BY GROUPING SETS ((c.Country), ())", "GROUPING SETS")]
+    public void AGroupingWithSubtotalsIsRefusedByName(string grouping, string named)
+    {
+        var builder = new EFCoreLinqQueryBuilder();
+        new DapperSqlQueryParser(() => builder).Parse(ConversionContentType.SqlQuery, "SELECT c.Country, COUNT(*) FROM Customers c " + grouping);
+
+        Assert.Empty(builder.Build());
+        var refusal = Assert.Single(builder.Records, r => r.Kind == ConversionRecordKind.Failure && r.Feature == QueryFeature.Grouping);
+        Assert.Contains($"The grouping uses {named} in ", refusal.Reason, StringComparison.Ordinal);
+        Assert.Contains("rows of subtotals", refusal.Reason, StringComparison.Ordinal);
+    }
+
     /// <summary>
     /// The rule reaches past the SELECT the reader translates: a statement beside it, a WITH
     /// clause in front of it, an INTO after it, an assignment to a variable in it, a FOR

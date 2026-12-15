@@ -1370,6 +1370,28 @@ public class SqlQueryReader(
                 continue;
             }
 
+            // ROLLUP, CUBE and GROUPING SETS add rows of subtotals to those of the grouping; the
+            // representation carries none of them (decision 244) and the refusal names the one
+            // the query uses, with the text it wrote.
+            var grouped = specification switch
+            {
+                RollupGroupingSpecification => "ROLLUP",
+                CubeGroupingSpecification => "CUBE",
+                GroupingSetsGroupingSpecification => "GROUPING SETS",
+                GrandTotalGroupingSpecification => "the grand total ()",
+                _ => null,
+            };
+
+            if (grouped is not null)
+            {
+                unread = null;
+                Report(
+                    ConversionRecordKind.Failure,
+                    $"The grouping uses {grouped} in '{Print(specification)}', which adds rows of subtotals the query representation does not carry, and a query grouped without it would return different rows; no artifact was generated.",
+                    QueryFeature.Grouping);
+                continue;
+            }
+
             var (what, category) = unread ?? ("a grouping key that is neither a column nor an expression", QueryFeature.Grouping);
             unread = null;
             Report(
