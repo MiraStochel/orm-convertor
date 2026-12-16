@@ -12,7 +12,7 @@ namespace Tests.NHibernate;
 /// (decision 155), that it compensates == and != for NULL but writes a negation as SQL's NOT
 /// and Contains over a subquery as IN (decision 156), that its Average over a whole number is
 /// the average in floating point and cast into int SQL's AVG again (decision 161), that TrimEnd() is
-/// RTRIM (decision 169). A fact the provider stops
+/// RTRIM (decision 169), that it translates no Reverse(), with an ordering or without (decision 250). A fact the provider stops
 /// holding on an upgrade shows up here, beside the hook that assumes it.
 /// </summary>
 public class NHibernateLinqProviderTest
@@ -134,6 +134,8 @@ public class NHibernateLinqProviderTest
         { "ordering after Distinct", "session.Query<Customer>().Select(c => new { c.CustomerName }).Distinct().OrderBy(p => p.CustomerName)" },
         { "Count with a predicate over join tuples", InnerJoin + ".GroupBy(t => t.c.CustomerName).Select(g => new { Name = g.Key, Rated = g.Count(e => e.o.Rating != null) })" },
         { "Sum over distinct values", "session.Query<Order>().GroupBy(o => o.CustomerId).Select(g => new { Id = g.Key, S = g.Select(e => e.Total).Distinct().Sum() })" },
+        { "Reverse after an ordering", "session.Query<Order>().OrderBy(o => o.Total).Reverse()" },
+        { "Reverse without an ordering", "session.Query<Order>().Reverse()" },
     };
 
     [Theory]

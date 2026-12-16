@@ -256,6 +256,22 @@ public class EFCoreLinqQueryParser(
     protected override bool ProviderStepIgnoresRowFilters(InvocationExpressionSyntax step)
         => step.Expression is MemberAccessExpressionSyntax { Name.Identifier.Text: "IgnoreQueryFilters" } && step.ArgumentList.Arguments.Count == 0;
 
+    /// <summary>
+    /// The steps of EF Core 10's query API that leave the rows as they are (decision 250): they
+    /// load related rows (<c>Include</c>, <c>ThenInclude</c>, <c>IgnoreAutoIncludes</c>), say
+    /// how the results are tracked, split the SQL into statements, tag it, hand the rows over
+    /// as an asynchronous stream, or run the query for its side effect on the context
+    /// (<c>Load</c>, <c>ForEach</c>). <c>IgnoreQueryFilters</c> is here too: what it reveals is
+    /// the entity's (decision 222).
+    /// </summary>
+    protected override bool ProviderStepLeavesTheRows(string method) => method is
+        "Include" or "ThenInclude" or "IgnoreAutoIncludes" or "AsTracking" or "AsNoTracking" or "AsNoTrackingWithIdentityResolution"
+        or "AsSplitQuery" or "AsSingleQuery" or "TagWith" or "TagWithCallSite" or "AsAsyncEnumerable" or "Load" or "ForEach"
+        or "IgnoreQueryFilters";
+
+    /// <summary>EF Core 10 translates <c>Reverse()</c> after an ordering as the ordering with every key inverted (<c>EFCore/EFCoreReverseProviderTest</c>).</summary>
+    protected override bool ProviderTranslatesReverse => true;
+
     protected override QueryFeature? ProviderStepChangesTheRowSet(string method) => method switch
     {
         "FromSql" or "FromSqlRaw" or "FromSqlInterpolated" => QueryFeature.Filtering,

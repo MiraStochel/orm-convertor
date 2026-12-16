@@ -179,7 +179,6 @@ public class TypedConstantTest
     [Theory]
     [InlineData(ORMEnum.Hibernate, "c.Token = '" + Guid + "'", "Guid")]
     [InlineData(ORMEnum.Hibernate, "c.Elapsed < '01:30:00'", "Duration")]
-    [InlineData(ORMEnum.EclipseLink, "c.Token = '" + Guid + "'", "Guid")]
     [InlineData(ORMEnum.EclipseLink, "c.Elapsed < '01:30:00'", "Duration")]
     public void AConstantWithoutALiteralInTheQueryLanguageGoesToNativeSql(ORMEnum target, string predicate, string scalar)
     {
@@ -189,6 +188,20 @@ public class TypedConstantTest
         Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Failure);
         Assert.Contains(builder.Records, r => r.Kind == ConversionRecordKind.Fallback && r.Reason.Contains($"is a {scalar}, for which the query language of {target} has no literal", StringComparison.Ordinal));
         Assert.Contains(built, s => s.ContentType == ConversionContentType.SqlQuery && s.Content.Contains(predicate, StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// EclipseLink writes a GUID as the String of its text (decision 254), so a constant compared
+    /// with a GUID column is a string literal of JPQL, which SQL Server converts into the
+    /// uniqueidentifier it compares with (eclipselink/ColumnTypeClaimsTest).
+    /// </summary>
+    [Fact]
+    public void EclipseLinkWritesAGuidConstantAsAStringLiteral()
+    {
+        var builder = Sql(new EclipseLinkJpqlQueryBuilder(), "c.Token = '" + Guid + "'");
+
+        Assert.Contains("c.Token = '" + Guid + "'", Artifact(builder, ConversionContentType.JpqlQuery));
+        Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Fallback);
     }
 
     // ---- The JPQL reader takes back what the builder writes -------------------------

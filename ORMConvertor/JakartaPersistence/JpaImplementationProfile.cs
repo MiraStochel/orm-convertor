@@ -53,6 +53,7 @@ namespace JakartaPersistence;
 /// <param name="DatetimeCast">The type name under which the implementation's JPQL converts a parameter into SQL Server's datetime, where a run measured that it reaches the server as written (decision 237): the driver binds a moment as a datetime2, and SQL Server compares a datetime column with it only after converting the column, whose three hundredths of a second no decimal fraction equals. A parameter compared with a datetime column is written <c>cast(:p as datetime)</c>; where the implementation has no such name, the query goes to native SQL, where it is <c>cast(?1 as datetime)</c>. EclipseLink 5.0.0 hands <c>datetime</c> through (eclipselink/MomentClaimsTest); Hibernate 7.4.5 has no name for it and refuses <c>sql('cast(? as datetime)', :p)</c> in a comparison: null.</param>
 /// <param name="CoalesceReadsTimeOfDayAtMilliseconds">Whether the implementation returns a coalesce over times of day in the select list at milliseconds, where a run measured that it does (decision 236): it takes the type the driver reports, java.sql.Time, and not the attribute's. The builder writes the query and records the loss of the fraction. EclipseLink 5.0.0 does it (eclipselink/TimeOfDayFractionClaimsTest); Hibernate 7.4.5 types the coalesce by the attribute.</param>
 /// <param name="NativeSqlReadsTimeOfDayAtMilliseconds">Whether the implementation returns a time of day projected by a native query without an entity class at milliseconds, where a run measured that it does (decision 236): the value comes as the driver reports the column, through java.sql.Time, whatever the mapping and the configuration. The builder writes the query and records the loss of the fraction. Hibernate 7.4.5 and EclipseLink 5.0.0 both do it (TimeOfDayFractionClaimsTest of both packages).</param>
+/// <param name="GuidAsText">Whether the implementation reads a uniqueidentifier into no java.util.UUID, where a run measured that it does not (decision 254): it takes the UUID for a byte array, fails to read the column (EclipseLink-3002) and binds a UUID that finds no row, without a word. The builders write a GUID - the property, the parameter, the constant compared with it - as the String of its text, which the driver hands over and SQL Server converts back into the uniqueidentifier it compares with, and record the property's loss of the type. EclipseLink 5.0.0 (eclipselink/ColumnTypeClaimsTest); Hibernate 7.4.5 reads and binds a UUID itself (hibernate/ColumnTypeClaimsTest).</param>
 public sealed record JpaImplementationProfile(
     ORMEnum Implementation,
     string SpecificationLevel,
@@ -96,7 +97,8 @@ public sealed record JpaImplementationProfile(
     IReadOnlySet<ScalarType>? TemporalParametersAsText = null,
     string? DatetimeCast = null,
     bool CoalesceReadsTimeOfDayAtMilliseconds = false,
-    bool NativeSqlReadsTimeOfDayAtMilliseconds = false);
+    bool NativeSqlReadsTimeOfDayAtMilliseconds = false,
+    bool GuidAsText = false);
 
 /// <summary>
 /// The type names a Jakarta Persistence implementation converts an average into so that it

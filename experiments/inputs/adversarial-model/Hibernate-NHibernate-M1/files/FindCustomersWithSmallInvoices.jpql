@@ -1,0 +1,4 @@
+select c
+from Customer c
+join Invoice i on i.customer = c
+where i.total < 500

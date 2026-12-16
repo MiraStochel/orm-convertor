@@ -465,7 +465,7 @@ final class Judge {
         // The method of the reply, by name: the first letter in lower case, then as the item
         // writes it, then in any case.
         List<Method> methods = host.candidates();
-        String name = item.name();
+        String name = item.query();
         String lower = lowerFirst(name);
         List<Method> named = named(methods, lower, false);
         if (named.isEmpty() && !lower.equals(name)) {
@@ -491,7 +491,7 @@ final class Judge {
                 }
             }
         }
-        if (named.isEmpty() && input.items.size() == 1 && !methods.isEmpty()) {
+        if (named.isEmpty() && input.items.stream().map(Input.Item::query).distinct().count() == 1 && !methods.isEmpty()) {
             // The input has one item and the reply one query: a producer that was given no name
             // for the query (the source states none) cannot have written the item's.
             Set<String> names = new HashSet<>();

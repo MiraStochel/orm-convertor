@@ -1,0 +1,6 @@
+reply	target	item	status
+right	NHibernate	FindBuyers	agrees
+right	NHibernate	FindCustomersInCity	agrees
+right	NHibernate	FindInvoicesWithCustomer	agrees
+right	NHibernate	FindProductsTagged	agrees
+right	NHibernate	FindProductsAbovePrice	agrees

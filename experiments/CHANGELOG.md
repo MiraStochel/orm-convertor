@@ -2,6 +2,18 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry says what changed and why.
 
+## 2026-12-15
+
+- `inputs/adversarial-model/` (12 inputs, 90 items), `inputs/adversarial-tool/` (5 inputs, 32 items) and `inputs/untranslatable/` (4 inputs, 27 items): the first content of the three populations, written by hand. Reason: the method takes every cell of these populations and the folder held none.
+- An input may name its `targets`. Reason: an adversarial input is made for one direction, since the difficulty lies in what the target framework does, and a cell for another target would measure something the input was not checked for.
+- An item may name its `query`. Reason: a statement that builds its text from its arguments shows what it does only when it is called more than once, and an item has one set of arguments.
+- `check/` of an input and `inputs/check.sh`. Reason: the method asks that an adversarial input show beforehand that its data tell a wrong translation from a right one, and that a translatable input have a translation whose every item agrees. The replies and the statuses the judges gave them are now part of the input.
+- The single-query rule of the judges reads "the items of the input call one query" instead of "the input has one item".
+- References of items whose source binds a moment as `datetime` state `CAST(@p AS datetime)`. Reason: a judge binds a moment argument of a reference as `datetime2`, and against a `datetime` column the two return other rows.
+- The inputs of `adversarial-tool` hold what the tool refused or lost on 2026-12-16, in the tree that follows commit `e1460f3`. Constructs it translated by then were taken out of the inputs they were first written into.
+- The trial attempts of models that led to the choice of `adversarial-model` are preliminary and are not in the folder.
+- Not done: no run, no frozen sample, no producer settings. The reports of trial attempts over `untranslatable` were not rated against the rubric.
+
 ## 2026-12-09
 
 - `FORMATS.md`: the files the parts exchange. Written first, so that the judges, the drivers and the inputs could be built apart.

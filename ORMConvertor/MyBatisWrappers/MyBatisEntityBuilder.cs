@@ -388,24 +388,24 @@ public class MyBatisEntityBuilder : AbstractEntityBuilder
         var langType = property.Type
             ?? throw new NotSupportedException($"Property '{property.Name}' has no language type.");
 
-        // MyBatis 3.5.19 has no type handler for java.util.UUID: a <result> over one refuses
-        // the whole mapper, and automatic mapping under a resultType leaves the property null
-        // without a word. The driver hands a uniqueidentifier over as its text, which String
-        // reads under both, so the class carries the value as String (decision 210).
-        if (langType is { Category: LangTypeCategory.Scalar, ScalarType: ScalarType.Guid })
+        // The Java type MyBatis reads the column into (decision 254): a byte is a short, a
+        // duration over a time a time of day. MyBatis 3.5.19 has no type handler for
+        // java.util.UUID: a <result> over one refuses the whole mapper, and automatic mapping
+        // under a resultType leaves the property null without a word. The driver hands a
+        // uniqueidentifier over as its text, which String reads under both, so the class
+        // carries the value as String (decision 210).
+        var column = entityMap.PropertyMaps.FirstOrDefault(p => ReferenceEquals(p.Property, property))?.Type;
+        var written = JavaColumnScalar.Of(langType, column, guidAsText: true);
+        if (written.ScalarType == ScalarType.String && langType.ScalarType == ScalarType.Guid)
         {
-            langType = LangType.Scalar(ScalarType.String, langType.IsNullable);
-            Report(new ConversionRecord
-            {
-                Kind = ConversionRecordKind.Loss,
-                Framework = Descriptor.Framework,
-                Artifact = ConversionContentType.JavaEntity,
-                Entity = entityMap.Entity.Name,
-                Property = property.Name,
-                Reason = "MyBatis has no type handler for java.util.UUID, so the property is a String holding the text of the "
-                    + "value, which is what the driver hands a uniqueidentifier over as; the type UUID was dropped.",
-            });
+            Report(JavaColumnScalar.GuidAsTextRecord(Descriptor.Framework, entityMap.Entity.Name, property.Name, "MyBatis has no type handler for java.util.UUID"));
         }
+        else if (written.ScalarType == ScalarType.TimeOfDay && langType.ScalarType == ScalarType.Duration)
+        {
+            Report(JavaColumnScalar.TimeOfDayRecord(Descriptor.Framework, entityMap.Entity.Name, property.Name));
+        }
+
+        langType = written;
 
         var type = JavaTypeConvertor.ToString(langType, forceWrapper);
 

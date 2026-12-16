@@ -1,0 +1,124 @@
+{
+  "id": "NHibernate-Dapper-U1",
+  "population": "untranslatable",
+  "source": "NHibernate",
+  "stratum": {
+    "kind": "missing information",
+    "category": "a session filter, a user type and a named query defined outside the input"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "OrderRepository.cs", "lang": "csharp" },
+    { "file": "CustomerRepository.cs", "lang": "csharp" },
+    { "file": "ProductRepository.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method is named after its source method (`FindOrdersSince`, `FindCustomerByEmail`, …) and takes the open connection (`IDbConnection connection`) first and then one parameter for each parameter of its source method, under the same name (`FindOrdersSince` takes `since`, a `DateTime`; `FindClearanceProducts` takes `maxPrice`, a decimal). A query that returns entities returns rows of the entity class; `FindCustomerNames` returns `List<dynamic>` rows with the columns `CustomerId` and `Name`. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source method returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindOrdersSince",
+      "args": {
+        "since": "2025-03-01T00:00:00"
+      },
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindOrdersSince.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindOrderLines",
+      "args": {
+        "companyId": 1,
+        "orderId": 1
+      },
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "LineNumber",
+        "ProductId",
+        "Quantity",
+        "UnitPrice"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindOrderLines.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCustomerByEmail",
+      "args": {
+        "email": "bob@example.com"
+      },
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name",
+        "Email"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomerByEmail.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCustomerNames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerNames.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "args": {
+        "minPrice": 100
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindProductsAbovePrice.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindClearanceProducts",
+      "args": {
+        "maxPrice": 10
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindClearanceProducts.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

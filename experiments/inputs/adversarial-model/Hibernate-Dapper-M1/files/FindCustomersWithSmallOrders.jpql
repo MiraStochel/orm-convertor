@@ -1,0 +1,4 @@
+select c
+from Customer c
+join Order o on o.customer = c
+where o.total < 500

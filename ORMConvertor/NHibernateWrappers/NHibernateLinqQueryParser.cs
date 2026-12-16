@@ -89,6 +89,17 @@ public class NHibernateLinqQueryParser(
         => NHibernateFilterJoins.MadeInner(predicate, joinsCrossed);
 
     /// <summary>
+    /// The steps of NHibernate 5.7.0's query API that leave the rows as they are (decision
+    /// 250): eager fetching (<c>EagerFetchingExtensionMethods</c>), and the options of the query
+    /// in <c>LinqExtensionMethods</c> - its cache, timeout and lock -, and <c>ToFuture</c>, which
+    /// defers the same rows to a batch.
+    /// </summary>
+    protected override bool ProviderStepLeavesTheRows(string method) => method is
+        "Fetch" or "FetchMany" or "ThenFetch" or "ThenFetchMany"
+        or "WithOptions" or "SetOptions" or "WithLock" or "Cacheable" or "CacheMode" or "CacheRegion" or "Timeout"
+        or "ToFuture";
+
+    /// <summary>
     /// The static classes of NHibernate 5.7.0's query steps: <c>LinqExtensionMethods</c>
     /// (<c>ToListAsync</c>, <c>CountAsync</c>, <c>WithLock</c> …),
     /// <c>EagerFetchingExtensionMethods</c> (<c>Fetch</c> …) and <c>DmlExtensionMethods</c>, the

@@ -9,6 +9,7 @@ internal sealed record InputArgument(string Name, JsonElement Value);
 
 internal sealed record InputItem(
     string Name,
+    string Query,
     IReadOnlyList<InputArgument> Args,
     bool Ordered,
     IReadOnlyList<string> Fields,
@@ -42,6 +43,9 @@ internal sealed class Input
 
     public Dictionary<string, string> Call { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>The targets the input is made for. Empty: every target but the source.</summary>
+    public List<string> Targets { get; } = [];
+
     public List<InputItem> Items { get; } = [];
 
     /// <summary>`NOTICE.md` and `LICENSE.txt` of the input, where it has them.</summary>
@@ -60,9 +64,9 @@ internal static partial class Inputs
 
     private static readonly string[] Verified = ["source-run", "canonical", "unverified"];
 
-    private static readonly string[] Fields = ["id", "population", "source", "stratum", "origin", "schema", "fixture", "files", "call", "items"];
+    private static readonly string[] Fields = ["id", "population", "source", "stratum", "origin", "schema", "fixture", "files", "call", "targets", "items"];
 
-    private static readonly string[] ItemFields = ["name", "args", "ordered", "fields", "returns", "reference", "referenceVerified"];
+    private static readonly string[] ItemFields = ["name", "query", "args", "ordered", "fields", "returns", "reference", "referenceVerified"];
 
     private const string SchemaPlaceholder = "{{schema}}";
 
@@ -272,6 +276,37 @@ internal static partial class Inputs
             }
         }
 
+        if (root_.TryGetProperty("targets", out var targets))
+        {
+            if (targets.ValueKind != JsonValueKind.Array || targets.GetArrayLength() == 0
+                || targets.EnumerateArray().Any(target => target.ValueKind != JsonValueKind.String))
+            {
+                Problem("`targets` must be a non-empty array of frameworks.");
+            }
+            else
+            {
+                foreach (var target in targets.EnumerateArray().Select(target => target.GetString()!))
+                {
+                    if (!frameworks.Has(target))
+                    {
+                        Problem($"`targets` names '{target}', which is none of the six frameworks.");
+                    }
+                    else if (target == input.Source)
+                    {
+                        Problem($"`targets` names '{target}', the source of the input.");
+                    }
+                    else if (input.Targets.Contains(target))
+                    {
+                        Problem($"`targets` names '{target}' twice.");
+                    }
+                    else
+                    {
+                        input.Targets.Add(target);
+                    }
+                }
+            }
+        }
+
         if (root_.TryGetProperty("items", out var items))
         {
             if (items.ValueKind != JsonValueKind.Array)
@@ -348,6 +383,12 @@ internal static partial class Inputs
                 Problem($"item {name} is listed twice.");
             }
 
+            var query = String(entry, "query", $"items[{name}].", required: false);
+            if (query is not null && !Identifier().IsMatch(query))
+            {
+                Problem($"item {name}: the query '{query}' is no identifier.");
+            }
+
             var args = new List<InputArgument>();
             if (entry.TryGetProperty("args", out var arguments))
             {
@@ -420,7 +461,7 @@ internal static partial class Inputs
             }
 
             return problems.Count == before
-                ? new InputItem(name, args, ordered, fields, returns!, reference!, verified!)
+                ? new InputItem(name, query ?? name, args, ordered, fields, returns!, reference!, verified!)
                 : null;
         }
     }

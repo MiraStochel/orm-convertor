@@ -242,4 +242,4 @@ Fixed and written into `producers/` before the first attempt: the exact identifi
 | How many models are measured, and which. | open. The protocol needs at least one. A model with open weights lets a reviewer repeat the run without an account. |
 | Size of the sample and number of attempts per cell. | open. Fixed at the freeze. |
 | Which channel carries the headline numbers of time and cost. | open. `api` and `local` give a billed cost and a time without a client around the request. |
-| Content of the adversarial populations and of `untranslatable`. | open. |
+| Content of the adversarial populations and of `untranslatable`. | a first content is in `inputs/`. Open to change until the first run. |

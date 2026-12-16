@@ -1,0 +1,4 @@
+select c
+from Customer c
+join c.orders o
+where o.total >= 1000

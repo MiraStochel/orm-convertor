@@ -150,11 +150,11 @@ public class ExpressionOperandTest
         Assert.DoesNotContain(decimals.Records, r => r.Kind == ConversionRecordKind.Convention && r.Feature == QueryFeature.Expression);
     }
 
-    /// <summary>ISNULL is T-SQL's own spelling of a two-argument COALESCE and comes back as COALESCE.</summary>
+    /// <summary>ISNULL is a function of its own, typed by its first argument, and SQL writes it back as ISNULL (decision 252).</summary>
     [Fact]
-    public void IsNullReadsAsCoalesce()
+    public void IsNullComesBackAsIsNull()
     {
-        Assert.Contains("COALESCE(p.Notes, 'none') = 'none'", ToSql(Sql(new DapperSqlQueryBuilder(), "SELECT * FROM Sales.Products p WHERE ISNULL(p.Notes, 'none') = 'none'")), StringComparison.Ordinal);
+        Assert.Contains("ISNULL(p.Notes, 'none') = 'none'", ToSql(Sql(new DapperSqlQueryBuilder(), "SELECT * FROM Sales.Products p WHERE ISNULL(p.Notes, 'none') = 'none'")), StringComparison.Ordinal);
     }
 
     /// <summary>A parameter inside a concatenation is a string in the signature, from every source.</summary>

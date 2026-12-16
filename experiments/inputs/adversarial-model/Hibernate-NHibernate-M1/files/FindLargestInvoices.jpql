@@ -1,0 +1,4 @@
+select i.invoiceId as invoiceId, i.total as total
+from Invoice i
+order by i.total desc
+fetch first 2 rows with ties

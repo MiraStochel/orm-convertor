@@ -1881,7 +1881,7 @@ public class SqlQueryReader(
     /// <summary>
     /// A function call: one of the five aggregates over a column, over the whole row or
     /// over an expression; a function of the vocabulary under its T-SQL name - <c>ISNULL</c>
-    /// is a COALESCE of two, <c>CONCAT</c> of several arguments is nested, <c>GETDATE()</c>
+    /// is its own, typed by its first argument (decision 252), <c>CONCAT</c> of several arguments is nested, <c>GETDATE()</c>
     /// and <c>CURRENT_TIMESTAMP</c> are the same moment, and since decision 113
     /// <c>DATEADD</c>, <c>DATEDIFF</c>, <c>ROUND</c>, <c>SQRT</c>, <c>STRING_AGG</c> and the
     /// three ranking functions and the five aggregates over a window; anything else -
@@ -1917,7 +1917,7 @@ public class SqlQueryReader(
             case "RTRIM" when call.Parameters.Count == 1: return ReadCall(QueryFunction.TrimEnd, call.Parameters, call);
             case "SUBSTRING": return ReadCall(QueryFunction.Substring, call.Parameters, call);
             case "LEN": return ReadCall(QueryFunction.Length, call.Parameters, call);
-            case "ISNULL": return ReadCall(QueryFunction.Coalesce, call.Parameters, call);
+            case "ISNULL": return ReadCall(QueryFunction.IsNull, call.Parameters, call);
             case "COALESCE": return ReadCall(QueryFunction.Coalesce, call.Parameters, call);
             case "ABS": return ReadCall(QueryFunction.Abs, call.Parameters, call);
             case "YEAR": return ReadCall(QueryFunction.Year, call.Parameters, call);

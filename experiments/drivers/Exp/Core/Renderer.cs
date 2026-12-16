@@ -159,10 +159,19 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
 
         var text = new StringBuilder(opening);
         text.Append(" The caller compiles the translation, runs every query below and compares its rows with the rows the source query returns over the same data.\n");
-        foreach (var item in input.Items)
+        // Several items may call one query with other arguments: the query is described once, and
+        // an argument that is null in the first call takes its type from a call that gives a value.
+        foreach (var calls in input.Items.GroupBy(item => item.Query, StringComparer.Ordinal))
         {
-            var name = target.Language == "java" ? char.ToLowerInvariant(item.Name[0]) + item.Name[1..] : item.Name;
-            var arguments = item.Args.Count == 0 ? null : Enumerate(item.Args.Select(argument => $"`{argument.Name}` ({TypeWords(argument.Value)})"));
+            var item = calls.First();
+            var name = target.Language == "java" ? char.ToLowerInvariant(item.Query[0]) + item.Query[1..] : item.Query;
+            var arguments = item.Args.Count == 0 ? null : Enumerate(item.Args.Select(argument =>
+            {
+                var values = calls.SelectMany(call => call.Args).Where(other => other.Name == argument.Name).Select(other => other.Value).ToList();
+                var stated = values.FirstOrDefault(value => value.ValueKind != JsonValueKind.Null, argument.Value);
+                var nullable = values.Any(value => value.ValueKind == JsonValueKind.Null) && stated.ValueKind != JsonValueKind.Null;
+                return $"`{argument.Name}` ({TypeWords(stated)}{(nullable ? ", which may be null" : string.Empty)})";
+            }));
             text.Append("\n- `").Append(name).Append("`: ");
             text.Append(handle is null
                 ? arguments is null ? "The caller calls the mapper method with no argument." : $"The caller calls the mapper method with exactly these arguments, in this order: {arguments}."

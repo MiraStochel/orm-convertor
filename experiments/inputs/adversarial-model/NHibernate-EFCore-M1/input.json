@@ -1,0 +1,128 @@
+{
+  "id": "NHibernate-EFCore-M1",
+  "population": "adversarial-model",
+  "source": "NHibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "HQL averages, sums and paths as NHibernate computes them"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindDepartmentParents.hql", "lang": "hql" },
+    { "file": "FindAverageByProduct.hql", "lang": "hql" },
+    { "file": "FindBulkQuantities.hql", "lang": "hql" },
+    { "file": "FindBusyProducts.hql", "lang": "hql" },
+    { "file": "FindCustomerLabels.hql", "lang": "hql" },
+    { "file": "FindDepartmentsNotUnderTools.hql", "lang": "hql" },
+    { "file": "FindLinesAtOrAboveAverage.hql", "lang": "hql" },
+    { "file": "FindParentSumByName.hql", "lang": "hql" }
+  ],
+  "targets": [
+    "EFCore"
+  ],
+  "call": {
+    "EFCore": "Each query method takes the context (`DbContext ctx`) first; none of the queries has a parameter. A source `.hql` file is the HQL text the application passes to `session.CreateQuery`. Every query returns a projection: each element is an object - an anonymous type or a class - whose members carry the names of the aliases of the source query's select list. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "DepartmentId",
+        "ParentName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindDepartmentParents.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindAverageByProduct",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "AverageQuantity"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindAverageByProduct.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindBulkQuantities",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "BulkQuantity"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindBulkQuantities.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindBusyProducts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindBusyProducts.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomerLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Label"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLabels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "DepartmentId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindDepartmentsNotUnderTools.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "LineNumber",
+        "Quantity"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLinesAtOrAboveAverage.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindParentSumByName",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "ParentSum"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindParentSumByName.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

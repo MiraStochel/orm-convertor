@@ -1,5 +1,6 @@
 ﻿using AbstractWrappers.Descriptors;
 using Model;
+using Model.QueryInstructions.Conditions;
 
 namespace EFCoreWrappers;
 
@@ -114,8 +115,9 @@ public static class EFCoreDescriptor
         // EF Core 10 translates every function of the expression vocabulary from the
         // members of System.String and System.DateTime, Math.Abs and ?? (decision 107), and
         // since decision 113 the Add methods of DateTime, EF.Functions.DateDiff…, Math.Round,
-        // Math.Sqrt, ToString() and the numeric casts (verified against 10.0.10).
-        Functions = QueryFunctionVocabulary.All,
+        // Math.Sqrt, ToString() and the numeric casts (verified against 10.0.10). Not T-SQL's
+        // ISNULL, whose value has the type of its first argument (decision 252).
+        Functions = QueryFunctionVocabulary.AllBut(QueryFunction.IsNull),
         Constants = ConstantVocabulary.All,
 
         // What a LINQ chain cannot say - an aggregate over the whole result beside anything

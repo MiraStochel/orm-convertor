@@ -1,0 +1,4 @@
+select a.CompanyId as CompanyId, a.OrderId as OrderId, a.LineNumber as LineNumber,
+       listagg(a.Notes, '; ') within group (order by a.AllocationId asc) as Notes
+from ShopOrderLineAllocation a
+group by a.CompanyId, a.OrderId, a.LineNumber

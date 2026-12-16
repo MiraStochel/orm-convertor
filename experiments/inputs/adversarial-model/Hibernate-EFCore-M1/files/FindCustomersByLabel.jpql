@@ -1,0 +1,3 @@
+select c.CustomerId as CustomerId, c.Name as Name
+from ShopCustomer c
+where concat(c.Name, ' ', c.Notes) like '%e%'

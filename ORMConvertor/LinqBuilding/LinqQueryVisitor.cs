@@ -1302,7 +1302,7 @@ public abstract class LinqQueryVisitor(
     private bool IsCoalescedSum(QueryOperand operand)
         => CoalescesSum
            && operand is { IsExpression: true, IsAggregate: false }
-           && operand.Expression!.Function == QueryFunction.Coalesce
+           && operand.Expression!.Function is QueryFunction.Coalesce or QueryFunction.IsNull
            && operand.Expression.Arguments is [{ Function: "SUM" }, { IsConstant: true } zero]
            && IsZero(zero.Constant!);
 
@@ -1473,7 +1473,7 @@ public abstract class LinqQueryVisitor(
                 QueryFunction.TrimEnd => $"{Receiver(arguments[0])}.TrimEnd()",
                 QueryFunction.Substring => $"{Receiver(arguments[0])}.Substring({ZeroBased(arguments[1])}, {Operand(arguments[2])})",
                 QueryFunction.Length => $"{Receiver(arguments[0])}.Length",
-                QueryFunction.Coalesce => Afresh(() => Coalesce(arguments)),
+                QueryFunction.Coalesce or QueryFunction.IsNull => Afresh(() => Coalesce(arguments)),
                 QueryFunction.Abs => $"Math.Abs({Operand(arguments[0])})",
                 QueryFunction.Year => $"{Receiver(arguments[0])}.Year",
                 QueryFunction.Month => $"{Receiver(arguments[0])}.Month",
@@ -1761,7 +1761,7 @@ public abstract class LinqQueryVisitor(
         return expression.IsCall && expression.Function switch
         {
             QueryFunction.Cast => NullableElementType(expression.Arguments![0]) is not null,
-            QueryFunction.Coalesce => LiftsToNullable(expression.Arguments![^1]),
+            QueryFunction.Coalesce or QueryFunction.IsNull => LiftsToNullable(expression.Arguments![^1]),
             QueryFunction.Round => LiftsToNullable(expression.Arguments![0]),
             _ => false,
         };
@@ -1899,7 +1899,7 @@ public abstract class LinqQueryVisitor(
             return false;
         }
 
-        if (operand.Expression!.Function == QueryFunction.Coalesce)
+        if (operand.Expression!.Function is QueryFunction.Coalesce or QueryFunction.IsNull)
         {
             return IsNeverNull(operand.Expression.Arguments![^1]);
         }

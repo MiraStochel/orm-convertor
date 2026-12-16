@@ -41,6 +41,10 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
     /// </summary>
     protected override bool WritesPositionalParameters => true;
 
+    /// <summary>The Java type the implementation reads the column into (decision 254).</summary>
+    protected override Model.AbstractRepresentation.Enums.ScalarType ScalarOverColumn(Model.AbstractRepresentation.Enums.ScalarType scalar, Model.AbstractRepresentation.PropertyMap column)
+        => JavaEntityParsing.JavaColumnScalar.Of(scalar, column.Type, profile.GuidAsText);
+
     protected override List<ConversionSource> Emit(string sql, string? resultEntity)
     {
         if (RefusesAnEntityOverDifferentRows(resultEntity, "createNativeQuery with the entity class"))
@@ -138,7 +142,7 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
         {
             var plain =
                 $$""""
-                public static Query {{MethodName}}(EntityManager em{{JpaQueryMethod.Parameters(Parameters)}}) {
+                public static Query {{MethodName}}(EntityManager em{{JpaQueryMethod.Parameters(Parameters, profile.GuidAsText)}}) {
                     return em.createNativeQuery("""
                 {{JpaQueryMethod.TextBlock(text)}}
                         """{{resultClass}}){{hint}}{{binding}};
@@ -172,7 +176,7 @@ public sealed class JpaNativeSqlQueryBuilder(TargetFrameworkDescriptor descripto
 
         var method =
             $$""""
-            public static Query {{MethodName}}(EntityManager em{{JpaQueryMethod.Parameters(Parameters)}}) {
+            public static Query {{MethodName}}(EntityManager em{{JpaQueryMethod.Parameters(Parameters, profile.GuidAsText)}}) {
                 var position = {{fixedParameters.Count}};{{placeholders}}
                 var query = em.createNativeQuery("""
             {{JpaQueryMethod.TextBlock(text)}}

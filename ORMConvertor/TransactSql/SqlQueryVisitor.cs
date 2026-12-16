@@ -360,6 +360,7 @@ public class SqlQueryVisitor(
                 QueryFunction.Substring => $"SUBSTRING({arguments[0]}, {arguments[1]}, {arguments[2]})",
                 QueryFunction.Length => $"LEN({arguments[0]})",
                 QueryFunction.Coalesce => $"COALESCE({string.Join(", ", arguments)})",
+                QueryFunction.IsNull => $"ISNULL({arguments[0]}, {arguments[1]})",
                 QueryFunction.Abs => $"ABS({arguments[0]})",
                 QueryFunction.Year => $"YEAR({arguments[0]})",
                 QueryFunction.Month => $"MONTH({arguments[0]})",

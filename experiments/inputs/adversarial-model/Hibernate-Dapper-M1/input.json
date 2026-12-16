@@ -1,0 +1,122 @@
+{
+  "id": "Hibernate-Dapper-M1",
+  "population": "adversarial-model",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "an entity selected alone over a join that repeats it, and moments"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Customer.java", "lang": "java" },
+    { "file": "Product.java", "lang": "java" },
+    { "file": "Order.java", "lang": "java" },
+    { "file": "OrderLine.java", "lang": "java" },
+    { "file": "FindCustomersWithLargeOrders.jpql", "lang": "jpql" },
+    { "file": "FindProductsInBulkLines.jpql", "lang": "jpql" },
+    { "file": "FindCustomersWithSmallOrders.jpql", "lang": "jpql" },
+    { "file": "FindCustomersBuyingChisels.jpql", "lang": "jpql" },
+    { "file": "FindOrdersPlacedSince.jpql", "lang": "jpql" },
+    { "file": "FindOrdersPlacedAt.jpql", "lang": "jpql" },
+    { "file": "FindOrderCountsPerCustomer.jpql", "lang": "jpql" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method takes the open connection (`IDbConnection connection`) first and then one parameter for each parameter of its source query, under the name the source gives it (`since` and `placedAt` are `DateTime` values). A source `.jpql` file is the HQL text the application passes to `em.createQuery`. A query that selects an entity returns objects of the translated entity class, the others return objects whose members carry the aliases of the source query's select list. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersWithLargeOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Name",
+        "UnitPrice"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindProductsInBulkLines.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersWithSmallOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersBuyingChisels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "args": {
+        "since": "2025-03-31T10:20:30.1250001"
+      },
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrdersPlacedSince.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "args": {
+        "placedAt": "2025-03-31T10:20:30.1234567"
+      },
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "CustomerName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrdersPlacedAt.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "OrderCount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderCountsPerCustomer.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

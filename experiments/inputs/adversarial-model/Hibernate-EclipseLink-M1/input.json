@@ -1,0 +1,161 @@
+{
+  "id": "Hibernate-EclipseLink-M1",
+  "population": "adversarial-model",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "JPQL that EclipseLink renders otherwise than Hibernate"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopCarrier.java", "lang": "java" },
+    { "file": "FindProductsWithCheapLines.java", "lang": "java" },
+    { "file": "FindPremiumOrders.java", "lang": "java" },
+    { "file": "FindProductsWithVaryingPrices.java", "lang": "java" },
+    { "file": "FindLineVolumes.java", "lang": "java" },
+    { "file": "FindCustomerLabels.java", "lang": "java" },
+    { "file": "FindCarrierCodes.java", "lang": "java" },
+    { "file": "FindCarriers.java", "lang": "java" },
+    { "file": "FindCustomerLines.java", "lang": "java" },
+    { "file": "FindProductLabels.java", "lang": "java" },
+    { "file": "FindLineAllocations.java", "lang": "java" }
+  ],
+  "targets": [
+    "EclipseLink"
+  ],
+  "call": {
+    "EclipseLink": "Each query method takes the entity manager (`EntityManager em`) first; none of these queries has a parameter. `findCarriers` returns `ShopCarrier` entities and the caller reads their attributes; every other query returns a projection: each row is an `Object[]` whose elements stand in the order of the source query's select list. The caller runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Lines"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsWithCheapLines.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findPremiumOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "Lines"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPremiumOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsWithVaryingPrices.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findLineVolumes",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "LineNumber",
+        "Volume"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLineVolumes.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findCustomerLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Label"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLabels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findCarrierCodes",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CarrierId",
+        "Code"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCarrierCodes.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findCarriers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CarrierId",
+        "Code",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCarriers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findCustomerLines",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerName",
+        "Description"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLines.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findProductLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Label"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductLabels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findLineAllocations",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "LineNumber",
+        "ProductName",
+        "AllocationId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLineAllocations.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "Hibernate-EFCore-M1",
+  "population": "adversarial-model",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "aggregates and concatenation over NULL and over nothing"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrderLine.java", "lang": "java" },
+    { "file": "ShopOrderLineAllocation.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "ShopDepartment.java", "lang": "java" },
+    { "file": "ShopProductLink.java", "lang": "java" },
+    { "file": "FindCustomerLabels.jpql", "lang": "jpql" },
+    { "file": "FindProductLineDescriptions.jpql", "lang": "jpql" },
+    { "file": "FindParentSumByName.jpql", "lang": "jpql" },
+    { "file": "FindCustomersByLabel.jpql", "lang": "jpql" },
+    { "file": "FindAllocationNotes.jpql", "lang": "jpql" },
+    { "file": "FindProductsAtOrAboveLinkSum.jpql", "lang": "jpql" },
+    { "file": "FindDisplayNames.jpql", "lang": "jpql" }
+  ],
+  "targets": [
+    "EFCore"
+  ],
+  "call": {
+    "EFCore": "Each query method takes the context (`DbContext ctx`) first; none of the queries has a parameter. A source `.jpql` file is the query text the application passes to `em.createQuery`. Every query returns a projection: each element is an object - an anonymous type or a class - whose members carry the names of the aliases of the source query's select list (a query of one column may return the bare values). The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Label"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLabels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Descriptions"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductLineDescriptions.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindParentSumByName",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "ParentSum"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindParentSumByName.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomersByLabel.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindAllocationNotes",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "LineNumber",
+        "Notes"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindAllocationNotes.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsAtOrAboveLinkSum.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindDisplayNames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "DisplayName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindDisplayNames.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

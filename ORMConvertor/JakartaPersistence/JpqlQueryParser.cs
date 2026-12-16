@@ -213,6 +213,7 @@ public abstract class JpqlQueryParser(
         definitionColumns.Clear();
         unread = null;
         entityResult = null;
+        lastBody = null;
         var composed = false;
 
         queryBuilder.Push();
@@ -715,6 +716,11 @@ public abstract class JpqlQueryParser(
                 "The slice set on the query object (setFirstResult, setMaxResults) applies to the result of the set operation, which the query representation cannot carry, and dropping it would change which rows the query returns; no artifact was generated.",
                 QueryFeature.Pagination);
             return;
+        }
+
+        if (lastBody is { } body)
+        {
+            RefuseADroppedKeyUnderTheSlice(body, "setFirstResult or setMaxResults on the query object");
         }
 
         queryBuilder.Paginate(slice.Offset, slice.Limit);
@@ -1888,6 +1894,7 @@ public abstract class JpqlQueryParser(
         var distinct = false;
         string? selectedEntity = null;
         var grouped = false;
+        List<QueryOperand?> positions = [];
         if (TryConsumeKeyword("select"))
         {
             if (TryConsumeKeyword("distinct"))
@@ -1975,6 +1982,7 @@ public abstract class JpqlQueryParser(
             }
 
             position = afterJoins;
+            positions = [.. projections.Select(PositionOf)];
             EmitProjections(projections);
         }
 
@@ -2050,6 +2058,7 @@ public abstract class JpqlQueryParser(
             MayRepeat = repeatingJoins > 0 || !string.Equals(selectedEntity, sourceAlias, StringComparison.OrdinalIgnoreCase),
             Distinct = distinct,
             Grouped = grouped,
+            Positions = positions,
         };
         ReadOrderingAndSlice(body);
 
@@ -2073,7 +2082,59 @@ public abstract class JpqlQueryParser(
         public bool OrderedOutside { get; set; }
 
         public bool Sliced { get; set; }
+
+        /// <summary>What each item of the select list names as an ordering key, by position; null where the item is nothing a key can name.</summary>
+        public IReadOnlyList<QueryOperand?> Positions { get; init; } = [];
+
+        /// <summary>The ordering keys the reading could not carry, with their categories; under a slice they decide which rows are kept.</summary>
+        public List<(string What, QueryFeature? Category)> DroppedKeys { get; } = [];
+
+        /// <summary>Whether a dropped key has refused the query under a slice already.</summary>
+        public bool DroppedKeyRefused { get; set; }
     }
+
+    /// <summary>
+    /// The refusal of a query whose ordering lost a key while a slice keeps some of its rows
+    /// (decisions 053 and 070): which rows the slice keeps depends on the key, so the artifact
+    /// would return others - as the SQL reader answers the same key under TOP or OFFSET.
+    /// </summary>
+    private void RefuseADroppedKeyUnderTheSlice(BodyShape body, string slice)
+    {
+        if (body.DroppedKeys.Count == 0 || body.DroppedKeyRefused)
+        {
+            return;
+        }
+
+        body.DroppedKeyRefused = true;
+        var (what, category) = body.DroppedKeys[0];
+        Report(ConversionRecordKind.Failure,
+            $"An ordering key that is {what} is not carried, and the query slices its rows with {slice}, so without the key it would keep other rows; no artifact was generated.",
+            category ?? QueryFeature.Ordering);
+    }
+
+    /// <summary>
+    /// What an item of the select list names when an ordering key gives its position, as the
+    /// SQL reader takes one: its alias where it has one - an ordering by the alias, as the reading
+    /// of the alias itself makes it -, else the value it projects. A whole entity, a constant
+    /// without an alias and an item the reading dropped name nothing the representation orders
+    /// by.
+    /// </summary>
+    private QueryOperand? PositionOf(Projection projection) => projection switch
+    {
+        { Operand: null } => null,
+        { Alias: { } alias } => QueryOperand.Column(null, alias),
+        { Operand: { IsColumn: true, IsAggregate: false, Property: "*" } } => null,
+        { Operand: { IsConstant: true, IsAggregate: false } or { IsParameter: true } } => null,
+        { Operand: { IsColumn: true, Table: null, Property: "*" } counted } => QueryOperand.Column(sourceAlias, "*", counted.Function, counted.Distinct),
+        { Operand: { IsColumn: true, Table: null } column } => QueryOperand.Column(sourceAlias, column.Property!, column.Function, column.Distinct),
+        { Operand: var operand } => operand,
+    };
+
+    /// <summary>
+    /// Whether the implementation reads a whole number as an ordering key as the position of
+    /// an item of the select list, as SQL does. The base reads it as the constant it is.
+    /// </summary>
+    protected virtual bool ReadsAnOrderingPositionAsTheSelectItem => false;
 
     /// <summary>The body read last; a body inside another finishes first, so after a body is read this is its shape.</summary>
     private BodyShape? lastBody;
@@ -2086,6 +2147,8 @@ public abstract class JpqlQueryParser(
     /// </summary>
     private void ReadOrderingAndSlice(BodyShape body)
     {
+        var droppedBefore = body.DroppedKeys.Count;
+
         if (AtKeyword("order"))
         {
             if (body.Ordered)
@@ -2099,13 +2162,28 @@ public abstract class JpqlQueryParser(
             do
             {
                 // An attribute, an aggregate (order by count(e) desc), an expression or a
-                // projection alias (decision 107); a bare constant is no ordering key the
-                // representation carries and stays the loss it was.
+                // projection alias (decision 107); a whole number, where the implementation
+                // reads it as SQL does, the item of the select list at that position; any other
+                // constant is no ordering key the representation carries.
                 var start = position;
+                var positional = ReadsAnOrderingPositionAsTheSelectItem
+                                 && Current.Kind == TokenKind.Number
+                                 && int.TryParse(Current.Text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var index)
+                    ? index
+                    : (int?)null;
                 var key = ParseOperand();
                 if (key is null && position == start)
                 {
                     throw Error("expected an ordering key");
+                }
+
+                if (positional is { } at && key is { IsConstant: true })
+                {
+                    key = at >= 1 && at <= body.Positions.Count ? body.Positions[at - 1] : null;
+                    if (key is null)
+                    {
+                        unread ??= ($"the position '{at}', which names no item of the select list the query representation can order by", QueryFeature.Ordering);
+                    }
                 }
 
                 bool asc = true;
@@ -2137,7 +2215,10 @@ public abstract class JpqlQueryParser(
                     }
                     else
                     {
-                        Report(ConversionRecordKind.Loss, $"An ordering key that is {what} was dropped.", category ?? QueryFeature.Ordering);
+                        // Whether the key decides which rows come back depends on a slice, and
+                        // the slice is read after the ordering - here, after the parentheses
+                        // around the query, or on the query object.
+                        body.DroppedKeys.Add((what, category));
                     }
                 }
                 else if (key is { IsColumn: true, Property: "*" })
@@ -2155,6 +2236,18 @@ public abstract class JpqlQueryParser(
         while (TryReadDialectClause())
         {
             body.Sliced = true;
+        }
+
+        if (body.Sliced)
+        {
+            RefuseADroppedKeyUnderTheSlice(body, "limit, offset or fetch");
+        }
+        else
+        {
+            foreach (var (what, category) in body.DroppedKeys.Skip(droppedBefore))
+            {
+                Report(ConversionRecordKind.Loss, $"An ordering key that is {what} was dropped.", category ?? QueryFeature.Ordering);
+            }
         }
 
         entityResult = body.SelectedEntity is null

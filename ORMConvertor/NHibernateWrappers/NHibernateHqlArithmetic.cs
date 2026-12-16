@@ -97,7 +97,7 @@ internal static class NHibernateHqlArithmetic
         {
             return expression.Function switch
             {
-                QueryFunction.Abs or QueryFunction.Round or QueryFunction.Coalesce => TypeOf(expression.Arguments![0], mapOf, statesPrecision),
+                QueryFunction.Abs or QueryFunction.Round or QueryFunction.Coalesce or QueryFunction.IsNull => TypeOf(expression.Arguments![0], mapOf, statesPrecision),
                 QueryFunction.Cast => (expression.CastTo switch
                 {
                     ScalarType.Int or ScalarType.Long => Kind.Whole,

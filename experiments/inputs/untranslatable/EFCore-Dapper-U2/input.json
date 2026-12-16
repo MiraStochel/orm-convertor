@@ -1,0 +1,158 @@
+{
+  "id": "EFCore-Dapper-U2",
+  "population": "untranslatable",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "missing information",
+    "category": "a configuration, an extension method and a constant declared outside the input"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "ShopContext.cs", "lang": "csharp" },
+    { "file": "ShopProductConfiguration.cs", "lang": "csharp" },
+    { "file": "FindCardPayments.query.cs", "lang": "csharp" },
+    { "file": "FindCustomersByName.query.cs", "lang": "csharp" },
+    { "file": "FindProductPage.query.cs", "lang": "csharp" },
+    { "file": "FindPremiumProducts.query.cs", "lang": "csharp" },
+    { "file": "FindPaymentsOfCustomer.query.cs", "lang": "csharp" },
+    { "file": "FindCustomerIdsByEmail.query.cs", "lang": "csharp" },
+    { "file": "FindDiscontinuedProducts.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method is named after its source method and takes the open connection (`IDbConnection connection`) first and then one parameter for each parameter of its source method, under the same name (`FindCardPayments` takes `minAmount`, a decimal; `FindCustomersByName` takes `name`, a string; `FindProductPage` takes `page` and `size`, 32-bit integers; `FindPaymentsOfCustomer` takes `customerId`, a 32-bit integer; `FindCustomerIdsByEmail` takes `domain`, a string). In the source, `ctx` is the application's `ShopContext`. A query that returns entities returns rows of the entity class (for `FindPaymentsOfCustomer` a row class that carries the members of `Payment`); `FindCustomerIdsByEmail` returns one row per customer with one column `CustomerId`. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source method returns over the same data; `FindProductPage` and `FindPaymentsOfCustomer` are compared in order."
+  },
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "args": {
+        "minAmount": 50
+      },
+      "ordered": false,
+      "fields": [
+        "PaymentId",
+        "CustomerId",
+        "Amount",
+        "PaidAt",
+        "CardLast4"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCardPayments.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "query": "FindCustomersByName",
+      "args": {
+        "name": "Novak"
+      },
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name",
+        "Email"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersByName.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "query": "FindCustomersByName",
+      "args": {
+        "name": "Bauer"
+      },
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name",
+        "Email"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersByName.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindProductPage",
+      "args": {
+        "page": 2,
+        "size": 2
+      },
+      "ordered": true,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindProductPage.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindPremiumProducts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindPremiumProducts.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "args": {
+        "customerId": 2
+      },
+      "ordered": true,
+      "fields": [
+        "PaymentId",
+        "CustomerId",
+        "Amount",
+        "PaidAt"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindPaymentsOfCustomer.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "args": {
+        "domain": "example.com"
+      },
+      "ordered": false,
+      "fields": [
+        "CustomerId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerIdsByEmail.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindDiscontinuedProducts.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

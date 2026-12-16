@@ -110,8 +110,13 @@ public sealed class EFCoreFluentConfigurationParser(
 
     /* ---- the two places the configuration stands ---------------------------------- */
 
+    /// <summary>The context whose OnModelCreating is being read, for the records that name it.</summary>
+    private string? currentContext;
+
     private void ReadContext(ClassDeclarationSyntax cls)
     {
+        currentContext = cls.Identifier.Text;
+
         // The DbSet properties: the table of each entity they expose, by EF Core's
         // convention, which the class parser materializes below the annotations.
         foreach (var dbSet in EFCoreContext.DbSetProperties(cls))
@@ -150,6 +155,8 @@ public sealed class EFCoreFluentConfigurationParser(
     {
         var (entity, ns) = Named(configured);
         Entity(new EntityRef(entity, ns));
+        context.MarkConfigured(entity);
+        context.AddConfigurationClass(cls.Identifier.Text);
 
         foreach (var method in cls.Members.OfType<MethodDeclarationSyntax>()
             .Where(m => m.Identifier.Text == "Configure" && m.ParameterList.Parameters.Count == 1))
@@ -202,6 +209,7 @@ public sealed class EFCoreFluentConfigurationParser(
                     Declaration.Variables: [{ Initializer.Value: InvocationExpressionSyntax initializer } variable]
                 } when EntityOfModel(initializer, scope) is { } entity:
                     Entity(entity);
+                    context.MarkConfigured(entity.Name);
                     scope = scope.With(variable.Identifier.Text, entity);
                     break;
 
@@ -300,6 +308,7 @@ public sealed class EFCoreFluentConfigurationParser(
                 case "Entity" when call.TypeArgument is { } type && call.Arguments.Count == 0:
                     // Entity<T>() hands over the entity's builder, and the rest of the chain is its.
                     Entity(ToEntity(type));
+                    context.MarkConfigured(ToEntity(type).Name);
                     ReadEntityChain(ToEntity(type), calls, i + 1);
                     return;
 
@@ -308,6 +317,7 @@ public sealed class EFCoreFluentConfigurationParser(
                     // Entity<T>(b => …) configures the entity inside the lambda and hands the
                     // model builder back.
                     Entity(ToEntity(type));
+                    context.MarkConfigured(ToEntity(type).Name);
                     ReadLambda(lambda, ToEntity(type));
                     break;
 
@@ -328,10 +338,19 @@ public sealed class EFCoreFluentConfigurationParser(
 
                     break;
 
-                // The registration of a configuration class states nothing: the class is read
-                // where it stands (decision 132).
+                // The registration of a configuration class: the class is read where it stands
+                // (decision 132). A class the conversion does not hold, and every class of an
+                // assembly, may complete the model of an entity outside the input, which the
+                // context records for the class parser to state on the entity (decision 251).
                 case "ApplyConfiguration":
+                    context.ApplyConfiguration(
+                        call.Arguments is [{ Expression: ObjectCreationExpressionSyntax { Type: var created } }] ? Named(created).Name : null,
+                        call.TypeArgument is { } applied ? Named(applied).Name : null,
+                        currentContext ?? "the context");
+                    break;
+
                 case "ApplyConfigurationsFromAssembly":
+                    context.ApplyConfigurationsFromAssembly(currentContext ?? "the context");
                     break;
 
                 // The model's default mechanism, which the subset does not read: a key that

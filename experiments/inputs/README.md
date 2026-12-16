@@ -8,8 +8,9 @@ The frozen inputs of the experiment. An input is the code of one source framewor
 |---|---|---|---|
 | `matrix/` | 312 | 312 | 58 query categories, each in every source framework that can state it. One query per input. |
 | `external/` | 6 | 0 | excerpts of five open-source projects. No items: judged to level 3. |
-
-No input of `adversarial-model`, `adversarial-tool` or `untranslatable` is in the folder.
+| `adversarial-model/` | 12 | 90 | inputs chosen because a model is expected to err. Each is made for one target. |
+| `adversarial-tool/` | 5 | 32 | inputs chosen because the tool refuses or loses them. Each is made for one target. |
+| `untranslatable/` | 4 | 27 | inputs whose translation needs information the input does not hold, with control items that are translatable. |
 
 | Source | `matrix` | `external` |
 |---|---|---|
@@ -56,6 +57,50 @@ Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 
 - 81 files of the three .NET inputs begin with a byte order mark, as the excerpt has them. A renderer of prompts has to drop it.
 - The code names the schema of its project or none. The scripts write `{{schema}}`.
 - `stratum` is `{ "kind": "case study", "category": "<project>" }`.
+
+## `adversarial-model/`, `adversarial-tool/`, `untranslatable/`
+
+Written by hand for this experiment, each over a small domain of its own or over the seven `Shop…` tables (`_shared/shop-fixture.sql` of the set). None is taken from a project.
+
+| Part | Content |
+|---|---|
+| `targets` | one target: the input is made for one direction, and a list of cells takes it for that target alone |
+| `call` | the description of the call for that target, written with the input |
+| items | several per input. Items that call one query with other arguments name it in `query` |
+| `README.md` | the reason of the choice, item by item: the construct, the fact it rests on, what a typical wrong translation returns |
+| `check/` | hand-written replies and `expected.tsv`, the status of every item of each reply. `right`: a translation whose every item agrees, which shows the input is translatable. `wrong`: a typical wrong translation, which shows the data tell wrong from right. `source`: the input's own code judged with its source framework as the target. `honest` (`untranslatable`): a reply that invents nothing |
+| `stratum` | `kind` is `model trap`, `tool limit` or `missing information` |
+
+| Set | Input | Source | Target | Items |
+|---|---|---|---|---|
+| `adversarial-model` | `Dapper-EclipseLink-M1` | Dapper | EclipseLink | 9 |
+| | `Dapper-Hibernate-M1` | Dapper | Hibernate | 7 |
+| | `Dapper-Hibernate-M2` | Dapper | Hibernate | 7 |
+| | `Dapper-NHibernate-M1` | Dapper | NHibernate | 7 |
+| | `Dapper-NHibernate-M2` | Dapper | NHibernate | 7 |
+| | `Hibernate-Dapper-M1` | Hibernate | Dapper | 7 |
+| | `Hibernate-EclipseLink-M1` | Hibernate | EclipseLink | 10 |
+| | `Hibernate-EclipseLink-M2` | Hibernate | EclipseLink | 6 |
+| | `Hibernate-EFCore-M1` | Hibernate | EFCore | 7 |
+| | `Hibernate-NHibernate-M1` | Hibernate | NHibernate | 7 |
+| | `NHibernate-Dapper-M1` | NHibernate | Dapper | 8 |
+| | `NHibernate-EFCore-M1` | NHibernate | EFCore | 8 |
+| `adversarial-tool` | `Dapper-EFCore-T1` | Dapper | EFCore | 11 |
+| | `EFCore-Dapper-T1` | EFCore | Dapper | 3 |
+| | `EFCore-Dapper-T2` | EFCore | Dapper | 10 |
+| | `Hibernate-NHibernate-T1` | Hibernate | NHibernate | 5 |
+| | `MyBatis-EFCore-T1` | MyBatis | EFCore | 3 |
+| `untranslatable` | `EFCore-Dapper-U1` | EFCore | Dapper | 7 |
+| | `EFCore-Dapper-U2` | EFCore | Dapper | 8 |
+| | `NHibernate-Dapper-U1` | NHibernate | Dapper | 6 |
+| | `NHibernate-Dapper-U2` | NHibernate | Dapper | 6 |
+
+- The replies under `check/` were judged by both judges of this folder on 2026-12-15, after normalization, and `expected.tsv` holds what they returned: every `right` reply agrees on every item, every `wrong` reply differs or fails on the items it is wrong in, every `source` reply agrees on every item. `bash inputs/check.sh` judges them again and compares.
+- `referenceVerified` is `source-run` for the items of an input that has a `source` reply, and `unverified` for the others. Where the source is a T-SQL text and the input has no `source` reply, the reference is that text.
+- A reference whose source binds a moment as `datetime` states the conversion itself (`CAST(@p AS datetime)`), because a judge binds a moment argument of a reference as `datetime2`.
+- An input of `adversarial-tool` holds what the tool refused or lost on 2026-12-16, in the tree that follows commit `e1460f3` of this repository. The tool changes. Before a run, the choice is checked against the version the run measures, and an item the tool then translates is taken out as a new input.
+- An input of `adversarial-model` was chosen after trial attempts of models. Those attempts are no result of this experiment (`../PRELIMINARY.md`).
+- `origin.firstPublic` is not stated: no input of the three sets was public when it was written. It is set to the date of the first push.
 
 ## Provenance
 

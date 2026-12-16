@@ -93,9 +93,9 @@ public class CatalogRunDefectTest
         var result = Convert(target);
         var entity = Entity(result);
 
-        Assert.Contains("private Byte Class_;", entity);
-        Assert.Contains("public Byte getClass_() {", entity);
-        Assert.Contains("public void setClass_(Byte value) {", entity);
+        Assert.Contains("private Short Class_;", entity);
+        Assert.Contains("public Short getClass_() {", entity);
+        Assert.Contains("public void setClass_(Short value) {", entity);
         Assert.DoesNotContain("getClass()", entity);
         Assert.Contains("private String Name;", entity);
 
@@ -169,16 +169,18 @@ public class CatalogRunDefectTest
         Assert.Contains("java.util.UUID", loss.Reason, StringComparison.Ordinal);
     }
 
-    /// <summary>The JPA implementations map UUID themselves.</summary>
-    [Theory]
-    [InlineData(ORMEnum.Hibernate)]
-    [InlineData(ORMEnum.EclipseLink)]
-    public void AGuidStaysAUuidInJpa(ORMEnum target)
+    /// <summary>Hibernate maps UUID itself; EclipseLink takes it for a byte array and carries the text, as MyBatis does (decision 254).</summary>
+    [Fact]
+    public void AGuidStaysAUuidInHibernateAndIsTextInEclipseLink()
     {
-        var result = Convert(target);
+        var hibernate = Convert(ORMEnum.Hibernate);
+        Assert.Contains("private UUID RevisionGuid;", Entity(hibernate));
+        Assert.DoesNotContain(hibernate.Records, r => r.Property == "RevisionGuid" && r.Kind == ConversionRecordKind.Loss);
 
-        Assert.Contains("private UUID RevisionGuid;", Entity(result));
-        Assert.DoesNotContain(result.Records, r => r.Property == "RevisionGuid" && r.Kind == ConversionRecordKind.Loss);
+        var eclipseLink = Convert(ORMEnum.EclipseLink);
+        Assert.Contains("private String RevisionGuid;", Entity(eclipseLink));
+        var loss = Assert.Single(eclipseLink.Records, r => r.Kind == ConversionRecordKind.Loss && r.Property == "RevisionGuid" && r.Artifact == ConversionContentType.JavaEntity);
+        Assert.Contains("java.util.UUID", loss.Reason, StringComparison.Ordinal);
     }
 
     /* ---- a # in the native SQL of EclipseLink ----------------------------------------- */

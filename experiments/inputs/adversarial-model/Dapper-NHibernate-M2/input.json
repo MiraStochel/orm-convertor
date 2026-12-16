@@ -1,0 +1,120 @@
+{
+  "id": "Dapper-NHibernate-M2",
+  "population": "adversarial-model",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "model trap",
+    "category": "moments against a datetime column, national literals and slices with ties"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindCustomersInCity.sql", "lang": "sql" },
+    { "file": "FindOrderStatusLabels.sql", "lang": "sql" },
+    { "file": "FindPaymentsSince.sql", "lang": "sql" },
+    { "file": "FindPayersAt.sql", "lang": "sql" },
+    { "file": "FindLargestOrders.sql", "lang": "sql" },
+    { "file": "FindTopSpenders.sql", "lang": "sql" },
+    { "file": "FindCustomerOrderCounts.sql", "lang": "sql" }
+  ],
+  "targets": [
+    "NHibernate"
+  ],
+  "call": {
+    "NHibernate": "Each query method takes the open session (`ISession session`) first and then one parameter for each parameter of its source query, under the name the source gives it (`since` and `receivedAt` are `DateTime` values). Every query returns a projection: an HQL or native SQL query returns its rows as object arrays whose values stand in the order of the columns of the source query's select list; a LINQ query returns objects whose members carry the names of those columns. The caller compiles the translation, builds the session factory from the mapping documents, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomersInCity.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "StatusLabel"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderStatusLabels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindPaymentsSince",
+      "args": {
+        "since": "2025-03-31T10:20:30.127"
+      },
+      "ordered": false,
+      "fields": [
+        "PaymentId",
+        "Amount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPaymentsSince.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindPayersAt",
+      "args": {
+        "receivedAt": "2025-04-02T08:15:00.997"
+      },
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name",
+        "Amount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPayersAt.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLargestOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLargestOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindTopSpenders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name",
+        "Spent"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindTopSpenders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "OrderCount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerOrderCounts.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

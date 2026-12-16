@@ -1,0 +1,133 @@
+{
+  "id": "NHibernate-Dapper-M1",
+  "population": "adversarial-model",
+  "source": "NHibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindDepartmentsNotUnderTools.query.cs", "lang": "csharp" },
+    { "file": "FindLineTotals.hql", "lang": "hql" },
+    { "file": "FindDepartmentsNotUnder.query.cs", "lang": "csharp" },
+    { "file": "FindOrderTotals.hql", "lang": "hql" },
+    { "file": "FindDepartmentsBesideBranch.query.cs", "lang": "csharp" },
+    { "file": "FindTopLineValues.hql", "lang": "hql" },
+    { "file": "FindDepartmentsWithOtherGrandparent.query.cs", "lang": "csharp" },
+    { "file": "FindInstallments.hql", "lang": "hql" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method takes the open connection (`IDbConnection connection`) first and then one parameter for each parameter of its source query, under the name the source gives it (`FindDepartmentsNotUnder` takes `parentName`, a string; `FindDepartmentsBesideBranch` takes `departmentId`, a 32-bit integer). A source `.hql` file is the HQL text the application passes to `session.CreateQuery`; in a source `.query.cs` file, `session` is the application's open `ISession` and every other free variable is a parameter of the query. Every query returns a projection: each row is a `dynamic` row whose columns carry the names of the source query's columns (the aliases of the HQL select list, the members of the LINQ projection). The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "DepartmentId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindDepartmentsNotUnderTools.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLineTotals",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "LineNumber",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLineTotals.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "args": {
+        "parentName": "Garden"
+      },
+      "ordered": false,
+      "fields": [
+        "DepartmentId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindDepartmentsNotUnder.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrderTotals",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderTotals.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "args": {
+        "departmentId": 1
+      },
+      "ordered": false,
+      "fields": [
+        "DepartmentId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindDepartmentsBesideBranch.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindTopLineValues",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "TopLineValue"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindTopLineValues.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "DepartmentId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindDepartmentsWithOtherGrandparent.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindInstallments",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Installment"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindInstallments.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

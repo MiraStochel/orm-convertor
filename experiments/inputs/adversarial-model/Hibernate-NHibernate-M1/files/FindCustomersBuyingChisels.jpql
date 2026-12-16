@@ -1,0 +1,4 @@
+select c
+from Customer c, InvoiceLine l
+where l.invoice.customer = c
+  and l.product.name = 'Chisel'

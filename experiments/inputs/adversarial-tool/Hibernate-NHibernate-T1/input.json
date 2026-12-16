@@ -1,0 +1,102 @@
+{
+  "id": "Hibernate-NHibernate-T1",
+  "population": "adversarial-tool",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "components, inheritance, value collections, restrictions and alternate keys"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "ShopParty.java", "lang": "java" },
+    { "file": "ShopBuyer.java", "lang": "java" },
+    { "file": "ShopVendor.java", "lang": "java" },
+    { "file": "ShopAddress.java", "lang": "java" },
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopInvoice.java", "lang": "java" },
+    { "file": "ShopProduct.java", "lang": "java" },
+    { "file": "FindBuyers.jpql", "lang": "jpql" },
+    { "file": "FindCustomersInCity.jpql", "lang": "jpql" },
+    { "file": "FindInvoicesWithCustomer.jpql", "lang": "jpql" },
+    { "file": "FindProductsTagged.jpql", "lang": "jpql" },
+    { "file": "FindProductsAbovePrice.jpql", "lang": "jpql" }
+  ],
+  "targets": [
+    "NHibernate"
+  ],
+  "call": {
+    "NHibernate": "The JPQL of each `.jpql` file is one query of the application, run by `em.createQuery(text)` with its parameters set and listed with `getResultList()`; the target method is named after the file. Each query method takes the open session (`ISession session`) first and then one parameter for each named parameter of its JPQL, under that name (`FindCustomersInCity` takes `city`, a string; `FindProductsTagged` takes `tag`, a string; `FindProductsAbovePrice` takes `minPrice`, a decimal). A query that selects several values returns one row per result row, an `object[]` whose values stand in the order of the select list (a LINQ query returns objects whose members carry the names of its aliases); a query that selects one value returns that value. The caller compiles the translation, lists every query and compares its rows, value by value, with the rows the JPQL returns through Hibernate over the same data."
+  },
+  "items": [
+    {
+      "name": "FindBuyers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "PartyId",
+        "Name",
+        "CreditLimit"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindBuyers.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCustomersInCity",
+      "args": {
+        "city": "Brno"
+      },
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Street"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomersInCity.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindInvoicesWithCustomer",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "InvoiceId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindInvoicesWithCustomer.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindProductsTagged",
+      "args": {
+        "tag": "eco"
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsTagged.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "args": {
+        "minPrice": 100
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsAbovePrice.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

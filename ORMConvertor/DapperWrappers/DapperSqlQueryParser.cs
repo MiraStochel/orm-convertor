@@ -140,6 +140,10 @@ public class DapperSqlQueryParser(
             var builder = queryBuilders();
             var report = ChannelOf(builder);
 
+            // Dapper binds a DateTime as SQL Server's datetime whatever the column, which a target
+            // has to know where the mapping states no column type (decision 253).
+            builder.SourceBindsMomentsAsDatetime = true;
+
             if (handover.Refusal is { } refusal)
             {
                 report(refusal.Kind, refusal.Reason, null);
@@ -164,6 +168,7 @@ public class DapperSqlQueryParser(
             for (var i = 0; i < selects.Count; i++)
             {
                 var query = i == 0 ? builder : queryBuilders();
+                query.SourceBindsMomentsAsDatetime = true;
 
                 foreach (var (reason, feature) in handover.Losses)
                 {

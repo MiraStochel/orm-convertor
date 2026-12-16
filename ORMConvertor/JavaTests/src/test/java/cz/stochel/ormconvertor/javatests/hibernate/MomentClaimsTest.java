@@ -193,6 +193,26 @@ class MomentClaimsTest {
         assertEquals(List.of(2), nativeIds(plain, condition, DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(GAP)));
     }
 
+    /**
+     * A moment the query tests for NULL (decision 241), bound as its text or, left out, as a null
+     * text: the conversion that stands in the comparison stands in the test too, in JPQL and in
+     * the native SQL against a datetime column (decisions 237 and 241).
+     */
+    @Test
+    void aMomentTestedForNullIsConvertedInTheTestToo() {
+        String jpql = "cast(:p as LocalDateTime) is null or x.moment >= cast(:p as LocalDateTime)";
+        String legacy = "cast(cast(?1 as datetime2) as datetime) is null or legacy >= cast(cast(?1 as datetime2) as datetime)";
+        assertEquals("""
+                jpql, null: [1, 2, 3]
+                jpql, text: [1]
+                native against datetime, null: [1, 2, 3]
+                native against datetime, text: [1]""", String.join("\n",
+                "jpql, null: " + ColumnTypeClaimsTest.outcome(() -> ids(plain, jpql, (String) null)),
+                "jpql, text: " + ColumnTypeClaimsTest.outcome(() -> ids(plain, jpql, DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(FINE))),
+                "native against datetime, null: " + ColumnTypeClaimsTest.outcome(() -> nativeIds(plain, legacy, (String) null)),
+                "native against datetime, text: " + ColumnTypeClaimsTest.outcome(() -> nativeIds(plain, legacy, DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(LEGACY)))));
+    }
+
     @Test
     void anOffsetBefore1582GoesThroughTheJulianCalendar() throws Exception {
         assertEquals(List.of(), ids(plain, "x.stamp = :p", OLD));

@@ -91,6 +91,65 @@ public sealed class EFCoreReadingContext
     /// </summary>
     public bool LeavesOut(string entity) => modelEntities.Count > 0 && !modelEntities.Contains(entity);
 
+    /// <summary>The entities a configuration of the conversion configures - Entity&lt;T&gt;() in a context, or an IEntityTypeConfiguration&lt;T&gt;.</summary>
+    private readonly HashSet<string> configured = new(StringComparer.Ordinal);
+
+    /// <summary>The configuration classes of the conversion, by name.</summary>
+    private readonly HashSet<string> configurationClasses = new(StringComparer.Ordinal);
+
+    /// <summary>ApplyConfiguration calls: the class handed over where it is written as new X(), and the entity a type argument states.</summary>
+    private readonly List<(string? Class, string? Entity, string Context)> appliedConfigurations = [];
+
+    /// <summary>The call that applies every configuration of an assembly, with the context it stands in, where one does.</summary>
+    private string? assemblyConfigurations;
+
+    /// <summary>Records that a configuration of the conversion configures the entity (decision 251).</summary>
+    public void MarkConfigured(string entity) => configured.Add(entity);
+
+    /// <summary>Records a configuration class of the conversion (decision 251).</summary>
+    public void AddConfigurationClass(string name) => configurationClasses.Add(name);
+
+    /// <summary>Records <c>ApplyConfigurationsFromAssembly</c> in the context named (decision 251).</summary>
+    public void ApplyConfigurationsFromAssembly(string context)
+        => assemblyConfigurations ??= $"ApplyConfigurationsFromAssembly in '{context}'";
+
+    /// <summary>Records <c>ApplyConfiguration</c> with the class it hands over and the entity its type argument states, either unknown (decision 251).</summary>
+    public void ApplyConfiguration(string? configurationClass, string? entity, string context)
+        => appliedConfigurations.Add((configurationClass, entity, context));
+
+    /// <summary>
+    /// How the source states that the model of the entity may be completed by a configuration
+    /// the input does not hold (decision 251), or null: an <c>ApplyConfiguration</c> whose
+    /// class the conversion does not hold and whose type argument names the entity; else, for
+    /// an entity no configuration of the conversion configures, <c>ApplyConfigurationsFromAssembly</c>
+    /// or an <c>ApplyConfiguration</c> of a class the conversion does not hold and of an entity
+    /// it does not state. Asked once every unit of the conversion has been read by the
+    /// fluent pass.
+    /// </summary>
+    public string? ConfigurationOutsideTheInput(string entity)
+    {
+        var outside = appliedConfigurations.Where(a => a.Class is null || !configurationClasses.Contains(a.Class)).ToList();
+
+        if (outside.FirstOrDefault(a => a.Entity == entity) is { Context: not null } stated)
+        {
+            return $"ApplyConfiguration<{entity}>({stated.Class ?? "…"}) in '{stated.Context}', whose class the input does not hold";
+        }
+
+        if (configured.Contains(entity))
+        {
+            return null;
+        }
+
+        if (assemblyConfigurations is { } assembly)
+        {
+            return $"{assembly}, which applies every configuration of the application's assembly, and the input holds none for the entity";
+        }
+
+        return outside.FirstOrDefault(a => a.Entity is null) is { Context: not null } unstated
+            ? $"ApplyConfiguration({unstated.Class ?? "…"}) in '{unstated.Context}', whose class the input does not hold, and the input holds no configuration for the entity"
+            : null;
+    }
+
     /// <summary>The name of the DbSet property that exposes the entity, or null.</summary>
     public string? DbSetOf(string entity) => dbSets.GetValueOrDefault(entity);
 

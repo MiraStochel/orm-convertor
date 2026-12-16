@@ -1,0 +1,172 @@
+{
+  "id": "EFCore-Dapper-T2",
+  "population": "adversarial-tool",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "LINQ shapes the tool does not carry"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindAllocationCounts.query.cs", "lang": "csharp" },
+    { "file": "FindDepartmentsNearTop.query.cs", "lang": "csharp" },
+    { "file": "FindLastCancelledOrder.query.cs", "lang": "csharp" },
+    { "file": "HasCancelledOrders.query.cs", "lang": "csharp" },
+    { "file": "FindLargeLineCounts.query.cs", "lang": "csharp" },
+    { "file": "FindOrderAllocations.query.cs", "lang": "csharp" },
+    { "file": "FindNameMarkers.query.cs", "lang": "csharp" },
+    { "file": "FindAfternoonOrders.query.cs", "lang": "csharp" },
+    { "file": "FindProductsBySku.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method is named after its query file (`FindNameMarkers.query.cs` becomes `FindNameMarkers`). It takes the open connection (`IDbConnection connection`) first and then one parameter for each free variable of its source query, under the name the source gives it (`HasCancelledOrders` takes `customerId`, a 32-bit integer; `FindProductsBySku` takes `sku`, a string). In the source, `ctx` is the application's `DbContext` with one `DbSet` per entity class, named after its table. A query that returns entities returns rows of the entity class (a query that ends in one entity returns a list of at most that one row); a projection returns `dynamic` rows whose columns carry the names of the members of the source query's projection; a query that ends in a single value returns one row whose one column is named after the variable it is assigned to with an upper-case first letter (`hasCancelled` becomes `HasCancelled`). The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindAllocationCounts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "Allocations"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindAllocationCounts.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindDepartmentsNearTop",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "DepartmentId",
+        "ParentDepartmentId",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindDepartmentsNearTop.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLastCancelledOrder",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindLastCancelledOrder.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "HasCancelledOrders_1",
+      "query": "HasCancelledOrders",
+      "args": {
+        "customerId": 0
+      },
+      "ordered": false,
+      "fields": [
+        "HasCancelled"
+      ],
+      "returns": "projection",
+      "reference": "reference/HasCancelledOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "HasCancelledOrders_2",
+      "query": "HasCancelledOrders",
+      "args": {
+        "customerId": 1
+      },
+      "ordered": false,
+      "fields": [
+        "HasCancelled"
+      ],
+      "returns": "projection",
+      "reference": "reference/HasCancelledOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLargeLineCounts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "LargeLines"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLargeLineCounts.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrderAllocations",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "AllocationId",
+        "AllocatedQuantity"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderAllocations.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindNameMarkers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "FirstE"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindNameMarkers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindAfternoonOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindAfternoonOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsBySku",
+      "args": {
+        "sku": "SKU-B5"
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindProductsBySku.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

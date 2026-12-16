@@ -168,8 +168,8 @@ public static class NHibernateDescriptor
         // HQL in NHibernate 5.7.0 registers every function of the expression vocabulary over
         // the SQL Server dialect (decision 107), round, sqrt and cast among them (decision
         // 113, verified), but neither datediff nor dateadd: the HQL parser finds no type for
-        // either and refuses the query.
-        Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff),
+        // either and refuses the query. Nor T-SQL's ISNULL, typed by its first argument (decision 252).
+        Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.IsNull),
         Constants = ConstantVocabulary.All,
         // Measured by Combined/NationalConstantTest (decision 239): HQL hands a string literal to
         // SQL Server as '…', which the server reads in the code page of the database, and its

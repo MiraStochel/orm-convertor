@@ -1,7 +1,7 @@
 # 238 — Okamžik v cílech .NET: Dapper váže okamžik proti uvedenému `datetime2` jako `DateTime2`, NHibernate převádí okamžik proti `datetime` v nativním SQL; bez typu sloupce váže cíl jako zdroj
 
 Datum: 2026-12-12
-Stav: platí
+Stav: platí; část *kde typ chybí, vázat jako zdroj* nahrazuje 253
 Požadavky: F10, F11, F13, S1
 Podklad: rozhodnutí [015](015-mapping-fact-completion-from-the-catalog.md), [019](019-neutral-database-type-vocabulary.md), [083](083-parameter-as-the-fifth-operand-shape.md), [113](113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md), [118](118-nhibernate-writes-a-linq-form-beside-its-hql.md), [234](234-a-string-against-a-datetime-or-a-smalldatetime-is-the-value-the-server-converts-it-into-and-sql-gets-a-moment-in-the-form-every-language-reads-alike.md), [237](237-a-temporal-parameter-of-hibernate-is-bound-as-iso-text-and-a-moment-against-a-datetime-column-is-converted-into-a-datetime.md); měření 2026-12-12 nad sloupci `datetime2(7)` a `datetime` v LocalDB sady (`Combined/MomentBindingTest`)
 

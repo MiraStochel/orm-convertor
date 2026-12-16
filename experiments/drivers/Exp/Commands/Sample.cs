@@ -96,7 +96,7 @@ internal static class Sample
         foreach (var input in inputs)
         {
             var source = frameworks.Get(input.Source);
-            foreach (var target in targets.Where(target => target != input.Source))
+            foreach (var target in targets.Where(target => target != input.Source && (input.Targets.Count == 0 || input.Targets.Contains(target))))
             {
                 pairs.Add((input, target, $"{input.Kind}|{source.Ecosystem}>{frameworks.Get(target).Ecosystem}|{input.Category}"));
             }

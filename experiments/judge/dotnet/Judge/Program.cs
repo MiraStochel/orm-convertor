@@ -531,10 +531,10 @@ internal sealed class Judging
         result["expected"] = expected.Count;
 
         // The method of the reply, by name.
-        var named = methods.Where(method => method.Name == item.Name).ToList();
+        var named = methods.Where(method => method.Name == item.Query).ToList();
         if (named.Count == 0)
         {
-            named = [.. methods.Where(method => method.Name.Equals(item.Name, StringComparison.OrdinalIgnoreCase))];
+            named = [.. methods.Where(method => method.Name.Equals(item.Query, StringComparison.OrdinalIgnoreCase))];
             if (named.Count > 0)
             {
                 itemNotes.Add($"the method is spelled {named[0].Name}");
@@ -544,9 +544,9 @@ internal sealed class Judging
         if (named.Count == 0)
         {
             // The class is named after the item and the method otherwise.
-            named = [.. methods.Where(method => string.Equals(method.DeclaringType?.Name, item.Name, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(method.DeclaringType?.Name, item.Name + "Query", StringComparison.OrdinalIgnoreCase)
-                || string.Equals(method.Name, item.Name + "Query", StringComparison.OrdinalIgnoreCase))];
+            named = [.. methods.Where(method => string.Equals(method.DeclaringType?.Name, item.Query, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(method.DeclaringType?.Name, item.Query + "Query", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(method.Name, item.Query + "Query", StringComparison.OrdinalIgnoreCase))];
             if (named.Count > 1)
             {
                 named = [named[0]];
@@ -558,7 +558,7 @@ internal sealed class Judging
             }
         }
 
-        if (named.Count == 0 && input.Items.Count == 1 && methods.Count > 0 && methods.Select(method => method.Name).Distinct().Count() == 1)
+        if (named.Count == 0 && input.Items.Select(other => other.Query).Distinct().Count() == 1 && methods.Count > 0 && methods.Select(method => method.Name).Distinct().Count() == 1)
         {
             // The input has one item and the reply one query: a producer that was given no name
             // for the query (the source states none) cannot have written the item's.
@@ -568,7 +568,7 @@ internal sealed class Judging
 
         if (named.Count == 0)
         {
-            var declaring = declaredInLeftOut.Where(pair => pair.Value.Contains(item.Name) || pair.Value.Contains(item.Name + "Query")).Select(pair => pair.Key).ToList();
+            var declaring = declaredInLeftOut.Where(pair => pair.Value.Contains(item.Query) || pair.Value.Contains(item.Query + "Query")).Select(pair => pair.Key).ToList();
             if (declaring.Count > 0)
             {
                 result["status"] = "failed";

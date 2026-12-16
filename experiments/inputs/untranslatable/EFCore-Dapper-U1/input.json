@@ -1,0 +1,142 @@
+{
+  "id": "EFCore-Dapper-U1",
+  "population": "untranslatable",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "missing information",
+    "category": "an enumeration, a query filter and a base query declared outside the input"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindShipmentsOfOrder.query.cs", "lang": "csharp" },
+    { "file": "FindDeliveredShipments.query.cs", "lang": "csharp" },
+    { "file": "FindUnshippedShipments.query.cs", "lang": "csharp" },
+    { "file": "FindAllOrdersOfCustomer.query.cs", "lang": "csharp" },
+    { "file": "FindRecentOrders.query.cs", "lang": "csharp" },
+    { "file": "FindFirstOpenOrders.query.cs", "lang": "csharp" },
+    { "file": "FindCustomersWithNotes.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method is named after its source method and takes the open connection (`IDbConnection connection`) first and then one parameter for each parameter of its source method, under the same name (`FindRecentOrders` takes `since`, a `DateTime`; `FindShipmentsOfOrder` takes `companyId` and `orderId`, 32-bit integers). In the source, `ctx` is the application's `DbContext`, with one `DbSet` per entity class named after its table. A query that returns entities returns rows of the entity class. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source method returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "args": {
+        "companyId": 1,
+        "orderId": 1
+      },
+      "ordered": false,
+      "fields": [
+        "ShipmentId",
+        "CompanyId",
+        "OrderId",
+        "Status",
+        "ShippedAt"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindShipmentsOfOrder.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ShipmentId",
+        "CompanyId",
+        "OrderId",
+        "Status",
+        "ShippedAt"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindDeliveredShipments.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ShipmentId",
+        "CompanyId",
+        "OrderId",
+        "Status",
+        "ShippedAt"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindUnshippedShipments.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "args": {
+        "customerId": 1
+      },
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindAllOrdersOfCustomer.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindRecentOrders",
+      "args": {
+        "since": "2025-03-01T00:00:00"
+      },
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindRecentOrders.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "args": {
+        "count": 2
+      },
+      "ordered": true,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindFirstOpenOrders.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name",
+        "Notes"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersWithNotes.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

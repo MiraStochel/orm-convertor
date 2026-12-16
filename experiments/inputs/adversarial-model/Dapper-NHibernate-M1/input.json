@@ -1,0 +1,117 @@
+{
+  "id": "Dapper-NHibernate-M1",
+  "population": "adversarial-model",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "model trap",
+    "category": "decimal arithmetic in HQL"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindProductLineCounts.sql", "lang": "sql" },
+    { "file": "FindLineTotals.sql", "lang": "sql" },
+    { "file": "FindActiveSkus.sql", "lang": "sql" },
+    { "file": "FindOrderTotals.sql", "lang": "sql" },
+    { "file": "FindInstallments.sql", "lang": "sql" },
+    { "file": "FindTopLineValues.sql", "lang": "sql" },
+    { "file": "FindPricesWithHandlingFee.sql", "lang": "sql" }
+  ],
+  "targets": [
+    "NHibernate"
+  ],
+  "call": {
+    "NHibernate": "Each query method takes the open session (`ISession session`) first; none of the queries has a parameter. Every query returns a projection: an HQL or native SQL query returns its rows as object arrays whose values stand in the order of the columns of the source query's select list (a query of one column may return the bare values); a LINQ query returns objects whose members carry the names of those columns. The caller compiles the translation, builds the session factory from the mapping documents, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "LineCount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductLineCounts.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindLineTotals",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "LineNumber",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLineTotals.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindActiveSkus",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Sku"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindActiveSkus.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindOrderTotals",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderTotals.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindInstallments",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Installment"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindInstallments.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindTopLineValues",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "TopLineValue"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindTopLineValues.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "PriceWithFee"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPricesWithHandlingFee.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+select c.CustomerId as CustomerId, coalesce(concat(c.Name, ' (', c.Notes, ')'), c.Name) as DisplayName
+from ShopCustomer c

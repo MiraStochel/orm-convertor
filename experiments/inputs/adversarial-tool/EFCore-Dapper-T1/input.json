@@ -1,0 +1,79 @@
+{
+  "id": "EFCore-Dapper-T1",
+  "population": "adversarial-tool",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "a whole row per group and code before the query"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindMostExpensiveLinePerProduct.query.cs", "lang": "csharp" },
+    { "file": "FindProductsMatching.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method takes the open connection (`IDbConnection connection`) first and then one parameter for each parameter of its source query, under the name the source gives it (`FindProductsMatching` takes `text`, a string). In the source, `ctx` is the application's `DbContext` with one `DbSet` per entity class, named after its table. Both queries return rows of the entity class. The caller compiles the translation, runs every query, one of them more than once with different arguments, and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "LineNumber",
+        "ProductId",
+        "Description",
+        "Quantity",
+        "UnitPrice"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindMostExpensiveLinePerProduct.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "query": "FindProductsMatching",
+      "args": {
+        "text": "%"
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindProductsMatching-short.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "query": "FindProductsMatching",
+      "args": {
+        "text": "\tzit"
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "Sku",
+        "UnitPrice",
+        "IsDiscontinued"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindProductsMatching-tab.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

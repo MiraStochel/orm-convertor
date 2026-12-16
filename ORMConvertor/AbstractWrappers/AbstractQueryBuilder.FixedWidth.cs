@@ -180,7 +180,7 @@ public abstract partial class AbstractQueryBuilder
         }
 
         var expression = operand.Expression!;
-        if (expression is { IsCall: true, Function: QueryFunction.Coalesce })
+        if (expression is { IsCall: true, Function: QueryFunction.Coalesce or QueryFunction.IsNull })
         {
             return expression.Arguments!.Any(argument => PaddedInTheSource(argument, aliases));
         }

@@ -1,0 +1,104 @@
+{
+  "id": "Hibernate-EclipseLink-M2",
+  "population": "adversarial-model",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "HQL whose rows EclipseLink returns otherwise"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Venue.java", "lang": "java" },
+    { "file": "Member.java", "lang": "java" },
+    { "file": "Event.java", "lang": "java" },
+    { "file": "Ticket.java", "lang": "java" },
+    { "file": "FindEventsWithGroupBookings.java", "lang": "java" },
+    { "file": "FindTicketHolders.java", "lang": "java" },
+    { "file": "FindRegularBuyers.java", "lang": "java" },
+    { "file": "FindFeaturedNames.java", "lang": "java" },
+    { "file": "FindTicketBuyers.java", "lang": "java" },
+    { "file": "FindAverageSeats.java", "lang": "java" }
+  ],
+  "targets": [
+    "EclipseLink"
+  ],
+  "call": {
+    "EclipseLink": "Each query method takes the entity manager (`EntityManager em`) first; none of these queries has a parameter. `findEventsWithGroupBookings` returns `Event` entities and `findRegularBuyers` returns `Member` entities, and the caller reads their attributes; every other query returns a projection: each row is an `Object[]` whose elements stand in the order of the source query's select list. The caller runs every query and compares its rows, value by value, with the rows the source query returns in Hibernate ORM 7.4.5.Final over the same data."
+  },
+  "items": [
+    {
+      "name": "findEventsWithGroupBookings",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "eventId",
+        "title",
+        "capacity"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindEventsWithGroupBookings.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findTicketHolders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ticketId",
+        "memberId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindTicketHolders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findRegularBuyers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "memberId",
+        "fullName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindRegularBuyers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findFeaturedNames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindFeaturedNames.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findTicketBuyers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ticketId",
+        "fullName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindTicketBuyers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findAverageSeats",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "eventId",
+        "averageSeats"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindAverageSeats.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ using AbstractWrappers;
 using AbstractWrappers.Descriptors;
 using AbstractWrappers.Diagnostics;
 using LinqBuilding;
+using Model;
 using Model.QueryInstructions;
 using Model.QueryInstructions.Conditions;
 using Model.QueryInstructions.Enums;
@@ -23,6 +24,25 @@ public class EFCoreLinqQueryBuilder : AbstractLinqQueryBuilder
 
     /// <summary>What LINQ does not speak goes out as native SQL through SqlQuery or FromSql (decision 113).</summary>
     protected override AbstractQueryBuilder NativeSqlBuilder() => new EFCoreNativeSqlQueryBuilder();
+
+    /// <summary>
+    /// EF Core binds a moment by the column type of its mapping, a datetime2 where the mapping
+    /// states none (Combined/MomentBindingTest). A moment the source binds as a datetime
+    /// against a column whose type nobody states - a Dapper source (decision 253) - has to be
+    /// converted into a datetime, which LINQ cannot write; the native SQL can.
+    /// </summary>
+    protected override List<ConversionSource> FinalizeQuery(QueryClauses clauses, QueryArtifact artifact)
+    {
+        if (Parameters.FirstOrDefault(ConvertedForTheSource) is { } converted)
+        {
+            ReportUnspoken(
+                $"The source binds the moment parameter '{Common.Naming.QueryParameterNaming.IdentifierFor(converted)}' as a datetime, rounded to three hundredths of a second, against a column whose type the mapping does not state, so EF Core would bind it as a datetime2, and LINQ has no conversion of a parameter into datetime",
+                QueryFeature.QueryParameter);
+            return [];
+        }
+
+        return base.FinalizeQuery(clauses, artifact);
+    }
 
     protected override string Provider => "EF Core 10";
 

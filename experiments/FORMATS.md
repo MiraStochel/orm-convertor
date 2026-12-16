@@ -19,6 +19,7 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 | `reference/<Item>.sql` | T-SQL whose rows are the reference rows of the item. Parameters as `@name`. Columns in the order of the item's `fields`. Schema as `{{schema}}`. |
 | `NOTICE.md`, `LICENSE.txt` | for a third-party excerpt |
 | `README.md` | optional: why the input exists |
+| `check/<reply>/reply.md`, `check/expected.tsv` | optional: hand-written replies that show the input, and the status of every item each of them has when judged. No prompt holds them. |
 
 `schema.sql` and `fixture.sql` may be shared: `input.json` then names a file of `inputs/<set>/_shared/`.
 
@@ -32,10 +33,12 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
   "schema": "../_shared/shop-schema.sql",
   "fixture": "../_shared/shop-fixture.sql",
   "files": [ { "file": "Shop.cs", "lang": "csharp" }, { "file": "FindCheapProducts.sql", "lang": "sql" } ],
+  "targets": [ "NHibernate" ],
   "call": { "NHibernate": "optional text that replaces the generated call description for that target" },
   "items": [
     {
       "name": "FindCheapProducts",
+      "query": "FindCheapProducts",
       "args": { "maxPrice": 100 },
       "ordered": false,
       "fields": [ "ProductId", "ProductName" ],
@@ -53,11 +56,14 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 - The order of `args` is the order of the query's parameters.
 - `lang` is the tag of the code fence in the prompt: `csharp`, `java`, `xml`, `sql`, `hql`, `jpql`. A file entry may carry `contentType` where the tool's driver cannot derive the content type of the file from `lang` and the source.
 - An item's `name` is the name of the query. The target method has the same name; a Java target writes its first letter in lower case.
+- `query` is optional. It names the query an item calls where that is not the item's name: several items call one query with other arguments, each under a name of its own and with a reference of its own. A prompt describes the query once. An argument that is `null` in one of the calls is described by the type it has in another and as one that may be null.
+- `targets` is optional. It lists the targets the input is made for, and a list of cells takes the input for those targets alone. Without it the input serves every target but its source.
 - `args` values: number, string, boolean, `null`, array. A string of the form `2024-01-31T00:00:00` is a moment, a string of the form of a GUID is a GUID.
 - A reference binds its parameters by these rules, the same in both judges: a whole number is `int` (or `bigint` when it does not fit), another number `decimal`, a moment string `datetime2`, a GUID string `uniqueidentifier`, a boolean `bit`, any other string `nvarchar`. An array is written `IN @name` in the reference and the judge expands it to one parameter per element.
 - Every item has a reference file. A missing one is a defect of the input, and the judge writes no verdict.
 - `referenceVerified`: `source-run` when the input's own files, judged with the source as the target, return the reference rows. `canonical` when the reference returns a stored expected result that predates the experiment. `unverified` otherwise.
 - An input without `items` is judged to level 3.
+- `check/expected.tsv` has the columns `reply`, `target`, `item`, `status`. A reply named `right` is a translation whose every item agrees. `wrong` is a typical wrong translation. `source` is the input's own code in the form of a reply, judged with the source framework as the target. `honest` is the reply of an input of `untranslatable` that invents nothing. `inputs/check.sh` judges the replies and compares.
 
 ## 3. Cells
 
@@ -193,7 +199,7 @@ judge <input folder> <attempt folder> --target <Framework> --out <verdict file> 
 - The schema of an attempt is `x_<attempt>` (sanitized, at most 100 characters), with the suffix `_n` for the normalized judging, so judges of different attempts run at once. It is dropped at the end unless `EXPERIMENTS_KEEP_SCHEMA=1`.
 - Extracted files go to `<work>/<attempt>/` and `<work>/<attempt>.normalized/`. One work folder serves a whole run.
 - `EXPERIMENTS_QUERY_TIMEOUT`: seconds per item, default 120.
-- The method of an item is found by the item's name, in the spellings each judge documents. Where the input has one item and every query method of the reply has one name, that method is the item's: a source that names no query gives a producer no name to write.
+- The method of an item is found by the name of its query, in the spellings each judge documents. Where the items of the input call one query and every query method of the reply has one name, that method is the query's: a source that names no query gives a producer no name to write.
 - Exit code 0 when a verdict was written, whatever it says. 1 when none could be written: a defective input, no `reply.md`, the database not reachable. 2 for a wrong command line.
 - As received, a file is used only when its name has the extension of its role (`.cs`, `.java`, `.xml`, `.hql`, `.jpql`, `.sql`). Giving it that extension is a repair of normalization.
 

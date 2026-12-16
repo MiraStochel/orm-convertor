@@ -95,6 +95,16 @@ public enum QueryFunction
     /// its program.
     /// </summary>
     TrimEnd = 18,
+
+    /// <summary>
+    /// T-SQL <c>ISNULL(value, replacement)</c> (decision 252): the first non-null of the two
+    /// like <see cref="Coalesce"/>, but with the type of the first argument, into which SQL
+    /// Server converts the replacement - <c>ISNULL(char(2), 'unknown')</c> is <c>'un'</c>,
+    /// <c>ISNULL(int, 2.7)</c> is 2 -, where COALESCE takes the type of highest precedence.
+    /// Only T-SQL spells it; a target that does not writes it as its COALESCE where the gate
+    /// shows the two return the same value, and in native SQL elsewhere.
+    /// </summary>
+    IsNull = 19,
 }
 
 /// <summary>

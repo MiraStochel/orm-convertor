@@ -18,12 +18,13 @@ internal static class JpaQueryMethod
     /// own operator (decision 002) -, as the wrapper where the query itself tests the
     /// parameter for NULL and the caller may leave it out (decision 241), and a collection as
     /// Collection of the wrapper, which is what setParameter binds and the only element form a
-    /// Java generic takes.
+    /// Java generic takes. The scalar is the one the implementation reads its column into
+    /// (decision 254): a byte is a short, a GUID a String where the implementation reads no UUID.
     /// </summary>
-    public static string Parameters(IEnumerable<QueryParameter> parameters)
+    public static string Parameters(IEnumerable<QueryParameter> parameters, bool guidAsText)
         => string.Concat(parameters.Select(p =>
         {
-            var element = LangType.Scalar(p.Type!.Value);
+            var element = LangType.Scalar(JavaColumnScalar.Of(p.Type!.Value, null, guidAsText));
             var type = p.IsCollection
                 ? $"Collection<{JavaTypeConvertor.ToString(element, forceWrapper: true)}>"
                 : JavaTypeConvertor.ToString(element, forceWrapper: p.MayBeNull);

@@ -54,6 +54,17 @@ public class EntityMap
     public string? RowSource { get; set; }
 
     /// <summary>
+    /// How the source states that the model of the entity may be completed by a configuration
+    /// the input does not hold (decision 251) - EF Core's <c>ApplyConfigurationsFromAssembly</c>
+    /// where the input holds no configuration of the entity, an <c>ApplyConfiguration</c> of a
+    /// class it does not hold -, as the source shows it; null where nothing says so. What such
+    /// a configuration states - the table, a column, a filter, a conversion - may change the
+    /// rows, so the query builder refuses every query over the entity, as over
+    /// <see cref="RowSource"/>.
+    /// </summary>
+    public string? ConfigurationOutsideTheInput { get; set; }
+
+    /// <summary>
     /// The members of the class that left the model with the construct that maps them
     /// (decision 177), each with the construct as the source spells it. The entity has no
     /// property of the name any more, and a query of the conversion may still name it: the

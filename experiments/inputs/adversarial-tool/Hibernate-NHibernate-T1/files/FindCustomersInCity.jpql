@@ -1,0 +1,3 @@
+select c.CustomerId as CustomerId, c.ShipTo.Street as Street
+from ShopCustomer c
+where c.ShipTo.City = :city

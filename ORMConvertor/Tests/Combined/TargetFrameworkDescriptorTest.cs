@@ -153,9 +153,9 @@ public class TargetFrameworkDescriptorTest
         Assert.All(hqlOnly, feature => Assert.Equal(FactSupport.NotExpressible, eclipseLink.QuerySupport[feature]));
         Assert.Equal(FactSupport.Expressible, eclipseLink.QuerySupport[QueryFeature.ComputedGrouping]);
 
-        Assert.Equal(QueryFunctionVocabulary.All, hibernate.Functions);
+        Assert.Equal(QueryFunctionVocabulary.AllBut(QueryFunction.IsNull).OrderBy(f => f), hibernate.Functions.OrderBy(f => f));
         Assert.Equal(
-            QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Cast).OrderBy(f => f),
+            QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Cast, QueryFunction.IsNull).OrderBy(f => f),
             eclipseLink.Functions.OrderBy(f => f));
         Assert.NotEqual(hibernate.Version, eclipseLink.Version);
 

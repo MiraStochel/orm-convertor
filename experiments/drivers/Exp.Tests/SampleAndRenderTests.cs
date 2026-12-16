@@ -83,6 +83,40 @@ public class SampleAndRenderTests
         Assert.Contains(Tsv.Read(workspace.PathOf("whole.strata.tsv")).Rows, row => row["population"] == "external" && row["quota"] == "all");
     }
 
+    /// <summary>
+    /// An input made for named targets gives cells for those alone, and two items that call one
+    /// query are one query of the call description, with the type an argument has where it is not null.
+    /// </summary>
+    [Fact]
+    public void InputNamesItsTargetsAndItemsShareAQuery()
+    {
+        using var workspace = new Workspace();
+        var file = workspace.PathOf("inputs", "shop", "Filtering-Dapper", "input.json");
+        File.WriteAllText(file, File.ReadAllText(file)
+            .Replace("\"call\": {", "\"targets\": [ \"EFCore\", \"MyBatis\" ],\n  \"call\": {")
+            .Replace("\"name\": \"CountProducts\",\n      \"args\": { },", "\"name\": \"FindCheapProducts_NoLimit\",\n      \"query\": \"FindCheapProducts\",\n      \"args\": { \"maxPrice\": null, \"names\": [ \"Pen\" ], \"since\": \"2024-01-31T00:00:00\" },")
+            .Replace("\"name\": \"CountProducts\",\r\n      \"args\": { },", "\"name\": \"FindCheapProducts_NoLimit\",\r\n      \"query\": \"FindCheapProducts\",\r\n      \"args\": { \"maxPrice\": null, \"names\": [ \"Pen\" ], \"since\": \"2024-01-31T00:00:00\" },"));
+        Assert.Equal(0, workspace.Exp("inputs", "check", workspace.PathOf("inputs")));
+
+        var cells = workspace.PathOf("named.tsv");
+        Assert.Equal(0, workspace.Exp("sample", "--inputs", workspace.PathOf("inputs"), "--all", "matrix",
+            "--targets", "all", "--variants", "schema", "--seed", "7", "--out", cells));
+        Assert.Equal(["EFCore", "MyBatis"], Cell.Read(cells).Select(cell => cell.Target));
+
+        var layout = Layout.Find(new Context(TextWriter.Null, TextWriter.Null) { Root = workspace.Root });
+        var frameworks = Frameworks.Load(layout);
+        var input = Inputs.Load(workspace.PathOf("inputs"), "shop/Filtering-Dapper", frameworks);
+        Assert.Equal(["FindCheapProducts", "FindCheapProducts"], input.Items.Select(item => item.Query));
+        var call = Renderer.Call(input, frameworks.Get("EFCore"));
+        Assert.Single(Regex.Matches(call, "\n- `"));
+        Assert.Contains("`maxPrice` (an integer, which may be null)", call);
+
+        File.WriteAllText(file, File.ReadAllText(file).Replace("\"EFCore\", \"MyBatis\"", "\"Dapper\", \"Oracle\""));
+        Assert.Equal(1, workspace.Exp("inputs", "check", workspace.PathOf("inputs")));
+        Assert.Contains("the source of the input", workspace.Out.ToString());
+        Assert.Contains("none of the six frameworks", workspace.Out.ToString());
+    }
+
     [Fact]
     public void RunInitWritesManifestPromptsAndLedger()
     {

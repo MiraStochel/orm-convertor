@@ -66,7 +66,8 @@ Runs of a language model recorded elsewhere in this repository predate this meth
 |---|---|
 | method, formats, package format | written, open to change until the first run |
 | inputs | `matrix` (query categories from every source framework that states them) and `external` (excerpts of open-source projects, judged to level 3). References of `matrix` are verified against stored expected results, none yet by running the source. |
-| inputs not in the folder | the adversarial populations and `untranslatable`. Query sets of public benchmarks, which need databases of gigabytes. |
+| adversarial inputs | `adversarial-model`, `adversarial-tool` and `untranslatable`: hand-written, each for one target, each with hand-written replies judged by both judges that show what the input is chosen for. |
+| inputs not in the folder | query sets of public benchmarks, which need databases of gigabytes. |
 | prompt templates | `schema-1`, `no-schema-1` |
 | judges | both pass their self-tests. A rehearsal took the tool's artifacts of a few cells per target through both. |
 | drivers | `exp` and `attempt` pass their tests. The tool's driver ran against two instances of the tool. The drivers of the model channels ran against stub servers and a stub client only: no request has been sent to a model. |

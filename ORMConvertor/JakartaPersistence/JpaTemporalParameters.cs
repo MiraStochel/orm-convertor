@@ -23,15 +23,27 @@ internal static class JpaTemporalParameters
     /// The value setParameter binds for the variable: the variable itself, or its ISO text by
     /// the formatter of java.time that always writes the seconds, qualified so that the artifact asks for no import - SQL Server reads
     /// <c>2025-03-30T02:30</c> as no datetime2, and reads every form the formatters write, a
-    /// fraction of up to nine digits included, under every language of the connection.
+    /// fraction of up to nine digits included, under every language of the connection. A
+    /// parameter the query tests for NULL (decision 241) the caller may leave out, and a formatter
+    /// throws on a null, so its null is bound as a null text, which the conversion turns into a
+    /// null of the type (hibernate/MomentClaimsTest, decision 241).
     /// </summary>
     public static string BoundValue(JpaImplementationProfile profile, QueryParameter parameter, string variable)
-        => !BoundAsText(profile, parameter) ? variable : parameter.Type switch
+    {
+        if (!BoundAsText(profile, parameter))
+        {
+            return variable;
+        }
+
+        var text = parameter.Type switch
         {
             ScalarType.TimeOfDay => $"java.time.format.DateTimeFormatter.ISO_LOCAL_TIME.format({variable})",
             ScalarType.DateTimeOffset => $"java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME.format({variable})",
             _ => $"java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME.format({variable})",
         };
+
+        return parameter.MayBeNull ? $"{variable} == null ? null : {text}" : text;
+    }
 
     /// <summary>
     /// The native placeholder of a scalar parameter: as it is, converted from its text into
@@ -94,7 +106,7 @@ internal static class JpaTemporalParameters
     /// <summary>Whether a coalesce stands anywhere in the operand.</summary>
     public static bool HoldsCoalesce(QueryOperand? operand)
         => operand?.Expression is { } expression
-           && (expression.Function == QueryFunction.Coalesce
+           && (expression.Function is QueryFunction.Coalesce or QueryFunction.IsNull
                || HoldsCoalesce(expression.Left)
                || HoldsCoalesce(expression.Right)
                || HoldsCoalesce(expression.Else)

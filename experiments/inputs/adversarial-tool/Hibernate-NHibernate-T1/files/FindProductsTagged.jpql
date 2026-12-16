@@ -1,0 +1,4 @@
+select distinct p.ProductId as ProductId, p.ProductName as ProductName
+from ShopProduct p
+    join p.Tags t
+where t = :tag

@@ -141,6 +141,22 @@ class SetOperationChainClaimsTest {
         assertEquals(List.of(1, 2, 3), rows(A + " union " + B + " order by v.id desc"));
     }
 
+    /**
+     * A whole number as an ordering key is the item of the select list at that position, as in
+     * SQL - in a plain query, at the second position and after the last operand of a chain: the
+     * fact the JPQL reading of a Hibernate source resolves a position by. A constant would order
+     * nothing, and the slice would keep the row the server reads first, 1.
+     */
+    @Test
+    void aWholeNumberAsAnOrderingKeyIsThePositionOfASelectItem() {
+        assertEquals(List.of(4), ordered("select v.id from ScValue v order by 1 desc limit 1"));
+        assertEquals(List.of(4, 3), ordered("select v.id from ScValue v order by 1 desc limit 2"));
+        assertEquals(List.of(4),
+                session.createSelectionQuery("select 0 - v.id, v.id from ScValue v order by 2 desc limit 1", Object[].class)
+                        .getResultList().stream().map(row -> (Integer) row[1]).toList());
+        assertEquals(List.of(3, 4), rows(D + " union all " + A + " order by 1 desc limit 1"));
+    }
+
     /** An operand is sliced in place: before an operator bare, and inside parentheses on either side. */
     @Test
     void anOperandIsSlicedInPlace() {

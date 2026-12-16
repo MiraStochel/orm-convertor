@@ -414,6 +414,13 @@ public abstract class AbstractEntityBuilder
     public void SetRowSource(string source) => EntityMap.RowSource ??= source;
 
     /// <summary>
+    /// Records that the source states the model of the entity may be completed by a
+    /// configuration the input does not hold (decision 251), as the source shows it. The first
+    /// statement stands; the model does not validate.
+    /// </summary>
+    public void SetConfigurationOutsideTheInput(string statement) => EntityMap.ConfigurationOutsideTheInput ??= statement;
+
+    /// <summary>
     /// The same statement about a class the mapping names rather than the one being read -
     /// NHibernate's &lt;subclass name="…"&gt;, whose class another unit declares. Whether it is
     /// an entity of the conversion is known once every unit is read, so the statement waits

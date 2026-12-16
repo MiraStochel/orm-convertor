@@ -1,0 +1,188 @@
+{
+  "id": "Dapper-EFCore-T1",
+  "population": "adversarial-tool",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "grouping sets, windows, pivots and other T-SQL the tool does not carry"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "fixture": "../_shared/shop-fixture.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindOrderCountsWithSubtotals.sql", "lang": "sql" },
+    { "file": "FindProductsMatching.sql", "lang": "sql" },
+    { "file": "FindUpperHalfByPrice.sql", "lang": "sql" },
+    { "file": "FindRunningQuantities.sql", "lang": "sql" },
+    { "file": "FindPreviousOrderDates.sql", "lang": "sql" },
+    { "file": "FindPriceQuartiles.sql", "lang": "sql" },
+    { "file": "FindCustomerLabels.sql", "lang": "sql" },
+    { "file": "FindLatestOrderPerCompany.sql", "lang": "sql" },
+    { "file": "FindMonthEnds.sql", "lang": "sql" },
+    { "file": "FindOrdersOfCustomer.sql", "lang": "sql" }
+  ],
+  "targets": [
+    "EFCore"
+  ],
+  "call": {
+    "EFCore": "Each query method is named after its SQL file (`FindMonthEnds.sql` becomes `FindMonthEnds`). It takes the context (`DbContext ctx`) first and then one parameter for each parameter of its SQL text, under the same name without `@` (`FindProductsMatching` takes `pattern`, a string; `FindOrdersOfCustomer` takes `customerId`, a 32-bit integer). In the source, Dapper runs each SQL text with `connection.Query(sql, parameters)` and the application reads the columns by the names of the select list; `FindOrdersOfCustomer` is read into `ShopOrder`. A query that returns entities returns rows of the entity class; a projection returns objects whose members carry the names of the columns of the source query's select list. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data; `FindUpperHalfByPrice` is compared in order."
+  },
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "PlacedYear",
+        "Orders"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderCountsWithSubtotals.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "query": "FindProductsMatching",
+      "args": {
+        "pattern": "%a%"
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsMatching.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "query": "FindProductsMatching",
+      "args": {
+        "pattern": "w%"
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsMatching.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "args": {},
+      "ordered": true,
+      "fields": [
+        "ProductId",
+        "ProductName",
+        "UnitPrice"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindUpperHalfByPrice.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindRunningQuantities",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "LineNumber",
+        "Quantity",
+        "RunningQuantity"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindRunningQuantities.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "PreviousPlacedAt"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPreviousOrderDates.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "UnitPrice",
+        "Quartile"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPriceQuartiles.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomerLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Label"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLabels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "LatestInCompany1",
+        "LatestInCompany2"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLatestOrderPerCompany.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindMonthEnds",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "MonthEnd"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindMonthEnds.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "args": {
+        "customerId": 1
+      },
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrdersOfCustomer.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "Hibernate-NHibernate-M1",
+  "population": "adversarial-model",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "an entity selected alone over a join that repeats it, slices with ties and week differences"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Customer.java", "lang": "java" },
+    { "file": "Product.java", "lang": "java" },
+    { "file": "Invoice.java", "lang": "java" },
+    { "file": "InvoiceLine.java", "lang": "java" },
+    { "file": "FindCustomersWithLargeInvoices.jpql", "lang": "jpql" },
+    { "file": "FindProductsInBulkLines.jpql", "lang": "jpql" },
+    { "file": "FindCustomersWithSmallInvoices.jpql", "lang": "jpql" },
+    { "file": "FindCustomersBuyingChisels.jpql", "lang": "jpql" },
+    { "file": "FindLargestInvoices.jpql", "lang": "jpql" },
+    { "file": "FindWeeksToPayment.jpql", "lang": "jpql" },
+    { "file": "FindInvoiceCountsPerCustomer.jpql", "lang": "jpql" }
+  ],
+  "targets": [
+    "NHibernate"
+  ],
+  "call": {
+    "NHibernate": "Each query method takes the open session (`ISession session`) first; none of the queries has a parameter. A source `.jpql` file is the HQL text the application passes to `em.createQuery`. A query that selects an entity returns objects of the translated entity class; the others return a projection - an HQL or native SQL query its rows as object arrays whose values stand in the order of the source query's select list, a LINQ query objects whose members carry the aliases of that list. The caller compiles the translation, builds the session factory from the mapping documents, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindCustomersWithLargeInvoices",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersWithLargeInvoices.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Name",
+        "UnitPrice"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindProductsInBulkLines.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersWithSmallInvoices.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCustomersBuyingChisels.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLargestInvoices",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "InvoiceId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLargestInvoices.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindWeeksToPayment",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "InvoiceId",
+        "WeeksToPay"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindWeeksToPayment.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "InvoiceCount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindInvoiceCountsPerCustomer.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

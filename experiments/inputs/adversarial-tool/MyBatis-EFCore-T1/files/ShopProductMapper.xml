@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="Shop.ShopProductMapper">
+  <select id="findProductsByIds" resultType="Shop.ShopProduct">
+    SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued
+    FROM {{schema}}.ShopProducts p
+    <where>
+      <if test="ids != null and !ids.isEmpty()">
+        p.ProductId IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+      </if>
+    </where>
+  </select>
+
+  <select id="findProductsMatching" resultType="Shop.ShopProduct">
+    <bind name="pattern" value="'%' + text + '%'"/>
+    SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued
+    FROM {{schema}}.ShopProducts p
+    WHERE p.ProductName LIKE #{pattern}
+  </select>
+</mapper>

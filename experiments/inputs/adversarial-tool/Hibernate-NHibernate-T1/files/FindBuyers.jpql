@@ -1,0 +1,2 @@
+select b.PartyId as PartyId, b.Name as Name, b.CreditLimit as CreditLimit
+from ShopBuyer b

@@ -13,7 +13,7 @@ import java.util.Map;
 final class Input {
 
     /** One item of input.json; the arguments in the order input.json states them. */
-    record Item(String name, LinkedHashMap<String, Object> args, boolean ordered, List<String> fields, String reference) {
+    record Item(String name, String query, LinkedHashMap<String, Object> args, boolean ordered, List<String> fields, String reference) {
     }
 
     final Path directory;
@@ -87,7 +87,8 @@ final class Input {
                     }
                 }
 
-                items.add(new Item(name, args, Boolean.TRUE.equals(item.get("ordered")), fields, reference));
+                String query = text(item.get("query"));
+                items.add(new Item(name, query == null ? name : query, args, Boolean.TRUE.equals(item.get("ordered")), fields, reference));
             }
         }
 

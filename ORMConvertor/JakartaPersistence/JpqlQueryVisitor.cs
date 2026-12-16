@@ -608,7 +608,7 @@ public sealed class JpqlQueryVisitor(
                 QueryFunction.TrimEnd => $"trim(trailing from {arguments[0]})",
                 QueryFunction.Substring => $"substring({arguments[0]}, {arguments[1]}, {arguments[2]})",
                 QueryFunction.Length => $"length({arguments[0]})",
-                QueryFunction.Coalesce => $"coalesce({string.Join(", ", arguments)})",
+                QueryFunction.Coalesce or QueryFunction.IsNull => $"coalesce({string.Join(", ", arguments)})",
                 QueryFunction.Abs => $"abs({arguments[0]})",
                 QueryFunction.Year => $"extract(year from {arguments[0]})",
                 QueryFunction.Month => $"extract(month from {arguments[0]})",

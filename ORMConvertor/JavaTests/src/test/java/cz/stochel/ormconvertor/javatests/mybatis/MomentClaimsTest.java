@@ -74,6 +74,7 @@ class MomentClaimsTest {
                 <select id="moment" resultType="int">SELECT id FROM %1$s WHERE moment = #{p} ORDER BY id</select>
                 <select id="legacy" resultType="int">SELECT id FROM %1$s WHERE legacy = #{p} ORDER BY id</select>
                 <select id="legacyCast" resultType="int">SELECT id FROM %1$s WHERE legacy = CAST(#{p} AS datetime) ORDER BY id</select>
+                <select id="legacyOptional" resultType="int">SELECT id FROM %1$s WHERE (CAST(#{p,jdbcType=TIMESTAMP} AS datetime) IS NULL OR legacy = CAST(#{p,jdbcType=TIMESTAMP} AS datetime)) ORDER BY id</select>
                 <select id="legacyIn" resultType="int">SELECT id FROM %1$s WHERE legacy IN <foreach item="item" collection="list" open="(" separator="," close=")">CAST(#{item} AS datetime)</foreach> ORDER BY id</select>
                 <select id="stamp" resultType="int">SELECT id FROM %1$s WHERE stamp = #{p} ORDER BY id</select>
                 <select id="clock" resultType="int">SELECT id FROM %1$s WHERE clock = #{p} ORDER BY id</select>
@@ -110,6 +111,18 @@ class MomentClaimsTest {
         assertEquals(List.of(1), work(asDatetime, s -> s.selectList("claims.Moment.legacyCast", LEGACY)));
         assertEquals(List.of(2), work(asDatetime, s -> s.selectList("claims.Moment.legacyCast", GAP)));
         assertEquals(List.of(1, 2), work(asDatetime, s -> s.selectList("claims.Moment.legacyIn", List.of(LEGACY, GAP))));
+    }
+
+    /**
+     * A moment the query tests for NULL (decision 241) against a datetime column: the conversion
+     * into a datetime, with the JDBC type that types the null, stands in the test too (decisions 237 and 241).
+     */
+    @Test
+    void aMomentTestedForNullIsConvertedInTheTestToo() {
+        java.util.Map<String, Object> none = new java.util.HashMap<>();
+        none.put("p", null);
+        assertEquals(List.of(1, 2), work(asDatetime, s -> s.selectList("claims.Moment.legacyOptional", none)));
+        assertEquals(List.of(1), work(asDatetime, s -> s.selectList("claims.Moment.legacyOptional", Map.of("p", LEGACY))));
     }
 
     @Test

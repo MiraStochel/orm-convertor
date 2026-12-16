@@ -1,0 +1,7 @@
+reply	target	item	status
+right	Dapper	FindMostExpensiveLinePerProduct	agrees
+right	Dapper	FindProductsMatching_1	agrees
+right	Dapper	FindProductsMatching_2	agrees
+source	EFCore	FindMostExpensiveLinePerProduct	agrees
+source	EFCore	FindProductsMatching_1	agrees
+source	EFCore	FindProductsMatching_2	agrees

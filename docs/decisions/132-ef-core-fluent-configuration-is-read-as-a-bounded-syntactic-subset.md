@@ -1,7 +1,7 @@
 # 132 — Fluent konfigurace EF Core se čte jako vymezená syntaktická podmnožina před anotacemi; co leží mimo ni, je záznam u příkazu
 
 Datum: 2026-10-11
-Stav: platí
+Stav: platí; větu o volání `ApplyConfiguration` a `ApplyConfigurationsFromAssembly` nahrazuje 251
 Požadavky: F1, F2, F3, F5, F11, S1, S2, S4
 Podklad: rozhodnutí [017](017-source-precedence-for-mapping-facts.md), [048](048-a-fact-with-no-place-in-the-model-is-a-loss.md), [067](067-a-derived-convention-is-a-statement-a-default-is-not.md), [068](068-source-framework-precedence-orders-the-reading.md), [077](077-hibernate-wrapper-over-the-shared-jpa-layer.md), [111](111-a-unit-is-a-whole-source-file-that-declares-only-its-language.md), [116](116-concurrency-check-is-the-version-the-application-keeps.md), [125](125-positions-of-facts-as-an-optional-layer-over-the-ledger.md) a [128](128-a-csharp-unit-with-a-syntax-error-is-refused-with-a-position.md); [srovnání frameworků](../analysis/orm-frameworks-comparison.md), §4; [`threat-model.md`](../threat-model.md); JSS článek, §4.3 a §9.2; dokumentace EF Core 10 (*Creating and Configuring a Model*, *Entity Types*, *Keys*, *Relationships*, *Table name*)
 

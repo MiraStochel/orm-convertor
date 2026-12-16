@@ -1,0 +1,144 @@
+{
+  "id": "Dapper-EclipseLink-M1",
+  "population": "adversarial-model",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "model trap",
+    "category": "JPQL that EclipseLink renders otherwise than the SQL it was written from"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindProductsWithCheapLines.sql", "lang": "sql" },
+    { "file": "FindPremiumOrders.sql", "lang": "sql" },
+    { "file": "FindProductsWithVaryingPrices.sql", "lang": "sql" },
+    { "file": "FindLineVolumes.sql", "lang": "sql" },
+    { "file": "FindCustomerLabels.sql", "lang": "sql" },
+    { "file": "FindCarriers.sql", "lang": "sql" },
+    { "file": "FindCustomerLines.sql", "lang": "sql" },
+    { "file": "FindTopOrders.sql", "lang": "sql" },
+    { "file": "FindLineAllocations.sql", "lang": "sql" }
+  ],
+  "targets": [
+    "EclipseLink"
+  ],
+  "call": {
+    "EclipseLink": "Each query method takes the entity manager (`EntityManager em`) first; none of these queries has a parameter. `findCarriers` returns `ShopCarrier` entities and the caller reads their properties; every other query returns a projection: each row is an `Object[]` whose elements stand in the order of the source query's select list. The caller runs every query and compares its rows, value by value, with the rows the source query returns over the same data; `findTopOrders` is compared in order."
+  },
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Lines"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsWithCheapLines.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findPremiumOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "Lines"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPremiumOrders.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ProductName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductsWithVaryingPrices.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findLineVolumes",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "LineNumber",
+        "Volume"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLineVolumes.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findCustomerLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Label"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLabels.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findCarriers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CarrierId",
+        "Code",
+        "Name"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCarriers.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findCustomerLines",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerName",
+        "Description"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLines.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findTopOrders",
+      "args": {},
+      "ordered": true,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "Value"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindTopOrders.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findLineAllocations",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "LineNumber",
+        "ProductName",
+        "AllocationId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLineAllocations.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

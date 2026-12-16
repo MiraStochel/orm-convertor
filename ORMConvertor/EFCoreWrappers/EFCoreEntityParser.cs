@@ -115,6 +115,22 @@ public class EFCoreEntityParser : CSharpEntityParser
         {
             entityBuilder.MarkUnmappedBaseClass();
         }
+        else if (context.ConfigurationOutsideTheInput(classDeclaration.Identifier.Text) is { } outside)
+        {
+            // A configuration the input does not hold may state the table, a column, a filter
+            // or a conversion of the entity (decision 251): the mapping is translated from what
+            // the input holds, and the query builder refuses a query over the entity.
+            entityBuilder.SetConfigurationOutsideTheInput(outside);
+            entityBuilder.Report(new ConversionRecord
+            {
+                Kind = ConversionRecordKind.Incompleteness,
+                Framework = ORMEnum.EFCore,
+                Artifact = ConversionContentType.CSharpEntity,
+                Entity = classDeclaration.Identifier.Text,
+                Reason = $"The model of the entity may be completed by a configuration the input does not hold - the source states {outside} -, "
+                    + "so the mapping carries what the input states, and a query over the entity is refused (decision 251).",
+            });
+        }
 
         foreach (var attr in classDeclaration.AttributeLists.SelectMany(l => l.Attributes))
         {

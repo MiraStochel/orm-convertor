@@ -128,6 +128,37 @@ class MomentClaimsTest {
         assertEquals(List.of(1), nativeIds("legacy = cast(?1 as datetime)", LEGACY));
     }
 
+    /**
+     * A moment the query tests for NULL (decision 241) against a datetime column: the conversion
+     * into a datetime stands in the test too, bound to the value or to null (decisions 237 and 241).
+     */
+    @Test
+    void aMomentTestedForNullIsConvertedInTheTestToo() {
+        String jpql = "cast(:p as datetime) is null or x.legacy = cast(:p as datetime)";
+        String sql = "cast(?1 as datetime) is null or legacy = cast(?1 as datetime)";
+        assertEquals("""
+                jpql, null: [1, 2]
+                jpql, value: [1]
+                native, null: [1, 2]
+                native, value: [1]""", String.join("\n",
+                "jpql, null: " + outcome(() -> ids(jpql, null)),
+                "jpql, value: " + outcome(() -> ids(jpql, LEGACY)),
+                "native, null: " + outcome(() -> nativeIds(sql, null)),
+                "native, value: " + outcome(() -> nativeIds(sql, LEGACY))));
+    }
+
+    private static String outcome(java.util.function.Supplier<Object> value) {
+        try {
+            return String.valueOf(value.get());
+        } catch (RuntimeException thrown) {
+            Throwable root = thrown;
+            while (root.getCause() != null) {
+                root = root.getCause();
+            }
+            return "error: " + root.getClass().getSimpleName() + ": " + root.getMessage();
+        }
+    }
+
     @Test
     void anOffsetBefore1582IsBoundAndWrittenThroughTheJulianCalendar() throws Exception {
         assertEquals(List.of(), ids("x.stamp = :p", OLD));

@@ -18,9 +18,9 @@ internal static class Check
 
     private static readonly string[] InputEntries = ["input.json", "files", "schema.sql", "fixture.sql", "reference", "NOTICE.md", "LICENSE.txt", "README.md"];
 
-    private static readonly string[] InputKeys = ["id", "population", "source", "stratum", "origin", "schema", "fixture", "files", "call", "items"];
+    private static readonly string[] InputKeys = ["id", "population", "source", "stratum", "origin", "schema", "fixture", "files", "call", "targets", "items"];
 
-    private static readonly string[] ItemKeys = ["name", "args", "ordered", "fields", "returns", "reference", "referenceVerified"];
+    private static readonly string[] ItemKeys = ["name", "query", "args", "ordered", "fields", "returns", "reference", "referenceVerified"];
 
     /// <summary>What no file of the inputs may name: the tool, its repository and their authors, a numbered decision, a path or a file outside the repository.</summary>
     private static readonly (string What, Regex Pattern)[] Forbidden =

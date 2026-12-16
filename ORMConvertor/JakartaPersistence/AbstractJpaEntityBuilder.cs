@@ -1288,7 +1288,7 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
 
         // A time of day whose column may hold a fraction finer than a millisecond: time(4) to
         // time(7), or a time whose precision nobody stated, which SQL Server makes time(7).
-        if (propertyMap.Property.Type?.ScalarType == ScalarType.TimeOfDay
+        if (propertyMap.Property.Type is { } declared && JavaColumnScalar.Of(declared, propertyMap.Type, Profile.GuidAsText).ScalarType == ScalarType.TimeOfDay
             && propertyMap.Type is null or DatabaseType.Time
             && propertyMap.Precision is not <= 3)
         {
@@ -1527,8 +1527,22 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
     /// </summary>
     private void AppendField(EntityMap entityMap, Property property, StringBuilder code, bool forceWrapper = false)
     {
-        var langType = property.Type
+        var declared = property.Type
             ?? throw new NotSupportedException($"Property '{property.Name}' has no language type.");
+
+        // The Java type the implementation reads the column into (decision 254): a byte is a
+        // short, a duration over a time a time of day, a GUID a String where the implementation
+        // reads no UUID.
+        var langType = JavaColumnScalar.Of(declared, entityMap.PropertyMaps.FirstOrDefault(p => ReferenceEquals(p.Property, property))?.Type, Profile.GuidAsText);
+        if (langType.ScalarType == ScalarType.TimeOfDay && declared.ScalarType == ScalarType.Duration)
+        {
+            Report(JavaColumnScalar.TimeOfDayRecord(Descriptor.Framework, entityMap.Entity.Name, property.Name));
+        }
+        else if (langType.ScalarType == ScalarType.String && declared.ScalarType == ScalarType.Guid)
+        {
+            Report(JavaColumnScalar.GuidAsTextRecord(Descriptor.Framework, entityMap.Entity.Name, property.Name,
+                $"{Profile.Implementation} reads a java.util.UUID as a byte array, which a uniqueidentifier does not convert into"));
+        }
 
         var type = JavaTypeConvertor.ToString(langType, forceWrapper);
         var typeImport = JavaTypeConvertor.ImportFor(langType);
@@ -1671,7 +1685,7 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
         Import("java.util.Objects");
 
         var name = KeyClassName(entityMap);
-        var parts = key.Parts.Select(p => (Type: JavaTypeConvertor.ToString(p.PropertyMap.Property.Type!, forceWrapper: true), Name: JavaMemberNames.Of(p.PropertyMap.Property.Name))).ToList();
+        var parts = key.Parts.Select(p => (Type: JavaTypeConvertor.ToString(JavaColumnScalar.Of(p.PropertyMap.Property.Type!, p.PropertyMap.Type, Profile.GuidAsText), forceWrapper: true), Name: JavaMemberNames.Of(p.PropertyMap.Property.Name))).ToList();
         var code = artifact.Code;
 
         code.AppendLine();

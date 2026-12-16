@@ -1,0 +1,3 @@
+select i.invoiceId as invoiceId, timestampdiff(week, i.issuedAt, i.paidAt) as weeksToPay
+from Invoice i
+where i.paidAt is not null

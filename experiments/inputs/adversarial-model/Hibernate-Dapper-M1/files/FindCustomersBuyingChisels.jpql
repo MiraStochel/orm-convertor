@@ -1,0 +1,4 @@
+select c
+from Customer c, OrderLine l
+where l.order.customer = c
+  and l.product.name = 'Chisel'

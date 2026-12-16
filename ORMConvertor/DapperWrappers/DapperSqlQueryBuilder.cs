@@ -82,18 +82,18 @@ public class DapperSqlQueryBuilder : AbstractSqlQueryBuilder
     }
 
     /// <summary>
-    /// Whether the parameter is a moment Dapper binds as a DateTime2 (decision 238): a single
-    /// one every place of which stands against a column the mapping states as a datetime2.
-    /// Against a datetime the datetime Dapper binds by default is the comparison the column
-    /// makes; where the mapping states no type - a Dapper source, whose types the catalog does
-    /// not complete for this target (decision 015) - the binding stays the one the source had.
+    /// Whether the parameter is a moment Dapper binds as a DateTime2 (decisions 238 and 253): a
+    /// single one every place of which stands against a column the mapping states as a datetime2,
+    /// or against one whose mapping states no type where the source binds a moment whole - the
+    /// Java driver, NHibernate, EF Core. Against a datetime the datetime Dapper binds by default is
+    /// the comparison the column makes, and a Dapper source keeps its own binding.
     /// </summary>
     private bool BoundAsDateTime2(QueryParameter parameter)
-        => parameter is { Type: ScalarType.DateTime, IsCollection: false } && ComparedWithStatedDatetime2Only(parameter);
+        => parameter is { Type: ScalarType.DateTime, IsCollection: false } && BindsAsDatetime2(parameter);
 
     /// <summary>
     /// The reason a query with a moment no binding of Dapper reaches is refused, or null: a
-    /// collection of moments against columns stated as datetime2 - Dapper binds
+    /// collection of moments that has to arrive whole - Dapper binds
     /// its members as a datetime and takes no type for a list (DbType.DateTime2 on it is
     /// "No mapping exists") -, and a moment against a datetime column and another moment at once.
     /// </summary>
@@ -108,9 +108,9 @@ public class DapperSqlQueryBuilder : AbstractSqlQueryBuilder
                 return $"The moment parameter '{name}' is compared with a datetime column, against which Dapper's datetime is exact, and with another moment, against which it is rounded to three hundredths of a second; one binding cannot answer both, so no artifact was generated.";
             }
 
-            if (parameter.IsCollection && ComparedWithStatedDatetime2Only(parameter))
+            if (parameter.IsCollection && BindsAsDatetime2(parameter))
             {
-                return $"Dapper binds the members of the collection parameter '{name}' as a datetime, which SQL Server compares with a datetime2 only after rounding them to three hundredths of a second, and takes no type for a list; no artifact was generated.";
+                return $"Dapper binds the members of the collection parameter '{name}' as a datetime, which rounds them to three hundredths of a second where the column - or the source - holds them whole, and takes no type for a list; no artifact was generated.";
             }
         }
 

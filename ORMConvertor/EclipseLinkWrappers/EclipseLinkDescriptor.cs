@@ -43,8 +43,9 @@ public static class EclipseLinkDescriptor
 
         // The specification's functions less cast: EclipseLink 5.0.0 passes the type name of
         // cast(x as Integer) through to SQL Server, which knows no type Integer, Long or
-        // String and refuses the query (decision 113, measured).
-        Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Cast),
+        // String and refuses the query (decision 113, measured); nor T-SQL's ISNULL, typed by its
+        // first argument (decision 252).
+        Functions = QueryFunctionVocabulary.AllBut(QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Cast, QueryFunction.IsNull),
         // Measured by TypedConstantClaimsTest: EclipseLink 5.0.0 fails on a GUID and serializes a
         // duration (decision 233). A moment with an offset it carries under the conversion of
         // its text into datetimeoffset (decision 235, TemporalConstantClaimsTest).
@@ -272,5 +273,10 @@ public static class EclipseLinkDescriptor
         // converting the column; cast(:p as datetime) reaches the server as written and compares the
         // value as the column holds it.
         DatetimeCast: "datetime",
-        NativeSqlReadsTimeOfDayAtMilliseconds: true);
+        NativeSqlReadsTimeOfDayAtMilliseconds: true,
+
+        // Measured against 5.0.0 by eclipselink/ColumnTypeClaimsTest (decision 254): a UUID is a
+        // byte array to EclipseLink, so reading a uniqueidentifier fails and a bound UUID finds no
+        // row; the String of its text reads, binds and stands as a literal.
+        GuidAsText: true);
 }

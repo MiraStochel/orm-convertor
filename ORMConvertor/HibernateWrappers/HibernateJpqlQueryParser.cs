@@ -77,6 +77,13 @@ public sealed class HibernateJpqlQueryParser(
 
     protected override bool AveragesWholeNumbersInFloatingPoint => true;
 
+    /// <summary>
+    /// Hibernate 7.4.5 reads <c>order by 1</c> as the first item of the select list, in a plain
+    /// query and after the last operand of a set operation alike (measured by
+    /// <c>hibernate/SetOperationChainClaimsTest</c> of the Java suite).
+    /// </summary>
+    protected override bool ReadsAnOrderingPositionAsTheSelectItem => true;
+
     protected override bool HandsAnEntityOverOncePerResult => HibernateDescriptor.Profile.HandsAnEntityOverOncePerResult;
 
     protected override string Framework => "Hibernate";

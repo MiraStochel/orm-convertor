@@ -185,7 +185,7 @@ public static class OperandStructure
 
     /// <summary>Whether a NULL among the leaves of the expression is a NULL of the expression: an operation, or a function other than COALESCE.</summary>
     public static bool PropagatesNull(QueryExpression expression)
-        => expression.IsBinary || (expression.IsCall && expression.Function != QueryFunction.Coalesce);
+        => expression.IsBinary || (expression.IsCall && expression.Function is not (QueryFunction.Coalesce or QueryFunction.IsNull));
 
     private static IEnumerable<QueryOperand> OperandsOf(ConditionNode node) => node switch
     {

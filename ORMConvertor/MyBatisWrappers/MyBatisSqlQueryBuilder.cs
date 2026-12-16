@@ -34,6 +34,13 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
     /// <summary>Java methods are camelCase, so the name of a statement is spelled that way (decision 081).</summary>
     protected override string MethodName => QueryMethodNaming.CamelCase(QueryName, "query");
 
+    /// <summary>
+    /// The Java type MyBatis reads the column into (decision 254). A GUID stays a UUID here: the
+    /// driver takes a bound UUID, and only the property of the class is a String (decision 210).
+    /// </summary>
+    protected override ScalarType ScalarOverColumn(ScalarType scalar, PropertyMap column)
+        => JavaColumnScalar.Of(scalar, column.Type, guidAsText: false);
+
     protected override List<ConversionSource> Emit(string sql, string? resultEntity)
     {
         // A moment compared with a datetime column and with another moment at once: the driver's
@@ -62,6 +69,19 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
         // name and leaves a property whose column is named otherwise null without a word
         // (decision 212). A type derived from the table has no mapper of the conversion to
         // point at, and keeps the resultType.
+        // MyBatis hands a row whose every column is NULL over as null in its place in the list,
+        // under a map, a result map and a row class alike, unless the configuration of the
+        // consumer sets returnInstanceForEmptyRow (mybatis/ColumnTypeClaimsTest, decision 255).
+        // No form of the statement keeps the row, so where a row of the projection may be all
+        // NULLs the null that stands for it is recorded.
+        if (resultEntity is null && RowMayBeAllNull())
+        {
+            Report(
+                AbstractWrappers.Diagnostics.ConversionRecordKind.Convention,
+                "A row of the result may hold NULL in every column, and MyBatis hands such a row over as null in its place in the list unless the configuration sets returnInstanceForEmptyRow; the null element stands for the row of NULLs.",
+                QueryFeature.Projection);
+        }
+
         var (resultAttribute, resultValue, returns) = resultEntity is null
             ? ("resultType", "map", "List<Map<String, Object>>")
             : materialized is not null
@@ -119,7 +139,7 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
         => string.Join(", ", Parameters.Select(p =>
         {
             var name = QueryParameterNaming.IdentifierFor(p);
-            var element = LangType.Scalar(p.Type!.Value);
+            var element = LangType.Scalar(JavaColumnScalar.Of(p.Type!.Value, null, guidAsText: false));
             var type = p.IsCollection
                 ? $"Collection<{JavaTypeConvertor.ToString(element, forceWrapper: true)}>"
                 : JavaTypeConvertor.ToString(element, forceWrapper: p.MayBeNull);

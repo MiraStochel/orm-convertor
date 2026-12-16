@@ -1,0 +1,4 @@
+select c.customerId as customerId, count(i) as invoiceCount
+from Customer c
+left join c.invoices i
+group by c.customerId

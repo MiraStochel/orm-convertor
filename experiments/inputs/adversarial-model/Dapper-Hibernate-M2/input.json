@@ -1,0 +1,118 @@
+{
+  "id": "Dapper-Hibernate-M2",
+  "population": "adversarial-model",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "model trap",
+    "category": "moments against a datetime column, national literals and repeated entities in HQL"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "BoxOffice.cs", "lang": "csharp" },
+    { "file": "FindTicketsSoldAt.cs", "lang": "csharp" },
+    { "file": "FindMembersFromPilsen.cs", "lang": "csharp" },
+    { "file": "FindEventsWithGroupBookings.cs", "lang": "csharp" },
+    { "file": "FindLargestBookings.cs", "lang": "csharp" },
+    { "file": "FindMayEvents.cs", "lang": "csharp" },
+    { "file": "CountOpenEventsByVenue.cs", "lang": "csharp" },
+    { "file": "FindFirstSalePerEvent.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Hibernate"
+  ],
+  "call": {
+    "Hibernate": "Each query method takes the entity manager (`EntityManager em`) first and then one parameter for each parameter of its source method, under the same name. `findEventsWithGroupBookings` returns `Event` entities and the caller reads their properties; every other query returns a projection: each row is an `Object[]` whose elements stand in the order of the source query's select list. The caller runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "findTicketsSoldAt",
+      "args": {
+        "soldAt": "2025-03-31T10:20:30.127"
+      },
+      "ordered": false,
+      "fields": [
+        "TicketId",
+        "Seats"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindTicketsSoldAt.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findMembersFromPilsen",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "MemberId",
+        "FullName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindMembersFromPilsen.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findEventsWithGroupBookings",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "EventId",
+        "Title",
+        "StartsAt",
+        "Capacity"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindEventsWithGroupBookings.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findLargestBookings",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "TicketId",
+        "Seats"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLargestBookings.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findMayEvents",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "EventId",
+        "Title"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindMayEvents.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "countOpenEventsByVenue",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "VenueId",
+        "Events"
+      ],
+      "returns": "projection",
+      "reference": "reference/CountOpenEventsByVenue.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "findFirstSalePerEvent",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "EventId",
+        "TicketId"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindFirstSalePerEvent.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

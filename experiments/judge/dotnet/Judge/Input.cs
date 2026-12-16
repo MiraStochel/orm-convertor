@@ -10,6 +10,9 @@ internal sealed class Item
 {
     public required string Name { get; init; }
 
+    /// <summary>The name of the query the item calls: the item's own name unless input.json states `query`.</summary>
+    public required string Query { get; init; }
+
     /// <summary>The arguments in the order input.json states them.</summary>
     public required List<KeyValuePair<string, JsonElement>> Args { get; init; }
 
@@ -86,6 +89,7 @@ internal sealed class Input
                     items.Add(new Item
                     {
                         Name = name,
+                        Query = Text(entry, "query") ?? name,
                         Args = entry.TryGetProperty("args", out var args) && args.ValueKind == JsonValueKind.Object
                             ? [.. args.EnumerateObject().Select(arg => new KeyValuePair<string, JsonElement>(arg.Name, arg.Value.Clone()))]
                             : [],

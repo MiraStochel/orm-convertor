@@ -48,6 +48,19 @@ public sealed class EFCoreNativeSqlQueryBuilder : AbstractSqlQueryBuilder
             return [];
         }
 
+        // EF Core binds an interpolated DateTime as a datetime2 whatever the column
+        // (Combined/MomentBindingTest), which SQL Server compares with a datetime only after
+        // converting the column; one placeholder cannot be converted against the one and left
+        // as it is against another moment (decisions 237 and 253).
+        if (Parameters.FirstOrDefault(p => ComparisonWithDatetime(p) == DatetimeComparison.DatetimeAndAnotherMoment) is { } mixed)
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"The moment parameter '{QueryParameterNaming.IdentifierFor(mixed)}' is compared with a datetime column, against which EF Core's datetime2 has to be converted into a datetime, and with another moment, against which it must not be; one binding cannot answer both, so no artifact was generated.",
+                QueryFeature.QueryParameter);
+            return [];
+        }
+
         if (RefusesAnEntityOverDifferentRows(resultEntity, "FromSql"))
         {
             return [];
@@ -82,7 +95,11 @@ public sealed class EFCoreNativeSqlQueryBuilder : AbstractSqlQueryBuilder
         var dollars = new string('$', braces + 1);
         var (open, close) = (new string('{', braces + 1), new string('}', braces + 1));
 
-        var text = SqlPlaceholders.Respell(sql, Parameters, p => $"{open}{QueryParameterNaming.IdentifierFor(p)}{close}");
+        // A moment against a datetime column - stated, or one the source binds as a datetime where
+        // the mapping states no type - is converted into a datetime (decisions 237 and 253).
+        var text = SqlPlaceholders.Respell(sql, Parameters, p => ComparisonWithDatetime(p) == DatetimeComparison.Datetime
+            ? $"CAST({open}{QueryParameterNaming.IdentifierFor(p)}{close} AS datetime)"
+            : $"{open}{QueryParameterNaming.IdentifierFor(p)}{close}");
         var indented = string.Join("\n", text.Split('\n').Select(line => "        " + line));
 
         var method =

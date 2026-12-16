@@ -1,0 +1,4 @@
+select c.customerId as customerId, count(o) as orderCount
+from Customer c
+left join c.orders o
+group by c.customerId

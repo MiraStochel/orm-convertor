@@ -498,6 +498,38 @@ public abstract partial class AbstractQueryBuilder
         instructions.Add(new OrderByInstruction(key, asc));
     }
 
+    /// <summary>
+    /// Inverts the direction of every ordering key of the current scope (decision 250): the
+    /// ordering a LINQ <c>Reverse()</c> after it states, as EF Core translates the step. False,
+    /// with nothing changed, where the scope has no ordering to invert or is sliced already -
+    /// the reversed rows of a slice are no ordering of the scope.
+    /// </summary>
+    public bool ReverseOrdering()
+    {
+        var start = marks.Count > 0 ? marks.Peek() : 0;
+        var orderings = new List<int>();
+        for (var i = start; i < instructions.Count; i++)
+        {
+            if (instructions[i] is PaginationInstruction)
+            {
+                return false;
+            }
+
+            if (instructions[i] is OrderByInstruction)
+            {
+                orderings.Add(i);
+            }
+        }
+
+        foreach (var i in orderings)
+        {
+            var ordering = (OrderByInstruction)instructions[i];
+            instructions[i] = ordering with { Asc = !ordering.Asc };
+        }
+
+        return orderings.Count > 0;
+    }
+
     /// <summary>The column shape of <see cref="OrderBy(QueryOperand, bool)"/>; a null table names a projection alias (decision 073).</summary>
     public void OrderBy(string? table, string attributeOrAlias, bool asc = true)
         => OrderBy(QueryOperand.Column(table, attributeOrAlias), asc);
@@ -725,6 +757,7 @@ public abstract partial class AbstractQueryBuilder
         second.definitions.AddRange(definitions);
         second.recursionLimit = recursionLimit;
         second.IgnoresRowFilters = IgnoresRowFilters;
+        second.SourceBindsMomentsAsDatetime = SourceBindsMomentsAsDatetime;
 
         var artifacts = second.BuildArtifacts();
 
@@ -833,6 +866,7 @@ public abstract partial class AbstractQueryBuilder
         fallback.instructions.AddRange(instructions);
         fallback.definitions.AddRange(definitions);
         fallback.recursionLimit = recursionLimit;
+        fallback.SourceBindsMomentsAsDatetime = SourceBindsMomentsAsDatetime;
 
         var artifacts = fallback.Build();
 
@@ -1044,6 +1078,22 @@ public abstract partial class AbstractQueryBuilder
         }
 
         if (elsewhere.Count > 0)
+        {
+            return false;
+        }
+
+        // A model the source completes by a configuration the input does not hold (decision
+        // 251): what that configuration states may move the rows anywhere, and no query lifts it.
+        var configuredOutside = read.Where(map => map.ConfigurationOutsideTheInput is not null).ToList();
+        foreach (var map in configuredOutside)
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"The query reads the entity '{map.Entity.Name}', whose model the source may complete by a configuration the input does not hold ({map.ConfigurationOutsideTheInput}); what it states - the table, a column, a filter, a conversion - may make the source return other rows than the model read here; no artifact was generated.",
+                QueryFeature.Filtering);
+        }
+
+        if (configuredOutside.Count > 0)
         {
             return false;
         }
@@ -1795,6 +1845,80 @@ public abstract partial class AbstractQueryBuilder
 
         var aliases = ScopeAliases(select, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), RenderedEntityFor);
         return [.. projections.Select(p => new ResultColumn(ColumnNameOf(p), ScalarOf(p.Operand, aliases), p.Operand, CountsRows(p.Operand, aliases)))];
+    }
+
+    /// <summary>
+    /// Whether a row of the result may hold NULL in every one of its columns (decision 255): some
+    /// SELECT of it - the operands of a set operation each - has no column that is never NULL. A
+    /// literal other than NULL is never NULL, and so is a count, and a column of a table the
+    /// mapping holds no NULL in, unless the table stands on the optional side of an outer join,
+    /// where the row itself may be missing. A query over the whole of an entity has the key in its
+    /// row, which is never NULL. Valid once the gates of <see cref="Build"/> have run.
+    /// </summary>
+    protected bool RowMayBeAllNull() => SelectsOf(Unwrap(instructions)).Any(SelectMayBeAllNull);
+
+    private static IEnumerable<IReadOnlyList<QueryInstruction>> SelectsOf(IReadOnlyList<QueryInstruction> body)
+        => body.Count > 0 && body[0] is SetOperationInstruction operation
+            ? SelectsOf(Unwrap(operation.Left.Instructions)).Concat(SelectsOf(Unwrap(operation.Right.Instructions)))
+            : [body];
+
+    private bool SelectMayBeAllNull(IReadOnlyList<QueryInstruction> select)
+    {
+        var projections = select.OfType<ProjectInstruction>().ToList();
+        if (projections.Count == 0)
+        {
+            return false;
+        }
+
+        // The aliases a missing row leaves NULL: the right side of a left join, everything
+        // before a right join, both sides of a full one.
+        var optional = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var seen = new List<string>();
+        foreach (var instruction in select)
+        {
+            switch (instruction)
+            {
+                case FromInstruction from:
+                    seen.Add(from.Alias ?? from.Table);
+                    break;
+                case JoinInstruction join:
+                    var right = join.RightTableAlias ?? join.RightTable;
+                    if (join.Kind is JoinKind.Right or JoinKind.Full)
+                    {
+                        optional.UnionWith(seen);
+                    }
+
+                    if (join.Kind is JoinKind.Left or JoinKind.Full)
+                    {
+                        optional.Add(right);
+                    }
+
+                    seen.Add(right);
+                    break;
+            }
+        }
+
+        var aliases = ScopeAliases(select, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), RenderedEntityFor);
+        return !projections.Any(p => NeverNull(p.Operand, aliases, optional));
+    }
+
+    private bool NeverNull(QueryOperand operand, Dictionary<string, EntityMap> aliases, HashSet<string> optional)
+    {
+        if (string.Equals(operand.Function, "COUNT", StringComparison.OrdinalIgnoreCase) || string.Equals(operand.Function, "COUNT_BIG", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (operand.IsConstant)
+        {
+            return !(operand.Constant!.Type is null && operand.Constant.Text.Equals("NULL", StringComparison.OrdinalIgnoreCase));
+        }
+
+        return operand is { IsColumn: true, IsAggregate: false, Table: { } table }
+               && operand.Property is not null and not "*"
+               && !optional.Contains(table)
+               && PropertyMapOfColumn(aliases, table, operand.Property) is { } map
+               && (map.IsNullable ?? map.Property.Type?.IsNullable) == false;
     }
 
     /// <summary>
@@ -2885,23 +3009,70 @@ public abstract partial class AbstractQueryBuilder
     /// </summary>
     private readonly Dictionary<string, DatetimeComparison> datetimeComparisons = new(StringComparer.Ordinal);
 
-    /// <summary>The moment parameters every occurrence of which stands against a column stated as a datetime2 (decision 238).</summary>
-    private readonly HashSet<string> statedDatetime2Only = new(StringComparer.Ordinal);
+    /// <summary>The moment parameters every occurrence of which a datetime2 binding has to reach whole (decisions 238 and 253).</summary>
+    private readonly HashSet<string> boundAsDatetime2 = new(StringComparer.Ordinal);
+
+    /// <summary>The moment parameters compared with a column whose mapping states no type, which the source binds as a datetime (decision 253).</summary>
+    private readonly HashSet<string> convertedForTheSource = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// Whether every place the parameter stands in has a column on its other side whose mapping
-    /// states a moment that is no legacy one - a datetime2 (decision 238). A target whose
-    /// framework binds a moment as a datetime binds this one as a datetime2; where the mapping
-    /// states no type, as for a Dapper source the catalog completes no type for, the target
-    /// binds it as its framework does. Valid once the gates of Build have run.
+    /// Set by a parser whose source framework binds a moment parameter as SQL Server's datetime,
+    /// rounded to three hundredths of a second, whatever the column - Dapper (decisions 238 and
+    /// 253). Every other source binds a moment whole, as a datetime2: the Java driver under the
+    /// three Java frameworks, NHibernate always, EF Core by the column type of its mapping and
+    /// a datetime2 where the mapping states none. Against a column whose mapping states no type
+    /// the gate binds the parameter as the source does.
     /// </summary>
-    protected bool ComparedWithStatedDatetime2Only(QueryParameter parameter) => statedDatetime2Only.Contains(KeyOf(parameter));
+    public bool SourceBindsMomentsAsDatetime { get; set; }
+
+    /// <summary>
+    /// Whether every place the parameter stands in - a test for NULL aside - has a column on its
+    /// other side against which the moment has to arrive whole: a column whose mapping states a
+    /// moment that is no legacy one - a datetime2 (decision 238) -, or one whose mapping states no
+    /// type where the source binds a moment whole (decision 253). A target whose framework binds
+    /// a moment as a datetime binds this one as a datetime2. Valid once the gates of Build have run.
+    /// </summary>
+    protected bool BindsAsDatetime2(QueryParameter parameter) => boundAsDatetime2.Contains(KeyOf(parameter));
+
+    /// <summary>
+    /// Whether the parameter stands against a column whose mapping states no type and the source
+    /// binds a moment as a datetime (decision 253): the gate counts the column as a datetime, so
+    /// that every target converts the parameter as the source rounds it. A target whose framework
+    /// binds by the column type of the mapping (EF Core) needs the conversion here, where the
+    /// mapping has no type to bind by. Valid once the gates of Build have run.
+    /// </summary>
+    protected bool ConvertedForTheSource(QueryParameter parameter) => convertedForTheSource.Contains(KeyOf(parameter));
 
     /// <summary>Whether the operand is a column whose mapping states the Timestamp family without a legacy literal (decision 019).</summary>
     private bool StatesDatetime2(QueryOperand? operand, Dictionary<string, EntityMap> aliases)
         => operand is { IsColumn: true, Function: null } && operand.Property != "*"
            && PropertyMapOfColumn(aliases, operand.Table, operand.Property!) is { Type: DatabaseType.Timestamp } map
            && LegacyMoment.Of(map.SourceSqlType) is null;
+
+    /// <summary>Whether the operand is a column of a moment whose mapping states no column type (decision 253).</summary>
+    private bool StatesNoMomentType(QueryOperand? operand, Dictionary<string, EntityMap> aliases)
+        => operand is { IsColumn: true, Function: null } && operand.Property != "*"
+           && PropertyMapOfColumn(aliases, operand.Table, operand.Property!) is { Type: null, SourceSqlType: null } map
+           && map.Property.Type is { Category: LangTypeCategory.Scalar, ScalarType: ScalarType.DateTime };
+
+    /// <summary>
+    /// The occurrence of a parameter compared with <paramref name="other"/>: the scalar the other
+    /// side implies and how a moment stands against it - a legacy type the mapping states
+    /// (decision 237), a column the moment has to reach whole (decision 238), and a column whose
+    /// mapping states no type, which is either as the source binds a moment (decision 253).
+    /// </summary>
+    private ParameterOccurrence Compared(QueryParameter parameter, QueryOperand? other, ComparisonOperator op, Dictionary<string, EntityMap> aliases)
+    {
+        var scalar = ScalarOfOther(other, op, aliases);
+        if (StatesNoMomentType(other, aliases))
+        {
+            return SourceBindsMomentsAsDatetime
+                ? new ParameterOccurrence(parameter, scalar, Against: LegacyMomentType.DateTime, ForTheSource: true)
+                : new ParameterOccurrence(parameter, scalar, AgainstStatedDatetime2: true);
+        }
+
+        return new ParameterOccurrence(parameter, scalar, Against: LegacyMomentOf(other, aliases), AgainstStatedDatetime2: StatesDatetime2(other, aliases));
+    }
 
     /// <summary>
     /// How the parameter stands against a datetime column (decision 237): a target whose driver
@@ -2917,7 +3088,9 @@ public abstract partial class AbstractQueryBuilder
     /// moment or no occurrence stands against a datetime; against datetime alone where every
     /// occurrence that has a moment on its other side has a datetime or a smalldatetime there
     /// (a smalldatetime converts into a datetime exactly); mixed where another moment - a
-    /// datetime2, an expression, a parameter beside it - stands against it too.
+    /// datetime2, an expression, a parameter beside it - stands against it too. A test of the
+    /// parameter for NULL compares it with nothing (decision 241): whatever conversion stands in
+    /// its comparisons stands in the test as well, and the test is true of a null either way.
     /// </summary>
     private static DatetimeComparison DatetimeComparisonOf(QueryParameter parameter, List<ParameterOccurrence> group)
     {
@@ -2926,7 +3099,7 @@ public abstract partial class AbstractQueryBuilder
             return DatetimeComparison.None;
         }
 
-        return group.All(o => o.Against is not null)
+        return group.Where(o => !o.TestedForNull).All(o => o.Against is not null)
             ? DatetimeComparison.Datetime
             : DatetimeComparison.DatetimeAndAnotherMoment;
     }
@@ -2980,7 +3153,8 @@ public abstract partial class AbstractQueryBuilder
         parameters.Clear();
         rowCountOnly.Clear();
         datetimeComparisons.Clear();
-        statedDatetime2Only.Clear();
+        boundAsDatetime2.Clear();
+        convertedForTheSource.Clear();
 
         // The definitions before the body, because that is where the text of every target
         // that writes them puts them - WITH before the statement, the variables before the
@@ -3038,9 +3212,14 @@ public abstract partial class AbstractQueryBuilder
 
                 parameters.Add(parameter!);
                 datetimeComparisons[key] = DatetimeComparisonOf(parameter!, grouped[key]);
-                if (grouped[key].All(o => o.AgainstStatedDatetime2))
+                if (grouped[key].Where(o => !o.TestedForNull).ToList() is { Count: > 0 } compared && compared.All(o => o.AgainstStatedDatetime2))
                 {
-                    statedDatetime2Only.Add(key);
+                    boundAsDatetime2.Add(key);
+                }
+
+                if (parameter!.Type == ScalarType.DateTime && grouped[key].Any(o => o.ForTheSource))
+                {
+                    convertedForTheSource.Add(key);
                 }
             }
             else
@@ -3362,7 +3541,7 @@ public abstract partial class AbstractQueryBuilder
                 return;
             }
 
-            found.Add(new ParameterOccurrence(operand.Parameter!, ScalarOfOther(other, op, aliases), Against: LegacyMomentOf(other, aliases), AgainstStatedDatetime2: StatesDatetime2(other, aliases)));
+            found.Add(Compared(operand.Parameter!, other, op, aliases));
             return;
         }
 
@@ -3375,7 +3554,7 @@ public abstract partial class AbstractQueryBuilder
             {
                 if (value.IsParameter)
                 {
-                    found.Add(new ParameterOccurrence(value.Parameter!, ScalarOfOther(other, op, aliases), Against: LegacyMomentOf(other, aliases), AgainstStatedDatetime2: StatesDatetime2(other, aliases)));
+                    found.Add(Compared(value.Parameter!, other, op, aliases));
                 }
             }
 
@@ -3468,6 +3647,7 @@ public abstract partial class AbstractQueryBuilder
                     return;
 
                 case QueryFunction.Coalesce:
+                case QueryFunction.IsNull:
                     for (var i = 0; i < arguments.Count; i++)
                     {
                         var siblings = arguments.Where((_, j) => j != i).Select(a => ScalarOf(a, aliases));
@@ -4064,6 +4244,10 @@ public abstract partial class AbstractQueryBuilder
                 QueryFunction.Length or QueryFunction.Year or QueryFunction.Month or QueryFunction.Day => ScalarType.Int,
                 QueryFunction.Abs => ScalarOf(arguments[0], aliases),
                 QueryFunction.Coalesce => CommonScalar(arguments.Select(a => ScalarOf(a, aliases)), out _),
+
+                // ISNULL has the type of its first argument, into which SQL Server converts the
+                // replacement (decision 252).
+                QueryFunction.IsNull => ScalarOf(arguments[0], aliases) ?? ScalarOf(arguments[1], aliases),
                 QueryFunction.CurrentTimestamp => ScalarType.DateTime,
 
                 // T-SQL's own answers (decision 113): DATEADD keeps the type of its moment,
@@ -4413,6 +4597,105 @@ public abstract partial class AbstractQueryBuilder
         return GateExpression(operand.Expression!, aliases, inProjection && !operand.IsAggregate) && admitted;
     }
 
+    /// <summary>
+    /// Whether <c>ISNULL(value, replacement)</c> returns what <c>COALESCE(value, replacement)</c>
+    /// returns (decision 252, measured by <c>Combined/IsNullTest</c>): where SQL Server's
+    /// conversion of the replacement into the type of the value changes nothing, and COALESCE's
+    /// type of highest precedence is that type. The gate knows the scalar of each argument and,
+    /// of a column, what its mapping states, so it admits what it can show:
+    /// <list type="bullet">
+    /// <item>text: the empty string, or a string of ASCII characters no longer than the width
+    /// the mapping states for the value - a longer one is cut to that width, a character
+    /// outside ASCII may be lost in a column that is not unicode;</item>
+    /// <item>a whole number: a whole number in the range of the value's scalar, or a value of
+    /// the same scalar - another one is truncated or overflows;</item>
+    /// <item>a decimal: the constant zero, or a whole number whose digits the precision and
+    /// scale the mapping states hold - another one is rounded to the scale;</item>
+    /// <item>a floating-point number: any number - COALESCE takes the floating-point type too;</item>
+    /// <item>a moment, a date, a time, a GUID: a string - typed by now as a constant of the
+    /// value's scalar (decision 232) -, which both convert into the value's
+    /// type - another moment may carry a precision the value's type rounds away, or a time
+    /// a date drops;</item>
+    /// <item>a truth value: a value of the same scalar.</item>
+    /// </list>
+    /// Anything else is not shown to be the same value, and a target that does not spell
+    /// ISNULL writes the query in native SQL.
+    /// </summary>
+    private bool IsNullIsCoalesce(QueryExpression expression, Dictionary<string, EntityMap> aliases)
+    {
+        if (expression.Arguments is not [var value, var replacement] || ScalarOf(value, aliases) is not { } scalar)
+        {
+            return false;
+        }
+
+        var constant = replacement is { IsConstant: true, IsAggregate: false } ? replacement.Constant : null;
+        var replaced = ScalarOf(replacement, aliases);
+        var mapped = value is { IsColumn: true, IsAggregate: false, Property: not "*" } ? PropertyMapOfColumn(aliases, value.Table, value.Property!) : null;
+
+        switch (scalar)
+        {
+            // A fixed-width value pads a shorter replacement to its width, where COALESCE takes
+            // the variable-width type of the string and does not.
+            case ScalarType.String or ScalarType.Char when mapped is { Type: DatabaseType.Char }:
+                return constant is { Type: ScalarType.String or ScalarType.Char } padded
+                       && padded.Text.All(char.IsAscii) && mapped.Length is { } fixedWidth && padded.Text.Length == fixedWidth;
+
+            case ScalarType.String or ScalarType.Char:
+                return constant is { Type: ScalarType.String or ScalarType.Char } text
+                       && (text.Text.Length == 0
+                           || (text.Text.All(char.IsAscii) && mapped?.Length is { } width && text.Text.Length <= width));
+
+            case ScalarType.Byte or ScalarType.Short or ScalarType.Int or ScalarType.Long:
+                if (constant is not null)
+                {
+                    return constant.Type is { } wholeType && IsWholeNumber(wholeType)
+                           && long.TryParse(constant.Text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var whole)
+                           && whole >= MinimumOf(scalar) && whole <= MaximumOf(scalar);
+                }
+
+                return replaced == scalar;
+
+            case ScalarType.Decimal:
+                if (constant is not { Type: { } numberType } || !IsWholeNumber(numberType)
+                    || !long.TryParse(constant.Text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var number))
+                {
+                    return false;
+                }
+
+                return number == 0
+                       || (mapped is { Precision: { } precision, Scale: var scale }
+                           && Math.Abs(number).ToString(CultureInfo.InvariantCulture).Length <= precision - (scale ?? 0));
+
+            case ScalarType.Float or ScalarType.Double:
+                return constant is { Type: { } numeric } && (IsWholeNumber(numeric) || numeric is ScalarType.Decimal or ScalarType.Float or ScalarType.Double);
+
+            case ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay or ScalarType.DateTimeOffset or ScalarType.Guid:
+                return constant is { Type: ScalarType.String } || (constant is not null && constant.Type == scalar);
+
+            case ScalarType.Bool:
+                return replaced == ScalarType.Bool;
+
+            default:
+                return false;
+        }
+    }
+
+    private static long MinimumOf(ScalarType whole) => whole switch
+    {
+        ScalarType.Byte => byte.MinValue,
+        ScalarType.Short => short.MinValue,
+        ScalarType.Int => int.MinValue,
+        _ => long.MinValue,
+    };
+
+    private static long MaximumOf(ScalarType whole) => whole switch
+    {
+        ScalarType.Byte => byte.MaxValue,
+        ScalarType.Short => short.MaxValue,
+        ScalarType.Int => int.MaxValue,
+        _ => long.MaxValue,
+    };
+
     private bool GateExpression(QueryExpression expression, Dictionary<string, EntityMap> aliases, bool inProjection = false)
     {
         var admitted = true;
@@ -4436,7 +4719,10 @@ public abstract partial class AbstractQueryBuilder
 
         // A function the descriptor leaves out is not invented a spelling for (decision 107);
         // the target writes the query in native SQL instead, or refuses (decision 113).
-        if (expression.IsCall && !writesNativeSql && !Descriptor.Speaks(expression.Function!.Value))
+        // ISNULL, which only T-SQL spells, is written as the target's COALESCE where the two
+        // return the same value (decision 252).
+        if (expression.IsCall && !writesNativeSql && !Descriptor.Speaks(expression.Function!.Value)
+            && !(expression.Function == QueryFunction.IsNull && IsNullIsCoalesce(expression, aliases)))
         {
             ReportUnspoken(
                 $"The function {expression.Function} is not one the query language of {Descriptor.Framework} speaks, and the tool does not invent a spelling for it",
@@ -4526,7 +4812,7 @@ public abstract partial class AbstractQueryBuilder
                 admitted = false;
             }
         }
-        else if (expression.IsCall && expression.Function == QueryFunction.Coalesce)
+        else if (expression.IsCall && expression.Function is QueryFunction.Coalesce or QueryFunction.IsNull)
         {
             scalar = CommonScalar(expression.Arguments!.Select(a => ScalarOf(a, aliases)), out var unified);
             if (!unified)
@@ -4583,10 +4869,19 @@ public abstract partial class AbstractQueryBuilder
     /// of the key it points at. A property whose language type nobody stated, or whose type is not a
     /// scalar, answers nothing: that is the gap decision 075 reports, not a type to guess at.
     /// </summary>
-    private static ScalarType? ScalarIn(EntityMap map, string column)
-        => ColumnMember.TypedBy(map, column)?.Property.Type is { Category: LangTypeCategory.Scalar } type
-            ? type.ScalarType
+    private ScalarType? ScalarIn(EntityMap map, string column)
+        => ColumnMember.TypedBy(map, column) is { Property.Type: { Category: LangTypeCategory.Scalar, ScalarType: { } scalar } } typedBy
+            ? ScalarOverColumn(scalar, typedBy)
             : null;
+
+    /// <summary>
+    /// The scalar the target reads the column into, where its language reads the column into
+    /// another type than the counterpart of the model's scalar (decision 254) - the Java targets
+    /// read a tinyint into a short and a time into a LocalTime. The whole typed view of the query
+    /// follows it: the parameter compared with the column, the constant typed by it, the column
+    /// of the result. The model's scalar elsewhere.
+    /// </summary>
+    protected virtual ScalarType ScalarOverColumn(ScalarType scalar, PropertyMap column) => scalar;
 
     /// <summary>
     /// The entity behind every alias one scope names - its source and its joins - on top of
@@ -4904,7 +5199,7 @@ public abstract partial class AbstractQueryBuilder
 
         // A string among the values of a COALESCE or a CASE whose other values are moments
         // is the moment the server converts it into (decision 232).
-        if (expression.Function == QueryFunction.Coalesce || expression.IsCase)
+        if (expression.Function is QueryFunction.Coalesce or QueryFunction.IsNull || expression.IsCase)
         {
             expression = TypeMomentsAmongValues(expression, aliases);
             if (expression is null)
@@ -5136,7 +5431,7 @@ public abstract partial class AbstractQueryBuilder
             return LegacyMomentOf(expression.Arguments![1], aliases);
         }
 
-        return expression.Function == QueryFunction.Coalesce || expression.IsCase
+        return expression.Function is QueryFunction.Coalesce or QueryFunction.IsNull || expression.IsCase
             ? GoverningLegacyMoment(expression.Leaves(), aliases)
             : null;
     }
@@ -5200,6 +5495,8 @@ public abstract partial class AbstractQueryBuilder
     /// the moment on the other side of the comparison, where it is one (decision 237).
     /// <paramref name="AgainstStatedDatetime2"/> says that the other side is a column whose mapping
     /// states a moment that is no legacy one - a datetime2 (decision 238).
+    /// <paramref name="ForTheSource"/> says that the other side is a column whose mapping states no
+    /// type, counted as a datetime because the source binds a moment as one (decision 253).
     /// </summary>
     private readonly record struct ParameterOccurrence(
         QueryParameter Parameter,
@@ -5207,7 +5504,8 @@ public abstract partial class AbstractQueryBuilder
         bool IsRowCount = false,
         LegacyMomentType? Against = null,
         bool AgainstStatedDatetime2 = false,
-        bool TestedForNull = false);
+        bool TestedForNull = false,
+        bool ForTheSource = false);
 
     /// <summary>
     /// The parameters as C# declarations, each appended after the fixed first argument of

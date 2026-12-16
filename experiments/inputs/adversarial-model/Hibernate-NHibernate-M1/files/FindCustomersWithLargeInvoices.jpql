@@ -1,0 +1,4 @@
+select c
+from Customer c
+join c.invoices i
+where i.total >= 1000

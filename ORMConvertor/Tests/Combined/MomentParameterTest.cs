@@ -281,6 +281,134 @@ public class MomentParameterTest
         Refused(Jpql(Native(ORMEnum.Hibernate), "select s from Shipment s where s.LoggedAt in :ats"), "the collection parameter 'ats'");
     }
 
+    // ---- a test of the parameter for NULL is no comparison (decisions 237, 241) ---------------
+
+    private const string Optional = "from Shipment s where :at is null or s.LoggedAt >= :at";
+
+    /// <summary>
+    /// The test of a parameter for NULL compares it with nothing: the conversion its comparisons
+    /// need stands in the test too, and a null is null either way (measured by MomentClaimsTest of
+    /// the three Java packages).
+    /// </summary>
+    [Fact]
+    public void ATestForNullBesideADatetimeIsNoSecondComparison()
+    {
+        Assert.Contains("CAST(#{at,jdbcType=TIMESTAMP} AS datetime) IS NULL OR s.LoggedAt &gt;= CAST(#{at,jdbcType=TIMESTAMP} AS datetime)",
+            Artifact(Hql(new MyBatisSqlQueryBuilder(), Optional), ConversionContentType.XML));
+        Assert.Contains("cast(:at as datetime) is null or s.LoggedAt >= cast(:at as datetime)",
+            Artifact(Hql(new EclipseLinkJpqlQueryBuilder(), Optional), ConversionContentType.JpqlQuery));
+
+        var hibernate = Artifact(Hql(new HibernateJpqlQueryBuilder(), Optional), ConversionContentType.JavaQuery);
+        Assert.Contains("cast(cast(?1 as datetime2) as datetime) IS NULL OR s.LoggedAt >= cast(cast(?1 as datetime2) as datetime)", hibernate);
+        Assert.Contains(".setParameter(1, at == null ? null : java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(at))", hibernate);
+
+        var dapper = Artifact(Hql(new DapperSqlQueryBuilder(), Optional), ConversionContentType.CSharpQuery);
+        Assert.Contains("@at IS NULL OR s.LoggedAt >= @at", dapper);
+        Assert.Contains("\"\"\", new { at }).ToList();", dapper);
+
+        Assert.Contains("CAST(:at AS datetime) IS NULL OR s.LoggedAt >= CAST(:at AS datetime)",
+            Artifact(Hql(new NHibernateHqlQueryBuilder(), Optional), ConversionContentType.CSharpQuery));
+    }
+
+    /// <summary>Against a datetime2 the test leaves Dapper's binding a DateTime2 and Hibernate's text nullable.</summary>
+    [Fact]
+    public void ATestForNullBesideADatetime2KeepsTheBinding()
+    {
+        const string hql = "from Shipment s where :since is null or s.PlacedAt >= :since";
+
+        var dapper = Artifact(Hql(new DapperSqlQueryBuilder(), hql), ConversionContentType.CSharpQuery);
+        Assert.Contains("parameters.Add(\"since\", since, DbType.DateTime2);", dapper);
+        Assert.Contains("DateTime? since", dapper);
+
+        var hibernate = Artifact(Hql(new HibernateJpqlQueryBuilder(), hql), ConversionContentType.JavaQuery);
+        Assert.Contains(".setParameter(\"since\", since == null ? null : java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(since))", hibernate);
+    }
+
+    // ---- a column whose mapping states no type binds as the source binds (decision 253) -------
+
+    /// <summary>The shipments with no column type stated - a JPA source without columnDefinition, a Dapper source without the catalog.</summary>
+    private static EntityMap Unstated()
+    {
+        var id = new Property { Name = "ShipmentID", Type = LangType.Scalar(ScalarType.Int) };
+        var placed = new Property { Name = "PlacedAt", Type = LangType.Scalar(ScalarType.DateTime) };
+
+        return new EntityMap
+        {
+            Entity = new Entity { Name = "Shipment", Properties = [id, placed] },
+            Table = "Shipments",
+            Schema = "Sales",
+            PropertyMaps =
+            [
+                new PropertyMap { Property = id, ColumnName = "ShipmentID" },
+                new PropertyMap { Property = placed, ColumnName = "PlacedAt" },
+            ],
+        };
+    }
+
+    private static AbstractQueryBuilder OverUnstated(AbstractQueryBuilder builder, bool sourceBindsAsDatetime, string hql = "from Shipment s where s.PlacedAt >= :since")
+    {
+        builder.EntityMaps = [Unstated()];
+        new NHibernateHqlQueryParser(() => builder).Parse(ConversionContentType.HqlQuery, hql, [Unstated()]);
+        builder.SourceBindsMomentsAsDatetime = sourceBindsAsDatetime;
+        return builder;
+    }
+
+    /// <summary>A source that binds a moment whole - every one but Dapper - has Dapper bind it as a DateTime2.</summary>
+    [Fact]
+    public void DapperBindsAMomentAsADateTime2WhereTheSourceBindsItWhole()
+    {
+        var method = Artifact(OverUnstated(new DapperSqlQueryBuilder(), sourceBindsAsDatetime: false), ConversionContentType.CSharpQuery);
+        Assert.Contains("parameters.Add(\"since\", since, DbType.DateTime2);", method);
+
+        Refused(OverUnstated(new DapperSqlQueryBuilder(), sourceBindsAsDatetime: false, "select s from Shipment s where s.PlacedAt in (:days)"), "the collection parameter 'days'");
+    }
+
+    /// <summary>A Dapper source rounds a moment as a datetime: Dapper keeps its binding, the others convert the parameter into a datetime.</summary>
+    [Fact]
+    public void EveryTargetConvertsAMomentTheSourceBindsAsADatetime()
+    {
+        Assert.Contains("\"\"\", new { since }).ToList();", Artifact(OverUnstated(new DapperSqlQueryBuilder(), sourceBindsAsDatetime: true), ConversionContentType.CSharpQuery));
+        Assert.Contains("s.PlacedAt &gt;= CAST(#{since} AS datetime)", Artifact(OverUnstated(new MyBatisSqlQueryBuilder(), sourceBindsAsDatetime: true), ConversionContentType.XML));
+        Assert.Contains("s.PlacedAt >= cast(:since as datetime)", Artifact(OverUnstated(new EclipseLinkJpqlQueryBuilder(), sourceBindsAsDatetime: true), ConversionContentType.JpqlQuery));
+        Assert.Contains("CAST(:since AS datetime)", Artifact(OverUnstated(new NHibernateHqlQueryBuilder(), sourceBindsAsDatetime: true), ConversionContentType.CSharpQuery));
+
+        var efCore = OverUnstated(new EFCoreWrappers.EFCoreLinqQueryBuilder(), sourceBindsAsDatetime: true);
+        var method = Artifact(efCore, ConversionContentType.CSharpQuery);
+        Assert.Contains("s.PlacedAt >= CAST({since} AS datetime)", method);
+        Assert.Contains("FromSql(", method);
+        Assert.Contains(efCore.Records, r => r.Kind == ConversionRecordKind.Fallback && r.Reason.Contains("LINQ has no conversion of a parameter into datetime", StringComparison.Ordinal));
+    }
+
+    /// <summary>A source that binds a moment whole leaves the targets that bind it whole as they are.</summary>
+    [Fact]
+    public void TheTargetsThatBindAMomentWholeStayAsTheyAre()
+    {
+        Assert.Contains("s.PlacedAt &gt;= #{since}", Artifact(OverUnstated(new MyBatisSqlQueryBuilder(), sourceBindsAsDatetime: false), ConversionContentType.XML));
+        Assert.Contains("where s.PlacedAt >= :since", Artifact(OverUnstated(new NHibernateHqlQueryBuilder(), sourceBindsAsDatetime: false), ConversionContentType.HqlQuery));
+        Assert.Contains(".Where(s => s.PlacedAt >= since)", Artifact(OverUnstated(new EFCoreWrappers.EFCoreLinqQueryBuilder(), sourceBindsAsDatetime: false), ConversionContentType.CSharpQuery));
+    }
+
+    /// <summary>The Dapper parser says that its source binds a moment as a datetime.</summary>
+    [Fact]
+    public void TheDapperParserSaysItsSourceBindsAMomentAsADatetime()
+    {
+        var builder = new DapperSqlQueryBuilder { EntityMaps = [Unstated()] };
+        new DapperSqlQueryParser(() => builder).Parse(ConversionContentType.SqlQuery, "SELECT s.ShipmentID FROM Sales.Shipments AS s WHERE s.PlacedAt >= @since", [Unstated()]);
+
+        Assert.True(builder.SourceBindsMomentsAsDatetime);
+        Assert.Contains("\"\"\", new { since }).ToList();", Artifact(builder, ConversionContentType.CSharpQuery));
+    }
+
+    /// <summary>EF Core's native SQL binds an interpolated moment as a datetime2, so against a datetime it converts it.</summary>
+    [Fact]
+    public void EfCoreNativeSqlConvertsAMomentAgainstADatetime()
+    {
+        var builder = Hql(new EFCoreWrappers.EFCoreNativeSqlQueryBuilder(), "from Shipment s where s.LoggedAt >= :at and s.PlacedAt > :since");
+        Assert.Contains("s.LoggedAt >= CAST({at} AS datetime) AND s.PlacedAt > {since}", Artifact(builder, ConversionContentType.CSharpQuery));
+
+        Refused(Hql(new EFCoreWrappers.EFCoreNativeSqlQueryBuilder(), "from Shipment s where s.LoggedAt = :at or s.PlacedAt = :at"), "is compared with a datetime column");
+    }
+
     // ---- reading back what the writers write ------------------------------------------------
 
     [Theory]

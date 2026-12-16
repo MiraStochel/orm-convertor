@@ -1,0 +1,1 @@
+SELECT p.ProductId, p.ProductName, (SELECT STRING_AGG(ol.Description, N'; ') WITHIN GROUP (ORDER BY ol.LineNumber) FROM {{schema}}.ShopOrderLines ol WHERE ol.ProductId = p.ProductId AND ol.Quantity > 2) FROM {{schema}}.ShopProducts p WHERE p.UnitPrice > 20

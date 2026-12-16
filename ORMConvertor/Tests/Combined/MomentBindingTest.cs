@@ -163,6 +163,106 @@ public class MomentBindingTest(TestSchemaFixture fixture)
         Assert.Equal("1", Ids(ORMEnum.EFCore, "LoggedAt", Legacy));
     }
 
+    /// <summary>
+    /// EF Core's native SQL binds an interpolated DateTime as a datetime2 whatever the column, so
+    /// against the datetime it does not find the value unless the text converts the parameter into
+    /// a datetime (decision 253).
+    /// </summary>
+    [Fact]
+    public void EfCoreNativeSqlFindsADatetimeOnlyWhenItConvertsTheParameter()
+    {
+        fixture.SkipIfUnavailable();
+
+        Assert.Equal(string.Empty, Ids(ORMEnum.EFCore, "LoggedAt", Legacy, EfCoreNative("p.LoggedAt = {at}")));
+        Assert.Equal("1", Ids(ORMEnum.EFCore, "LoggedAt", Legacy, EfCoreNative("p.LoggedAt = CAST({at} AS datetime)")));
+        Assert.Equal("1", Ids(ORMEnum.EFCore, "PlacedAt", Fine, EfCoreNative("p.PlacedAt = {at}")));
+    }
+
+    private string EfCoreNative(string condition) => $$""""
+        public static IQueryable<MomentBinding> Query(DbContext ctx, DateTime at)
+        {
+            return ctx.Set<MomentBinding>().FromSql(
+                $"""
+                SELECT * FROM {{Table}} AS p WHERE {{condition}}
+                """);
+        }
+        """";
+
+    /// <summary>
+    /// A Hibernate source whose mapping states no column type binds a moment whole, as a datetime2
+    /// (decision 237): it finds the fine fraction and does not find the value a datetime holds. The
+    /// translation binds as it does (decision 253) - Dapper as a DateTime2, EF Core by its mapping,
+    /// which states no type either and so binds a datetime2 -, and finds the same rows.
+    /// </summary>
+    [Fact]
+    public void AJpaSourceWithoutAColumnTypeIsBoundWholeByTheTranslation()
+    {
+        fixture.SkipIfUnavailable();
+
+        foreach (var target in new[] { ORMEnum.Dapper, ORMEnum.EFCore })
+        {
+            Assert.Equal("1", FromJpa(target, "PlacedAt", Fine));
+            Assert.Equal(string.Empty, FromJpa(target, "LoggedAt", Legacy));
+        }
+
+        Assert.Contains("DbType.DateTime2", DotNetQueryRunner.QueryMethod(TranslateJpa(ORMEnum.Dapper, "PlacedAt")), StringComparison.Ordinal);
+    }
+
+    private ConversionResult TranslateJpa(ORMEnum target, string column)
+    {
+        var entity = new ConversionSource
+        {
+            Name = "MomentBinding.java",
+            ContentType = ConversionContentType.Java,
+            Content = $$"""
+                package Shop;
+
+                import jakarta.persistence.Column;
+                import jakarta.persistence.Entity;
+                import jakarta.persistence.Id;
+                import jakarta.persistence.Table;
+                import java.time.LocalDateTime;
+
+                @Entity
+                @Table(name = "MomentBindings", schema = "{{fixture.SchemaName}}")
+                public class MomentBinding {
+                    @Id
+                    @Column(name = "MomentId")
+                    private Integer MomentId;
+
+                    @Column(name = "PlacedAt", nullable = false)
+                    private LocalDateTime PlacedAt;
+
+                    @Column(name = "LoggedAt", nullable = false)
+                    private LocalDateTime LoggedAt;
+                }
+                """,
+        };
+        var query = new ConversionSource
+        {
+            Name = "moment-binding.jpql",
+            ContentType = ConversionContentType.JpqlQuery,
+            Content = $"select p from MomentBinding p where p.{column} = :at",
+        };
+
+        return ConversionHandler.Convert(ORMEnum.Hibernate, target, [entity, query]);
+    }
+
+    private string FromJpa(ORMEnum target, string column, object value)
+    {
+        CreateTheTable();
+        try
+        {
+            using var prepared = PreparedQuery.Prepare(
+                $"MomentBinding{Interlocked.Increment(ref assemblies)}", target, TranslateJpa(target, column), TestDatabase.ConnectionString!);
+            return string.Join(",", prepared.Run("moment-binding", [value], ["MomentId"], projection: false).Select(row => row[0]));
+        }
+        finally
+        {
+            DropTheTable();
+        }
+    }
+
     /// <summary>A Dapper source states no type and the catalog completes none for Dapper (decision 015): the target binds as the source did, a stated limit.</summary>
     [Fact]
     public void DapperIntoDapperBindsAsTheSourceDid()

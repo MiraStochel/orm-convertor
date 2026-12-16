@@ -1,0 +1,4 @@
+select p
+from InvoiceLine l
+join l.product p
+where l.quantity >= 5

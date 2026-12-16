@@ -56,6 +56,10 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
     /// </summary>
     protected override AbstractQueryBuilder NativeSqlBuilder() => new JpaNativeSqlQueryBuilder(Descriptor, Profile);
 
+    /// <summary>The Java type the implementation reads the column into (decision 254).</summary>
+    protected override Model.AbstractRepresentation.Enums.ScalarType ScalarOverColumn(Model.AbstractRepresentation.Enums.ScalarType scalar, PropertyMap column)
+        => JavaColumnScalar.Of(scalar, column.Type, Profile.GuidAsText);
+
     /// <summary>
     /// The limit of recursion is a call on the query object where the implementation has one
     /// (decision 139), so the query stays in its language; otherwise it goes to native SQL.
@@ -976,7 +980,7 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
 
         var method =
             $$""""
-            public static {{returnType}} {{MethodName}}(EntityManager em{{JpaQueryMethod.Parameters(Parameters)}}) {
+            public static {{returnType}} {{MethodName}}(EntityManager em{{JpaQueryMethod.Parameters(Parameters, Profile.GuidAsText)}}) {
                 return em.createQuery("""
             {{indented}}
                     """{{resultClass}}){{binding}}{{hints}}{{pagination}};

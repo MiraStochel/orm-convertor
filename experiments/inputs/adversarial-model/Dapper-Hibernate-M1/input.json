@@ -1,0 +1,118 @@
+{
+  "id": "Dapper-Hibernate-M1",
+  "population": "adversarial-model",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "model trap",
+    "category": "entity names shadowed by attributes in HQL joins"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-08, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Billing.cs", "lang": "csharp" },
+    { "file": "FindAddressCountries.sql", "lang": "sql" },
+    { "file": "FindCustomerCities.sql", "lang": "sql" },
+    { "file": "FindRevenueByCountry.sql", "lang": "sql" },
+    { "file": "FindCzechCustomers.sql", "lang": "sql" },
+    { "file": "FindOpenInvoicesOf2025.sql", "lang": "sql" },
+    { "file": "FindInvoiceAges.sql", "lang": "sql" },
+    { "file": "FindOpenInvoices.sql", "lang": "sql" }
+  ],
+  "targets": [
+    "Hibernate"
+  ],
+  "call": {
+    "Hibernate": "Each query method takes the entity manager (`EntityManager em`) first; none of these queries has a parameter. Every query returns a projection: each row is an `Object[]` whose elements stand in the order of the source query's select list. The caller runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "AddressId",
+        "City",
+        "CountryName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindAddressCountries.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findCustomerCities",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name",
+        "City"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerCities.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findRevenueByCountry",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CountryName",
+        "Revenue"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindRevenueByCountry.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findCzechCustomers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCzechCustomers.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "InvoiceId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOpenInvoicesOf2025.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findInvoiceAges",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Invoice",
+        "DaysToPay",
+        "Paid"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindInvoiceAges.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "findOpenInvoices",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "InvoiceId",
+        "CustomerName",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOpenInvoices.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

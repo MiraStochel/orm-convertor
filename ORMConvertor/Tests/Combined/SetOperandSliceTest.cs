@@ -167,6 +167,8 @@ public class SetOperandSliceTest(TestSchemaFixture fixture)
     [InlineData(HqlFour + " union (" + HqlUpToThree + " order by v.id desc limit 1) union " + HqlTwo, "2,3,4")]
     [InlineData(HqlFour + " union (" + HqlUpToThree + " order by v.id desc limit 1 offset 1)", "2,4")]
     [InlineData("select w.id as id from SetOperandValue w where w.id in (" + HqlFour + " union " + HqlUpToThree + " order by v.id desc limit 1)", "3,4")]
+    [InlineData(HqlFour + " union all " + HqlUpToThree + " order by 1 desc limit 1", "3,4")]
+    [InlineData("select v.id from SetOperandValue v where v.id = 4 union all select v.id from SetOperandValue v where v.id <= 3 order by 1 desc limit 1", "3,4")]
     public void TheSqlTheToolWritesReturnsTheSliceOfTheOperand(string hql, string ids)
     {
         fixture.SkipIfUnavailable();
@@ -223,6 +225,89 @@ public class SetOperandSliceTest(TestSchemaFixture fixture)
         Assert.All(
             result.Sources.Where(s => s.ContentType is ConversionContentType.SqlQuery or ConversionContentType.JpqlQuery),
             s => Assert.DoesNotContain("order by", s.Content, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// A position is the item of the select list it names (hibernate/SetOperationChainClaimsTest),
+    /// carried as the ordering by that item - the projected value, or its alias.
+    /// </summary>
+    [Theory]
+    [InlineData("select v.id from SetOperandValue v order by 1 desc limit 1", "4")]
+    [InlineData("select v.id as id from SetOperandValue v order by 1 desc limit 2", "3,4")]
+    [InlineData("select 0 - v.id as negated, v.id as id from SetOperandValue v order by 2 desc limit 1", "-4")]
+    public void APositionOrdersAPlainQueryByTheItemItNames(string hql, string first)
+    {
+        fixture.SkipIfUnavailable();
+
+        Assert.Equal(first, Rows(Sql(Translate(ORMEnum.Dapper, hql))));
+    }
+
+    [Fact]
+    public void APositionIsTheSelectItemItNames()
+    {
+        var sql = Sql(Translate(ORMEnum.Dapper, "select v.id from SetOperandValue v where v.id = 4 union all select v.id from SetOperandValue v where v.id <= 3 order by 1 desc limit 1"));
+
+        Assert.Contains("ORDER BY v.id DESC", sql, StringComparison.Ordinal);
+        Assert.Contains("sliced", sql, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// A position that names nothing the representation orders by decides, under a slice,
+    /// which rows are kept: the query is refused - in the text and on the query object alike -,
+    /// and without a slice the key is the loss it was.
+    /// </summary>
+    [Theory]
+    [InlineData("select v.id from SetOperandValue v order by 2 desc limit 1", true)]
+    [InlineData(HqlFour + " union all " + HqlUpToThree + " order by 3 desc limit 1", true)]
+    [InlineData("select v from SetOperandValue v order by 1 desc limit 1", true)]
+    [InlineData("select v.id from SetOperandValue v order by 2 desc", false)]
+    public void APositionThatNamesNothingIsRefusedUnderASlice(string hql, bool sliced)
+    {
+        var result = Translate(ORMEnum.Dapper, hql);
+
+        if (sliced)
+        {
+            Assert.DoesNotContain(result.Sources, s => s.ContentType == ConversionContentType.SqlQuery);
+            Assert.Contains(result.Records, r => r.Kind == ConversionRecordKind.Failure
+                && r.Feature == QueryFeature.Ordering
+                && r.Reason.Contains("so without the key it would keep other rows", StringComparison.Ordinal));
+        }
+        else
+        {
+            Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
+            Assert.Contains(result.Records, r => r.Kind == ConversionRecordKind.Loss
+                && r.Feature == QueryFeature.Ordering
+                && r.Reason.Contains("the position '2'", StringComparison.Ordinal));
+        }
+    }
+
+    /// <summary>The slice set on the query object decides which rows a lost key leaves as much as limit does.</summary>
+    [Fact]
+    public void ALostKeyUnderTheSliceOfTheQueryObjectIsRefused()
+    {
+        var repository = new ConversionSource
+        {
+            Name = "Values.java",
+            ContentType = ConversionContentType.Java,
+            Content = """
+                package shop;
+
+                import jakarta.persistence.EntityManager;
+                import java.util.List;
+
+                public class Values {
+                    public static List<?> top(EntityManager em) {
+                        return em.createQuery("select v.id from SetOperandValue v order by 2 desc").setMaxResults(1).getResultList();
+                    }
+                }
+                """,
+        };
+
+        var result = ConversionHandler.Convert(ORMEnum.Hibernate, ORMEnum.Dapper, [Entity, repository]);
+
+        Assert.Contains(result.Records, r => r.Kind == ConversionRecordKind.Failure
+            && r.Feature == QueryFeature.Ordering
+            && r.Reason.Contains("setFirstResult or setMaxResults", StringComparison.Ordinal));
     }
 
     [Fact]

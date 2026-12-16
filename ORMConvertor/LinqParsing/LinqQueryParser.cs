@@ -437,6 +437,21 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     protected virtual bool ProviderStepIgnoresRowFilters(InvocationExpressionSyntax step) => false;
 
     /// <summary>
+    /// Whether a step of the provider's own API is known to leave the rows of the query as they
+    /// are - loading related rows, tracking, a tag, a cache, a lock (decision 250). The name
+    /// comes without its Async suffix. A step of the API that is not named here is refused as
+    /// an unknown one; the default knows none.
+    /// </summary>
+    protected virtual bool ProviderStepLeavesTheRows(string method) => false;
+
+    /// <summary>
+    /// Whether the provider translates <c>Reverse()</c> after an ordering as that ordering with
+    /// every key inverted (decision 250): EF Core does, NHibernate 5.7.0 translates no
+    /// <c>Reverse()</c> at all (<c>NHibernate/NHibernateLinqProviderTest</c>). The default does not.
+    /// </summary>
+    protected virtual bool ProviderTranslatesReverse => false;
+
+    /// <summary>
     /// The statement a step of the provider's API runs the chain as, where the step makes the
     /// chain a bulk command - <c>DELETE</c>, <c>UPDATE</c>, <c>INSERT</c> of the rows it selects,
     /// answering the number of rows written rather than rows: EF Core's <c>ExecuteDelete</c>,
@@ -3027,8 +3042,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
 
     /// <summary>
     /// The steps that read differently before and after a Distinct() (decision 073). An
-    /// unknown step is not among them on purpose: the parser cannot tell what it would
-    /// change, and it stays the loss decision 070 made it.
+    /// unknown step is not among them: it is refused by itself (decision 250).
     /// </summary>
     private static bool DoesNotCommuteWithDistinct(string method) => method is
         "Select" or "GroupBy" or "Join" or "LeftJoin" or "RightJoin" or "SelectMany";
@@ -3063,6 +3077,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             case "OrderByDescending":
             case "ThenBy":
             case "ThenByDescending":
+            case "Reverse":
                 Report(
                     ConversionRecordKind.Loss,
                     "An ordering applied after a set operation has no place in the query representation; it was dropped.",
@@ -3121,7 +3136,13 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                     return;
                 }
 
-                ReportUnsupported(step.Name, null);
+                if (LeavesTheRows(step.Name))
+                {
+                    ReportUnsupported(step.Name, null);
+                    return;
+                }
+
+                RefuseUnknownStep(step.Name);
                 return;
         }
     }
@@ -3197,6 +3218,28 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                 HandleOrderBy(step.Node, asc: false);
                 break;
 
+            // Reverse() after an ordering is the ordering with every key inverted, as EF Core
+            // translates it (decision 250, EFCore/EFCoreReverseProviderTest); over rows without
+            // an ordering, or where the provider translates no Reverse(), the source does not
+            // run, and a slice after the step would take other rows from the uninverted order.
+            case "Reverse":
+                if (!ProviderTranslatesReverse)
+                {
+                    Report(
+                        ConversionRecordKind.Failure,
+                        "Reverse() is a step the LINQ provider of the source does not translate, so the source query does not run; no artifact was generated.",
+                        QueryFeature.Ordering);
+                }
+                else if (!queryBuilder.ReverseOrdering())
+                {
+                    Report(
+                        ConversionRecordKind.Failure,
+                        "Reverse() stands over rows without an ordering, which the provider refuses to translate, so the source query does not run; no artifact was generated.",
+                        QueryFeature.Ordering);
+                }
+
+                break;
+
             case "GroupBy":
                 HandleGroupBy(step.Node);
                 break;
@@ -3245,10 +3288,44 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
                     }
                 }
 
-                ReportUnsupported(step.Name, null);
+                if (LeavesTheRows(step.Name))
+                {
+                    ReportUnsupported(step.Name, null);
+                    break;
+                }
+
+                RefuseUnknownStep(step.Name);
                 break;
         }
     }
+
+    /// <summary>
+    /// The steps known to leave the rows of the query as they are (decision 250): a conversion
+    /// of the element type - <c>Cast</c>, <c>AsEnumerable</c> -, a materialization into a keyed
+    /// collection of the same rows - <c>ToDictionary</c>, <c>ToLookup</c> -, the configuration of
+    /// an awaited enumeration - <c>WithCancellation</c>, <c>ConfigureAwait</c> -, and the provider's
+    /// own steps of loading, tracking, tagging and caching, which
+    /// <see cref="ProviderStepLeavesTheRows"/> names. The artifact goes out without them, with
+    /// a loss record. A step the reading does not know at all is not among them: it may filter,
+    /// slice or reorder under a slice - <c>DistinctBy</c>, <c>TakeLast</c>, an extension method
+    /// of the application whose body is not in the input -, and the reading cannot tell.
+    /// </summary>
+    private bool LeavesTheRows(string method)
+        => WithoutAsync(method) is "Cast" or "AsEnumerable" or "ToDictionary" or "ToLookup" or "WithCancellation" or "ConfigureAwait"
+           || ProviderStepLeavesTheRows(WithoutAsync(method));
+
+    /// <summary>
+    /// A step of the chain the reading does not know (decision 250, which replaces this part
+    /// of decision 070): without knowing what it does, the reading cannot tell an artifact
+    /// without it from one that returns other rows - an extension method of the application
+    /// that slices, an operator of System.Linq the vocabulary does not carry -, so the query
+    /// is refused, naming the step.
+    /// </summary>
+    private void RefuseUnknownStep(string method)
+        => Report(
+            ConversionRecordKind.Failure,
+            $"The query calls {method}(), a step the reading does not know, so it cannot tell whether an artifact without it would return other rows; no artifact was generated.",
+            null);
 
     /// <summary>
     /// Steps of <c>System.Linq</c> the representation does not carry and which nevertheless
@@ -3502,11 +3579,9 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
     }
 
     /// <summary>
-    /// A step the parser does not know. It stays a loss on purpose (decision 070): the
-    /// parser cannot tell what an unknown call would change, and refusing every one of
-    /// them would refuse Include() or TagWith() too, which change no rows. The steps known
-    /// to change rows are named above; the record therefore claims only that the call was
-    /// left out, not that the output is merely poorer.
+    /// A step known to leave the rows as they are (<see cref="LeavesTheRows"/>), which the
+    /// representation does not carry: the artifact goes out without it, and the record says
+    /// the call was left out.
     /// </summary>
     private void ReportUnsupported(string method, QueryFeature? feature)
         => Report(

@@ -1,0 +1,114 @@
+{
+  "id": "NHibernate-Dapper-U2",
+  "population": "untranslatable",
+  "source": "NHibernate",
+  "stratum": {
+    "kind": "missing information",
+    "category": "a subclass mapping, a dialect function and a constant declared outside the input"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "PaymentRepository.cs", "lang": "csharp" },
+    { "file": "OrderRepository.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method is named after its source method (`FindCardPayments`, `FindOrdersInWeek`, …) and takes the open connection (`IDbConnection connection`) first and then one parameter for each parameter of its source method, under the same name (`FindCardPayments` takes `minAmount`, a decimal; `FindPaymentsOfOrder` takes `orderId`, `FindOrdersInWeek` takes `week` and `FindOrdersOfCustomer` takes `customerId`, 32-bit integers). A query that returns entities returns rows of the entity class (for `FindPaymentsForReview` and `FindPaymentsOfOrder` a row class that carries the members of `Payment`); `FindOpenOrderCounts` returns `List<dynamic>` rows with the columns `CustomerId` and `OpenOrders`. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source method returns over the same data; `FindOrdersOfCustomer` is compared in order."
+  },
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "args": {
+        "minAmount": 40
+      },
+      "ordered": false,
+      "fields": [
+        "PaymentId",
+        "OrderId",
+        "Amount",
+        "CardLast4"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCardPayments.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "PaymentId",
+        "OrderId",
+        "Amount"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindPaymentsForReview.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "args": {
+        "orderId": 2
+      },
+      "ordered": false,
+      "fields": [
+        "PaymentId",
+        "OrderId",
+        "Amount"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindPaymentsOfOrder.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "args": {
+        "week": 1
+      },
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindOrdersInWeek.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "args": {
+        "customerId": 1
+      },
+      "ordered": true,
+      "fields": [
+        "OrderId",
+        "CustomerId",
+        "PlacedAt",
+        "IsCancelled"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindOrdersOfCustomer.sql",
+      "referenceVerified": "unverified"
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "OpenOrders"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOpenOrderCounts.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

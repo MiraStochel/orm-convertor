@@ -1,6 +1,7 @@
 using AbstractWrappers.Descriptors;
 using JakartaPersistence;
 using Model;
+using Model.QueryInstructions.Conditions;
 using Model.AbstractRepresentation.Enums;
 
 namespace HibernateWrappers;
@@ -47,8 +48,9 @@ public static class HibernateDescriptor
         // The whole vocabulary: the specification's functions, and timestampadd and
         // timestampdiff, which HQL 7.4 writes as DATEADD and as DATEDIFF_BIG over SQL Server -
         // the number of boundaries, as T-SQL counts them (decision 113, verified against
-        // 7.4.5 with moments whose count of boundaries and length differ).
-        Functions = QueryFunctionVocabulary.All,
+        // 7.4.5 with moments whose count of boundaries and length differ). Not T-SQL's ISNULL,
+        // whose value has the type of its first argument (decision 252).
+        Functions = QueryFunctionVocabulary.AllBut(QueryFunction.IsNull),
         // Measured by TypedConstantClaimsTest: HQL 7.4 has no literal of a UUID, and its literal of a
         // duration is a count of nanoseconds, not the time of decision 233.
         Constants = ConstantVocabulary.AllBut(ScalarType.Guid, ScalarType.Duration),

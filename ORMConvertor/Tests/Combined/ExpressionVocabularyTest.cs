@@ -1164,7 +1164,8 @@ public class ExpressionVocabularyTest
     /// Who speaks what of decision 113, as the probes against the pinned releases found it:
     /// T-SQL all of it, LINQ all but the window, HQL 7.4 all of it, HQL 5.7 grouping by an
     /// expression, ROUND, SQRT and CAST, EclipseLink's JPQL grouping by an expression, ROUND and
-    /// SQRT. A fact about today, held here and not by the type.
+    /// SQRT; ISNULL, typed by its first argument, T-SQL alone (decision 252). A fact about today,
+    /// held here and not by the type.
     /// </summary>
     [Fact]
     public void EachDescriptorSpeaksWhatItsProbeFound()
@@ -1172,7 +1173,7 @@ public class ExpressionVocabularyTest
         static void Speaks(TargetFrameworkDescriptor descriptor, QueryFeature[] features, QueryFunction[] functions)
         {
             QueryFeature[] all = [QueryFeature.ComputedGrouping, QueryFeature.WindowFunction, QueryFeature.ListAggregation];
-            QueryFunction[] added = [QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Round, QueryFunction.Sqrt, QueryFunction.Cast];
+            QueryFunction[] added = [QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Round, QueryFunction.Sqrt, QueryFunction.Cast, QueryFunction.IsNull];
 
             Assert.All(all, feature => Assert.Equal(
                 features.Contains(feature) ? FactSupport.Expressible : FactSupport.NotExpressible,
@@ -1181,9 +1182,10 @@ public class ExpressionVocabularyTest
         }
 
         QueryFunction[] every = [QueryFunction.DateAdd, QueryFunction.DateDiff, QueryFunction.Round, QueryFunction.Sqrt, QueryFunction.Cast];
+        QueryFunction[] withIsNull = [.. every, QueryFunction.IsNull];
 
-        Speaks(DapperDescriptor.Instance, [QueryFeature.ComputedGrouping, QueryFeature.WindowFunction, QueryFeature.ListAggregation], every);
-        Speaks(MyBatisDescriptor.Instance, [QueryFeature.ComputedGrouping, QueryFeature.WindowFunction, QueryFeature.ListAggregation], every);
+        Speaks(DapperDescriptor.Instance, [QueryFeature.ComputedGrouping, QueryFeature.WindowFunction, QueryFeature.ListAggregation], withIsNull);
+        Speaks(MyBatisDescriptor.Instance, [QueryFeature.ComputedGrouping, QueryFeature.WindowFunction, QueryFeature.ListAggregation], withIsNull);
         Speaks(HibernateDescriptor.Instance, [QueryFeature.ComputedGrouping, QueryFeature.WindowFunction, QueryFeature.ListAggregation], every);
         Speaks(EFCoreDescriptor.Instance, [QueryFeature.ComputedGrouping, QueryFeature.ListAggregation], every);
         Speaks(NHibernateDescriptor.Instance, [QueryFeature.ComputedGrouping], [QueryFunction.Round, QueryFunction.Sqrt, QueryFunction.Cast]);

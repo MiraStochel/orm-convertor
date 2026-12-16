@@ -370,7 +370,7 @@ public sealed class QueryExpression
         QueryFunction.Upper or QueryFunction.Lower or QueryFunction.Trim or QueryFunction.TrimEnd or QueryFunction.Length
             or QueryFunction.Abs or QueryFunction.Year or QueryFunction.Month or QueryFunction.Day
             or QueryFunction.EscapePattern or QueryFunction.Sqrt or QueryFunction.Cast => (1, 1),
-        QueryFunction.DateAdd or QueryFunction.DateDiff or QueryFunction.Round => (2, 2),
+        QueryFunction.DateAdd or QueryFunction.DateDiff or QueryFunction.Round or QueryFunction.IsNull => (2, 2),
         QueryFunction.Substring => (3, 3),
         QueryFunction.Coalesce => (2, int.MaxValue),
         QueryFunction.CurrentTimestamp => (0, 0),
