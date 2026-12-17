@@ -312,7 +312,9 @@ public static class QueryShapeInputs
             // with a test for NULL where the source leaves it nullable - a MyBatis Integer (decision 156).
             linq: [".Where(", "ol.Quantity > 5 || ol.UnitPrice >= 100.5", "ol.Description != null", "ol.ProductId"],
             hql: ["where", "ol.Quantity > 5 or ol.UnitPrice >= 100.5", "ol.Description is not null", "not ("],
-            jpa: ["where", "ol.Quantity > 5 or ol.UnitPrice >= 100.5", "ol.Description is not null", "not ("]),
+            // A decimal literal is written as its conversion into the decimal T-SQL types it as, in
+            // the implementation's name (decision 260): BigDecimal in Hibernate, DECIMAL in EclipseLink.
+            jpa: ["where", "ol.Quantity > 5 or ol.UnitPrice >= cast(100.5 as ", "(4,1))", "ol.Description is not null", "not ("]),
 
         // The aliases are the ones every source wrote: a LINQ source names the joined row
         // after the result selector's parameter, o here as well, and the filter and the

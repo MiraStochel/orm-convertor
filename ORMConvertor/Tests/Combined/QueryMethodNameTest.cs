@@ -310,4 +310,142 @@ public class QueryMethodNameTest
 
         Assert.Equal(["FindById", "FindById02"], MethodNames(result));
     }
+
+    /* ---- a name the framework keeps unique in a namespace (decision 263) ------------- */
+
+    private const string MyBatisCustomer = """
+        package shop.model;
+
+        public class Customer {
+            private Integer customerId;
+            private String name;
+        }
+        """;
+
+    private static ConversionSource MyBatisMapper(string unit, string mapperNamespace, string statements)
+        => Unit(unit, ConversionContentType.XML, $"""
+            <?xml version="1.0" encoding="UTF-8"?>
+            <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+                    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+            <mapper namespace="{mapperNamespace}">
+            {statements}
+            </mapper>
+            """);
+
+    private static ConversionResult FromTwoNamespaces(ORMEnum target, string first, string second, string secondId = "findAll")
+        => ConversionHandler.Convert(ORMEnum.MyBatis, target,
+        [
+            Unit("Customer.java", ConversionContentType.Java, MyBatisCustomer),
+            MyBatisMapper("First.xml", first, "<select id=\"findAll\" resultType=\"map\">SELECT c.CustomerId FROM Customers c WHERE c.CustomerId = 1</select>"),
+            MyBatisMapper("Second.xml", second, $"<select id=\"{secondId}\" resultType=\"map\">SELECT c.CustomerId FROM Customers c WHERE c.CustomerId = 2</select>"),
+        ]);
+
+    private static List<AbstractWrappers.Diagnostics.ConversionRecord> NamespaceRecords(ConversionResult result)
+        => [.. result.Records.Where(r => r.Kind == AbstractWrappers.Diagnostics.ConversionRecordKind.Convention && r.Reason.Contains("decision 263", StringComparison.Ordinal))];
+
+    /// <summary>
+    /// MyBatis 3.5.19 keeps two statements of one id in two namespaces apart
+    /// (mybatis/StatementNamespaceClaimsTest); the output, whose queries share one scope, names
+    /// each after the last segment of its namespace, in every target, and records it.
+    /// </summary>
+    [Theory]
+    [InlineData(ORMEnum.Dapper, new[] { "OrderMapperFindAll", "CustomerMapperFindAll" })]
+    [InlineData(ORMEnum.EFCore, new[] { "OrderMapperFindAll", "CustomerMapperFindAll" })]
+    [InlineData(ORMEnum.NHibernate, new[] { "OrderMapperFindAll", "CustomerMapperFindAll" })]
+    [InlineData(ORMEnum.Hibernate, new[] { "orderMapperFindAll", "customerMapperFindAll" })]
+    [InlineData(ORMEnum.EclipseLink, new[] { "orderMapperFindAll", "customerMapperFindAll" })]
+    public void OneIdInTwoNamespacesIsQualifiedByTheLastSegmentOfEach(ORMEnum target, string[] expected)
+    {
+        var result = FromTwoNamespaces(target, "shop.orders.OrderMapper", "shop.customers.CustomerMapper");
+
+        Assert.Equal(expected, MethodNames(result));
+
+        var records = NamespaceRecords(result);
+        Assert.Equal(["OrderMapper.findAll", "CustomerMapper.findAll"], records.Select(r => r.Query));
+        Assert.Equal(["First.xml", "Second.xml"], records.Select(r => r.Unit));
+        Assert.Contains("'shop.customers.CustomerMapper'", records[0].Reason, StringComparison.Ordinal);
+        Assert.Contains("after the last segment", records[0].Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AMyBatisTargetWritesOneMapperPerQualifiedName()
+    {
+        var result = FromTwoNamespaces(ORMEnum.MyBatis, "shop.orders.OrderMapper", "shop.customers.CustomerMapper");
+
+        var statements = result.Sources.Where(s => s.ContentType == ConversionContentType.XML && s.Content.Contains("<select", StringComparison.Ordinal)).Select(s => s.Content).ToList();
+        Assert.Equal(2, statements.Count);
+        Assert.Contains("namespace=\"shop.model.OrderMapperFindAllMapper\"", statements[0], StringComparison.Ordinal);
+        Assert.Contains("<select id=\"orderMapperFindAll\"", statements[0], StringComparison.Ordinal);
+        Assert.Contains("namespace=\"shop.model.CustomerMapperFindAllMapper\"", statements[1], StringComparison.Ordinal);
+        Assert.Contains("<select id=\"customerMapperFindAll\"", statements[1], StringComparison.Ordinal);
+        Assert.Equal(
+            ["List<Map<String, Object>> orderMapperFindAll();", "List<Map<String, Object>> customerMapperFindAll();"],
+            result.Sources.Where(s => s.ContentType == ConversionContentType.JavaQuery).Select(s => s.Content));
+    }
+
+    /// <summary>Where the last segments agree, as many segments as tell the namespaces apart.</summary>
+    [Fact]
+    public void NamespacesOfOneLastSegmentAreToldApartByMoreSegments()
+    {
+        var result = FromTwoNamespaces(ORMEnum.Dapper, "shop.a.CustomerMapper", "shop.b.CustomerMapper");
+
+        Assert.Equal(["ACustomerMapperFindAll", "BCustomerMapperFindAll"], MethodNames(result));
+        Assert.All(NamespaceRecords(result), r => Assert.Contains("after the last 2 segments", r.Reason, StringComparison.Ordinal));
+    }
+
+    /// <summary>A name only one namespace states stays the framework's name, and nothing is recorded.</summary>
+    [Fact]
+    public void AnIdNoOtherNamespaceStatesKeepsItsName()
+    {
+        var result = FromTwoNamespaces(ORMEnum.Dapper, "shop.orders.OrderMapper", "shop.customers.CustomerMapper", secondId: "findOne");
+
+        Assert.Equal(["FindAll", "FindOne"], MethodNames(result));
+        Assert.Empty(NamespaceRecords(result));
+    }
+
+    /// <summary>The annotated form states its namespace by the interface, and takes part the same way.</summary>
+    [Fact]
+    public void AnAnnotatedStatementIsQualifiedByItsInterface()
+    {
+        var result = ConversionHandler.Convert(ORMEnum.MyBatis, ORMEnum.Dapper,
+        [
+            Unit("Customer.java", ConversionContentType.Java, MyBatisCustomer),
+            Unit("OrderMapper.java", ConversionContentType.Java, """
+                package shop.orders;
+
+                import java.util.List;
+                import java.util.Map;
+                import org.apache.ibatis.annotations.Select;
+
+                public interface OrderMapper {
+                    @Select("SELECT c.CustomerId FROM Customers c WHERE c.CustomerId = 1")
+                    List<Map<String, Object>> findAll();
+                }
+                """),
+            MyBatisMapper("Second.xml", "shop.customers.CustomerMapper", "<select id=\"findAll\" resultType=\"map\">SELECT c.CustomerId FROM Customers c WHERE c.CustomerId = 2</select>"),
+        ]);
+
+        Assert.Equal(["OrderMapperFindAll", "CustomerMapperFindAll"], MethodNames(result));
+    }
+
+    /// <summary>
+    /// What a .NET target needs to keep both: one class cannot declare two methods of one name
+    /// and parameter list (CS0111), and the two qualified methods compile side by side.
+    /// </summary>
+    [Fact]
+    public void TheTwoQualifiedMethodsCompileInOneClass()
+    {
+        var result = FromTwoNamespaces(ORMEnum.Dapper, "shop.orders.OrderMapper", "shop.customers.CustomerMapper");
+        var methods = result.Sources.Where(s => s.ContentType == ConversionContentType.CSharpQuery).Select(s => s.Content).ToList();
+        var entities = result.Sources.Where(s => s.ContentType == ConversionContentType.CSharpEntity).Select(s => s.Content).ToList();
+
+        var apart = Verification.GeneratedQueryCompiler.Compile(
+            "NamespaceApart", string.Join("\n\n", methods), entities, Verification.GeneratedQueryCompiler.DapperConsumerReferences, "using System.Data;\nusing Dapper;");
+        Assert.True(apart.Success, string.Join("\n", apart.Errors));
+
+        var twice = Verification.GeneratedQueryCompiler.Compile(
+            "NamespaceTwice", methods[0] + "\n\n" + methods[0], entities, Verification.GeneratedQueryCompiler.DapperConsumerReferences, "using System.Data;\nusing Dapper;");
+        Assert.False(twice.Success);
+        Assert.Contains(twice.Errors, error => error.Id == "CS0111");
+    }
 }

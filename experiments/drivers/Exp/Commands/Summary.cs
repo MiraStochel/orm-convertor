@@ -141,6 +141,8 @@ internal static class Summary
         var populations = Inputs.Populations.Concat(cells.Select(cell => cell.Population).Order(StringComparer.Ordinal))
             .Distinct(StringComparer.Ordinal).Where(population => cells.Any(cell => cell.Population == population)).ToList();
         var normalizedBasis = Items.OutcomeFromNormalized(manifest);
+        var cutoffs = manifest["trainingCutoffs"] as JsonObject ?? [];
+        var firstPublic = FirstPublic(run, context, manifest, cells);
 
         var md = new StringBuilder();
         md.Append($"# Summary of {run.Name}\n\n");
@@ -149,7 +151,32 @@ internal static class Summary
         md.Append($"| Protocol | {manifest["protocol"]} |\n");
         md.Append($"| Commit | {manifest["commit"]?.ToString() ?? "not recorded"}{(manifest["treeClean"] is JsonValue clean ? clean.GetValue<bool>() ? ", clean tree" : ", tree with changes" : string.Empty)} |\n");
         md.Append($"| Templates | {string.Join(", ", run.Templates(manifest).OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => $"`{pair.Key}`: `{pair.Value}`"))} |\n");
-        md.Append($"| Producers | {string.Join(", ", producers.Select(producer => $"`{producer}`"))} |\n");
+        // A producer added after the run was frozen (`exp run add-producer`) is marked with the date and the commit of its addition.
+        var added = (manifest["addedProducers"] as JsonArray ?? []).OfType<JsonObject>()
+            .Where(entry => entry["producer"]?.ToString() is { Length: > 0 })
+            .GroupBy(entry => entry["producer"]!.ToString(), StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        string Named(string producer) => added.TryGetValue(producer, out var entry)
+            ? $"`{producer}` (added {entry["date"]?.ToString() ?? "on a date not recorded"}"
+                + (entry["commit"]?.ToString() is { Length: > 0 } commit ? $" at commit {commit[..Math.Min(12, commit.Length)]}" : string.Empty)
+                + (entry["attempts"]?.ToString() is { Length: > 0 } count ? $", {count} attempts per cell" : string.Empty) + ")"
+            : $"`{producer}`";
+        md.Append($"| Producers | {string.Join(", ", producers.Select(Named))} |\n");
+        if (manifest["attemptsOf"] is JsonObject attemptsOf && attemptsOf.Count > 0)
+        {
+            md.Append($"| Attempts per cell | {manifest["attemptsPerCell"]}, and {string.Join(", ", attemptsOf.Select(pair => $"`{pair.Key}` {pair.Value}"))} |\n");
+        }
+
+        if (manifest["excludedCells"] is JsonObject excludedCells && excludedCells.Count > 0)
+        {
+            md.Append($"| Cells a producer could not take | {string.Join(", ", excludedCells.Select(pair => $"`{pair.Key}` {(pair.Value?["cells"] as JsonArray)?.Count ?? 0} cells with a prompt longer than {pair.Value?["maxPromptCharacters"]} characters"))} |\n");
+        }
+
+        if (manifest["assistance"] is JsonArray assistance && assistance.Count > 0)
+        {
+            md.Append($"| Help of a model in the tool and the judges | {string.Join(" ", assistance.Select(node => node?.ToString()))} |\n");
+        }
+
         md.Append($"| Cells | {cells.Count} |\n");
         md.Append($"| Seed of the sample | {manifest["seed"]?.ToString() ?? "not recorded"} |\n");
         md.Append($"| Bootstrap | {Stats.Resamples} resamples of cells, seed `{seed}`, 95 % percentile interval |\n");
@@ -162,6 +189,10 @@ internal static class Summary
         md.Append("- A denominator of attempts holds the attempts that have a verdict. Refused and failed attempts and attempts not yet judged are counted in the first table of each section and enter no share.\n");
         md.Append("- Quantiles are interpolated linearly between the two nearest order statistics.\n");
         md.Append("- Numbers of different populations are never pooled. Channels are never mixed in one number of time or cost.\n");
+        if (added.Count > 0)
+        {
+            md.Append("- A producer marked `added` joined the run after its freeze, over the same cells, prompts and judge. It may have seen the inputs and the replies of the others once they were public: its results are read with the date of its attempts (METHODOLOGY 3.4), and its times are compared only where they were measured at the same site.\n");
+        }
 
         foreach (var population in populations)
         {
@@ -180,6 +211,7 @@ internal static class Summary
                     Correctness(md, kind, $"{seed}|{population}|{variant}", group, rows, producers, judged);
                 }
 
+                Cutoffs(md, group, rows, producers, judged, cutoffs, firstPublic);
                 Paired(md, $"{seed}|{population}|{variant}", group, rows, producers, judged);
                 Outcomes(md, rows, producers, judged);
                 Time(md, rows, producers, Channel);
@@ -191,6 +223,73 @@ internal static class Summary
         }
 
         return md.ToString();
+    }
+
+    /// <summary>`origin.firstPublic` of every input of the run, read from the inputs; empty where the inputs cannot be read.</summary>
+    private static Dictionary<string, string> FirstPublic(RunFolder run, Context context, JsonObject manifest, List<Cell> cells)
+    {
+        var dates = new Dictionary<string, string>(StringComparer.Ordinal);
+        string root;
+        try
+        {
+            root = PromptsRender.InputsRoot(Layout.Find(context, run.Folder), manifest, null);
+        }
+        catch (ExpException)
+        {
+            return dates;
+        }
+
+        foreach (var input in cells.Select(cell => cell.Input).Distinct(StringComparer.Ordinal))
+        {
+            var file = Path.Combine(root, input, "input.json");
+            try
+            {
+                if (File.Exists(file) && Text.ReadJsonObject(file)["origin"]?["firstPublic"]?.ToString() is { Length: > 0 } date)
+                {
+                    dates[input] = date;
+                }
+            }
+            catch (ExpException)
+            {
+                // An input that cannot be read has no date: its cells count as of an unknown date.
+            }
+        }
+
+        return dates;
+    }
+
+    /// <summary>
+    /// Correctness after normalization apart for the cells whose input was public by the training
+    /// cutoff of the model of a producer and those public after it (METHODOLOGY 3.4).
+    /// </summary>
+    private static void Cutoffs(StringBuilder md, List<Cell> group, List<Tsv.Row> rows, List<string> producers, Dictionary<string, Judged> judged, JsonObject cutoffs, Dictionary<string, string> firstPublic)
+    {
+        var withUnits = producers.Where(producer => Units(group, rows, producer, Normalized, judged).Count > 0).ToList();
+        if (withUnits.Count == 0)
+        {
+            return;
+        }
+
+        var input = group.ToDictionary(cell => cell.Id, cell => cell.Input, StringComparer.Ordinal);
+        md.Append("\n### Correctness by the training cutoff\n\nAfter normalization, apart for the cells whose input was first public by the training cutoff of the model and those first public after it (METHODOLOGY 3.4). A cutoff that is a month counts the whole month.\n\n");
+        md.Append("| Producer | Training cutoff | Cells public by it | items that agree, per attempt | Cells public after it | items that agree, per attempt | Cells of no date |\n|---|---|---|---|---|---|---|\n");
+        foreach (var producer in withUnits)
+        {
+            var units = Units(group, rows, producer, Normalized, judged);
+            var cutoff = cutoffs[producer]?.ToString();
+            if (cutoff is not { Length: > 0 })
+            {
+                md.Append($"| `{producer}` | not stated | | | | | {units.Count} |\n");
+                continue;
+            }
+
+            var dated = units.Where(unit => firstPublic.ContainsKey(input[unit.Cell])).ToList();
+            var before = dated.Where(unit => ProducerFile.PublicByCutoff(firstPublic[input[unit.Cell]], cutoff)).ToList();
+            var after = dated.Except(before).ToList();
+            var (b, bOf) = Total(before, ItemsPerAttempt);
+            var (a, aOf) = Total(after, ItemsPerAttempt);
+            md.Append($"| `{producer}` | {cutoff} | {before.Count} | {Share(b, bOf)} | {after.Count} | {Share(a, aOf)} | {units.Count - dated.Count} |\n");
+        }
     }
 
     /// <summary>What the rows of a further variant stand for.</summary>

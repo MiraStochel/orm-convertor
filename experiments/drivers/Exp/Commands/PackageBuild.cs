@@ -195,6 +195,7 @@ internal static partial class PackageBuild
             ["account"] = string.Empty,
             ["network"] = string.Empty,
             ["dates"] = new JsonArray(),
+            ["trainingCutoff"] = string.Empty,
             ["notes"] = string.Empty,
         });
 

@@ -7,7 +7,8 @@
     "category": "a configuration, an extension method and a constant declared outside the input"
   },
   "origin": {
-    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project.",
+    "firstPublic": "2026-12-16"
   },
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },

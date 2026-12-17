@@ -44,13 +44,15 @@ public abstract class MyBatisQueryParser(Func<AbstractQueryBuilder> queryBuilder
     /// <summary>
     /// A builder carrying the statement's id as the query's name (decision 081): the
     /// generated method is named after it, and so is every record of this query, which is
-    /// the only thing telling two failed statements of one mapper apart.
+    /// the only thing telling two failed statements of one mapper apart. The namespace goes
+    /// with it as the scope MyBatis keeps the id unique in (decision 263).
     /// </summary>
-    protected AbstractQueryBuilder Named(string? id)
+    protected AbstractQueryBuilder Named(string? id, string namespaceName)
     {
         var builder = queryBuilders();
         builder.QueryName = id;
         builder.QueryNameStated = !string.IsNullOrWhiteSpace(id);
+        builder.QueryNameScope = string.IsNullOrEmpty(namespaceName) ? null : namespaceName;
         return builder;
     }
 
@@ -85,9 +87,9 @@ public abstract class MyBatisQueryParser(Func<AbstractQueryBuilder> queryBuilder
     /// rather than dropped in silence (decisions 048 and 109). <paramref name="spelled"/> is
     /// the statement as the source wrote it.
     /// </summary>
-    protected AbstractQueryBuilder RefuseWritingStatement(string? id, string spelled)
+    protected AbstractQueryBuilder RefuseWritingStatement(string? id, string namespaceName, string spelled)
     {
-        var builder = Named(id);
+        var builder = Named(id, namespaceName);
 
         Report(builder, ConversionRecordKind.Failure,
             $"The mapper declares {spelled}, a statement that changes rows rather than returning them; the tool translates "

@@ -1,0 +1,7 @@
+{
+  "note": "OpenAI Codex, the command-line client, under a ChatGPT subscription, run by a person through a package (PACKAGE.md, A command-line client by hand): one non-interactive call (codex exec) per attempt, the prompt on its standard input, in a fresh empty folder outside any repository, with web search and every tool the client can turn off turned off. No driver serves it: the protocol client reads the output and captures the requests of Claude Code only. The operator records in the ledger the model and the reasoning effort the client names, the version of the client in frontend, and the tokens as the client prints them; no cost. Nothing captures what reached the model: its rows are marked unverified context. The training cutoff of the model the client names, where its vendor states one, goes into environment.json of the package, and the import writes it into trainingCutoffs of run.json.",
+  "key": "codex-subscription",
+  "kind": "model",
+  "channel": "subscription",
+  "protocol": "manual"
+}

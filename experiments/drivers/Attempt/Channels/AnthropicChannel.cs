@@ -34,7 +34,7 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
         }
     }
 
-    public override Task PrepareAsync(RunFolder run, MakeOptions options, TextWriter output, CancellationToken cancellation)
+    public override void CheckSettings()
     {
         if (Producer.Model is null)
         {
@@ -56,7 +56,7 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
             throw new DriverException($"{Producer.File}: \"extra\" names fallback models. An attempt is answered by the model of the producer file or by none.");
         }
 
-        return base.PrepareAsync(run, options, output, cancellation);
+        base.CheckSettings();
     }
 
     protected override JsonObject Body(JsonArray messages, JsonArray? tools)

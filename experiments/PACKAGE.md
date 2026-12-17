@@ -6,16 +6,19 @@ A package is a folder, or its archive, with everything another person on another
 
 ```
 package-<id>/
-  README.md             the rules below, for the operator
-  package.json          package id, protocol version, date, number of attempts, SHA-256 of every prompt
+  README.md             the rules below, for the operator, with the settings of the producer
+  package.json          package id, protocol version, date, producer, number of attempts, every prompt with
+                        its SHA-256 and its notices, the settings of the producer (`settings`), and
+                        `documentationNotices` where a prompt is of the variant docs
   prompts/<prompt>.md   one prompt per cell and variant, or per attempt of a repair round, sent byte for byte
-  attempts.tsv          one row per attempt to make
+  attempts.tsv          one row per attempt to make, in a seeded random order
   replies/              empty. The operator saves each reply as replies/<attempt>.md
   environment.json      a form the operator fills once
   NOTICES/              licences and notices of third-party excerpts used in the prompts; documentation.md
                         for the excerpts of documentation in the prompts of the variant docs
-  driver/               optional: the script that makes the attempts for the channels api, local and subscription
 ```
+
+A package holds no program. Attempts over `api`, `local` or a client a driver serves are made by `attempt` at the site of the run; a package is for what a person makes.
 
 A package never holds reference rows, fixture data, the list of difficulties of a cell, an artifact of another producer, or a result. Prompt and attempt names are opaque identifiers: they name no category, no population and no expected difficulty.
 
@@ -23,20 +26,25 @@ The one exception is the prompt of a repair round: it holds the first prompt of 
 
 ## The ledger
 
-`attempts.tsv`, one row per attempt. The first four columns are filled when the package is built.
+`attempts.tsv`, one row per attempt, with every column of the ledger of the run (`FORMATS.md` 6.1). The first six are filled when the package is built and are not changed.
 
 | Column | Filled by | Content |
 |---|---|---|
 | `attempt` | package | identifier of the attempt |
+| `cell` | package | the cell, an opaque identifier |
 | `prompt` | package | file in `prompts/` |
 | `promptSha256` | package | hash of the prompt with LF line endings |
 | `n` | package | number of the attempt for that prompt |
-| `model`, `version` | operator | exact identifier of the model, and its version or the date |
-| `channel`, `frontend` | operator | `api`, `local`, `subscription` or `web`, and the name and version of the client or site |
-| `startedUtc` | operator or driver | start of the attempt |
-| `seconds` | operator or driver | from sending the prompt to the end of the reply |
-| `tokensIn`, `tokensOut`, `tokensReasoning` | driver, or the console | empty where the channel shows none |
-| `costUsd`, `costBasis` | driver | `billed`, `list price` or empty |
+| `producer` | package | key of the producer |
+| `model`, `version` | operator | exact identifier of the model as the channel shows it, and its version or the date |
+| `channel`, `frontend` | operator | the channel of the producer (the import refuses another), and the name and version of the client or site |
+| `startedUtc` | operator | start of the attempt, UTC |
+| `seconds` | operator | from sending the prompt to the end of the reply |
+| `secondsToFirstToken` | operator | empty where it was not measured |
+| `tokensIn`, `tokensOut`, `tokensReasoning`, `tokensCacheRead`, `tokensCacheWrite` | operator, as the client or the console shows them | empty where the channel shows none |
+| `costUsd`, `costBasis` | operator, from the console | `billed`, `list price` or empty |
+| `status` | operator | `failed` for a request that gave no reply; otherwise empty, the import sets it |
+| `site` | nobody | empty: the import writes the site |
 | `note` | operator | anything that deviated |
 
 ## Rules for the operator
@@ -50,22 +58,35 @@ The one exception is the prompt of a repair round: it holds the first prompt of 
 7. A value that was not measured stays empty. An estimate is never written.
 8. Before the package goes back, the replies are searched for the operator's e-mail address and name. A found occurrence is replaced by `[redacted]` and the row notes it.
 
+## A command-line client by hand
+
+A client no driver of this folder serves (OpenAI Codex, `producers/codex-subscription.json`) is run by the operator through a package. Rules 1 to 8 hold, and:
+
+1. One attempt is one non-interactive call of the client (for Codex `codex exec`), never a session in its interactive interface.
+2. Every call runs in a fresh empty folder outside any repository, with no instruction file of the client (`AGENTS.md` or the like) in it or above it.
+3. The client's tools, web search, connectors and stored sessions are off, and it gets no access to files beyond the prompt. The options that do it are those the help of the pinned version names; the operator writes them into `environment.json`.
+4. The prompt file goes to the client unchanged, on its standard input or as a file it reads, never typed or pasted into a terminal.
+5. The reply is the client's final message, saved unedited. Its log stays with the operator: it carries account data.
+6. `model` and `version` are what the client names, the reasoning effort goes into `note`, `frontend` is the name and version of the client. Tokens are written as the client prints them, and none where it prints none. No cost.
+
+Nothing captures what reached the model, so the import marks every row of a producer of the protocol `manual` `unverified context` (`METHODOLOGY.md` 5.1).
+
 ## What comes back
 
-`attempts.tsv` filled, `replies/`, `environment.json` (machine, operating system, client and its version, plan or kind of account, network, the dates of the attempts). The import checks every hash, refuses a reply whose prompt changed, and writes the attempts into the ledger of the run with the site named.
+`attempts.tsv` filled, `replies/`, `environment.json` (machine, operating system, client and its version, plan or kind of account, network, the dates of the attempts, and the training cutoff the vendor states for the model the frontend or the client named, where it states one). The import checks every hash, refuses a reply whose prompt changed, and writes the attempts into the ledger of the run with the site named.
 
 ## Pitfalls
 
 | Pitfall | Consequence and rule |
 |---|---|
 | The operator's time is measured at another site. | It is compared only with times of the same package. It is never set against the time of the tool measured elsewhere (`METHODOLOGY.md`, 5.4). |
-| Nothing proves the rules were kept in the channel `web`. | Rows are marked `unverified context`. They support correctness, not time or cost. |
+| Nothing proves the rules were kept in the channel `web`, or by a client run by hand. | Rows of `web` and of a producer of the protocol `manual` are marked `unverified context`. They support correctness, not time or cost. |
 | The frontend serves another model than its label, or changes it between days. | The operator records the identifier the frontend shows and the date. The row is tied to that date. |
-| Rendering and the clipboard change the prompt or the reply. | Prompts are plain files with a hash. The driver sends the file. By hand, the operator pastes the raw text and saves the reply with the frontend's copy function. |
+| Rendering and the clipboard change the prompt or the reply. | Prompts are plain files with a hash. A client gets the file. By hand, the operator pastes the raw text and saves the reply with the frontend's copy function. |
 | Line endings and encoding differ between systems. | Hashes are computed over UTF-8 with LF. An archive is unpacked without conversion. |
 | The operator has seen references or results. | A person who knows the reference rows of the cells does not make attempts in the channel `web`. |
 | Replies carry account data. | Rule 8. Raw client transcripts are not returned. |
 | The attempts cost the operator money or subscription quota. | The package states the number of attempts and an estimate of tokens beforehand. |
 | The package leaks before its inputs are public. | A package with inputs that are not yet public is handed over privately and its recipient is named in `packages/`. |
 | Third-party excerpts are redistributed. | `NOTICES/` travels with the package. |
-| The operator's subscription terms limit automated use. | The operator checks them before using the driver with the channel `subscription`. |
+| The operator's subscription terms limit automated use. | The operator checks them before making attempts in the channel `subscription`. |

@@ -248,10 +248,15 @@ public class RepairAndToolsTests
 
         Assert.Equal(0, workspace.Exp("sample", "--populations", "matrix", "--targets", "EFCore", "--variants", "schema,tools", "--quota", "1", "--seed", "1", "--out", cellsFile));
         var folder = workspace.PathOf("runs", "tools");
-        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a", "--attempts", "1", "--protocol", "test"));
+        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a,model-b", "--attempts", "1", "--protocol", "test"));
         var run = new RunFolder(folder);
         Assert.Equal("tools-1", run.ReadManifest()["templates"]!["tools"]!.GetValue<string>());
         var tools = run.Cells().Single(cell => cell.Variant == "tools");
+
+        // A producer whose protocol does not serve the variant (model-a, manual) gets no row of it, and a line says so.
+        Assert.Contains("model-a: no rows of the variant tools for 1 cells. Its protocol manual does not serve the variant", workspace.Out.ToString());
+        Assert.DoesNotContain(run.ReadLedger().Rows, row => row["cell"] == tools.Id && row["producer"] == "model-a");
+        Assert.Single(run.ReadLedger().Rows, row => row["cell"] == tools.Id && row["producer"] == "model-b");
         var prompt = Text.Read(run.Prompt(tools.Id));
         Assert.Contains("## Database\n\n```sql\n", prompt);
         Assert.Contains("## Tools\n\nCall `check`", prompt);
@@ -268,7 +273,7 @@ public class RepairAndToolsTests
 
         // A package leaves the rows of tools out and says so.
         var packages = workspace.PathOf("out");
-        Assert.Equal(0, workspace.Exp("package", "build", folder, "--producer", "model-a", "--out", packages));
+        Assert.Equal(0, workspace.Exp("package", "build", folder, "--producer", "model-b", "--out", packages));
         Assert.Contains("1 attempts of the variant tools are left out: a package serves no tools", workspace.Out.ToString());
         var packed = Tsv.Read(Path.Combine(Directory.GetDirectories(packages).Single(), "attempts.tsv"));
         Assert.DoesNotContain(packed.Rows, row => row["cell"] == tools.Id);

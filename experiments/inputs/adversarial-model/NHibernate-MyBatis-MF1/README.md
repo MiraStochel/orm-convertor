@@ -22,3 +22,5 @@ The two items are counterparts: the same `<one-to-one>` element goes over the ca
 Every reference is `source-run`: the HQL queries, run in NHibernate 5.7.0 over the fixture, return the reference rows.
 
 The input was chosen by the fact a wrong translation rests on, without trial attempts of a model. The tool translated `FindCardNumbers` in both variants on 2026-12-16. `FindNicknames` stood first in the input `NHibernate-MyBatis-TF1` of `adversarial-tool`, because the tool refused it in the tree that follows commit `9e10655`; it translated it in both variants after the fixes of the same day, and it was moved here.
+
+In the tree that carries `2.5.0`, before the tag (2026-12-17), the tool translates both items in both variants: it writes each query as a bare query method and a mapper document whose namespace names an interface after the query (`Shop.FindCardNumbersMapper`, `Shop.FindNicknamesMapper`), and after normalization, which wraps each bare method in the interface its mapper document names, both agree.

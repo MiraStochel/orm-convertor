@@ -3,7 +3,7 @@
 Datum: 2026-12-14
 Stav: platí; nahrazuje větu o `OFFSET` v operandu množinové operace rozh. 060
 Požadavky: F7–F10, F11, S1
-Podklad: rozhodnutí [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [060](060-pagination-as-a-query-instruction.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [112](112-intermediate-results-as-definitions-of-the-query.md), [113](113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md); měření 2026-12-14: `Combined/SetOperandSliceTest` nad SQL Serverem sady, javové `hibernate/SetOperationChainClaimsTest` a `eclipselink/SetOperationChainClaimsTest`
+Podklad: rozhodnutí [053](053-a-query-that-would-return-other-rows-is-not-emitted.md), [060](060-pagination-as-a-query-instruction.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [112](112-a-query-as-a-row-source-is-a-named-intermediate-result.md), [113](113-native-sql-as-the-escape-path-and-the-vocabulary-ldbc-needs.md); měření 2026-12-14: `Combined/SetOperandSliceTest` nad SQL Serverem sady, javové `hibernate/SetOperationChainClaimsTest` a `eclipselink/SetOperationChainClaimsTest`
 
 ## Kontext
 

@@ -5,3 +5,6 @@ right	Dapper	FindProductsMatching_2	agrees
 source	EFCore	FindMostExpensiveLinePerProduct	agrees
 source	EFCore	FindProductsMatching_1	agrees
 source	EFCore	FindProductsMatching_2	agrees
+wrong	Dapper	FindMostExpensiveLinePerProduct	differs
+wrong	Dapper	FindProductsMatching_1	differs
+wrong	Dapper	FindProductsMatching_2	differs

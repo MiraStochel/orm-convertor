@@ -251,6 +251,15 @@ public abstract partial class AbstractQueryBuilder
     public bool QueryNameStated { get; set; }
 
     /// <summary>
+    /// The scope inside which the source's framework keeps <see cref="QueryName"/> unique, where
+    /// that scope is narrower than a conversion: the namespace of a MyBatis mapper, which is
+    /// part of the identity of its statement (decision 263). Null where the framework's names
+    /// are global - the named queries of NHibernate and JPA - and where the tool gave the name.
+    /// The orchestration qualifies a stated name by its scope where another scope states it too.
+    /// </summary>
+    public string? QueryNameScope { get; set; }
+
+    /// <summary>
     /// The name of the generated method: the source's name spelled as an identifier of the
     /// target language, the fixed fallback where the source named nothing. Overridden by a
     /// target whose methods are not PascalCase.
@@ -3805,6 +3814,26 @@ public abstract partial class AbstractQueryBuilder
             : ScalarType.DateTime;
 
     /* ---- the query's demand on the catalog (decision 105) ---------------------------- */
+
+    /// <summary>
+    /// The relations the query joins or correlates along whose foreign key columns neither
+    /// side carries (decision 262), in order of first occurrence, once each. The parser
+    /// records them while it reads - the join it could not derive is not in the model to be
+    /// walked afterwards, unlike the tables of <see cref="CatalogDemand"/> -, and the
+    /// orchestration reads the query again once the catalog has supplied the pairs.
+    /// </summary>
+    public IReadOnlyList<QueryRelationDemand> RelationDemand => relationDemand;
+
+    private readonly List<QueryRelationDemand> relationDemand = [];
+
+    /// <summary>Records that the query navigates a relation without foreign key columns (decision 262).</summary>
+    public void DemandRelation(EntityMap owner, Relation relation, EntityMap target)
+    {
+        if (!relationDemand.Any(known => ReferenceEquals(known.Relation, relation)))
+        {
+            relationDemand.Add(new QueryRelationDemand(owner, relation, target));
+        }
+    }
 
     /// <summary>
     /// The tables this query needs bound to an entity before it can be built, as the query

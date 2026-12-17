@@ -372,6 +372,70 @@ class GeneratedArtifactTest {
         }
     }
 
+    /**
+     * One statement id in two namespaces of the source (decision 263): MyBatis keeps them
+     * apart by the namespace (StatementNamespaceClaimsTest), and the tool, whose queries share
+     * one scope, names each after the segments of its namespace that tell the two apart. The
+     * generated mappers then build one factory - two documents of one namespace and one id
+     * would not - and each statement returns the row of its own source statement.
+     */
+    @Tag("integration")
+    @Test
+    void oneIdInTwoNamespacesBecomesTwoMappersOfOneFactory() throws Exception {
+        String table = "[" + TestDatabase.schemaName() + "].[Products]";
+        ToolResponse answer = ToolApi.convert(Orm.MYBATIS, Orm.MYBATIS, List.of(
+                new InputUnit("CheapProductMapper.xml", ContentType.XML, namespaceMapper("shop.cheap.ProductMapper",
+                        "SELECT p.ProductName FROM " + table + " AS p WHERE p.ProductId = " + PRODUCT_ID)),
+                new InputUnit("DearProductMapper.xml", ContentType.XML, namespaceMapper("shop.dear.ProductMapper",
+                        "SELECT p.ProductName FROM " + table + " AS p WHERE p.ProductId = " + (PRODUCT_ID + 1)))));
+
+        assertEquals(200, answer.statusCode(), answer.body());
+        ConversionResponse response = answer.required();
+        assertTrue(response.recordsOf(RecordKind.FAILURE).isEmpty(), response.describeRecords());
+
+        List<String> documents = allMappers(response);
+        List<ConversionUnit> declarations = response.artifactsOf(ContentType.JAVA_QUERY);
+        assertEquals(List.of("CheapProductMapperFindAllMapper", "DearProductMapperFindAllMapper"),
+                documents.stream().map(MyBatisBootstrap::namespaceOf).toList());
+
+        try (JavaProject project = JavaProject.create("mb-namespaces")) {
+            for (int i = 0; i < documents.size(); i++) {
+                project.add(JavaSources.wrapMapperInterface(null, MyBatisBootstrap.interfaceNameOf(documents.get(i)), declarations.get(i).content()));
+            }
+            project.compileAndLoad();
+
+            SqlSessionFactory factory = MyBatisBootstrap.build(project.loader(), documents);
+
+            try (SqlSession session = factory.openSession()) {
+                try {
+                    insertProduct(session.getConnection(), PRODUCT_ID, "Cheap " + PRODUCT_NAME, "GEN-0007");
+                    insertProduct(session.getConnection(), PRODUCT_ID + 1, "Dear " + PRODUCT_NAME, "GEN-0008");
+
+                    for (String document : documents) {
+                        Class<?> mapper = project.load(MyBatisBootstrap.namespaceOf(document));
+                        List<?> rows = (List<?>) mapperMethod(mapper).invoke(session.getMapper(mapper));
+                        String expected = (document.contains("cheapProductMapperFindAll") ? "Cheap " : "Dear ") + PRODUCT_NAME;
+                        assertEquals(1, rows.size(), document);
+                        assertEquals(expected, ((Map<?, ?>) rows.get(0)).get("ProductName"), document);
+                    }
+                } finally {
+                    session.rollback(true);
+                }
+            }
+        }
+    }
+
+    private static String namespaceMapper(String namespace, String sql) {
+        return """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+                        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+                <mapper namespace="%s">
+                  <select id="findAll" resultType="map">%s</select>
+                </mapper>
+                """.formatted(namespace, sql);
+    }
+
     // ---- the negative half ---------------------------------------------------------------
 
     /**

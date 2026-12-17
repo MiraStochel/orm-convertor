@@ -51,16 +51,20 @@ An input is a folder of plain files: the source files as a project has them, `sc
 
 ### 3.3 Sample
 
-- `matrix` and `external`: a stratified random sample with a recorded seed. Strata: kind of input, pair of ecosystems, category. A stratum smaller than its quota is taken whole.
+- `matrix` and `external`: a stratified random sample with a recorded seed, or the population whole (12 takes `external` whole). Strata: kind of input, pair of ecosystems, category. A stratum smaller than its quota is taken whole.
 - The adversarial populations and `untranslatable`: every cell, each with the reason of its choice.
 - The list of cells and the seed are frozen before the first attempt.
 - The tool is deterministic and gets one attempt per cell. A model gets the same number of attempts for every cell. Attempts of one cell are not independent tasks.
 - More precision comes from more cells, not from more attempts per cell.
-- Every producer of a run gets the same cells.
+- Every producer of a run gets the same cells, with two exceptions, both stated in the producer's file and recorded in the run. `tools` is served only by the channels `api` and `local` and by the tool (4.3): a client and a person get no cell of it, and the variant compares the producers that have its cells. A producer whose context holds a prompt of at most so many characters (`maxPromptCharacters`) gets no cell whose prompt is longer (5.3): the excluded cells are listed in the run manifest, and every producer is also compared over the cells all of them have.
+- The number of attempts is the run's, or a producer's own where the run names one for it (`attemptsOf`). A model whose channel samples at temperature 0 with a fixed seed repeats its first request, so it gets one attempt per cell.
+- Two runs may share their cells. A cell is named by its input, target and variant, and its prompt by the template, so a run whose list is part of another's list is compared with it paired over the common cells.
 
 ### 3.4 Contamination
 
-A run records the training cutoff of every model and the date each input was first public. Results are reported separately for inputs public before the cutoff and after it. An input not yet public is attempted before it is pushed.
+A run records the training cutoff of every model and the date each input was first public: the cutoff the vendor states is in the producer file and goes into the run manifest, the date is `origin.firstPublic` of the input. Results are reported separately for inputs public by the cutoff and after it, and a model whose vendor states no cutoff is reported as such. For a model a person operates, the operator records the cutoff of the model the frontend or the client names. An input not yet public is attempted before it is pushed.
+
+A producer added after the run was pushed (10.1) may have seen the inputs, the replies of the other producers and their verdicts, all of them in git. It is reported with the date of its attempts beside the date the inputs and the run were first public, and its results are never read as those of a model that could not have seen them.
 
 ## 4. Information given to a producer
 
@@ -77,7 +81,7 @@ Every producer gets the same information. A prompt states everything the judge k
 - A prompt never carries the reference rows, the list of difficulties, an artifact of another producer, or the name of the tool or of its repository.
 - The attempts of one cell and variant get a byte-identical prompt. Its SHA-256 is in the ledger. A repair prompt is derived from one first attempt, so it is one per attempt, with its own hash.
 - A template used by a run is never edited. A change is a new template id.
-- Further variants are added as new variant names with their own templates. They do not enter the numbers of `schema` and `no-schema`. Every producer has their cells.
+- Further variants are added as new variant names with their own templates. They do not enter the numbers of `schema` and `no-schema`. Every producer has their cells, but for `tools` (3.3, 4.3).
 
 ### 4.1 What a check shows
 
@@ -130,6 +134,7 @@ A model can be reached four ways. Each channel is allowed. A summary never mixes
 | Temperature and seed cannot be set. | Recorded as `default`. |
 | The client updates itself and a model name without a date can move. | The client version is pinned for the run and recorded per attempt. The model identifier and the date of the attempts are in the manifest. |
 | The terms of a subscription may limit automated use. | The operator checks the terms of the plan before the run. |
+| No driver serves a client: its output or its requests are not in the form the driver reads. | A person runs it through a package, by the rules for a client (`PACKAGE.md`). Nothing captures the request: the rows are marked `unverified context` and support correctness, not time or cost. |
 
 ### 5.2 Pitfalls of `web`
 
@@ -141,6 +146,7 @@ A model can be reached four ways. Each channel is allowed. A summary never mixes
 | Copying changes the reply: rendered Markdown, lost code fences. | The reply is taken with the frontend's copy button as Markdown. A reply that cannot be read is a result of the attempt, not a reason to edit. |
 | A chat frontend shows no tokens. | Tokens and cost stay empty. An estimate is never written as a measurement. |
 | The operator can help the model. | One prompt, one reply, no follow-up, no "continue". A truncated reply is the result. |
+| The frontend refuses a prompt for its length. | The prompt is never shortened or split. The row is `failed` with the reason in `note`, and the cell has no reply. |
 
 ### 5.3 Pitfalls of `local`
 
@@ -148,7 +154,7 @@ A model can be reached four ways. Each channel is allowed. A summary never mixes
 |---|---|
 | Speed depends on hardware, quantization and thread count. | The manifest names the hardware, the hash of the weight file, the server build and its flags. |
 | Other load on the machine changes the time. | Nothing else runs. The processor state is read before and after. |
-| A small context window excludes large cells. | The excluded cells are listed, and every producer is also compared over the cells all of them received. |
+| A small context window excludes large cells. | The producer file states the longest prompt the context holds (`maxPromptCharacters`, 3.3), set from the context the server is started with. The excluded cells are listed in the run manifest, and every producer is also compared over the cells all of them received. |
 | A repetition loop runs to the output cap. | The capped reply is the result. Its share of time and tokens is reported. |
 
 ### 5.4 Running elsewhere
@@ -196,7 +202,7 @@ Whether a report names the limit is read against a fixed rubric, with the senten
 
 ### 6.4 Two verdicts
 
-Every artifact of every producer and variant gets two verdicts: as received, and after normalization. Normalization is a closed list of mechanical repairs of the file envelope: a missing import or using directive, a missing wrapper class around a bare method, the file extension of the role, one file per public Java type, the namespace of a MyBatis mapper document set to the reply's single mapper interface. It never touches a mapping fact, a type or a query text. Each judge documents its list exactly. Both verdicts are reported, with the repairs made.
+Every artifact of every producer and variant gets two verdicts: as received, and after normalization. Normalization is a closed list of mechanical repairs of the file envelope: a missing import or using directive, a missing wrapper class around a bare method (for MyBatis the interface the namespace of the reply's own mapper document of its statement names), the file extension of the role, one file per public Java type, the namespace of a MyBatis mapper document set to the reply's single mapper interface. It never touches a mapping fact, a type or a query text. Each judge documents its list exactly. Both verdicts are reported, with the repairs made.
 
 Producers are compared on the normalized verdict, and the outcome of an item (6.3) is read from it. The verdict as received shows how much of a result depends on the repairs: the tool, for one, returns a query as a bare method that its own consumer wraps, and such a file does not parse as received. A run that reads the outcomes from the verdict as received instead states it as a deviation in its manifest.
 
@@ -217,6 +223,7 @@ What is compared is the time until a user at the site has the translation.
 | model | per channel, as the table in 5 |
 
 - The tool is timed over the same cells as the models, at the site whose model times it is compared with.
+- The headline times of a model are those of the channel `api`: a driver's clock around one request, with no client around it. The times of `local` stand beside them as the measurement a reviewer can repeat, with the hardware named. The times of `subscription` are compared within the channel and include the start of the client. The times of `web` enter no comparison.
 - A timing site records its hardware, and its processor state before and after the run.
 - Attempts go in random order across cells and variants, on at least two days. The ledger carries the start of every attempt.
 - The output cap is the maximum of the model. A reply cut at the cap is the result of the attempt.
@@ -234,6 +241,7 @@ What is compared is the time until a user at the site has the translation.
 | model, `local` | machine time × machine rate |
 | tool | machine time of the conversion × the same machine rate |
 
+- The headline cost of a model is that of the channel `api`: tokens × price list, with the billed amount beside it. The cost of `local` stands beside it as machine time × machine rate, the same basis as the tool's. The cost of `subscription` is a list-price equivalent, labelled so and never summed with the others. `web` has none.
 - The machine rate is power draw × price of electricity. Both values are in the run manifest. The cost of the tool is computed, not assumed zero.
 - A price list is a file in git: prices per million tokens, the date, the address it was read from.
 - Every request that was sent is in the sum: refused and repeated attempts, control requests, failed requests.
@@ -243,6 +251,10 @@ What is compared is the time until a user at the site has the translation.
 ## 9. Producers and settings
 
 Fixed and written into `producers/` before the first attempt: the exact identifier of the model, the channel, the temperature (0 where the model accepts it, otherwise the default, named), the reasoning effort, the output cap, and for the variant `tools` the bound of tool calls. No system prompt, and no tools outside the variant `tools`. The tool is named by its released version.
+
+- One reasoning effort for every model of a vendor that takes it: `high` for the models of Anthropic. A model that does not take a level, or whose reasoning is a mode of its own, runs at its default, named: Qwen3.5-9B with its reasoning as its model card sets it.
+- The set of producers is open. A file is written for a new model, channel or protocol whenever one is to be measured (`producers/README.md`, *Adding a method*), and the producer joins a run before its freeze, or after it by 10.1.
+- A model a person operates (a frontend, a client no driver serves) has a file of the protocol `manual`, with the operator's rules in it. The model identifier and its version are what the frontend or the client names at the time of the attempt, in the ledger.
 
 ## 10. Order of a run and integrity
 
@@ -255,7 +267,17 @@ Fixed and written into `producers/` before the first attempt: the exact identifi
 
 - The measured version of the tool is not repaired during a run. A defect found by a run is reported. A repair is a new version and a new run of every producer.
 - An attempt of a model is always a clean request. An assistant with knowledge of this repository never stands for the measured model.
-- Where the tool or the judge was written with the help of a model of a measured vendor, the manifest says so.
+- Where the tool or the judge was written with the help of a model of a measured vendor, the manifest says so (`assistance`). The tool, the judges and the drivers of this folder were written with the help of models of Anthropic, whose models are measured: every manifest says it, and so does every summary.
+
+### 10.1 A producer added later
+
+A producer may join a run after its freeze, after its judging or after its summary: a model released later, a channel that was not at hand. `exp run add-producer` gives it the cells of the run with the prompts and hashes of the run, under the same templates, and records the addition in the manifest with its date and the commit of the folder at that time.
+
+- Its attempts are judged from the commit of step 1 with the same pinned images, so its correctness is compared with the other producers' paired over the same cells (5.4).
+- Its times are compared only with times measured at the same site, and with those of the tool only where the tool was timed there.
+- It is reported with the date of its attempts and marked as added in the summary. It may have seen what the run published (3.4).
+- A repair round that exists gets its rows through `exp repair` once its first attempts are judged, from the same variant with the same template. A protocol that does not serve `tools` gets no row of it.
+- Nothing of the run changes: no cell, no prompt, no row of another producer.
 
 ## 11. Limits
 
@@ -266,11 +288,13 @@ Fixed and written into `producers/` before the first attempt: the exact identifi
 - Prices and models change. A number holds for its date.
 - The corpus of the documentation is retrieved by words, not by meaning: an excerpt can share words with the input and concern something else, most of all where the source and the target are written in different languages. NHibernate has no corpus, because its reference documentation is licensed under terms a prompt cannot meet.
 
-## 12. Open questions
+## 12. Questions answered before the freeze
 
-| Question | State |
-|---|---|
-| How many models are measured, and which. | open. The protocol needs at least one. A model with open weights lets a reviewer repeat the run without an account. |
-| Size of the sample and number of attempts per cell. | open. Fixed at the freeze. |
-| Which channel carries the headline numbers of time and cost. | open. `api` and `local` give a billed cost and a time without a client around the request. |
-| Content of the adversarial populations and of `untranslatable`. | a first content is in `inputs/`. Open to change until the first run. |
+The questions this draft left open, answered. The commands are in `drivers/README.md`, the producers in `producers/README.md`, the counts and the estimate of the cost behind the answers in `CHANGELOG.md` (2026-12-17). The freeze may still change an answer, and says why.
+
+| Question | Answer | Reason |
+|---|---|---|
+| Which models are measured. | **Headline run:** the tool, and over `api` Claude Fable 5.2, Claude Sonnet 5.5 and Claude Haiku 5.5, with Claude Opus 5.5 where the budget allows; Qwen3.5-9B on `local` over the cells its context admits (5.3). **Channels run:** the tool, Claude Code with Fable 5.2 and with Opus 5.5 (`subscription`), OpenAI Codex (`subscription`, through a package) and ChatGPT in its frontend (`web`). The set stays open: a producer is added by 9 and 10.1. | The strongest, a middle and the cheapest model of the vendor whose API the drivers serve, so a result is not one model's. A model with open weights lets a reviewer repeat the run without an account. The channels a user has without an API key are measured too, for correctness, apart from the headline numbers. |
+| Size of the sample and attempts per cell. | **Headline list:** `matrix` by stratum with the quota 1, `external`, the adversarial populations and `untranslatable` whole, the variants `schema` and `no-schema`. **Channels list:** a part of it: `external` with the quota 1 and the adversarial populations and `untranslatable` whole, the variant `schema` alone. **Further variants** (`repair`, `docs`, `tools`): a run of their own over the channels list, for the producers of `api` and the tool, after the headline run. Attempts: three per cell for every model over `api` and `subscription`; one for the tool, for `local` (3.3) and for `web`. | `external` is the population of the headline numbers (3.1) and small enough to be taken whole. `matrix` is the development set of the tool: one pair per stratum covers every direction and category. A person makes the attempts of `web` and of Codex by hand, so their list is short, and it is part of the headline list, so their cells are compared paired with the headline producers (3.3). The further variants cost several times what `schema` costs per cell. |
+| Which channel carries the headline numbers of time and cost. | `api`. `local` stands beside it, with the cost of machine time. `subscription` gives a list-price equivalent, labelled, and times within its channel. `web` gives neither (7, 8). | `api` gives a billed cost and a time with no client around the request; `local` gives both on hardware a reviewer can name. |
+| Content of the adversarial populations and of `untranslatable`. | The content of `inputs/`. The membership of `adversarial-tool` was checked on 2026-12-17 against the tree that carries `2.5.0`, before the tag, and is confirmed at the freeze against instances built from the tag (`inputs/README.md`). | An item goes to `adversarial-tool` by what the measured release does with it. |

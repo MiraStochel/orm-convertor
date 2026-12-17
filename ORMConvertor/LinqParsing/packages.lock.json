@@ -28,15 +28,15 @@
       "abstractwrappers": {
         "type": "Project",
         "dependencies": {
-          "Common": "[2.4.2, )",
-          "Model": "[2.4.2, )"
+          "Common": "[2.5.0, )",
+          "Model": "[2.5.0, )"
         }
       },
       "common": {
         "type": "Project",
         "dependencies": {
           "Microsoft.CodeAnalysis.CSharp": "[5.6.0, )",
-          "Model": "[2.4.2, )"
+          "Model": "[2.5.0, )"
         }
       },
       "model": {

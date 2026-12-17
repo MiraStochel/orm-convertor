@@ -188,7 +188,8 @@ public class PackageTests
         }
 
         var failed = Imported("c69c01ce6e6-model-a-2");
-        Assert.Equal(("failed", "site-b", "the frontend gave an error"), (failed["status"], failed["site"], failed["note"]));
+        // model-a is of the protocol manual: whatever its channel, nothing captured what reached the model.
+        Assert.Equal(("failed", "site-b", "the frontend gave an error; unverified context"), (failed["status"], failed["site"], failed["note"]));
         Assert.Equal((string.Empty, string.Empty), (Imported("c9b5e9df39d-model-a-1")["status"], Imported("c9b5e9df39d-model-a-1")["site"]));
         Assert.False(Directory.Exists(run.Attempt("c9b5e9df39d-model-a-1")));
         Assert.All(imported.Rows.Where(row => row["producer"] == "model-b"), row => Assert.Equal(string.Empty, row["status"]));
@@ -214,7 +215,7 @@ public class PackageTests
         Assert.DoesNotContain(again.Rows, row => row["attempt"] == "c8dca64efe7-model-a-1");
         File.WriteAllText(Path.Combine(second, "replies", "cc0bfd05ff7-model-a-2.md"), Good);
         var repeated = again.Rows.Single(row => row["attempt"] == "cc0bfd05ff7-model-a-2");
-        (repeated["channel"], repeated["seconds"], repeated["costUsd"], repeated["costBasis"]) = ("api", "3.5", "0.02", "list price");
+        (repeated["channel"], repeated["seconds"], repeated["costUsd"], repeated["costBasis"]) = ("web", "3.5", "0.02", "list price");
         again.Write(Path.Combine(second, "attempts.tsv"));
         var archive = workspace.PathOf("returned.zip");
         ZipFile.CreateFromDirectory(second, archive, CompressionLevel.Optimal, includeBaseDirectory: true);
@@ -222,8 +223,8 @@ public class PackageTests
 
         imported = run.ReadLedger();
         var now = Imported("cc0bfd05ff7-model-a-2");
-        Assert.Equal(("ok", "site-c", "api", "3.5", "0.02"), (now["status"], now["site"], now["channel"], now["seconds"], now["costUsd"]));
-        Assert.Equal((string.Empty, "earlier requests: 0 failed, 1 refused, 0 interrupted, tokensIn 1200, tokensOut 300, costUsd 0.015"), (now["tokensIn"], now["note"]));
+        Assert.Equal(("ok", "site-c", "web", "3.5", "0.02"), (now["status"], now["site"], now["channel"], now["seconds"], now["costUsd"]));
+        Assert.Equal((string.Empty, "earlier requests: 0 failed, 1 refused, 0 interrupted, tokensIn 1200, tokensOut 300, costUsd 0.015; unverified context"), (now["tokensIn"], now["note"]));
         Assert.Equal(32, imported.Rows.Count);
         Assert.True(File.Exists(run.Reply("cc0bfd05ff7-model-a-2")));
         Assert.True(File.Exists(Path.Combine(run.Attempt("cc0bfd05ff7-model-a-2"), "refused-1.md")));

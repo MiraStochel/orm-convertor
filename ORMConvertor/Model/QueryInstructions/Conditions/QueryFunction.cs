@@ -7,11 +7,10 @@ namespace Model.QueryInstructions.Conditions;
 /// targets, whereas a scalar function is spelled differently per target - <c>LEN</c>,
 /// <c>length</c>, <c>.Length</c> - so the name has to be a value every visitor has a row
 /// for, and a function a target does not speak has to be something its descriptor can
-/// leave out. Since decision 113 a function enters here once it has a spelling in T-SQL -
-/// the writer of the escape path, so what it does not spell nobody does -, and a target
-/// whose descriptor leaves it out writes the query in native SQL; until then a function
-/// needed a verified spelling in all four target languages. What has no row is refused by
-/// the readers, by name.
+/// leave out. A function enters here once it has a spelling in T-SQL - the writer of the
+/// escape path, so what it does not spell nobody does -, and a target whose descriptor
+/// leaves it out writes the query in native SQL (decision 113). What has no row is refused
+/// by the readers, by name.
 /// </summary>
 public enum QueryFunction
 {

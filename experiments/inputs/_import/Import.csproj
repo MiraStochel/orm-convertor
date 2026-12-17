@@ -8,6 +8,7 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>Experiments.Inputs.Import</RootNamespace>
     <AssemblyName>Import</AssemblyName>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 
   <ItemGroup>

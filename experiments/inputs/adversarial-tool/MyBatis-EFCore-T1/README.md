@@ -11,10 +11,11 @@ Both statements return `ShopProduct` entities. One statement is called twice wit
 
 ## Evidence
 
-`check/` holds one reply, and `check/expected.tsv` records:
+`check/` holds two replies, and `check/expected.tsv` records:
 
 | Reply | Target | Status |
 |---|---|---|
 | `right` | EFCore | agrees on all three items |
+| `wrong` | EFCore | the typical wrong translations above: `Contains` without the guard agrees for [1, 3] and differs for [] (no row); `ProductName.Contains(text)` differs (W_Bolt alone) |
 
 Every reference is `unverified` in `input.json`: the mapper was not run in MyBatis. Each reference writes out the SQL MyBatis builds for the item's arguments under the semantics of `<where>`, `<if>`, `<foreach>` and `<bind>` stated above: `IN (1, 3)` for [1, 3], no `WHERE` for [], and `LIKE N'%' + @text + N'%'` for the pattern.

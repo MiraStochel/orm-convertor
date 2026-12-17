@@ -227,6 +227,48 @@ public sealed class ClientTests : IDisposable
         Assert.Contains("did not finish within 3 s", run.Row(attempt)["note"]);
     }
 
+    [Fact]
+    public async Task The_working_directory_can_be_named_by_an_environment_variable()
+    {
+        var variable = "EXPERIMENTS_TEST_CLIENT_FOLDER_" + Guid.NewGuid().ToString("N");
+        var settings = Settings(null);
+        settings["extra"]!.AsObject().Remove("workingDirectory");
+        settings["extra"]!["workingDirectoryVariable"] = variable;
+        run.Producer("sub", settings);
+        var attempt = run.Cell("c0000000207", "sub", Prompt)[0];
+
+        // Not set: nothing runs.
+        var (exit, _, error) = await run.MakeAsync("sub");
+        Assert.Equal(2, exit);
+        Assert.Contains($"The environment variable {variable}", error);
+        Assert.False(File.Exists(log));
+
+        // Both names: refused.
+        settings["extra"]!["workingDirectory"] = working;
+        run.Producer("sub", settings);
+        (exit, _, error) = await run.MakeAsync("sub");
+        Assert.Equal(2, exit);
+        Assert.Contains("names one of \"workingDirectory\" and \"workingDirectoryVariable\"", error);
+
+        // Set: the client runs in that folder.
+        settings["extra"]!.AsObject().Remove("workingDirectory");
+        run.Producer("sub", settings);
+        Environment.SetEnvironmentVariable(variable, working);
+        try
+        {
+            (exit, _, _) = await run.MakeAsync("sub");
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(variable, null);
+        }
+
+        Assert.Equal(0, exit);
+        Assert.Equal("ok", run.Row(attempt)["status"]);
+        var seen = JsonNode.Parse(File.ReadAllText(log))!;
+        Assert.Equal(Path.GetFullPath(working), Path.GetFullPath(seen["workingDirectory"]!.GetValue<string>()), ignoreCase: true);
+    }
+
     [Theory]
     [InlineData("not-empty")]
     [InlineData("git-above")]

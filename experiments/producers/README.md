@@ -3,22 +3,96 @@
 One file per producer: `producers/<key>.json`. The file fixes the settings of the producer before the first attempt ([`METHODOLOGY.md`](../METHODOLOGY.md), 9). The ledger names a producer by its key, and the driver [`attempt`](../drivers/Attempt/README.md) reads the file.
 
 - The name of the file is the key with `.json`.
-- A key is never in the file. The file names the environment variable that holds it. The driver refuses a file with a field named `apiKey`, `token`, `password` or the like, or with a value that looks like a key.
+- An API key is never in the file. The file names the environment variable that holds it. The driver refuses a file with a field named `apiKey`, `token`, `password` or the like, or with a value that looks like a key.
 - A field that does not apply is left out.
 - A price list is part of the file: prices per million tokens, the date, and the address they were read from.
-- [`examples/`](examples/) holds one file per protocol with placeholder values. An example is no producer of a run.
+- [`examples/`](examples/) holds one file per protocol a driver serves, with placeholder values, and two of `openai` (`api` and `local`). An example is no producer of a run. A file of `manual` is in the form of `chatgpt-web.json`.
+- A key is `<vendor or model>-<channel>`: `claude-opus-5-5-api`, `chatgpt-web`. The tool's key carries its release: `orm-convertor-2-5-0-tool`.
+
+## The producers
+
+Every method tried before this method has a file: the channels of the runs [`PRELIMINARY.md`](../PRELIMINARY.md) lists, and the trials it names that have no record in git. So has each further model the method recommends ([`METHODOLOGY.md`](../METHODOLOGY.md), 12). A file is settings, not a result: what was tried before was tried under earlier protocols.
+
+| Key | Channel | Protocol | Model | Tried before |
+|---|---|---|---|---|
+| [`orm-convertor-2-5-0-tool`](orm-convertor-2-5-0-tool.json) | `tool` | `orm-convertor-http` | the tool, release `2.5.0` | the rehearsals of this folder ran the driver against instances of the working tree, never of a release |
+| [`claude-fable-5-2-api`](claude-fable-5-2-api.json) | `api` | `anthropic` | `claude-fable-5-2` | the channel `api` with Claude Fable 5.1 (2026-11-05), through the vendor's endpoint compatible with OpenAI. Fable 5.2 not tried |
+| [`claude-opus-5-5-api`](claude-opus-5-5-api.json) | `api` | `anthropic` | `claude-opus-5-5` | not over the API; through Claude Code, below |
+| [`claude-sonnet-5-5-api`](claude-sonnet-5-5-api.json) | `api` | `anthropic` | `claude-sonnet-5-5` | no |
+| [`claude-haiku-5-5-api`](claude-haiku-5-5-api.json) | `api` | `anthropic` | `claude-haiku-5-5` | no |
+| [`qwen3-5-9b-local`](qwen3-5-9b-local.json) | `local` | `openai` | Qwen3.5-9B, Q4_K_M, on llama.cpp | the pilot (2026-11-01), on the same server and weight file |
+| [`claude-fable-5-2-subscription`](claude-fable-5-2-subscription.json) | `subscription` | `client` | `claude-fable-5-2` in Claude Code | Claude Code with Claude Fable 5.1 (2026-11-03), the requests captured as here |
+| [`claude-opus-5-5-subscription`](claude-opus-5-5-subscription.json) | `subscription` | `client` | `claude-opus-5-5` in Claude Code | Claude Code with Claude Opus 5.5 (2026-11-06) |
+| [`codex-subscription`](codex-subscription.json) | `subscription` | `manual` | what OpenAI Codex names | tried by hand, with no record in git (`PRELIMINARY.md`). No driver of this folder ran it |
+| [`chatgpt-web`](chatgpt-web.json) | `web` | `manual` | what the ChatGPT frontend names | by hand in the free tier (2026-10-26), with no record in git (`PRELIMINARY.md`) |
+
+The model files of `api` take their values from the vendor's documentation of 2026-12-17: the model ids and their output maximum from [the overview of the models](https://platform.claude.com/docs/en/about-claude/models/overview), the training data cutoff from the overview of the models, the levels of `effort` from [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), the prices from [Pricing](https://platform.claude.com/docs/en/about-claude/pricing).
+
+| Setting | Value | Reason |
+|---|---|---|
+| `maxTokens` | 128000 | the maximum of each of the four models ("128K tokens"; for Sonnet 5.5 the page on effort names 128,000 as its maximum) |
+| `effort` | `high` for every model | every one of the four takes the five levels; `high` is the default of Fable 5.2 and Sonnet 5.5 and one level above the default `medium` of Opus 5.5 and Haiku 5.5, so the setting is written, not left to the default |
+| `extra.thinking` | `{ "type": "adaptive" }` | the mode each of the four runs when the field is omitted; written so that the request says it. Fable 5.2 and Opus 5.5 reject any other mode |
+| `trainingCutoff` | `2026-06` for every model | the training data cutoff the overview states for each of the four ("Jun 2026"), as a month |
+| `temperature` | left out | the API version `2026-10-21` rejects it on every model; the run records the default |
+| `prices` | Fable 5.2 8 / 40, Opus 5.5 4 / 20, Sonnet 5.5 2 / 10, Haiku 5.5 0.10 / 0.50 USD per million tokens in / out | Haiku 5.5 is priced by the length of the prompt: 0.50 / 2.50 for a prompt of more than 100 000 tokens, which the file holds as the tier `prices.above`. The longest prompt of a cell of 2026-12-17 has about 70 000 tokens by the estimate of four characters per token, but a request of the loop of `tools` carries the turns before it |
+
+### The local server
+
+`qwen3-5-9b-local` needs a server the site starts before the first attempt. Its settings go into `environment` of the run manifest (METHODOLOGY 5.3), with the hardware and the processor state.
+
+| Part | Value |
+|---|---|
+| weights | `Qwen3.5-9B-Q4_K_M.gguf` of `unsloth/Qwen3.5-9B-GGUF` (a quantization of `Qwen/Qwen3.5-9B`, Apache 2.0), 5 680 522 464 bytes, SHA-256 `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8`. The file is not in git |
+| server | `ghcr.io/ggml-org/llama.cpp:server` at `sha256:e67d88af487390098c76d7982b1761484339fa147b7e41d3c64ae1318759f78b` (build `b12030-a91eab67d`), on the CPU |
+| flags | set at the freeze. The pilot ran `-c 16384 -t 4 --load-mode none --temp 0 --seed 1` with reasoning turned off; a run leaves reasoning at the default of the model and names it (METHODOLOGY 9). `-c` decides which cells fit: at 16 384 tokens no prompt of `external` fits with room for an answer and for the reasoning. The context set at the freeze gives `maxPromptCharacters` of the file, and the cells beyond it get no row (METHODOLOGY 3.3, 5.3) |
+| address | `http://127.0.0.1:8080/v1`, the file's `url` |
+
+The variant `tools` over this server was not tried. Whether the server streams tool calls in the form the driver reads is checked in a rehearsal before a run gives it cells of `tools`.
+
+### To fill at the freeze
+
+A value that could not be read from an official source or measured is not in a file. These are set, read or measured at the freeze ([`METHODOLOGY.md`](../METHODOLOGY.md), 10), in the file or in the run manifest:
+
+| What | Where | Why it is open |
+|---|---|---|
+| `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest |
+| the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
+| `machine` (`watts`, `usdPerKwh`) | `qwen3-5-9b-local`, `orm-convertor-2-5-0-tool` | no figure for the measuring machine is documented. Without it the cost of the tool and of the local model stays empty |
+| the flags of the server, `-c` among them, and `maxPromptCharacters` | run manifest, `qwen3-5-9b-local` | above. No value follows from a documented context: the context is the server's, set by its flag |
+| `trainingCutoff` | `qwen3-5-9b-local` | its vendor states none; the summary says "not stated" |
+| `extra.stopCommand`, `startCommand` and their `NoSchema` pair | `orm-convertor-2-5-0-tool` | commands of the site; without them `--cold` is refused |
+| `maxTokens` | the files of `api` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |
+| the prices | the files of `api` | a price holds for its date. They are read again on the day of the attempts (METHODOLOGY 8) |
+| the retention of the organization | `claude-fable-5-2-*` | Fable 5.2 requires a retention of 30 days; an organization under zero data retention gets an error |
+| the environment variables | the site | `ANTHROPIC_API_KEY`, `EXPERIMENTS_CLIENT_FOLDER`, `EXPERIMENTS_CATALOG_CONNECTION` |
+| the model and its effort | ledger of `codex-subscription` and `chatgpt-web` | named by the client or the frontend at the time of the attempt |
+| the training cutoff | `environment.json` of the package of `codex-subscription` and `chatgpt-web` | that of the model the client or the frontend names, where its vendor states one; the import writes it into `trainingCutoffs` of `run.json` |
+
+## Adding a method
+
+A producer can be added before the freeze, and after it with `exp run add-producer` ([`drivers/README.md`](../drivers/README.md), 1; [`METHODOLOGY.md`](../METHODOLOGY.md), 10.1).
+
+| Case | What it takes |
+|---|---|
+| a new model, or new settings, of a protocol that exists | one file `producers/<key>.json` in the form of [`examples/`](examples/) or of a file above. `attempt make <run> --producer <key> --dry-run` checks it and sends nothing |
+| a method a person or another tool operates (a frontend, a client no driver serves) | one file with `"protocol": "manual"` and the operator's rules in `note`; the attempts go through a package ([`PACKAGE.md`](../PACKAGE.md)). Its rows are marked `unverified context` |
+| a new protocol a driver serves | a channel class in [`drivers/Attempt/Channels`](../drivers/Attempt/Channels) (`IChannel`: settings check, preparation, one attempt), its name in `MakeCommand`, its fields in this README and in `drivers/Attempt/README.md`, tests against a stub in `Attempt.Tests`, and an example file. A protocol that cannot carry the driver's tools serves no `tools`, and `ProducerFile.ToolsProtocols` of `exp` does not name it |
 
 ## Fields of every protocol
 
 | Field | Meaning |
 |---|---|
-| `key` | the key. Equal to the file name |
+| `key` | the key of the producer. Equal to the file name |
 | `kind` | `model` or `tool` |
 | `channel` | `api`, `local`, `subscription`, `web` or `tool`. Written into the ledger |
 | `protocol` | `openai`, `anthropic`, `client`, `orm-convertor-http`, or `manual` for attempts a person makes |
+| `note` | free text, read by no program. In a file of `manual` it holds the operator's rules, which a package shows |
 | `model` | exact identifier of the model. The ledger records the identifier the channel reports |
 | `version` | version or date of the model. For the tool: its released version |
-| `prices` | `date`, `source`, `usdPerMillionIn`, `usdPerMillionOut` |
+| `trainingCutoff` | the training cutoff of the model as its vendor states it: a month `2026-06` or a day `2026-06-30`. Left out where none is stated. `exp run init` copies it into `trainingCutoffs` of `run.json`, and the summary splits correctness by it (METHODOLOGY 3.4) |
+| `maxPromptCharacters` | the longest rendered prompt the producer takes, in characters. `exp run init` and `exp run add-producer` give it no row of a cell whose prompt is longer and list the cell in `excludedCells` of `run.json` (METHODOLOGY 3.3) |
+| `prices` | `date`, `source`, `usdPerMillionIn`, `usdPerMillionOut`, and optionally `above`: `{ "inputTokens", "usdPerMillionIn", "usdPerMillionOut" }`, the prices of a request whose input tokens are above `inputTokens`, applied to that request as a whole. An attempt of `tools` prices each of its requests on its own |
 | `machine` | `watts`, `usdPerKwh`: power draw of the site's machine and its price of electricity |
 | `extra` | settings of the protocol, below |
 
@@ -63,6 +137,7 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 | `extra.args` | arguments of every call |
 | `extra.versionArgs` | arguments that print the version. Default `["--version"]` |
 | `extra.workingDirectory` | an empty folder outside any repository, with no instruction file in it or above it |
+| `extra.workingDirectoryVariable` | instead: the environment variable that holds that folder, so that a file in git names no path of a machine. One of the two |
 | `extra.instructionFiles` | further file names the check of the working directory refuses |
 | `extra.environment` | variables to set |
 | `extra.unsetEnvironment` | names to remove, `*` as a wildcard |
@@ -95,7 +170,7 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 | `extra.readyTimeoutSeconds` | for `--cold`: the longest the instance may take after its start command to answer the ready address. Default 120 |
 | `extra.timeoutSeconds` | per request. Default 600 |
 
-**The build of the instances.** The tool reports in `toolVersion` its version number alone (`2.4.2`), not the commit it was built from, so the driver cannot tell a build of the release tag from a build of a later tree that carries the same number. A run measures a released version ([`METHODOLOGY.md`](../METHODOLOGY.md), 9 and 10), so before the first attempt the operator:
+**The build of the instances.** The tool reports in `toolVersion` its version number alone (`2.5.0`), not the commit it was built from, so the driver cannot tell a build of the release tag from a build of a later tree that carries the same number. A run measures a released version ([`METHODOLOGY.md`](../METHODOLOGY.md), 9 and 10), so before the first attempt the operator:
 
 1. checks out the tag the producer file names (`git worktree add <folder> <version>`) and publishes the application from that checkout (`dotnet publish <folder>/ORMConvertor/ORMConvertorAPI/ORMConvertorAPI.csproj -c Release -o <publish folder>`);
 2. starts both instances from that publish folder, the one of `url` with the catalog connection and the one of `urlNoSchema` without it;

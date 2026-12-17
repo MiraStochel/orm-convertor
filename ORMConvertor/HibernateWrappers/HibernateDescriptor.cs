@@ -137,8 +137,11 @@ public static class HibernateDescriptor
         // avg(x) is a Double, over a whole number avg(cast(x as float(53))), which does not cut
         // the quotient off as SQL does. cast(… as Integer) and Long cut it off again; a decimal
         // takes its precision and scale - BigDecimal alone is numeric(38,2), which rounds the
-        // average -, over a window and inside with as well.
-        AverageCasts: new JpaAverageCasts("Integer", "Long", "BigDecimal({0},{1})"),
+        // average -, over a window and inside with as well. A decimal literal converted into
+        // BigDecimal of its own precision and scale makes the arithmetic over it a BigDecimal,
+        // where HQL reads the bare literal as a Double (decision 260,
+        // hibernate/DecimalLiteralClaimsTest).
+        NumberCasts: new JpaNumberCasts("Integer", "Long", "BigDecimal({0},{1})"),
 
         // Measured against 7.4.5.Final by the experiment run of 2026-10-24 (decisions 179 and
         // 180) and pinned by hibernate/BinaryVersionClaimsTest and hibernate/FullJoinClaimsTest:

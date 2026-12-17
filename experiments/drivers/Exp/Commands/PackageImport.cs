@@ -90,6 +90,11 @@ internal static partial class PackageImport
             context.Out.WriteLine($"package {packageId}: not recorded in packages/. It was built elsewhere or its record is missing.");
         }
 
+        // The channel of a row is the channel of its producer: the settings the package carries, or the producer file.
+        var producerKey = manifestOfPackage?["producer"]?.ToString();
+        var channel = manifestOfPackage?["settings"]?["channel"]?.ToString() is { Length: > 0 } carried
+            ? carried
+            : producerKey is { Length: > 0 } ? ProducerFile.Channel(layout, producerKey) ?? string.Empty : string.Empty;
         var counts = new Dictionary<string, int>(StringComparer.Ordinal);
         void Count(string what) => counts[what] = counts.GetValueOrDefault(what) + 1;
         var problems = 0;
@@ -129,6 +134,13 @@ internal static partial class PackageImport
             if (mismatch is not null)
             {
                 context.Out.WriteLine($"{attempt}: {mismatch} differs from the hash of the run. The reply is refused and not imported.");
+                problems++;
+                continue;
+            }
+
+            if (channel.Length > 0 && row["channel"].Trim().Length > 0 && row["channel"].Trim() != channel)
+            {
+                context.Out.WriteLine($"{attempt}: the returned row names the channel {row["channel"].Trim()}, its producer's is {channel}. The reply is refused and not imported.");
                 problems++;
                 continue;
             }
@@ -174,7 +186,13 @@ internal static partial class PackageImport
             }
 
             target["site"] = site;
-            if (target["channel"] == "web")
+            if (channel.Length > 0)
+            {
+                target["channel"] = channel;
+            }
+
+            // Nothing captured what reached the model: a frontend, or a client a person ran by hand (protocol manual).
+            if (target["channel"] == "web" || manifestOfPackage?["settings"]?["protocol"]?.ToString() == "manual")
             {
                 Note(target, UnverifiedContext);
             }
@@ -232,7 +250,7 @@ internal static partial class PackageImport
         }
 
         ledger.Write(run.LedgerFile);
-        RecordSite(run, package, site, packageId, context.Date);
+        RecordSite(run, package, site, packageId, context.Date, manifestOfPackage?["producer"]?.ToString(), context.Out);
 
         context.Out.WriteLine($"{run.Name}, site {site}: " + (counts.Count == 0
             ? "nothing imported"
@@ -279,7 +297,7 @@ internal static partial class PackageImport
     }
 
     /// <summary>The filled form of the package becomes an entry of `sites` in the manifest of the run.</summary>
-    private static void RecordSite(RunFolder run, string package, string site, string packageId, string date)
+    private static void RecordSite(RunFolder run, string package, string site, string packageId, string date, string? producer, TextWriter output)
     {
         var manifest = run.ReadManifest();
         if (manifest["sites"] is not JsonArray sites)
@@ -304,6 +322,31 @@ internal static partial class PackageImport
         else
         {
             sites.Add(entry);
+        }
+
+        // The operator states the training cutoff of the model the frontend or the client named, where its vendor states one.
+        if (producer is { Length: > 0 } && entry["environment"]?["trainingCutoff"]?.ToString() is { Length: > 0 } cutoff)
+        {
+            if (!ProducerFile.IsCutoff(cutoff))
+            {
+                output.WriteLine($"environment.json: the training cutoff '{cutoff}' is no month (2026-06) or day (2026-06-30). Not recorded.");
+            }
+            else
+            {
+                if (manifest["trainingCutoffs"] is not JsonObject cutoffs)
+                {
+                    manifest["trainingCutoffs"] = cutoffs = [];
+                }
+
+                if (cutoffs[producer]?.ToString() is { Length: > 0 } recorded && recorded != cutoff)
+                {
+                    output.WriteLine($"environment.json: the training cutoff {cutoff} differs from the {recorded} run.json records for {producer}. The recorded one is kept.");
+                }
+                else
+                {
+                    cutoffs[producer] = cutoff;
+                }
+            }
         }
 
         run.WriteManifest(manifest);

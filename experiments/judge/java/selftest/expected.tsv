@@ -19,3 +19,5 @@ mybatis-envelope	shop/lines-Dapper	MyBatis	received	1	not compiled	0	FindFilteri
 mybatis-envelope	shop/lines-Dapper	MyBatis	normalized	3	ran	3	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
 unreadable	shop/lines-Dapper	Hibernate	received	0	unreadable	0	FindFiltering=failed;FindLinesOfProducts=failed;FindCheapProducts=failed
 eclipselink-native-hint	shop/lines-Dapper	EclipseLink	normalized	3	ran	3	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
+mybatis-bare-methods	shop/lines-Dapper	MyBatis	received	1	not compiled	0	FindFiltering=failed;FindLinesOfProducts=failed;FindCheapProducts=failed
+mybatis-bare-methods	shop/lines-Dapper	MyBatis	normalized	3	ran	6	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees

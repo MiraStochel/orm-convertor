@@ -238,6 +238,11 @@ public static class CatalogCompletion
             }
         }
 
+        // The unique constraint an entity's identifier was taken from where its table has no
+        // primary key (decision 261): its uniqueness is the identifier's, so it is not
+        // supplied a second time as a constraint below.
+        var keyConstraints = new Dictionary<EntityMap, UniqueConstraintImage>();
+
         // First the facts of each entity itself - table, schema, columns, primary key -
         // so that every key stands before the foreign keys that reference it.
         foreach (var em in entities)
@@ -259,7 +264,10 @@ public static class CatalogCompletion
                 continue;
             }
 
-            CompleteEntity(builder, em, lookup.Image, demand);
+            if (CompleteEntity(builder, em, lookup.Image, demand) is { } keyConstraint)
+            {
+                keyConstraints[em] = keyConstraint;
+            }
         }
 
         if (demand.Contains(MappingFactCategory.ForeignKeyColumns))
@@ -284,7 +292,7 @@ public static class CatalogCompletion
         {
             foreach (var (em, image) in imageByEntity.Where(e => e.Value.UniqueConstraints.Count > 0))
             {
-                CompleteUniqueConstraints(builder, em, image);
+                CompleteUniqueConstraints(builder, em, image, keyConstraints.GetValueOrDefault(em));
             }
         }
     }
@@ -520,7 +528,11 @@ public static class CatalogCompletion
         }
     }
 
-    private static void CompleteEntity(AbstractEntityBuilder builder, EntityMap em, TableImage image, HashSet<MappingFactCategory> demand)
+    /// <summary>
+    /// The facts of one entity itself. Returns the unique constraint its identifier was taken
+    /// from (decision 261), or null.
+    /// </summary>
+    private static UniqueConstraintImage? CompleteEntity(AbstractEntityBuilder builder, EntityMap em, TableImage image, HashSet<MappingFactCategory> demand)
     {
         if (demand.Contains(MappingFactCategory.TableName) && em.Table is null)
         {
@@ -568,6 +580,120 @@ public static class CatalogCompletion
         {
             CompletePrimaryKey(builder, em, image);
         }
+
+        // A table without a primary key, for a target that refuses an entity without an
+        // identifier, an entity whose source neither states a key nor denies one (decision 063).
+        else if (demand.Contains(MappingFactCategory.PrimaryKey)
+            && builder.Descriptor.SupportOf(MappingFactCategory.PrimaryKey) == FactSupport.Required
+            && em.PrimaryKey is null
+            && !em.HasNoKey)
+        {
+            return CompleteKeyFromUniqueConstraint(builder, em, image);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// The identifier of an entity whose table has no primary key, taken from a unique
+    /// constraint of the table whose every column admits no NULL and is mapped by a scalar
+    /// property (decision 261). Such a constraint tells the rows apart as a primary key would,
+    /// and NHibernate, Hibernate and EclipseLink hand over every row of the table as its own
+    /// entity over it; a column that admits NULL would hand the row whose identifier is NULL
+    /// over as no entity (NHibernate, Hibernate) or fail the query (EclipseLink), so such a
+    /// constraint is not taken. Where several qualify, the one with the fewest columns, then
+    /// the first by name, so that the same schema always gives the same identifier (S2).
+    /// Returns the constraint taken, or null.
+    /// </summary>
+    private static UniqueConstraintImage? CompleteKeyFromUniqueConstraint(AbstractEntityBuilder builder, EntityMap em, TableImage image)
+    {
+        if (image.UniqueConstraints.Count == 0)
+        {
+            return null;
+        }
+
+        var candidates = new List<(UniqueConstraintImage Constraint, List<PropertyMap> Parts)>();
+        var rejected = new List<string>();
+
+        foreach (var constraint in image.UniqueConstraints)
+        {
+            var parts = new List<PropertyMap>();
+            string? why = null;
+
+            foreach (var columnName in constraint.Columns)
+            {
+                if (image.FindColumn(columnName) is not { IsNullable: false })
+                {
+                    why = $"its column '{columnName}' admits NULL";
+                    break;
+                }
+
+                if (FindPropertyMapForColumn(em, columnName, includeNavigations: false) is not { } pm || IsNavigation(builder, em, pm))
+                {
+                    why = $"no scalar property of the entity maps its column '{columnName}'";
+                    break;
+                }
+
+                parts.Add(pm);
+            }
+
+            if (why is null)
+            {
+                candidates.Add((constraint, parts));
+            }
+            else
+            {
+                rejected.Add($"'{constraint.Name}' ({string.Join(", ", constraint.Columns)}): {why}");
+            }
+        }
+
+        if (candidates.Count == 0)
+        {
+            builder.Report(new ConversionRecord
+            {
+                Kind = ConversionRecordKind.Incompleteness,
+                Framework = builder.Descriptor.Framework,
+                Entity = em.Entity.Name,
+                Category = MappingFactCategory.PrimaryKey,
+                Reason = $"The table '{image.QualifiedName}' has no primary key, and none of its unique constraints can stand for one "
+                    + $"({string.Join("; ", rejected)}); an identifier over a column that admits NULL hands the row whose identifier is NULL "
+                    + "over as no entity or fails the query, so no identifier was supplied (decision 261).",
+            });
+            return null;
+        }
+
+        var (chosen, keyParts) = candidates
+            .OrderBy(c => c.Constraint.Columns.Count)
+            .ThenBy(c => c.Constraint.Name, StringComparer.Ordinal)
+            .First();
+
+        var key = new List<(string PropertyName, int Order, PrimaryKeyStrategy Strategy)>();
+
+        foreach (var (pm, index) in keyParts.Select((pm, i) => (pm, i)))
+        {
+            var columnName = chosen.Columns[index];
+            var column = image.FindColumn(columnName);
+            key.Add((pm.Property.Name, index + 1, StrategyFor(column)));
+
+            if (column is { IsIdentity: false, HasDefault: true })
+            {
+                ReportDefaultBackedKeyColumn(builder, em, pm.Property.Name, columnName, image);
+            }
+        }
+
+        builder.EntityMap = em;
+        builder.AddPrimaryKey(key);
+
+        var choice = candidates.Count > 1
+            ? $" Of the unique constraints that qualify ({string.Join(", ", candidates.Select(c => $"'{c.Constraint.Name}'"))}), the one with the fewest columns, then the first by name, was taken."
+            : string.Empty;
+
+        ReportSupplied(builder, em, null, MappingFactCategory.PrimaryKey,
+            $"Primary key ({string.Join(", ", chosen.Columns)}) supplied by the database catalog from the unique constraint '{chosen.Name}' of "
+            + $"'{image.QualifiedName}': the table has no primary key, the constraint's columns admit no NULL, and the target requires an "
+            + $"identifier (decision 261).{choice}");
+
+        return chosen;
     }
 
     /// <summary>
@@ -582,11 +708,14 @@ public static class CatalogCompletion
     /// carries is not supplied a second time; where the two name it differently, the source
     /// wins and the catalog's name is reported (rule E9, decision 015). The comparison is
     /// made here rather than left to the builder, because only here is it a disagreement
-    /// with the catalog rather than between two input sources.
+    /// with the catalog rather than between two input sources. The constraint an identifier
+    /// was taken from (decision 261) is not supplied as a constraint.
     /// </summary>
-    private static void CompleteUniqueConstraints(AbstractEntityBuilder builder, EntityMap em, TableImage image)
+    private static void CompleteUniqueConstraints(AbstractEntityBuilder builder, EntityMap em, TableImage image, UniqueConstraintImage? keyConstraint)
     {
-        foreach (var constraint in image.UniqueConstraints)
+        // The constraint the identifier was taken from is the identifier's uniqueness, which
+        // the target states by the identifier itself (decision 261).
+        foreach (var constraint in image.UniqueConstraints.Where(c => !ReferenceEquals(c, keyConstraint)))
         {
             var propertyNames = new List<string>();
             var references = new List<(Relation Relation, IReadOnlyList<string> Columns)>();

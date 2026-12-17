@@ -12,8 +12,9 @@ import java.util.regex.Pattern;
 
 /**
  * The closed list of repairs of the file envelope that --normalize applies: the extension of a
- * role, one file per public top-level type, a wrapper type around a bare method, the namespace
- * of a MyBatis mapper document, an import of the target's standard list. No repair reads or
+ * role, one file per public top-level type, a wrapper type around a bare method (for MyBatis the
+ * interface a mapper document of the reply names for its statements), the namespace of a MyBatis
+ * mapper document, an import of the target's standard list. No repair reads or
  * writes a mapping annotation, a type or a query text.
  */
 final class Normalize {
@@ -43,6 +44,7 @@ final class Normalize {
     private static final Pattern STATEMENT = Pattern.compile("<\\s*(select|insert|update|delete)\\b");
     private static final Pattern MAPPER = Pattern.compile("<mapper\\b[^>]*>");
     private static final Pattern NAMESPACE = Pattern.compile("\\bnamespace\\s*=\\s*([\"'])([^\"']*)\\1");
+    private static final Pattern STATEMENT_ID = Pattern.compile("<\\s*(?:select|insert|update|delete)\\b[^>]*?\\bid\\s*=\\s*([\"'])([^\"']*)\\1");
 
     private Normalize() {
     }
@@ -191,17 +193,32 @@ final class Normalize {
     /**
      * A Java file that holds no type, only its package, its imports and methods, gets a public
      * class named after the file around the methods - for MyBatis a public interface, where no
-     * method has a body.
+     * method has a body. For MyBatis, where every method of the file is the `id` of a statement
+     * of mapper documents of the reply that name one namespace, the interface is the one that
+     * namespace names, in its package, and the file takes its name: the reply has said which
+     * interface its statements belong to.
      */
     private static List<ArtifactFile> wrap(List<ArtifactFile> files, String target, List<Object> repairs, List<Object> notes) {
+        Map<String, Set<String>> namespacesOfId = target.equals("MyBatis") ? statementNamespaces(files) : Map.of();
+        Set<String> taken = namesOf(files);
+        Set<String> declared = new HashSet<>();
+        for (ArtifactFile file : files) {
+            if (file.kind() == ArtifactFile.Kind.SOURCE) {
+                JavaSource scanned = JavaSource.scan(file.content());
+                for (JavaSource.Type type : scanned.types()) {
+                    declared.add(scanned.packageName().isEmpty() ? type.name() : scanned.packageName() + "." + type.name());
+                }
+            }
+        }
+
         // The package of the files that declare types, where they state exactly one: a bare method
         // without a package statement belongs beside the classes it names.
         java.util.Set<String> packages = new java.util.TreeSet<>();
         for (ArtifactFile file : files) {
             if (file.kind() == ArtifactFile.Kind.SOURCE) {
-                JavaSource declared = JavaSource.scan(file.content());
-                if (!declared.types().isEmpty()) {
-                    packages.add(declared.packageName());
+                JavaSource scannedTypes = JavaSource.scan(file.content());
+                if (!scannedTypes.types().isEmpty()) {
+                    packages.add(scannedTypes.packageName());
                 }
             }
         }
@@ -230,6 +247,41 @@ final class Normalize {
 
             String kind = target.equals("MyBatis") && !body.contains("{") ? "interface" : "class";
             String header = file.content().substring(0, source.headerEnd());
+
+            // MyBatis: the interface the namespace of the statements of these methods names.
+            String named = kind.equals("interface") ? namedInterface(methodNames(body), namespacesOfId) : null;
+            String folder = file.name().substring(0, file.name().lastIndexOf('/') + 1);
+            if (named != null) {
+                int dot = named.lastIndexOf('.');
+                String namedPackage = dot < 0 ? "" : named.substring(0, dot);
+                String simple = named.substring(dot + 1);
+                String renamed = folder + simple + ".java";
+                boolean fits = isIdentifier(simple)
+                        && (source.packageName().isEmpty() || source.packageName().equals(namedPackage))
+                        && !declared.contains(named)
+                        && (renamed.equalsIgnoreCase(file.name()) || !taken.contains(renamed.toLowerCase(Locale.ROOT)));
+                if (fits) {
+                    if (source.packageName().isEmpty() && !namedPackage.isEmpty()) {
+                        header = "package " + namedPackage + ";" + (header.isBlank() ? "" : "\n\n" + header.strip());
+                    }
+                    String content = header + (header.isEmpty() ? "" : "\n\n")
+                            + "public interface " + simple + " {\n"
+                            + file.content().substring(source.headerEnd()).strip() + "\n"
+                            + "}\n";
+                    taken.remove(file.name().toLowerCase(Locale.ROOT));
+                    taken.add(renamed.toLowerCase(Locale.ROOT));
+                    declared.add(named);
+                    repairs.add(file.name() + ": the bare method is wrapped in the public interface " + simple
+                            + (namedPackage.isEmpty() ? "" : " of the package " + namedPackage)
+                            + ", which the mapper document of its statement names as its namespace"
+                            + (renamed.equals(file.name()) ? "." : "; the file is named " + renamed + "."));
+                    result.add(file.with(renamed, content, target));
+                    continue;
+                }
+                notes.add(file.name() + " is not wrapped in the interface " + named + " its mapper document names: "
+                        + "the name is no identifier, the file states another package, or the reply holds that type or a file of its name");
+            }
+
             boolean placed = source.packageName().isEmpty() && typesPackage != null;
             if (placed) {
                 header = "package " + typesPackage + ";" + (header.isBlank() ? "" : "\n\n" + header.strip());
@@ -243,6 +295,78 @@ final class Normalize {
             result.add(file.with(file.name(), content, target));
         }
         return result;
+    }
+
+    /** The ids of the statements of the mapper documents of the reply, each with the namespaces of the documents that hold it. */
+    private static Map<String, Set<String>> statementNamespaces(List<ArtifactFile> files) {
+        Map<String, Set<String>> result = new java.util.HashMap<>();
+        for (ArtifactFile file : files) {
+            if (file.kind() != ArtifactFile.Kind.MAPPING) {
+                continue;
+            }
+            String plain = XML_COMMENT.matcher(file.content()).replaceAll(match -> " ".repeat(match.group().length()));
+            Matcher element = MAPPER.matcher(plain);
+            if (!element.find()) {
+                continue;
+            }
+            Matcher attribute = NAMESPACE.matcher(plain);
+            attribute.region(element.start(), element.end());
+            if (!attribute.find() || attribute.group(2).isBlank()) {
+                continue;
+            }
+            String namespace = attribute.group(2).strip();
+            Matcher statement = STATEMENT_ID.matcher(plain);
+            while (statement.find()) {
+                result.computeIfAbsent(statement.group(2).strip(), id -> new java.util.TreeSet<>()).add(namespace);
+            }
+        }
+        return result;
+    }
+
+    /** The names of the methods a bare body declares: an identifier before a parenthesis at depth 0 that no `@` precedes. */
+    private static List<String> methodNames(String maskedBody) {
+        List<String> names = new ArrayList<>();
+        int depth = 0;
+        for (int index = 0; index < maskedBody.length(); index++) {
+            char c = maskedBody.charAt(index);
+            if (c == '(') {
+                if (depth == 0) {
+                    int end = index;
+                    while (end > 0 && Character.isWhitespace(maskedBody.charAt(end - 1))) {
+                        end--;
+                    }
+                    int start = end;
+                    while (start > 0 && Character.isJavaIdentifierPart(maskedBody.charAt(start - 1))) {
+                        start--;
+                    }
+                    if (start < end && (start == 0 || maskedBody.charAt(start - 1) != '@')) {
+                        names.add(maskedBody.substring(start, end));
+                    }
+                }
+                depth++;
+            } else if (c == ')') {
+                depth = Math.max(0, depth - 1);
+            } else if (c == '{' || c == '}') {
+                depth = 0;
+            }
+        }
+        return names;
+    }
+
+    /** The one namespace the statements of every method name, or null where a method has none or they name several. */
+    private static String namedInterface(List<String> methods, Map<String, Set<String>> namespacesOfId) {
+        if (methods.isEmpty()) {
+            return null;
+        }
+        Set<String> namespaces = new java.util.TreeSet<>();
+        for (String method : methods) {
+            Set<String> of = namespacesOfId.get(method);
+            if (of == null) {
+                return null;
+            }
+            namespaces.addAll(of);
+        }
+        return namespaces.size() == 1 ? namespaces.iterator().next() : null;
     }
 
     private static boolean isIdentifier(String name) {

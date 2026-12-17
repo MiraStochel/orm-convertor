@@ -258,6 +258,26 @@ public sealed class ToolLoopTests : IDisposable
         "[DONE]",
     ];
 
+    /// <summary>A tier of the price list applies to the input of one request: the second request of the loop is above it, the first and the sum are not what decides.</summary>
+    [Fact]
+    public async Task A_higher_price_tier_is_applied_per_request_of_the_loop()
+    {
+        await using var server = await StubServer.StartAsync(async (received, response) =>
+            await StubServer.EventsAsync(response, received.Json["messages"]!.AsArray().Count == 1
+                ? OpenAiCall("Let me check.", "call_a", Answer, 1000, 100)
+                : OpenAiFinal(Answer, 2000, 300)));
+        var settings = OpenAiSettings(server.Url);
+        settings["prices"]!["above"] = new JsonObject { ["inputTokens"] = 1500, ["usdPerMillionIn"] = 20, ["usdPerMillionOut"] = 100 };
+        run.Producer("tiered", settings);
+        var attempt = run.Cell("c0000000509", "tiered", "Translate this.\n", variant: "tools")[0];
+
+        var (exit, output, error) = await run.MakeAsync(new StubJudge().StartAsync, "tiered");
+
+        // 1000 × 2 + 100 × 10 below the tier, 2000 × 20 + 300 × 100 above it: 0.003 + 0.07 USD. The sums would give 0.1.
+        Assert.True(exit == 0, output + error);
+        Assert.Equal(("3000", "400", "0.073"), (run.Row(attempt)["tokensIn"], run.Row(attempt)["tokensOut"], run.Row(attempt)["costUsd"]));
+    }
+
     [Fact]
     public async Task OpenAi_one_call_of_check_then_the_final_answer()
     {

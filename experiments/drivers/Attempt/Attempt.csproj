@@ -9,6 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Version>1.0.0</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,7 +23,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="attempt.tests" />
-    <!-- What exp and attempt share: the feedback of a verdict and the start of a judge. -->
+    <!-- What exp and attempt share: the feedback of a verdict, the start of a judge and the corpus of the documentation. -->
     <Compile Include="../Shared/**/*.cs" LinkBase="Shared" />
   </ItemGroup>
 

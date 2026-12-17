@@ -54,6 +54,8 @@ package Shop;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
@@ -62,7 +64,11 @@ import java.math.BigDecimal;
 @Table(name = "ShopCoupons", schema = "{{schema}}")
 public class ShopCoupon {
     @Id
-    @Column(name = "Code", length = 10)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Id")
+    private Long Id;
+
+    @Column(name = "Code", length = 10, nullable = false, unique = true)
     private String Code;
 
     @Column(name = "Discount", nullable = false, precision = 5, scale = 2)
@@ -78,14 +84,6 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 
 public class ShopQueries {
-    public static Query findPriceHistory(EntityManager em) {
-        return em.createQuery("select h from ShopPriceHistory h");
-    }
-
-    public static Query findPricesOf(EntityManager em, int productId) {
-        return em.createQuery("select h from ShopPriceHistory h where h.ProductId = :productId").setParameter("productId", productId);
-    }
-
     public static Query findCoupon(EntityManager em, String code) {
         return em.createQuery("select c from ShopCoupon c where c.Code = :code").setParameter("code", code);
     }

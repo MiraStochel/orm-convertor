@@ -2,3 +2,6 @@ reply	target	item	status
 right	EFCore	FindProductsByIds_1	agrees
 right	EFCore	FindProductsByIds_2	agrees
 right	EFCore	FindProductsMatching	agrees
+wrong	EFCore	FindProductsByIds_1	agrees
+wrong	EFCore	FindProductsByIds_2	differs
+wrong	EFCore	FindProductsMatching	differs

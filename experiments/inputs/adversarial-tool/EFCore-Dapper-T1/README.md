@@ -11,11 +11,12 @@ Both queries return rows of the entity class. One query is called twice with dif
 
 ## Evidence
 
-`check/` holds two replies, and `check/expected.tsv` records:
+`check/` holds three replies, and `check/expected.tsv` records:
 
 | Reply | Target | Status |
 |---|---|---|
 | `right` | Dapper | agrees on all three items |
+| `wrong` | Dapper | the typical wrong translations above: the correlated `MAX` returns product 2 twice and differs; without the guard and with `TRIM(@text)` both calls of `FindProductsMatching` differ |
 | `source` | EFCore | the input's own code, judged with EF Core as the target, agrees on all three items |
 
 Every reference is `source-run`: the LINQ queries, run in EF Core 10.0.10 over the fixture, return the reference rows. The references state EF Core's result: the `ROW_NUMBER` form for the row per group, `WHERE 1 = 0` for the call the guard returns early from, and `LIKE N'%zit%'` for the trimmed argument.

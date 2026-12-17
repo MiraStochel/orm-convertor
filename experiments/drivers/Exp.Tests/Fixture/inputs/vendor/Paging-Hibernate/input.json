@@ -3,7 +3,7 @@
   "population": "external",
   "source": "Hibernate",
   "stratum": { "kind": "project excerpt", "category": "Paging" },
-  "origin": { "from": "an example project, written for the tests of the pipeline" },
+  "origin": { "from": "an example project, written for the tests of the pipeline", "firstPublic": "2026-01-15" },
   "files": [ { "file": "Product.java", "lang": "java" }, { "file": "FirstProducts.jpql", "lang": "jpql" } ],
   "items": [
     {

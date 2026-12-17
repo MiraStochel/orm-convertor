@@ -11,8 +11,8 @@ internal static class RunInit
 {
     public static readonly Command Command = new(
         "run init",
-        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> [--inputs <root>] [--templates <variant=template,…>] [--outcome-basis normalized|received] [--skip-producer-check]",
-        ["cells", "producers", "attempts", "protocol", "inputs", "templates", "outcome-basis"],
+        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> [--attempts-of <key=n,…>] [--inputs <root>] [--templates <variant=template,…>] [--outcome-basis normalized|received] [--skip-producer-check]",
+        ["cells", "producers", "attempts", "attempts-of", "protocol", "inputs", "templates", "outcome-basis"],
         ["skip-producer-check"],
         Run);
 
@@ -58,6 +58,9 @@ internal static class RunInit
             throw new ExpException("The number of attempts is at least 1.");
         }
 
+        // A producer may make another number of attempts than the run, the same for every cell (METHODOLOGY 3.3).
+        var attemptsOf = AttemptsOf(arguments.List("attempts-of"), producers);
+
         var templates = cells.Select(cell => cell.Variant).Distinct(StringComparer.Ordinal).ToDictionary(variant => variant, variant => variant + "-1", StringComparer.Ordinal);
         foreach (var pair in arguments.List("templates"))
         {
@@ -93,8 +96,14 @@ internal static class RunInit
             ["treeClean"] = clean,
             ["templates"] = new JsonObject(templates.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)pair.Value))),
             ["attemptsPerCell"] = attempts,
-            ["outcomeBasis"] = basis,
         };
+
+        if (attemptsOf.Count > 0)
+        {
+            manifest["attemptsOf"] = new JsonObject(attemptsOf.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)pair.Value)));
+        }
+
+        manifest["outcomeBasis"] = basis;
 
         var recorded = Text.RelativeTo(layout.Root, inputsRoot);
         if (!Path.IsPathRooted(recorded))
@@ -138,6 +147,7 @@ internal static class RunInit
         }
 
         manifest["producers"] = new JsonArray([.. producers.Select(producer => (JsonNode)producer)]);
+        manifest["assistance"] = new JsonArray(Assistance);
         manifest["sites"] = new JsonArray();
         manifest["environment"] = new JsonArray();
         manifest["deviations"] = basis == Items.BasisReceived
@@ -145,23 +155,8 @@ internal static class RunInit
             : new JsonArray();
 
         var ledger = new Tsv(Ledger.Columns);
-        foreach (var cell in cells)
-        {
-            var hash = Text.Sha256(prompts[cell.Id]);
-            foreach (var producer in producers)
-            {
-                for (var n = 1; n <= attempts; n++)
-                {
-                    var row = ledger.Add();
-                    row["attempt"] = Ledger.AttemptId(cell.Id, producer, n);
-                    row["cell"] = cell.Id;
-                    row["prompt"] = cell.Id + ".md";
-                    row["promptSha256"] = hash;
-                    row["n"] = n.ToString();
-                    row["producer"] = producer;
-                }
-            }
-        }
+        var plans = producers.Select(producer => RowPlan.Of(layout, producer, attemptsOf.GetValueOrDefault(producer, attempts))).ToList();
+        Record(manifest, layout, plans, AddRows(ledger, cells, plans, cell => prompts[cell.Id]), context.Out);
 
         Directory.CreateDirectory(run.Folder);
         Cell.Table(cells).Write(run.CellsFile);
@@ -183,8 +178,136 @@ internal static class RunInit
         static JsonNode? Whole(string text) => long.TryParse(text, out var number) ? number : text;
     }
 
+    /// <summary>
+    /// What the manifest of every run says of the help of a model in the tool and the judges
+    /// (METHODOLOGY 10): Anthropic is a measured vendor. A run that knows more adds it by hand.
+    /// </summary>
+    internal const string Assistance = "The tool, the judges and the drivers of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure.";
+
+    /// <summary>
+    /// The rows one producer gets: its number of attempts per cell, whether its protocol serves the
+    /// variant `tools`, the longest prompt it takes (`maxPromptCharacters`), and the training cutoff of its model.
+    /// </summary>
+    internal sealed record RowPlan(string Producer, int Attempts, bool ServesTools, long? MaxPromptCharacters = null, string? TrainingCutoff = null)
+    {
+        public static RowPlan Of(Layout layout, string producer, int attempts) =>
+            new(producer, attempts, ProducerFile.ServesTools(layout, producer), ProducerFile.MaxPromptCharacters(layout, producer), ProducerFile.TrainingCutoff(layout, producer));
+    }
+
+    /// <summary>What a producer did not get: the cells of `tools` its protocol does not serve, and the cells whose prompt is longer than it takes.</summary>
+    internal sealed record RowsAdded(Dictionary<string, int> SkippedTools, Dictionary<string, List<string>> Excluded);
+
+    /// <summary>
+    /// Adds one row per cell, producer and attempt number, cell by cell. A cell of `repair` gets no
+    /// row: `exp repair` adds them. A producer whose protocol does not serve `tools` gets no row of a
+    /// cell of `tools`, and a producer with `maxPromptCharacters` no row of a cell whose rendered prompt
+    /// is longer (METHODOLOGY 3.3).
+    /// </summary>
+    internal static RowsAdded AddRows(Tsv ledger, IEnumerable<Cell> cells, IReadOnlyList<RowPlan> plans, Func<Cell, string> promptOf)
+    {
+        var skipped = plans.ToDictionary(plan => plan.Producer, _ => 0, StringComparer.Ordinal);
+        var excluded = plans.ToDictionary(plan => plan.Producer, _ => new List<string>(), StringComparer.Ordinal);
+        foreach (var cell in cells.Where(cell => cell.Variant != Renderer.Repair))
+        {
+            var prompt = promptOf(cell);
+            var hash = Text.Sha256(prompt);
+            foreach (var plan in plans)
+            {
+                if (cell.Variant == Renderer.Tools && !plan.ServesTools)
+                {
+                    skipped[plan.Producer]++;
+                    continue;
+                }
+
+                if (plan.MaxPromptCharacters is { } most && Text.Normalize(prompt).Length > most)
+                {
+                    excluded[plan.Producer].Add(cell.Id);
+                    continue;
+                }
+
+                for (var n = 1; n <= plan.Attempts; n++)
+                {
+                    var row = ledger.Add();
+                    row["attempt"] = Ledger.AttemptId(cell.Id, plan.Producer, n);
+                    row["cell"] = cell.Id;
+                    row["prompt"] = cell.Id + ".md";
+                    row["promptSha256"] = hash;
+                    row["n"] = n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    row["producer"] = plan.Producer;
+                }
+            }
+        }
+
+        return new RowsAdded(skipped, excluded);
+    }
+
+    /// <summary>
+    /// Writes into the manifest what the plans of the producers say beyond their rows, and prints a
+    /// line for every cell kind a producer got no rows of: `excludedCells` (per producer its bound and
+    /// the cells beyond it) and `trainingCutoffs` (per producer the cutoff of its file, or null).
+    /// </summary>
+    internal static void Record(JsonObject manifest, Layout layout, IReadOnlyList<RowPlan> plans, RowsAdded added, TextWriter output)
+    {
+        foreach (var plan in plans)
+        {
+            if (added.SkippedTools[plan.Producer] > 0)
+            {
+                output.WriteLine(ToolsLine(plan.Producer, ProducerFile.Protocol(layout, plan.Producer), added.SkippedTools[plan.Producer]));
+            }
+
+            if (added.Excluded[plan.Producer].Count > 0)
+            {
+                if (manifest["excludedCells"] is not JsonObject excluded)
+                {
+                    manifest["excludedCells"] = excluded = [];
+                }
+
+                excluded[plan.Producer] = new JsonObject
+                {
+                    ["maxPromptCharacters"] = plan.MaxPromptCharacters,
+                    ["cells"] = new JsonArray([.. added.Excluded[plan.Producer].Select(cell => (JsonNode)cell)]),
+                };
+                output.WriteLine($"{plan.Producer}: no rows for {added.Excluded[plan.Producer].Count} cells whose prompt is longer than its maxPromptCharacters {plan.MaxPromptCharacters}. They are listed in run.json under excludedCells, and the producers are compared also over the cells all of them have.");
+            }
+
+            if (manifest["trainingCutoffs"] is not JsonObject cutoffs)
+            {
+                manifest["trainingCutoffs"] = cutoffs = [];
+            }
+
+            cutoffs[plan.Producer] = plan.TrainingCutoff;
+        }
+    }
+
+    /// <summary>The line that says a producer got no rows of `tools`.</summary>
+    internal static string ToolsLine(string producer, string? protocol, int cells) =>
+        $"{producer}: no rows of the variant {Renderer.Tools} for {cells} cells. Its protocol {protocol} does not serve the variant: the driver's tools cannot be given to a client or to a person. The variant compares the producers that have its cells.";
+
+    /// <summary>The pairs of `--attempts-of`: a producer of the run and its number of attempts per cell.</summary>
+    internal static Dictionary<string, int> AttemptsOf(string[] pairs, IReadOnlyCollection<string> producers)
+    {
+        var result = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var pair in pairs)
+        {
+            var parts = pair.Split('=', 2);
+            if (parts.Length != 2 || !int.TryParse(parts[1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var count) || count < 1)
+            {
+                throw new ExpException($"--attempts-of takes pairs producer=n with n at least 1, not '{pair}'.");
+            }
+
+            if (!producers.Contains(parts[0], StringComparer.Ordinal))
+            {
+                throw new ExpException($"--attempts-of names {parts[0]}, which is no producer of the call.");
+            }
+
+            result[parts[0]] = count;
+        }
+
+        return result;
+    }
+
     /// <summary>The commit of the working copy and whether its tree is clean. Null where git or a repository is missing.</summary>
-    private static (string? Commit, bool? Clean) Git(string folder)
+    internal static (string? Commit, bool? Clean) Git(string folder)
     {
         var commit = Read("rev-parse", "HEAD");
         if (commit is null || commit.Length == 0)

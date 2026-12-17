@@ -35,6 +35,9 @@ internal sealed class Input
 
     public string Category { get; set; } = string.Empty;
 
+    /// <summary>`origin.firstPublic`: the date the input was first public, or empty.</summary>
+    public string FirstPublic { get; set; } = string.Empty;
+
     public string SchemaFile { get; set; } = string.Empty;
 
     public string FixtureFile { get; set; } = string.Empty;
@@ -191,11 +194,13 @@ internal static partial class Inputs
         if (root_.TryGetProperty("origin", out var origin) && origin.ValueKind == JsonValueKind.Object)
         {
             String(origin, "from", "origin.");
-            if (String(origin, "firstPublic", "origin.", required: false) is { } firstPublic
+            if (String(origin, "firstPublic", "origin.") is { } firstPublic
                 && !(Date().IsMatch(firstPublic) && DateOnly.TryParseExact(firstPublic, "yyyy-MM-dd", out _)))
             {
                 Problem($"`origin.firstPublic` is '{firstPublic}', not a date of the form 2026-07-06.");
             }
+
+            input.FirstPublic = String(origin, "firstPublic", "origin.", required: false) ?? string.Empty;
         }
         else
         {

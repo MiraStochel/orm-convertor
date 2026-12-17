@@ -207,8 +207,11 @@ public static class EclipseLinkDescriptor
         // AVG(x) is SQL's AVG handed over as a Double. The type name of cast(… as T) reaches
         // SQL Server as written, so the names SQL Server knows convert it back - INTEGER and
         // BIGINT into Integer and Long, DECIMAL(38,6) into a BigDecimal of six places -, in the
-        // select list, a subquery and having alike; LONG and DOUBLE it refuses.
-        AverageCasts: new JpaAverageCasts("INTEGER", "BIGINT", "DECIMAL({0},{1})"),
+        // select list, a subquery and having alike; LONG and DOUBLE it refuses. A decimal literal,
+        // which EclipseLink binds as a float, reaches SQL Server converted into DECIMAL of its own
+        // precision and scale, so the server computes the decimal the source computes and
+        // EclipseLink hands a BigDecimal over (decision 260, eclipselink/DecimalLiteralClaimsTest).
+        NumberCasts: new JpaNumberCasts("INTEGER", "BIGINT", "DECIMAL({0},{1})"),
 
         // Measured against 5.0.0 by the experiment run of 2026-10-24 (decision 179) and pinned
         // by eclipselink/BinaryVersionClaimsTest: a unit with @Version over byte[] - what

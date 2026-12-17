@@ -13,6 +13,8 @@ Runs of a language model made before [`METHODOLOGY.md`](METHODOLOGY.md). Their r
 
 The records are written in Czech and use the channel names of their time (`code` for `subscription`, `api` over a local server for `local`).
 
+Further trials have no record in git: an attempt made by hand in a chat frontend, trial attempts of models behind the choice of some inputs of `adversarial-model`, and attempts through a command-line client of another vendor. Their results are not used, and nothing is concluded from them.
+
 ## Why they are preliminary
 
 Each weakness is stated by the records themselves or follows from them. The right column names the rule of the method that answers it.

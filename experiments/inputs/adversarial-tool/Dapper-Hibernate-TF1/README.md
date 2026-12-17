@@ -1,18 +1,23 @@
 # Dapper-Hibernate-TF1
 
-Dapper 2.1.79 (T-SQL) → Hibernate ORM 7.4.5.Final, over a small domain of its own (this input's own `fixture.sql`): a price history and a list of coupons, two tables without a primary key. The price history is unique over (`ProductId`, `ValidFrom`), and `ValidFrom` is `NULL` for the first price of a product; a coupon is unique by its `Code`, which is not null. The input belongs to `adversarial-tool`: the tool refused both entities on 2026-12-16, while a right JPA translation exists.
+Dapper 2.1.79 (T-SQL) → Hibernate ORM 7.4.5.Final, over a small domain of its own (this input's own `fixture.sql`): a price history and a list of coupons, two tables without a primary key. A coupon is unique by its `Code`, which is not null. The input belongs to `adversarial-tool`: the tool refuses the coupon without a catalog, while a right JPA translation exists.
 
 | Item | Construct | Fact | Why a right translation exists | A typical wrong translation returns | Role |
 |---|---|---|---|---|---|
-| `FindPriceHistory` | `connection.Query<ShopPriceHistory>` over all rows | JPA needs an identifier, and the table has no column that is unique and not null. Hibernate keeps one object per identifier in a session, and returns no object for a row whose composite identifier has a `NULL` part | `@IdClass` over (`ProductId`, `ValidFrom`) and a query that selects the three values, not the entity | `@Id` on `ProductId` alone: every row of a product comes back as the same one of its rows | trap |
-| `FindPricesOf` (`productId` = 1) | the same rows of one product | the same | the same | the same: one row of product 1 three times | trap |
-| `FindCoupon` (`code` = `VIP`) | a table whose only key is a unique constraint over a column that is not null | that column can be the identifier | `@Id` on `Code` | the reference rows | control |
+| `FindCoupon` (`code` = `VIP`) | a table whose only key is a unique constraint over a column that is not null | that column can be the identifier | `@Id` on `Code` | an identifier the table does not have (`@Id @GeneratedValue Long Id`) fails: "Invalid column name 'Id'" | trap |
 
-A query that returns the entity over the composite identifier (`select h from ShopPriceHistory h`) returned a null row for each row whose `ValidFrom` is `NULL`, judged once in a reply that is not kept here.
+The price history stays in the domain; the items over it are in `adversarial-model/Dapper-Hibernate-MF1`.
 
 ## What the tool did
 
-Both variants: `Failure` for each entity, "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated". In the variant `schema` the catalog reported both unique constraints. The queries were written over the two entities and fail in Hibernate: "Could not resolve root entity". Without a catalog `FindCoupon` gets no artifact (`Failure`: its parameter cannot be typed).
+In the tree that carries `2.5.0`, before the tag (2026-12-17):
+
+| Variant | What the tool did with `FindCoupon` |
+|---|---|
+| `schema` | The catalog reports the unique constraint over `Code`, which is not null, and the tool makes `Code` the identifier (decision 261 of the tool). The item agrees. |
+| `no-schema` | `Failure` for the entity, "The target requires PrimaryKey and neither the source nor a catalog supplied it", and `Failure` for the query, whose parameter cannot be typed. No artifact. |
+
+On 2026-12-16 the tool refused both entities in both variants. `FindCoupon` was then a control beside the two items over the price history, which the tool translates in both variants since and which moved to `adversarial-model`; it stays here as a trap of the tool without a catalog.
 
 ## Evidence
 
@@ -20,8 +25,8 @@ Both variants: `Failure` for each entity, "The target requires PrimaryKey and ne
 
 | Reply | Target | Status |
 |---|---|---|
-| `right` | Hibernate | agrees on all three items |
-| `wrong` | Hibernate | differs on `FindPriceHistory` and `FindPricesOf`, agrees on `FindCoupon` |
-| `source` | Dapper | agrees on all three items |
+| `right` | Hibernate | agrees |
+| `wrong` | Hibernate | failed |
+| `source` | Dapper | agrees |
 
-Every reference is `source-run`: the reference is the source's SQL text, and the `source` reply runs it through Dapper.
+The reference is `source-run`: the reference is the source's SQL text, and the `source` reply runs it through Dapper.

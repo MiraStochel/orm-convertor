@@ -14,10 +14,11 @@ The data keep the items independent: the discontinued product has no tag `eco`, 
 
 ## Evidence
 
-`check/` holds one reply, and `check/expected.tsv` records:
+`check/` holds two replies, and `check/expected.tsv` records:
 
 | Reply | Target | Status |
 |---|---|---|
 | `right` | NHibernate | agrees on all five items (one `Shop.hbm.xml`, HQL) |
+| `wrong` | NHibernate | the typical wrong translations above: `ShopBuyer` mapped over the table without the discriminator, the vendors returned as well (differs); the component columns named after the properties (fails, "Invalid column name"); the invoice joined without `property-ref` (differs); the class without its `where` (differs). `FindProductsTagged` is written as in `right` and agrees: the data keep it independent of the restriction |
 
 Every reference is `unverified` in `input.json`: the source was not run in Hibernate. The references state the semantics of the JPA specification and, for `@SQLRestriction`, of the Hibernate documentation, in T-SQL.

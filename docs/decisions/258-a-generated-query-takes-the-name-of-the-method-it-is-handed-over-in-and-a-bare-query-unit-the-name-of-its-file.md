@@ -1,7 +1,7 @@
 # 258 — Vygenerovaný dotaz nese jméno metody, ve které ho kód předává, a dotaz holé dotazové jednotky jméno jejího souboru; jméno, které dal nástroj, je ve výstupu jedinečné
 
 Datum: 2026-12-16
-Stav: platí; nahrazuje jméno dotazu v kódu rozh. 109, jméno dotazů holé jednotky rozh. 108 a větu, že ze jména jednotky se nic neodvozuje, rozh. 066 a 111
+Stav: platí; nahrazuje jméno dotazu v kódu rozh. 109, jméno dotazů holé jednotky rozh. 108 a větu, že ze jména jednotky se nic neodvozuje, rozh. 066 a 111; větu, že jméno frameworku se nemění a jeho jedinečnost je věcí zdroje, u jména, které framework drží jedinečné jen ve jmenném prostoru, nahrazuje 263
 Požadavky: F7–F10, F11, F14, S2, S6, S7
 Podklad: rozhodnutí [028](028-assembly-name-is-not-ours-to-invent.md), [040](040-boundary-of-the-handed-over-artifact.md), [066](066-records-attributed-to-the-input-unit.md), [081](081-a-unit-may-be-a-mapping-and-a-query-at-once.md), [108](108-a-sql-unit-carries-a-query-per-select-numbered-by-position.md), [109](109-a-code-unit-carries-every-query-it-hands-over.md), [111](111-a-unit-is-a-whole-source-file-that-declares-only-its-language.md) a [003](003-one-shot-migration.md); srovnání nástroje s jazykovými modely z 2026-12-16, jehož soudce hledá dotaz výstupu podle jména dotazu ve zdroji
 

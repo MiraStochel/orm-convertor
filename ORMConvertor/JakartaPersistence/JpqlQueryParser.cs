@@ -2778,6 +2778,7 @@ public abstract class JpqlQueryParser(
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(owner, relation, target);
             failure = $"The join along the association path '{path}' has no foreign key columns to derive its condition from: the relation to '{relation.TargetEntity}' states none and the database catalog supplied none; {consequence}";
             return null;
         }
@@ -2992,6 +2993,7 @@ public abstract class JpqlQueryParser(
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(owner, relation, target);
             unread ??= ($"'{key}' in the path '{path}', whose relation to '{relation.TargetEntity}' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived", QueryFeature.Join);
             return null;
         }
@@ -4326,8 +4328,9 @@ public abstract class JpqlQueryParser(
     /// Hibernate's Integer, Long and BigDecimal(p,s), EclipseLink's INTEGER, BIGINT and
     /// DECIMAL(p,s), the last two names of SQL Server's types, which EclipseLink hands through.
     /// A string converted into a temporal type is the constant the JPQL writers write that way
-    /// (decision 235, <see cref="TemporalCast"/>), and a parameter converted into a time of day
-    /// is that parameter, typed (decision 236). Any other type is refused by name.
+    /// (decision 235, <see cref="TemporalCast"/>), a decimal constant converted into the decimal
+    /// T-SQL types it as is that constant (decision 260), and a parameter converted into a time
+    /// of day is that parameter, typed (decision 236). Any other type is refused by name.
     /// </summary>
     private QueryOperand? ParseCast()
     {
@@ -4346,6 +4349,7 @@ public abstract class JpqlQueryParser(
 
         // A size - BigDecimal(38,6), DECIMAL(38,6) -, the scale none where it is left out.
         long? decimalScale = null;
+        long? decimalPrecision = null;
         var sized = TryConsumeSymbol("(");
         if (sized)
         {
@@ -4353,10 +4357,24 @@ public abstract class JpqlQueryParser(
             long? scale = TryConsumeSymbol(",") ? ConsumeInteger() : null;
             ConsumeSymbol(")");
             decimalScale = scale ?? 0;
+            decimalPrecision = precision;
             type = scale is null ? $"{type}({precision})" : $"{type}({precision},{scale})";
         }
 
         ConsumeSymbol(")");
+
+        // A decimal constant converted into the decimal of exactly the precision and scale T-SQL
+        // types it as is that constant: the JPQL writers write a decimal literal that way
+        // (decision 260). Into another size the conversion changes the value's type and stays
+        // refused below.
+        if (sized
+            && value is { IsConstant: true, IsAggregate: false, Constant: { Type: ScalarType.Decimal } number }
+            && type.Split('(')[0].ToLowerInvariant() is "bigdecimal" or "decimal"
+            && JpaDecimalLiteral.TypeOf(number.Text) is { } own
+            && own.Precision == decimalPrecision && own.Scale == decimalScale)
+        {
+            return value;
+        }
 
         if (value is not null && RestoredAverage(value, type, (int?)decimalScale) is { } restored)
         {

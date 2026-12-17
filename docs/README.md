@@ -7,7 +7,7 @@ Autoritativní popis projektu, **členěný podle žánru, ne podle času** (roz
 | [`architecture.md`](architecture.md) | Jak nástroj funguje **dnes**. | živé |
 | [`subset.md`](subset.md) | **Co se přeloží a co ne**, konstrukce po konstrukci (žánr `architecture.md`). | živé |
 | [`../README.md`](../README.md) | Co nástroj dělá a co **nárokuje** (sekce *Guarantees*, kanonicky); anglicky, protože jeho adresátem je konzument nástroje. | živé |
-| [`../ORMConvertor/README.md`](../ORMConvertor/README.md) | Jak se nástroj **spouští, nasazuje a testuje** (rozh. [058](decisions/058-only-the-operational-half-of-the-deployment-view-moves.md)); vedle kořenového README jediný živý dokument mimo `docs/`, proto anglicky. | živé |
+| [`../ORMConvertor/README.md`](../ORMConvertor/README.md) | Jak se nástroj **spouští, nasazuje a testuje** (rozh. [058](decisions/058-only-the-operational-half-of-the-deployment-view-moves.md)); mimo `docs/`, proto anglicky. | živé |
 | [`open-items.md`](open-items.md) | Na čem lze **pokračovat**: otevřená rozhodnutí a práce k implementaci. | živé; hotové mizí |
 | [`decisions/`](decisions/README.md) | **Proč** je nástroj takový; jedno rozhodnutí = jeden soubor. | neměnné kromě `Stav` (a `revidováno` před implementací) |
 | [`audits/`](audits/README.md) | Co jsme **kdy věděli**. | neměnné |
@@ -39,7 +39,7 @@ flowchart LR
 - **Volba se nejdřív zapíše** do `decisions/` (a rejstříku), pak se programuje. Provedení rozhodnutého, oprava ani test volbou nejsou — zkouška: zeptá se čtenář *proč tohle a ne jiné*?
 - **Rozhodnutí se nepřepisují:** změna = nový soubor a `nahrazeno NNN`, změna části = nový soubor a stav `platí; <část> nahrazuje NNN` na obou stranách (rozh. [150](decisions/150-a-part-of-a-decision-is-replaced-by-a-new-file-and-both-statuses-say-so.md)); `revidováno` jen pro nepředvídaný případ před implementací ([`decisions/README.md`](decisions/README.md)).
 - **Změna chování končí v `architecture.md`**; běh a testy v `ORMConvertor/README.md`, záznam a metodika běhu v `runs/`, posun hranice v `subset.md`, změna nároku či důkazu v `traceability.md`; hotová položka mizí z `open-items.md`.
-- **Zmražené se nepřepisuje:** `requirements.md`, `baseline.md`, audity, záznamy běhů, schválený záměr a specifikace.
+- **Zmražené se nepřepisuje:** `requirements.md`, `baseline.md`, audity, záznamy běhů, schválený záměr, specifikace a zpráva o projektu.
 - **Živé dokumenty popisují jen současnost, stručně:** žádná historie („od data", „do té doby", jak se co našlo — to nese git a anotace značek), žádné odůvodnění (odkaz na rozhodnutí), každý fakt na jednom místě; žádné počty, které další změna posune (kolik je testů, položek, vad, příkladů, dotazů, záznamů) — pojmenuj množinu a odkaž, kde se počítá; číslo zůstává jen tam, kde je samo faktem (zafixovaná verze, změřená hodnota s datem, číslo požadavku, údaj zmrazeného dokumentu nebo datované analýzy); tabulky a schémata (`mermaid`) mají přednost před odstavci.
 - **Obě README nesou návod a nárok, ne stav vývoje:** do `open-items.md` neodkazují, vývoj nevyprávějí a záznamy běhů nenesou. Záznam běhu je v `runs/` (rozh. [167](decisions/167-records-of-runs-and-measurements-have-a-folder-of-their-own.md)): popsaný běh vlastním souborem, krátký záznam řádkem přehledu; co běh našel a jak se to opravilo, nese rozhodnutí a git.
 - **Žánr se nemíchá:** odůvodnění jen v `decisions/`, stav v `architecture.md` a `subset.md`, zbývající práce jen v `open-items.md` (nálezy auditu tím seznamem nejsou). Mezera v kódu není automaticky chyba.

@@ -103,8 +103,8 @@ RUN mkdir -p /opt/sede && \
 
 # The scripts are shared with the test suite, which checks out with CRLF on Windows; sqlcmd
 # and bash here want LF, so the line endings are normalized on the way in. The FIBEN and the
-# SEDE folders go whole: a judge, judge.tsv, exists only once a documented run has made it -
-# FIBEN has one, SEDE gets its from a run whose source is the catalog's text (decision 209).
+# SEDE folders go whole: each carries its judge, judge.tsv, made from documented runs
+# (FIBEN: decision 149; SEDE: decision 257).
 COPY database/ldbc/schema.sql database/ldbc/load.sql database/ldbc/constraints.sql database/ldbc/indexes.sql database/ldbc/validation.sql database/ldbc/load-ldbc.sh /opt/ldbc/
 COPY database/fiben/ /opt/fiben/
 COPY database/sede/ /opt/sede/

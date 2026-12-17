@@ -10,6 +10,7 @@ internal static class Program
         InputsCheck.Command,
         Sample.Command,
         RunInit.Command,
+        RunAddProducer.Command,
         PromptsRender.Command,
         PackageBuild.Command,
         PackageImport.Command,

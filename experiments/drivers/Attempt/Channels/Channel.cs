@@ -136,6 +136,14 @@ internal interface IChannel : IAsyncDisposable
 
     Task<AttemptOutcome> MakeAsync(AttemptRequest request, CancellationToken cancellation);
 
+    /// <summary>
+    /// Checks the producer file alone, without the environment and without the network: what a request
+    /// would carry and the settings of the driver. The dry run and the start of a call make it. Throws <see cref="DriverException"/>.
+    /// </summary>
+    void CheckSettings()
+    {
+    }
+
     /// <summary>The dry run of one attempt: reads what the attempt would send and sends nothing. Throws <see cref="DriverException"/>.</summary>
     void Check(AttemptRequest request)
     {

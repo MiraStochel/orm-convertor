@@ -1,0 +1,7 @@
+{
+  "note": "ChatGPT in its web frontend, run by a person through a package: one new conversation per attempt, memory, custom instructions, projects, search, tools and file upload off, the reply copied with the copy button of the frontend. The model is the one the frontend names at the time of the attempt; the operator records it with the date. A chat frontend shows no tokens: no tokens, no cost, and its times support no comparison. Its rows are marked unverified context. The training cutoff of the model the frontend or the client names, where its vendor states one, goes into environment.json of the package, and the import writes it into trainingCutoffs of run.json.",
+  "key": "chatgpt-web",
+  "kind": "model",
+  "channel": "web",
+  "protocol": "manual"
+}

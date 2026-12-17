@@ -2358,6 +2358,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(owner, relation, target);
             failure = $"The explicit load of '{load.Written}' has no foreign key columns to derive its filter from: the relation to '{relation.TargetEntity}' states none and the database catalog supplied none; {consequence}";
             return null;
         }
@@ -4305,6 +4306,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var pairs = ColumnPairsOf(relation, owner.Map, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(owner.Map, relation, target);
             failure = $"The join along the association path '{written}' has no foreign key columns to derive its condition from: the relation to '{relation.TargetEntity}' states none and the database catalog supplied none; {consequence}";
             return null;
         }
@@ -6576,6 +6578,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(owner, relation, target);
             unread ??= ($"'{written}', a navigation whose relation to '{relation.TargetEntity}' states no foreign key columns and the database catalog supplied none, so the correlation of the subquery with the row could not be derived", QueryFeature.Subquery);
             return false;
         }
@@ -7161,6 +7164,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var pairs = ColumnPairsOf(relation, ownerMap, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(ownerMap, relation, target);
             unread ??= ($"'{key}' in the path '{path}', whose relation to '{relation.TargetEntity}' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived", QueryFeature.Join);
             return null;
         }

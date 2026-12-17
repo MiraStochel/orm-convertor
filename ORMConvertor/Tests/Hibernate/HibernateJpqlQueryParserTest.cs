@@ -133,7 +133,7 @@ public class HibernateJpqlQueryParserTest
         => AssertFixedPoint("""
             select c
             from Customer c
-            where c.CreditLimit in (1000, 2500.50) and c.CustomerName is not null and not (c.CustomerName = 'x')
+            where c.CreditLimit in (1000, cast(2500.50 as BigDecimal(6,2))) and c.CustomerName is not null and not (c.CustomerName = 'x')
             """, Customers());
 
     [Fact]

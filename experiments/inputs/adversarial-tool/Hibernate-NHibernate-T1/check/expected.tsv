@@ -4,3 +4,8 @@ right	NHibernate	FindCustomersInCity	agrees
 right	NHibernate	FindInvoicesWithCustomer	agrees
 right	NHibernate	FindProductsTagged	agrees
 right	NHibernate	FindProductsAbovePrice	agrees
+wrong	NHibernate	FindBuyers	differs
+wrong	NHibernate	FindCustomersInCity	failed
+wrong	NHibernate	FindInvoicesWithCustomer	differs
+wrong	NHibernate	FindProductsTagged	agrees
+wrong	NHibernate	FindProductsAbovePrice	differs

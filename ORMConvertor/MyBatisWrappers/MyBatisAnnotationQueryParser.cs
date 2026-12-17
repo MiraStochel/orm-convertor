@@ -63,13 +63,13 @@ public sealed class MyBatisAnnotationQueryParser(
             {
                 if (method.Annotations.FirstOrDefault(a => a.SimpleName.EndsWith("Provider", StringComparison.Ordinal)) is { } provider)
                 {
-                    filled.Add(RefuseProvider(method, provider));
+                    filled.Add(RefuseProvider(method, provider, namespaceName));
                     continue;
                 }
 
                 if (method.Annotations.FirstOrDefault(a => a.SimpleName is "Insert" or "Update" or "Delete") is { } writing)
                 {
-                    filled.Add(RefuseWritingStatement(method.Name, $"@{writing.SimpleName}"));
+                    filled.Add(RefuseWritingStatement(method.Name, namespaceName, $"@{writing.SimpleName}"));
                     continue;
                 }
 
@@ -90,7 +90,7 @@ public sealed class MyBatisAnnotationQueryParser(
         string namespaceName,
         IReadOnlyList<EntityMap>? entityMaps)
     {
-        var builder = Named(method.Name);
+        var builder = Named(method.Name, namespaceName);
 
         if (RefuseIfDeclaredTwice(builder, namespaceName, method.Name))
         {
@@ -177,9 +177,9 @@ public sealed class MyBatisAnnotationQueryParser(
         _ => value.Text,
     };
 
-    private AbstractQueryBuilder RefuseProvider(JavaMethod method, JavaAnnotation provider)
+    private AbstractQueryBuilder RefuseProvider(JavaMethod method, JavaAnnotation provider, string namespaceName)
     {
-        var builder = Named(method.Name);
+        var builder = Named(method.Name, namespaceName);
 
         Report(builder, ConversionRecordKind.Failure,
             $"The method carries @{provider.SimpleName}, whose SQL is assembled by Java code rather than written in the mapper. That is "

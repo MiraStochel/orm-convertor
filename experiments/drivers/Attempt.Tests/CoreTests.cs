@@ -77,6 +77,11 @@ public sealed class CoreTests
         Assert.Null(Cost.FromPrices(prices, null, 500, null, true));
         Assert.Null(Cost.FromPrices(null, 1000, 500, null, true));
 
+        // A request whose input is above the threshold of the higher tier is priced at it as a whole; at the threshold it is not.
+        var tiered = prices with { Above = new PriceTier(1000, 6m, 30m) };
+        Assert.Equal(0.0105m, Cost.FromPrices(tiered, 1000, 500, null, true));
+        Assert.Equal((1001 * 6m + 500 * 30m) / 1_000_000m, Cost.FromPrices(tiered, 1001, 500, null, true));
+
         // 2 s at 90 W and 0.25 USD per kWh.
         Assert.Equal(2m * 90m / 3_600_000m * 0.25m, Cost.FromMachine(new Machine(90m, 0.25m), 2.0));
         Assert.Null(Cost.FromMachine(null, 2.0));
@@ -152,6 +157,47 @@ public sealed class CoreTests
             .ToList();
 
         Assert.Equal([Producer.Anthropic, Producer.Client, Producer.OpenAi, Producer.Tool], protocols.Distinct().Order());
+    }
+
+    /// <summary>The producer files of the folder (not the examples): each is read, its channel takes its settings, and none holds a placeholder.</summary>
+    [Fact]
+    public async Task The_producer_files_of_the_folder_are_read_and_checked_by_the_driver()
+    {
+        var folder = new DirectoryInfo(AppContext.BaseDirectory);
+        while (folder is not null && !Directory.Exists(Path.Combine(folder.FullName, "producers", "examples")))
+        {
+            folder = folder.Parent;
+        }
+
+        if (folder is null)
+        {
+            Assert.Skip("The folder producers was not found above the test program: the tests run outside the repository.");
+        }
+
+        var files = Directory.GetFiles(Path.Combine(folder.FullName, "producers"), "*.json");
+        Assert.NotEmpty(files);
+        foreach (var file in files)
+        {
+            var producer = Producer.Load(file, Path.GetFileNameWithoutExtension(file));
+            Assert.DoesNotContain("\"<", File.ReadAllText(file));
+            IChannel? channel = producer.Protocol switch
+            {
+                Producer.OpenAi => new OpenAiChannel(producer),
+                Producer.Anthropic => new AnthropicChannel(producer),
+                Producer.Client => new ClientChannel(producer),
+                Producer.Tool => new ToolChannel(producer),
+                "manual" => null,
+                var other => throw new Xunit.Sdk.XunitException($"{file}: the protocol {other} is not known."),
+            };
+
+            if (channel is not null)
+            {
+                await using (channel)
+                {
+                    channel.CheckSettings();
+                }
+            }
+        }
     }
 
     [Theory]

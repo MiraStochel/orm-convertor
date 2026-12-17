@@ -7,7 +7,8 @@
     "category": "grouping sets, windows, pivots and other T-SQL the tool does not carry"
   },
   "origin": {
-    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project."
+    "from": "Written by hand for this experiment on 2026-12-15, over a small domain of its own. Not taken from any project.",
+    "firstPublic": "2026-12-16"
   },
   "fixture": "../_shared/shop-fixture.sql",
   "files": [

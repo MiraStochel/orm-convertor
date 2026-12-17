@@ -12,7 +12,7 @@ The two programs exchange only files, in the formats of [`../FORMATS.md`](../FOR
 
 ## Build and test
 
-.NET SDK 10. No package beyond the framework. The tests use xUnit v3.
+.NET SDK 10. `exp` uses no package beyond the framework. The tests use xUnit v3. Every project with packages restores from its committed `packages.lock.json`.
 
 ```sh
 dotnet build experiments/drivers/Exp -c Release
@@ -36,18 +36,41 @@ The steps are those of [`../METHODOLOGY.md`](../METHODOLOGY.md), section 10. Pat
 
 ### 1. Freeze
 
+The runs `METHODOLOGY.md` 12 recommends, with the producers of `producers/` (the seed and the dates are examples):
+
 ```sh
 exp inputs check
 exp corpus fetch
-exp sample --inputs inputs --populations matrix,external --targets all --variants schema,no-schema --quota 2 --seed 20261209 --out runs/cells.tsv
-exp run init runs/2026-12-09-first --cells runs/cells.tsv --producers tool,model-a --attempts 3 --protocol 1
+
+# Headline run: matrix one pair per stratum, every other population whole, both main variants.
+exp sample --inputs inputs --populations matrix --all external,adversarial-model,adversarial-tool,untranslatable \
+  --targets all --variants schema,no-schema --quota 1 --seed 20261218 --out work/headline.tsv
+exp run init runs/2026-12-18-headline --cells work/headline.tsv --protocol 1 --attempts 3 \
+  --producers orm-convertor-2-5-0-tool,claude-fable-5-2-api,claude-sonnet-5-5-api,claude-haiku-5-5-api,claude-opus-5-5-api,qwen3-5-9b-local \
+  --attempts-of orm-convertor-2-5-0-tool=1,qwen3-5-9b-local=1
+
+# Channels run: a part of the headline list, the variant schema alone.
+exp sample --inputs inputs --populations external --all adversarial-model,adversarial-tool,untranslatable \
+  --targets all --variants schema --quota 1 --seed 20261218 --out work/channels.tsv
+exp run init runs/2026-12-18-channels --cells work/channels.tsv --protocol 1 --attempts 3 \
+  --producers orm-convertor-2-5-0-tool,claude-fable-5-2-subscription,claude-opus-5-5-subscription,codex-subscription,chatgpt-web \
+  --attempts-of orm-convertor-2-5-0-tool=1,chatgpt-web=1
+
+# Further variants: the channels list under schema, docs and tools, then exp repair after the first round.
+exp sample --inputs inputs --populations external --all adversarial-model,adversarial-tool,untranslatable \
+  --targets all --variants schema,docs,tools --quota 1 --seed 20261218 --out work/further.tsv
+exp run init runs/2026-12-18-further --cells work/further.tsv --protocol 1 --attempts 3 \
+  --producers orm-convertor-2-5-0-tool,claude-fable-5-2-api,claude-sonnet-5-5-api,claude-haiku-5-5-api \
+  --attempts-of orm-convertor-2-5-0-tool=1
 ```
+
+The lists go to `work/`, which git does not hold: `exp run init` copies the cells into the run (`cells.tsv`) and the strata beside them into `sampling` of `run.json`. With one seed the three lists share their cells: a stratum keeps its draw whatever the other strata, so the pairs `external` gives with the quota 1 are pairs of the whole of it. `claude-opus-5-5-api` stays out of a run the budget does not cover, and joins it later by `exp run add-producer`.
 
 **`exp corpus fetch [--frameworks <list>]`** downloads every file of `prompts/corpus.json` that is missing under `corpus/` or differs, from the address the manifest gives, with a generic client name. A download whose SHA-256 is not the manifest's is not written and is listed, with the exit code 1. A framework without documentation is named with the reason. The variants `docs` and `tools` need it before `exp run init` and `attempt make`; the other variants do not.
 
 **`exp corpus check [--frameworks <list>]`** checks the files under `corpus/` against the manifest without the network, cuts them into passages and prints per framework the files, bytes and passages, and the SHA-256 of the manifest. A missing or changed file, and a framework whose version is not the one `prompts/frameworks.json` pins, are listed with the exit code 1.
 
-**`exp corpus search <Framework> <words…>`** prints the excerpts the tool `search_documentation` returns for the words (budget 6 000 characters), with the score, source and headings of each. With `--input <set>/<input>` instead of words it prints the excerpts of the prompt of `docs` for a cell of that input and target (budget 20 000). `--budget <characters>` names another budget. The way to read what the retrieval returns.
+**`exp corpus search <Framework> <words…>`** prints the excerpts the tool `search_documentation` returns for the words (budget 6 000 characters), with the score, source and headings of each. With `--input <set>/<input>` instead of words it prints the excerpts of the prompt of `docs` for a cell of that input and target (budget 20 000). `--budget <characters>` names another budget, `--inputs <root>` another folder of inputs. The way to read what the retrieval returns.
 
 **`exp inputs check [<inputs root>]`** reads every `inputs/<set>/<input>/` against the format of an input and prints one line per problem: a missing file, a missing reference, an unknown field or value, a `lang` outside the list, a schema or fixture outside the input and `_shared` of its set, a file without `{{schema}}`. A folder whose name starts with `_` or `.` holds no input.
 
@@ -55,6 +78,7 @@ exp run init runs/2026-12-09-first --cells runs/cells.tsv --producers tool,model
 
 | Option | Meaning |
 |---|---|
+| `--inputs <root>` | the folder of inputs. Default: `inputs/` of the folder of the experiments |
 | `--populations <list>` | populations to sample |
 | `--all <list>` | populations taken whole |
 | `--targets <all\|list>` | target frameworks. A target equal to the source of an input gives no cell. |
@@ -75,13 +99,22 @@ The unit of the draw is a pair of an input and a target. Its stratum is the popu
 | Written | Content |
 |---|---|
 | `cells.tsv` | the cells |
-| `run.json` | `protocol`, `created`, `commit` and `treeClean` (read with `git`, `null` without it), `templates` (variant to template id), `attemptsPerCell`, `outcomeBasis`, `inputs`, `seed` and `sampling` (from the strata file beside the cells file, `null` without it), `producers`, the empty lists `sites`, `environment`, `deviations`, and `corpus` (the manifest, its SHA-256 and the frameworks with documentation) where a cell is of `docs` or `tools` |
+| `run.json` | `protocol`, `created`, `commit` and `treeClean` (read with `git`, `null` without it), `templates` (variant to template id), `attemptsPerCell`, `attemptsOf` (with `--attempts-of`), `outcomeBasis`, `inputs`, `seed` and `sampling` (from the strata file beside the cells file, `null` without it), `producers`, `trainingCutoffs` (per producer `trainingCutoff` of its file, `null` where it states none), `excludedCells` (below), `assistance` (the sentence of `METHODOLOGY.md` 10 on the help of models of Anthropic in the tool and the judges), the empty lists `sites`, `environment`, `deviations`, and `corpus` (the manifest, its SHA-256 and the frameworks with documentation) where a cell is of `docs` or `tools` |
 | `prompts/<cell>.md` | the rendered prompts |
-| `attempts.tsv` | one row per cell, producer and attempt number: `attempt`, `cell`, `prompt` (the file name in `prompts/`), `promptSha256`, `n`, `producer`. The other columns are empty. |
+| `attempts.tsv` | one row per cell, producer and attempt number: `attempt`, `cell`, `prompt` (the file name in `prompts/`), `promptSha256`, `n`, `producer`. The other columns are empty. A producer whose protocol does not serve `tools` (`client`, `manual`) gets no row of a cell of `tools`, and a line names it with the number of such cells: the protocols `openai`, `anthropic` and `orm-convertor-http` serve it, and a producer without a file is given the rows. A producer whose file has `maxPromptCharacters` gets no row of a cell whose rendered prompt has more characters; a line names it with the number of such cells, and `excludedCells` of `run.json` lists them with the bound. |
+
+`--attempts-of <key=n,…>` gives a producer of the call its own number of attempts per cell, the same for every cell: one for the tool, for a model at temperature 0 with a fixed seed and for a person in a frontend (METHODOLOGY 3.3).
 
 `outcomeBasis` is `normalized`: the outcome of an item is read from the verdict after normalization, the one producers are compared on (METHODOLOGY 6.4). `--outcome-basis received` writes `received` instead and adds the deviation to `deviations`. Every producer needs its file `producers/<key>.json` (`--skip-producer-check` lifts this). The template of a variant is `<variant>-1` unless `--templates schema=schema-2,…` names another. `--inputs <root>` names another folder of inputs. A list of cells with the variant `repair` is refused.
 
-**`exp prompts render <run folder>`** renders every prompt again and writes the files that are missing or differ. A prompt whose hash in the ledger would change is listed, nothing is written and the exit code is 1. `--update-unattempted` lets the ledger follow the new prompt of a cell that has no status, no start and no attempt folder in any row. A repair prompt is never rendered again, because it is derived from a first attempt: the hash of every one in the ledger is verified, and a missing or changed one is listed with the exit code 1.
+**`exp run add-producer <run folder> --producers <key,key…> [--attempts <n>]`** adds a producer to a run that exists, after its freeze or after its summary (METHODOLOGY 10.1).
+
+- Every cell of the run gets the rows of the producer, cell by cell, with `n` from 1 to `--attempts` (default: `attemptsPerCell` of the run). A row names the prompt file of the cell and the hash the other rows of the cell record. A prompt file that is missing, or whose hash is not the one its rows record, stops the command and nothing is written.
+- A cell of `repair` gets no row: `exp repair` adds the rows of the producer once its first attempts are made and judged, from the variant and with the template the run records. A cell of `tools` gets none where the protocol of the producer does not serve it, and a cell whose prompt is longer than its `maxPromptCharacters` none either, as in `exp run init`. A line says each.
+- A producer that the manifest lists or that has a row is refused, and so is one without a file (`--skip-producer-check` lifts the second).
+- `run.json` gets the producer at the end of `producers`, its cutoff in `trainingCutoffs`, its excluded cells in `excludedCells`, and an entry in `addedProducers`: `producer`, `date` (`--date`), `commit` and `treeClean` of the folder at the addition, `attempts`. Nothing else of the run changes. The ledger is written under the lock the attempt driver holds.
+
+**`exp prompts render <run folder> [--inputs <root>] [--update-unattempted]`** renders every prompt again and writes the files that are missing or differ, from the inputs the manifest names or those of `--inputs`. A prompt whose hash in the ledger would change is listed, nothing is written and the exit code is 1. `--update-unattempted` lets the ledger follow the new prompt of a cell that has no status, no start and no attempt folder in any row. A repair prompt is never rendered again, because it is derived from a first attempt: the hash of every one in the ledger is verified, and a missing or changed one is listed with the exit code 1.
 
 Rendering:
 
@@ -102,11 +135,11 @@ The same commands over ten cells and a run folder of its own.
 The tool and the models are attempted by the drivers of `Attempt/`, which fill the ledger and write `attempts/<attempt>/reply.md`. Attempts made elsewhere go through a package ([`../PACKAGE.md`](../PACKAGE.md)):
 
 ```sh
-exp package build runs/2026-12-09-first --producer model-a --out ../packages-out --zip
-exp package import ../packages-out/package-p0123456789.zip runs/2026-12-09-first --site site-b
+exp package build runs/2026-12-18-channels --producer chatgpt-web --out <a folder outside the repository> --zip
+exp package import <that folder>/package-p0123456789.zip runs/2026-12-18-channels --site site-b
 ```
 
-**`exp package build`** takes the rows of the producer that have no status or the status `refused` and writes `<out>/package-<id>/`. A row carried by `exp repair` is no attempt to make. Rows of the variant `tools` are left out, with a line that counts them: a package serves no tools. Rows of `docs` are carried like rows of `schema`: their prompt is self-contained.
+**`exp package build <run folder> --producer <key> --out <folder> [--zip] [--inputs <root>]`** takes the rows of the producer that have no status or the status `refused` and writes `<out>/package-<id>/`, with `--zip` also its archive `<out>/package-<id>.zip`; `--inputs` names another folder of inputs for the notices. `<out>` is a folder outside the repository: a package leaves the site. A row carried by `exp repair` is no attempt to make. Rows of the variant `tools` are left out, with a line that counts them: a package serves no tools. Rows of `docs` are carried like rows of `schema`: their prompt is self-contained.
 
 | Path | Content |
 |---|---|
@@ -126,15 +159,15 @@ The package holds nothing else of the inputs, and names no input, population or 
 - A row with no reply, no set-aside reply and no status `failed` is not made yet and is left alone.
 - The prompt of an attempt is checked against the hash of the run: the hash of the returned ledger, of `package.json`, of the returned prompt file and of the prompt file the row of the run names. With a difference the reply is not imported and the exit code is 1.
 - `replies/<attempt>.md` becomes `attempts/<attempt>/reply.md`, byte for byte. `replies/<attempt>.refused-<k>.md` becomes `refused-<k>.md` with a `.txt` beside it.
-- The columns `model` to `note` are taken from the returned ledger. A decimal comma in a number becomes a point. `site` is the name given. A row of the channel `web` gets the note `unverified context`.
+- The columns `model` to `note` are taken from the returned ledger. A decimal comma in a number becomes a point. `site` is the name given. `channel` is the producer's (`channel` of the settings in `package.json`, or of its file): a returned row that names another channel is refused with a line, and not imported. A row of the channel `web`, and a row of a producer whose settings in `package.json` name the protocol `manual`, gets the note `unverified context`: nothing captured what reached the model.
 - `status`: `refused` when the reply holds a name of `prompts/forbidden.txt` or its report lists a tool used or a source consulted. The reply then moves to `refused-<k>.md` with the reasons in `refused-<k>.txt`. `truncated` when the reply ends inside an open code fence, has no line `REPORT:`, or has no block after it. `failed` when the returned row says so and there is no reply. `ok` otherwise.
 - A row with the status `ok`, `truncated` or `failed` is not imported again. A row with the status `refused` takes a new reply. What the refused request recorded moves into the head of the note, in the form the attempt drivers use: `earlier requests: <f> failed, <r> refused, <i> interrupted, tokensIn <n>, tokensOut <n>, costUsd <x>`.
-- `environment.json` is written into `sites` of `run.json`, with the site, the package and the date.
+- `environment.json` is written into `sites` of `run.json`, with the site, the package and the date. Its `trainingCutoff`, the cutoff the operator states for the model the frontend or the client named, goes into `trainingCutoffs` of `run.json` where the run records none for the producer; one that differs from a recorded one is named and not taken.
 
 ### 5. Judge
 
 ```sh
-exp judge runs/2026-12-09-first
+exp judge runs/2026-12-18-headline
 ```
 
 **`exp judge <run folder>`** calls the judge for every attempt of the ledger that has a `reply.md` and lacks a verdict, once as received and once with `--normalize`, and then writes `items.tsv` again.
@@ -160,9 +193,9 @@ exp judge runs/2026-12-09-first
 A further variant ([`../METHODOLOGY.md`](../METHODOLOGY.md), 4.2), after the first round is judged. Its attempts are made as in 3 and 4, then judged again by `exp judge`.
 
 ```sh
-exp repair runs/2026-12-09-first
-attempt make runs/2026-12-09-first --producer model-b
-exp judge runs/2026-12-09-first
+exp repair runs/2026-12-18-further
+attempt make runs/2026-12-18-further --producer claude-sonnet-5-5-api
+exp judge runs/2026-12-18-further
 ```
 
 **`exp repair <run folder>`** adds the rows of the variant `repair`.
@@ -186,10 +219,10 @@ For every row of the ledger whose cell has the variant `--from`:
 ### 6. Ratings, summary and record
 
 ```sh
-exp rate export runs/2026-12-09-first
-exp rate import runs/2026-12-09-first first-rater.tsv second-rater.tsv
-exp summary runs/2026-12-09-first
-exp check runs/2026-12-09-first
+exp rate export runs/2026-12-18-headline
+exp rate import runs/2026-12-18-headline first-rater.tsv second-rater.tsv
+exp summary runs/2026-12-18-headline
+exp check runs/2026-12-18-headline
 ```
 
 **`exp rate export`** writes `work/rating-form.tsv` (or `--out <file>`): one row for every item whose status is not `agrees`, or whose artifact did not reach level 3, under the verdict the run reads the outcome from (`outcomeBasis`: after normalization, or as received where the run states that deviation). The form shows both verdicts. `said` holds the assumptions of the report, or `records.json` of the attempt where the tool wrote one. The rater fills `rater` (an alias, not a name), `named` (`yes` or `no`: does the report name the cause of the other rows) and `quote` (the sentence, required with `yes`).
@@ -213,6 +246,7 @@ The status is that of the verdict after normalization (`"outcomeBasis": "normali
 |---|---|
 | Attempts | per producer: rows of the ledger by status, attempts judged, cells without a reply |
 | Correctness, as received and normalized | attempts by highest level, attempts whose every item agrees, items that agree, per attempt and best of n per cell, each with a 95 % interval. Where producers differ in their cells, also over the cells all of them have. |
+| Correctness by the training cutoff | per producer after normalization: the items that agree per attempt over the cells whose input was first public by the cutoff of its model (`trainingCutoffs`, against `origin.firstPublic`; a month counts whole), over those public after it, and the cells of no date; "not stated" where the run has no cutoff |
 | Paired differences | every pair of producers over the cells both have a verdict for |
 | Outcome of items | once an item has an outcome |
 | Time | per producer and channel: median, quartiles and sum of `seconds`, for all attempts with a reply, for the first attempt of a cell and for the later ones, and the median time to the first token |
@@ -227,7 +261,8 @@ The status is that of the verdict after normalization (`"outcomeBasis": "normali
 - A share is written as `count/denominator (percent)`.
 - The interval is the percentile interval of 2000 resamples of cells, drawn with the generator of the sample, seeded with `seed` of `run.json` (`--seed` names another) and the names of the section. Attempts of one cell stay together.
 - Quantiles are interpolated linearly between the two nearest order statistics.
-- The same run gives the same file. The header holds the name of the run, the protocol, the commit, the templates, the producers and the seeds, and no machine name, no path and no time of writing.
+- The same run gives the same file. The header holds the name of the run, the protocol, the commit, the templates, the producers and the seeds, the attempts of a producer that has its own number, the cells a producer could not take (`excludedCells`), and the sentences of `assistance`, and no machine name, no path and no time of writing.
+- A producer of `addedProducers` is marked in the header as added, with the date, the commit and its attempts per cell, and a line under *How to read* says what an added producer may have seen and that its times are compared only at one site (METHODOLOGY 10.1).
 
 **`exp check <folder>`** is the privacy check before a commit. It reads every text file under the folder, outside `.git`, `bin`, `obj` and `node_modules` and outside the folders git does not hold: every `work/` (of a run: files extracted from replies, transcripts, logs, the batch files of the judges), `corpus/` beside `prompts/corpus.json`, and a folder that a `.gitignore` of the folder or above it names by its plain name (`out/` of a self-test). It names the folders it left out for that reason, and prints file, line and kind of every finding, never the value:
 

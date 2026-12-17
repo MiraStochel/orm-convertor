@@ -59,7 +59,7 @@ public sealed class OpenAiTests : IDisposable
         await using var server = await StubServer.StartAsync(async (_, response) =>
             await StubServer.EventsAsync(response, Chunk(reasoning: "thinking it over"), Chunk("FILE: A.cs | CSharpEntity\r\n"), Chunk("```csharp\nclass A {}\n```\n"), Chunk(finish: "stop"), UsageChunk, "[DONE]"));
         run.Producer("m1", Settings(server.Url + "/v1"));
-        const string Prompt = "Translate this.\nSchema {{schema}}, žluťoučký kůň.\n";
+        const string Prompt = "Translate this.\nSchema {{schema}}, naïve café, Straße, Ελλάδα.\n";
         var attempt = run.Cell("c0000000001", "m1", Prompt)[0];
 
         var (exit, output, error) = await run.MakeAsync("m1");

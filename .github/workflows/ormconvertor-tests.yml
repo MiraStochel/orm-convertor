@@ -82,8 +82,7 @@ jobs:
           # be a false green - here a missing database fails (decision 039).
           ORMCONVERTOR_REQUIRE_TEST_DATABASE: "1"
         # Coverage is collected, not gated: no threshold decides the build. It answers
-        # "how much of the code do the tests reach", which until now was read off the
-        # source rather than measured, and T3 reports numbers of the same family.
+        # "how much of the code do the tests reach", and T3 reports numbers of the same family.
         run: >-
           dotnet test Tests/Tests.csproj --configuration Release --no-build
           --logger "trx;LogFileName=test_results.trx"

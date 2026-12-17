@@ -352,7 +352,7 @@ public sealed class JpqlQueryVisitor(
             return average;
         }
 
-        if (restoration == AverageRestoration.Unknown || profile?.AverageCasts is not { } casts)
+        if (restoration == AverageRestoration.Unknown || profile?.NumberCasts is not { } casts)
         {
             report(
                 ConversionRecordKind.Fallback,
@@ -365,7 +365,7 @@ public sealed class JpqlQueryVisitor(
         {
             AverageRestoration.IntoInt => casts.Int,
             AverageRestoration.IntoLong => casts.Long,
-            _ => string.Format(System.Globalization.CultureInfo.InvariantCulture, casts.Decimal, SqlAverage.DecimalPrecision, SqlAverage.DecimalScale(LeafScale(argument))),
+            _ => casts.DecimalOf(SqlAverage.DecimalPrecision, SqlAverage.DecimalScale(LeafScale(argument))),
         };
 
         return $"cast({average} as {type})";
@@ -898,12 +898,28 @@ public sealed class JpqlQueryVisitor(
     /// specification names for date, time and timestamp literals (Jakarta Persistence 3.2
     /// §4.6.1), a moment with an offset joined to the time. A GUID and a duration reach no
     /// JPQL builder - neither descriptor writes their constant, so the query goes to native
-    /// SQL (decision 233) -, and the branch keeps the visitor total.
+    /// SQL (decision 233) -, and the branch keeps the visitor total. A decimal is the conversion
+    /// of the literal into the decimal T-SQL types it as, under the profile's name
+    /// (<see cref="JpaDecimalLiteral"/>, decision 260): Hibernate 7.4.5 types arithmetic over a
+    /// bare decimal literal as a Double and hands the server's decimal over as one, and
+    /// EclipseLink 5.0.0 binds the literal as a float, so the server computes in floating point
+    /// (DecimalLiteralClaimsTest of both packages); converted, the server computes what the
+    /// source computes and both hand the decimal over.
     /// </summary>
     public string Literal(QueryConstant constant)
-        => profile?.TemporalCasts?.For(constant.Type) is { } type
-            ? $"cast('{ConstantSpelling.ForSql(constant.Text, constant.Type)}' as {type})"
-            : Escaped(constant);
+    {
+        if (profile?.TemporalCasts?.For(constant.Type) is { } type)
+        {
+            return $"cast('{ConstantSpelling.ForSql(constant.Text, constant.Type)}' as {type})";
+        }
+
+        if (constant.Type == ScalarType.Decimal && profile?.NumberCasts is { } casts && JpaDecimalLiteral.TypeOf(constant.Text) is { } own)
+        {
+            return $"cast({constant.Text.Trim()} as {casts.DecimalOf(own.Precision, own.Scale)})";
+        }
+
+        return Escaped(constant);
+    }
 
     private static string Escaped(QueryConstant constant) => constant.Type switch
     {

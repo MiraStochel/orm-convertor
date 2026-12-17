@@ -2,7 +2,7 @@
 # tables of the input, and a section "Documentation of the target" with excerpts of the
 # documentation of the target framework at its pinned version (prompts/corpus.json), retrieved
 # for the cell without a model: the passages that rank best under BM25 for the text of the
-# input's source files and the name of the target, up to 20000 characters of excerpts (FORMATS 4).
+# input's source files and the name of the target, up to 20000 characters of excerpts (FORMATS 4.1).
 # The paragraph on the report says that the excerpts are part of this message.
 #
 # The lines before the first section are this note. They are not part of a prompt.

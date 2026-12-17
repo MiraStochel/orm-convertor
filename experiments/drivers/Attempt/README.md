@@ -2,7 +2,7 @@
 
 The driver that makes the attempts of a run. It reads the ledger of the run, sends each waiting attempt of one producer through the producer's channel, and writes the reply and the row. It judges nothing.
 
-It exchanges only files with the rest of this folder, in the formats of [`FORMATS.md`](../../FORMATS.md), and compiles the two source files of [`../Shared/`](../Shared/) that `exp` compiles too: the feedback of a verdict and the start of a judge.
+It exchanges only files with the rest of this folder, in the formats of [`FORMATS.md`](../../FORMATS.md), and compiles the source files of [`../Shared/`](../Shared/) that `exp` compiles too: the feedback of a verdict, the start of a judge and the corpus of the documentation.
 
 | Reads | Writes |
 |---|---|
@@ -16,7 +16,7 @@ It exchanges only files with the rest of this folder, in the formats of [`FORMAT
 
 ## Build and test
 
-.NET SDK 10. Packages: `Microsoft.Data.SqlClient` (the catalog database of the tool), and for the tests xUnit v3.
+.NET SDK 10. Packages: `Microsoft.Data.SqlClient` (the catalog database of the tool), `System.Security.Cryptography.Pkcs` (pinned above the version `Microsoft.Data.SqlClient` pulls, which has a known advisory), and for the tests xUnit v3. `packages.lock.json` beside each project pins the whole graph.
 
 ```sh
 dotnet build experiments/drivers/Attempt -c Release
@@ -37,7 +37,7 @@ attempt make <run folder> --producer <key> [options]
 | `--limit <n>` | at most n attempts in this call |
 | `--order random\|ledger` | order of the attempts. Default `random` |
 | `--seed <n>` | seed of the random order. Default: `seed` of `run.json`. Without both: the clock, printed |
-| `--dry-run` | checks the prompts, for the tool reads the input of every waiting cell and makes its units, lists the attempts in their order, sends and writes nothing |
+| `--dry-run` | checks the producer file as the channel reads it (what a request would carry, the settings of the driver; not the key, the client or the server), checks the prompts, for the tool reads the input of every waiting cell and makes its units, lists the attempts in their order, sends and writes nothing. The way to check a new producer file |
 | `--retry-failed` | also makes the attempts with the status `failed` |
 | `--retry-refused` | also makes the attempts with the status `refused` |
 | `--measure-context` | protocol `client`: one attempt whose context is printed, not judged |
@@ -50,7 +50,7 @@ Exit code: `0` every waiting attempt was made and counts. `3` an attempt failed,
 
 ## What a call does
 
-1. **Selection.** The rows whose `producer` is the key and whose `status` is empty. A row with a status is never sent again, unless `--retry-failed` or `--retry-refused` names its status. A row that `exp repair` carried (its note begins `carried from `) was no request and is never selected. Rows of the variant `tools` stop the call with exit code 2 and nothing sent where the protocol does not serve the variant (`client`), and need the judges and the corpus: `judge/judges.json` is found and the judge of every waiting target is checked, and so are the files of the corpus of every waiting target, before the first request (*The variant `tools`*).
+1. **Selection.** The rows whose `producer` is the key and whose `status` is empty. A row with a status is never sent again, unless `--retry-failed` or `--retry-refused` names its status. A row that `exp repair` carried (its note begins `carried from `) was no request and is never selected. Rows of the variant `tools` stop the call with exit code 2 and nothing sent where the protocol does not serve the variant (`client`; `exp run init` and `exp run add-producer` give such a producer no row of it), and need the judges and the corpus: `judge/judges.json` is found and the judge of every waiting target is checked, and so are the files of the corpus of every waiting target, before the first request (*The variant `tools`*).
 2. **Order.** Random by default: a Fisher-Yates shuffle of the waiting rows by xoshiro256**, seeded through SplitMix64. The generator is part of the program, so a seed gives the same order on every runtime. The seed is printed and written to `work/logs/`.
 3. **Prompt check.** Before the first request, the SHA-256 of every waiting prompt is compared with `promptSha256`. A mismatch stops the call with exit code 2 and nothing sent. The bytes sent are the bytes the hash names. Where a checkout turned the line ends of the file into CRLF and the LF form has the recorded hash, the LF form is sent.
 4. **One attempt at a time.** Before the request, the row gets its `startedUtc` and an empty status. After the request, the row is filled. Every write locks `attempts.tsv.lock`, reads the ledger again, changes one row, writes a temporary file and renames it. Two calls for different producers can run on one run.
@@ -163,6 +163,7 @@ Channel `subscription`. One call of a command-line client per attempt, described
 | `args` | array of arguments. `{model}`, `{effort}` and `{maxTokens}` are replaced by the fields of the producer file |
 | `versionArgs` | arguments that make the client print its version. Default `["--version"]` |
 | `workingDirectory` | the folder the client runs in |
+| `workingDirectoryVariable` | instead: the environment variable that holds that folder, so that a producer file in git names no path. One of the two |
 | `instructionFiles` | further file names that must not stand at or above the working directory |
 | `environment` | variables to set. The same placeholders as in `args` |
 | `unsetEnvironment` | names to remove from the client's environment, `*` as a wildcard: `ANTHROPIC_*`, `CLAUDE_CODE_*` |
@@ -254,7 +255,7 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 
 | Case | `costUsd` | `costBasis` |
 |---|---|---|
-| `openai`, `anthropic` with `prices` | (`tokensIn` × `usdPerMillionIn` + `tokensOut` × `usdPerMillionOut`) / 1 000 000 | `list price` |
+| `openai`, `anthropic` with `prices` | (`tokensIn` × `usdPerMillionIn` + `tokensOut` × `usdPerMillionOut`) / 1 000 000, at the prices of `prices.above` where the request has more input tokens than its `inputTokens`. An attempt of `tools`: the sum of its requests, each priced so on its own | `list price` |
 | `openai` on the channel `local` with `machine` | `seconds` × `watts` / 3 600 000 × `usdPerKwh` | `machine` |
 | `client` | `total_cost_usd` as the client reports it | `list price` |
 | `orm-convertor-http` with `machine` | `seconds` × `watts` / 3 600 000 × `usdPerKwh`, with `seconds` of the first request | `machine` |
@@ -273,7 +274,7 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 - The normalization of dates knows the forms listed above. Another volatile part of a client's context needs a pattern in `volatilePatterns`.
 - The write-back of `{{schema}}` is by the name of the schema. A cell whose input names a schema equal to `catalogSchema` gets the placeholder in both places, and `note` says so. A name that no input uses avoids it.
 - The file names of the tool's artifacts are the driver's, not the tool's.
-- The tool names a query method by its own rule, spelled for the target language: the name the source gives the query (the method of a query in code, the `id` of a mapper statement, the name of a named query), and the name of the source file where the source names none, as a bare SQL, HQL or JPQL text does. A source method named `Query` keeps that name, and several of them in one input are numbered (`Query05`). The driver renames nothing, so such a method does not carry the name of the item.
+- The tool names a query method by its own rule, spelled for the target language: the name the source gives the query (the method of a query in code, the `id` of a mapper statement, the name of a named query), and the name of the source file where the source names none, as a bare SQL, HQL or JPQL text does. A statement `id` that two mapper namespaces of one input declare is named after the last segments of its namespace (`orderMapperFindAll`); no input of the folder has one. A source method named `Query` keeps that name, and several of them in one input are numbered (`Query05`). The driver renames nothing, so such a method does not carry the name of the item.
 - `--cold` measures the first conversion after the instance answers `readyUrl`. The request to `readyUrl` itself is not a conversion. The stop command is waited for, at most `extra.commandTimeoutSeconds`. The start command is not waited for and is started detached, without the console and the output handles of the driver (on Windows through the shell in a hidden window, elsewhere with its standard streams on `/dev/null`), so that a caller that reads the output of the driver does not wait for the restarted instance. A start command that should keep a log writes it itself.
 - The schema variant of the tool runs one cell at a time on one catalog schema. Two calls on the same catalog database at once would mix their tables.
 - The loop of the variant `tools` ran against stub servers only. The wire forms of the table in *The variant `tools`* are those the stubs speak. A server that streams a tool call in another form gives a call without arguments, which the model is told.

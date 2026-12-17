@@ -33,7 +33,7 @@ namespace JakartaPersistence;
 /// <param name="EntityNamesRefusedAsJoinTarget">The entity names the parser refuses as the target of an entity join only, measured the same way.</param>
 /// <param name="DropsJoinsInSetOperations">Whether the implementation leaves the entity joins of a member of a set operation out of the SQL it writes, as <paramref name="DropsJoinsInSubqueries"/> says of a subquery, where a run measured that it does: the member then answers the rows of its own entity alone, without an error. A member has no range-variable spelling the builder trusts there, so a set operation with a joined member goes out in native SQL (decision 113). EclipseLink 5.0.0 drops them (measured over the FIBEN catalog, decision 149: a union of two joined members returned 49 870 rows for 189), Hibernate 7.4.5 writes them.</param>
 /// <param name="ResolvesNamesAsAttributesBeforeEntities">Whether the implementation's query language resolves an unqualified name in a join against the attributes of the entities already in the from clause before it tries the entity names, where a run measured that it does: an entity join onto an entity whose name is also an attribute of a joined entity (<c>join POSTALADDRESS p</c> beside an entity with a column <c>POSTALADDRESS</c>) then joins the attribute, and a path through the alias fails. The builder names such an entity by its fully qualified class name, which the implementation resolves as the entity (measured over the FIBEN catalog, decision 149). Hibernate 7.4.5 resolves attributes first; EclipseLink 5.0.0 reads the entity name.</param>
-/// <param name="AverageCasts">The conversions under which the implementation's average answers what SQL's AVG answers, where a run measured them (decision 161): the language hands every average over as a Double, and Hibernate averages a whole number in floating point besides, so the builder converts the average into the integer or the decimal SQL answers in. Null where none is measured, and a query with such an average then goes to native SQL.</param>
+/// <param name="NumberCasts">The type names under which the implementation converts a value into an integer, a long and a decimal of a stated precision and scale, where a run measured them. The builder converts two things with them. The average, so that it answers what SQL's AVG answers (decision 161): the language hands every average over as a Double, and Hibernate averages a whole number in floating point besides, so the builder converts the average into the integer or the decimal SQL answers in; a query with such an average goes to native SQL where the profile has none. And a decimal literal, into the decimal T-SQL types it as (decision 260): Hibernate 7.4.5 hands arithmetic over a bare decimal literal over as a Double, and EclipseLink 5.0.0 binds the literal as a float, so the server computes in floating point; converted, the server computes the source's decimal and both hand it over as a BigDecimal. Without the names the literal is written as it stands.</param>
 /// <param name="RebuildsHavingOnTheRoot">Whether the implementation rebuilds the having clause on the root of the block - the first variable of its from clause - when the first operand of the clause that carries a variable, read from the left, is a path over another one, where a run measured that it does: a path, bare or under an aggregate, an operation or a call, over an entity join, a further range variable or the enclosing block; constants and parameters carry none, and a CASE or a subquery met first leaves the clause as written. Rebuilt, every path of the clause names the root's attribute of that name, so the query is refused when it runs where the root has none (an invalid query key) and answers other rows without an error where it has one. The builder writes such a query in native SQL (decision 113). EclipseLink 5.0.0 rebuilds it (measured over the FIBEN catalog, decision 149, and pinned by the Java suite), Hibernate 7.4.5 reads every path as it stands.</param>
 /// <param name="RefusesBinaryVersion">Whether the implementation refuses a version attribute over a binary type at deployment, where a run measured that it does (decision 179): the specification admits a version of an integral or a timestamp type only (Jakarta Persistence 3.2 §11.1.54), and a binary version - the row version of SQL Server, EF Core's <c>[Timestamp] byte[]</c> - is a value the database produces. The builder then writes the column read-only without <c>@Version</c> and reports the loss. EclipseLink 5.0.0 refuses it (<c>EclipseLink-7168</c>, measured by the experiment run of 2026-10-24 and pinned by the Java suite's BinaryVersionClaimsTest), Hibernate 7.4.5 accepts it.</param>
 /// <param name="RefusesFullJoin">Whether the implementation's query language has no full outer join, where a run measured that its parser refuses one (decision 180): the specification knows the inner and the left join only (§4.4.5), the right and the full join are extensions. The visitor then reports the join as unspoken and the query goes out in native SQL (decision 113), which has the join. EclipseLink 5.0.0 refuses it with a syntax error (measured by the experiment run of 2026-10-24 and pinned by the Java suite's FullJoinClaimsTest), HQL of Hibernate 7.4.5 reads it.</param>
@@ -79,7 +79,7 @@ public sealed record JpaImplementationProfile(
     bool DropsJoinsInSetOperations = false,
     bool ResolvesNamesAsAttributesBeforeEntities = false,
     bool RebuildsHavingOnTheRoot = false,
-    JpaAverageCasts? AverageCasts = null,
+    JpaNumberCasts? NumberCasts = null,
     bool RefusesBinaryVersion = false,
     bool RefusesFullJoin = false,
     bool JoinBindsToTheLastRangeVariable = false,
@@ -101,15 +101,57 @@ public sealed record JpaImplementationProfile(
     bool GuidAsText = false);
 
 /// <summary>
-/// The type names a Jakarta Persistence implementation converts an average into so that it
-/// answers what SQL's AVG answers (decision 161), each measured against SQL Server: an
-/// integer, a long, and a decimal of SQL's precision and scale, the last a format with the
-/// precision as <c>{0}</c> and the scale as <c>{1}</c>.
+/// The type names a Jakarta Persistence implementation converts a number into, each measured
+/// against SQL Server: an integer, a long, and a decimal of a stated precision and scale, the
+/// last a format with the precision as <c>{0}</c> and the scale as <c>{1}</c> - what an average
+/// is converted into so that it answers what SQL's AVG answers (decision 161), and the decimal
+/// a decimal literal is converted into (decision 260).
 /// </summary>
 /// <param name="Int">The integer: Hibernate 7.4.5 <c>Integer</c>, EclipseLink 5.0.0 <c>INTEGER</c>.</param>
 /// <param name="Long">The long: Hibernate <c>Long</c>, EclipseLink <c>BIGINT</c>.</param>
 /// <param name="Decimal">The decimal: Hibernate <c>BigDecimal({0},{1})</c>, EclipseLink <c>DECIMAL({0},{1})</c>.</param>
-public sealed record JpaAverageCasts(string Int, string Long, string Decimal);
+public sealed record JpaNumberCasts(string Int, string Long, string Decimal)
+{
+    /// <summary>The name of the decimal of the given precision and scale.</summary>
+    public string DecimalOf(int precision, int scale)
+        => string.Format(System.Globalization.CultureInfo.InvariantCulture, Decimal, precision, scale);
+}
+
+/// <summary>
+/// The decimal T-SQL types a decimal literal as, from its spelling (decision 260, measured
+/// against SQL Server): the scale is the number of digits after the point, the precision the
+/// significant digits before it and the scale, at least one - <c>0.0</c> is numeric(1,1),
+/// <c>1.0</c> numeric(2,1), <c>100.0</c> numeric(4,1), <c>0.05</c> numeric(2,2), <c>1.50</c>
+/// numeric(3,2). A sign does not count.
+/// </summary>
+public static class JpaDecimalLiteral
+{
+    /// <summary>The largest precision of SQL Server's decimal; a literal longer than this is refused by the server.</summary>
+    private const int MaximumPrecision = 38;
+
+    /// <summary>The precision and scale of the literal, or null where the text is no plain decimal number - an exponent, a currency sign, more digits than a decimal holds.</summary>
+    public static (int Precision, int Scale)? TypeOf(string text)
+    {
+        var digits = text.Trim();
+        if (digits.Length > 0 && digits[0] is '+' or '-')
+        {
+            digits = digits[1..];
+        }
+
+        var point = digits.IndexOf('.');
+        var whole = point < 0 ? digits : digits[..point];
+        var fraction = point < 0 ? string.Empty : digits[(point + 1)..];
+
+        if (whole.Length + fraction.Length == 0 || !whole.All(char.IsAsciiDigit) || !fraction.All(char.IsAsciiDigit))
+        {
+            return null;
+        }
+
+        var scale = fraction.Length;
+        var precision = Math.Max(1, whole.TrimStart('0').Length + scale);
+        return precision > MaximumPrecision ? null : (precision, scale);
+    }
+}
 
 /// <summary>
 /// The type names a Jakarta Persistence implementation converts the ISO text of a temporal

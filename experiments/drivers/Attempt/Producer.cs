@@ -2,7 +2,10 @@ using System.Text.Json.Nodes;
 
 namespace Experiments.Drivers.Attempts;
 
-internal sealed record Prices(string? Date, string? Source, decimal UsdPerMillionIn, decimal UsdPerMillionOut);
+/// <summary>A higher price of a request whose input tokens are above a threshold, applied to the whole request.</summary>
+internal sealed record PriceTier(long InputTokens, decimal UsdPerMillionIn, decimal UsdPerMillionOut);
+
+internal sealed record Prices(string? Date, string? Source, decimal UsdPerMillionIn, decimal UsdPerMillionOut, PriceTier? Above = null);
 
 internal sealed record Machine(decimal Watts, decimal UsdPerKwh);
 
@@ -96,7 +99,8 @@ internal sealed class Producer
                     Json.Str(prices, "date"),
                     Json.Str(prices, "source"),
                     Json.Decimal(prices, "usdPerMillionIn") ?? throw new DriverException($"{file}: \"prices\" has no \"usdPerMillionIn\"."),
-                    Json.Decimal(prices, "usdPerMillionOut") ?? throw new DriverException($"{file}: \"prices\" has no \"usdPerMillionOut\".")),
+                    Json.Decimal(prices, "usdPerMillionOut") ?? throw new DriverException($"{file}: \"prices\" has no \"usdPerMillionOut\"."),
+                    Tier(file, Json.Obj(prices, "above"))),
             Machine = machine is null
                 ? null
                 : new Machine(
@@ -105,6 +109,14 @@ internal sealed class Producer
             Extra = Json.Obj(root, "extra") ?? [],
         };
     }
+
+    /// <summary>`prices.above`: the threshold in input tokens of one request and the prices of a request above it.</summary>
+    private static PriceTier? Tier(string file, JsonObject? above) => above is null
+        ? null
+        : new PriceTier(
+            Json.Long(above, "inputTokens") is > 0 and var threshold ? threshold : throw new DriverException($"{file}: \"prices.above\" has no \"inputTokens\" above 0."),
+            Json.Decimal(above, "usdPerMillionIn") ?? throw new DriverException($"{file}: \"prices.above\" has no \"usdPerMillionIn\"."),
+            Json.Decimal(above, "usdPerMillionOut") ?? throw new DriverException($"{file}: \"prices.above\" has no \"usdPerMillionOut\"."));
 
     public string? ExtraString(string name) => Json.Str(Extra, name) is { Length: > 0 } text ? text : null;
 

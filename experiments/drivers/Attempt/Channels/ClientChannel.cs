@@ -127,8 +127,9 @@ internal sealed class ClientChannel(Producer producer) : IChannel
             throw new DriverException($"{producer.File}: --measure-context needs \"capture\": true in \"extra\".");
         }
 
+        CheckSettings();
         command = ResolveCommand(producer.ExtraString("command") ?? throw new DriverException($"{producer.File}: \"extra.command\" is missing."));
-        workingDirectory = Path.GetFullPath(producer.ExtraString("workingDirectory") ?? throw new DriverException($"{producer.File}: \"extra.workingDirectory\" is missing."));
+        workingDirectory = Path.GetFullPath(WorkingDirectory(producer));
         CheckWorkingDirectory();
 
         // The client is asked for its version once per run. The answer names the frontend of every attempt.
@@ -142,6 +143,51 @@ internal sealed class ClientChannel(Producer producer) : IChannel
 
         frontend = $"{Path.GetFileNameWithoutExtension(command)} {Text.OneLine(version, 80)}";
         CheckWorkingDirectory();
+    }
+
+    /// <summary>The producer file names the command, its arguments and one way to the working directory. Their values are checked at the start of a call.</summary>
+    public void CheckSettings()
+    {
+        if (producer.ExtraString("command") is null)
+        {
+            throw new DriverException($"{producer.File}: \"extra.command\" is missing.");
+        }
+
+        if (producer.Extra["args"] is not JsonArray)
+        {
+            throw new DriverException($"{producer.File}: \"extra.args\" is missing. It is the array of the arguments of every call.");
+        }
+
+        var literal = producer.ExtraString("workingDirectory");
+        var variable = producer.ExtraString("workingDirectoryVariable");
+        if ((literal is null) == (variable is null))
+        {
+            throw new DriverException($"{producer.File}: \"extra\" names one of \"workingDirectory\" and \"workingDirectoryVariable\".");
+        }
+    }
+
+    /// <summary>
+    /// The folder the client runs in: <c>extra.workingDirectory</c>, or the value of the environment
+    /// variable <c>extra.workingDirectoryVariable</c> names, so that a producer file in git carries no
+    /// path of a user's machine. Exactly one of the two.
+    /// </summary>
+    internal static string WorkingDirectory(Producer producer)
+    {
+        var literal = producer.ExtraString("workingDirectory");
+        var variable = producer.ExtraString("workingDirectoryVariable");
+        if (literal is not null && variable is not null)
+        {
+            throw new DriverException($"{producer.File}: \"extra\" names both \"workingDirectory\" and \"workingDirectoryVariable\". It names one of them.");
+        }
+
+        if (variable is not null)
+        {
+            return Environment.GetEnvironmentVariable(variable) is { Length: > 0 } value
+                ? value.Trim()
+                : throw new DriverException($"The environment variable {variable}, named by {producer.File} as the working directory of the client, is not set.");
+        }
+
+        return literal ?? throw new DriverException($"{producer.File}: \"extra.workingDirectory\" or \"extra.workingDirectoryVariable\" is missing.");
     }
 
     /// <summary>

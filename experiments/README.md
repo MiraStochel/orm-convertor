@@ -2,13 +2,13 @@
 
 Comparison of ORM translation by a language model with translation by a deterministic tool: correctness, time and money.
 
-This folder is self-contained. It holds the method, the inputs, the prompts, the records of runs and the results. It reads nothing from `ORMConvertor/` and `docs/`, and nothing there depends on it. The tool is one producer among others and is used only through its public interface (the HTTP API of a released version).
+This folder is self-contained. It holds the method, the inputs, the prompts, the records of runs and the results. Nothing in a run reads `ORMConvertor/` or `docs/`, and nothing there depends on this folder. The one program that read the tool's test data is the import of the inputs, run once at a named commit and kept as provenance (`inputs/_import/`). The tool is one producer among others and is used only through its public interface (the HTTP API of a released version).
 
 ## Documents
 
 | File | Content |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | the protocol: questions, inputs, producers, channels, correctness, time, cost, integrity, open questions |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | the protocol: questions, inputs, producers, channels, correctness, time, cost, integrity, the questions answered before the freeze |
 | [`FORMATS.md`](FORMATS.md) | the files the parts exchange: an input, cells, a prompt, a reply, a run folder, a verdict, a producer file, the interface of the judge |
 | [`PACKAGE.md`](PACKAGE.md) | the attempt package: prompts handed to another person on another computer, and what comes back |
 | [`PRELIMINARY.md`](PRELIMINARY.md) | the runs made before this method and why their numbers are not used |
@@ -29,7 +29,7 @@ experiments/
   corpus/<Framework>/         the documentation of a target as `exp corpus fetch` downloads it
                               (not in git)
   producers/                  one settings file per producer: model, channel, parameters, price list
-                              with its date; examples/ per protocol
+                              with its date; examples/ per protocol; README with what is set at the freeze
   judge/dotnet/               judge of the targets Dapper, EFCore, NHibernate
   judge/java/                 judge of the targets Hibernate, EclipseLink, MyBatis, run in a container
   judge/compose.yml           the SQL Server and the container of the Java judge
@@ -42,7 +42,11 @@ experiments/
   packages/                   records of the packages handed out (a package is built on demand)
   runs/<date>-<name>/         one run: manifest, cells, ledger, prompts, replies, verdicts, items,
                               timings, summary
+  work/                       not in git: lists of cells before a run copies them, checks of the
+                              inputs, scratch
 ```
+
+A package is built outside the repository (`exp package build --out <folder>`): it leaves the site, and only its record in `packages/` stays.
 
 A folder appears with its first content.
 
@@ -59,7 +63,7 @@ A folder appears with its first content.
 
 The rule: git holds everything that defines a run and everything that cannot be produced again. A reply of a model cannot be produced again, so it is in git. What a command produces from git stays out.
 
-Before a run folder is committed, its files are checked for account e-mail addresses, keys and absolute user paths (`exp check`). `runs/<run>/work/` and `corpus/` are ignored by git.
+Before a run folder is committed, its files are checked for account e-mail addresses, keys and absolute user paths (`exp check`). Git ignores every folder named `work/` (the one of a run, `work/` of this folder, those of the judges), `corpus/`, and the build output of the Java judge.
 
 ## Earlier runs
 
@@ -69,15 +73,15 @@ Runs of a language model recorded elsewhere in this repository predate this meth
 
 | Part | State |
 |---|---|
-| method, formats, package format | written, open to change until the first run |
+| method, formats, package format | written, open to change until the first run. The questions of models, sample, attempts and the channel of the headline numbers are answered (`METHODOLOGY.md` 12). |
 | inputs | `matrix` (query categories from every source framework that states them) and `external` (excerpts of open-source projects, judged to level 3). References of `matrix` are verified against stored expected results, none yet by running the source. |
-| adversarial inputs | `adversarial-model`, `adversarial-tool` and `untranslatable`: hand-written, each for one target, each with hand-written replies judged by both judges that show what the input is chosen for. The inputs `…-MF1` and `…-TF1` trap on facts of the mapping, read through queries. The membership of `adversarial-tool` was checked against the tool of 2026-12-16 (the working tree after commit `9e10655` with the fixes of that day): the items it translated in both variants moved to `adversarial-model`. Three inputs whose source methods were all named `Query` had them renamed after their items, and the check was repeated over them: the one item the tool translated in both variants is a control, which stays (`inputs/README.md`). A run measures a release of the tool, and the membership is checked again against it. |
+| adversarial inputs | `adversarial-model`, `adversarial-tool` and `untranslatable`: hand-written, each for one target, each with hand-written replies judged by both judges that show what the input is chosen for. The inputs `…-MF1` and `…-TF1` trap on facts of the mapping, read through queries. The membership of `adversarial-tool` was checked against the tool of 2026-12-16 (the working tree after commit `9e10655` with the fixes of that day): the items it translated in both variants moved to `adversarial-model`. Three inputs whose source methods were all named `Query` had them renamed after their items, and the check was repeated over them: the one item the tool translated in both variants is a control, which stays (`inputs/README.md`). On 2026-12-17 the membership was checked against the tree that carries `2.5.0`, before the tag, with instances published from the working tree: two items of `Dapper-Hibernate-TF1` moved to a new input `adversarial-model/Dapper-Hibernate-MF1`. It is confirmed against the tag at the freeze, where the instances are built from the tag. |
 | inputs not in the folder | query sets of public benchmarks, which need databases of gigabytes. |
 | prompt templates | `schema-1`, `no-schema-1`, and for the further variants `repair-1`, `tools-1` and `docs-1` |
 | corpus of the documentation | the documentation of five targets at their pinned versions, from the projects' repositories (`prompts/corpus.json`); none of NHibernate, whose reference documentation is under a licence a prompt cannot meet. Fetched and checked; its retrieval was read over the prompts of `docs` of a scratch run and returns passages on the constructs of the input for most cells, mixed with passages that only share words. |
 | judges | both pass their self-tests. A rehearsal took the tool's artifacts of every cell of the three adversarial populations and of a stratified sample of `matrix` and `external` (quota 1, both variants) through both. Both judge a run in batches; the .NET judge judged the 580 verdicts of the .NET cells of that rehearsal in about 70 seconds, against about 7 seconds per verdict with a process for each, and wrote the verdicts a process for each writes. |
 | drivers | `exp` and `attempt` pass their tests. The tool's driver ran against two instances of the tool, over the cells of that rehearsal and, on a few cells, with `--cold`, over cells of `tools` and `docs` and through `exp repair`. The drivers of the model channels ran against stub servers and a stub client only: no request has been sent to a model. The loop of tool calls of the variant `tools` ran against stub servers, a stub of the judge and a test corpus only. The prompts of `docs` were rendered over the real corpus in a scratch run. `exp repair` ran over a scratch run with hand-written replies, the .NET judge and a package. |
-| producer settings | examples only |
+| producer settings | a file for every method tried before and for each model the method names: the tool at `2.5.0`, four models of Anthropic over `api`, two through Claude Code, Codex and ChatGPT through packages, Qwen3.5-9B on `local`. The driver reads and checks each of them, none sent a request. What is set, read or measured at the freeze is listed in `producers/README.md`. A producer can join a run after its freeze (`exp run add-producer`). |
 | runs | none |
 
 ## Order of work

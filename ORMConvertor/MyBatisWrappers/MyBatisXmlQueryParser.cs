@@ -53,7 +53,7 @@ public sealed class MyBatisXmlQueryParser(
         {
             filled.Add(element.Name.LocalName == "select"
                 ? ReadSelect(element, namespaceName, entityMaps)
-                : RefuseWritingStatement(element.Attribute("id")?.Value, $"<{element.Name.LocalName}>"));
+                : RefuseWritingStatement(element.Attribute("id")?.Value, namespaceName, $"<{element.Name.LocalName}>"));
         }
 
         return filled;
@@ -62,7 +62,7 @@ public sealed class MyBatisXmlQueryParser(
     private AbstractQueryBuilder ReadSelect(XElement select, string namespaceName, IReadOnlyList<EntityMap>? entityMaps)
     {
         var id = select.Attribute("id")?.Value;
-        var builder = Named(id);
+        var builder = Named(id, namespaceName);
 
         if (string.IsNullOrWhiteSpace(id))
         {

@@ -121,8 +121,8 @@ int** solve_problem(glp_prob *lp, int Q, int F, int *objective, int *selected) {
 
     if (result != 0) {
         printf("No feasible solution found.\n");
-        // Inside a container stdout is a pipe and fully buffered, so without the flush the
-        // line reached the log only with the output of the next call.
+        // Inside a container stdout is a pipe and fully buffered; the flush puts the line
+        // into the log now rather than with the output of the next call.
         fflush(stdout);
         return NULL;
     }
@@ -147,7 +147,7 @@ int** solve_problem(glp_prob *lp, int Q, int F, int *objective, int *selected) {
 // Entry point for C# (P/Invoke) or C.
 //
 // Arguments:
-//   mem           : int64_t[MEM] memory requirements, flat array
+//   mem           : int64_t[Q*F] memory requirements, flat array
 //   cost          : double[Q*F] cost table, flat array
 //   z             : int[Q] weights
 //   MEM           : (int64_t) total available memory

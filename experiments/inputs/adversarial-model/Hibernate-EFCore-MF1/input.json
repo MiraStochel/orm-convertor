@@ -7,7 +7,8 @@
     "category": "a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order"
   },
   "origin": {
-    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project.",
+    "firstPublic": "2026-12-17"
   },
   "files": [
     { "file": "ShopClient.java", "lang": "java" },

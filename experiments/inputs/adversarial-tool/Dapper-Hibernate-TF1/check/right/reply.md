@@ -79,14 +79,6 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 
 public class ShopQueries {
-    public static Query findPriceHistory(EntityManager em) {
-        return em.createQuery("select h.ProductId, h.ValidFrom, h.Price from ShopPriceHistory h");
-    }
-
-    public static Query findPricesOf(EntityManager em, int productId) {
-        return em.createQuery("select h.ProductId, h.ValidFrom, h.Price from ShopPriceHistory h where h.ProductId = :productId").setParameter("productId", productId);
-    }
-
     public static Query findCoupon(EntityManager em, String code) {
         return em.createQuery("select c from ShopCoupon c where c.Code = :code").setParameter("code", code);
     }

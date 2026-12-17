@@ -1,0 +1,7 @@
+reply	target	item	status
+source	Dapper	FindPriceHistory	agrees
+source	Dapper	FindPricesOf	agrees
+right	Hibernate	FindPriceHistory	agrees
+right	Hibernate	FindPricesOf	agrees
+wrong	Hibernate	FindPriceHistory	differs
+wrong	Hibernate	FindPricesOf	differs

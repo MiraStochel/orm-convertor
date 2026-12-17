@@ -112,9 +112,15 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
             ? (int)bound
             : throw new DriverException($"{Producer.File}: \"extra.maxToolCalls\" is a whole number from 0 to 1000.");
 
-    public virtual Task PrepareAsync(RunFolder run, MakeOptions options, TextWriter output, CancellationToken cancellation)
+    public Task PrepareAsync(RunFolder run, MakeOptions options, TextWriter output, CancellationToken cancellation)
     {
+        CheckSettings();
         Producer.ApiKey();
+        return Task.CompletedTask;
+    }
+
+    public virtual void CheckSettings()
+    {
         _ = Endpoint;
         _ = MaxToolCalls;
         var body = Body(new JsonArray(UserMessage("prompt")), null);
@@ -127,8 +133,6 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         {
             throw new DriverException($"{Producer.File}: \"extra\" adds tools or a system prompt. An attempt carries neither, and the tools of the variant tools are the driver's.");
         }
-
-        return Task.CompletedTask;
     }
 
     /// <summary>The body with the fields of <c>extra</c> merged in.</summary>
@@ -281,6 +285,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         var reasoning = new StringBuilder();
         var notes = new List<string>();
         long? tokensIn = null, tokensOut = null, tokensReasoning = null, cacheRead = null, cacheWrite = null;
+        decimal? listPrice = null;
         var requests = 0;
         var calls = 0;
         var exhausted = false;
@@ -316,6 +321,12 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
             tokensReasoning = Add(tokensReasoning, part.TokensReasoning);
             cacheRead = Add(cacheRead, part.TokensCacheRead);
             cacheWrite = Add(cacheWrite, part.TokensCacheWrite);
+
+            // Each request is priced on its own: a tier of the price list applies to the input of one request, not to the sum.
+            if (Cost.FromPrices(Producer.Prices, part.TokensIn, part.TokensOut, part.TokensReasoning, ReasoningInsideOutput) is { } price)
+            {
+                listPrice = (listPrice ?? 0m) + price;
+            }
             foreach (var note in state.Notes.Concat(part.Notes).Where(note => !notes.Contains(note)))
             {
                 notes.Add(note);
@@ -437,7 +448,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         (outcome.TokensIn, outcome.TokensOut, outcome.TokensReasoning, outcome.TokensCacheRead, outcome.TokensCacheWrite) = (tokensIn, tokensOut, tokensReasoning, cacheRead, cacheWrite);
         outcome.Notes.Add($"requests {requests}, {string.Join(", ", counts.Select(count => $"{count.Key} {count.Value}"))}, tool seconds {Text.Seconds(toolSeconds)}");
         outcome.Notes.AddRange(notes);
-        Cost.Apply(Producer, outcome, ReasoningInsideOutput);
+        Cost.Apply(Producer, outcome, ReasoningInsideOutput, listPrice);
 
         var document = new JsonObject
         {

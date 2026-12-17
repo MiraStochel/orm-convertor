@@ -2,7 +2,8 @@
   "openapi": "3.1.1",
   "info": {
     "title": "ORMConvertor",
-    "version": "2.4.2"
+    "description": "The REST interface of ORMConvertor, a tool that translates entities, mappings and queries between Dapper, NHibernate, EF Core, Hibernate, EclipseLink and MyBatis.\n\nPaths are relative to the path base `/orm`. Enums travel as numbers, in requests and in responses; the schema of every enum lists its values with their names, and `GET /required-content` names every framework beside its number. A request the tool refuses answers `400` with RFC 9457 problem details whose `detail` says what to change; a body that is not JSON of the request's shape gets an empty `400` from the framework.",
+    "version": "2.5.0"
   },
   "servers": [
     {
@@ -13,8 +14,10 @@
     "/required-content": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Inputs and examples"
         ],
+        "summary": "The frameworks and the input units each one reads",
+        "description": "Lists the frameworks the tool reads, each with the number of its enum value (`ormType`), its name (`ormName`) and the units an input in it is made of: one unit per language the framework reads. It is the legend of the other calls: `ormType` is what `POST /convert` takes as `sourceOrm` and `targetOrm`, `contentType` is what a source of `POST /convert` declares, and `id` is the key of the unit's sample in `GET /samples`.",
         "operationId": "RequiredContent",
         "responses": {
           "200": {
@@ -36,8 +39,10 @@
     "/required-content-advisor": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Advisor"
         ],
+        "summary": "The frameworks and the units the Advisor screen collects",
+        "description": "The list of `GET /required-content` for the Advisor: for every framework the screen offers as a source, the units every query shares (`required`) and the query templates (`queries`). The `id` of a unit is the key of its sample in `GET /samples-advisor`.",
         "operationId": "RequiredContentAdvisor",
         "responses": {
           "200": {
@@ -59,8 +64,10 @@
     "/convert": {
       "post": {
         "tags": [
-          "Endpoints"
+          "Conversion"
         ],
+        "summary": "Translate an input from one framework into another",
+        "description": "Reads the units of the request as the source framework, completes the mapping from the database catalog where the instance has one configured, and generates the artifacts of the target framework. The answer carries the artifacts (`sources`), the diagnostic records of what did not travel as the source stated it (`records`), one row per mapping fact with its origin and outcome (`facts`), and the record of the run: its identifier, the versions of the tool and of both frameworks, the dialects, the state of the catalog and the limits of the instance. A conversion that translated a part of the input, or none of it, answers `200` all the same and says so in the records. `400` is for a request that cannot be acted on: an unknown framework, a missing `sources` list, a unit that is `null`.",
         "operationId": "Convert",
         "requestBody": {
           "content": {
@@ -99,8 +106,11 @@
     "/samples": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Inputs and examples"
         ],
+        "summary": "A sample for every input unit",
+        "description": "An object keyed by the `id` of a unit of `GET /required-content`; the value is a sample of that unit's content. The samples of the units of one framework are together one input `POST /convert` accepts.",
+        "operationId": "Samples",
         "responses": {
           "200": {
             "description": "OK",
@@ -121,8 +131,11 @@
     "/samples-advisor": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Advisor"
         ],
+        "summary": "A sample for every unit of the Advisor screen",
+        "description": "An object keyed by the `id` of a unit of `GET /required-content-advisor`; the value is a sample of that unit's content.",
+        "operationId": "SamplesAdvisor",
         "responses": {
           "200": {
             "description": "OK",
@@ -143,8 +156,10 @@
     "/examples": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Inputs and examples"
         ],
+        "summary": "Examples as whole conversion inputs",
+        "description": "Every example states its direction and its units. Sent to `POST /convert` unchanged, as `sourceOrm`, `targetOrm` and `sources`, an example is a complete request.",
         "operationId": "Examples",
         "responses": {
           "200": {
@@ -166,8 +181,10 @@
     "/ldbc": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Query catalogs"
         ],
+        "summary": "The read queries of the LDBC Social Network Benchmark",
+        "description": "The entity units over the LDBC tables and every read query of the specification: its T-SQL text, its parameters with example values, how much of it the tool translates, the targets that refuse it or write it in native SQL, and for a query of the Interactive workload its binding to the validation set. A query is converted by sending the entity units and its text as one more unit of content type `SqlQuery` to `POST /convert`.",
         "operationId": "Ldbc",
         "responses": {
           "200": {
@@ -186,8 +203,10 @@
     "/fiben": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Query catalogs"
         ],
+        "summary": "The queries of the FIBEN benchmark",
+        "description": "The entity units over the FIBEN tables and every query of the benchmark: the questions it answers, the tables it reads, its columns and ordering key, its T-SQL text, the benchmark's own text and how much of it the tool translates. A query is converted by sending the entity units of its `tables` and its text as one more unit of content type `SqlQuery` to `POST /convert`.",
         "operationId": "Fiben",
         "responses": {
           "200": {
@@ -206,8 +225,10 @@
     "/sede": {
       "get": {
         "tags": [
-          "ORMConvertorAPI"
+          "Query catalogs"
         ],
+        "summary": "The human-reviewed queries of the Stack Exchange Data Explorer set",
+        "description": "The entity units over the SEDE tables and every human-reviewed query of the set: its title and description, its author's licence and address, its parameters with the values a run binds, the tables it reads, its columns and ordering key, its T-SQL text, the author's text and how much of it the tool translates. A query is converted by sending the entity units of its `tables` and its text as one more unit of content type `SqlQuery` to `POST /convert`.",
         "operationId": "Sede",
         "responses": {
           "200": {
@@ -226,8 +247,10 @@
     "/advisor-test": {
       "post": {
         "tags": [
-          "Endpoints"
+          "Advisor"
         ],
+        "summary": "Solve the selection model over given measurements",
+        "description": "Runs the ILP solver alone over the costs, the memory and the weights of the request; nothing is translated and nothing is measured. The solver is a native library built only in the Docker image; an instance without it answers `400`.",
         "operationId": "AdvisorTest",
         "requestBody": {
           "content": {
@@ -266,8 +289,10 @@
     "/advisor/run": {
       "post": {
         "tags": [
-          "Endpoints"
+          "Advisor"
         ],
+        "summary": "Measure a workload and recommend frameworks for it",
+        "description": "Translates every query of the workload into the candidate frameworks, compiles and runs the translations against the Advisor database, and solves the ILP model for the frameworks to use and the framework of every query, under the memory budget and the number of frameworks the request allows. The answer carries the selection, the assignment, the measurement of every query in every candidate, the translations that were measured and the iteration policy. The Advisor is outside the guarantees of the tool: it measures Dapper and EF Core only, it compiles and runs the code it is sent inside the instance, and it needs the Advisor database and the native solver library of the Docker image.",
         "operationId": "AdvisorRun",
         "requestBody": {
           "content": {
@@ -306,8 +331,10 @@
     "/archive": {
       "post": {
         "tags": [
-          "Endpoints"
+          "Conversion"
         ],
+        "summary": "Pack named files into a ZIP archive",
+        "description": "Packs the files of the request into one ZIP archive, each under the name the client gave it, and translates nothing; it serves the download of a whole conversion output. A name that is not a relative path - an absolute one, one with a `..` segment, one with a character a file name cannot carry - refuses the request with `400`, which names the entry.",
         "operationId": "Archive",
         "requestBody": {
           "content": {
@@ -348,21 +375,29 @@
         "type": "object",
         "properties": {
           "ormType": {
+            "description": "The framework as the number of its enum - the value a request to `/advisor/run` sends as `sourceOrm`.",
             "$ref": "#/components/schemas/ORMEnum"
+          },
+          "ormName": {
+            "type": "string",
+            "description": "The name of the framework `ormType` numbers, so that the response reads without the table of the enum. It is for the reader only: a request names a framework by its number, because enums travel as numbers."
           },
           "required": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/RequiredContentUnit"
-            }
+            },
+            "description": "The units every query of the run shares: the entity classes and their mapping. A request to `/advisor/run` sends them as `entities`."
           },
           "queries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/RequiredContentUnit"
-            }
+            },
+            "description": "The query templates the screen offers, each a unit of its own; empty where the framework has none. A request to `/advisor/run` sends each as one of its `queries`."
           }
-        }
+        },
+        "description": "What the Advisor screen collects for one source framework: the units the conversion of every query shares, and the templates of the queries it measures, each of which gets a weight. Two lists because they are two fields of the Advisor's own form - a C# unit declares its language and nothing else since decision 111, so the content type can no longer tell a query template from an entity unit."
       },
       "AdvisorRunQuery": {
         "required": [
@@ -373,9 +408,11 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "description": "The identifier of the query, chosen by the client and unique within the request. The answer keys the query's assignment, measurements and translations by it."
           },
           "query": {
+            "description": "The query as one input unit in the source framework: its content type and its content, which may not be blank.",
             "$ref": "#/components/schemas/ConversionSource"
           },
           "weight": {
@@ -384,9 +421,11 @@
               "integer",
               "string"
             ],
+            "description": "How much the query weighs in the workload - its relative frequency. A value below 1 counts as 1.",
             "format": "int32"
           }
-        }
+        },
+        "description": "Represents a single query participating in an advisor run."
       },
       "AdvisorRunRequest": {
         "required": [
@@ -399,19 +438,22 @@
         "type": "object",
         "properties": {
           "sourceOrm": {
+            "description": "The framework the entities and the queries are written for, as the number of its enum.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "entities": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The units every query shares: the entity classes and their mapping. They are converted with each query."
           },
           "queries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AdvisorRunQuery"
-            }
+            },
+            "description": "The queries of the workload, at least one, each with its weight."
           },
           "maxMemoryBytes": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -419,6 +461,7 @@
               "integer",
               "string"
             ],
+            "description": "The memory budget of the selection in bytes, held against the bytes one execution allocated. Zero or less means no budget.",
             "format": "int64"
           },
           "maxFrameworksToSelect": {
@@ -427,6 +470,7 @@
               "integer",
               "string"
             ],
+            "description": "The largest number of frameworks the selection may use together.",
             "format": "int32"
           },
           "targetFrameworks": {
@@ -436,9 +480,11 @@
             ],
             "items": {
               "$ref": "#/components/schemas/ORMEnum"
-            }
+            },
+            "description": "The candidate frameworks, as numbers of the enum. Omitted or empty, the candidates are the frameworks the Advisor measures - Dapper and EF Core; a framework it does not measure is left out, and a request left with no candidate is refused."
           }
-        }
+        },
+        "description": "Minimal payload for kicking off an advisor optimization run."
       },
       "AdvisorRunResult": {
         "required": [
@@ -454,13 +500,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ORMEnum"
-            }
+            },
+            "description": "The frameworks the selection uses, as numbers of the enum."
           },
           "queryAssignments": {
             "type": "object",
             "additionalProperties": {
               "$ref": "#/components/schemas/ORMEnum"
-            }
+            },
+            "description": "The framework every query is assigned to, keyed by the identifier of the query."
           },
           "measurements": {
             "type": "object",
@@ -469,18 +517,22 @@
               "additionalProperties": {
                 "$ref": "#/components/schemas/BenchmarkMeasurementDto"
               }
-            }
+            },
+            "description": "The measurement of every query in every candidate framework, keyed by the identifier of the query and then by the framework."
           },
           "translations": {
             "type": "object",
             "additionalProperties": {
               "$ref": "#/components/schemas/AdvisorTranslationsDto"
-            }
+            },
+            "description": "The artifacts the run compiled and measured, keyed by the framework - every candidate, not only the selected ones."
           },
           "policy": {
+            "description": "The iteration policy the run measured under.",
             "$ref": "#/components/schemas/BenchmarkPolicyDto"
           }
-        }
+        },
+        "description": "Advisor response containing the recommended framework selection, the collected benchmark measurements for each query/framework pair, and the translations those measurements were taken of (decision 059)."
       },
       "AdvisorSolveRequest": {
         "required": [
@@ -503,7 +555,8 @@
                 "string"
               ],
               "format": "int64"
-            }
+            },
+            "description": "The memory one execution allocates, per query and framework: a flat array of Q*F values, the pair of query q and framework f at index q*F + f."
           },
           "cost": {
             "type": "array",
@@ -514,7 +567,8 @@
                 "string"
               ],
               "format": "double"
-            }
+            },
+            "description": "The runtime cost, per query and framework: a flat array of Q*F values in the same order as `memory`."
           },
           "z": {
             "type": "array",
@@ -525,7 +579,8 @@
                 "string"
               ],
               "format": "int32"
-            }
+            },
+            "description": "The weight of every query: Q values."
           },
           "mem": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -533,6 +588,7 @@
               "integer",
               "string"
             ],
+            "description": "The memory budget of the selection.",
             "format": "int64"
           },
           "n": {
@@ -541,6 +597,7 @@
               "integer",
               "string"
             ],
+            "description": "The largest number of frameworks the selection may use.",
             "format": "int32"
           },
           "q": {
@@ -549,6 +606,7 @@
               "integer",
               "string"
             ],
+            "description": "The number of queries.",
             "format": "int32"
           },
           "f": {
@@ -557,9 +615,11 @@
               "integer",
               "string"
             ],
+            "description": "The number of frameworks.",
             "format": "int32"
           }
-        }
+        },
+        "description": "The input of the ILP model alone, with the measurements given rather than taken: for Q queries and F frameworks, the cost and the memory of every pair, the weight of every query and the two constraints of the selection."
       },
       "AdvisorSolveResponse": {
         "required": [
@@ -576,6 +636,7 @@
               "integer",
               "string"
             ],
+            "description": "The status of the solver: 0 on success, negative on an error.",
             "format": "int32"
           },
           "objective": {
@@ -584,6 +645,7 @@
               "integer",
               "string"
             ],
+            "description": "The best combined runtime the solver found.",
             "format": "int32"
           },
           "selected": {
@@ -595,7 +657,8 @@
                 "string"
               ],
               "format": "int32"
-            }
+            },
+            "description": "Which frameworks the selection uses: F values, non-zero at the index of a selected framework."
           },
           "assignment": {
             "type": "array",
@@ -606,9 +669,11 @@
                 "string"
               ],
               "format": "int32"
-            }
+            },
+            "description": "The framework every query is assigned to: Q values, each the index of a framework."
           }
-        }
+        },
+        "description": "What the ILP solver answered."
       },
       "AdvisorTranslationsDto": {
         "required": [
@@ -621,7 +686,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The entity artifacts of the framework, once for the whole run."
           },
           "queries": {
             "type": "object",
@@ -630,9 +696,11 @@
               "items": {
                 "$ref": "#/components/schemas/ConversionSource"
               }
-            }
+            },
+            "description": "The artifacts of every query, keyed by the identifier of the query."
           }
-        }
+        },
+        "description": "One framework's translated artifacts exactly as the run compiled and measured them (decision 059): the entity artifacts once - each query's conversion of the same entity inputs emits the same ones - and each query's own artifacts under the id the measurements use. Keyed like `Measurements`: every candidate framework, not only the selected ones."
       },
       "ArchiveFile": {
         "required": [
@@ -642,12 +710,15 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the entry: a path relative to the directory the archive is unpacked into, with no leading separator, no `..` segment and no character a file name cannot carry (decision 199). Any other name refuses the whole request."
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "The text of the file, packed as it is."
           }
-        }
+        },
+        "description": "One file of the archive."
       },
       "ArchiveRequest": {
         "required": [
@@ -659,9 +730,11 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ArchiveFile"
-            }
+            },
+            "description": "The files of the archive, in the order they are packed."
           }
-        }
+        },
+        "description": "Files to pack into a ZIP archive, named by the client (decision 033). The endpoint packs them verbatim and translates nothing; packing lives on the server because the frontend takes no dependency that would need a package manager (decision 032)."
       },
       "BenchmarkMeasurementDto": {
         "required": [
@@ -678,6 +751,7 @@
               "number",
               "string"
             ],
+            "description": "The median time of one execution, in milliseconds.",
             "format": "double"
           },
           "allocatedBytes": {
@@ -686,6 +760,7 @@
               "integer",
               "string"
             ],
+            "description": "The mean of the bytes one execution allocated.",
             "format": "int64"
           },
           "warmupIterations": {
@@ -694,6 +769,7 @@
               "integer",
               "string"
             ],
+            "description": "The executions that ran before the measured ones.",
             "format": "int32"
           },
           "iterations": {
@@ -702,9 +778,11 @@
               "integer",
               "string"
             ],
+            "description": "The measured executions the median and the mean are over.",
             "format": "int32"
           }
-        }
+        },
+        "description": "One measured cell (decision 145): the median time of one execution, the mean bytes one execution allocated, and the warm-up and measured executions behind them."
       },
       "BenchmarkPolicyDto": {
         "required": [
@@ -721,6 +799,7 @@
               "integer",
               "string"
             ],
+            "description": "The executions of a cell that run before the measured ones and are left out.",
             "format": "int32"
           },
           "minIterations": {
@@ -729,6 +808,7 @@
               "integer",
               "string"
             ],
+            "description": "The fewest measured executions of a cell.",
             "format": "int32"
           },
           "targetMilliseconds": {
@@ -737,6 +817,7 @@
               "number",
               "string"
             ],
+            "description": "The accumulated time the measured loop of a cell runs to, in milliseconds.",
             "format": "double"
           },
           "executionTimeoutSeconds": {
@@ -745,15 +826,38 @@
               "integer",
               "string"
             ],
+            "description": "The time limit of one execution, in seconds.",
             "format": "int32"
           }
-        }
+        },
+        "description": "The iteration policy the run measured under (decisions 145 and 165), for the record of the run: the values are constants of the methodology, not of the request; the time limit of one execution among them (decision 146)."
       },
       "CatalogConnectionState": {
-        "type": "integer"
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "description": "State of the catalog connection during one completion phase. The connection lives in server configuration and the interface only shows its state (decision 030), so this is the one first-class answer to \"did the catalog take part in this translation\" - the diagnostic records carry the same fact, but only as one entry among many.\n\nValues: 0 = NotConfigured, 1 = Unused, 2 = Reached, 3 = Unreachable."
       },
       "ConversionContentType": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "type": "integer",
+        "description": "What language a conversion source or artifact is written in (decision 025). The values name a <em>language</em>, not a framework, so the vocabulary grows with ecosystems rather than with wrappers: the Java ecosystem added Java and JpqlQuery (decisions 077 and 111), and JpqlQuery serves Hibernate and EclipseLink alike.\n\nAn input unit declares its language and nothing else (decision 111): ConversionContentType.CSharp and ConversionContentType.Java are whole files with whatever they hold, and which of their classes are entities and where they hand a query over is said by the source framework, class by class. A value that names a role besides the language - ConversionContentType.CSharpEntity, ConversionContentType.CSharpQuery, ConversionContentType.CSharpLinqQuery, ConversionContentType.JavaEntity, ConversionContentType.JavaQuery - is carried only by an artifact, because the target builder wrote each artifact in one role and says so; no parser claims one of them on input.\n\nValues: 10 = CSharpEntity, 20 = CSharpQuery, 30 = XML, 40 = SqlQuery, 50 = HqlQuery, 60 = JavaEntity, 70 = JavaQuery, 80 = JpqlQuery, 90 = CSharp, 100 = Java, 110 = CSharpLinqQuery."
       },
       "ConversionFact": {
         "required": [
@@ -765,33 +869,40 @@
         "type": "object",
         "properties": {
           "entity": {
-            "type": "string"
+            "type": "string",
+            "description": "Simple name of the entity the fact belongs to."
           },
           "property": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The property the fact is about - a key part, a navigation for foreign key columns, the one column of a single-column unique constraint; null for a fact of the entity itself (table, schema, a constraint over several columns)."
           },
           "category": {
+            "description": "Category of the mapping fact, as the number of its enum.",
             "$ref": "#/components/schemas/MappingFactCategory"
           },
           "value": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The fact's value as the representation holds it - the table name, the column name, the length, the strategy, the foreign key columns joined by commas - or null where the category has no value beyond being stated (the key, a version column, a transient property). Given so that a reader can find the fact in both texts where no position is stated (SourcePosition? ConversionFact.Source, IReadOnlyList&lt;TargetPosition&gt; ConversionFact.Targets); that search is the reader's, not a statement of the tool (decision 125)."
           },
           "origin": {
+            "description": "Where the fact came from: an input unit, the catalog, or the build.",
             "$ref": "#/components/schemas/FactOrigin"
           },
           "unit": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The input unit that stated the fact, as records reference units (decision 066); null unless FactOrigin ConversionFact.Origin is FactOrigin.Source."
           },
           "outcome": {
+            "description": "What became of the fact in the target's artifacts.",
             "$ref": "#/components/schemas/FactOutcome"
           },
           "source": {
@@ -800,6 +911,7 @@
                 "type": "null"
               },
               {
+                "description": "Where the fact stands in the unit that stated it, or null where the reader stated no position (decision 125). The position is the reader's statement, computed by the builder base from the reading scope the reader opened; a fact without one is not a fact without a source, only one whose reader did not say where.",
                 "$ref": "#/components/schemas/SourcePosition"
               }
             ]
@@ -808,9 +920,11 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TargetPosition"
-            }
+            },
+            "description": "Where the fact stands in the artifacts of its entity, as many places as the builder marked while writing them (decision 125); empty where the builder marked nothing. A builder that marks nothing is complete all the same - the ledger row stands, only the position is missing - which is what keeps the layer optional for a new framework (S1)."
           }
-        }
+        },
+        "description": "One mapping fact of the representation at generation time, with where it came from and what became of it (decision 124). The records of decision 010 say what did <em>not</em> travel - a loss, a convention, a supplied value; a fact that travelled had no record, so a reader comparing input and output had nothing to pair them by. This is that sentence, one per fact, written by the builder base alone: every write into the representation goes through its methods, so no parser and no builder has to say anything for the ledger to be complete, and a new framework pays nothing for it (S1)."
       },
       "ConversionRecord": {
         "required": [
@@ -821,9 +935,11 @@
         "type": "object",
         "properties": {
           "kind": {
+            "description": "The event the record describes, as the number of its enum.",
             "$ref": "#/components/schemas/ConversionRecordKind"
           },
           "framework": {
+            "description": "Target framework of the conversion the record belongs to.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "artifact": {
@@ -832,6 +948,7 @@
                 "type": "null"
               },
               {
+                "description": "The artifact concerned; null when the record concerns the entity as a whole rather than one of its artifacts.",
                 "$ref": "#/components/schemas/ConversionContentType"
               }
             ]
@@ -840,13 +957,15 @@
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "Simple name of the entity concerned; null where the record concerns none."
           },
           "property": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The property concerned; null where the record concerns the entity as a whole or none."
           },
           "category": {
             "oneOf": [
@@ -854,6 +973,7 @@
                 "type": "null"
               },
               {
+                "description": "Category of the mapping fact; null for facts outside the descriptor's vocabulary, such as the language type of a property.",
                 "$ref": "#/components/schemas/MappingFactCategory"
               }
             ]
@@ -864,6 +984,7 @@
                 "type": "null"
               },
               {
+                "description": "Query capability the record concerns; null for records of the entity branch. A query loss is about an instruction, not a mapping fact, so it needs its own vocabulary (decision 022).",
                 "$ref": "#/components/schemas/QueryFeature"
               }
             ]
@@ -872,21 +993,36 @@
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The input unit the record came from: the unit's client-given name, or \"unit N\" with the unit's 1-based position in the request where no name was sent. Carried only by records whose origin is the reading of one unit; a record about the merged entity, the completion phase or the run names no unit, because several units may legitimately have declared the entity (decision 066)."
           },
           "query": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The query the record came from, named as the source named it - the name attribute of an hbm.xml &lt;query&gt;, of a @NamedQuery, the id of a MyBatis &lt;select&gt;. Null for every record of the mapping branch and for a query the source did not name, which is a unit's only one (decision 081). One unit may carry several queries, so the unit reference alone no longer tells the records of one document apart."
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "description": "What happened and why, as a sentence of the tool."
           }
-        }
+        },
+        "description": "One structured diagnostic record of a conversion, returned next to the artifacts rather than thrown or logged (decision 010). Carries what F11 asks for: the target framework, the artifact, the entity and property concerned, the category of the mapping fact, and the reason. A record type so that the orchestration can attribute a finished record to an input unit by copy (decision 066)."
       },
       "ConversionRecordKind": {
-        "type": "integer"
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "type": "integer",
+        "description": "The event a record describes. Deliberately not a severity scale (decision 010): each value is tied to one defined event of the conversion. Failure and Loss follow from the two descriptor states of decision 009; Convention is the record decisions 009 and 012 require when a convention enters the output; Incompleteness is what the pre-generation check finds missing without refusing the artifact - typically a fact a database catalog could still supply (decision 015). Supplied and Conflict belong to the catalog completion phase: the origin of a fact lives in the record, not in the model (decision 010), and a disagreement between source and catalog is reported, never resolved silently (decision 015). Fallback is the escape path of decision 113: a query its target's query language does not speak, written in the native SQL of the target's dialect instead. Omitted is the second form of decision 118 that a target writes beside its binding one and could not write for this query.\n\nValues: 1 = Failure, 2 = Loss, 3 = Convention, 4 = Incompleteness, 5 = Supplied, 6 = Conflict, 7 = Fallback, 8 = Omitted."
       },
       "ConversionSource": {
         "required": [
@@ -896,22 +1032,26 @@
         "type": "object",
         "properties": {
           "contentType": {
+            "description": "The language of the content, as the number of its enum. An input unit declares its language only; a generated artifact also names its role - an entity class or a query (decision 111).",
             "$ref": "#/components/schemas/ConversionContentType"
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "The text itself: the source of the unit, or the generated artifact."
           },
           "name": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "Optional label of an input unit as the client knows it - typically the file name. Records reference the unit by it (decision 066), and the queries of a bare query unit are named after it where it is an identifier without its folder and extension (decision 258); nothing else is derived from it."
           },
           "entity": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "On a generated artifact: the simple name of the entity it was generated for; null on an input unit and on a query artifact, which belongs to no entity (decision 124)."
           },
           "units": {
             "type": [
@@ -920,9 +1060,11 @@
             ],
             "items": {
               "type": "string"
-            }
+            },
+            "description": "On a generated artifact: the input units it came from, referenced as records reference units (decision 066) - the units that declared or enriched the entity, or the one unit a query was read from. Empty for an entity no unit declared, such as a synthesized junction entity; null on an input unit. Stated by the orchestration and the builder base, never guessed from names (decision 124)."
           }
-        }
+        },
+        "description": "One text of a conversion with the language it is written in: an input unit on the way in, a generated artifact on the way out."
       },
       "ConvertRequest": {
         "required": [
@@ -933,16 +1075,19 @@
         "type": "object",
         "properties": {
           "sourceOrm": {
+            "description": "The framework the input is written for, as the number of its enum.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "targetOrm": {
+            "description": "The framework the artifacts are generated for, as the number of its enum. It may equal the source.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "sources": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The input units: each one file in one language, with its content type, its content and optionally the name the records refer to it by. Which units a source framework reads is the answer of `/required-content`. A unit with blank content is left out (decision 081); a unit that is `null` refuses the request."
           },
           "declaredSourceDialect": {
             "oneOf": [
@@ -950,11 +1095,13 @@
                 "type": "null"
               },
               {
+                "description": "The dialect the source declares for its literal SQL, optional (decision 088). Omitted - the ordinary case - the source states nothing and its SQL is read as it always was; `AnotherSystem` stops that reading, so a query is not emitted and a literal column type is not read. It is stated once per conversion, beside the source framework: a dialect is a property of the database the source project speaks to, not of one file, so a mixed input is two requests rather than one with per-unit labels.",
                 "$ref": "#/components/schemas/SourceSqlDialect"
               }
             ]
           }
-        }
+        },
+        "description": "One conversion: the direction and the input units. Everything else a conversion depends on - the catalog connection, the parse limits - is a fact of the instance and is not taken from the request (decisions 030 and 092)."
       },
       "ConvertResponse": {
         "required": [
@@ -974,45 +1121,56 @@
         "properties": {
           "runId": {
             "type": "string",
+            "description": "Identifier of the conversion run (S6), fresh on every call.",
             "format": "uuid"
           },
           "toolVersion": {
-            "type": "string"
+            "type": "string",
+            "description": "Version of ORMConvertor itself, read from the assembly. S6 asks the run record to carry versions and S2 makes determinism conditional on the version of the tool, so the record names the tool alongside both frameworks."
           },
           "sourceFramework": {
+            "description": "The framework the input was read as, as the number of its enum - the `sourceOrm` of the request.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "sourceFrameworkVersion": {
-            "type": "string"
+            "type": "string",
+            "description": "Framework release the source was read against, from the source framework's descriptor (decision 013)."
           },
           "targetFramework": {
+            "description": "The framework the artifacts are written for, as the number of its enum - the `targetOrm` of the request.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "targetFrameworkVersion": {
-            "type": "string"
+            "type": "string",
+            "description": "Framework release the artifacts are valid against, from the target framework's descriptor (decision 013)."
           },
           "targetDatabaseDialect": {
+            "description": "Database system the artifacts are written for, from the target framework's descriptor (decision 086). It is what the literal column types in the output hold against, and until now the caller had to assume it.",
             "$ref": "#/components/schemas/DatabaseDialect"
           },
           "sources": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The generated artifacts. Each carries the entity it was generated for and the input units that declared it, or the one unit a query came from (decision 124) - the pairing of output with input is the server's statement, not a client's reading of names."
           },
           "records": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionRecord"
-            }
+            },
+            "description": "The diagnostic records of the run: what did not travel as the source stated it - a failure, a loss, a convention, a value the catalog supplied -, each with its kind, the entity and property or the query concerned, and the reason."
           },
           "facts": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionFact"
-            }
+            },
+            "description": "One row per mapping fact the representation held at generation time: entity, property, category, value, where it came from (a unit, the catalog, the build) and what became of it (carried, dropped, nothing generated) - decision 124. The complement of Records, which speak only about what did not travel."
           },
           "catalogState": {
+            "description": "State of the catalog connection during the run - the completion phase over the target's demand and the one over the queries' (decisions 015 and 105), as one state. The connection lives in server configuration and the interface only shows its state (decision 030), so this field is how a user learns whether the translation had the catalog at all.",
             "$ref": "#/components/schemas/CatalogConnectionState"
           },
           "catalogReadMilliseconds": {
@@ -1022,6 +1180,7 @@
               "number",
               "string"
             ],
+            "description": "Duration of the catalog reads - both phases together (decisions 015 and 105) - reported separately from translation time (S3); null when neither had anything to do.",
             "format": "double"
           },
           "declaredSourceDialect": {
@@ -1030,6 +1189,7 @@
                 "type": "null"
               },
               {
+                "description": "What the source declared about the dialect of its own literal SQL (decision 088), or null where it declared nothing. The two are different facts - read as T-SQL because the source said so, read as T-SQL because nobody said anything - and the run record is where they are told apart (S6).",
                 "$ref": "#/components/schemas/SourceSqlDialect"
               }
             ]
@@ -1040,6 +1200,7 @@
               "integer",
               "string"
             ],
+            "description": "How deep this instance let the parsers read, or 0 where the operator switched the cap off (decision 092). It stands beside the tool version for the same reason that one does: S2 promises determinism for the same version of the tool, and a movable cap is the second thing the answer depends on.",
             "format": "int32",
             "default": 128
           },
@@ -1049,13 +1210,19 @@
               "integer",
               "string"
             ],
+            "description": "How many characters the text of one query was allowed on this instance, or 0 where the operator switched the cap off (decision 194); beside MaxNestingDepth for the same reason.",
             "format": "int32",
             "default": 1048576
           }
-        }
+        },
+        "description": "The answer of a conversion: the generated artifacts, the diagnostic records, the ledger of mapping facts, and the record of the run (S6) - its identifier, the versions of the tool and of both frameworks, the dialects, the state of the catalog and the limits of the instance."
       },
       "DatabaseDialect": {
-        "type": "integer"
+        "enum": [
+          10
+        ],
+        "type": "integer",
+        "description": "Closed vocabulary of database systems a conversion can target (decision 086). It stands beside ORMEnum rather than in Model.AbstractRepresentation on purpose: both are vocabularies the target framework descriptor speaks about the target of a conversion with, and neither is a fact of the intermediate representation - decision 019 said of the dialect exactly that, and sent it to the descriptor beside the framework release of decision 013.\n\nClosed rather than a free string because the descriptor binds to closed sets (decision 009): the value picks a table of type spellings, and a name nobody can resolve would have to be parsed at every emission site instead.\n\nThe values are numbered by tens, as ORMEnum is, so a second dialect can be placed between two existing ones rather than only after them.\n\nValues: 10 = SqlServer2022."
       },
       "ExampleDefinition": {
         "required": [
@@ -1068,30 +1235,48 @@
         "type": "object",
         "properties": {
           "key": {
-            "type": "string"
+            "type": "string",
+            "description": "The identifier of the example: the anchor of its section on the explanatory page."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the example where a page lists the examples, without the direction."
           },
           "sourceOrm": {
+            "description": "The framework the units are written for, as the number of its enum - the `sourceOrm` of the request to `/convert`.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "targetOrm": {
+            "description": "The framework the example is converted into, as the number of its enum - the `targetOrm` of the request to `/convert`.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "units": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The input units, each with the name of the file it stands for - the `sources` of the request to `/convert`."
           }
-        }
+        },
+        "description": "One example as a whole conversion input (decision 099): the direction, and the units the explanatory page sends to `/convert` unchanged and the translation screen loads into its editor. Each unit carries the name of the file it stands for, so the records of the run point back at that file (decision 066). The key is the anchor of the explanatory page's section and what the page finds the example by; the title is the example's name where a page lists the examples, without the direction, which the list states from the two frameworks. The prose around an example is the explanatory page's own."
       },
       "FactOrigin": {
-        "type": "integer"
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "description": "Where a mapping fact the representation holds at generation time came from (decision 124). Three places and no more, because a fact can be born in exactly three phases of the pipeline: the reading of one input unit, the completion from the database catalog, or a phase of the build itself.\n\nValues: 1 = Source, 2 = Catalog, 3 = Derived."
       },
       "FactOutcome": {
-        "type": "integer"
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "description": "What became of one mapping fact in the target's artifacts (decision 124). The vocabulary is deliberately the one a reader can check against the two texts: the fact is in the output, it is not, or there is no output to look in.\n\nValues: 1 = Carried, 2 = Dropped, 3 = NotGenerated."
       },
       "FibenCatalogDefinition": {
         "required": [
@@ -1103,27 +1288,40 @@
         "type": "object",
         "properties": {
           "sourceOrm": {
+            "description": "The framework the catalog is written for, as the number of its enum - the `sourceOrm` of a request to `/convert` made from the catalog.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "dataSet": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the data set the catalog is written over: the benchmark and the commit of its repository."
           },
           "entities": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The entity units over the FIBEN tables, one per table, named after it."
           },
           "queries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/FibenQueryDefinition"
-            }
+            },
+            "description": "The queries of the benchmark, in its order."
           }
-        }
+        },
+        "description": "The FIBEN query catalog of decision 149 as the page and the Java suite read it: the source framework the queries are written for, the entity units over the FIBEN tables, and the 237 queries, each naming the entity units it reads. A query the page runs is sent to `/convert` as those units plus the query as one more unit."
       },
       "FibenNesting": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "type": "integer",
+        "description": "Where a FIBEN query stands in Kim's taxonomy of nested queries (W. Kim, 1982), as the benchmark classifies it: a single block, or a nested query whose inner block is uncorrelated without an aggregate (N), uncorrelated with one (A), correlated without one (J) or correlated with one (JA). The values are explicit because they travel over REST as numbers, as every enum there does.\n\nValues: 10 = NonNested, 20 = TypeN, 30 = TypeA, 40 = TypeJ, 50 = TypeJA."
       },
       "FibenQueryDefinition": {
         "required": [
@@ -1143,7 +1341,8 @@
         "type": "object",
         "properties": {
           "key": {
-            "type": "string"
+            "type": "string",
+            "description": "The identifier of the query in the catalog."
           },
           "number": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -1151,54 +1350,72 @@
               "integer",
               "string"
             ],
+            "description": "The number of the query in the benchmark.",
             "format": "int32"
           },
           "nesting": {
+            "description": "Where the query stands in Kim's taxonomy of nested queries, as the benchmark classifies it.",
             "$ref": "#/components/schemas/FibenNesting"
           },
           "questions": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The natural-language questions the query answers: the benchmark's own first, its paraphrases after it."
           },
           "tables": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The tables the query reads - the names of its entity units without the extension."
           },
           "columns": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The columns the query projects, in their order."
           },
           "ordered": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the query orders its rows: true where `orderingKey` is not empty."
           },
           "orderingKey": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The columns the ordering falls on, in its order; the rows of one key value are compared as a set. Empty for a query without an ordering."
           },
           "sql": {
-            "type": "string"
+            "type": "string",
+            "description": "The text of the query in T-SQL, written for Dapper."
           },
           "benchmarkSql": {
-            "type": "string"
+            "type": "string",
+            "description": "The benchmark's own text, in the Db2 dialect the T-SQL text was converted from."
           },
           "translation": {
+            "description": "How much of the query the tool translates.",
             "$ref": "#/components/schemas/FibenTranslation"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "description": "What the value of `translation` means for this query."
           }
-        }
+        },
+        "description": "One query of the benchmark: its number, Kim's type and how much of it the tool translates as numbers of their enums, the questions it answers - the benchmark's own first -, the tables it reads (which are the names of its entity units without the extension), the columns it projects, whether it orders its rows and the ordering key the Java suite's run compares rows by (decision 170: the columns the ordering falls on, in its order), its text in T-SQL, the benchmark's text in the Db2 dialect, and the note of its status."
       },
       "FibenTranslation": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30
+        ],
+        "type": "integer",
+        "description": "How much of a FIBEN query the tool translates (decision 149), in the three values of decision 110. The value is a claim the on-demand run checks, not a guess: every query with the first value has to reach every target from its text and agree with the source over the data; the run records which do.\n\nValues: 10 = AsSpecified, 20 = Simplified, 30 = NotTranslated."
       },
       "LdbcArgumentDefinition": {
         "required": [
@@ -1210,21 +1427,26 @@
         "type": "object",
         "properties": {
           "parameter": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the parameter of the text, without the @."
           },
           "field": {
-            "type": "string"
+            "type": "string",
+            "description": "The field of the driver's operation the value is made from."
           },
           "derivation": {
+            "description": "How the value is made from the field.",
             "$ref": "#/components/schemas/LdbcDerivation"
           },
           "operand": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The second field a derivation reads - the number of days a window lasts; null where the derivation takes none."
           }
-        }
+        },
+        "description": "A parameter of the text and the field of the operation it is made from; the derivation as the number of its enum."
       },
       "LdbcCatalogDefinition": {
         "required": [
@@ -1235,24 +1457,34 @@
         "type": "object",
         "properties": {
           "sourceOrm": {
+            "description": "The framework the catalog is written for, as the number of its enum - the `sourceOrm` of a request to `/convert` made from the catalog.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "entities": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The entity units over the LDBC tables, sent with every query."
           },
           "queries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LdbcQueryDefinition"
-            }
+            },
+            "description": "The read queries of the specification, in its order."
           }
-        }
+        },
+        "description": "The LDBC query catalog of decision 110 as the page reads it: the source framework the queries are written for, the entity units over the LDBC tables, and the 41 read queries. A query the page runs is sent to `/convert` as the entity units plus the query as one more unit, so the page states no unit of its own."
       },
       "LdbcDerivation": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30
+        ],
+        "type": "integer",
+        "description": "How a value of a parameter of the text is made from the fields of the driver's operation (decision 117). The values are explicit because they travel over REST as numbers.\n\nValues: 10 = Field, 20 = PlusDays, 30 = NextMonth."
       },
       "LdbcParameterDefinition": {
         "required": [
@@ -1264,18 +1496,23 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the parameter, without the @."
           },
           "sqlType": {
-            "type": "string"
+            "type": "string",
+            "description": "The SQL Server type of the value."
           },
           "example": {
-            "type": "string"
+            "type": "string",
+            "description": "An example value that returns rows over scale factor 1; the values of a list separated by commas."
           },
           "isList": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the parameter is a list of values rather than one."
           }
-        }
+        },
+        "description": "A parameter: name without the @, SQL Server type, example value; a list's values are comma-separated."
       },
       "LdbcQueryDefinition": {
         "required": [
@@ -1294,9 +1531,11 @@
         "type": "object",
         "properties": {
           "key": {
-            "type": "string"
+            "type": "string",
+            "description": "The identifier of the query in the catalog."
           },
           "workload": {
+            "description": "The workload of the specification the query belongs to.",
             "$ref": "#/components/schemas/LdbcWorkload"
           },
           "number": {
@@ -1305,40 +1544,48 @@
               "integer",
               "string"
             ],
+            "description": "The number of the query within its workload.",
             "format": "int32"
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "The title the specification gives the query."
           },
           "translation": {
+            "description": "How much of the query the tool translates.",
             "$ref": "#/components/schemas/LdbcTranslation"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "description": "What the value of `translation` means for this query: what the text leaves out, or why there is none."
           },
           "sql": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The text of the query in T-SQL, written for Dapper; null where no single SELECT states the query."
           },
           "parameters": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LdbcParameterDefinition"
-            }
+            },
+            "description": "The parameters of the text with example values that return rows over scale factor 1."
           },
           "refusedBy": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LdbcRefusalDefinition"
-            }
+            },
+            "description": "The targets that refuse the query although the others translate it, each with the reason."
           },
           "fallbackBy": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LdbcRefusalDefinition"
-            }
+            },
+            "description": "The targets whose query language does not express the query and which write it in the native SQL of their dialect instead, each with the reason."
           },
           "validation": {
             "oneOf": [
@@ -1346,11 +1593,13 @@
                 "type": "null"
               },
               {
+                "description": "The binding of the query to the validation set of LDBC Interactive v1; null for a query the set does not cover.",
                 "$ref": "#/components/schemas/LdbcValidationDefinition"
               }
             ]
           }
-        }
+        },
+        "description": "One read query of the specification: its workload and number, the title the specification gives it, how much of it the tool translates and the note saying what that means, the T-SQL text when there is one, the parameters with example values over scale factor 1, the targets that refuse it although the others translate it, the targets that write it in the native SQL of their dialect because their query language does not speak it (decision 113), and for a query of the Interactive workload its binding to the validation set that judges it (decision 117) - which the Java suite reads from here, as it takes everything else from a running instance (decision 078)."
       },
       "LdbcRefusalDefinition": {
         "required": [
@@ -1360,12 +1609,15 @@
         "type": "object",
         "properties": {
           "target": {
+            "description": "The target framework, as the number of its enum.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "description": "Why the target refuses the query or writes it in native SQL."
           }
-        }
+        },
+        "description": "A target that refuses the query or falls back from it, and why, in the page's words."
       },
       "LdbcResultFieldDefinition": {
         "required": [
@@ -1379,19 +1631,23 @@
         "type": "object",
         "properties": {
           "column": {
-            "type": "string"
+            "type": "string",
+            "description": "The column of the text."
           },
           "field": {
-            "type": "string"
+            "type": "string",
+            "description": "The field of the driver's expected result the column is compared with."
           },
           "kind": {
+            "description": "How the field is put into the form the column is compared in.",
             "$ref": "#/components/schemas/LdbcValueKind"
           },
           "separator": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The separator a list is joined with; null for a value that is not a list."
           },
           "elements": {
             "type": [
@@ -1400,18 +1656,27 @@
             ],
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The fields of an element that is itself an object, in the order the text writes them; null for an element that is a plain value."
           },
           "elementSeparator": {
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The separator the fields of such an element are joined with; null where `elements` is."
           }
-        }
+        },
+        "description": "A column of the text and the field of the result it answers to; the kind as the number of its enum."
       },
       "LdbcTranslation": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30
+        ],
+        "type": "integer",
+        "description": "How much of an LDBC query the tool translates (decision 110). The value is a claim the suite checks, not a guess: `LdbcCatalogTest` converts every query with a text from Dapper into the other five frameworks over the LDBC tables as the catalog.\n\nValues: 10 = AsSpecified, 20 = Simplified, 30 = NotTranslated."
       },
       "LdbcValidationDefinition": {
         "required": [
@@ -1424,42 +1689,88 @@
         "type": "object",
         "properties": {
           "operation": {
-            "type": "string"
+            "type": "string",
+            "description": "The operation of the LDBC driver the query answers."
           },
           "arguments": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LdbcArgumentDefinition"
-            }
+            },
+            "description": "The parameters of the text, each made from a field of the operation."
           },
           "fields": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LdbcResultFieldDefinition"
-            }
+            },
+            "description": "The columns of the text in the order it projects them, each with the field of the expected result it is compared with."
           },
           "ordered": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the rows are compared in an order: true where `orderingKey` is not empty."
           },
           "orderingKey": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The columns the ordering falls on, in its order; the rows of one key value are compared as a set. Empty for a text without an ordering."
           }
-        }
+        },
+        "description": "The binding of a query to the validation set of LDBC Interactive v1 (decision 117): the driver's operation, the parameters of the text made from its fields, the columns of the text in the order it projects them with the fields of the expected result, whether the rows are compared in an order at all, and the ordering key they are compared by (decision 170): the columns whose order the canonical form keeps, the rows of one key value compared as a set."
       },
       "LdbcValueKind": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "type": "integer",
+        "description": "How a field of the driver's result is put into the canonical form of decision 089, so that it meets the column the text projects (decision 117). The values are explicit because they travel over REST as numbers.\n\nValues: 10 = Value, 20 = Moment, 30 = Date, 40 = Flag, 50 = Set, 60 = Sequence."
       },
       "LdbcWorkload": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30
+        ],
+        "type": "integer",
+        "description": "The LDBC SNB workload a query belongs to, in the order the specification lists them. The values are explicit because they travel over REST as numbers, as every enum there does.\n\nValues: 10 = InteractiveShort, 20 = InteractiveComplex, 30 = BusinessIntelligence."
       },
       "MappingFactCategory": {
-        "type": "integer"
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "type": "integer",
+        "description": "Values: 1 = TableName, 2 = SchemaName, 3 = ColumnName, 4 = DatabaseType, 5 = Length, 6 = PrecisionAndScale, 7 = Nullability, 8 = PrimaryKey, 9 = PrimaryKeyStrategy, 10 = ForeignKeyColumns, 11 = VersionColumn, 12 = UniqueConstraint, 13 = TransientProperty."
       },
       "ORMEnum": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "type": "integer",
+        "description": "The frameworks the tool translates between: Dapper, NHibernate and EF Core on .NET, Hibernate, EclipseLink and MyBatis on Java. The values are explicit because they travel over REST as numbers, as every enum there does.\n\nValues: 10 = Dapper, 20 = NHibernate, 30 = EFCore, 40 = Hibernate, 50 = EclipseLink, 60 = MyBatis."
       },
       "ProblemDetails": {
         "type": "object",
@@ -1489,7 +1800,8 @@
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "The sentence that says why the request was refused and what to change in it."
           },
           "instance": {
             "type": [
@@ -1497,10 +1809,32 @@
               "string"
             ]
           }
-        }
+        },
+        "description": "The answer to a request the tool refuses, as RFC 9457 problem details: `detail` says what the client has to change and `status` repeats the HTTP status."
       },
       "QueryFeature": {
-        "type": "integer"
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "type": "integer",
+        "description": "Values: 1 = Projection, 2 = Filtering, 3 = Join, 4 = JoinKind, 5 = Aggregation, 6 = Grouping, 7 = PostAggregationFiltering, 8 = Ordering, 9 = Pagination, 10 = Subquery, 11 = SetOperation, 12 = QueryParameter, 13 = Expression, 14 = IntermediateResult, 15 = Recursion, 16 = ComputedGrouping, 17 = WindowFunction, 18 = ListAggregation."
       },
       "RequiredContentDefinition": {
         "required": [
@@ -1510,15 +1844,22 @@
         "type": "object",
         "properties": {
           "ormType": {
+            "description": "The framework as the number of its enum - the value a request to `/convert` sends as `sourceOrm` or `targetOrm`.",
             "$ref": "#/components/schemas/ORMEnum"
+          },
+          "ormName": {
+            "type": "string",
+            "description": "The name of the framework `ormType` numbers, so that the response reads without the table of the enum. It is for the reader only: a request names a framework by its number, because enums travel as numbers."
           },
           "required": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/RequiredContentUnit"
-            }
+            },
+            "description": "The units of an input in this framework, one per language it reads. All are offered and none is mandatory: a unit left empty is left out of the conversion."
           }
-        }
+        },
+        "description": "What the interface collects for one source framework: the framework, by the number of its enum and by its name, and the units a conversion from it is made of - one per language the framework reads (decision 111)."
       },
       "RequiredContentUnit": {
         "required": [
@@ -1534,15 +1875,19 @@
               "integer",
               "string"
             ],
+            "description": "The number of the unit, unique across the frameworks. It is the key of the unit's sample in the answer of `/samples` and is not sent to `/convert`.",
             "format": "int32"
           },
           "contentType": {
+            "description": "The language of the unit as the number of its enum - the value a source of a request to `/convert` sends as `contentType`.",
             "$ref": "#/components/schemas/ConversionContentType"
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "The label the interface shows over the unit's editor, such as \"C# source\" or \"XML Mapping\"."
           }
-        }
+        },
+        "description": "One unit of an input: one file in one language, with whatever it holds (decision 111)."
       },
       "SedeCatalogDefinition": {
         "required": [
@@ -1554,24 +1899,29 @@
         "type": "object",
         "properties": {
           "sourceOrm": {
+            "description": "The framework the catalog is written for, as the number of its enum - the `sourceOrm` of a request to `/convert` made from the catalog.",
             "$ref": "#/components/schemas/ORMEnum"
           },
           "dataSet": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the data set the catalog is written over: the site of the data dump and its date."
           },
           "entities": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversionSource"
-            }
+            },
+            "description": "The entity units over the SEDE tables, one per table, named after it."
           },
           "queries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SedeQueryDefinition"
-            }
+            },
+            "description": "The human-reviewed queries of the set."
           }
-        }
+        },
+        "description": "The SEDE query catalog of decision 208 as the page and the Java suite read it: the source framework the queries are written for, the entity units over the SEDE tables, and the queries, each naming the entity units it reads. A query the page runs is sent to `/convert` as those units plus the query as one more unit."
       },
       "SedeParameterDefinition": {
         "required": [
@@ -1582,15 +1932,19 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the parameter, without the @."
           },
           "sqlType": {
-            "type": "string"
+            "type": "string",
+            "description": "The SQL Server type of the value."
           },
           "value": {
-            "type": "string"
+            "type": "string",
+            "description": "The value a run binds: the author's default where the placeholder had one, otherwise one chosen over the data."
           }
-        }
+        },
+        "description": "A parameter of a SEDE query: name without the @, SQL Server type, the value a run binds."
       },
       "SedeQueryDefinition": {
         "required": [
@@ -1615,7 +1969,8 @@
         "type": "object",
         "properties": {
           "key": {
-            "type": "string"
+            "type": "string",
+            "description": "The identifier of the query in the catalog."
           },
           "querySetId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -1623,73 +1978,101 @@
               "integer",
               "string"
             ],
+            "description": "The number of the query in the Stack Exchange Data Explorer.",
             "format": "int32"
           },
           "set": {
+            "description": "The part of the SEDE set the query is from.",
             "$ref": "#/components/schemas/SedeSet"
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "The title its author gave the query."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "The description its author wrote; empty where there is none."
           },
           "created": {
             "type": "string",
+            "description": "The day the query was created.",
             "format": "date"
           },
           "licence": {
-            "type": "string"
+            "type": "string",
+            "description": "The version of CC BY-SA the author's content stands under by that day."
           },
           "source": {
-            "type": "string"
+            "type": "string",
+            "description": "The address of the query in the Data Explorer."
           },
           "parameters": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SedeParameterDefinition"
-            }
+            },
+            "description": "The parameters of the text with the values a run binds."
           },
           "tables": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The tables the query reads - the names of its entity units without the extension."
           },
           "columns": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The columns of the result, in their order."
           },
           "ordered": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the query orders its rows: true where `orderingKey` is not empty."
           },
           "orderingKey": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The columns the ordering falls on, in its order; the rows of one key value are compared as a set. Empty for a query without an ordering."
           },
           "sql": {
-            "type": "string"
+            "type": "string",
+            "description": "The text of the query in T-SQL, written for Dapper, with the placeholders of SEDE turned into parameters."
           },
           "sedeSql": {
-            "type": "string"
+            "type": "string",
+            "description": "The author's text, with the placeholders of SEDE."
           },
           "translation": {
+            "description": "How much of the query the tool translates.",
             "$ref": "#/components/schemas/SedeTranslation"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "description": "What the value of `translation` means for this query."
           }
-        }
+        },
+        "description": "One query of the set: its number in SEDE, the part of the set and how much of it the tool translates as numbers of their enums, the title and the description its author wrote, the day it was created, the version of CC BY-SA its author's content stands under and its address in the Data Explorer, its parameters with the values the run binds, the tables it reads (which are the names of its entity units without the extension), the columns of its result, whether it orders its rows and the ordering key the Java suite's run compares rows by (decision 170), its text in T-SQL with the placeholders as parameters, the author's text with the placeholders of SEDE, and the note of its status."
       },
       "SedeSet": {
-        "type": "integer"
+        "enum": [
+          10,
+          20
+        ],
+        "type": "integer",
+        "description": "The part of the SEDE set a query is from (decision 208): the validation or the test part, the two parts whose queries the authors of the set reviewed by hand. The values are explicit because they travel over REST as numbers, as every enum there does.\n\nValues: 10 = Validation, 20 = Test."
       },
       "SedeTranslation": {
-        "type": "integer"
+        "enum": [
+          10,
+          20,
+          30
+        ],
+        "type": "integer",
+        "description": "How much of a SEDE query the tool translates (decision 208), in the three values of decision 110. The value is a claim the on-demand run checks: a query with the first value is one valid read over the schema as its author wrote it, and the run records which target carries it and which refuses it; a query with the third is not - a script, a text that does not parse or is not valid over the schema, a result no typed target can carry - and the note says why.\n\nValues: 10 = AsSpecified, 20 = Simplified, 30 = NotTranslated."
       },
       "SourcePosition": {
         "required": [
@@ -1700,7 +2083,8 @@
         "type": "object",
         "properties": {
           "unit": {
-            "type": "string"
+            "type": "string",
+            "description": "The input unit, as records reference units."
           },
           "start": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -1708,6 +2092,7 @@
               "integer",
               "string"
             ],
+            "description": "The offset of the first character of the range in the unit's content.",
             "format": "int32"
           },
           "length": {
@@ -1716,12 +2101,19 @@
               "integer",
               "string"
             ],
+            "description": "The number of characters of the range.",
             "format": "int32"
           }
-        }
+        },
+        "description": "Where a mapping fact stands in the input unit that stated it (decision 125): the unit as records reference units (decision 066) and the range of characters in its content. One per fact, because a fact is written once under source precedence (decision 017)."
       },
       "SourceSqlDialect": {
-        "type": "integer"
+        "enum": [
+          10,
+          1000
+        ],
+        "type": "integer",
+        "description": "Values: 10 = SqlServer2022, 1000 = AnotherSystem."
       },
       "TargetPosition": {
         "required": [
@@ -1732,6 +2124,7 @@
         "type": "object",
         "properties": {
           "artifact": {
+            "description": "The content type of the artifact, as the number of its enum.",
             "$ref": "#/components/schemas/ConversionContentType"
           },
           "start": {
@@ -1740,6 +2133,7 @@
               "integer",
               "string"
             ],
+            "description": "The offset of the first character of the range in the artifact's content.",
             "format": "int32"
           },
           "length": {
@@ -1748,18 +2142,30 @@
               "integer",
               "string"
             ],
+            "description": "The number of characters of the range.",
             "format": "int32"
           }
-        }
+        },
+        "description": "Where a mapping fact stands in a generated artifact (decision 125): the artifact by its content type - unique among the artifacts of one entity - and the range of characters in its content. A fact may show itself in several places of one artifact, or in both artifacts of a framework that writes a class and a mapping document, so there are as many as the builder stated."
       }
     }
   },
   "tags": [
     {
-      "name": "ORMConvertorAPI"
+      "name": "Conversion",
+      "description": "The translation itself and the download of its output."
     },
     {
-      "name": "Endpoints"
+      "name": "Inputs and examples",
+      "description": "Which units each framework reads, a sample for every unit, and examples as whole inputs."
+    },
+    {
+      "name": "Query catalogs",
+      "description": "The query sets the tool is verified over, each as entity units and queries ready for `/convert`."
+    },
+    {
+      "name": "Advisor",
+      "description": "The recommendation of a framework from measured cost. It is outside the guarantees of the tool."
     }
   ]
 }

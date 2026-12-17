@@ -4,7 +4,6 @@ namespace Model.AbstractRepresentation;
 
 public sealed class Relation
 {
-    public string? Name { get; set; }                  // distinguishes multiple relations between the same pair of entities
     public required Cardinality Cardinality { get; set; }
     public required RelationRole Role { get; set; }
     public required string SourceEntity { get; set; }  // entity name, not a reference (decision 001)

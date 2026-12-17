@@ -1013,6 +1013,7 @@ public class NHibernateHqlQueryParser(
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(owner, relation, target);
             failure = $"The join along the association path '{path}' has no foreign key columns to derive its condition from: the relation to '{relation.TargetEntity}' states none and the database catalog supplied none; {consequence}";
             return null;
         }
@@ -1227,6 +1228,7 @@ public class NHibernateHqlQueryParser(
         var pairs = ColumnPairsOf(relation, owner, target);
         if (pairs.Count == 0)
         {
+            queryBuilder.DemandRelation(owner, relation, target);
             unread ??= ($"'{key}' in the path '{path}', whose relation to '{relation.TargetEntity}' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived", QueryFeature.Join);
             return null;
         }

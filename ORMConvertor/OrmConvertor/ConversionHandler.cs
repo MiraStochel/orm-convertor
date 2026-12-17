@@ -222,6 +222,61 @@ public static class ConversionHandler
 
         var targetTakesQueries = QueryBuilderFactory.Supports(targetOrm);
 
+        // One reading of a query unit, measured against the caps of decisions 191 and 194; null
+        // where the unit was refused. A unit is read a second time where the catalog supplied the
+        // foreign key columns a query of it demanded (decision 262).
+        IReadOnlyCollection<AbstractQueryBuilder>? Read(UnitOutcome unit, IQueryParser parser)
+        {
+            try
+            {
+                var filled = parser.Parse(unit.Source.ContentType, unit.Source.Content, entityBuilder.EntityMaps);
+
+                // The size of the model as written (decision 194): a reader that compensates
+                // shares the operand it tests, so a model small in memory is written as many
+                // times over as it nests, and every walk after the reading follows the writing.
+                // Measured first, because the depth below walks the model as written too.
+                if (parseLimits.CapsQueryText)
+                {
+                    foreach (var builder in filled)
+                    {
+                        if (builder.WrittenNodes is var nodes && nodes > parseLimits.MaxQueryTextLength)
+                        {
+                            builder.Discard(QueryTextCap.ModelReason(nodes, parseLimits));
+                        }
+                    }
+                }
+
+                // The depth of the model (decision 191): a chain the text writes without a
+                // bracket is as deep in the model as it is long, and the cap of decision 092
+                // counts only brackets. Measured once here, between the reading and every walk
+                // after it, for all five query languages at once and against the same number.
+                if (parseLimits.CapsNesting)
+                {
+                    foreach (var builder in filled)
+                    {
+                        if (builder.ModelDepth is var depth && depth > parseLimits.MaxNestingDepth)
+                        {
+                            builder.Discard(ModelDepth.Reason(depth, parseLimits));
+                        }
+                    }
+                }
+
+                return filled;
+            }
+            catch (InsufficientExecutionStackException)
+            {
+                RefuseTooDeep(unit);
+                return null;
+            }
+            catch (Exception exception)
+            {
+                // A defect of the tool in the reading or in the measuring of what was read
+                // refuses the unit (decision 197).
+                RefuseDefective(unit, $"reading the unit {unit.Reference}", exception);
+                return null;
+            }
+        }
+
         // Reading and building are two passes rather than one loop, because the demand of
         // decision 105 is served between them - and served once: every query is read first,
         // the tables all of them together need bound to an entity go to the catalog in one
@@ -254,51 +309,8 @@ public static class ConversionHandler
                 continue;
             }
 
-            IReadOnlyCollection<AbstractQueryBuilder> filled;
-            try
+            if (Read(unit, parser) is not { } filled)
             {
-                filled = parser.Parse(unit.Source.ContentType, unit.Source.Content, entityBuilder.EntityMaps);
-
-                // The size of the model as written (decision 194): a reader that compensates
-                // shares the operand it tests, so a model small in memory is written as many
-                // times over as it nests, and every walk after the reading follows the writing.
-                // Measured first, because the depth below walks the model as written too.
-                if (parseLimits.CapsQueryText)
-                {
-                    foreach (var builder in filled)
-                    {
-                        if (builder.WrittenNodes is var nodes && nodes > parseLimits.MaxQueryTextLength)
-                        {
-                            builder.Discard(QueryTextCap.ModelReason(nodes, parseLimits));
-                        }
-                    }
-                }
-
-                // The depth of the model (decision 191): a chain the text writes without a
-                // bracket is as deep in the model as it is long, and the cap of decision 092
-                // counts only brackets. Measured once here, between the reading and every walk
-                // after it, for all five query languages at once and against the same number.
-                if (parseLimits.CapsNesting)
-                {
-                    foreach (var builder in filled)
-                    {
-                        if (builder.ModelDepth is var depth && depth > parseLimits.MaxNestingDepth)
-                        {
-                            builder.Discard(ModelDepth.Reason(depth, parseLimits));
-                        }
-                    }
-                }
-            }
-            catch (InsufficientExecutionStackException)
-            {
-                RefuseTooDeep(unit);
-                continue;
-            }
-            catch (Exception exception)
-            {
-                // A defect of the tool in the reading or in the measuring of what was read
-                // refuses the unit (decision 197).
-                RefuseDefective(unit, $"reading the unit {unit.Reference}", exception);
                 continue;
             }
 
@@ -308,6 +320,53 @@ public static class ConversionHandler
             unit.Yielded |= filled.Count > 0;
 
             readQueries.Add((unit, filled));
+        }
+
+        // The second part of the queries' own demand (decision 262): the foreign key columns
+        // of the relations a query joins or correlates along and neither side states, for a
+        // target that writes the join into the query and no foreign key into its mapping.
+        // Served after the entity artifacts are out, like the demand below, and before the
+        // names, because a query whose relation got its columns is read again and its new
+        // builders take the place of the old ones, with the records the step gave them.
+        var recordsBeforeRelations = readQueries
+            .SelectMany(read => read.Builders)
+            .ToDictionary(builder => builder, builder => builder.Records.Count, ReferenceEqualityComparer.Instance);
+
+        var (relationPhase, paired) = QueryRelationCompletion.Complete(
+            entityBuilder,
+            [.. readQueries.SelectMany(read => read.Builders)],
+            catalogReader,
+            declaredSourceDialect);
+
+        for (var index = 0; index < readQueries.Count && paired.Count > 0; index++)
+        {
+            var (unit, old) = readQueries[index];
+            if (!old.Any(builder => builder.RelationDemand.Any(demand => paired.Contains(demand.Relation))))
+            {
+                continue;
+            }
+
+            var parser = queryParsers.First(p => p.CanParse(unit.Source.ContentType));
+            if (Read(unit, parser) is not { } again)
+            {
+                readQueries.RemoveAt(index--);
+                continue;
+            }
+
+            // The records the step wrote about the first reading - its Supplied and
+            // Incompleteness - move to the query in the same place of the second.
+            var oldBuilders = old.ToList();
+            var newBuilders = again.ToList();
+            for (var position = 0; position < oldBuilders.Count && newBuilders.Count > 0; position++)
+            {
+                var heir = newBuilders[Math.Min(position, newBuilders.Count - 1)];
+                foreach (var record in oldBuilders[position].Records.Skip(recordsBeforeRelations[oldBuilders[position]]))
+                {
+                    heir.Report(record);
+                }
+            }
+
+            readQueries[index] = (unit, again);
         }
 
         // The names of the queries (decision 258): a bare query unit gives its queries its own
@@ -372,7 +431,7 @@ public static class ConversionHandler
         }
 
         // One state and one time for the run, whichever of the two phases met the catalog.
-        var catalog = catalogPhase.Then(queryPhase);
+        var catalog = catalogPhase.Then(relationPhase).Then(queryPhase);
 
         // Two statements about one unit, both made across both passes (decision 081). A
         // non-blank unit written in a language nobody claimed would otherwise fall through
@@ -484,7 +543,9 @@ public static class ConversionHandler
     /// or JPQL, the text of its queries and nothing else - gives them its name: the name the
     /// client sent without its folder and from the first dot on, where that is an identifier,
     /// numbered by position where the unit carries several queries (Report01). A name the
-    /// source's framework gave stays as it is. Every other name - from a method of code, a
+    /// source's framework gave stays as it is, unless the framework keeps it unique only in a
+    /// namespace and another namespace states it too: then it is qualified by its namespace
+    /// (decision 263, <see cref="QualifyAcrossScopes"/>). Every other name - from a method of code, a
     /// unit, a position or the fixed fallback - that the output already holds, compared as the
     /// targets spell it, takes the lowest free number from 02 on, in the order of the units
     /// and of the queries in each; the framework's names are taken first.
@@ -509,11 +570,17 @@ public static class ConversionHandler
 
         static string Spelled(AbstractQueryBuilder builder) => QueryMethodNaming.PascalCase(builder.QueryName, "Query");
 
+        var qualified = QualifyAcrossScopes(readQueries);
+
         var taken = new HashSet<string>(
-            readQueries.SelectMany(read => read.Builders).Where(builder => builder.QueryNameStated).Select(Spelled),
+            readQueries.SelectMany(read => read.Builders).Where(builder => builder.QueryNameStated && !qualified.Contains(builder)).Select(Spelled),
             StringComparer.OrdinalIgnoreCase);
 
-        foreach (var builder in readQueries.SelectMany(read => read.Builders).Where(builder => !builder.QueryNameStated))
+        // A qualified name joins the names the tool gave, ahead of them: it is the framework's
+        // name still, and one that collides all the same - two namespaces told apart only by
+        // case - takes a number like any other.
+        foreach (var builder in readQueries.SelectMany(read => read.Builders).Where(builder => !builder.QueryNameStated || qualified.Contains(builder))
+            .OrderBy(builder => qualified.Contains(builder) ? 0 : 1))
         {
             if (taken.Add(Spelled(builder)))
             {
@@ -529,6 +596,71 @@ public static class ConversionHandler
 
             builder.QueryName = QueryMethodNaming.Positional(name, number);
         }
+    }
+
+    /// <summary>
+    /// The names the source's framework keeps unique only inside a scope narrower than the
+    /// conversion - the id of a MyBatis statement, unique in its namespace - where two scopes
+    /// state one name, as the targets spell it (decision 263). Each such query is named after
+    /// the fewest last segments of its namespace that tell the namespaces of the name apart,
+    /// before the id (<c>OrderMapper.findAll</c>), and a Convention record says so. A name
+    /// only one scope states keeps the framework's name unchanged. The builders renamed are
+    /// returned, for the uniqueness the orchestration keeps among the names it gave.
+    /// </summary>
+    private static HashSet<AbstractQueryBuilder> QualifyAcrossScopes(
+        List<(UnitOutcome Unit, IReadOnlyCollection<AbstractQueryBuilder> Builders)> readQueries)
+    {
+        var qualified = new HashSet<AbstractQueryBuilder>(ReferenceEqualityComparer.Instance);
+
+        var scoped = readQueries
+            .SelectMany(read => read.Builders.Select(builder => (read.Unit, Builder: builder)))
+            .Where(entry => entry.Builder is { QueryNameStated: true, QueryNameScope: not null })
+            .GroupBy(entry => QueryMethodNaming.PascalCase(entry.Builder.QueryName, "Query"), StringComparer.OrdinalIgnoreCase);
+
+        foreach (var group in scoped)
+        {
+            var scopes = group.Select(entry => entry.Builder.QueryNameScope!).Distinct(StringComparer.Ordinal).ToList();
+            if (scopes.Count < 2)
+            {
+                continue;
+            }
+
+            var segments = scopes.ToDictionary(scope => scope, scope => scope.Split('.'), StringComparer.Ordinal);
+            var deepest = segments.Values.Max(parts => parts.Length);
+
+            string Qualifier(string scope, int depth)
+                => string.Join('.', segments[scope][Math.Max(0, segments[scope].Length - depth)..]);
+
+            var depth = 1;
+            while (depth < deepest
+                && scopes.Select(scope => QueryMethodNaming.PascalCase(Qualifier(scope, depth), "Query")).Distinct(StringComparer.OrdinalIgnoreCase).Count() < scopes.Count)
+            {
+                depth++;
+            }
+
+            foreach (var (unit, builder) in group)
+            {
+                var id = builder.QueryName!;
+                var scope = builder.QueryNameScope!;
+                builder.QueryName = $"{Qualifier(scope, depth)}.{id}";
+                qualified.Add(builder);
+
+                var others = scopes.Where(other => other != scope).Select(other => $"'{other}'").ToList();
+                builder.Report(new ConversionRecord
+                {
+                    Kind = ConversionRecordKind.Convention,
+                    Framework = builder.Descriptor.Framework,
+                    Artifact = unit.Source.ContentType,
+                    Reason = $"The statement '{id}' of the namespace '{scope}' shares its id with a statement of the "
+                        + $"{(others.Count == 1 ? "namespace" : "namespaces")} {string.Join(", ", others)}; the source's "
+                        + "framework tells the two apart by the namespace and the output names its queries in one scope, so the query "
+                        + $"was named '{builder.QueryName}' after the last {(depth == 1 ? "segment" : $"{depth} segments")} of its "
+                        + "namespace (decision 263).",
+                });
+            }
+        }
+
+        return qualified;
     }
 
     /// <summary>

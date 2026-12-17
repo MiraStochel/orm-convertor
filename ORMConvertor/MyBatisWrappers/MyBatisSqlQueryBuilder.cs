@@ -90,10 +90,11 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
 
         // The document's own name, which the tool invents the way it invents the name of a
         // generated method: our artifact's identity, made the same way at every conversion,
-        // so it is deterministic (S2) and carries no record (decisions 010 and 028). Being
-        // unique, nothing here relies on how MyBatis merges two documents of one namespace,
-        // which we have not measured. The names of the queries are unique in the output
-        // (decision 258), but a query may be named like an entity - a unit Product.jpql, a
+        // so it is deterministic (S2) and carries no record (decisions 010 and 028). It has to
+        // be unique: MyBatis reads two documents of one namespace, but refuses one id in both
+        // (mybatis/StatementNamespaceClaimsTest). The names of the queries are unique in the
+        // output - a statement id two namespaces of the source share is qualified by its
+        // namespace (decisions 258 and 263) -, but a query may be named like an entity - a unit Product.jpql, a
         // method Product - whose own mapper is <package>.<Entity>Mapper: such a name takes the
         // lowest free number from 02 on, the way decision 258 numbers a name the output holds.
         var mapperNamespace = MapperNamespace(package, $"{JavaClass.Capitalize(MethodName)}Mapper");

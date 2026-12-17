@@ -1,0 +1,27 @@
+{
+  "note": "Claude Haiku 5.5 over the Messages API under an API key. Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model, effort high, adaptive thinking. No temperature: the API version below rejects the field on every model, and the run records the temperature as the default. The model id is a pinned snapshot. The training cutoff is the training data cutoff the vendor states (month). Prices: list prices of the Claude API per million tokens, read on the date below. Haiku 5.5 is priced by the length of the prompt: a request of more than 100 000 tokens of input is priced at the tier `above`, as a whole. A refusal by the model's classifier is a reply; no fallback model is named.",
+  "key": "claude-haiku-5-5-api",
+  "kind": "model",
+  "channel": "api",
+  "protocol": "anthropic",
+  "url": "https://api.anthropic.com",
+  "model": "claude-haiku-5-5",
+  "version": "claude-haiku-5-5",
+  "trainingCutoff": "2026-06",
+  "maxTokens": 128000,
+  "effort": "high",
+  "apiKeyVariable": "ANTHROPIC_API_KEY",
+  "prices": {
+    "date": "2026-12-17",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "usdPerMillionIn": 0.10,
+    "usdPerMillionOut": 0.50,
+    "above": { "inputTokens": 100000, "usdPerMillionIn": 0.50, "usdPerMillionOut": 2.50 }
+  },
+  "extra": {
+    "anthropicVersion": "2026-10-21",
+    "thinking": { "type": "adaptive" },
+    "timeoutSeconds": 3600,
+    "maxToolCalls": 10
+  }
+}

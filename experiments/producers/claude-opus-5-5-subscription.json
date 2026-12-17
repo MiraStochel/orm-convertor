@@ -1,0 +1,50 @@
+{
+  "note": "Claude Opus 5.5 through Claude Code, one non-interactive call (claude -p) per attempt under a flat-rate subscription, no tools, no MCP servers, an empty system prompt, every request captured and checked. The working directory is named by the environment variable below: an empty folder outside any repository. measuredContext is empty until it is measured for the version of the client the run pins (attempt make <run> --producer <key> --measure-context). The training cutoff is the training data cutoff the vendor states (month). The cost is the list-price equivalent the client reports; the prices below are used only where it reports none.",
+  "key": "claude-opus-5-5-subscription",
+  "kind": "model",
+  "channel": "subscription",
+  "protocol": "client",
+  "model": "claude-opus-5-5",
+  "version": "claude-opus-5-5",
+  "trainingCutoff": "2026-06",
+  "maxTokens": 128000,
+  "effort": "high",
+  "prices": {
+    "date": "2026-12-17",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "usdPerMillionIn": 4,
+    "usdPerMillionOut": 20
+  },
+  "extra": {
+    "command": "claude",
+    "args": [
+      "-p",
+      "--output-format", "json",
+      "--model", "{model}",
+      "--effort", "{effort}",
+      "--tools", "",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-session-persistence",
+      "--system-prompt", ""
+    ],
+    "versionArgs": [ "--version" ],
+    "workingDirectoryVariable": "EXPERIMENTS_CLIENT_FOLDER",
+    "environment": {
+      "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "{maxTokens}",
+      "DISABLE_AUTOUPDATER": "1"
+    },
+    "unsetEnvironment": [ "ANTHROPIC_*", "CLAUDE_CODE_*", "CLAUDECODE" ],
+    "keepEnvironment": [ "CLAUDE_CODE_GIT_BASH_PATH" ],
+    "timeoutSeconds": 7200,
+    "capture": true,
+    "upstream": "https://api.anthropic.com",
+    "baseUrlVariable": "ANTHROPIC_BASE_URL",
+    "measuredContext": [],
+    "volatilePatterns": [],
+    "stopAfterAttempts": 20,
+    "pauseSecondsBetweenAttempts": 5,
+    "stopAtUtilization": 0.8
+  }
+}

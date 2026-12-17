@@ -118,6 +118,7 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
 
         if (options.DryRun)
         {
+            channel.CheckSettings();
             foreach (var row in waiting)
             {
                 channel.Check(new AttemptRequest { Attempt = row["attempt"], CellId = row["cell"], Run = run, Options = options, Cell = cells?.GetValueOrDefault(row["cell"]) });

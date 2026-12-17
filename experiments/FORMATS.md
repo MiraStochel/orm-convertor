@@ -156,7 +156,7 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 
 | File | Content |
 |---|---|
-| `run.json` | manifest: `protocol`, `created`, `commit`, `treeClean`, `templates`, `attemptsPerCell`, `producers` (keys of `producers/`), `inputs`, `sampling` with the `seed`, `sites`, `environment` (readings before and after), `deviations`, `outcomeBasis`: the verdict the outcome of an item is read from and the items are rated by, `normalized` (the verdict after normalization, `METHODOLOGY.md` 6.4; a manifest without the field is read so) or `received` (a deviation, listed in `deviations`), `repair` (`from`, `template`) once the run has a repair round, and `corpus` (`manifest`, `sha256` of `prompts/corpus.json` as 4.1 computes it, `frameworks` with documentation) where a cell is of `docs` or `tools` |
+| `run.json` | manifest: `protocol`, `created`, `commit`, `treeClean`, `templates`, `attemptsPerCell`, `attemptsOf` (a producer's own number of attempts per cell, where the run names one), `producers` (keys of `producers/`), `addedProducers` (one entry per producer added after the freeze: `producer`, `date`, `commit` and `treeClean` of the folder at the addition, `attempts`; `METHODOLOGY.md` 10.1), `assistance` (sentences on the help of a model of a measured vendor in the tool and the judges, `METHODOLOGY.md` 10), `trainingCutoffs` (per producer the training cutoff of its model from its file, `null` where it states none; for a producer of `manual` the import writes the one the operator states), `excludedCells` (per producer whose file has `maxPromptCharacters`: the bound and the cells whose prompt is longer, which got no row), `inputs`, `seed` and `sampling` (the strata of the draw), `sites`, `environment` (readings before and after), `deviations`, `outcomeBasis`: the verdict the outcome of an item is read from and the items are rated by, `normalized` (the verdict after normalization, `METHODOLOGY.md` 6.4; a manifest without the field is read so) or `received` (a deviation, listed in `deviations`), `repair` (`from`, `template`) once the run has a repair round, and `corpus` (`manifest`, `sha256` of `prompts/corpus.json` as 4.1 computes it, `frameworks` with documentation) where a cell is of `docs` or `tools` |
 | `cells.tsv` | the cells of the run |
 | `prompts/<cell>.md` | the rendered prompt of each cell |
 | `prompts/<attempt>.md` | the prompt of a repair attempt, derived from its first attempt |
@@ -267,19 +267,21 @@ Queries:
 
 ```json
 {
+  "note": "…",
   "key": "…", "kind": "model | tool",
   "channel": "api | local | subscription | web | tool",
   "protocol": "openai | anthropic | client | manual | orm-convertor-http",
-  "url": "…", "model": "…", "version": "…",
-  "temperature": 0, "maxTokens": 0, "effort": "…", "seed": null,
+  "url": "…", "model": "…", "version": "…", "trainingCutoff": "2026-06",
+  "temperature": 0, "maxTokens": 0, "effort": "…", "seed": null, "maxPromptCharacters": 0,
   "apiKeyVariable": "NAME_OF_AN_ENVIRONMENT_VARIABLE",
-  "prices": { "date": "…", "source": "…", "usdPerMillionIn": 0, "usdPerMillionOut": 0 },
+  "prices": { "date": "…", "source": "…", "usdPerMillionIn": 0, "usdPerMillionOut": 0,
+              "above": { "inputTokens": 0, "usdPerMillionIn": 0, "usdPerMillionOut": 0 } },
   "machine": { "watts": 0, "usdPerKwh": 0 },
   "extra": { }
 }
 ```
 
-A key is never in the file. A field that does not apply is left out. The fields of `extra` per protocol are in `producers/README.md`. Among them, for `openai` and `anthropic`, `extra.maxToolCalls`: the bound of tool calls of one attempt of the variant `tools`, default 10, never sent to the model.
+`key` is the key of the producer, the name of the file. An API key is never in the file. A field that does not apply is left out. `trainingCutoff` is a month or a day as the vendor states it. `maxPromptCharacters` is the longest rendered prompt the producer takes. `prices.above` is an optional higher tier: a request whose input tokens are above `inputTokens` is priced at its prices as a whole, each request on its own. `note` is free text no program reads; a file of `manual` holds the operator's rules in it. The fields of `extra` per protocol are in `producers/README.md`. Among them, for `openai` and `anthropic`, `extra.maxToolCalls`: the bound of tool calls of one attempt of the variant `tools`, default 10, never sent to the model.
 
 ## 8. The judge
 
