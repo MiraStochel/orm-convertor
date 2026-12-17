@@ -1,5 +1,6 @@
 using AbstractWrappers;
 using AbstractWrappers.Diagnostics;
+using Common.Naming;
 using DatabaseCatalog;
 using Model;
 using Model.AbstractRepresentation;
@@ -209,6 +210,7 @@ public static class ConversionHandler
                 ?? throw new InvalidOperationException($"{targetOrm} has no query builder.");
 
             builder.EntityMaps = entityBuilder.EntityMaps;
+            builder.NotDeclared = entityBuilder.WhyNotGenerated;
             builder.Limits = parseLimits;
 
             return builder;
@@ -307,6 +309,11 @@ public static class ConversionHandler
 
             readQueries.Add((unit, filled));
         }
+
+        // The names of the queries (decision 258): a bare query unit gives its queries its own
+        // name, and every name the tool rather than the source's framework gave is unique in
+        // the output. Before the catalog and the build, so that every record carries the name.
+        NameQueries(readQueries);
 
         // The queries' own demand on the catalog (decision 105): the tables a parameter has
         // to be typed from and no stated mapping binds. Served after the entity artifacts
@@ -471,6 +478,78 @@ public static class ConversionHandler
             Unit = unit,
             Reason = reason,
         };
+
+    /// <summary>
+    /// The names of the queries of the conversion (decision 258). A bare query unit - SQL, HQL
+    /// or JPQL, the text of its queries and nothing else - gives them its name: the name the
+    /// client sent without its folder and from the first dot on, where that is an identifier,
+    /// numbered by position where the unit carries several queries (Report01). A name the
+    /// source's framework gave stays as it is. Every other name - from a method of code, a
+    /// unit, a position or the fixed fallback - that the output already holds, compared as the
+    /// targets spell it, takes the lowest free number from 02 on, in the order of the units
+    /// and of the queries in each; the framework's names are taken first.
+    /// </summary>
+    private static void NameQueries(List<(UnitOutcome Unit, IReadOnlyCollection<AbstractQueryBuilder> Builders)> readQueries)
+    {
+        foreach (var (unit, builders) in readQueries)
+        {
+            if (unit.Source.ContentType is not (ConversionContentType.SqlQuery or ConversionContentType.HqlQuery or ConversionContentType.JpqlQuery)
+                || UnitStem(unit.Source.Name) is not { } stem
+                || builders.Any(builder => builder.QueryNameStated))
+            {
+                continue;
+            }
+
+            var position = 0;
+            foreach (var builder in builders)
+            {
+                builder.QueryName = builders.Count == 1 ? stem : QueryMethodNaming.Positional(stem, ++position);
+            }
+        }
+
+        static string Spelled(AbstractQueryBuilder builder) => QueryMethodNaming.PascalCase(builder.QueryName, "Query");
+
+        var taken = new HashSet<string>(
+            readQueries.SelectMany(read => read.Builders).Where(builder => builder.QueryNameStated).Select(Spelled),
+            StringComparer.OrdinalIgnoreCase);
+
+        foreach (var builder in readQueries.SelectMany(read => read.Builders).Where(builder => !builder.QueryNameStated))
+        {
+            if (taken.Add(Spelled(builder)))
+            {
+                continue;
+            }
+
+            var name = builder.QueryName ?? "Query";
+            var number = 2;
+            while (!taken.Add(QueryMethodNaming.PascalCase(QueryMethodNaming.Positional(name, number), "Query")))
+            {
+                number++;
+            }
+
+            builder.QueryName = QueryMethodNaming.Positional(name, number);
+        }
+    }
+
+    /// <summary>
+    /// The name of a unit as a name of its queries: the file name without its folder and from
+    /// its first dot on, where that is an identifier; null for a unit without a name or with
+    /// one that is not (decision 258) - the tool invents no name.
+    /// </summary>
+    private static string? UnitStem(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return null;
+        }
+
+        var file = name.Trim();
+        file = file[(file.LastIndexOfAny(['/', '\\']) + 1)..];
+        var dot = file.IndexOf('.');
+        var stem = dot < 0 ? file : file[..dot];
+
+        return Identifiers.IsRegular(stem) ? stem : null;
+    }
 
     /// <summary>
     /// How a record points back at an input unit (decision 066): the name the client sent,

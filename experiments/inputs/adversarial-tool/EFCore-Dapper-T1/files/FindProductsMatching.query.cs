@@ -1,4 +1,4 @@
-public List<ShopProduct> Query(string text)
+public List<ShopProduct> FindProductsMatching(string text)
 {
     if (string.IsNullOrWhiteSpace(text) || text.Length < 3)
         return new List<ShopProduct>();

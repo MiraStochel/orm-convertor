@@ -56,7 +56,24 @@ public class NationalConstantTest(TestSchemaFixture fixture)
             Content = $"SELECT * FROM {Table} AS n WHERE {condition}",
         };
 
-        return ConversionHandler.Convert(ORMEnum.Dapper, target, [Entity, query], fixture.CatalogReader);
+        // A reader of its own, not the fixture's caching one: the table stands only while a test
+        // runs, and an answer about it kept for the collection - its key, or that there is no
+        // such table - would outlive it and decide the conversion of a later test.
+        return ConversionHandler.Convert(ORMEnum.Dapper, target, [Entity, query], TestDatabase.ConnectionString);
+    }
+
+    /// <summary>The conversion while the table stands, so that the catalog gives the entity its key.</summary>
+    private ConversionResult TranslateOverTheTable(ORMEnum target, string condition)
+    {
+        CreateTheTable();
+        try
+        {
+            return Translate(target, condition);
+        }
+        finally
+        {
+            DropTheTable();
+        }
     }
 
     /// <summary>The ids the query returns: the generated method, or the hand-written one in its place.</summary>
@@ -145,7 +162,7 @@ public class NationalConstantTest(TestSchemaFixture fixture)
 
         // The LINQ form of a query in ASCII, with the national text put in its place by hand:
         // the tool writes no LINQ form beside the native SQL a national text sends NHibernate to.
-        var linq = DotNetQueryRunner.QueryMethod(Translate(ORMEnum.NHibernate, "n.Label = N'plain'"), form: ConversionContentType.CSharpLinqQuery)
+        var linq = DotNetQueryRunner.QueryMethod(TranslateOverTheTable(ORMEnum.NHibernate, "n.Label = N'plain'"), form: ConversionContentType.CSharpLinqQuery)
             .Replace("\"plain\"", "\"Žluťoučký\"", StringComparison.Ordinal);
         Assert.Contains("Žluťoučký", linq, StringComparison.Ordinal);
         Assert.Equal("1", Ids(ORMEnum.NHibernate, "n.Label = N'plain'", linq, ConversionContentType.CSharpLinqQuery));
@@ -173,9 +190,9 @@ public class NationalConstantTest(TestSchemaFixture fixture)
     {
         fixture.SkipIfUnavailable();
 
-        var national = Translate(ORMEnum.NHibernate, "n.Label = N'Žluťoučký'");
+        var national = TranslateOverTheTable(ORMEnum.NHibernate, "n.Label = N'Žluťoučký'");
         Assert.Contains("N'Žluťoučký'", DotNetQueryRunner.QueryMethod(national), StringComparison.Ordinal);
         Assert.False(DotNetQueryRunner.Carries(national, ConversionContentType.CSharpLinqQuery));
-        Assert.True(DotNetQueryRunner.Carries(Translate(ORMEnum.NHibernate, "n.Label = N'plain'"), ConversionContentType.CSharpLinqQuery));
+        Assert.True(DotNetQueryRunner.Carries(TranslateOverTheTable(ORMEnum.NHibernate, "n.Label = N'plain'"), ConversionContentType.CSharpLinqQuery));
     }
 }

@@ -29,7 +29,7 @@ public sealed class NHibernateHqlQueryVisitor(
 
     public string Visit(ProjectInstruction instr)
     {
-        var value = Operand(instr.Operand);
+        var value = HandedOver(instr.Operand, Operand(instr.Operand));
         return instr.Alias is null ? value : $"{value} as {instr.Alias}";
     }
 
@@ -197,6 +197,18 @@ public sealed class NHibernateHqlQueryVisitor(
         patternEscape = cond.Operator == ComparisonOperator.Like ? cond.Escape : null;
         var right = Operand(cond.Right);
         patternEscape = null;
+
+        // NHibernate 5.7.0 binds a parameter as the type it gives the value the parameter is
+        // compared with (decision 256): the side is converted where it hands a decimal over as
+        // another type, so that the parameter is bound as the decimal it is compared with.
+        if (BindsAParameter(cond.Right))
+        {
+            left = HandedOver(cond.Left, left);
+        }
+        else if (BindsAParameter(cond.Left))
+        {
+            right = HandedOver(cond.Right, right);
+        }
 
         return $"{left} {Operator(cond.Operator)} {right}{Escape(cond)}";
     }
@@ -447,26 +459,12 @@ public sealed class NHibernateHqlQueryVisitor(
                 _ => throw new ArgumentOutOfRangeException(nameof(expression), expression.Operator, null),
             };
 
+            // The operation as the source wrote it: the server computes it from the types of
+            // its operands, and a conversion inside it would change what it computes - the
+            // scale of an average over it among others (decision 256). What NHibernate hands
+            // over is converted where it is handed over (HandedOver).
             var (left, right) = (expression.Left!, expression.Right!);
-            var text = $"{Side(left, expression, rightSide: false)} {symbol} {Side(right, expression, rightSide: true)}";
-
-            // NHibernate 5.7.0 does not type an arithmetic operation over a decimal and a
-            // whole number as a decimal: `Quantity * UnitPrice` comes back as an int with the
-            // fraction cut off, whichever side the decimal stands on - a different value, not
-            // a poorer one (decision 053). Found by the fourth level over the arithmetic row.
-            // The value is cast to the decimal the gate typed it as, which is the target's
-            // spelling of the type the other five targets give it anyway, and said in a record.
-            if (typing.ScalarOf(expression) == ScalarType.Decimal
-                && (IsWholeNumber(LeafScalar(left)) || IsWholeNumber(LeafScalar(right))))
-            {
-                report(
-                    ConversionRecordKind.Convention,
-                    $"HQL in NHibernate 5.7.0 does not type '{expression}' over a decimal and a whole number as a decimal, so the value was cast to decimal, which keeps its fraction.",
-                    QueryFeature.Expression);
-                return $"cast({text} as decimal)";
-            }
-
-            return text;
+            return $"{Side(left, expression, rightSide: false)} {symbol} {Side(right, expression, rightSide: true)}";
         }
 
         if (expression.IsCall)
@@ -600,8 +598,99 @@ public sealed class NHibernateHqlQueryVisitor(
         return null;
     }
 
-    private static bool IsWholeNumber(ScalarType? scalar)
-        => scalar is ScalarType.Byte or ScalarType.Short or ScalarType.Int or ScalarType.Long;
+    /// <summary>
+    /// A value where NHibernate 5.7.0 hands it over or binds a parameter against it - the
+    /// projected value of a select, a side compared with a parameter - converted into decimal
+    /// where the gate types it as SQL Server's decimal and the provider types it as another
+    /// scalar (decision 256): arithmetic over a decimal whose mapping states a precision and a
+    /// whole number as the whole number (decision 221), anything over a decimal literal, round
+    /// over such a value as a Double (<c>NHibernate/NHibernateHqlProviderTest</c>). The
+    /// conversion stands around the whole value and nowhere inside it, so the server computes
+    /// the value from the types of the source; NHibernate writes it as DECIMAL(29,10), which
+    /// keeps the value to ten decimal places, and says so in a record.
+    /// </summary>
+    private string HandedOver(QueryOperand operand, string text)
+    {
+        if (text.Length == 0
+            || operand.IsColumn && !operand.IsAggregate
+            || operand.IsConstant
+            || operand.IsParameter
+            || operand.IsSubQuery
+            || operand.IsValueList
+            || SqlAverage.IsAverage(operand)
+            || ScalarOfValue(operand) != ScalarType.Decimal
+            || TypedAsDecimalByTheProvider(operand))
+        {
+            return text;
+        }
+
+        report(
+            ConversionRecordKind.Convention,
+            $"HQL in NHibernate 5.7.0 hands '{operand}' over as another scalar than the decimal SQL Server computes - a whole number or a Double -, so the value was cast to decimal, which NHibernate writes as DECIMAL(29,10) and which keeps its fraction to ten decimal places.",
+            QueryFeature.Expression);
+        return $"cast({text} as decimal)";
+    }
+
+    /// <summary>Whether a parameter stands in the operand, alone or among the values of an IN.</summary>
+    private static bool BindsAParameter(QueryOperand? operand)
+        => operand is not null && (operand.IsParameter || operand.IsValueList && operand.Values!.Any(value => value.IsParameter));
+
+    /// <summary>The scalar of a value as the gate typed it: an aggregate's - other than a count, whose scalar is its own - its argument's, any other the leaf's.</summary>
+    private ScalarType? ScalarOfValue(QueryOperand operand)
+        => operand.IsAggregate
+            ? string.Equals(operand.Function, "COUNT", StringComparison.OrdinalIgnoreCase) ? null : ScalarOfValue(operand.Bare())
+            : LeafScalar(operand);
+
+    /// <summary>
+    /// Whether NHibernate 5.7.0 hands the value over as a decimal by itself (measured,
+    /// <c>NHibernate/NHibernateHqlProviderTest</c>): a decimal property, an average the visitor
+    /// converts into decimal, SUM, MIN and MAX over such a value, round and abs over one, and an
+    /// operation, COALESCE and CASE whose every value is one. A whole number, a literal, a
+    /// parameter and a subquery beside it are not.
+    /// </summary>
+    private bool TypedAsDecimalByTheProvider(QueryOperand operand)
+    {
+        if (SqlAverage.IsAverage(operand))
+        {
+            return SqlAverage.RestorationOf(LeafScalar(operand.Bare())) == AverageRestoration.IntoDecimal;
+        }
+
+        if (operand.IsAggregate)
+        {
+            return !string.Equals(operand.Function, "COUNT", StringComparison.OrdinalIgnoreCase) && TypedAsDecimalByTheProvider(operand.Bare());
+        }
+
+        if (operand.IsColumn)
+        {
+            return LeafScalar(operand) == ScalarType.Decimal;
+        }
+
+        if (!operand.IsExpression)
+        {
+            return false;
+        }
+
+        var expression = operand.Expression!;
+        if (expression.IsBinary)
+        {
+            return !typing.IsConcatenation(expression)
+                   && expression.Operator != ExpressionOperator.Modulo
+                   && TypedAsDecimalByTheProvider(expression.Left!)
+                   && TypedAsDecimalByTheProvider(expression.Right!);
+        }
+
+        if (expression.IsCall)
+        {
+            return expression.Function switch
+            {
+                QueryFunction.Round or QueryFunction.Abs => TypedAsDecimalByTheProvider(expression.Arguments![0]),
+                QueryFunction.Coalesce or QueryFunction.IsNull => expression.Arguments!.All(TypedAsDecimalByTheProvider),
+                _ => false,
+            };
+        }
+
+        return expression.IsCase && expression.Leaves().All(TypedAsDecimalByTheProvider);
+    }
 
     /// <summary>
     /// Writes a constant the way HQL wants it (decision 024). Strings and dates are quoted,

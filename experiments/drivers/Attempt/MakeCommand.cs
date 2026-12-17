@@ -81,7 +81,24 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
             _ => throw new DriverException($"{producer.File}: the protocol \"{producer.Protocol}\" is not known."),
         };
 
-        var cells = channel.SendsPrompt ? null : run.ReadCells();
+        var cells = channel.SendsPrompt && !File.Exists(run.CellsPath) ? null : run.ReadCells();
+
+        // The variant tools: a model over an API runs the loop of tool calls, the tool takes the cell
+        // as one of schema. A client and a package do not serve it: nothing is sent.
+        var toolRows = waiting.Where(row => cells?.GetValueOrDefault(row["cell"])?.Variant == ToolsVariant).ToList();
+        if (toolRows.Count > 0 && !channel.ServesTools)
+        {
+            throw new DriverException($"{toolRows.Count} attempts of {producer.Key} are of the variant {ToolsVariant}, which the protocol {producer.Protocol} does not serve: its requests carry no tools of the driver. The variant is made over the protocols openai and anthropic.");
+        }
+
+        JudgeRunner? judge = null;
+        DocumentationCorpus? corpus = null;
+        if (toolRows.Count > 0 && channel.RunsToolLoop)
+        {
+            judge = new JudgeRunner(options.StartJudge);
+            judge.Prepare(run, toolRows.Select(row => cells![row["cell"]].Target));
+            corpus = DocumentationCorpus.Prepare(run, judge.Root, toolRows.Select(row => cells![row["cell"]].Target));
+        }
 
         // Every prompt is checked before the first request: a changed prompt stops the call with nothing sent.
         var prompts = new Dictionary<string, byte[]>(StringComparer.Ordinal);
@@ -162,6 +179,9 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
                 Options = options,
                 PromptBytes = channel.SendsPrompt ? Prompt(run, row, prompts[attempt]) : null,
                 Cell = cells?.GetValueOrDefault(row["cell"]),
+                Tools = judge is not null && corpus is not null && cells?.GetValueOrDefault(row["cell"]) is { Variant: ToolsVariant } toolCell
+                    ? new ToolContext(run, attempt, toolCell, judge, corpus)
+                    : null,
                 Siblings = [.. table.Rows
                     .Where(other => other["cell"] == row["cell"] && other["producer"] == producer.Key && other["attempt"] != attempt)
                     .Select(other => other["attempt"])
@@ -226,7 +246,13 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
         return failures > 0 || refusals > 0 || left > 0 ? Incomplete : Done;
     }
 
-    private bool Waits(TsvRow row) => row["status"] switch
+    /// <summary>The variant whose attempts run the loop of tool calls.</summary>
+    private const string ToolsVariant = StreamingChannel.ToolsVariant;
+
+    /// <summary>The head of the note of a row that <c>exp repair</c> carried over from a first attempt. Such a row was no request and never waits.</summary>
+    public const string CarriedPrefix = "carried from ";
+
+    private bool Waits(TsvRow row) => row["note"].StartsWith(CarriedPrefix, StringComparison.Ordinal) ? false : row["status"] switch
     {
         "" => true,
         AttemptOutcome.Failed => options.RetryFailed,

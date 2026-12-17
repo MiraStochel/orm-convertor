@@ -15,7 +15,8 @@ namespace Tests.Combined;
 /// means - a batch whose statements run in order and whose every SELECT returns a result set
 /// of its own - so every SELECT of the unit is a query of its own, with a builder of its own,
 /// and a unit of several SELECTs numbers them by their position, since a SELECT names
-/// nothing. The unit used to be refused whole for its second SELECT, although each of them
+/// nothing - under the name of the unit's file, reports.sql giving Reports01, Reports02
+/// (decision 258). The unit used to be refused whole for its second SELECT, although each of them
 /// could be translated.
 ///
 /// The other side of the line: a text handed to one construct of a host framework - the
@@ -45,9 +46,9 @@ public class SqlScriptTest
         [.. result.Sources.Where(s => s.ContentType == artifact).Select(s => s.Content)];
 
     [Theory]
-    [InlineData(ORMEnum.Dapper, ConversionContentType.CSharpQuery, "Query01(IDbConnection connection)", "Query02(IDbConnection connection)")]
-    [InlineData(ORMEnum.EFCore, ConversionContentType.CSharpQuery, "Query01(DbContext ctx)", "Query02(DbContext ctx)")]
-    [InlineData(ORMEnum.Hibernate, ConversionContentType.JavaQuery, "query01(EntityManager em)", "query02(EntityManager em)")]
+    [InlineData(ORMEnum.Dapper, ConversionContentType.CSharpQuery, "Reports01(IDbConnection connection)", "Reports02(IDbConnection connection)")]
+    [InlineData(ORMEnum.EFCore, ConversionContentType.CSharpQuery, "Reports01(DbContext ctx)", "Reports02(DbContext ctx)")]
+    [InlineData(ORMEnum.Hibernate, ConversionContentType.JavaQuery, "reports01(EntityManager em)", "reports02(EntityManager em)")]
     public void EverySelectOfAScriptIsAQueryNamedByItsPosition(
         ORMEnum target,
         ConversionContentType artifact,
@@ -69,7 +70,7 @@ public class SqlScriptTest
 
     /// <summary>
     /// The number is given before the reading, so a SELECT the reading refuses keeps its
-    /// place: the third query stays Query03, and a later version that reads the second will
+    /// place: the third query stays Reports03, and a later version that reads the second will
     /// not rename it. The refusal names the query by the same name it would have stood under
     /// in the output, which is the only name the user can find it by.
     /// </summary>
@@ -81,12 +82,12 @@ public class SqlScriptTest
         var methods = Methods(result, ConversionContentType.CSharpQuery);
 
         Assert.Equal(2, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query01(IDbConnection connection)", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query03(IDbConnection connection)", StringComparison.Ordinal));
-        Assert.DoesNotContain(methods, m => m.Contains("Query02", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Reports01(IDbConnection connection)", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Reports03(IDbConnection connection)", StringComparison.Ordinal));
+        Assert.DoesNotContain(methods, m => m.Contains("Reports02", StringComparison.Ordinal));
 
         var refused = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Failure);
-        Assert.Equal("Query02", refused.Query);
+        Assert.Equal("reports02", refused.Query);
         Assert.Equal("reports.sql", refused.Unit);
         Assert.Contains("FOR clause", refused.Reason, StringComparison.Ordinal);
     }
@@ -100,22 +101,22 @@ public class SqlScriptTest
         var methods = Methods(result, ConversionContentType.CSharpQuery);
 
         Assert.Equal(2, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query02(IDbConnection connection)", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Reports02(IDbConnection connection)", StringComparison.Ordinal));
     }
 
     /// <summary>
-    /// A unit of one SELECT is not numbered: there is nothing to tell its query from, and a
-    /// number would change every Dapper artifact the matrices and the samples compare.
+    /// A unit of one SELECT is not numbered: there is nothing to tell its query from. It takes
+    /// the name of its file alone (decision 258).
     /// </summary>
     [Fact]
-    public void ASingleSelectKeepsTheFixedName()
+    public void ASingleSelectIsNotNumbered()
     {
         var result = Convert(ORMEnum.Dapper, $"{Rich};");
 
         var method = Assert.Single(Methods(result, ConversionContentType.CSharpQuery));
 
-        Assert.Contains(" Query(IDbConnection connection)", method, StringComparison.Ordinal);
-        Assert.All(result.Records, r => Assert.Null(r.Query));
+        Assert.Contains(" Reports(IDbConnection connection)", method, StringComparison.Ordinal);
+        Assert.All(result.Records, r => Assert.True(r.Query is null or "reports", r.Query));
     }
 
     /// <summary>

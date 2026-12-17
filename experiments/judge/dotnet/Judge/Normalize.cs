@@ -64,9 +64,11 @@ internal static class Normalizer
 
     /// <summary>
     /// A file that holds only using directives and bare methods - at the top level or directly in
-    /// one namespace - gets a public static class around the methods, the methods the modifiers
-    /// public and static where they lack them, and a file without a namespace the namespace of
-    /// the entity files. Null where the file is no such file.
+    /// one namespace -, and beside them perhaps type declarations (a class of the rows a method
+    /// returns), gets a public static class around the methods, the methods the modifiers public
+    /// and static where they lack them, and a file without a namespace the namespace of the entity
+    /// files. The type declarations stay as they are, after the class. Null where the file is no
+    /// such file.
     /// </summary>
     public static (string Content, string Sentence)? Wrap(string name, string content, string? entityNamespace, HashSet<string> taken)
     {
@@ -76,14 +78,18 @@ internal static class Normalizer
             return null;
         }
 
+        static bool Bare(MemberDeclarationSyntax member) => member is MethodDeclarationSyntax or GlobalStatementSyntax { Statement: LocalFunctionStatementSyntax };
+        static bool Type(MemberDeclarationSyntax member) => member is BaseTypeDeclarationSyntax or DelegateDeclarationSyntax;
+
         SyntaxList<MemberDeclarationSyntax> members;
         var inNamespace = false;
-        if (root.Members is [BaseNamespaceDeclarationSyntax { Members.Count: > 0 } space] && space.Members.All(member => member is MethodDeclarationSyntax))
+        if (root.Members is [BaseNamespaceDeclarationSyntax { Members.Count: > 0 } space]
+            && space.Members.All(member => member is MethodDeclarationSyntax || Type(member)) && space.Members.Any(member => member is MethodDeclarationSyntax))
         {
             members = space.Members;
             inNamespace = true;
         }
-        else if (root.Members.All(member => member is MethodDeclarationSyntax or GlobalStatementSyntax { Statement: LocalFunctionStatementSyntax }))
+        else if (root.Members.All(member => Bare(member) || Type(member)) && root.Members.Any(Bare))
         {
             members = root.Members;
         }
@@ -95,7 +101,7 @@ internal static class Normalizer
         // The modifiers a method of a static class needs, inserted before its first modifier or its return type.
         var inserts = new List<(int Position, string Text)>();
         var methods = new List<string>();
-        foreach (var member in members)
+        foreach (var member in members.Where(member => !Type(member)))
         {
             var (modifiers, returnType, identifier) = member switch
             {
@@ -136,11 +142,22 @@ internal static class Normalizer
         }
         var start = members[0].FullSpan.Start;
         var end = members[^1].FullSpan.End;
-        var body = content[start..end];
-        foreach (var (position, text) in inserts.OrderByDescending(insert => insert.Position))
+
+        // The text of each member as it stands, a method with the modifiers it lacks.
+        string MemberText(MemberDeclarationSyntax member)
         {
-            body = body.Insert(position - start, text);
+            var text = content[member.FullSpan.Start..member.FullSpan.End];
+            foreach (var (position, insert) in inserts.Where(insert => member.FullSpan.Contains(insert.Position)).OrderByDescending(insert => insert.Position))
+            {
+                text = text.Insert(position - member.FullSpan.Start, insert);
+            }
+
+            return text;
         }
+
+        var body = string.Concat(members.Where(member => !Type(member)).Select(MemberText));
+        var types = members.Where(Type).ToList();
+        var after = string.Concat(types.Select(MemberText));
 
         var head = content[..start];
         var spaceLine = !inNamespace && entityNamespace is not null ? $"namespace {entityNamespace};\n\n" : string.Empty;
@@ -151,12 +168,16 @@ internal static class Normalizer
             + body
             + (body.EndsWith('\n') ? string.Empty : "\n")
             + "}\n"
+            + (after.Length > 0 && !after.StartsWith('\n') ? "\n" : string.Empty)
+            + after
+            + (after.Length > 0 && !after.EndsWith('\n') ? "\n" : string.Empty)
             + content[end..];
 
         var sentence = $"{name}: the bare method{(methods.Count == 1 ? string.Empty : "s")} {string.Join(", ", methods)} "
             + $"{(methods.Count == 1 ? "is" : "are")} wrapped in the public static class {className}"
             + (spaceLine.Length > 0 ? $" of the namespace {entityNamespace}" : string.Empty)
             + (inserts.Count > 0 ? ", with the modifiers public and static completed" : string.Empty)
+            + (types.Count > 0 ? $"; the type{(types.Count == 1 ? string.Empty : "s")} it declares beside {(methods.Count == 1 ? "it" : "them")} stay{(types.Count == 1 ? "s" : string.Empty)} as written, after the class" : string.Empty)
             + ".";
         return (wrapped, sentence);
     }

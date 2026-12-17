@@ -59,6 +59,9 @@ public final class RendererConformance {
                 row(LocalDateTime.of(2026, 1, 2, 3, 4, 5, 678_000_000)),
                 row(LocalDate.of(2024, 6, 10)),
 
+                // A uniqueidentifier: upper case, as the server writes it and the driver hands it over.
+                row(java.util.UUID.fromString("b00def15-6be6-4c68-b4e8-d3c039d586e2")),
+
                 Arrays.asList(1, "Zither", new BigDecimal("1250.5"), null, Boolean.TRUE));
     }
 

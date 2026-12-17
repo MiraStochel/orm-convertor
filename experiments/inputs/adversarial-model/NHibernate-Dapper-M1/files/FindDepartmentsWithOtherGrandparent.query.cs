@@ -1,4 +1,4 @@
-public void Query()
+public void FindDepartmentsWithOtherGrandparent()
 {
     var q = session.Query<ShopDepartment>()
         .Where(d => d.Parent.Parent.Name != "Tools")

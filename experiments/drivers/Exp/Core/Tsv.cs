@@ -115,4 +115,24 @@ internal sealed class Tsv
     }
 
     public void Write(string path) => Text.Write(path, ToString());
+
+    /// <summary>
+    /// The lock file the attempt driver holds while it reads, changes and replaces the file
+    /// (`attempts.tsv.lock`). A command that adds rows to a ledger a driver may be working on holds it too.
+    /// </summary>
+    public static FileStream Lock(string path)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(60);
+        while (true)
+        {
+            try
+            {
+                return new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException && DateTime.UtcNow < deadline)
+            {
+                Thread.Sleep(50);
+            }
+        }
+    }
 }

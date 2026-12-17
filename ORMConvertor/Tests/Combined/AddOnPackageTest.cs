@@ -200,9 +200,9 @@ public class AddOnPackageTest
 
     /// <summary>
     /// A call of the package hands a query over as much as a call of Dapper does (decision 109),
-    /// so it has a number of its own and is refused by its name: a read because the package
+    /// so it has a name of its own and is refused by it: a read because the package
     /// composes its text at run time, a write because it writes. The Dapper call beside them is
-    /// read as before, under its number, and the class around them is the code around queries,
+    /// read as before, under its name, and the class around them is the code around queries,
     /// not an entity (decision 111).
     /// </summary>
     [Fact]
@@ -214,14 +214,14 @@ public class AddOnPackageTest
         Assert.Equal(3, refusals.Count);
 
         var get = Assert.Single(refusals, r => r.Reason.Contains("The call 'Get<Customer>'", StringComparison.Ordinal));
-        Assert.Equal("Query01", get.Query);
+        Assert.Equal("Find", get.Query);
         Assert.Contains("composes the SQL of the call at run time", get.Reason, StringComparison.Ordinal);
 
         var getAll = Assert.Single(refusals, r => r.Reason.Contains("The call 'GetAll<Customer>'", StringComparison.Ordinal));
-        Assert.Equal("Query02", getAll.Query);
+        Assert.Equal("All", getAll.Query);
 
         var insert = Assert.Single(refusals, r => r.Reason.Contains("The call 'Insert'", StringComparison.Ordinal));
-        Assert.Equal("Query04", insert.Query);
+        Assert.Equal("Add", insert.Query);
         Assert.Contains("and it writes", insert.Reason, StringComparison.Ordinal);
 
         Assert.Single(result.Sources, s => s.ContentType == ConversionContentType.CSharpQuery);

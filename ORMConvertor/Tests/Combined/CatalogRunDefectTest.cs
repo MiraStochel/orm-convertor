@@ -1,7 +1,9 @@
 using System.Text.RegularExpressions;
 using AbstractWrappers.Diagnostics;
+using DatabaseCatalog;
 using Model;
 using OrmConvertor;
+using Tests.Catalog;
 
 namespace Tests.Combined;
 
@@ -14,7 +16,8 @@ namespace Tests.Combined;
 /// parameter (decision 211), with what the measurement of that decision's limit found
 /// beside it: the characters either JPA implementation reads as its own inside a bracketed
 /// name (decision 217). One entity - stated by EF Core where a JPA entity needs its key,
-/// by Dapper beside an SQL text -, converted without a catalog.
+/// by Dapper beside an SQL text -, converted without a catalog, or with one that states its key
+/// where a JPQL query over it is under test.
 /// The facts each rule rests on are measured by the Java suite's
 /// <c>mybatis/ResultMappingClaimsTest</c> and the <c>NativeSqlHashClaimsTest</c> and
 /// <c>NativeSqlReadingClaimsTest</c> of <c>eclipselink</c> and <c>hibernate</c>.
@@ -59,14 +62,15 @@ public class CatalogRunDefectTest
         }
         """;
 
-    private static ConversionResult Convert(ORMEnum target, string? sql = null)
+    private static ConversionResult Convert(ORMEnum target, string? sql = null, ICatalogReader? catalog = null)
         => ConversionHandler.Convert(
             sql is null ? ORMEnum.EFCore : ORMEnum.Dapper,
             target,
             [
                 new ConversionSource { Name = "Badge.cs", ContentType = ConversionContentType.CSharp, Content = sql is null ? KeyedBadge : Badge },
                 .. sql is null ? [] : new[] { new ConversionSource { Name = "Query.sql", ContentType = ConversionContentType.SqlQuery, Content = sql } },
-            ]);
+            ],
+            catalog);
 
     private static string Entity(ConversionResult result)
         => Assert.Single(result.Sources, s => s.ContentType == ConversionContentType.JavaEntity).Content;
@@ -115,13 +119,13 @@ public class CatalogRunDefectTest
     public void TheMyBatisColumnOfTheRenamedMemberIsNamed()
         => Assert.Contains("<result column=\"Class\" property=\"Class_\"", EntityMapper(Convert(ORMEnum.MyBatis)));
 
-    /// <summary>JPQL names the member, so the query names it as the entity does.</summary>
+    /// <summary>JPQL names the member, so the query names it as the entity does - the entity keyed by the catalog, without which the target does not generate it (decision 259).</summary>
     [Theory]
     [InlineData(ORMEnum.Hibernate)]
     [InlineData(ORMEnum.EclipseLink)]
     public void JpqlNamesTheRenamedMember(ORMEnum target)
     {
-        var query = Query(Convert(target, "SELECT b.Name, b.Class FROM Badges b WHERE b.Class > 1 ORDER BY b.Class"));
+        var query = Query(Convert(target, "SELECT b.Name, b.Class FROM Badges b WHERE b.Class > 1 ORDER BY b.Class", KeyOnlyCatalog.Of(("dbo", "Badges", ["Id"]))));
 
         Assert.Contains("select b.Name, b.Class_ from Badge b where b.Class_ > 1 order by b.Class_ asc", query);
     }
@@ -143,10 +147,15 @@ public class CatalogRunDefectTest
         Assert.Contains("List<Badge> query();", Query(result));
     }
 
-    /// <summary>A table no entity of the conversion maps has no mapper to point at; its derived type stays a resultType.</summary>
+    /// <summary>A table no entity of the conversion maps has no type in the output, so a query over its whole row is refused naming it (decision 259).</summary>
     [Fact]
-    public void AMyBatisQueryOverATableWithoutAnEntityKeepsTheResultType()
-        => Assert.Contains("<select id=\"query\" resultType=\"Shop.Medal\">", Query(Convert(ORMEnum.MyBatis, "SELECT * FROM Medals")));
+    public void AMyBatisQueryOverTheWholeRowOfATableWithoutAnEntityIsRefused()
+    {
+        var result = Convert(ORMEnum.MyBatis, "SELECT * FROM Medals");
+
+        Assert.DoesNotContain("Medal", Query(result), StringComparison.Ordinal);
+        Assert.Contains(result.Records, r => r.Kind == ConversionRecordKind.Failure && r.Reason.Contains("no entity of the conversion maps the table 'Medals'", StringComparison.Ordinal));
+    }
 
     /* ---- a uniqueidentifier in MyBatis ------------------------------------------------ */
 

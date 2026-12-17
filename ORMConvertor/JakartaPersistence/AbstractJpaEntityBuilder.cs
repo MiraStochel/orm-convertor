@@ -107,7 +107,7 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
         // The table name is written even where the source stated none (decision 076); the
         // value is then the JPA default, which is a convention of the target (decision 010).
         // A reserved word of T-SQL is delimited, which neither implementation does by itself.
-        var table = JpaDatabaseNames.Written(entityMap.Table ?? entityMap.Entity.Name);
+        var table = JpaDatabaseNames.WrittenTable(entityMap.Table ?? entityMap.Entity.Name);
         if (entityMap.Table is null)
         {
             Report(new ConversionRecord
@@ -457,17 +457,6 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
             AppendField(entityMap, propertyMap.Property, code);
         }
     }
-
-    /// <summary>
-    /// Whether the version is the shape of a SQL Server rowversion column, which the store
-    /// fills on every write: a binary family, or no family and a byte array as the only
-    /// language type such a column has - the reading the EF Core builder has for
-    /// [Timestamp] and the NHibernate builder for generated="always" (decision 179).
-    /// </summary>
-    private static bool IsBinaryVersion(PropertyMap propertyMap)
-        => propertyMap.Type is DatabaseType.Binary or DatabaseType.VarBinary or DatabaseType.Blob
-           || (propertyMap.Type is null
-               && propertyMap.Property.Type is { Category: LangTypeCategory.Scalar, ScalarType: ScalarType.ByteArray });
 
     private static bool IsForeignKeyColumn(EntityMap entityMap, PropertyMap propertyMap)
         => entityMap.Relations.Any(r =>
@@ -829,7 +818,7 @@ public abstract class AbstractJpaEntityBuilder : AbstractEntityBuilder
         var arguments = new List<string>();
         if (facts?.Table is not null)
         {
-            arguments.Add($"name = \"{JpaDatabaseNames.Written(facts.Table)}\"");
+            arguments.Add($"name = \"{JpaDatabaseNames.WrittenTable(facts.Table)}\"");
         }
 
         if (facts?.Schema is not null)

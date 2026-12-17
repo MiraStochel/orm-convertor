@@ -227,6 +227,11 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
         var queries = FindQueries(root, rewriter);
         var builders = new List<AbstractQueryBuilder>(queries.Count);
 
+        // Given before the reading, to every query, so that a refused one does not rename its
+        // neighbours (decisions 108, 109 and 258): the method each is handed over in, numbered
+        // within it, and outside every method the position in the unit.
+        var names = QueryMethodNaming.InCode([.. queries.Select(query => CSharpUnit.EnclosingMethod(query.Node))]);
+
         for (var i = 0; i < queries.Count; i++)
         {
             queryBuilder = queryBuilders();
@@ -236,13 +241,7 @@ public abstract class LinqQueryParser(Func<AbstractQueryBuilder> queryBuilders) 
             capturedNames.Clear();
             implicitJoins.Clear();
 
-            // Given before the reading, to every query, so that a refused one does not
-            // renumber its neighbours (decisions 108 and 109); a single query keeps the fixed
-            // name.
-            if (queries.Count > 1)
-            {
-                queryBuilder.QueryName = QueryMethodNaming.Positional(i + 1);
-            }
+            queryBuilder.QueryName = names[i];
 
             ReadQuery(root, queries[i], rewriter);
             builders.Add(queryBuilder);

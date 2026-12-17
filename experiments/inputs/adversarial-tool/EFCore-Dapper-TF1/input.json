@@ -1,0 +1,80 @@
+{
+  "id": "EFCore-Dapper-TF1",
+  "population": "adversarial-tool",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "conventional foreign keys, an owned type and a property without a setter"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "ShopContext.cs", "lang": "csharp" },
+    { "file": "FindOrderBuyers.query.cs", "lang": "csharp" },
+    { "file": "FindOrdersPaidBy.query.cs", "lang": "csharp" },
+    { "file": "FindOrdersShippedTo.query.cs", "lang": "csharp" },
+    { "file": "FindCustomerLabels.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method is named after its query file (`FindOrderBuyers.query.cs` becomes `FindOrderBuyers`). It takes the open connection (`IDbConnection connection`) first and then one parameter for each free variable of its source query, under the name the source gives it (`FindOrdersPaidBy` takes `name`, a string; `FindOrdersShippedTo` takes `city`, a string). In the source, `ctx` is an instance of `ShopContext`. Every query returns a projection: `dynamic` rows, or objects of a class, whose columns or members carry the names of the members of the source query's projection. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "BuyerName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderBuyers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "args": {
+        "name": "Alice"
+      },
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrdersPaidBy.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "args": {
+        "city": "Brno"
+      },
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "Street"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrdersShippedTo.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCustomerLabels",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Label"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomerLabels.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

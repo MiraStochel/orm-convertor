@@ -24,6 +24,10 @@ public class LoadedEntityNavigationTest
     private static ConversionSource Unit(string content, string name = File)
         => new() { ContentType = ConversionContentType.CSharp, Content = content, Name = name };
 
+    /// <summary>The entity a unit without its context queries, in a file of its own: a query hands the whole row over only as an entity the output declares (decision 259).</summary>
+    private static ConversionSource Customer()
+        => Unit("public class Customer\n{\n    public int CustomerID { get; set; }\n\n    public string CustomerName { get; set; }\n\n    public decimal CreditLimit { get; set; }\n}\n", "Customer.cs");
+
     private static List<string> Artifacts(ConversionResult result, ConversionContentType type)
         => [.. result.Sources.Where(s => s.ContentType == type).Select(s => s.Content)];
 
@@ -87,7 +91,7 @@ public class LoadedEntityNavigationTest
 
         Assert.DoesNotContain(result.Sources, s => s.Content.Contains("Lines", StringComparison.Ordinal));
         Assert.DoesNotContain(result.Records, r => r.Reason.Contains("Lines", StringComparison.Ordinal));
-        Assert.DoesNotContain(result.Records, r => r.Query == "Query02");
+        Assert.All(result.Records, r => Assert.True(r.Query is null or "Big", r.Query));
     }
 
     private const string ContextFile = """
@@ -156,10 +160,10 @@ public class LoadedEntityNavigationTest
             }
             """;
 
-        var result = Convert(Unit(file));
+        var result = Convert(Unit(file), Customer());
 
         Assert.Contains("2000", Assert.Single(Artifacts(result, ConversionContentType.SqlQuery)), StringComparison.Ordinal);
-        Assert.Empty(Artifacts(result, ConversionContentType.CSharpEntity));
+        Assert.DoesNotContain(Artifacts(result, ConversionContentType.CSharpEntity), entity => entity.Contains("class Reports", StringComparison.Ordinal));
         Assert.Contains("'Reports'", Assert.Single(NotEntities(result)).Reason, StringComparison.Ordinal);
     }
 
@@ -184,12 +188,12 @@ public class LoadedEntityNavigationTest
             }
             """;
 
-        var result = Convert(Unit(file));
+        var result = Convert(Unit(file), Customer());
 
         Assert.Contains("2000", Assert.Single(Artifacts(result, ConversionContentType.SqlQuery)), StringComparison.Ordinal);
 
         var failure = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Failure);
-        Assert.Equal("Query02", failure.Query);
+        Assert.Equal("Named", failure.Query);
         Assert.Contains("'repo.Rich'", failure.Reason, StringComparison.Ordinal);
         Assert.Contains("IQueryable<Customer>", failure.Reason, StringComparison.Ordinal);
     }
@@ -234,6 +238,9 @@ public class LoadedEntityNavigationTest
     {
         var result = Convert(Unit(Walk));
 
-        Assert.Contains("Lines", Assert.Single(Artifacts(result, ConversionContentType.SqlQuery)), StringComparison.Ordinal);
+        // Read as a query over the whole table named after the navigation, which no entity of
+        // the conversion maps, so the target refuses it by name (decision 259).
+        Assert.Empty(Artifacts(result, ConversionContentType.SqlQuery));
+        Assert.Contains(result.Records, r => r.Kind == ConversionRecordKind.Failure && r.Reason.StartsWith("The query hands over the whole row of 'Lines'", StringComparison.Ordinal));
     }
 }

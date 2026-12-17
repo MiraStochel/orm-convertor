@@ -308,7 +308,8 @@ public class CrossJoinTest
                     """,
                 ContentType = ConversionContentType.SqlQuery,
             },
-        ]);
+        ],
+        QueryShapeInputs.Keys);
 
         var jpql = first.Sources.Single(s => s.ContentType == ConversionContentType.JpqlQuery).Content;
         Assert.Contains("from ShopOrderLine ol2, ShopOrder o where", jpql);

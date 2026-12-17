@@ -100,6 +100,12 @@ public class SetNamedUnlikeItsEntityTest
     private static bool DerivesTheResultType(ConversionRecord record)
         => record.Kind == ConversionRecordKind.Convention && record.Reason.Contains("was derived from the table name", StringComparison.Ordinal);
 
+    /// <summary>The refusal of a query that hands over the whole row of a table no entity of the conversion maps (decision 259).</summary>
+    private static bool RefusesTheWholeRowOf(ConversionRecord record, string table)
+        => record.Kind == ConversionRecordKind.Failure
+           && record.Reason.StartsWith($"The query hands over the whole row of '{table}'", StringComparison.Ordinal)
+           && record.Reason.Contains($"no entity of the conversion maps the table '{table}'", StringComparison.Ordinal);
+
     /// <summary>The three places the table Category may be named: the annotation, OnModelCreating, a configuration class.</summary>
     private static ConversionSource[] Model(string where) => where switch
     {
@@ -199,18 +205,18 @@ public class SetNamedUnlikeItsEntityTest
 
     /// <summary>
     /// The stated limit: without the context in the conversion nothing knows what the name exposes,
-    /// and the root reads by rule Q2 as before - the name as the table, the result type derived
-    /// from it, and the Convention record that says so.
+    /// and the root reads by rule Q2 as before - the name as the table. No entity of the
+    /// conversion maps that table, so the whole row has no type in the output and the query is
+    /// refused naming it (decision 259), where a result type used to be derived from it.
     /// </summary>
     [Fact]
     public void WithoutTheContextTheNameReadsByTheNamingConventionAsBefore()
     {
         var result = Convert(Unit("Model.cs", Entities + AnnotatedCategory), Unit("Queries.cs", Static("public static List<Category> Big(ShopContext ctx) => ctx.Categories" + Chain + ";")));
 
-        var query = Assert.Single(Queries(result));
-
-        Assert.Contains("Categories", query, StringComparison.Ordinal);
-        Assert.Contains(result.Records, r => DerivesTheResultType(r) && r.Reason.Contains("'Categorie'", StringComparison.Ordinal));
+        Assert.Empty(Queries(result));
+        Assert.Contains(result.Records, r => RefusesTheWholeRowOf(r, "Categories"));
+        Assert.DoesNotContain(result.Records, DerivesTheResultType);
     }
 
     /// <summary>Two contexts exposing different entities under one name: no model of EF Core has it, and the name decides nothing.</summary>
@@ -245,9 +251,7 @@ public class SetNamedUnlikeItsEntityTest
 
         var result = Convert(Unit("Model.cs", model), Unit("Queries.cs", Static("public static List<Widget> Big(FirstContext ctx) => ctx.Items.Where(i => i.WidgetID > 1).ToList();")));
 
-        var query = Assert.Single(Queries(result));
-
-        Assert.Contains("Items", query, StringComparison.Ordinal);
-        Assert.Contains(result.Records, r => DerivesTheResultType(r) && r.Reason.Contains("'Item'", StringComparison.Ordinal));
+        Assert.Empty(Queries(result));
+        Assert.Contains(result.Records, r => RefusesTheWholeRowOf(r, "Items"));
     }
 }

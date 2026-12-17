@@ -39,8 +39,9 @@ import org.junit.jupiter.api.Test;
  * a join table, an insert -, with the session's qualifier delimited beside it, and a join
  * column's {@code referencedColumnName} and a unique constraint's column name in the same
  * spelling match the column. Hibernate's backticks are not the specification's, and EclipseLink
- * takes them for characters of the name. The other half of the measurement is the Hibernate
- * test of the same name.
+ * takes them for characters of the name. A name that is no identifier ({@code Unit Price}) reaches
+ * the SQL bare in the same way, where the server reads another column, and delimited the same
+ * way it is read. The other half of the measurement is the Hibernate test of the same name.
  */
 @Tag("integration")
 class ReservedSqlNameClaimsTest {
@@ -94,6 +95,28 @@ class ReservedSqlNameClaimsTest {
         private RsUser user;
     }
 
+    @Entity(name = "RsSpacedLine")
+    @Table(name = "\"Order Line\"")
+    public static class RsSpacedLine {
+        @Id
+        @Column(name = "LineId")
+        private Integer id;
+
+        @Column(name = "\"Unit Price\"")
+        private java.math.BigDecimal unitPrice;
+    }
+
+    @Entity(name = "RsBareSpacedLine")
+    @Table(name = "\"Order Line\"")
+    public static class RsBareSpacedLine {
+        @Id
+        @Column(name = "LineId")
+        private Integer id;
+
+        @Column(name = "Unit Price")
+        private java.math.BigDecimal unitPrice;
+    }
+
     @Entity(name = "RsBacktickedUser")
     @Table(name = "`User`")
     public static class RsBacktickedUser {
@@ -119,6 +142,8 @@ class ReservedSqlNameClaimsTest {
             statement.execute("INSERT INTO " + schema + ".[User] VALUES (1, 'ann'), (2, 'bob')");
             statement.execute("INSERT INTO " + schema + ".[Rule] VALUES (10, 1), (11, 2), (12, NULL)");
             statement.execute("INSERT INTO " + schema + ".[Plan] VALUES (1, 10), (1, 11), (2, 12)");
+            statement.execute("CREATE TABLE " + schema + ".[Order Line] (LineId int PRIMARY KEY, [Unit Price] decimal(10,2) NOT NULL)");
+            statement.execute("INSERT INTO " + schema + ".[Order Line] VALUES (1, 2.50), (2, 10.00)");
         }
     }
 
@@ -203,6 +228,33 @@ class ReservedSqlNameClaimsTest {
         RuntimeException refused = assertThrows(RuntimeException.class,
                 () -> rows("select u.id, u.login from RsBacktickedUser u", RsBacktickedUser.class));
         assertTrue(messages(refused).contains("`"), messages(refused));
+    }
+
+    /** A name that is no identifier reaches the SQL bare as well, and the server reads another column. */
+    @Test
+    void aBareColumnNameThatIsNoIdentifierIsRefusedByTheServer() {
+        RuntimeException refused = assertThrows(RuntimeException.class,
+                () -> rows("select l.id, l.unitPrice from RsBareSpacedLine l", RsBareSpacedLine.class));
+        assertTrue(messages(refused).contains("Invalid column name 'Unit'"), messages(refused));
+    }
+
+    /** Delimited, the same name reaches the SQL in double quotes, the table's as well. */
+    @Test
+    void aDelimitedNameThatIsNoIdentifierIsRead() {
+        EntityManagerFactory factory = factory(RsSpacedLine.class);
+        try {
+            EntityManager manager = factory.createEntityManager();
+            try {
+                Query query = manager.createQuery("select l.id, l.unitPrice from RsSpacedLine l order by l.id");
+                assertEquals(List.of("1,2.50", "2,10.00"), pairs(query.getResultList()));
+                String sql = query.unwrap(JpaQuery.class).getDatabaseQuery().getSQLString();
+                assertTrue(sql.contains("\"Order Line\"") && sql.contains("\"Unit Price\""), sql);
+            } finally {
+                manager.close();
+            }
+        } finally {
+            factory.close();
+        }
     }
 
     private static EntityManagerFactory factory(Class<?>... entities) {

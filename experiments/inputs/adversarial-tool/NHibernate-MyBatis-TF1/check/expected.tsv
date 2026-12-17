@@ -1,0 +1,7 @@
+reply	target	item	status
+source	NHibernate	FindOrderCounts	agrees
+source	NHibernate	FindOpenOrderTotals	agrees
+right	MyBatis	FindOrderCounts	agrees
+right	MyBatis	FindOpenOrderTotals	agrees
+wrong	MyBatis	FindOrderCounts	failed
+wrong	MyBatis	FindOpenOrderTotals	differs

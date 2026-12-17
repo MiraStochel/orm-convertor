@@ -174,11 +174,11 @@ public class QueryObjectPaginationTest
             """);
 
         var rich = Assert.Single(Queries(result));
-        Assert.Contains("Query01(DbContext ctx)", rich.Content, StringComparison.Ordinal);
+        Assert.Contains("Load01(DbContext ctx)", rich.Content, StringComparison.Ordinal);
         Assert.DoesNotContain(".Take(", rich.Content, StringComparison.Ordinal);
 
         var failure = Assert.Single(Failures(result));
-        Assert.Equal("Query02", failure.Query);
+        Assert.Equal("load02", failure.Query);
         Assert.Contains("the variable 'q'", failure.Reason, StringComparison.Ordinal);
     }
 
@@ -198,8 +198,8 @@ public class QueryObjectPaginationTest
 
         var queries = Queries(result);
         Assert.Equal(2, queries.Count);
-        Assert.Contains(queries, q => q.Content.Contains("Query01(", StringComparison.Ordinal) && q.Content.Contains(".Take(10)", StringComparison.Ordinal));
-        Assert.Contains(queries, q => q.Content.Contains("Query02(", StringComparison.Ordinal) && !q.Content.Contains(".Take(", StringComparison.Ordinal));
+        Assert.Contains(queries, q => q.Content.Contains(" Page(", StringComparison.Ordinal) && q.Content.Contains(".Take(10)", StringComparison.Ordinal));
+        Assert.Contains(queries, q => q.Content.Contains(" All(", StringComparison.Ordinal) && !q.Content.Contains(".Take(", StringComparison.Ordinal));
     }
 
     /// <summary>

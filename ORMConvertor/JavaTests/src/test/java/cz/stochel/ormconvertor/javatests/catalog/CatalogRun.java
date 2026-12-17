@@ -76,6 +76,12 @@ public final class CatalogRun {
     /** How many rows of a result the judge keeps as rows; beyond that its digest alone. */
     public static final int ROWS_KEPT_BY_THE_JUDGE = 1000;
 
+    /**
+     * How the judge's line at position 0 begins for a query the judge leaves out: the reason follows.
+     * Such a query was run when the judge was made, and its text does not determine its rows.
+     */
+    public static final String LEFT_OUT_OF_THE_JUDGE = "left out: ";
+
     /** What a run is over: the catalog's database, the data set its texts are written over, where the instance serves it and how its queries are read. */
     public record Definition<C>(
             CatalogDatabase database,
@@ -212,6 +218,12 @@ public final class CatalogRun {
         return source == null ? null : source.agreesWithJudge;
     }
 
+    /** Why the judge leaves a query out, or null where it does not. */
+    public String judgeLeavesOut(String key) {
+        Source source = sources.get(key);
+        return source == null ? null : source.leftOutOfTheJudge;
+    }
+
     /** What the source differed from the judge in, for a failure message. */
     public String judgeDifference(String key) {
         Source source = sources.get(key);
@@ -232,6 +244,11 @@ public final class CatalogRun {
         if (expected == null) {
             source.agreesWithJudge = false;
             source.judgeDifference = "the judge holds no entry for it - the run it was made from did not run it, and a new judge is a decision (" + database.decision() + ")";
+            return;
+        }
+
+        if (expected.startsWith(LEFT_OUT_OF_THE_JUDGE)) {
+            source.leftOutOfTheJudge = expected.substring(LEFT_OUT_OF_THE_JUDGE.length());
             return;
         }
 
@@ -903,6 +920,7 @@ public final class CatalogRun {
         /** The judge's verdict over the rows; null without a judge or without rows. */
         Boolean agreesWithJudge;
         String judgeDifference;
+        String leftOutOfTheJudge;
         long selectNanos;
 
         public boolean ran() {

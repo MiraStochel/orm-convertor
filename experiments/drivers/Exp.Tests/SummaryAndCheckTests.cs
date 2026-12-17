@@ -119,16 +119,16 @@ public class SummaryAndCheckTests
         Assert.Contains("| `model-a` | api | first of a cell | 2 | 2 | 20.0 | 15.0 | 25.0 | 40.0 | 1.5 (of 1) |", matrixSchema);
         Assert.Contains("| `model-a` | api | later of a cell | 1 | 1 | 20.0 | 20.0 | 20.0 | 20.0 | |", matrixSchema);
         Assert.Contains("| `model-b` | local | all | 2 | 2 | 6.0 | 5.5 | 6.5 | 12.0 | |", matrixSchema);
-        Assert.Contains("| `model-a` | api | list price | 5 | 2500 (of 3) | 500 (of 2) | | | | 0.4500 (of 4) | 0.2250 (0.4500/2 cells) | 0.0750 (0.4500/6 items) | 0.0900 (0.4500/5 correct items as received) |", matrixSchema);
-        Assert.Contains("| `model-b` | local | machine | 2 | | | | | | 0.0200 (of 2) | 0.0200 (0.0200/1 cells) | 0.0050 (0.0200/4 items) | none (0 correct items as received) |", matrixSchema);
-        Assert.Contains("| `model-b` | local | none | 1 | | | | | | | | | |", matrixSchema);
+        Assert.Contains("| `model-a` | api | list price | 5 | 2500 (of 3) | 500 (of 2) | | | | 0.4500 (of 4) | 0.2250 (0.4500/2 cells) | 0.0750 (0.4500/6 items) | 0.0900 (0.4500/5 correct items as received) | 0.0900 (0.4500/5 correct items normalized) |", matrixSchema);
+        Assert.Contains("| `model-b` | local | machine | 2 | | | | | | 0.0200 (of 2) | 0.0200 (0.0200/1 cells) | 0.0050 (0.0200/4 items) | none (0 correct items as received) | 0.0200 (0.0200/1 correct items normalized) |", matrixSchema);
+        Assert.Contains("| `model-b` | local | none | 1 | | | | | | | | | | |", matrixSchema);
         Assert.Contains("| `coldSeconds` | 2 | 2 | 2 | 1.5 | 2.5 | 4 |", matrixSchema);
         Assert.DoesNotContain("`note`", matrixSchema);
 
         // Populations are never pooled: the cell of `external` has a section and numbers of its own.
         Assert.Contains("| `model-a` | attempts whose highest level is 1 (read) | 1/1 (100.0 %) |", external);
         Assert.Contains("| `model-a` | items that agree, per attempt | 0/0 | none | 1 |", external);
-        Assert.Contains("| `model-a` | api | list price | 1 | | | | | | 0.2000 (of 1) | 0.2000 (0.2000/1 cells) | none (0 items) | none (0 correct items as received) |", external);
+        Assert.Contains("| `model-a` | api | list price | 1 | | | | | | 0.2000 (of 1) | 0.2000 (0.2000/1 cells) | none (0 items) | none (0 correct items as received) | none (0 correct items normalized) |", external);
         Assert.Contains("| `coldSeconds` | 1 | 1 | 9 | 9 | 9 | 9 |", external);
         Assert.DoesNotContain("model-b` | items", external);
 
@@ -145,6 +145,47 @@ public class SummaryAndCheckTests
         // The same run gives the same summary.
         Assert.Equal(0, workspace.Exp("summary", run.Folder));
         Assert.Equal(summary, File.ReadAllText(run.SummaryFile));
+    }
+
+    /// <summary>
+    /// The cost of a conversion by the tool is a few millionths of a dollar, and its query methods
+    /// are bare as received: the cost keeps three significant digits, and the cost per correct
+    /// item is given after normalization too.
+    /// </summary>
+    [Fact]
+    public void SummaryWritesTheSmallCostOfTheToolAndItsCostPerCorrectItemNormalized()
+    {
+        using var workspace = new Workspace();
+        var folder = workspace.PathOf("runs", "2026-12-16-tool");
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, "run.json"),
+            """{ "protocol": "test", "commit": "0123abc", "treeClean": true, "templates": { "schema": "schema-1" }, "seed": 5, "producers": ["tool"], "sites": [], "environment": [], "deviations": [] }""");
+        var run = new RunFolder(folder);
+        var cell = new Cell(Cell.IdOf("s/I1", "EFCore", "schema"), "s/I1", "EFCore", "schema", "matrix", "k|dotnet>dotnet|c");
+        Cell.Table([cell]).Write(run.CellsFile);
+
+        var ledger = new Tsv(Ledger.Columns);
+        var row = ledger.Add();
+        row["attempt"] = Ledger.AttemptId(cell.Id, "tool", 1);
+        (row["cell"], row["n"], row["producer"], row["status"], row["channel"]) = (cell.Id, "1", "tool", "ok", "tool");
+        (row["seconds"], row["costUsd"], row["costBasis"]) = ("1.958", "0.000015233783", "machine");
+        ledger.Write(run.LedgerFile);
+
+        var items = new Tsv(Items.Columns);
+        foreach (var (item, statusNormalized) in new[] { ("X", "agrees"), ("Y", "differs") })
+        {
+            var line = items.Add();
+            (line["attempt"], line["cell"], line["producer"], line["input"], line["target"], line["variant"], line["population"]) =
+                (row["attempt"], cell.Id, "tool", cell.Input, cell.Target, cell.Variant, cell.Population);
+            (line["item"], line["reached"], line["status"], line["reachedNormalized"], line["statusNormalized"]) = (item, "0", "failed", "3", statusNormalized);
+        }
+
+        items.Write(run.ItemsFile);
+
+        Assert.Equal(0, workspace.Exp("summary", run.Folder));
+        Assert.Contains(
+            "| `tool` | tool | machine | 1 | | | | | | 0.0000152 (of 1) | 0.0000152 (0.0000152/1 cells) | 0.00000762 (0.0000152/2 items) | none (0 correct items as received) | 0.0000152 (0.0000152/1 correct items normalized) |",
+            File.ReadAllText(run.SummaryFile));
     }
 
     /// <summary>The text from a heading to the next heading of the same or a higher level.</summary>
@@ -187,9 +228,19 @@ public class SummaryAndCheckTests
         File.WriteAllBytes(Path.Combine(folder, "binary.dat"), [0, 1, 2, .. System.Text.Encoding.UTF8.GetBytes(address)]);
         File.WriteAllText(Path.Combine(folder, "bin", "skipped.txt"), address);
 
+        // The work folder of a run and a folder a .gitignore names are not in git: they are not
+        // read, and the check says so.
+        Directory.CreateDirectory(Path.Combine(folder, "run", "work"));
+        File.WriteAllText(Path.Combine(folder, "run", "work", "judge-batch-java.tsv"), windows + "\n");
+        Directory.CreateDirectory(Path.Combine(folder, "selftest", "out"));
+        File.WriteAllText(Path.Combine(folder, "selftest", ".gitignore"), "# output\nout/\n*.log\n");
+        File.WriteAllText(Path.Combine(folder, "selftest", "out", "batch.err"), windows + "\n");
+
         Assert.Equal(1, workspace.Exp("check", folder));
         var output = workspace.Out.ToString();
         var lines = output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+        Assert.Equal("Not read, because git does not hold them: run/work/, selftest/out/.", lines[^2]);
+        lines.RemoveAt(lines.Count - 2);
         var expected = new List<string>
         {
             "sub/reply.md:2: e-mail address",
@@ -206,7 +257,7 @@ public class SummaryAndCheckTests
         }
 
         Assert.Equal(expected, lines.Take(lines.Count - 1));
-        Assert.Equal($"3 text files, {expected.Count} findings.", lines[^1]);
+        Assert.Equal($"4 text files, {expected.Count} findings.", lines[^1]);
         foreach (var value in new[] { address, key, "eyJhbGci", windows, unix, mac, "jane" })
         {
             Assert.DoesNotContain(value, output);
@@ -215,6 +266,8 @@ public class SummaryAndCheckTests
         // Without the findings the folder passes, and the allow-list can be another file.
         File.Delete(Path.Combine(folder, "sub", "reply.md"));
         File.Delete(Path.Combine(folder, "host.txt"));
+        Directory.Delete(Path.Combine(folder, "run"), recursive: true);
+        Directory.Delete(Path.Combine(folder, "selftest"), recursive: true);
         Assert.Equal(0, workspace.Exp("check", folder));
         Assert.Equal("1 text files, no finding.", workspace.Out.ToString().Trim());
         var allowed = workspace.PathOf("allowed.txt");

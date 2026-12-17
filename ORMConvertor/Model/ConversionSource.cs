@@ -18,8 +18,9 @@ public class ConversionSource
 
     /// <summary>
     /// Optional label of an input unit as the client knows it - typically the file name.
-    /// The tool treats it as opaque: records reference the unit by it (decision 066),
-    /// nothing is derived from it.
+    /// Records reference the unit by it (decision 066), and the queries of a bare query unit
+    /// are named after it where it is an identifier without its folder and extension
+    /// (decision 258); nothing else is derived from it.
     /// </summary>
     public string? Name { get; init; }
 

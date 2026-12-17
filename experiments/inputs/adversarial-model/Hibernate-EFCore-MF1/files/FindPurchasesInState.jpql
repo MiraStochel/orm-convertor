@@ -1,0 +1,3 @@
+select p.CompanyId as CompanyId, p.PurchaseId as PurchaseId, p.Total as Total
+from ShopPurchase p
+where p.State = :state

@@ -1,7 +1,7 @@
 # 111 — Jednotka je celý zdrojový soubor: vstup deklaruje jen jazyk, role tříd rozdělí zdrojový framework a jméno zůstává nepovinným popiskem
 
 Datum: 2026-10-01
-Stav: platí
+Stav: platí; větu, že server ze jména jednotky nic neodvozuje, nahrazuje 258 u jména dotazů holé dotazové jednotky
 Požadavky: F11, F14, S1, S2, S6, S7, T1
 Podklad: rozhodnutí [003](003-one-shot-migration.md), [025](025-query-language-as-content-type.md), [026](026-home-of-shared-query-reading.md), [033](033-shape-of-the-static-frontend-screens.md), [047](047-content-type-reaches-the-query-parser.md), [066](066-records-attributed-to-the-input-unit.md), [081](081-a-unit-may-be-a-mapping-and-a-query-at-once.md), [084](084-mybatis-wrapper-over-the-shared-sql-reading.md), [093](093-unreadable-input-is-a-unit-failure.md), [100](100-interactive-comparison-as-a-frozen-mockup.md), [108](108-a-sql-unit-carries-a-query-per-select-numbered-by-position.md) a [109](109-a-code-unit-carries-every-query-it-hands-over.md); [`use-cases.md`](../use-cases.md), oddíl „Co je ve skutečnosti vstupem"; schválená specifikace ([`specifikace.tex`](../specifikace.tex)), F14 a oddíl *Uživatelské rozhraní*; JSS článek, §4.3 a §9.2
 

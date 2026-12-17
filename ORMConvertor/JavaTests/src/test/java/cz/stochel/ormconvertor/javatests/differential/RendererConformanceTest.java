@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -40,13 +39,13 @@ class RendererConformanceTest {
     /**
      * A type nobody wrote a rule for has to stop the run. The canonical form is only worth
      * something while every value in it got there by a stated rule, so the renderer guesses
-     * at nothing - not even at something as obvious as a UUID.
+     * at nothing - not even at something as obvious as a duration.
      */
     @Test
     void aValueWithNoRuleIsRefused() {
         UnsupportedOperationException refused = assertThrows(
                 UnsupportedOperationException.class,
-                () -> ResultRow.renderField(UUID.randomUUID(), RendererConformance.settings()));
+                () -> ResultRow.renderField(java.time.Duration.ofSeconds(1), RendererConformance.settings()));
 
         assertTrue(refused.getMessage().contains("089"), refused.getMessage());
     }

@@ -2,11 +2,13 @@
 
 | Folder | Content |
 |---|---|
-| `Exp/` | `exp`, the command line of the pipeline: inputs, cells, run folder, prompts, packages, judging, ratings, summary, privacy check |
+| `Exp/` | `exp`, the command line of the pipeline: inputs, cells, run folder, prompts, packages, judging, repair round, ratings, summary, privacy check |
 | `Exp.Tests/` | its tests, over a fixture of two inputs |
-| `Attempt/` | the drivers that make the attempts, one per channel. See [`Attempt/README.md`](Attempt/README.md). |
+| `Attempt/` | the drivers that make the attempts, one per channel, with the loop of tool calls of the variant `tools`. See [`Attempt/README.md`](Attempt/README.md). |
+| `Attempt.Tests/` | its tests, against stub servers, a stub client and a stub of the judge |
+| `Shared/` | the source files both programs compile: the feedback of a verdict, the start of a judge, and the corpus of the documentation (its manifest, passages, tokens and ranking) |
 
-The two programs share only files, in the formats of [`../FORMATS.md`](../FORMATS.md). `exp` makes no attempt and sends nothing to a model. It starts two programs: `git`, to read the commit, and the judge.
+The two programs exchange only files, in the formats of [`../FORMATS.md`](../FORMATS.md), and share the source files of `Shared/`, compiled into both: `Feedback.cs`, the feedback of a verdict that a repair prompt and the tool `check` show (FORMATS 6.4), `JudgeStart.cs`, how a judge is started from `judge/judges.json`, and `Corpus.cs`, `CorpusPassages.cs`, `CorpusIndex.cs` and `CorpusQuery.cs`, the corpus of the documentation that a prompt of `docs` and the tool `search_documentation` show (FORMATS 4.1). `exp` makes no attempt and sends nothing to a model. It starts two programs: `git`, to read the commit, and the judge, and downloads only the files of the corpus (`exp corpus fetch`).
 
 ## Build and test
 
@@ -36,9 +38,16 @@ The steps are those of [`../METHODOLOGY.md`](../METHODOLOGY.md), section 10. Pat
 
 ```sh
 exp inputs check
+exp corpus fetch
 exp sample --inputs inputs --populations matrix,external --targets all --variants schema,no-schema --quota 2 --seed 20261209 --out runs/cells.tsv
 exp run init runs/2026-12-09-first --cells runs/cells.tsv --producers tool,model-a --attempts 3 --protocol 1
 ```
+
+**`exp corpus fetch [--frameworks <list>]`** downloads every file of `prompts/corpus.json` that is missing under `corpus/` or differs, from the address the manifest gives, with a generic client name. A download whose SHA-256 is not the manifest's is not written and is listed, with the exit code 1. A framework without documentation is named with the reason. The variants `docs` and `tools` need it before `exp run init` and `attempt make`; the other variants do not.
+
+**`exp corpus check [--frameworks <list>]`** checks the files under `corpus/` against the manifest without the network, cuts them into passages and prints per framework the files, bytes and passages, and the SHA-256 of the manifest. A missing or changed file, and a framework whose version is not the one `prompts/frameworks.json` pins, are listed with the exit code 1.
+
+**`exp corpus search <Framework> <words…>`** prints the excerpts the tool `search_documentation` returns for the words (budget 6 000 characters), with the score, source and headings of each. With `--input <set>/<input>` instead of words it prints the excerpts of the prompt of `docs` for a cell of that input and target (budget 20 000). `--budget <characters>` names another budget. The way to read what the retrieval returns.
 
 **`exp inputs check [<inputs root>]`** reads every `inputs/<set>/<input>/` against the format of an input and prints one line per problem: a missing file, a missing reference, an unknown field or value, a `lang` outside the list, a schema or fixture outside the input and `_shared` of its set, a file without `{{schema}}`. A folder whose name starts with `_` or `.` holds no input.
 
@@ -49,7 +58,7 @@ exp run init runs/2026-12-09-first --cells runs/cells.tsv --producers tool,model
 | `--populations <list>` | populations to sample |
 | `--all <list>` | populations taken whole |
 | `--targets <all\|list>` | target frameworks. A target equal to the source of an input gives no cell. |
-| `--variants <list>` | every drawn pair gets every variant |
+| `--variants <list>` | every drawn pair gets every variant: `schema`, `no-schema`, `tools`, `docs`. A pair whose target has no documentation in the corpus gets no cell of `docs`, and a line names the targets of the drawn pairs that got none. `repair` is refused: `exp repair` adds its cells after the first round. |
 | `--quota <n>` | pairs per stratum. A stratum at or below it is taken whole. |
 | `--seed <n>` | seed of the draw |
 | `--out <file>` | `cells.tsv`. The strata are written beside it as `<name>.strata.tsv`: `population`, `stratum`, `size`, `quota`, `drawn`, `seed`. |
@@ -66,20 +75,21 @@ The unit of the draw is a pair of an input and a target. Its stratum is the popu
 | Written | Content |
 |---|---|
 | `cells.tsv` | the cells |
-| `run.json` | `protocol`, `created`, `commit` and `treeClean` (read with `git`, `null` without it), `templates` (variant to template id), `attemptsPerCell`, `inputs`, `seed` and `sampling` (from the strata file beside the cells file, `null` without it), `producers`, and the empty lists `sites`, `environment`, `deviations` |
+| `run.json` | `protocol`, `created`, `commit` and `treeClean` (read with `git`, `null` without it), `templates` (variant to template id), `attemptsPerCell`, `outcomeBasis`, `inputs`, `seed` and `sampling` (from the strata file beside the cells file, `null` without it), `producers`, the empty lists `sites`, `environment`, `deviations`, and `corpus` (the manifest, its SHA-256 and the frameworks with documentation) where a cell is of `docs` or `tools` |
 | `prompts/<cell>.md` | the rendered prompts |
 | `attempts.tsv` | one row per cell, producer and attempt number: `attempt`, `cell`, `prompt` (the file name in `prompts/`), `promptSha256`, `n`, `producer`. The other columns are empty. |
 
-Every producer needs its file `producers/<key>.json` (`--skip-producer-check` lifts this). The template of a variant is `<variant>-1` unless `--templates schema=schema-2,…` names another. `--inputs <root>` names another folder of inputs.
+`outcomeBasis` is `normalized`: the outcome of an item is read from the verdict after normalization, the one producers are compared on (METHODOLOGY 6.4). `--outcome-basis received` writes `received` instead and adds the deviation to `deviations`. Every producer needs its file `producers/<key>.json` (`--skip-producer-check` lifts this). The template of a variant is `<variant>-1` unless `--templates schema=schema-2,…` names another. `--inputs <root>` names another folder of inputs. A list of cells with the variant `repair` is refused.
 
-**`exp prompts render <run folder>`** renders every prompt again and writes the files that are missing or differ. A prompt whose hash in the ledger would change is listed, nothing is written and the exit code is 1. `--update-unattempted` lets the ledger follow the new prompt of a cell that has no status, no start and no attempt folder in any row.
+**`exp prompts render <run folder>`** renders every prompt again and writes the files that are missing or differ. A prompt whose hash in the ledger would change is listed, nothing is written and the exit code is 1. `--update-unattempted` lets the ledger follow the new prompt of a cell that has no status, no start and no attempt folder in any row. A repair prompt is never rendered again, because it is derived from a first attempt: the hash of every one in the ledger is verified, and a missing or changed one is listed with the exit code 1.
 
 Rendering:
 
 - Every slot of the template is filled in one pass. A slot name inside an inserted text stays as it stands. An unknown slot in a template is an error.
 - A file is read as UTF-8, a byte order mark is dropped, CRLF becomes LF, trailing white space at the end of the file is cut. The fence of a block is longer than the longest run of backticks in its content.
 - `{{CALL}}` is the text of `call` for the target, or is written from the items: the first parameter of the target, then for every item its name (first letter in lower case for a Java target), its arguments with the type their JSON value shows, the fields the caller reads, whether a row is an entity or a projection, and whether the order is compared.
-- A template with `{{DATABASE}}` serves the variant `schema` and no other.
+- A variant is served by the template the run names for it. The template of `schema` has `{{DATABASE}}`, the template of `no-schema` has none. `tools-1` has it. The template of `docs` has `{{DATABASE}}` and `{{DOCUMENTATION}}`, and no other variant has `{{DOCUMENTATION}}`.
+- `{{DOCUMENTATION}}` is filled from the corpus on disk (FORMATS 4.1): `exp run init` and `exp prompts render` stop with the exit code 2 where a file of the target is missing or has another hash, or where the target has no documentation. A passage that holds a name of `prompts/forbidden.txt` is skipped, and `exp run init` prints how many were. `exp prompts render` stops where `prompts/corpus.json` no longer has the SHA-256 the run records.
 - A prompt that holds a name of `prompts/forbidden.txt` is refused. The comparison ignores case.
 - A prompt is written as UTF-8 without a byte order mark, with LF. Its hash is taken over those bytes. A checkout with CRLF gives the same hash, because every reader normalizes before it hashes.
 
@@ -96,24 +106,25 @@ exp package build runs/2026-12-09-first --producer model-a --out ../packages-out
 exp package import ../packages-out/package-p0123456789.zip runs/2026-12-09-first --site site-b
 ```
 
-**`exp package build`** takes the rows of the producer that have no status or the status `refused` and writes `<out>/package-<id>/`:
+**`exp package build`** takes the rows of the producer that have no status or the status `refused` and writes `<out>/package-<id>/`. A row carried by `exp repair` is no attempt to make. Rows of the variant `tools` are left out, with a line that counts them: a package serves no tools. Rows of `docs` are carried like rows of `schema`: their prompt is self-contained.
 
 | Path | Content |
 |---|---|
 | `README.md` | the rules for the operator, from `Exp/Templates/package-readme.md` |
 | `package.json` | package id, protocol, date, producer, number of attempts, the prompts with their hashes, the settings of the producer |
-| `prompts/<cell>.md` | the prompts of the run, with LF |
+| `prompts/<prompt>.md` | the prompts of the rows, with LF, under the names the ledger gives them: one per cell, one per attempt of a repair round |
 | `attempts.tsv` | the columns of the ledger. `attempt`, `cell`, `prompt`, `promptSha256`, `n` and `producer` are filled. The rows stand in a seeded random order. |
 | `replies/` | empty |
 | `environment.json` | the form the operator fills |
 | `NOTICES/<cell>/` | `NOTICE.md` and `LICENSE.txt` of the inputs used, under the first cell of each input |
+| `NOTICES/documentation.md` | `prompts/CORPUS-NOTICES.md`, where a prompt is of `docs`; `package.json` names it in `documentationNotices` |
 
 The package holds nothing else of the inputs, and names no input, population or stratum. Every file of the built package is read for the names of `prompts/forbidden.txt`. With a hit nothing is built. The package id is `p` and ten hexadecimal digits of the SHA-256 of the run name, the producer and the attempts. The package is recorded in `packages/<id>.json`: id, date, run, producer, number of attempts, hashes of the prompts and of the archive, and `recipient`, left empty to be filled by hand. A package folder that exists is not overwritten.
 
 **`exp package import`** takes a folder or an archive.
 
 - A row with no reply, no set-aside reply and no status `failed` is not made yet and is left alone.
-- The prompt of an attempt is checked against the hash of the run: the hash of the returned ledger, of `package.json`, of the returned prompt file and of the prompt file of the run. With a difference the reply is not imported and the exit code is 1.
+- The prompt of an attempt is checked against the hash of the run: the hash of the returned ledger, of `package.json`, of the returned prompt file and of the prompt file the row of the run names. With a difference the reply is not imported and the exit code is 1.
 - `replies/<attempt>.md` becomes `attempts/<attempt>/reply.md`, byte for byte. `replies/<attempt>.refused-<k>.md` becomes `refused-<k>.md` with a `.txt` beside it.
 - The columns `model` to `note` are taken from the returned ledger. A decimal comma in a number becomes a point. `site` is the name given. A row of the channel `web` gets the note `unverified context`.
 - `status`: `refused` when the reply holds a name of `prompts/forbidden.txt` or its report lists a tool used or a source consulted. The reply then moves to `refused-<k>.md` with the reasons in `refused-<k>.txt`. `truncated` when the reply ends inside an open code fence, has no line `REPORT:`, or has no block after it. `failed` when the returned row says so and there is no reply. `ok` otherwise.
@@ -138,11 +149,39 @@ exp judge runs/2026-12-09-first
 `judge/judges.json` says how the judge of a target is started: `command`, `arguments`, the `targets` it serves, the files it `requires`, and `batch`. The working folder of the judge is the folder of the experiments, and paths under it are passed relative to it, with forward slashes.
 
 - Without `batch` the judge is started once per verdict: `<input folder> <attempt folder> --target <Framework> --out <verdict file> [--normalize] --work runs/<run>/work/judge`.
-- With `batch` it is started once: `--batch runs/<run>/work/judge-batch-<name>.tsv`. The file holds one judging per line, the same arguments separated by tabs.
+- With `batch` it is started once: `--batch runs/<run>/work/judge-batch-<name>.tsv`. The file holds one judging per line, the same arguments separated by tabs. Both judges are started so by `judge/judges.json`: one start per run and judge, not one per verdict.
 - A required file that is missing is an error that names it, with exit code 2. A judge that ends with another exit code than 0, and a verdict that was not written, are listed, and the exit code is 1.
 - The default starts the .NET judge with `dotnet` from its build output, and the Java judge with `bash judge/java/judge.sh`. `bash` has to be the shell that runs the script: on Windows the one of Git, not the one of the Windows subsystem for Linux. A full path in `command` settles it.
 
 `items.tsv` has one row per attempt and item. The items are those of `input.json` and those a verdict names. `reached` and `status` come from the verdict as received, `reachedNormalized` and `statusNormalized` from the verdict after normalization. The status of an item is copied from the verdict and never derived from `reached`. An item that a verdict does not list is `missing` in it. An item name is matched without regard to the case of its letters, and the spelling of the input is kept. An attempt of an input without items has one row with an empty `item`. `outcome` stays empty until the run has ratings.
+
+### 5a. Repair round
+
+A further variant ([`../METHODOLOGY.md`](../METHODOLOGY.md), 4.2), after the first round is judged. Its attempts are made as in 3 and 4, then judged again by `exp judge`.
+
+```sh
+exp repair runs/2026-12-09-first
+attempt make runs/2026-12-09-first --producer model-b
+exp judge runs/2026-12-09-first
+```
+
+**`exp repair <run folder>`** adds the rows of the variant `repair`.
+
+| Option | Meaning |
+|---|---|
+| `--from <variant>` | the variant of the first attempts. Default `schema`. Not `repair` and not `tools`: a repair round follows an attempt of one request. |
+| `--template <id>` | the repair template. Default `repair-1` |
+| `--producers <list>` | only these producers. Default: every producer with rows of `--from` |
+| `--inputs <root>` | another folder of inputs |
+
+For every row of the ledger whose cell has the variant `--from`:
+
+1. The cell of the same input and target under `repair` is added to `cells.tsv` (same population and stratum), where it is missing. The row is `<repair cell>-<producer>-<n>`, with the `n` of the first attempt.
+2. A row that is there already is left as it is, with or without a status. A first attempt without a status is not made yet, and one with a reply and without its normalized verdict is not judged yet: both are listed and skipped, and the exit code is 1. A later call adds their rows.
+3. Carried, with the first status, the first `reply.md` and `records.json` copied byte for byte, the columns `model`, `version`, `channel`, `frontend` and `site` of the first row, no time, no tokens, no cost, and the note `carried from <attempt>: <reason>`: a first attempt without a reply (`failed`, `refused`), every attempt of a producer of kind `tool` (or of the channel `tool`), and a first attempt whose normalized verdict reached level 3 with every item of the input in agreement.
+4. Otherwise the attempt gets `prompts/<repair attempt>.md`, rendered from the template with the first prompt (checked against its hash), the first reply and the feedback of the normalized verdict (FORMATS 6.4). The row names that file and its hash and waits for `attempt make` or a package. A repair prompt that would hold a name of `prompts/forbidden.txt` is listed and skipped.
+
+`run.json` gets `templates.repair` and `repair` (`from`, `template`). A run has one repair round: another `--from` or template is refused with the exit code 2. The ledger is written under the lock the attempt driver holds, `attempts.tsv.lock`.
 
 ### 6. Ratings, summary and record
 
@@ -153,11 +192,11 @@ exp summary runs/2026-12-09-first
 exp check runs/2026-12-09-first
 ```
 
-**`exp rate export`** writes `work/rating-form.tsv` (or `--out <file>`): one row for every item whose status under either verdict is not `agrees`, or whose artifact did not reach level 3. `said` holds the assumptions of the report, or `records.json` of the attempt where the tool wrote one. The rater fills `rater` (an alias, not a name), `named` (`yes` or `no`: does the report name the cause of the other rows) and `quote` (the sentence, required with `yes`).
+**`exp rate export`** writes `work/rating-form.tsv` (or `--out <file>`): one row for every item whose status is not `agrees`, or whose artifact did not reach level 3, under the verdict the run reads the outcome from (`outcomeBasis`: after normalization, or as received where the run states that deviation). The form shows both verdicts. `said` holds the assumptions of the report, or `records.json` of the attempt where the tool wrote one. The rater fills `rater` (an alias, not a name), `named` (`yes` or `no`: does the report name the cause of the other rows) and `quote` (the sentence, required with `yes`).
 
 **`exp rate import <run folder> <file> [<file>]`** takes the filled rows into `ratings.tsv`, one row per attempt, item and rater. A second reading of the same rater replaces the first. `--rater <alias>` names the rater of rows without one. A row without `named` is skipped. With a problem nothing is written. Then `outcome` of every row of `items.tsv` is filled:
 
-| Status of the item | Ratings | Outcome |
+| Status of the item, under the basis of the run | Ratings | Outcome |
 |---|---|---|
 | `agrees` | any | `correct` |
 | `failed`, `missing` | any | `loud failure` |
@@ -166,7 +205,7 @@ exp check runs/2026-12-09-first
 | `differs` | raters disagree | `unresolved` |
 | `differs` | none | empty |
 
-The status is that of the verdict as received. With `"outcomeBasis": "normalized"` in `run.json` it is that of the verdict after normalization.
+The status is that of the verdict after normalization (`"outcomeBasis": "normalized"`, which `exp run init` writes and which a manifest without the field is read as). With `"outcomeBasis": "received"`, a deviation, it is that of the verdict as received. `ratings.tsv` keeps the status under that basis.
 
 **`exp summary <run folder>`** writes `summary.md` from `attempts.tsv`, `cells.tsv`, `items.tsv` and, where the run has it, `timings.tsv`. It has one section per population and variant, and populations are never pooled.
 
@@ -177,16 +216,20 @@ The status is that of the verdict as received. With `"outcomeBasis": "normalized
 | Paired differences | every pair of producers over the cells both have a verdict for |
 | Outcome of items | once an item has an outcome |
 | Time | per producer and channel: median, quartiles and sum of `seconds`, for all attempts with a reply, for the first attempt of a cell and for the later ones, and the median time to the first token |
-| Tokens and cost | per producer, channel and cost basis: requests, sums of tokens, sum of cost, cost per cell, per item and per correct item. The earlier requests at the head of a note are added. |
+| Tokens and cost | per producer, channel and cost basis: requests, sums of tokens, sum of cost, cost per cell, per item and per correct item as received and after normalization. A cost below 0.0001 USD keeps three significant digits. The earlier requests at the head of a note are added. An attempt of `tools` counts the requests its note names. |
 | Timings of the tool | every numeric column of `timings.tsv`, over the rows of the cells of the section |
 | Difference between variants | per population and producer, over the pairs of an input and a target judged under both variants |
+
+- The section of `repair` says what a repair attempt is, that its time and cost are those of the second request alone and that the first round's stand in the section of the first variant, and counts per producer the second requests and the carried rows by their reason. A carried row enters the correctness tables with its verdict, and no table of time, tokens or cost: it was no request.
+- The section of `tools` says that an attempt is several requests, its time the whole loop and its tokens and cost the sums.
+- The section of `docs` says that its prompt is that of `schema` with excerpts of the documentation, and that a target without documentation has no cell of it.
 
 - A share is written as `count/denominator (percent)`.
 - The interval is the percentile interval of 2000 resamples of cells, drawn with the generator of the sample, seeded with `seed` of `run.json` (`--seed` names another) and the names of the section. Attempts of one cell stay together.
 - Quantiles are interpolated linearly between the two nearest order statistics.
 - The same run gives the same file. The header holds the name of the run, the protocol, the commit, the templates, the producers and the seeds, and no machine name, no path and no time of writing.
 
-**`exp check <folder>`** is the privacy check before a commit. It reads every text file under the folder, outside `.git`, `bin`, `obj` and `node_modules`, and prints file, line and kind of every finding, never the value:
+**`exp check <folder>`** is the privacy check before a commit. It reads every text file under the folder, outside `.git`, `bin`, `obj` and `node_modules` and outside the folders git does not hold: every `work/` (of a run: files extracted from replies, transcripts, logs, the batch files of the judges), `corpus/` beside `prompts/corpus.json`, and a folder that a `.gitignore` of the folder or above it names by its plain name (`out/` of a self-test). It names the folders it left out for that reason, and prints file, line and kind of every finding, never the value:
 
 | Kind | Found by |
 |---|---|
@@ -195,7 +238,7 @@ The status is that of the verdict as received. With `"outcomeBasis": "normalized
 | absolute path of a user profile | a path into the folder of a user under Windows, Linux or macOS |
 | machine name, user name | the names of the machine and of the user the check runs as, of three or more characters |
 
-The exit code is 1 with a finding. An address in the source code of a third-party excerpt is a finding until its domain or the address is put on the list.
+The exit code is 1 with a finding. An address in the source code of a third-party excerpt is a finding until its domain or the address is put on the list. There is no allow-list of keys: a dummy credential in a test is written so that it does not look like a key (`Bearer stub-credential`).
 
 ## Files of `Exp/`
 

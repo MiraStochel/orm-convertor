@@ -212,7 +212,7 @@ public class ExperimentPathTest(TestSchemaFixture fixture, ITestOutputHelper out
             File.WriteAllLines(Path.Combine(temp.FullName, ExperimentRun.MappingRowsFileName),
             [
                 MappingMeasure.Header,
-                string.Join('\t', "matrix-q1-entity-filter-ordered-Dapper-EFCore", "matrix:q1-entity-filter-ordered", "Dapper", "EFCore", "tool", "10", "9", "8", "1", "", "{}"),
+                string.Join('\t', "matrix-q1-entity-filter-ordered-Dapper-EFCore", "matrix:q1-entity-filter-ordered", "Dapper", "EFCore", "tool", "10", "9", "8", "1", "TableName=1/1/1/0,PrimaryKey=1/1/1/1,Nullability=8/7/6/0", "", "{}"),
             ]);
 
             var lines = ExperimentSummary.Write(temp.FullName);
@@ -225,7 +225,55 @@ public class ExperimentPathTest(TestSchemaFixture fixture, ITestOutputHelper out
             Assert.Contains(lines, line => line.StartsWith("| .NET → Java | 1 | 0 | 0 | 1 (100 %) | 1 (100 %) | 1 (100 %) | 0 | — | — | — |", StringComparison.Ordinal));
             Assert.Contains(lines, line => line.StartsWith("| llm | m | zero-shot | .NET → .NET | 1 | 0 | 1 |", StringComparison.Ordinal));
             Assert.Contains(lines, line => line.StartsWith("| query of the matrix's own | .NET → .NET |", StringComparison.Ordinal));
+
+            // The section by category of fact: the targets in the order of the enumeration, the
+            // categories in theirs, the ledger beside a count that differs, invented facts apart.
+            Assert.Contains("| category | Dapper | NHibernate | EFCore | Hibernate | EclipseLink | MyBatis |", lines);
+            Assert.Contains("| TableName | — | — | 1 of 1 (100 %) | — | — | — |", lines);
+            Assert.Contains("| Nullability | — | — | 6 of 8 (75 %), ledger 7 | — | — | — |", lines);
+            Assert.Contains("| all categories | — | — | 8 of 10 (80 %), ledger 9 | — | — | — |", lines);
+            Assert.Contains("| PrimaryKey | 0 | 0 | 1 | 0 | 0 | 0 |", lines);
+            Assert.True(
+                lines.IndexOf("| TableName | — | — | 1 of 1 (100 %) | — | — | — |") < lines.IndexOf("| Nullability | — | — | 6 of 8 (75 %), ledger 7 | — | — | — |"),
+                "The categories stand in the order of their values.");
             Assert.True(File.Exists(Path.Combine(temp.FullName, ExperimentSummary.FileName)));
+        }
+        finally
+        {
+            temp.Delete(recursive: true);
+        }
+    }
+
+    /// <summary>
+    /// A mapping row of a run written before the column of categories has only its four sums: it
+    /// still counts in the column mapping, and the section by category of fact leaves it out by count.
+    /// </summary>
+    [Fact]
+    public void TheSummaryReadsMappingRowsWithoutTheColumnOfCategories()
+    {
+        var temp = Directory.CreateTempSubdirectory("ormconvertor-experiment-");
+        try
+        {
+            File.WriteAllLines(Path.Combine(temp.FullName, ExperimentRun.RowsFileName),
+            [
+                ForeignVerdict.Header,
+                string.Join('\t', "cross-EFCore-EFCore-NHibernate", "cross:EFCore", "EFCore", "NHibernate", "tool", "target", "3", "accepted", "no fourth level", "", "", "1", "2", "3", "0", "", "{}"),
+            ]);
+            File.WriteAllLines(Path.Combine(temp.FullName, ExperimentRun.MappingRowsFileName),
+            [
+                "artifact\tanswers\tsource\ttarget\tproducer\texpressible\tcarried\treadBack\tinvented\tdetail\tmetadata",
+                string.Join('\t', "cross-EFCore-EFCore-NHibernate", "cross:EFCore", "EFCore", "NHibernate", "tool", "10", "10", "9", "0", "Customer TableName: expected 'Customers', read 'X'", "{}"),
+            ]);
+
+            var lines = ExperimentSummary.Summarize(temp.FullName);
+            foreach (var line in lines)
+            {
+                output.WriteLine(line);
+            }
+
+            Assert.Contains(lines, line => line.StartsWith("| .NET → .NET | 1 | 0 | 0 | 1 (100 %) | 1 (100 %) | 1 (100 %) | 0 | — | — | 9 (90 %) |", StringComparison.Ordinal));
+            Assert.Contains("Mapping rows without the column categories, written before it: 1, left out of this section; their sums count in the column mapping above.", lines);
+            Assert.DoesNotContain(lines, line => line.StartsWith("| category |", StringComparison.Ordinal));
         }
         finally
         {

@@ -117,8 +117,11 @@ public class ApiContentContractTest
     /// into any target (decision 135). So every framework's set converts into every framework.
     /// Dapper and MyBatis have no place for a key, so their sets state none, and a target that
     /// requires one refuses the entity unless the catalog supplies it - the one failure the
-    /// matrix admits, and the one the page says in a sentence. Into its own framework, the
-    /// direction the row sets, nothing is refused.
+    /// matrix admits, and the one the page says in a sentence. The other is the MyBatis
+    /// statement over the transactions, whose class the set does not carry: EF Core writes it
+    /// in native SQL, whose row it types by the classes of the output, and refuses it (decision
+    /// 259), which the page says too. Into its own framework, the direction the row sets,
+    /// nothing is refused.
     /// </summary>
     [Theory]
     [MemberData(nameof(EveryDirection))]
@@ -136,7 +139,10 @@ public class ApiContentContractTest
         {
             Assert.Empty(failures);
         }
-        Assert.All(failures, f => Assert.Equal(MappingFactCategory.PrimaryKey, f.Category));
+        Assert.All(failures, f => Assert.True(
+            f.Category == MappingFactCategory.PrimaryKey
+            || (source, target, f.Query, f.Feature) == (ORMEnum.MyBatis, ORMEnum.EFCore, "findTransactions", QueryFeature.Projection),
+            f.Reason));
         Assert.Contains(result.Sources, s => s.ContentType.IsQuery());
         if (failures.Count == 0)
         {

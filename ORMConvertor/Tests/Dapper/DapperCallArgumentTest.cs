@@ -138,7 +138,7 @@ public class DapperCallArgumentTest
 
         Assert.Equal(2, Queries(result).Count);
         var losses = Records(result, ConversionRecordKind.Loss);
-        Assert.Equal(new[] { "Query01", "Query02" }, losses.Select(l => l.Query).Order());
+        Assert.Equal(new[] { "Load01", "Load02" }, losses.Select(l => l.Query).Order());
         Assert.All(losses, l => Assert.Contains("commandTimeout: 5", l.Reason, StringComparison.Ordinal));
     }
 }

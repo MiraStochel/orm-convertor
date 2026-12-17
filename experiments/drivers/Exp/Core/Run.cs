@@ -91,6 +91,27 @@ internal static class Ledger
 
     /// <summary>A reply exists and is judged.</summary>
     public static bool HasReply(string status) => status is Ok or Truncated;
+
+    /// <summary>The head of the note of a row that `exp repair` carried over from a first attempt: no request was made for it.</summary>
+    public const string CarriedPrefix = "carried from ";
+
+    public static bool Carried(Tsv.Row row) => row["note"].StartsWith(CarriedPrefix, StringComparison.Ordinal);
+
+    /// <summary>
+    /// The requests a row stands for: none for a row not made or carried, the number the note
+    /// names for an attempt of the variant `tools` (`requests &lt;n&gt;`), one otherwise. The
+    /// earlier requests at the head of the note are counted apart.
+    /// </summary>
+    public static int Requests(Tsv.Row row)
+    {
+        if (row["status"].Length == 0 || Carried(row))
+        {
+            return 0;
+        }
+
+        var match = System.Text.RegularExpressions.Regex.Match(row["note"], @"(?:^|; )requests (\d+)");
+        return match.Success && int.TryParse(match.Groups[1].Value, out var requests) ? requests : 1;
+    }
 }
 
 /// <summary>The folder of one run.</summary>
@@ -130,6 +151,10 @@ internal sealed class RunFolder
     public string Work => Path.Combine(Folder, "work");
 
     public string Prompt(string cell) => Path.Combine(Prompts, cell + ".md");
+
+    /// <summary>The prompt file a row of the ledger names: one per cell, or one per attempt for a repair round.</summary>
+    public string PromptOf(Tsv.Row row) =>
+        Path.Combine(Prompts, row["prompt"].Length > 0 ? Ledger.PromptFile(row["prompt"]) : row["cell"] + ".md");
 
     public string Attempt(string attempt) => Path.Combine(Folder, "attempts", attempt);
 

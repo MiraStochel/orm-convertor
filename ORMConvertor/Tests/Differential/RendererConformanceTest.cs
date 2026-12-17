@@ -31,13 +31,13 @@ public class RendererConformanceTest
     /// <summary>
     /// A type nobody wrote a rule for has to stop the run. The canonical form is only worth
     /// something while every value in it got there by a stated rule, so the renderer guesses
-    /// at nothing - not even at something as obvious as a Guid.
+    /// at nothing - not even at something as obvious as a duration.
     /// </summary>
     [Fact]
     public void AValueWithNoRuleIsRefused()
     {
         var refused = Assert.Throws<NotSupportedException>(
-            () => ResultRow.RenderField(Guid.Empty, RendererConformance.Settings));
+            () => ResultRow.RenderField(TimeSpan.FromSeconds(1), RendererConformance.Settings));
 
         Assert.Contains("089", refused.Message);
     }

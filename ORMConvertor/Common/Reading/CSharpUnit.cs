@@ -20,6 +20,29 @@ public static class CSharpUnit
     /// </summary>
     public static bool IsFile(CompilationUnitSyntax root)
         => root.Members.Any(member => member is BaseNamespaceDeclarationSyntax or BaseTypeDeclarationSyntax or DelegateDeclarationSyntax);
+
+    /// <summary>
+    /// The name of the innermost method or local function the node stands in, or null where it
+    /// stands in none - a field initializer, a property, a top-level statement (decision 258).
+    /// The wrapper of a fragment is a class, so it names no method.
+    /// </summary>
+    public static string? EnclosingMethod(Microsoft.CodeAnalysis.SyntaxNode node)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+
+        foreach (var ancestor in node.AncestorsAndSelf())
+        {
+            switch (ancestor)
+            {
+                case MethodDeclarationSyntax method:
+                    return method.Identifier.Text;
+                case LocalFunctionStatementSyntax function:
+                    return function.Identifier.Text;
+            }
+        }
+
+        return null;
+    }
 }
 
 /// <summary>

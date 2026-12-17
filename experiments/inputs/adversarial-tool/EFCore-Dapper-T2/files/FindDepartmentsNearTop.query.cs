@@ -1,4 +1,4 @@
-public void Query()
+public void FindDepartmentsNearTop()
 {
     var q = ctx.ShopDepartments
         .Where(d => d.ParentDepartmentId.GetValueOrDefault() <= 1)

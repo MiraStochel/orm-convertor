@@ -1,0 +1,4 @@
+reply	target	item	status
+source	EFCore	FindCustomersInCity	agrees
+right	Dapper	FindCustomersInCity	agrees
+wrong	Dapper	FindCustomersInCity	failed

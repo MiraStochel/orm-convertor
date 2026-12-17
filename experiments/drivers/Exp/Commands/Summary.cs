@@ -140,7 +140,7 @@ internal static class Summary
             .Where(producer => producer.Length > 0).Distinct(StringComparer.Ordinal).ToList();
         var populations = Inputs.Populations.Concat(cells.Select(cell => cell.Population).Order(StringComparer.Ordinal))
             .Distinct(StringComparer.Ordinal).Where(population => cells.Any(cell => cell.Population == population)).ToList();
-        var normalizedBasis = manifest["outcomeBasis"]?.ToString() == "normalized";
+        var normalizedBasis = Items.OutcomeFromNormalized(manifest);
 
         var md = new StringBuilder();
         md.Append($"# Summary of {run.Name}\n\n");
@@ -153,7 +153,7 @@ internal static class Summary
         md.Append($"| Cells | {cells.Count} |\n");
         md.Append($"| Seed of the sample | {manifest["seed"]?.ToString() ?? "not recorded"} |\n");
         md.Append($"| Bootstrap | {Stats.Resamples} resamples of cells, seed `{seed}`, 95 % percentile interval |\n");
-        md.Append($"| Outcome of an item is read from | the verdict {(normalizedBasis ? "after normalization" : Received)} |\n\n");
+        md.Append($"| Outcome of an item is read from | the verdict {(normalizedBasis ? "after normalization" : Received + ", a deviation from the method")} |\n\n");
         md.Append("How to read the tables:\n\n");
         md.Append("- A share is written as `count/denominator (percent)`. An interval is the 95 % bootstrap interval over cells: cells are resampled, attempts of one cell stay together.\n");
         md.Append("- Levels: 0 unreadable, 1 read, 2 compiled, 3 accepted. An item is at level 4 when it agrees with its reference rows.\n");
@@ -172,6 +172,7 @@ internal static class Summary
                 var ids = group.Select(cell => cell.Id).ToHashSet(StringComparer.Ordinal);
                 var rows = ledger.Rows.Where(row => ids.Contains(row["cell"])).ToList();
                 md.Append($"\n## Population `{population}`, variant `{variant}`\n\n{group.Count} cells.\n");
+                VariantNote(md, variant, manifest, rows, producers);
 
                 Attempts(md, group, rows, producers, judged);
                 foreach (var kind in new[] { Received, Normalized })
@@ -190,6 +191,39 @@ internal static class Summary
         }
 
         return md.ToString();
+    }
+
+    /// <summary>What the rows of a further variant stand for.</summary>
+    private static void VariantNote(StringBuilder md, string variant, JsonObject manifest, List<Tsv.Row> rows, List<string> producers)
+    {
+        if (variant == Renderer.Repair)
+        {
+            var from = (manifest["repair"] as JsonObject)?["from"]?.ToString() ?? "not recorded";
+            md.Append($"\nA repair attempt is a second request, made after the attempt of the same input, target and number under the variant `{from}`: its prompt holds the first prompt, the first reply and what the judge found in it after normalization. ");
+            md.Append($"Its time and cost are those of the second request alone. The first round's stand in the sections of the variant `{from}`. ");
+            md.Append("A row is carried where the first attempt left nothing to repair, where the producer has no second round (the tool), or where the first attempt has no reply: it keeps the first status and the first reply, and has no time and no cost.\n\n");
+            foreach (var producer in producers)
+            {
+                var own = rows.Where(row => row["producer"] == producer).ToList();
+                if (own.Count == 0)
+                {
+                    continue;
+                }
+
+                var carried = own.Where(Ledger.Carried).ToList();
+                var reasons = carried.GroupBy(row => row["note"].Split(": ", 2) is [_, var reason] ? reason.Split(';')[0] : "carried").OrderBy(group => group.Key, StringComparer.Ordinal);
+                md.Append($"- `{producer}`: {own.Count} rows, {own.Count - carried.Count} second requests, {carried.Count} carried");
+                md.Append(carried.Count == 0 ? ".\n" : $" ({string.Join("; ", reasons.Select(group => $"{group.Count()} {group.Key}"))}).\n");
+            }
+        }
+        else if (variant == Renderer.Tools)
+        {
+            md.Append("\nAn attempt of the variant `tools` is several requests: the model calls the tools of the request and answers at last without a call. Its time is the whole loop, the tools included, its time to the first token that of the first request, and its tokens and cost the sums over its requests.\n");
+        }
+        else if (variant == Renderer.Docs)
+        {
+            md.Append("\nThe prompt of the variant `docs` is the prompt of `schema` with excerpts of the documentation of the target, retrieved for the input. A target without documentation in the corpus has no cell of this variant.\n");
+        }
     }
 
     private static View? ViewOf(Judged? judged, string kind)
@@ -456,7 +490,8 @@ internal static class Summary
 
     private static void Time(StringBuilder md, List<Tsv.Row> rows, List<string> producers, Func<Tsv.Row, string> channel)
     {
-        var timed = rows.Where(row => Ledger.HasReply(row["status"])).ToList();
+        // A carried row was no request: it has no time.
+        var timed = rows.Where(row => Ledger.HasReply(row["status"]) && !Ledger.Carried(row)).ToList();
         if (!timed.Any(row => Text.Number(row["seconds"]) is not null))
         {
             return;
@@ -496,15 +531,15 @@ internal static class Summary
 
     private static void Cost(StringBuilder md, List<Tsv.Row> rows, List<string> producers, Dictionary<string, Judged> judged, Func<Tsv.Row, string> channel)
     {
-        var sent = rows.Where(row => row["status"].Length > 0 || Earlier.Read(row["note"]).Earlier.Requests > 0).ToList();
+        var sent = rows.Where(row => (row["status"].Length > 0 && !Ledger.Carried(row)) || Earlier.Read(row["note"]).Earlier.Requests > 0).ToList();
         if (sent.Count == 0)
         {
             return;
         }
 
         md.Append("\n### Tokens and cost\n\nEvery request that was sent, refused and failed ones included, and the earlier requests of an attempt that was made again, as the head of its note records them. A sum is followed by the number of rows of the ledger that gave a value to it. Costs of different bases are never added.\n\n");
-        md.Append("| Producer | Channel | Cost basis | Requests | Tokens in | Tokens out | Tokens reasoning | Tokens cache read | Tokens cache write | Cost USD | USD per cell | USD per item | USD per correct item |\n");
-        md.Append("|---|---|---|---|---|---|---|---|---|---|---|---|---|\n");
+        md.Append("| Producer | Channel | Cost basis | Requests | Tokens in | Tokens out | Tokens reasoning | Tokens cache read | Tokens cache write | Cost USD | USD per cell | USD per item | USD per correct item, as received | USD per correct item, normalized |\n");
+        md.Append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n");
         foreach (var producer in producers)
         {
             foreach (var part in sent.Where(row => row["producer"] == producer)
@@ -512,7 +547,7 @@ internal static class Summary
                 .OrderBy(grouping => grouping.Key.Channel, StringComparer.Ordinal).ThenBy(grouping => grouping.Key.Basis, StringComparer.Ordinal))
             {
                 var earlier = part.Select(row => Earlier.Read(row["note"]).Earlier).ToList();
-                md.Append($"| `{producer}` | {part.Key.Channel} | {part.Key.Basis} | {part.Count(row => row["status"].Length > 0) + earlier.Sum(history => history.Requests)} ");
+                md.Append($"| `{producer}` | {part.Key.Channel} | {part.Key.Basis} | {part.Sum(Ledger.Requests) + earlier.Sum(history => history.Requests)} ");
                 foreach (var column in new[] { "tokensIn", "tokensOut", "tokensReasoning", "tokensCacheRead", "tokensCacheWrite" })
                 {
                     var values = part.Zip(earlier, (row, history) => Sum(Text.Number(row[column]), column == "tokensIn" ? history.TokensIn : column == "tokensOut" ? history.TokensOut : 0)).OfType<double>().ToList();
@@ -522,7 +557,7 @@ internal static class Summary
                 var costs = part.Zip(earlier, (row, history) => Sum(Text.Number(row["costUsd"]), (double)history.CostUsd)).OfType<double>().ToList();
                 if (costs.Count == 0)
                 {
-                    md.Append("| | | | |\n");
+                    md.Append("| | | | | |\n");
                     continue;
                 }
 
@@ -530,14 +565,26 @@ internal static class Summary
                 var cellCount = part.Select(row => row["cell"]).Distinct(StringComparer.Ordinal).Count();
                 var itemResults = part.SelectMany(row => judged.GetValueOrDefault(row["attempt"])?.Items ?? []).ToList();
                 var correct = itemResults.Count(item => item.Status == Items.Agrees);
-                md.Append($"| {Usd(cost)} (of {costs.Count}) | {Per(cost, cellCount, "cells")} | {Per(cost, itemResults.Count, "items")} | {Per(cost, correct, "correct items as received")} |\n");
+                var correctNormalized = itemResults.Count(item => item.StatusNormalized == Items.Agrees);
+                md.Append($"| {Usd(cost)} (of {costs.Count}) | {Per(cost, cellCount, "cells")} | {Per(cost, itemResults.Count, "items")} | {Per(cost, correct, "correct items as received")} | {Per(cost, correctNormalized, "correct items normalized")} |\n");
             }
         }
 
         // The value of a row with what its earlier requests add to it. Null where neither holds anything.
         static double? Sum(double? value, double earlier) => value is null && earlier == 0 ? null : (value ?? 0) + earlier;
 
-        static string Usd(double value) => Text.Invariant(value, "0.0000");
+        // Four decimal places, and three significant digits below 0.0001 USD, where four places
+        // would write the cost of a conversion by the tool as zero.
+        static string Usd(double value)
+        {
+            if (value == 0 || Math.Abs(value) >= 0.0001)
+            {
+                return Text.Invariant(value, "0.0000");
+            }
+
+            var places = Math.Min(15, 2 - (int)Math.Floor(Math.Log10(Math.Abs(value))));
+            return Text.Invariant(value, "0." + new string('0', places));
+        }
 
         static string Per(double cost, int count, string what) => count == 0 ? $"none (0 {what})" : $"{Usd(cost / count)} ({Usd(cost)}/{count} {what})";
     }

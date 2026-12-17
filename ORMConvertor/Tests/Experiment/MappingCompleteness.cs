@@ -17,6 +17,9 @@ namespace Tests.Experiment;
 /// can express, how many of them the tool's ledger says the artifact carries, how many the
 /// parser of the target reads back out of the artifact with the same value, and how many facts
 /// the artifact states that the reference does not hold. One line of <c>mapping-rows.tsv</c>.
+/// The four sums are split by the category of the fact in <see cref="Categories"/>, the column
+/// <c>categories</c>; the sums stay beside it, so that the summary reads the rows of a run written
+/// before the column as well.
 /// </summary>
 internal sealed record MappingMeasure(
     string Artifact,
@@ -28,10 +31,13 @@ internal sealed record MappingMeasure(
     int Carried,
     int ReadBack,
     int Invented,
+    IReadOnlyList<MappingCategoryCount> Categories,
     string Detail,
     string Metadata)
 {
-    public const string Header = "artifact\tanswers\tsource\ttarget\tproducer\texpressible\tcarried\treadBack\tinvented\tdetail\tmetadata";
+    public const string CategoriesColumn = "categories";
+
+    public const string Header = "artifact\tanswers\tsource\ttarget\tproducer\texpressible\tcarried\treadBack\tinvented\t" + CategoriesColumn + "\tdetail\tmetadata";
 
     /// <summary>The share of expressible facts the artifact states, or null where the target expresses none of the reference's facts.</summary>
     public double? Share => Expressible == 0 ? null : (double)ReadBack / Expressible;
@@ -43,6 +49,7 @@ internal sealed record MappingMeasure(
             Carried.ToString(CultureInfo.InvariantCulture),
             ReadBack.ToString(CultureInfo.InvariantCulture),
             Invented.ToString(CultureInfo.InvariantCulture),
+            MappingCategoryCount.Format(Categories),
             Clean(Detail),
             Clean(Metadata));
 
@@ -66,6 +73,86 @@ internal sealed record MappingMeasure(
         }
 
         File.WriteAllText(Path.Combine(directory, fileName), text.ToString(), new UTF8Encoding(false));
+    }
+}
+
+/// <summary>
+/// The four sums of a <see cref="MappingMeasure"/> over the facts of one category
+/// (<see cref="MappingFactCategory"/>, by its name). In the column <c>categories</c> a count is
+/// written as <c>category=expressible/carried/readBack/invented</c>, the counts of a row are
+/// separated by a comma without spaces, in the order of the categories' values, and a category
+/// whose four numbers are all zero is left out. A category is the name of a member of the
+/// enumeration, an identifier, so it holds none of <c>=</c>, <c>/</c> and <c>,</c>; a row with no
+/// expressible and no invented fact has an empty column.
+/// </summary>
+internal readonly record struct MappingCategoryCount(string Category, int Expressible, int Carried, int ReadBack, int Invented)
+{
+    public const char Separator = ',';
+
+    public bool IsZero => Expressible == 0 && Carried == 0 && ReadBack == 0 && Invented == 0;
+
+    public override string ToString()
+        => string.Create(CultureInfo.InvariantCulture, $"{Category}={Expressible}/{Carried}/{ReadBack}/{Invented}");
+
+    public static string Format(IEnumerable<MappingCategoryCount> counts)
+        => string.Join(Separator, counts.Where(count => !count.IsZero).Select(count => count.ToString()));
+
+    /// <summary>The counts of a column as <see cref="Format"/> writes it; an empty column has none.</summary>
+    public static List<MappingCategoryCount> Parse(string column)
+    {
+        var counts = new List<MappingCategoryCount>();
+        foreach (var entry in column.Split(Separator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var equals = entry.IndexOf('=');
+            var numbers = equals > 0 ? entry[(equals + 1)..].Split('/') : [];
+            if (numbers.Length != 4 || !numbers.All(number => int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out _)))
+            {
+                throw new FormatException($"'{entry}' is not a count of a category in the form category=expressible/carried/readBack/invented.");
+            }
+
+            int At(int index) => int.Parse(numbers[index], NumberStyles.None, CultureInfo.InvariantCulture);
+            counts.Add(new MappingCategoryCount(entry[..equals], At(0), At(1), At(2), At(3)));
+        }
+
+        return counts;
+    }
+
+    /// <summary>The position of a category among the categories: its value, or after all of them for a name the enumeration no longer has.</summary>
+    public static int OrderOf(string category)
+        => Enum.TryParse<MappingFactCategory>(category, ignoreCase: false, out var known) ? (int)known : int.MaxValue;
+}
+
+/// <summary>The four sums of <see cref="MappingMeasure"/> gathered per category while <see cref="MappingCompleteness.Measure"/> walks the facts.</summary>
+internal sealed class MappingCategoryTally
+{
+    private readonly SortedDictionary<MappingFactCategory, int[]> counts = new();
+
+    public void Expressible(MappingFactCategory category, bool carried)
+    {
+        var count = Of(category);
+        count[0]++;
+        if (carried)
+        {
+            count[1]++;
+        }
+    }
+
+    public void ReadBack(MappingFactCategory category) => Of(category)[2]++;
+
+    public void Invented(MappingFactCategory category) => Of(category)[3]++;
+
+    public IReadOnlyList<MappingCategoryCount> Counts()
+        => [.. counts.Select(pair => new MappingCategoryCount(pair.Key.ToString(), pair.Value[0], pair.Value[1], pair.Value[2], pair.Value[3]))];
+
+    private int[] Of(MappingFactCategory category)
+    {
+        if (!counts.TryGetValue(category, out var count))
+        {
+            count = new int[4];
+            counts[category] = count;
+        }
+
+        return count;
     }
 }
 
@@ -103,6 +190,12 @@ internal static class MappingCompleteness
 
         var carried = expressible.Count(fact => fact.Outcome == FactOutcome.Carried);
 
+        var tally = new MappingCategoryTally();
+        foreach (var fact in expressible)
+        {
+            tally.Expressible(fact.Category, fact.Outcome == FactOutcome.Carried);
+        }
+
         Dictionary<FactSubject, string?> readBack;
         try
         {
@@ -112,7 +205,7 @@ internal static class MappingCompleteness
         {
             return new MappingMeasure(
                 artifact.Id, artifact.Key.ToString(), artifact.Source.ToString(), artifact.Target.ToString(), artifact.Producer,
-                expressible.Count, carried, 0, 0,
+                expressible.Count, carried, 0, 0, tally.Counts(),
                 "the parser of the target threw: " + exception.GetBaseException().Message, artifact.Metadata);
         }
 
@@ -124,6 +217,7 @@ internal static class MappingCompleteness
             if (Transferred(subject, fact.Value, readBack))
             {
                 transferred++;
+                tally.ReadBack(fact.Category);
             }
             else
             {
@@ -133,12 +227,16 @@ internal static class MappingCompleteness
 
         var known = expressible.Select(fact => new FactSubject(fact.Entity, fact.Property, fact.Category)).ToHashSet();
         var invented = readBack.Keys.Where(subject => !known.Contains(subject)).OrderBy(subject => subject.ToString(), StringComparer.Ordinal).ToList();
+        foreach (var subject in invented)
+        {
+            tally.Invented(subject.Category);
+        }
 
         var detail = string.Join("; ", missing.Concat(invented.Select(subject => $"{subject}: stated by the artifact, {Quote(readBack[subject])}, not by the reference")));
 
         return new MappingMeasure(
             artifact.Id, artifact.Key.ToString(), artifact.Source.ToString(), artifact.Target.ToString(), artifact.Producer,
-            expressible.Count, carried, transferred, invented.Count, detail, artifact.Metadata);
+            expressible.Count, carried, transferred, invented.Count, tally.Counts(), detail, artifact.Metadata);
     }
 
     /// <summary>

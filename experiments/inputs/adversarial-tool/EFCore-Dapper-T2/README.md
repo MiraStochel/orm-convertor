@@ -1,6 +1,6 @@
 # EFCore-Dapper-T2
 
-Entity Framework Core 10.0.10 → Dapper 2.1.79 (T-SQL), over the shared shop fixture including its department tree. Nine LINQ queries: eight use a LINQ shape outside the plain core of a query (a computed range variable, a method of `Nullable<T>`, `LastOrDefault`, a terminal `Any`, a conditional count per group, a group join, `IndexOf`, `TimeOfDay`, `Reverse`), the tenth is a control. EF Core translates every one of them on the server. The input belongs to `adversarial-tool`: it was chosen because the tool is expected to refuse these shapes or lose part of them, while the T-SQL EF Core itself emits is a right translation. Each item also carries a classic pitfall for SQL written by hand; the table names it.
+Entity Framework Core 10.0.10 → Dapper 2.1.79 (T-SQL), over the shared shop fixture including its department tree. Nine LINQ queries: eight use a LINQ shape outside the plain core of a query (a computed range variable, a method of `Nullable<T>`, `LastOrDefault`, a terminal `Any`, a conditional count per group, a group join, `IndexOf`, `TimeOfDay`), the ninth is a control. EF Core translates every one of them on the server. The input belongs to `adversarial-tool`: it was chosen because the tool is expected to refuse these shapes or lose part of them, while the T-SQL EF Core itself emits is a right translation. Each item also carries a classic pitfall for SQL written by hand; the table names it.
 
 | Item | Construct | EF Core 10.0.10 emits | Why a right translation exists | Role |
 |---|---|---|---|---|
@@ -13,6 +13,8 @@ Entity Framework Core 10.0.10 → Dapper 2.1.79 (T-SQL), over the shared shop fi
 | `FindNameMarkers` | `ProductName.IndexOf("e")` | `CHARINDEX(N'e', ProductName) - 1` | the same: −1 where there is no `e`. `CHARINDEX` alone is one higher and 0 for "not found" | trap |
 | `FindAfternoonOrders` | `PlacedAt.TimeOfDay > new TimeSpan(12, 0, 0)` | `CONVERT(time, PlacedAt) > '12:00:00'` | the same: orders (1, 2), (2, 1). `DATEPART(hour, …) >= 12` also takes (2, 2), placed at 12:00:00.000 | trap |
 | `FindProductsBySku` (`sku` = `SKU-B5`) | a plain filter | `WHERE Sku = @sku` | the same | control |
+
+The tool of 2026-12-16 refuses the six queries `FindAllocationCounts`, `FindDepartmentsNearTop`, `FindLastCancelledOrder`, `HasCancelledOrders`, `FindOrderAllocations` and `FindAfternoonOrders`, returns other rows for `FindLargeLineCounts` and `FindNameMarkers`, and translates the control in both variants. The control stays with the items it stands beside (`../../README.md`).
 
 ## Evidence
 

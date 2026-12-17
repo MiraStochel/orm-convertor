@@ -94,6 +94,9 @@ class FibenRunTest {
 
         CatalogRun.Source source = run.source(key);
         assertTrue(source.ran(), () -> key + ": the text failed over JDBC: " + source.failed);
+        if (run.judgeLeavesOut(key) != null) {
+            Assumptions.abort(key + " is left out of the judge: " + run.judgeLeavesOut(key));
+        }
         assertEquals(Boolean.TRUE, run.agreesWithJudge(key), () -> key + ": the source differs from the judge: " + run.judgeDifference(key));
     }
 

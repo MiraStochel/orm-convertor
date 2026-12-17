@@ -1,0 +1,50 @@
+{
+  "id": "NHibernate-MyBatis-TF1",
+  "population": "adversarial-tool",
+  "source": "NHibernate",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "a formula and a filtered collection"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindOrderCounts.hql", "lang": "hql" },
+    { "file": "FindOpenOrderTotals.hql", "lang": "hql" }
+  ],
+  "targets": [
+    "MyBatis"
+  ],
+  "call": {
+    "MyBatis": "The HQL of each `.hql` file is one query of the application, passed to `session.CreateQuery` and listed; the target is a method of a mapper interface named after the file with a lower-case first letter (`FindOrderCounts.hql` becomes `findOrderCounts`). None of the queries has a parameter. Every query returns a projection: a row is a map, or an object of a class, whose keys or properties carry the names `Name` and `OrderCount` or `Total`, in the order of the select list, for its second value. The caller compiles the translation, builds the mapper, runs every query and compares its rows, value by value, with the rows the HQL returns through NHibernate over the same data."
+  },
+  "items": [
+    {
+      "name": "FindOrderCounts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "OrderCount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderCounts.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOpenOrderTotals",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOpenOrderTotals.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

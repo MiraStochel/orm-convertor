@@ -1,4 +1,4 @@
-public void Query()
+public void FindOrderAllocations()
 {
     var q = (from o in ctx.ShopOrders
              join a in ctx.ShopOrderLineAllocations

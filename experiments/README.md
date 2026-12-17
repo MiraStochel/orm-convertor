@@ -24,16 +24,21 @@ experiments/
   inputs/<set>/<input>/       frozen input: source files, schema, fixture data, items, references
   inputs/_import/             the program that made the inputs, kept as provenance
   prompts/                    prompt templates, one file per template id, never edited after use;
-                              frameworks.json with the pinned versions
+                              frameworks.json with the pinned versions; corpus.json, the manifest of
+                              the documentation of the targets, and CORPUS-NOTICES.md
+  corpus/<Framework>/         the documentation of a target as `exp corpus fetch` downloads it
+                              (not in git)
   producers/                  one settings file per producer: model, channel, parameters, price list
                               with its date; examples/ per protocol
   judge/dotnet/               judge of the targets Dapper, EFCore, NHibernate
   judge/java/                 judge of the targets Hibernate, EclipseLink, MyBatis, run in a container
   judge/compose.yml           the SQL Server and the container of the Java judge
-  drivers/Exp/                exp: cells, run folder, prompts, packages, judging, ratings, summary,
-                              privacy check
-  drivers/Attempt/            attempt: makes the attempts, one protocol per channel, and the tool
-                              over its HTTP interface with its timings
+  drivers/Exp/                exp: cells, run folder, prompts, packages, judging, repair round,
+                              ratings, summary, privacy check
+  drivers/Attempt/            attempt: makes the attempts, one protocol per channel, the loop of
+                              tool calls, and the tool over its HTTP interface with its timings
+  drivers/Shared/             source files both compile: the feedback of a verdict, the start of a
+                              judge, the passages and the ranking of the corpus
   packages/                   records of the packages handed out (a package is built on demand)
   runs/<date>-<name>/         one run: manifest, cells, ledger, prompts, replies, verdicts, items,
                               timings, summary
@@ -46,15 +51,15 @@ A folder appears with its first content.
 | In git | Not in git |
 |---|---|
 | the method and the changelog | operating notes: how a particular machine or assistant starts and watches a run |
-| inputs, reference rows, prompt templates | build output, caches, container logs |
+| inputs, reference rows, prompt templates, the manifest of the corpus of the documentation and its notices | build output, caches, container logs, the files of the corpus of the documentation (`corpus/`: `exp corpus fetch` downloads them again and checks them against the manifest) |
 | producer settings and price lists | model weights (pinned by file hash) |
-| per run: manifest, list of cells, attempt ledger, rendered prompts, replies as received, verdict rows, tool timings, summary | files extracted from a reply (the import reproduces them) |
+| per run: manifest, list of cells, attempt ledger, rendered prompts and repair prompts, replies as received, the turns and tool results of an attempt of the variant `tools` (`turns.json`), verdict rows, tool timings, summary | files extracted from a reply (the import reproduces them), the scratch attempts of the tool `check` (`work/tools/`) |
 | the code of the judge and of the drivers | raw client or API transcripts that carry account data |
 | | API keys, account e-mail addresses, user profile paths |
 
 The rule: git holds everything that defines a run and everything that cannot be produced again. A reply of a model cannot be produced again, so it is in git. What a command produces from git stays out.
 
-Before a run folder is committed, its files are checked for account e-mail addresses, keys and absolute user paths (`exp check`). `runs/<run>/work/` is ignored by git.
+Before a run folder is committed, its files are checked for account e-mail addresses, keys and absolute user paths (`exp check`). `runs/<run>/work/` and `corpus/` are ignored by git.
 
 ## Earlier runs
 
@@ -66,11 +71,12 @@ Runs of a language model recorded elsewhere in this repository predate this meth
 |---|---|
 | method, formats, package format | written, open to change until the first run |
 | inputs | `matrix` (query categories from every source framework that states them) and `external` (excerpts of open-source projects, judged to level 3). References of `matrix` are verified against stored expected results, none yet by running the source. |
-| adversarial inputs | `adversarial-model`, `adversarial-tool` and `untranslatable`: hand-written, each for one target, each with hand-written replies judged by both judges that show what the input is chosen for. |
+| adversarial inputs | `adversarial-model`, `adversarial-tool` and `untranslatable`: hand-written, each for one target, each with hand-written replies judged by both judges that show what the input is chosen for. The inputs `…-MF1` and `…-TF1` trap on facts of the mapping, read through queries. The membership of `adversarial-tool` was checked against the tool of 2026-12-16 (the working tree after commit `9e10655` with the fixes of that day): the items it translated in both variants moved to `adversarial-model`. Three inputs whose source methods were all named `Query` had them renamed after their items, and the check was repeated over them: the one item the tool translated in both variants is a control, which stays (`inputs/README.md`). A run measures a release of the tool, and the membership is checked again against it. |
 | inputs not in the folder | query sets of public benchmarks, which need databases of gigabytes. |
-| prompt templates | `schema-1`, `no-schema-1` |
-| judges | both pass their self-tests. A rehearsal took the tool's artifacts of a few cells per target through both. |
-| drivers | `exp` and `attempt` pass their tests. The tool's driver ran against two instances of the tool. The drivers of the model channels ran against stub servers and a stub client only: no request has been sent to a model. |
+| prompt templates | `schema-1`, `no-schema-1`, and for the further variants `repair-1`, `tools-1` and `docs-1` |
+| corpus of the documentation | the documentation of five targets at their pinned versions, from the projects' repositories (`prompts/corpus.json`); none of NHibernate, whose reference documentation is under a licence a prompt cannot meet. Fetched and checked; its retrieval was read over the prompts of `docs` of a scratch run and returns passages on the constructs of the input for most cells, mixed with passages that only share words. |
+| judges | both pass their self-tests. A rehearsal took the tool's artifacts of every cell of the three adversarial populations and of a stratified sample of `matrix` and `external` (quota 1, both variants) through both. Both judge a run in batches; the .NET judge judged the 580 verdicts of the .NET cells of that rehearsal in about 70 seconds, against about 7 seconds per verdict with a process for each, and wrote the verdicts a process for each writes. |
+| drivers | `exp` and `attempt` pass their tests. The tool's driver ran against two instances of the tool, over the cells of that rehearsal and, on a few cells, with `--cold`, over cells of `tools` and `docs` and through `exp repair`. The drivers of the model channels ran against stub servers and a stub client only: no request has been sent to a model. The loop of tool calls of the variant `tools` ran against stub servers, a stub of the judge and a test corpus only. The prompts of `docs` were rendered over the real corpus in a scratch run. `exp repair` ran over a scratch run with hand-written replies, the .NET judge and a package. |
 | producer settings | examples only |
 | runs | none |
 

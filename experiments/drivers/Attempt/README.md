@@ -2,16 +2,17 @@
 
 The driver that makes the attempts of a run. It reads the ledger of the run, sends each waiting attempt of one producer through the producer's channel, and writes the reply and the row. It judges nothing.
 
-It shares only files with the rest of this folder, in the formats of [`FORMATS.md`](../../FORMATS.md).
+It exchanges only files with the rest of this folder, in the formats of [`FORMATS.md`](../../FORMATS.md), and compiles the two source files of [`../Shared/`](../Shared/) that `exp` compiles too: the feedback of a verdict and the start of a judge.
 
 | Reads | Writes |
 |---|---|
 | `run.json` (`seed`, `producers`) | `attempts.tsv`: the columns of FORMATS 6.1 from `model` on |
 | `attempts.tsv` | `attempts/<attempt>/reply.md` |
-| `prompts/<cell>.md` | `attempts/<attempt>/records.json` (tool only) |
-| `cells.tsv` (tool only) | `attempts/<attempt>/refused-<k>.md`, `.txt` |
-| `producers/<key>.json` | `timings.tsv` (tool only) |
-| `inputs/<set>/<input>/` (tool only) | `work/transcripts/`, `work/captures/`, `work/logs/` (not in git) |
+| `prompts/<prompt>.md`: the file the row names, one per cell or one per repair attempt | `attempts/<attempt>/records.json` (tool only) |
+| `cells.tsv` | `attempts/<attempt>/turns.json` (variant `tools` only) |
+| `producers/<key>.json` | `attempts/<attempt>/refused-<k>.md`, `.txt` |
+| `inputs/<set>/<input>/` (tool, and the tool `check`) | `timings.tsv` (tool only) |
+| `judge/judges.json` and the judge it names, `prompts/corpus.json`, `prompts/forbidden.txt` and `corpus/` (variant `tools` only) | `work/transcripts/`, `work/captures/`, `work/logs/`, `work/tools/` (not in git) |
 
 ## Build and test
 
@@ -49,7 +50,7 @@ Exit code: `0` every waiting attempt was made and counts. `3` an attempt failed,
 
 ## What a call does
 
-1. **Selection.** The rows whose `producer` is the key and whose `status` is empty. A row with a status is never sent again, unless `--retry-failed` or `--retry-refused` names its status.
+1. **Selection.** The rows whose `producer` is the key and whose `status` is empty. A row with a status is never sent again, unless `--retry-failed` or `--retry-refused` names its status. A row that `exp repair` carried (its note begins `carried from `) was no request and is never selected. Rows of the variant `tools` stop the call with exit code 2 and nothing sent where the protocol does not serve the variant (`client`), and need the judges and the corpus: `judge/judges.json` is found and the judge of every waiting target is checked, and so are the files of the corpus of every waiting target, before the first request (*The variant `tools`*).
 2. **Order.** Random by default: a Fisher-Yates shuffle of the waiting rows by xoshiro256**, seeded through SplitMix64. The generator is part of the program, so a seed gives the same order on every runtime. The seed is printed and written to `work/logs/`.
 3. **Prompt check.** Before the first request, the SHA-256 of every waiting prompt is compared with `promptSha256`. A mismatch stops the call with exit code 2 and nothing sent. The bytes sent are the bytes the hash names. Where a checkout turned the line ends of the file into CRLF and the LF form has the recorded hash, the LF form is sent.
 4. **One attempt at a time.** Before the request, the row gets its `startedUtc` and an empty status. After the request, the row is filled. Every write locks `attempts.tsv.lock`, reads the ledger again, changes one row, writes a temporary file and renames it. Two calls for different producers can run on one run.
@@ -62,9 +63,9 @@ The ledger is read by its header. A column the driver does not know is kept. A c
 | Status | When | Files |
 |---|---|---|
 | `ok` | the channel gave a complete reply | `reply.md` |
-| `truncated` | the channel names the output cap as the stop reason (`length`, `max_tokens`) | `reply.md` |
+| `truncated` | the channel names the output cap as the stop reason (`length`, `max_tokens`). Variant `tools`: also a call past the bound of tool calls | `reply.md` |
 | `refused` | the driver did not accept the attempt: the capture check, the turn count, the version or the catalog state of the tool's instance, a control request | `refused-<k>.txt` with the reason, `refused-<k>.md` with the reply |
-| `failed` | the request failed: network error, status outside 2xx, an error event, a stream that broke, a timeout, a client that exits with an error | none. A partial reply goes to `work/transcripts/` |
+| `failed` | the request failed: network error, status outside 2xx, an error event, a stream that broke, a timeout, a client that exits with an error. Variant `tools`: also a request of the loop that failed, or a tool that could not be run (the call stops) | none. A partial reply goes to `work/transcripts/` |
 
 A refusal by the model's safety classifier (`stop_reason` `refusal`) is a reply: status `ok`, the stop reason in `note`.
 
@@ -103,8 +104,8 @@ The field `protocol` of the producer file chooses one. The fields of the produce
 
 Channels `api` and `local`. `POST <url>/chat/completions`.
 
-- Body: `model`, one `user` message whose content is the prompt, `stream: true`, `stream_options.include_usage: true`. `temperature`, `max_tokens`, `seed` and `reasoning_effort` only where the producer file sets `temperature`, `maxTokens`, `seed` and `effort`. No system message, no tools.
-- Every field of `extra` is merged into the body, except the driver's own settings `reasoningTokensInOutput`, `timeoutSeconds` and `headers`. Example: `"cache_prompt": false` for a llama.cpp server. An `extra` that adds `tools`, `system` or a `cache_control` is refused.
+- Body: `model`, one `user` message whose content is the prompt, `stream: true`, `stream_options.include_usage: true`. `temperature`, `max_tokens`, `seed` and `reasoning_effort` only where the producer file sets `temperature`, `maxTokens`, `seed` and `effort`. No system message, and no tools outside the variant `tools`.
+- Every field of `extra` is merged into the body, except the driver's own settings `reasoningTokensInOutput`, `timeoutSeconds`, `headers` and `maxToolCalls`. Example: `"cache_prompt": false` for a llama.cpp server. An `extra` that adds `tools`, `system` or a `cache_control` is refused.
 - Key: `Authorization: Bearer` with the value of the environment variable `apiKeyVariable`. Without the field no key is sent.
 - Read from the stream: `choices[0].delta.content` (the reply), `delta.reasoning_content` or `delta.reasoning` (transcript only), `finish_reason`, `model`, `system_fingerprint`, and `usage` of the last chunk: `prompt_tokens`, `completion_tokens`, `completion_tokens_details.reasoning_tokens`, `prompt_tokens_details.cached_tokens`.
 - `finish_reason` `length` is `truncated`. A stream that ends without a `finish_reason` and without `[DONE]` is `failed`.
@@ -116,12 +117,41 @@ Channel `api`. `POST <url>/v1/messages`, the vendor's Messages API with streamin
 
 - Headers: `x-api-key` from the environment variable `apiKeyVariable`, `anthropic-version` from `extra.anthropicVersion` (default `2026-10-21`), `anthropic-beta` from `extra.anthropicBeta` where given.
 - Body: `model`, `max_tokens` (required: `maxTokens`), one `user` message whose content is the prompt, `stream: true`, `output_config.effort` where `effort` is set, `temperature` where `temperature` is set. Every other field of `extra` is merged into the body, for example `thinking`.
-- Not sent: a system prompt, tools, `cache_control` markers, `fallbacks`. A producer file whose `extra` adds one of them is refused. The model that answers is the model of the producer file.
+- Not sent: a system prompt, tools outside the variant `tools`, `cache_control` markers, `fallbacks`. A producer file whose `extra` adds one of them is refused. `extra.maxToolCalls` is a setting of the driver and not sent. The model that answers is the model of the producer file.
 - API version `2026-10-21` rejects `temperature`, `top_p` and `top_k`. A producer file for it leaves `temperature` out, and the run records the temperature as the default.
 - Read from the stream: `message_start` (model, first usage), `content_block_delta` (`text_delta` is the reply, `thinking_delta` goes to the transcript), `message_delta` (`stop_reason`, cumulative usage), `message_stop`, `error`.
 - Usage: `input_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`, `output_tokens`, and `output_tokens_details.thinking_tokens` where the API reports it. `tokensIn` is the sum of the first three.
 - `stop_reason` `max_tokens` is `truncated`. An `error` event or a stream without `message_stop` is `failed`.
 - The time to the first token is the time to the first `content_block_delta` that is no signature.
+
+### The variant `tools`
+
+Protocols `openai` and `anthropic` (channels `api` and `local`). The request declares the tools of the driver, the model calls them on its own, and the driver runs the loop. The tool's driver takes a cell of `tools` as one of `schema`, and so a cell of `docs`, which for every other channel is one request with its prompt. The protocol `client` does not serve the variant (exit code 2, nothing sent), and neither does a package.
+
+| Tool | Argument | What the driver does | Result |
+|---|---|---|---|
+| `check` | `reply`: a whole reply document in the form of the answer | writes it as `reply.md` of a scratch attempt folder `work/tools/<attempt>-check-<k>/`, starts the judge of the target from `judge/judges.json` as `exp judge` does, with `--normalize`, the verdict `work/tools/<attempt>-check-<k>.normalized.json` and the work folder `work/tools/judge`; where the settings say `batch` (both judges), as a batch of that one line, `work/tools/<attempt>-check-<k>.batch.tsv` | the feedback of the verdict (FORMATS 6.4), nothing of the reference |
+| `search_documentation` | `query`: the words to search for | ranks the passages of the corpus of the target of the cell for the words as one part, as `exp corpus search` does (FORMATS 4.1, `Shared/CorpusIndex.cs`), and takes the best within 6 000 characters, skipping a passage that holds a name of `prompts/forbidden.txt` | `Passages of the <title of the documentation>, the best match first:` and the excerpts, each with its source and headings; that no passage matches; that no documentation of the target is available, where the corpus has none; that the call carries no `query` |
+
+- The tools are the list `ToolList.All` in `Channels/Tools.cs`: a name, a description, the JSON schema of the arguments and a function from the arguments to the text of the result. A tool is added there, and named in the template. Every attempt of the variant is offered every tool.
+- The judges are found in the folder `EXPERIMENTS_ROOT` names, or in the first folder that holds `judge/judges.json` above the inputs, the run, the current folder and the program. The judge starts from that folder, with the paths under it relative to it. Its output goes to `<verdict>.log`. A judge that is missing (a file it `requires`) stops the call before the first request, exit code 2.
+- The corpus is found in the same folder: `prompts/corpus.json` and the files under `corpus/` that `exp corpus fetch` downloads. Before the first request the driver checks that the manifest has the SHA-256 `run.json` records under `corpus`, where it records one, and that every file of every waiting target is there with the SHA-256 of the manifest. Otherwise the call stops with exit code 2 and nothing sent. A target the corpus has no documentation of needs no file.
+- **The loop.** Requests until the model answers without a tool call. The text of that answer is `reply.md`. Each call is run in its order and its result goes back in the next request.
+- **The bound.** `extra.maxToolCalls` (default 10, 0 to 1000) counts every call. The result of the call that reaches it ends with the sentence that no call is left. A further call of the same turn is not run and gets that sentence as its result. A turn after that which still calls ends the attempt: `truncated`, with the text the model last wrote as `reply.md`, and the bound named in `note`.
+- A turn that stops at the output cap ends the attempt as `truncated`, with its text. The output cap of every request is `maxTokens`.
+- A call to an unknown tool, or with arguments that are no JSON object, gets a result that says so. It counts towards the bound.
+- A tool that cannot be run (the judge ends with another exit code than 0 or writes no verdict) fails the attempt and stops the call. A request of the loop that fails fails the attempt.
+- **The row.** One row per attempt. The tokens are the sums over the requests and the cost is computed from the sums. `seconds` is the whole loop, the tools included, `secondsToFirstToken` that of the first request, `startedUtc` the start of the first. `note` begins with `requests <n>, check <k>, search_documentation <m>, tool seconds <x>`: the requests, and the calls of every tool by its name.
+- **The turns.** `attempts/<attempt>/turns.json` (FORMATS 6.4) keeps every turn and every result, because they cannot be produced again. A failed attempt has them in `work/transcripts/<attempt>.turns.json`. Every request body goes to `work/transcripts/<attempt>.request-<i>.json`, the streams to `work/transcripts/<attempt>.stream.txt`.
+
+| | `openai` | `anthropic` |
+|---|---|---|
+| Declared | `tools`: `{ type: function, function: { name, description, parameters } }` | `tools`: `{ name, description, input_schema }` |
+| A call streams as | `delta.tool_calls[]` under its `index`: `id`, `function.name`, then fragments of `function.arguments`. `finish_reason` `tool_calls` | a block `tool_use` (`content_block_start` with `id` and `name`), then `input_json_delta` fragments of `partial_json`. `stop_reason` `tool_use` |
+| Sent back | the assistant message (`content`, or null, and `tool_calls` with the arguments as received), then one message `{ role: tool, tool_call_id, content }` per result | the assistant turn with every block as it came, in its order: `thinking` with its `signature`, `redacted_thinking`, `text`, `tool_use` with `input` as the parsed arguments. Then one user message of `tool_result` blocks (`tool_use_id`, `content`). An empty text block is left out |
+| Reasoning | not sent back | thinking blocks sent back unchanged |
+
+A call without an identifier gets `call_<request>_<index>` (`openai`) or `toolu_<request>_<index>` (`anthropic`). A name that streams once is kept; a call whose `content_block_start` carries the whole `input` takes it as the arguments.
 
 ### `client`
 
@@ -178,7 +208,7 @@ Channel `tool`, kind `tool`. `POST <instance>/convert` of a running instance of 
 
 | Field | Meaning |
 |---|---|
-| `url` | the instance for the variant `schema`, with its path base: `http://localhost:5072/orm` |
+| `url` | the instance for the variants `schema`, `tools` and `docs`, with its path base: `http://localhost:5072/orm` |
 | `version` | the released version. The instance must report it |
 | `machine` | `watts`, `usdPerKwh`: the machine rate of the cost |
 | `extra.urlNoSchema` | the instance for the variant `no-schema`: one with no catalog database |
@@ -188,20 +218,22 @@ Channel `tool`, kind `tool`. `POST <instance>/convert` of a running instance of 
 | `extra.warmRepeats` | number of warm requests. Default: until at least 3 requests and at least 1 s in total |
 | `extra.stopCommand`, `extra.startCommand`, `extra.readyUrl` | for `--cold`: how the instance of `url` is stopped and started, and the address that answers 2xx once it is up. A command is an array (executable and arguments) or a string for the shell |
 | `extra.stopCommandNoSchema`, `extra.startCommandNoSchema`, `extra.readyUrlNoSchema` | the same for the instance of `urlNoSchema` |
+| `extra.commandTimeoutSeconds` | for `--cold`: how long the stop command may run. Default 120 |
+| `extra.readyTimeoutSeconds` | for `--cold`: how long after the start command the instance may take to answer `readyUrl`. Default 120 |
 | `extra.timeoutSeconds` | per request. Default 600 |
 
 **Per cell**
 
-1. Variant `schema`: in the database of `catalogConnection`, every foreign key of or into the tables of `catalogSchema` and then every table of that schema is dropped, the schema is created where missing, and the input's `schema.sql` is run with `{{schema}}` replaced by the schema's name. Batches are split on lines that hold only `GO`. The connection must name a database that is no system database. Variant `no-schema`: no database work.
+1. Variant `schema`, and `tools` and `docs`, which the tool takes as `schema` (the same request to the same instance; the tool reads no prompt): in the database of `catalogConnection`, every foreign key of or into the tables of `catalogSchema` and then every table of that schema is dropped, the schema is created where missing, and the input's `schema.sql` is run with `{{schema}}` replaced by the schema's name. Batches are split on lines that hold only `GO`. The connection must name a database that is no system database. Variant `no-schema`: no database work.
 2. Request: `sourceOrm` and `targetOrm` as the numbers of the API (`Dapper` 10, `NHibernate` 20, `EFCore` 30, `Hibernate` 40, `EclipseLink` 50, `MyBatis` 60), and one unit per entry of `files` with its name, its content with LF line ends and `{{schema}}` replaced by the schema's name, and its content type.
 3. Content type of a file, from `lang` and the source framework: `csharp` 90, `java` 100, `xml` 30, `sql` 40, `jpql` 80, `hql` 50 for the source `NHibernate` and 80 otherwise. An entry of `files` may carry `contentType` (a name such as `SqlQuery`, or the number), which wins.
-4. The reply, in the form of FORMATS 5: one `FILE: <name> | <role>` block per returned artifact, in the order returned, with the content as returned and the role being the artifact's content type (`CSharpEntity`, `CSharpQuery`, `CSharpLinqQuery`, `XML`, `SqlQuery`, `HqlQuery`, `JavaEntity`, `JavaQuery`, `JpqlQuery`). Then `REPORT:` with `model` = `tool <version>`, `contextUsed` = `database catalog: <state>` for the variant `schema`, and `assumptions` = one sentence per diagnostic record: `<Kind> (<entity>.<property>, query <q>, unit <u>, artifact <role>): <reason>`. Nothing is repaired: a bare query method is written as returned.
-5. An artifact has no file name. It is named `<Entity><extension>`, or `<Role><extension>` where it belongs to no entity. A repeated name gets `-2`, `-3`. Extensions: `.cs`, `.java`, `.xml` (`.hbm.xml` for the target `NHibernate`), `.sql`, `.hql`, `.jpql`.
+4. The reply, in the form of FORMATS 5: one `FILE: <name> | <role>` block per returned artifact, in the order returned, with the content as returned and the role being the artifact's content type (`CSharpEntity`, `CSharpQuery`, `CSharpLinqQuery`, `XML`, `SqlQuery`, `HqlQuery`, `JavaEntity`, `JavaQuery`, `JpqlQuery`). Then `REPORT:` with `model` = `tool <version>`, `contextUsed` = `database catalog: <state>` for the variants `schema`, `tools` and `docs`, and `assumptions` = one sentence per diagnostic record: `<Kind> (<entity>.<property>, query <q>, unit <u>, artifact <role>): <reason>`. Nothing is repaired: a bare query method is written as returned.
+5. An artifact has no file name. It is named `<Entity><extension>`, or `<Role><extension>` where it belongs to no entity. A repeated name gets `2`, `3` before the extension (`JavaQuery2.java`), so that the name stays an identifier a judge can name a wrapper class after. Extensions: `.cs`, `.java`, `.xml` (`.hbm.xml` for the target `NHibernate`), `.sql`, `.hql`, `.jpql`.
 6. `{{schema}}` is written back into the artifacts and the assumptions where the schema's name stands as a schema: before the dot of a qualified name (`exp.Products`, `[exp].[Products]`) and alone between quotes or brackets (`Schema = "exp"`). `records.json` holds the records exactly as returned.
 7. A conversion the tool refuses is `ok` with a reply that holds no `FILE:` block: an answer with no artifacts, or `400` with a problem document, whose `detail` becomes the assumption `Refused: …`.
 8. With `n` > 1, `note` says whether the reply has the same bytes as the reply of the first attempt of the cell.
 
-**The instance is checked.** The attempt is `refused` when the reported `toolVersion` is not the producer file's `version` (or that version followed by `+…`), when the variant `schema` meets the catalog state `NotConfigured` or `Unreachable`, or when the variant `no-schema` meets any state but `NotConfigured`.
+**The instance is checked.** The attempt is `refused` when the reported `toolVersion` is not the producer file's `version` (or that version followed by `+…`), when the variant `schema`, `tools` or `docs` meets the catalog state `NotConfigured` or `Unreachable`, or when the variant `no-schema` meets any state but `NotConfigured`. `version` of the ledger is `toolVersion` as reported. The tool reports its version number without the commit it was built from, so the check cannot tell a build of the release tag from a build of a later tree with the same number: which build answers is the operator's to ensure ([`producers/README.md`](../../producers/README.md)).
 
 **Timing.** The clock runs from just before a conversion request is sent to the last byte of its answer. The database work is outside it.
 
@@ -241,9 +273,12 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 - The normalization of dates knows the forms listed above. Another volatile part of a client's context needs a pattern in `volatilePatterns`.
 - The write-back of `{{schema}}` is by the name of the schema. A cell whose input names a schema equal to `catalogSchema` gets the placeholder in both places, and `note` says so. A name that no input uses avoids it.
 - The file names of the tool's artifacts are the driver's, not the tool's.
-- The tool names a query method by its own rule: the name the source gives the query (the `id` of a mapper statement, the name of a named query), spelled for the target language, and `Query` or `query` where the source names none, as a bare SQL, HQL or JPQL text and a query in code do. The driver renames nothing, so such a method does not carry the name of the item.
-- `--cold` measures the first conversion after the instance answers `readyUrl`. The request to `readyUrl` itself is not a conversion.
+- The tool names a query method by its own rule, spelled for the target language: the name the source gives the query (the method of a query in code, the `id` of a mapper statement, the name of a named query), and the name of the source file where the source names none, as a bare SQL, HQL or JPQL text does. A source method named `Query` keeps that name, and several of them in one input are numbered (`Query05`). The driver renames nothing, so such a method does not carry the name of the item.
+- `--cold` measures the first conversion after the instance answers `readyUrl`. The request to `readyUrl` itself is not a conversion. The stop command is waited for, at most `extra.commandTimeoutSeconds`. The start command is not waited for and is started detached, without the console and the output handles of the driver (on Windows through the shell in a hidden window, elsewhere with its standard streams on `/dev/null`), so that a caller that reads the output of the driver does not wait for the restarted instance. A start command that should keep a log writes it itself.
 - The schema variant of the tool runs one cell at a time on one catalog schema. Two calls on the same catalog database at once would mix their tables.
+- The loop of the variant `tools` ran against stub servers only. The wire forms of the table in *The variant `tools`* are those the stubs speak. A server that streams a tool call in another form gives a call without arguments, which the model is told.
+- The tool `check` judges one reply at a time, and its time is in `seconds`. A judge in a container (the Java judge) starts its container for every call.
+- The tool `search_documentation` finds passages by their words, not by their meaning, and a query in the words of another framework or language finds little. The corpus of a target is read and cut into passages once per call of the driver, at its first use.
 
 ## Tests
 
@@ -255,4 +290,5 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 | `openai`, `anthropic` | stub HTTP servers inside the test process that stream events |
 | `client` | `StubClient`, a small console program run through `dotnet`, with the capture proxy in front of a stub server |
 | `orm-convertor-http` | a stub of `/convert` that answers in the shape of the tool's response |
-| database work of the variant `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |
+| database work of the variant `schema`, and cells of `tools` and `docs` taken as ones of `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |
+| the variant `tools` | the stub servers of both protocols, streaming calls of both tools, a stub of the start of the judge that writes a verdict, and a corpus of two files written by the test. The refusals of `client`, of a judge that is not built, and of a corpus that is missing, changed or not the run's |

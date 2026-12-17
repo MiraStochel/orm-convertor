@@ -95,6 +95,38 @@ internal sealed class Context(TextWriter output, TextWriter error)
 
     /// <summary>Starts a program and returns its exit code. A test replaces it.</summary>
     public Func<ProcessRequest, int> Start { get; init; } = ProcessRequest.Run;
+
+    /// <summary>Downloads the bytes of an address (`exp corpus fetch`). A test replaces it.</summary>
+    public Func<string, byte[]> Download { get; init; } = Downloads.Get;
+}
+
+/// <summary>Downloads over HTTPS with a generic client name and nothing of the folder or its user in the request.</summary>
+internal static class Downloads
+{
+    private static readonly Lazy<HttpClient> Client = new(() =>
+    {
+        var client = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("corpus-fetch/1.0");
+        return client;
+    });
+
+    public static byte[] Get(string url)
+    {
+        try
+        {
+            using var response = Client.Value.GetAsync(url).GetAwaiter().GetResult();
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new ExpException($"{url}: the server answered {(int)response.StatusCode} {response.ReasonPhrase}.");
+            }
+
+            return response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+        }
+        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
+        {
+            throw new ExpException($"{url}: {exception.Message}");
+        }
+    }
 }
 
 /// <summary>A program to start: its file, its arguments and its working folder.</summary>
@@ -102,7 +134,7 @@ internal sealed record ProcessRequest(string FileName, IReadOnlyList<string> Arg
 {
     public static int Run(ProcessRequest request)
     {
-        var start = new System.Diagnostics.ProcessStartInfo(OnPath(request.FileName))
+        var start = new System.Diagnostics.ProcessStartInfo(Shared.JudgeSettings.OnPath(request.FileName))
         {
             WorkingDirectory = request.WorkingDirectory,
             UseShellExecute = false,
@@ -123,40 +155,5 @@ internal sealed record ProcessRequest(string FileName, IReadOnlyList<string> Arg
         {
             throw new ExpException($"'{request.FileName}' did not start: {exception.Message}");
         }
-    }
-
-    /// <summary>
-    /// A bare program name, found in the folders of PATH in their order. Windows itself looks into
-    /// its system folder first, where `bash` is the launcher of another system and not the shell
-    /// the caller runs in.
-    /// </summary>
-    private static string OnPath(string fileName)
-    {
-        if (!OperatingSystem.IsWindows() || fileName.Contains('/') || fileName.Contains('\\'))
-        {
-            return fileName;
-        }
-
-        string[] extensions = Path.HasExtension(fileName) ? [string.Empty] : [".exe", ".cmd", ".bat", string.Empty];
-        foreach (var folder in (Environment.GetEnvironmentVariable("PATH") ?? string.Empty).Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
-        {
-            foreach (var extension in extensions)
-            {
-                try
-                {
-                    var candidate = Path.Combine(folder.Trim(), fileName + extension);
-                    if (File.Exists(candidate))
-                    {
-                        return candidate;
-                    }
-                }
-                catch (ArgumentException)
-                {
-                    // A folder of PATH that is no path.
-                }
-            }
-        }
-
-        return fileName;
     }
 }

@@ -4,6 +4,9 @@ hibernate-right	shop/lines-Dapper	Hibernate	normalized	3	ran	0	FindFiltering=agr
 eclipselink-right	shop/lines-Dapper	EclipseLink	received	3	ran	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
 mybatis-right	shop/lines-Dapper	MyBatis	received	3	ran	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
 mybatis-right	shop/lines-Dapper	MyBatis	normalized	3	ran	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
+jpa-mapping-kinds	shop/lines-Dapper	Hibernate	received	3	ran	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
+jpa-mapping-kinds	shop/lines-Dapper	EclipseLink	received	3	ran	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
+mybatis-two-documents	shop/lines-Dapper	MyBatis	received	3	ran	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
 hibernate-wrong	shop/lines-Dapper	Hibernate	received	3	ran	0	FindFiltering=differs;FindLinesOfProducts=agrees;FindCheapProducts=differs
 eclipselink-not-compiled	shop/lines-Dapper	EclipseLink	received	1	not compiled	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=failed
 eclipselink-not-compiled	shop/lines-Dapper	EclipseLink	normalized	1	not compiled	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=failed
@@ -15,3 +18,4 @@ eclipselink-bare-method	shop/lines-Dapper	EclipseLink	normalized	3	ran	1	FindFil
 mybatis-envelope	shop/lines-Dapper	MyBatis	received	1	not compiled	0	FindFiltering=failed;FindLinesOfProducts=failed;FindCheapProducts=failed
 mybatis-envelope	shop/lines-Dapper	MyBatis	normalized	3	ran	3	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
 unreadable	shop/lines-Dapper	Hibernate	received	0	unreadable	0	FindFiltering=failed;FindLinesOfProducts=failed;FindCheapProducts=failed
+eclipselink-native-hint	shop/lines-Dapper	EclipseLink	normalized	3	ran	3	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees

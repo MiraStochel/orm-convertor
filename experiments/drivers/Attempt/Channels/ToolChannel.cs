@@ -8,8 +8,9 @@ namespace Experiments.Drivers.Attempts.Channels;
 /// The protocol <c>orm-convertor-http</c>: the deterministic tool as a producer, over the HTTP API
 /// of a running instance. For the variant <c>schema</c> the driver first puts the tables of the
 /// cell into the database the instance reads its catalog from. For <c>no-schema</c> it calls an
-/// instance that has no catalog database. The conversion request is timed: the first request of
-/// the cell, then repeated identical requests.
+/// instance that has no catalog database. A cell of the variant <c>tools</c> or <c>docs</c> is one of <c>schema</c>
+/// for the tool, which reads no prompt: the same request to the instance with the catalog. The conversion request is
+/// timed: the first request of the cell, then repeated identical requests.
 /// </summary>
 internal sealed class ToolChannel(Producer producer) : IChannel
 {
@@ -21,6 +22,11 @@ internal sealed class ToolChannel(Producer producer) : IChannel
     };
 
     public bool SendsPrompt => false;
+
+    public bool ServesTools => true;
+
+    /// <summary>The variants <c>tools</c> and <c>docs</c> are the variant <c>schema</c> for the tool, which has no tools to call and reads no prompt.</summary>
+    private static bool AsSchema(Cell cell) => cell.Variant is "schema" or "tools" or "docs";
 
     private string Schema => producer.ExtraString("catalogSchema") ?? "exp";
 
@@ -49,11 +55,11 @@ internal sealed class ToolChannel(Producer producer) : IChannel
         string suffix;
         switch (cell.Variant)
         {
-            case "schema":
-                url = producer.Url ?? throw new DriverException($"{producer.File}: \"url\" is missing. The variant schema needs an instance with a catalog database.");
+            case "schema" or "tools" or "docs":
+                url = producer.Url ?? throw new DriverException($"{producer.File}: \"url\" is missing. The variants schema, tools and docs need an instance with a catalog database.");
                 suffix = string.Empty;
                 var connection = CatalogConnection()
-                    ?? throw new DriverException($"{producer.File}: \"extra.catalogConnection\" is missing. The variant schema puts the tables of the cell into that database.");
+                    ?? throw new DriverException($"{producer.File}: \"extra.catalogConnection\" is missing. The variants schema, tools and docs put the tables of the cell into that database.");
                 var schemaFile = Path.GetFullPath(Path.Combine(inputFolder, Json.Str(input, "schema") ?? "schema.sql"));
                 if (!File.Exists(schemaFile))
                 {
@@ -76,7 +82,7 @@ internal sealed class ToolChannel(Producer producer) : IChannel
                 suffix = "NoSchema";
                 break;
             default:
-                throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema and no-schema.");
+                throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and tools and docs (as schema).");
         }
 
         var body = new JsonObject
@@ -180,7 +186,7 @@ internal sealed class ToolChannel(Producer producer) : IChannel
             outcome.Files["records.json"] = Text.Lf(records.ToJsonString(Json.Indented)) + "\n";
             reply = ToolApi.Reply(
                 artifacts, [.. records.OfType<JsonObject>().Select(ToolApi.Sentence)], version, cell.Target, Schema,
-                cell.Variant == "schema" ? state : null);
+                AsSchema(cell) ? state : null);
             outcome.Notes.Add($"catalog {state}; {artifacts.Count} artifacts, {records.Count} records");
 
             var joined = string.Concat(artifacts.Select(artifact => Json.Str(artifact, "content")));
@@ -196,9 +202,9 @@ internal sealed class ToolChannel(Producer producer) : IChannel
                 problems.Add($"the instance reports the version {version}, the producer file names {named}");
             }
 
-            if (cell.Variant == "schema" && state is not ("Reached" or "Unused"))
+            if (AsSchema(cell) && state is not ("Reached" or "Unused"))
             {
-                problems.Add($"the instance reports the catalog state {state} for the variant schema");
+                problems.Add($"the instance reports the catalog state {state} for the variant {cell.Variant}");
             }
 
             if (cell.Variant == "no-schema" && state != "NotConfigured")
@@ -277,14 +283,14 @@ internal sealed class ToolChannel(Producer producer) : IChannel
     public void Check(AttemptRequest request)
     {
         var cell = request.Cell ?? throw new DriverException($"cells.tsv has no cell {request.CellId} (attempt {request.Attempt}).");
-        if (cell.Variant is not ("schema" or "no-schema"))
+        if (cell.Variant is not ("schema" or "no-schema" or "tools" or "docs"))
         {
-            throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema and no-schema.");
+            throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and tools and docs (as schema).");
         }
 
         var (folder, input, _, _, _, _) = Read(request.Run, cell);
         var schemaFile = Path.GetFullPath(Path.Combine(folder, Json.Str(input, "schema") ?? "schema.sql"));
-        if (cell.Variant == "schema" && !File.Exists(schemaFile))
+        if (AsSchema(cell) && !File.Exists(schemaFile))
         {
             throw new DriverException($"{schemaFile} does not exist (the schema of the input {cell.Input}).");
         }
@@ -396,8 +402,10 @@ internal sealed class ToolChannel(Producer producer) : IChannel
             }
         }
 
-        // The start command may be the instance itself: it is not waited for.
-        Launch(start).Dispose();
+        // The start command may be the instance itself: it is not waited for, and it is started
+        // detached, without the console and the output handles of this driver, so that a caller
+        // that reads the output of the driver does not wait for the instance to end.
+        Launch(start, detached: true).Dispose();
 
         var deadline = DateTime.UtcNow.AddSeconds((double)(producer.ExtraDecimal("readyTimeoutSeconds") ?? 120m));
         while (true)
@@ -425,16 +433,40 @@ internal sealed class ToolChannel(Producer producer) : IChannel
         }
     }
 
-    /// <summary>Starts a command of the producer file: an array is an executable with its arguments, a string is a line for the shell.</summary>
-    private Process Launch(JsonNode command)
+    /// <summary>
+    /// Starts a command of the producer file: an array is an executable with its arguments, a
+    /// string is a line for the shell. A detached command inherits no handle of the driver: on
+    /// Windows it is started through the shell in a hidden window, elsewhere through
+    /// <c>/bin/sh</c> with its standard streams on <c>/dev/null</c>.
+    /// </summary>
+    private Process Launch(JsonNode command, bool detached = false)
     {
+        var parts = command is JsonArray array && array.Count > 0 ? array.Select(part => part?.ToString() ?? string.Empty).ToList() : null;
         ProcessStartInfo start;
-        if (command is JsonArray parts && parts.Count > 0)
+        if (detached && !OperatingSystem.IsWindows())
         {
-            start = new ProcessStartInfo(parts[0]!.ToString());
+            // The shell moves its own standard streams to /dev/null before it runs the command.
+            start = new ProcessStartInfo("/bin/sh");
+            start.ArgumentList.Add("-c");
+            if (parts is not null)
+            {
+                start.ArgumentList.Add("exec </dev/null >/dev/null 2>&1; exec \"$0\" \"$@\"");
+                foreach (var part in parts)
+                {
+                    start.ArgumentList.Add(part);
+                }
+            }
+            else
+            {
+                start.ArgumentList.Add("exec </dev/null >/dev/null 2>&1\n" + command);
+            }
+        }
+        else if (parts is not null)
+        {
+            start = new ProcessStartInfo(parts[0]);
             foreach (var argument in parts.Skip(1))
             {
-                start.ArgumentList.Add(argument?.ToString() ?? string.Empty);
+                start.ArgumentList.Add(argument);
             }
         }
         else if (OperatingSystem.IsWindows())
@@ -448,9 +480,26 @@ internal sealed class ToolChannel(Producer producer) : IChannel
             start.ArgumentList.Add(command.ToString());
         }
 
-        start.UseShellExecute = false;
-        start.CreateNoWindow = true;
-        return Process.Start(start) ?? throw new DriverException($"The command {command.ToJsonString()} of {producer.File} did not start.");
+        if (detached && OperatingSystem.IsWindows())
+        {
+            // ShellExecute hands the new process no handle of this one.
+            start.UseShellExecute = true;
+            start.WindowStyle = ProcessWindowStyle.Hidden;
+        }
+        else
+        {
+            start.UseShellExecute = false;
+            start.CreateNoWindow = true;
+        }
+
+        try
+        {
+            return Process.Start(start) ?? throw new DriverException($"The command {command.ToJsonString()} of {producer.File} did not start.");
+        }
+        catch (System.ComponentModel.Win32Exception e)
+        {
+            throw new DriverException($"The command {command.ToJsonString()} of {producer.File} did not start: {e.Message}");
+        }
     }
 
     public ValueTask DisposeAsync()

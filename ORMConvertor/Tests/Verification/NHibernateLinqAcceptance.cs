@@ -36,13 +36,17 @@ internal static class NHibernateLinqAcceptance
                 .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Static))
                 .Single(candidate => candidate.DeclaringType?.Name == "GeneratedQueries");
 
-            var queryable = (IQueryable)method.Invoke(null, [session, .. arguments])!;
+            // The plan is compiled with the entities resolvable, as a consumer's are (WithEntities).
+            return NHibernateAcceptance.WithEntities(assembly, () =>
+            {
+                var queryable = (IQueryable)method.Invoke(null, [session, .. arguments])!;
 
-            var implementor = (ISessionFactoryImplementor)factory;
-            var expression = new NhLinqExpression(queryable.Expression, implementor);
-            var plan = implementor.QueryPlanCache.GetHQLQueryPlan(expression, false, new Dictionary<string, IFilter>());
+                var implementor = (ISessionFactoryImplementor)factory;
+                var expression = new NhLinqExpression(queryable.Expression, implementor);
+                var plan = implementor.QueryPlanCache.GetHQLQueryPlan(expression, false, new Dictionary<string, IFilter>());
 
-            return string.Join(Environment.NewLine, plan.Translators.Select(translator => translator.SQLString));
+                return string.Join(Environment.NewLine, plan.Translators.Select(translator => translator.SQLString));
+            });
         }
     }
 }

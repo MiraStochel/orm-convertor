@@ -5,6 +5,16 @@ using System.Text.Json.Nodes;
 
 namespace Experiments.Drivers.Attempts.Channels;
 
+/// <summary>A tool call as it streams in: its identifier, its name and the fragments of its arguments.</summary>
+internal sealed class StreamedCall
+{
+    public string? Id { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+
+    public StringBuilder Arguments { get; } = new();
+}
+
 /// <summary>What a stream of server-sent events has given so far.</summary>
 internal sealed class StreamState
 {
@@ -28,28 +38,63 @@ internal sealed class StreamState
     public bool Ended { get; set; }
 
     public List<string> Notes { get; } = [];
+
+    /// <summary>The tool calls of the turn, by the index the stream gives them.</summary>
+    public SortedDictionary<int, StreamedCall> Calls { get; } = [];
+
+    /// <summary>The content blocks of the turn, by index, where the protocol streams blocks: sent back unchanged in the next request of a tool loop.</summary>
+    public SortedDictionary<int, JsonObject> Blocks { get; } = [];
 }
 
 /// <summary>
 /// A request to a model over HTTP whose answer is a stream of server-sent events: one POST, one
 /// user message, no system prompt, no tool. The clock runs from just before the request is sent to
 /// the end of the stream. A request is never repeated by the driver: a failure is a row of the
-/// ledger.
+/// ledger. An attempt of the variant <c>tools</c> is a loop of such requests: the request declares
+/// the tools of <see cref="ToolList"/>, the driver runs every call and sends its result back, until
+/// the model answers without a call or the bound <c>extra.maxToolCalls</c> is passed.
 /// </summary>
 internal abstract class StreamingChannel(Producer producer) : IChannel
 {
+    public const string ToolsVariant = "tools";
+
+    public const int DefaultMaxToolCalls = 10;
+
+    /// <summary>The result of a call made after the bound was reached.</summary>
+    public const string NoCallLeft = "No tool call is left: this call was not run. Give the final answer now: the whole reply in the form the task gives, as plain text in a message without a tool call.";
+
+    /// <summary>Added to the result of the call that reaches the bound.</summary>
+    public const string LastCall = "This was the last tool call of this task: no call is left. Give the final answer now: the whole reply in the form the task gives, as plain text in a message without a tool call.";
+
     private readonly HttpClient http = new(new SocketsHttpHandler { AllowAutoRedirect = false }) { Timeout = Timeout.InfiniteTimeSpan };
 
     protected Producer Producer { get; } = producer;
 
     public bool SendsPrompt => true;
 
+    public bool ServesTools => true;
+
+    public bool RunsToolLoop => true;
+
     /// <summary>The fields of <c>extra</c> that are settings of the driver and not fields of the request body.</summary>
     protected abstract ISet<string> DriverFields { get; }
 
     protected abstract Uri Endpoint { get; }
 
-    protected abstract JsonObject Body(string prompt);
+    /// <summary>The first message of every request: the prompt as the one user message.</summary>
+    protected static JsonObject UserMessage(string prompt) => new() { ["role"] = "user", ["content"] = prompt };
+
+    /// <summary>The body of a request over the messages so far, with the tools declared where they are given.</summary>
+    protected abstract JsonObject Body(JsonArray messages, JsonArray? tools);
+
+    /// <summary>The tools in the form of the protocol.</summary>
+    protected abstract JsonArray Declare(IReadOnlyList<ToolSpec> tools);
+
+    /// <summary>The tool calls of a finished turn, in their order. A call without an identifier gets one, kept in the state.</summary>
+    protected abstract IReadOnlyList<ToolCall> CallsOf(StreamState state, int request);
+
+    /// <summary>Appends the turn of the model as the protocol takes it back, and the results of its calls.</summary>
+    protected abstract void AppendTurn(JsonArray messages, StreamState state, IReadOnlyList<(ToolCall Call, string Result)> results);
 
     protected abstract void Headers(HttpRequestHeaders headers);
 
@@ -60,11 +105,19 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
     /// <summary>Whether the channel counts reasoning tokens inside its output tokens.</summary>
     protected bool ReasoningInsideOutput => Producer.ExtraBool("reasoningTokensInOutput", fallback: true);
 
+    /// <summary>The bound of tool calls of one attempt of the variant <c>tools</c>.</summary>
+    private int MaxToolCalls => Producer.Extra["maxToolCalls"] is null
+        ? DefaultMaxToolCalls
+        : Producer.ExtraLong("maxToolCalls") is long bound and >= 0 and <= 1000
+            ? (int)bound
+            : throw new DriverException($"{Producer.File}: \"extra.maxToolCalls\" is a whole number from 0 to 1000.");
+
     public virtual Task PrepareAsync(RunFolder run, MakeOptions options, TextWriter output, CancellationToken cancellation)
     {
         Producer.ApiKey();
         _ = Endpoint;
-        var body = Body("prompt");
+        _ = MaxToolCalls;
+        var body = Body(new JsonArray(UserMessage("prompt")), null);
         if (Json.HasProperty(body, "cache_control"))
         {
             throw new DriverException($"{Producer.File}: the request would carry a cache_control marker. Attempts are priced without a cache and send none.");
@@ -72,7 +125,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
 
         if (body["tools"] is not null || body["system"] is not null)
         {
-            throw new DriverException($"{Producer.File}: \"extra\" adds tools or a system prompt. An attempt carries neither.");
+            throw new DriverException($"{Producer.File}: \"extra\" adds tools or a system prompt. An attempt carries neither, and the tools of the variant tools are the driver's.");
         }
 
         return Task.CompletedTask;
@@ -85,11 +138,11 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         return body;
     }
 
-    public async Task<AttemptOutcome> MakeAsync(AttemptRequest request, CancellationToken cancellation)
-    {
-        var body = Body(request.PromptText);
-        request.Transcript("request.json", body.ToJsonString(Json.Indented) + "\n");
+    /// <summary>One request and its stream.</summary>
+    private sealed record Exchange(StreamState State, string? Failure, double Seconds, string Raw, DateTime StartedUtc);
 
+    private async Task<Exchange> SendAsync(JsonObject body, CancellationToken cancellation)
+    {
         using var message = new HttpRequestMessage(HttpMethod.Post, Endpoint)
         {
             Content = new ByteArrayContent(Text.Utf8.GetBytes(body.ToJsonString(Json.Compact))),
@@ -111,7 +164,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
 
         var state = new StreamState();
         var raw = new StringBuilder();
-        var outcome = new AttemptOutcome { Frontend = Driver.Name, StartedUtc = DateTime.UtcNow };
+        var started = DateTime.UtcNow;
         var watch = Stopwatch.StartNew();
         string? failure = null;
         try
@@ -159,32 +212,258 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
             watch.Stop();
         }
 
-        outcome.Seconds = watch.Elapsed.TotalSeconds;
-        outcome.SecondsToFirstToken = state.FirstTokenSeconds;
-        outcome.Model = state.Model;
-        outcome.Version = state.Version;
+        return new Exchange(state, failure, watch.Elapsed.TotalSeconds, raw.ToString(), started);
+    }
+
+    public async Task<AttemptOutcome> MakeAsync(AttemptRequest request, CancellationToken cancellation)
+    {
+        if (request.Cell?.Variant == ToolsVariant)
+        {
+            return await LoopAsync(request, cancellation);
+        }
+
+        var body = Body(new JsonArray(UserMessage(request.PromptText)), null);
+        request.Transcript("request.json", body.ToJsonString(Json.Indented) + "\n");
+        var exchange = await SendAsync(body, cancellation);
+        var state = exchange.State;
+
+        var outcome = new AttemptOutcome
+        {
+            Frontend = Driver.Name,
+            StartedUtc = exchange.StartedUtc,
+            Seconds = exchange.Seconds,
+            SecondsToFirstToken = state.FirstTokenSeconds,
+            Model = state.Model,
+            Version = state.Version,
+        };
         outcome.Notes.AddRange(state.Notes);
         Finish(state, outcome);
         Cost.Apply(Producer, outcome, ReasoningInsideOutput);
 
-        request.Transcript("stream.txt", raw.ToString());
+        request.Transcript("stream.txt", exchange.Raw);
         if (state.Reasoning.Length > 0)
         {
             request.Transcript("reasoning.md", state.Reasoning.ToString());
         }
 
-        if (failure is not null)
+        if (exchange.Failure is not null)
         {
             if (state.Reply.Length > 0)
             {
                 request.Transcript("partial.md", state.Reply.ToString());
             }
 
-            return outcome.Fail(failure);
+            return outcome.Fail(exchange.Failure);
         }
 
         outcome.Reply = state.Reply.ToString();
         return outcome;
+    }
+
+    /// <summary>
+    /// The attempt of the variant <c>tools</c>: requests until the model answers without a tool call.
+    /// The text of that answer is the reply. Every call counts towards the bound: the result of the
+    /// call that reaches it says that no call is left, a further call of the same turn is not run,
+    /// and a turn that still calls ends the attempt as <c>truncated</c> with what the model last
+    /// wrote as text. The row sums the tokens of every request; its time is the whole loop.
+    /// </summary>
+    private async Task<AttemptOutcome> LoopAsync(AttemptRequest request, CancellationToken cancellation)
+    {
+        var context = request.Tools ?? throw new DriverException($"The attempt {request.Attempt} of the variant tools has no tools.");
+        var tools = ToolList.All;
+        var declared = Declare(tools);
+        var bound = MaxToolCalls;
+        var messages = new JsonArray(UserMessage(request.PromptText));
+        var outcome = new AttemptOutcome { Frontend = Driver.Name, StartedUtc = DateTime.UtcNow };
+        var counts = tools.ToDictionary(tool => tool.Name, _ => 0, StringComparer.Ordinal);
+        var turns = new JsonArray();
+        var raw = new StringBuilder();
+        var reasoning = new StringBuilder();
+        var notes = new List<string>();
+        long? tokensIn = null, tokensOut = null, tokensReasoning = null, cacheRead = null, cacheWrite = null;
+        var requests = 0;
+        var calls = 0;
+        var exhausted = false;
+        double toolSeconds = 0;
+        string? lastText = null;
+        string? failure = null;
+        string? reply = null;
+        var status = AttemptOutcome.Ok;
+        var watch = Stopwatch.StartNew();
+
+        while (true)
+        {
+            requests++;
+            var body = Body(messages, declared);
+            request.Transcript($"request-{requests}.json", body.ToJsonString(Json.Indented) + "\n");
+            var exchange = await SendAsync(body, cancellation);
+            var state = exchange.State;
+            raw.Append($"--- request {requests}\n").Append(exchange.Raw);
+            reasoning.Append(state.Reasoning);
+
+            var part = new AttemptOutcome { Seconds = exchange.Seconds, SecondsToFirstToken = state.FirstTokenSeconds, Model = state.Model, Version = state.Version };
+            Finish(state, part);
+            if (requests == 1)
+            {
+                outcome.StartedUtc = exchange.StartedUtc;
+                outcome.SecondsToFirstToken = state.FirstTokenSeconds;
+            }
+
+            outcome.Model = part.Model ?? outcome.Model;
+            outcome.Version = part.Version ?? outcome.Version;
+            tokensIn = Add(tokensIn, part.TokensIn);
+            tokensOut = Add(tokensOut, part.TokensOut);
+            tokensReasoning = Add(tokensReasoning, part.TokensReasoning);
+            cacheRead = Add(cacheRead, part.TokensCacheRead);
+            cacheWrite = Add(cacheWrite, part.TokensCacheWrite);
+            foreach (var note in state.Notes.Concat(part.Notes).Where(note => !notes.Contains(note)))
+            {
+                notes.Add(note);
+            }
+
+            var text = state.Reply.ToString();
+            var turnCalls = exchange.Failure is null ? CallsOf(state, requests) : [];
+            var turn = new JsonObject
+            {
+                ["request"] = requests,
+                ["seconds"] = Math.Round(exchange.Seconds, 3),
+                ["stopReason"] = state.StopReason,
+                ["usage"] = state.Usage.DeepClone(),
+                ["text"] = text,
+                ["toolCalls"] = new JsonArray([.. turnCalls.Select(call => (JsonNode)new JsonObject { ["id"] = call.Id, ["name"] = call.Name, ["arguments"] = call.Arguments })]),
+            };
+            turns.Add(turn);
+
+            if (exchange.Failure is not null)
+            {
+                failure = $"request {requests}: {exchange.Failure}";
+                if (text.Length > 0)
+                {
+                    request.Transcript("partial.md", text);
+                }
+
+                break;
+            }
+
+            if (text.Trim().Length > 0)
+            {
+                lastText = text;
+            }
+
+            if (part.Status == AttemptOutcome.Truncated)
+            {
+                (status, reply) = (AttemptOutcome.Truncated, text);
+                notes.Add($"request {requests} stopped at the output cap");
+                break;
+            }
+
+            if (turnCalls.Count == 0)
+            {
+                reply = text;
+                break;
+            }
+
+            if (exhausted)
+            {
+                (status, reply) = (AttemptOutcome.Truncated, lastText ?? string.Empty);
+                notes.Add($"the bound of {bound} tool calls (extra.maxToolCalls) was reached and the model called a tool again");
+                break;
+            }
+
+            var results = new List<(ToolCall Call, string Result)>();
+            var resultNodes = new JsonArray();
+            foreach (var call in turnCalls)
+            {
+                string result;
+                double seconds = 0;
+                if (calls >= bound)
+                {
+                    result = NoCallLeft;
+                }
+                else
+                {
+                    calls++;
+                    var tool = tools.FirstOrDefault(candidate => candidate.Name == call.Name);
+                    if (tool is null)
+                    {
+                        result = $"There is no tool `{call.Name}`. The tools of this task: {string.Join(", ", tools.Select(candidate => $"`{candidate.Name}`"))}.";
+                    }
+                    else
+                    {
+                        counts[tool.Name]++;
+                        var clock = Stopwatch.StartNew();
+                        try
+                        {
+                            result = Json.TryParse(call.Arguments.Trim().Length == 0 ? "{}" : call.Arguments) is JsonObject arguments
+                                ? await tool.Run(context, arguments, cancellation)
+                                : "The arguments of the call are no JSON object. Nothing was run.";
+                        }
+                        catch (ToolFailure e)
+                        {
+                            failure = $"the tool {tool.Name} could not be run: {e.Message}";
+                            break;
+                        }
+                        finally
+                        {
+                            clock.Stop();
+                            seconds = clock.Elapsed.TotalSeconds;
+                            toolSeconds += seconds;
+                        }
+                    }
+
+                    if (calls == bound)
+                    {
+                        result += "\n\n" + LastCall;
+                    }
+                }
+
+                results.Add((call, result));
+                resultNodes.Add(new JsonObject { ["id"] = call.Id, ["name"] = call.Name, ["seconds"] = Math.Round(seconds, 3), ["content"] = result });
+            }
+
+            turn["results"] = resultNodes;
+            if (failure is not null)
+            {
+                outcome.StopRun = "a tool could not be run: " + failure;
+                break;
+            }
+
+            exhausted = calls >= bound;
+            AppendTurn(messages, state, results);
+        }
+
+        watch.Stop();
+        outcome.Seconds = watch.Elapsed.TotalSeconds;
+        (outcome.TokensIn, outcome.TokensOut, outcome.TokensReasoning, outcome.TokensCacheRead, outcome.TokensCacheWrite) = (tokensIn, tokensOut, tokensReasoning, cacheRead, cacheWrite);
+        outcome.Notes.Add($"requests {requests}, {string.Join(", ", counts.Select(count => $"{count.Key} {count.Value}"))}, tool seconds {Text.Seconds(toolSeconds)}");
+        outcome.Notes.AddRange(notes);
+        Cost.Apply(Producer, outcome, ReasoningInsideOutput);
+
+        var document = new JsonObject
+        {
+            ["maxToolCalls"] = bound,
+            ["tools"] = new JsonArray([.. tools.Select(tool => (JsonNode)tool.Declaration())]),
+            ["turns"] = turns,
+        };
+        var documentText = Text.Lf(document.ToJsonString(Json.Indented)) + "\n";
+        request.Transcript("stream.txt", raw.ToString());
+        if (reasoning.Length > 0)
+        {
+            request.Transcript("reasoning.md", reasoning.ToString());
+        }
+
+        if (failure is not null)
+        {
+            request.Transcript("turns.json", documentText);
+            return outcome.Fail(failure);
+        }
+
+        outcome.Files["turns.json"] = documentText;
+        outcome.Reply = reply ?? string.Empty;
+        outcome.Status = status;
+        return outcome;
+
+        static long? Add(long? sum, long? value) => value is null ? sum : (sum ?? 0) + value;
     }
 
     public ValueTask DisposeAsync()

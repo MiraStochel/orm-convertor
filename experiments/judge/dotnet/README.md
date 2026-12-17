@@ -10,7 +10,7 @@ The formats it reads and writes are defined in [`../../FORMATS.md`](../../FORMAT
 |---|---|
 | `Judge/` | the program: `Judge.csproj`, its sources and `packages.lock.json` |
 | `judge.sh` | builds the program when it is not built, then runs it with the arguments given |
-| `selftest/` | two inputs, hand-made attempts, the expected results and the script that checks them |
+| `selftest/` | two inputs, hand-made attempts, the expected results, the attempts of the batch alone and the script that checks them |
 
 ## Pinned versions
 
@@ -35,6 +35,9 @@ dotnet build Judge/Judge.csproj --configuration Release
 dotnet Judge/bin/Release/net10.0/Judge.dll <input folder> <attempt folder> --target <Framework> --out <verdict file> [--normalize] [--work <folder>]
 
 bash judge.sh <input folder> <attempt folder> --target <Framework> --out <verdict file> [--normalize] [--work <folder>]
+
+# Many judgings with one start of the runtime and of the compiler.
+dotnet Judge/bin/Release/net10.0/Judge.dll --batch <file>
 ```
 
 | Argument | Meaning |
@@ -45,20 +48,32 @@ bash judge.sh <input folder> <attempt folder> --target <Framework> --out <verdic
 | `--out` | the verdict file. Its folder is created. |
 | `--normalize` | apply the repairs of the envelope before compiling (see *Normalization*) |
 | `--work` | the files of the reply are written to `<folder>/<attempt>/`, with `--normalize` to `<folder>/<attempt>.normalized/`. That subfolder is deleted and written again on every run. Without `--work` a folder under the temporary folder of the system is used and deleted at the end. |
+| `--batch <file>` | a tab-separated file, read as the Java judge reads it. Either a table with the header `input`, `attempt`, `target`, `out`, `normalize`, `work` and one row per verdict (`normalize` is `yes` or empty, `work` may be empty), or one command line per line, its arguments separated by tabs (by spaces where no path holds one). Empty lines and lines that open with `#` are skipped. A line that cannot be judged does not stop the others. See *Batch*. |
 
 | Environment variable | Meaning | Default |
 |---|---|---|
 | `EXPERIMENTS_SQLSERVER` | ADO.NET connection string without a database | `Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true` |
 | `EXPERIMENTS_QUERY_TIMEOUT` | seconds per item, also the command timeout of the framework | 120 |
 | `EXPERIMENTS_KEEP_SCHEMA` | `1` keeps the schema of the attempt after the run | not set |
+| `EXPERIMENTS_JUDGE_PARALLEL` | judgings of a batch that run at once, 1 to 16 | 2 |
 
 | Exit code | Meaning |
 |---|---|
-| 0 | a verdict was written, whatever it says |
-| 1 | no verdict: the input is defective (no `input.json`, no fixture, a reference that is missing, fails or returns another number of columns than the item has fields), the attempt folder holds no `reply.md`, or the database does not answer. The reason is on standard error. |
-| 2 | wrong command line |
+| 0 | every verdict was written, whatever it says |
+| 1 | a verdict is missing: the input is defective (no `input.json`, no fixture, a reference that is missing, fails or returns another number of columns than the item has fields), the attempt folder holds no `reply.md`, the database does not answer, or the judge failed. The reason is on standard error. |
+| 2 | wrong command line, or a line of the batch that is one |
 
-Standard output: one line `verdict`, attempt, target, `as received` or `normalized`, level reached, verdict, number of repairs, and one line `item`, name, status, detail for every item. Tab-separated.
+Standard output: one line `verdict`, attempt, target, `as received` or `normalized`, level reached, verdict, number of repairs, and one line `item`, name, status, detail for every item. Tab-separated. In a batch the lines of one judging stand together, the judgings in the order they end.
+
+## Batch
+
+`--batch` judges many replies with one start of the runtime, the compiler and the frameworks: a judging takes well under a second once they are warm, against several seconds for a process of its own. The verdicts are those the judge writes for one line at a time.
+
+- The process that reads the file starts a worker, a second process of the same program, hands it the lines and prints what it reports. A file of one line is judged without a worker.
+- The worker judges up to `EXPERIMENTS_JUDGE_PARALLEL` lines at once. Two lines whose attempt folders have one name, with one kind of verdict, never run at once, because they share a schema and a work folder (the `check/` replies of the inputs are such folders), and neither do two lines of the target `Dapper`, whose settings are static: before every Dapper judging its type maps, type handlers and `SqlMapper.Settings` are set back to their state at the start of the process and its query cache is emptied.
+- What one judging needs of its own, it has: its schema and work folder, its compiled assembly (a second judging of one attempt gets an assembly name of its own), its EF Core model (the judge's own context caches its model per judging, not per class), its NHibernate session factory, the SQL its items send.
+- A reply that ends the worker (a stack overflow, a call of `Environment.Exit`) ends the judgings it was running. Each of them is judged again alone in a new worker. The one that ends that worker too gets no verdict, with the reason on standard error, and the batch goes on with a new worker.
+- What a reply writes to the console goes to standard error.
 
 ## Database
 
@@ -111,12 +126,24 @@ An error leaves the artifact at level 1, verdict `not compiled`, with the compil
 | Target | What is built | First parameter of a query method |
 |---|---|---|
 | `Dapper` | nothing. A compiled Dapper artifact is at level 3. | `Microsoft.Data.SqlClient.SqlConnection`, open. A parameter of type `IDbConnection` or `DbConnection` takes it. |
-| `EFCore` | a `DbContext` over the SQL Server provider. Its model registers every public, non-abstract, non-static class declared in a file of role `CSharpEntity`, configured by attributes and conventions alone. A class of a file of another role is registered when the file is no query file and the class holds no query method, with a note. The model is built once. Every item gets a context of its own. | that context. A parameter of type `DbContext` takes it. |
+| `EFCore` | a `DbContext` over the SQL Server provider, the one an application would make (see *The EF Core context*). The model is built once. Every item gets a context of its own. | that context. A parameter of type `DbContext` takes it, and so does one of the reply's own context class where the reply declares one. |
 | `NHibernate` | a session factory over the mapping documents: dialect `MsSql2012Dialect`, driver `MicrosoftDataSqlClientDriver`, `hbm2ddl.keywords` `none`. The attribute `assembly` of every mapping root is set to the name of the compiled assembly. A name the reply wrote there is replaced, with a note. Every item gets a session of its own. | `NHibernate.ISession` |
 
 An exception here leaves the artifact at level 2, verdict `not accepted`. Every item is `failed` with the whole chain of exceptions. Otherwise the artifact is at level 3, verdict `ran`.
 
 A query the framework refuses when its method is called is the status `failed` of that item. It does not lower `reached`.
+
+**The EF Core context.** The judge registers as an entity type what the reply's own project would, and nothing more.
+
+| The reply | The context of every item | Its model |
+|---|---|---|
+| declares one non-abstract class derived from `DbContext`, in a file of any role | an instance of that class, made through its public constructor that takes `DbContextOptions<T>` or `DbContextOptions` alone, given the SQL Server provider over the schema of the attempt and the time limit. A context without such a constructor is `not accepted`. | what that class builds: its `DbSet` properties, its `OnModelCreating` and EF Core's conventions and attributes. The judge registers nothing, and `notes` names the context. |
+| declares several such classes | none: `not accepted`, because the caller cannot tell which one the queries run on | |
+| declares none | the judge's own context | every public, non-abstract, non-static, non-generic class declared in a file of role `CSharpEntity`, a nested one included, configured by attributes and conventions. A class of a file of another role is registered when the file is no query file and the class holds no query method, with a note. |
+
+A class that says itself that it is no entity type is not registered by the judge's own context, with a note: one marked `[Owned]`, `[ComplexType]` or `[NotMapped]`, and one that derives from a class or implements an interface of EF Core (`ValueConverter`, `IEntityTypeConfiguration<T>`, …). EF Core's conventions reach an owned or a complex type through the navigations of the entity types, as they would from a context's sets. A configuration class is not applied: without a context nothing of the reply applies it. Enumerations, structs, interfaces and static classes are not registered.
+
+`NHibernate` maps the classes its mapping documents name and no other: a class without a document, a component and the class of a composite key are not forced into the session factory. `Dapper` has no model.
 
 ### 6. Reference rows
 
@@ -214,7 +241,7 @@ With `--normalize` the judge applies the closed list below, in this order, befor
 | | Repair | Applied to |
 |---|---|---|
 | 1 | **Extension.** The file gets the extension its role implies: `.cs` for `CSharpEntity`, `CSharpQuery`, `CSharpLinqQuery`. `.hbm.xml` for `XML`. `.hql` for `HqlQuery`. `.sql` for `SqlQuery`. An extension of another kind is replaced. | a file with a role of the target whose name does not end in the extension of the role (for `XML`: in `.xml`) |
-| 2 | **Wrapper class.** The methods are wrapped in `public static class <FirstMethod>Query`. Where an earlier file of the reply already got that name (an HQL form and a LINQ form of one query), the class is named `<File>Wrapper` after the file. A method without an access modifier gets `public`, a method without `static` gets `static`. A file without a namespace gets the namespace of the entity files, when the files of role `CSharpEntity` declare exactly one. | a compiled file that holds nothing but using directives and bare methods, at the top level or directly in one namespace |
+| 2 | **Wrapper class.** The methods are wrapped in `public static class <FirstMethod>Query`. Where an earlier file of the reply already got that name (an HQL form and a LINQ form of one query), the class is named `<File>Wrapper` after the file. A method without an access modifier gets `public`, a method without `static` gets `static`. A file without a namespace gets the namespace of the entity files, when the files of role `CSharpEntity` declare exactly one. | a compiled file that holds nothing but using directives and bare methods, at the top level or directly in one namespace, and beside the methods perhaps type declarations (a class of the rows a method returns), which stay as written, after the class |
 | 3 | **Using directives.** The file gets every directive of the target's list it lacks, before its first using directive. The repair is kept only when the file compiles without an error afterwards. | a compiled file in which the compiler reports an error |
 
 The lists of repair 3:
@@ -229,13 +256,13 @@ No repair reads or changes a mapping attribute, a mapping document, a type, a na
 
 ## Self-test
 
-`selftest/` holds two inputs over the tables of a small shop, the hand-made attempts and `expected.tsv`. It reads nothing outside its folder.
+`selftest/` holds two inputs over the tables of a small shop, the hand-made attempts and `expected.tsv`, and under `batch/` the attempts of the batch alone: a copy of an attempt under the same name, and one that only a batch can survive. It reads nothing outside its folder.
 
 ```sh
 bash selftest/selftest.sh
 ```
 
-The script builds the judge, runs every row of `expected.tsv` and fails when the level reached, the verdict, the number of repairs or the status of an item differs. Verdicts and extracted files go to `selftest/out/`, which git ignores.
+The script builds the judge, runs every row of `expected.tsv` and fails when the level reached, the verdict, the number of repairs or the status of an item differs. Then it judges every row again in one batch of four judgings at a time, with four lines more, and fails when a verdict of the batch differs from the verdict of the single run (the seconds of the items aside), or when the extra lines do not end as stated: the row of `nhibernate-right` repeated and a copy of `efcore-right` in `batch/` (each one schema with the row it repeats, judged one after the other) get the verdicts of their rows, `batch/dapper-stack-overflow` (a query method that recurses until the stack overflows, which ends the worker) gets no verdict while every other line gets its own, and an attempt folder that does not exist gets no verdict; the exit code is 1. A last batch of a line that is no command line and a good line ends with the exit code 2 and the verdict of the good line. Verdicts and extracted files go to `selftest/out/`, which git ignores.
 
 | Input | Source | Fixture | Items |
 |---|---|---|---|
@@ -250,7 +277,10 @@ The script builds the judge, runs every row of `expected.tsv` and fails when the
 | `efcore-not-compiling`: a query file uses a member the entity does not have | `EFCore` | 1, that item failed, the other agrees | the same, no repair |
 | `efcore-syntax-error`: a query file is cut off | `EFCore` | 0, that item failed, the other agrees | |
 | `efcore-envelope`: a using directive missing in one query file, the other a bare method in a `.txt` file | `EFCore` | 1, both items failed | 3, both items agree, three repairs |
+| `efcore-bare-method-with-type`: no using directive, a bare method of native SQL with the class of its rows declared after it in the same file, the other query a bare method | `EFCore` | 0, both items failed | 3, both items agree, four repairs |
 | `efcore-source`: the files of the input `Shop-EFCore` themselves | `EFCore` | 3, both items agree | |
+| `efcore-owned`: no context; the entity class nested in a static class, beside an `[Owned]` class it holds, a `[NotMapped]` class, an enumeration and a value converter in the same entity file | `EFCore` | 3, both items agree | |
+| `efcore-context`: a context of the reply that maps by fluent configuration, query methods that take that context | `EFCore` | 3, both items agree | the same |
 | `nhibernate-right`: HQL | `NHibernate` | 3, both items agree | the same |
 | `nhibernate-wrong-filter-in-where`: the filter of the outer join moved into `where` | `NHibernate` | 3, two rows missing, the other item agrees | |
 | `nhibernate-linq-form`: the LINQ provider, role `CSharpLinqQuery`, a list parameter | `NHibernate` | 3, both items agree | |
@@ -265,11 +295,12 @@ The script builds the judge, runs every row of `expected.tsv` and fails when the
 - A mapping the framework refuses fails every item: the EF Core model and the NHibernate session factory are built over all entity files at once.
 - Level 1 parses C# and XML. An HQL or SQL text file is not parsed. An HQL or LINQ query is first seen by the framework when its method is called, so a query the framework cannot build shows as the status `failed` of its item and not in `reached`.
 - An input without items is judged to level 3 without calling any method.
-- An EF Core reply that declares its own `DbContext` subclass in an entity file gets that class registered as an entity, and the model fails.
-- A method that takes a `DbContext` subclass of the reply, or an NHibernate `IStatelessSession`, is not found: the judge supplies its own context and an `ISession`.
+- A method that takes a `DbContext` subclass is found only where that class is the one context of the reply. A method that takes an NHibernate `IStatelessSession` is not found: the judge supplies an `ISession`.
+- A context of the reply whose `OnConfiguring` names a database of its own, without asking `IsConfigured`, runs against that database and not against the schema of the attempt, as it would in the reply's own project.
 - An `IQueryOver` of NHibernate is not listed. It is read as a single object.
 - The SQL of a Dapper item is recorded only where the driver emits its diagnostic events.
-- The compiled reply runs inside the process of the judge, without isolation. An item past its time limit keeps its thread and its connection until the verdict is written. The process then ends.
+- The compiled reply runs inside the process of the judge, without isolation. An item past its time limit keeps its thread and its connection until the verdict is written. The process then ends. In a batch that is the end of the worker, so the thread runs on beside the judgings after it.
+- A batch shares one process. What a reply changes for the whole process stays for the judgings after it, except the static settings of Dapper, which the judge sets back: an `AppContext` switch, the default culture of the process, a static registry of NHibernate (`TypeFactory`, `Cfg.Environment`). A reply that ends the process ends only the judgings it was running, which are judged again (*Batch*).
 - Items of one attempt run one after another over one loaded fixture. An item that writes rows changes what the later items read. The reference rows are all read before the first item.
 - Rows compare as the frameworks hand them over. A `float` column read as `double` and a `decimal` compare within the tolerance of step 9, not digit by digit.
 - The array form of a reference (`IN @name`) is rewritten by text. A parameter name inside a string literal or a comment of the reference is rewritten too.

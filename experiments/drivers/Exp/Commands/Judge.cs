@@ -1,5 +1,5 @@
-using System.Text.Json;
 using System.Text.RegularExpressions;
+using Experiments.Drivers.Shared;
 
 namespace Experiments.Drivers;
 
@@ -17,23 +17,8 @@ internal static class Judge
         [],
         Run);
 
-    private sealed record Settings(string Name, string[] Targets, string Command, string[] Arguments, string[] Requires, bool Batch, string Hint);
-
     /// <summary>One verdict to write, and the arguments of the judge that writes it.</summary>
-    private sealed record Job(string Attempt, string Input, string AttemptFolder, string Target, string Out, bool Normalize, string Work)
-    {
-        public List<string> Arguments()
-        {
-            var arguments = new List<string> { Input, AttemptFolder, "--target", Target, "--out", Out };
-            if (Normalize)
-            {
-                arguments.Add("--normalize");
-            }
-
-            arguments.AddRange(["--work", Work]);
-            return arguments;
-        }
-    }
+    private sealed record Job(string Attempt, string Out, bool Normalize, List<string> Arguments);
 
     private static int Run(Arguments arguments, Context context)
     {
@@ -53,7 +38,7 @@ internal static class Judge
 
         // One work folder serves the run: the judge writes the files of a reply into a folder of its own under it.
         var work = Text.RelativeTo(layout.Root, Path.Combine(run.Work, "judge"));
-        var tasks = new List<(Settings Judge, Job Job)>();
+        var tasks = new List<(JudgeSettings Judge, Job Job)>();
         foreach (var row in run.ReadLedger().Rows)
         {
             var attempt = row["attempt"];
@@ -63,8 +48,16 @@ internal static class Judge
                 continue;
             }
 
-            var judge = judges.FirstOrDefault(candidate => candidate.Targets.Contains(cell.Target))
-                ?? throw new ExpException($"No judge of the settings names the target {cell.Target}.");
+            JudgeSettings judge;
+            try
+            {
+                judge = JudgeSettings.For(judges, cell.Target);
+            }
+            catch (JudgeSettingsException exception)
+            {
+                throw new ExpException(exception.Message);
+            }
+
             foreach (var normalize in new[] { false, true })
             {
                 if ((normalize ? mode == "no" : mode == "only") || File.Exists(run.Verdict(attempt, normalize)))
@@ -72,14 +65,14 @@ internal static class Judge
                     continue;
                 }
 
-                tasks.Add((judge, new Job(
-                    attempt,
+                var output = Text.RelativeTo(layout.Root, run.Verdict(attempt, normalize));
+                tasks.Add((judge, new Job(attempt, output, normalize, JudgeSettings.VerdictArguments(
                     Text.RelativeTo(layout.Root, Path.Combine(inputsRoot, cell.Input)),
                     Text.RelativeTo(layout.Root, run.Attempt(attempt)),
                     cell.Target,
-                    Text.RelativeTo(layout.Root, run.Verdict(attempt, normalize)),
+                    output,
                     normalize,
-                    work)));
+                    work))));
             }
         }
 
@@ -93,17 +86,18 @@ internal static class Judge
         foreach (var group in tasks.GroupBy(task => task.Judge))
         {
             var judge = group.Key;
-            foreach (var required in judge.Requires.Where(required => !File.Exists(Path.Combine(layout.Root, required))))
+            if (judge.Missing(layout.Root) is { } missing)
             {
-                throw new ExpException($"The judge '{judge.Name}' was not found: {required} is missing under the folder of the experiments. {(judge.Hint.Length > 0 ? judge.Hint : "Build it, or correct judge/judges.json.")}");
+                throw new ExpException(missing);
             }
 
             if (judge.Batch)
             {
                 // One judging per line: the arguments of one call, separated by tabs.
                 var file = Path.Combine(run.Work, $"judge-batch-{judge.Name}.tsv");
-                Text.Write(file, string.Concat(group.Select(task => string.Join('\t', task.Job.Arguments()) + "\n")));
-                var code = context.Start(new ProcessRequest(judge.Command, [.. judge.Arguments, "--batch", Text.RelativeTo(layout.Root, file)], layout.Root));
+                Text.Write(file, string.Concat(group.Select(task => JudgeSettings.BatchLine(task.Job.Arguments))));
+                var process = judge.BatchOf(file, layout.Root);
+                var code = context.Start(new ProcessRequest(process.FileName, process.Arguments, process.WorkingDirectory));
                 if (code != 0)
                 {
                     context.Out.WriteLine($"The judge '{judge.Name}' ended with the exit code {code}.");
@@ -114,7 +108,8 @@ internal static class Judge
             {
                 foreach (var (_, task) in group)
                 {
-                    var code = context.Start(new ProcessRequest(judge.Command, [.. judge.Arguments, .. task.Arguments()], layout.Root));
+                    var process = judge.Single(task.Arguments, layout.Root);
+                    var code = context.Start(new ProcessRequest(process.FileName, process.Arguments, process.WorkingDirectory));
                     if (code != 0)
                     {
                         context.Out.WriteLine($"{task.Attempt}: the judge '{judge.Name}' ended with the exit code {code}.");
@@ -146,31 +141,15 @@ internal static class Judge
     private static Regex Glob(string pattern) =>
         new("^" + Regex.Escape(pattern).Replace(@"\*", ".*").Replace(@"\?", ".") + "$", RegexOptions.CultureInvariant);
 
-    private static List<Settings> ReadSettings(string file)
+    private static List<JudgeSettings> ReadSettings(string file)
     {
-        if (!File.Exists(file))
-        {
-            throw new ExpException($"{file}: the settings of the judges were not found.");
-        }
-
         try
         {
-            using var document = JsonDocument.Parse(Text.Read(file), Text.TolerantJson);
-            return [.. document.RootElement.GetProperty("judges").EnumerateArray().Select(judge => new Settings(
-                judge.GetProperty("name").GetString()!,
-                Strings(judge, "targets"),
-                judge.GetProperty("command").GetString()!,
-                Strings(judge, "arguments"),
-                Strings(judge, "requires"),
-                judge.TryGetProperty("batch", out var batch) && batch.ValueKind == JsonValueKind.True,
-                judge.TryGetProperty("hint", out var hint) && hint.ValueKind == JsonValueKind.String ? hint.GetString()! : string.Empty))];
+            return JudgeSettings.Read(file);
         }
-        catch (Exception exception) when (exception is JsonException or KeyNotFoundException or InvalidOperationException)
+        catch (JudgeSettingsException exception)
         {
-            throw new ExpException($"{file}: {exception.Message}");
+            throw new ExpException(exception.Message);
         }
-
-        static string[] Strings(JsonElement parent, string name) =>
-            parent.TryGetProperty(name, out var list) && list.ValueKind == JsonValueKind.Array ? [.. list.EnumerateArray().Select(entry => entry.GetString()!)] : [];
     }
 }

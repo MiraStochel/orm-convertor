@@ -8,15 +8,18 @@ A package is a folder, or its archive, with everything another person on another
 package-<id>/
   README.md             the rules below, for the operator
   package.json          package id, protocol version, date, number of attempts, SHA-256 of every prompt
-  prompts/<prompt>.md   one prompt per cell and variant, sent byte for byte
+  prompts/<prompt>.md   one prompt per cell and variant, or per attempt of a repair round, sent byte for byte
   attempts.tsv          one row per attempt to make
   replies/              empty. The operator saves each reply as replies/<attempt>.md
   environment.json      a form the operator fills once
-  NOTICES/              licences and notices of third-party excerpts used in the prompts
+  NOTICES/              licences and notices of third-party excerpts used in the prompts; documentation.md
+                        for the excerpts of documentation in the prompts of the variant docs
   driver/               optional: the script that makes the attempts for the channels api, local and subscription
 ```
 
 A package never holds reference rows, fixture data, the list of difficulties of a cell, an artifact of another producer, or a result. Prompt and attempt names are opaque identifiers: they name no category, no population and no expected difficulty.
+
+The one exception is the prompt of a repair round: it holds the first prompt of the same producer's attempt, that attempt's reply and what the judge found in it, never the reference rows (`METHODOLOGY.md` 4.1). It is a new request like any other, and a package carries it. The variant `tools` needs a driver that runs the tools of the request, so a package does not carry its attempts. A prompt of the variant `docs` holds excerpts of the documentation of the target and nothing of the reference; it is self-contained, and a package carries it with the notices of the documentation.
 
 ## The ledger
 

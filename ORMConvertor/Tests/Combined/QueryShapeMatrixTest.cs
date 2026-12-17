@@ -43,8 +43,9 @@ public class QueryShapeMatrixTest
         return data;
     }
 
+    /// <summary>The direction converted dry, but for the keys a source that states none gives a target that requires them (<see cref="QueryShapeInputs.CatalogFor"/>, decision 259).</summary>
     public static ConversionResult Convert(QueryShape shape, ORMEnum source, ORMEnum target)
-        => ConversionHandler.Convert(source, target, QueryShapeInputs.Units(source, shape));
+        => ConversionHandler.Convert(source, target, QueryShapeInputs.Units(source, shape), QueryShapeInputs.CatalogFor(source, target));
 
     public static List<ConversionSource> QueryArtifacts(ConversionResult result)
         => result.Sources.Where(s => s.ContentType.IsQuery()).ToList();
@@ -81,11 +82,11 @@ public class QueryShapeMatrixTest
         var result = Convert(shape, source, target);
         var queries = QueryArtifacts(result);
 
-        if (shape.RefusedWithoutCatalog.TryGetValue(source, out var sourceFeature))
+        if (shape.RefusedWithoutCatalog.TryGetValue(source, out var sourceFeature) && QueryShapeInputs.CatalogFor(source, target) is null)
         {
             // A refusal the tool states as a rule of reading the source in a run without a
-            // catalog, which this dry matrix is: no artifact in any direction, and a record
-            // naming the feature (decision 083). With a catalog holding the domain the same
+            // catalog, which this dry matrix is but for the keys of decision 259: no artifact,
+            // and a record naming the feature (decision 083). With a catalog holding the domain the same
             // source yields the artifact into every target (decision 105), which
             // Catalog/QueryDemandCompletionTest proves over a fake one and the differential
             // matrix over the database.

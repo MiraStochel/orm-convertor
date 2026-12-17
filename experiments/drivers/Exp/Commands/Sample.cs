@@ -52,6 +52,11 @@ internal static class Sample
             throw new ExpException("The option --variants is required.");
         }
 
+        if (variants.Contains(Renderer.Repair))
+        {
+            throw new ExpException($"The variant {Renderer.Repair} is not sampled: `exp repair` adds its cells after the first round is judged.");
+        }
+
         var quota = arguments.Integer("quota", whole.Length == populations.Count ? int.MaxValue : null);
         if (quota < 1)
         {
@@ -71,7 +76,15 @@ internal static class Sample
             throw new ExpException($"{problems[0]} (`exp inputs check` lists every problem.)");
         }
 
-        var (cells, strata) = Draw(inputs, frameworks, targets, variants, whole, quota, seed);
+        // The variant docs has a cell only where the corpus holds documentation of the target.
+        Func<string, bool>? documented = null;
+        if (variants.Contains(Renderer.Docs))
+        {
+            var corpus = layout.Corpus().Manifest;
+            documented = target => corpus.For(target)?.HasDocuments == true;
+        }
+
+        var (cells, strata, undocumented) = Draw(inputs, frameworks, targets, variants, whole, quota, seed, documented);
         if (cells.Count == 0)
         {
             throw new ExpException("No input of the named populations has a target among the named ones.");
@@ -80,6 +93,12 @@ internal static class Sample
         Cell.Table(cells).Write(output);
         strata.Write(StrataFile(output));
         context.Out.WriteLine($"{cells.Count} cells of {strata.Rows.Count} strata, seed {seed}.");
+        // Named are the targets of drawn pairs that got no cell of docs, and no other.
+        if (undocumented.Count > 0)
+        {
+            context.Out.WriteLine($"No cell of the variant {Renderer.Docs} for {string.Join(", ", undocumented)}: prompts/corpus.json holds no documentation of it.");
+        }
+
         return 0;
     }
 
@@ -88,9 +107,10 @@ internal static class Sample
     /// shuffled by a generator seeded with `&lt;seed&gt;|&lt;population&gt;|&lt;stratum&gt;`, and the first
     /// `quota` pairs are taken. A stratum therefore keeps its draw when another stratum changes.
     /// </summary>
-    internal static (List<Cell> Cells, Tsv Strata) Draw(
+    /// <returns>The cells, the strata, and the targets of the drawn pairs that got no cell of docs because the corpus has no documentation of them.</returns>
+    internal static (List<Cell> Cells, Tsv Strata, List<string> Undocumented) Draw(
         IReadOnlyList<Input> inputs, Frameworks frameworks, IReadOnlyList<string> targets, IReadOnlyList<string> variants,
-        IReadOnlyList<string> whole, int quota, long seed)
+        IReadOnlyList<string> whole, int quota, long seed, Func<string, bool>? documented = null)
     {
         var pairs = new List<(Input Input, string Target, string Stratum)>();
         foreach (var input in inputs)
@@ -133,9 +153,12 @@ internal static class Sample
         var cells = drawn
             .OrderBy(pair => pair.Input.Key, StringComparer.Ordinal)
             .ThenBy(pair => pair.Target, StringComparer.Ordinal)
-            .SelectMany(pair => variants.Select(variant =>
+            .SelectMany(pair => variants.Where(variant => variant != Renderer.Docs || documented is null || documented(pair.Target)).Select(variant =>
                 new Cell(Cell.IdOf(pair.Input.Key, pair.Target, variant), pair.Input.Key, pair.Target, variant, pair.Input.Population, pair.Stratum)))
             .ToList();
-        return (cells, strata);
+        var undocumented = documented is null || !variants.Contains(Renderer.Docs)
+            ? []
+            : drawn.Select(pair => pair.Target).Where(target => !documented(target)).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
+        return (cells, strata, undocumented);
     }
 }

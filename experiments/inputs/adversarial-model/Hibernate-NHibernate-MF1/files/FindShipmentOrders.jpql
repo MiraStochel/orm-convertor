@@ -1,0 +1,3 @@
+select s.ShipmentId as ShipmentId, o.CompanyId as CompanyId, o.OrderId as OrderId, o.PlacedBy as PlacedBy
+from ShopShipment s
+    join s.Order o

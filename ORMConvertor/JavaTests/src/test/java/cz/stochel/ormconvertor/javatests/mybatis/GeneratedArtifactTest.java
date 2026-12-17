@@ -206,22 +206,24 @@ class GeneratedArtifactTest {
             Class<?> mapper = project.load(MyBatisBootstrap.namespaceOf(queryMapper(response)));
 
             try (SqlSession session = factory.openSession()) {
-                insertProduct(session.getConnection());
+                try {
+                    insertProduct(session.getConnection());
 
-                Object rows = mapperMethod(mapper).invoke(session.getMapper(mapper));
-                List<?> products = (List<?>) rows;
+                    Object rows = mapperMethod(mapper).invoke(session.getMapper(mapper));
+                    List<?> products = (List<?>) rows;
 
-                assertFalse(products.isEmpty(), "the generated statement returned no row");
+                    assertFalse(products.isEmpty(), "the generated statement returned no row");
 
-                Object written = products.stream()
-                        .filter(row -> PRODUCT_NAME.equals(read(row, "getProductName")))
-                        .findFirst()
-                        .orElseThrow(() -> new AssertionError("the written product did not come back"));
+                    Object written = products.stream()
+                            .filter(row -> PRODUCT_NAME.equals(read(row, "getProductName")))
+                            .findFirst()
+                            .orElseThrow(() -> new AssertionError("the written product did not come back"));
 
-                assertEquals(PRODUCT_ID, ((Number) read(written, "getProductId")).intValue());
-                assertEquals(0, UNIT_PRICE.compareTo((BigDecimal) read(written, "getUnitPrice")));
-
-                session.rollback(true);
+                    assertEquals(PRODUCT_ID, ((Number) read(written, "getProductId")).intValue());
+                    assertEquals(0, UNIT_PRICE.compareTo((BigDecimal) read(written, "getUnitPrice")));
+                } finally {
+                    session.rollback(true);
+                }
             }
         }
     }
@@ -253,23 +255,25 @@ class GeneratedArtifactTest {
             SqlSessionFactory factory = MyBatisBootstrap.build(project.loader(), documents);
 
             try (SqlSession session = factory.openSession()) {
-                int customer = TestRows.insertCustomer(session.getConnection(), "Generated order customer");
-                insertOrder(session.getConnection(), customer);
+                try {
+                    int customer = TestRows.insertCustomer(session.getConnection(), "Generated order customer");
+                    insertOrder(session.getConnection(), customer);
 
-                List<?> orders = session.selectList(ORDER_QUERY,
-                        Map.of("companyId", COMPANY_ID, "orderId", ORDER_ID));
+                    List<?> orders = session.selectList(ORDER_QUERY,
+                            Map.of("companyId", COMPANY_ID, "orderId", ORDER_ID));
 
-                assertEquals(1, orders.size(),
-                        "the statement asked by both key parts did not return exactly one row");
+                    assertEquals(1, orders.size(),
+                            "the statement asked by both key parts did not return exactly one row");
 
-                Object order = orders.get(0);
+                    Object order = orders.get(0);
 
-                assertEquals(COMPANY_ID, ((Number) read(order, "getCompanyId")).intValue());
-                assertEquals(ORDER_ID, ((Number) read(order, "getOrderId")).intValue());
-                assertEquals(customer, ((Number) read(order, "getCustomerId")).intValue());
-                assertEquals(LocalDate.of(2026, 9, 21), read(order, "getOrderDate"));
-
-                session.rollback(true);
+                    assertEquals(COMPANY_ID, ((Number) read(order, "getCompanyId")).intValue());
+                    assertEquals(ORDER_ID, ((Number) read(order, "getOrderId")).intValue());
+                    assertEquals(customer, ((Number) read(order, "getCustomerId")).intValue());
+                    assertEquals(LocalDate.of(2026, 9, 21), read(order, "getOrderDate"));
+                } finally {
+                    session.rollback(true);
+                }
             }
         }
     }
@@ -348,18 +352,22 @@ class GeneratedArtifactTest {
             Class<?> mapper = project.load(MyBatisBootstrap.namespaceOf(queryMapper(response)));
 
             try (SqlSession session = factory.openSession()) {
-                insertProduct(session.getConnection(), PRODUCT_ID, "AAA " + PRODUCT_NAME, "GEN-0005");
-                insertProduct(session.getConnection(), PRODUCT_ID + 1, "BBB " + PRODUCT_NAME, "GEN-0006");
+                try {
+                    insertProduct(session.getConnection(), PRODUCT_ID, "AAA " + PRODUCT_NAME, "GEN-0005");
+                    insertProduct(session.getConnection(), PRODUCT_ID + 1, "BBB " + PRODUCT_NAME, "GEN-0006");
 
-                Object rows = mapperMethod(mapper).invoke(session.getMapper(mapper), 1);
+                    Object rows = mapperMethod(mapper).invoke(session.getMapper(mapper), 1);
 
-                assertEquals(1, ((List<?>) rows).size(),
-                        "the statement asked for one row and did not return exactly one");
-
-                // The rollback has to be forced: DefaultSqlSession rolls back only what went
-                // through its own update, so the rows written on the connection would
-                // otherwise be committed when the session closes (decision 084).
-                session.rollback(true);
+                    assertEquals(1, ((List<?>) rows).size(),
+                            "the statement asked for one row and did not return exactly one");
+                } finally {
+                    // The rollback has to be forced, and it has to run when an assertion
+                    // fails too: DefaultSqlSession rolls back only what went through its own
+                    // update, so the rows written on the connection would otherwise be
+                    // committed when the session closes (decision 084) and stay for the
+                    // next test.
+                    session.rollback(true);
+                }
             }
         }
     }

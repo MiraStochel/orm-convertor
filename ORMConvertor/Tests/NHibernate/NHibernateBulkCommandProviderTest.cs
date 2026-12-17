@@ -97,7 +97,7 @@ public class NHibernateBulkCommandProviderTest
         using (var session = factory.WithOptions().Interceptor(new Taken()).OpenSession())
         {
             var run = assembly.GetType("GeneratedQueries")!.GetMethod("Run")!;
-            var thrown = Assert.Throws<TargetInvocationException>(() => run.Invoke(null, [session]));
+            var thrown = NHibernateAcceptance.WithEntities(assembly, () => Assert.Throws<TargetInvocationException>(() => run.Invoke(null, [session])));
 
             Assert.StartsWith(statement, Assert.IsType<Sent>(Innermost(thrown)).Message, StringComparison.Ordinal);
         }

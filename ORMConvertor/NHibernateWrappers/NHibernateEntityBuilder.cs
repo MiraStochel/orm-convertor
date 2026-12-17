@@ -98,11 +98,11 @@ public class NHibernateEntityBuilder : AbstractEntityBuilder
         // consumer project supplies, because which assembly the class ends up in is a fact
         // of that project and not of the conversion (decision 028).
         var table = entityMap.Table ?? name; // default = class name
-        var classAttrs = new List<XmlAttribute> { new("name", name), new("table", Named(table)) };
+        var classAttrs = new List<XmlAttribute> { new("name", name), new("table", NamedTable(table)) };
 
         if (!string.IsNullOrWhiteSpace(entityMap.Schema))
         {
-            classAttrs.Add(new("schema", entityMap.Schema));
+            classAttrs.Add(new("schema", Named(entityMap.Schema)));
         }
 
         XmlEmitter.Open(artifact.Mapping, 1, "class", classAttrs);
@@ -334,17 +334,26 @@ public class NHibernateEntityBuilder : AbstractEntityBuilder
         => [new XmlAttribute("name", Named(columnName)), .. facets];
 
     /// <summary>
-    /// A table or column name as the mapping names it. A name T-SQL reads as a reserved word
-    /// (<c>User</c>, <c>Order</c>, <c>LineNo</c>) goes out in backticks, which
-    /// NHibernate turns into the delimiters of the dialect (<c>[User]</c> on SQL Server) in every
-    /// statement it generates; bare, the server refused the SQL over the User table of the
-    /// Cofoundry example (host check of 2026-11-05). Which names are reserved is the one list
-    /// the SQL targets use (<see cref="SqlNames"/>); every other name, a name that is no identifier among them (the XML escaping is its own concern), stays as the source
-    /// spelled it, and the reader strips the backticks, so a mapping the tool wrote is one it
-    /// reads.
+    /// A column or schema name as the mapping names it. A name T-SQL reads only delimited - a
+    /// reserved word (<c>User</c>, <c>Order</c>, <c>LineNo</c>) or no regular identifier
+    /// (<c>Unit Price</c>) - goes out in backticks, which NHibernate turns into the delimiters
+    /// of the dialect (<c>[Unit Price]</c> on SQL Server) in every statement it generates; bare,
+    /// it reaches the SQL bare and the server refuses it or reads another column
+    /// (<c>NHibernate/NHibernateDelimitedNameProviderTest</c>). The test is the one the SQL
+    /// targets delimit by (<see cref="SqlNames.NeedsDelimiter"/>); every other name stays as
+    /// the source spelled it (the XML escaping is its own concern), and the reader strips the
+    /// backticks, so a mapping the tool wrote is one it reads.
     /// </summary>
     private static string Named(string name)
-        => Identifiers.IsRegular(name) && SqlNames.IsReserved(name) ? $"`{name}`" : name;
+        => SqlNames.NeedsDelimiter(name) ? $"`{name}`" : name;
+
+    /// <summary>
+    /// A table name as the mapping names it: as <see cref="Named"/>, except that a name with a
+    /// dot may be the schema-qualified name the source wrote into the attribute and stays as
+    /// it is.
+    /// </summary>
+    private static string NamedTable(string name)
+        => name.Contains('.') ? name : Named(name);
 
     /// <summary>A number in an attribute, spelled the same way in every culture (S2).</summary>
     private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
@@ -579,16 +588,19 @@ public class NHibernateEntityBuilder : AbstractEntityBuilder
                     + "from the application to the framework and application code that kept it has to stop (decision 116).",
             });
         }
-        else if (version.Type is DatabaseType.Binary or DatabaseType.VarBinary or DatabaseType.Blob)
+        else if (IsBinaryVersion(version))
         {
             attrs.Add(new("generated", "always"));
         }
 
         var claim = ResolveColumnType(entityMap, version);
 
+        // A version element without a type is Int32 in NHibernate, whatever the property: a
+        // binary version the source states by its byte array alone, with no family, is typed
+        // as the binary one the catalog would have supplied.
         XmlAttribute? typeAttr = version.Type.HasValue
             ? new XmlAttribute("type", claim.TypeName!)
-            : null;
+            : IsBinaryVersion(version) ? new XmlAttribute("type", "binary") : null;
 
         var notNull = NotNullAttribute(version);
 
@@ -710,12 +722,12 @@ public class NHibernateEntityBuilder : AbstractEntityBuilder
 
         if (junction?.Table is not null)
         {
-            attrs.Add(new("table", Named(junction.Table)));
+            attrs.Add(new("table", NamedTable(junction.Table)));
         }
 
         if (junction?.Schema is not null)
         {
-            attrs.Add(new("schema", junction.Schema));
+            attrs.Add(new("schema", Named(junction.Schema)));
         }
 
         if (CollectionIsInverse(entityMap, relation))

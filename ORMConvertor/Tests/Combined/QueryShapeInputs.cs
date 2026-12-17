@@ -1,6 +1,8 @@
 using System.Text.RegularExpressions;
 using AbstractWrappers.Descriptors;
+using DatabaseCatalog;
 using Model;
+using Tests.Catalog;
 using Tests.Database;
 
 namespace Tests.Combined;
@@ -92,6 +94,26 @@ public static class QueryShapeInputs
 
     /// <summary>The table of the order entity, as every source of the domain names it.</summary>
     public const string OrdersTable = "ShopOrders";
+
+    /// <summary>
+    /// The primary keys of the tables of the domain and nothing else. A Dapper or MyBatis class
+    /// states no key, and a target that requires one - NHibernate, Hibernate, EclipseLink -
+    /// generates no entity without it, so a query over the entity goes out in native SQL
+    /// (decision 259). Those directions convert over the keys, which is what a run with a
+    /// catalog holding the domain gives them; declared after <see cref="Schema"/>, which it reads.
+    /// </summary>
+    public static ICatalogReader Keys { get; } = KeyOnlyCatalog.Of(
+        (Schema, "ShopCustomers", ["CustomerId"]),
+        (Schema, "ShopProducts", ["ProductId"]),
+        (Schema, "ShopOrders", ["CompanyId", "OrderId"]),
+        (Schema, "ShopOrderLines", ["CompanyId", "OrderId", "LineNumber"]),
+        (Schema, "ShopOrderLineAllocations", ["CompanyId", "OrderId", "LineNumber", "AllocationId"]),
+        (Schema, "ShopDepartments", ["DepartmentId"]),
+        (Schema, "ShopProductLinks", ["LinkId"]));
+
+    /// <summary>The catalog a direction converts over: <see cref="Keys"/> where the source states no key and the target requires one, none elsewhere.</summary>
+    public static ICatalogReader? CatalogFor(ORMEnum source, ORMEnum target)
+        => source is ORMEnum.Dapper or ORMEnum.MyBatis && target is ORMEnum.NHibernate or ORMEnum.Hibernate or ORMEnum.EclipseLink ? Keys : null;
 
     private const string ResourcePrefix = "Tests.Database.QueryShapes.";
     private const string SchemaPlaceholder = "{{schema}}";

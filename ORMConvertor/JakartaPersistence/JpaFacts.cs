@@ -15,6 +15,9 @@ public sealed class JpaEntityFacts
 {
     public required string ClassName { get; init; }
 
+    /// <summary>The entity name @Entity(name) or the name of an orm.xml &lt;entity&gt; states, or null.</summary>
+    public string? EntityName { get; set; }
+
     public string? Table { get; set => field = JpaDatabaseNames.Bare(value); }
 
     public string? Schema { get; set => field = JpaDatabaseNames.Bare(value); }

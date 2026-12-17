@@ -1,0 +1,68 @@
+{
+  "id": "Dapper-Hibernate-TF1",
+  "population": "adversarial-tool",
+  "source": "Dapper",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "tables without a primary key"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "FindPriceHistory.sql", "lang": "sql" },
+    { "file": "FindPricesOf.sql", "lang": "sql" },
+    { "file": "FindCoupon.sql", "lang": "sql" }
+  ],
+  "targets": [
+    "Hibernate"
+  ],
+  "call": {
+    "Hibernate": "Each `.sql` file is one query of the application, run by `connection.Query<T>(sql, args)` where `T` is the class whose properties the select list names; the target method is named after the file with a lower-case first letter (`FindPriceHistory.sql` becomes `findPriceHistory`). Each query method takes the entity manager (`EntityManager em`) first and then one parameter for each parameter of its SQL, under that name (`FindPricesOf` takes `productId`, a 32-bit integer; `FindCoupon` takes `code`, a string). A query returns one row per row of the source query: an object of a domain class whose properties carry the names of the columns of the select list, or an `Object[]` whose elements stand in the order of the select list. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindPriceHistory",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ValidFrom",
+        "Price"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindPriceHistory.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindPricesOf",
+      "args": {
+        "productId": 1
+      },
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "ValidFrom",
+        "Price"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindPricesOf.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindCoupon",
+      "args": {
+        "code": "VIP"
+      },
+      "ordered": false,
+      "fields": [
+        "Code",
+        "Discount"
+      ],
+      "returns": "entity",
+      "reference": "reference/FindCoupon.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

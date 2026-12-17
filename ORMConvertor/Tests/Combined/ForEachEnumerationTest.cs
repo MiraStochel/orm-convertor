@@ -23,6 +23,13 @@ public class ForEachEnumerationTest
     private static ConversionSource Unit(string content, string name = File)
         => new() { ContentType = ConversionContentType.CSharp, Content = content, Name = name };
 
+    /// <summary>
+    /// The entities a unit without its context queries, in a file of their own: a query hands
+    /// the whole row over only as an entity the output declares (decision 259).
+    /// </summary>
+    private static ConversionSource Model()
+        => Unit("public class Order\n{\n    public int OrderID { get; set; }\n\n    public decimal Amount { get; set; }\n}\n\npublic class Customer\n{\n    public int CustomerID { get; set; }\n\n    public decimal CreditLimit { get; set; }\n}\n\npublic class SalesOrder\n{\n    public int SalesOrderID { get; set; }\n}\n", "Model.cs");
+
     private static List<string> Artifacts(ConversionResult result, ConversionContentType type)
         => [.. result.Sources.Where(s => s.ContentType == type).Select(s => s.Content)];
 
@@ -59,13 +66,13 @@ public class ForEachEnumerationTest
     [InlineData("var all = ctx.Orders; await foreach (var o in all.WithCancellation(default).ConfigureAwait(false)) { total += o.Amount; }")]
     public void AnEnumeratedRootIsAQueryAndTheClassAroundItIsNoEntity(string loop)
     {
-        var result = Convert(Unit(Service(loop)));
+        var result = Convert(Unit(Service(loop)), Model());
 
         var query = Assert.Single(Artifacts(result, ConversionContentType.SqlQuery));
         Assert.Contains("FROM Orders AS o", query, StringComparison.Ordinal);
         Assert.DoesNotContain("WHERE", query, StringComparison.Ordinal);
 
-        Assert.Empty(Artifacts(result, ConversionContentType.CSharpEntity));
+        Assert.DoesNotContain(Artifacts(result, ConversionContentType.CSharpEntity), entity => entity.Contains("class Report", StringComparison.Ordinal));
         Assert.Contains("'Report'", Assert.Single(NotEntities(result)).Reason, StringComparison.Ordinal);
         Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
     }
@@ -129,12 +136,12 @@ public class ForEachEnumerationTest
     }
 
     /// <summary>
-    /// The loop is a place like any other and takes its number from its position in the text; a
+    /// The loop is a place like any other and takes its name from its method and its position in it; a
     /// variable enumerated twice holds one root, which is one place, as a chain a variable holds
     /// is, and a root that is a call is met once, as the chain it is.
     /// </summary>
     [Fact]
-    public void TheLoopIsNumberedByItsPosition()
+    public void TheLoopIsNamedByItsMethodAndPosition()
     {
         var result = Convert(Unit("""
             public class Report(ShopContext ctx)
@@ -156,13 +163,13 @@ public class ForEachEnumerationTest
                     return total;
                 }
             }
-            """));
+            """), Model());
 
         var methods = Artifacts(result, ConversionContentType.CSharpQuery);
         Assert.Equal(3, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query01(", StringComparison.Ordinal) && !m.Contains("WHERE", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query02(", StringComparison.Ordinal) && m.Contains("100", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query03(", StringComparison.Ordinal) && !m.Contains("WHERE", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Total01(", StringComparison.Ordinal) && !m.Contains("WHERE", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Total02(", StringComparison.Ordinal) && m.Contains("100", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains(" Again(", StringComparison.Ordinal) && !m.Contains("WHERE", StringComparison.Ordinal));
     }
 
     private const string Entities = """
@@ -221,11 +228,11 @@ public class ForEachEnumerationTest
                     return total;
                 }
             }
-            """));
+            """), Model());
 
         Assert.Contains("SalesOrders", Assert.Single(Artifacts(result, ConversionContentType.SqlQuery)), StringComparison.Ordinal);
         Assert.DoesNotContain(result.Sources, s => s.Content.Contains("Lines", StringComparison.Ordinal));
-        Assert.DoesNotContain(result.Records, r => r.Query == "Query02");
+        Assert.All(result.Records, r => Assert.True(r.Query is null or "Sum", r.Query));
     }
 
     /// <summary>
@@ -246,12 +253,12 @@ public class ForEachEnumerationTest
             {
                 public int Count() { var n = 0; foreach (var c in repo.Rich) { n++; } return n; }
             }
-            """));
+            """), Model());
 
         Assert.Contains("2000", Assert.Single(Artifacts(result, ConversionContentType.SqlQuery)), StringComparison.Ordinal);
 
         var failure = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Failure);
-        Assert.Equal("Query02", failure.Query);
+        Assert.Equal("Count", failure.Query);
         Assert.Contains("'repo.Rich'", failure.Reason, StringComparison.Ordinal);
     }
 

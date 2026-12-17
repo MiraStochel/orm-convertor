@@ -122,10 +122,9 @@ From `ORMConvertor/`, run `dotnet run --configuration Release --launch-profile h
 
 ## Beyond this version
 
-- **The experiments** — beyond the case study, the matrix and the measurement covered above (T1–T3): the comparison with a large language model, which has its protocol ([decision 175](docs/decisions/175-the-comparison-with-a-language-model-is-a-protocol-over-the-foreign-path.md)) while the experiments themselves belong to the follow-up thesis (T4–T6); exempt above.
+- **The experiments** — beyond the case study, the matrix and the measurement covered above (T1–T3): the comparison of the tool with language models in correctness, time and cost (T4–T6) has a folder of its own, [`experiments/`](experiments/README.md), with its method, inputs, judges and drivers, in which the tool is one producer among others; exempt above.
 - **The Advisor** — across every framework and compared with simple baselines (F15, T7); by the approved specification a secondary goal ([decision 171](docs/decisions/171-the-advisor-comes-after-the-experiments-if-time-remains.md)); exempt above.
-- **The fourth reference domain** — the SEDE catalog, its database and its run on demand exist ([decision 208](docs/decisions/208-sede-as-the-fourth-reference-domain-over-the-dba-stack-exchange-dump-judged-by-a-judge-of-our-own.md)); a judge of its own, and with it a place in the guarantees, do not.
-- **Useful, not required** — a persistent identifier for a release; the mapping completeness of T3 divided by kind of mapping fact; a limit on the number of units in one request, whose translation time grows faster than linearly with it; a test binding the Examples page to the example catalog; a rule for citing a superseded decision.
+- **Useful, not required** — a persistent identifier for a release; a limit on the number of units in one request, whose translation time grows faster than linearly with it; a test binding the Examples page to the example catalog; a rule for citing a superseded decision.
 
 ## License
 

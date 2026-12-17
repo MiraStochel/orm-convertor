@@ -147,6 +147,28 @@ public class SumOverNoValuesTest(TestSchemaFixture fixture)
         Assert.Equal(sql, Text(Linq(chain)));
     }
 
+    /// <summary>
+    /// A column of an intermediate result is a value that may be NULL as a column of a table is:
+    /// a sum over one may be NULL in every row of a group, so the sum over it is guarded; a sum
+    /// of a grouped definition over a value that holds no NULL holds none, and the sum over it
+    /// stays plain (the SEDE query "users by number of posts": SUM over CASE without ELSE).
+    /// </summary>
+    [Theory]
+    [InlineData("SUM(s.Weight)", "SUM(w.InnerValue)", 2)]
+    [InlineData("SUM(CASE WHEN s.CustomerId = 1 THEN 1.0 END)", "SUM(w.InnerValue)", 2)]
+    [InlineData("SUM(CASE WHEN s.CustomerId = 1 THEN 1.0 END)", "SUM(w.InnerValue) + SUM(w.InnerValue)", 3)]
+    [InlineData("SUM(s.Total)", "SUM(w.InnerValue)", 0)]
+    [InlineData("COUNT(*)", "SUM(w.InnerValue)", 0)]
+    public void ASumOverAColumnOfADefinitionIsGuardedWhereTheColumnMayBeNull(string inner, string outer, int guards)
+    {
+        var sql = $"WITH w AS (SELECT s.CustomerId AS CustomerId, {inner} AS InnerValue FROM Sales AS s GROUP BY s.CustomerId) "
+            + $"SELECT w.CustomerId AS CustomerId, {outer} AS OuterValue FROM w GROUP BY w.CustomerId";
+
+        var linq = Text(Sql(new EFCoreLinqQueryBuilder(), sql));
+
+        Assert.Equal(guards, linq.Split("!= null) > 0 ?").Length - 1);
+    }
+
     /// <summary>COALESCE(SUM(x), 0) is the Sum of EF Core exactly, over a group and over a scalar subquery, and is written as it.</summary>
     [Theory]
     [InlineData(
@@ -261,6 +283,18 @@ public class SumOverNoValuesTest(TestSchemaFixture fixture)
         var expected = Direct(sql);
         Assert.Contains(row, expected);
         Assert.Equal(expected, Translated(DifferentialData.Read("inputs/dapper/Product.cs"), sql, "SumOverNoValues_NoValue" + clause, "g.Count(p => p.Weight != null) > 0"));
+    }
+
+    /// <summary>Product 2 has no weight: the sum over the sum of its definition is NULL, not 0.</summary>
+    [Fact]
+    public void ASumOverAColumnOfADefinitionWithoutAValueIsNull()
+    {
+        const string sql = "WITH w AS (SELECT p.ProductId AS ProductId, SUM(p.Weight) AS Weighed FROM {{schema}}.DifferentialProducts AS p GROUP BY p.ProductId) "
+            + "SELECT w.ProductId AS ProductId, SUM(w.Weighed) AS Weighed FROM w GROUP BY w.ProductId";
+
+        var expected = Direct(sql);
+        Assert.Contains("2|NULL", expected);
+        Assert.Equal(expected, Translated(DifferentialData.Read("inputs/dapper/Product.cs"), sql, "SumOverNoValues_Definition", ".Weighed != null) > 0"));
     }
 
     /// <summary>The rows of the EF Core artifact translated from the Dapper source, after the shape is checked.</summary>

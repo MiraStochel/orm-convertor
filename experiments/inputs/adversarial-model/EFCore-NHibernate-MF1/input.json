@@ -1,0 +1,80 @@
+{
+  "id": "EFCore-NHibernate-MF1",
+  "population": "adversarial-model",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "model trap",
+    "category": "reserved words as names, a column name with a space and a row version"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "ShopContext.cs", "lang": "csharp" },
+    { "file": "FindOrdersOfGroup.query.cs", "lang": "csharp" },
+    { "file": "FindSettingValue.query.cs", "lang": "csharp" },
+    { "file": "FindLineAmounts.query.cs", "lang": "csharp" },
+    { "file": "FindProductVersions.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "NHibernate"
+  ],
+  "call": {
+    "NHibernate": "Each query method is named after its query file (`FindOrdersOfGroup.query.cs` becomes `FindOrdersOfGroup`). It takes the open session (`ISession session`) first and then one parameter for each free variable of its source query, under the name the source gives it (`FindOrdersOfGroup` takes `groupName`, a string; `FindSettingValue` takes `key`, a string; the other queries have none). In the source, `ctx` is an instance of `ShopContext`. Every query returns a projection: an HQL or native SQL query returns its rows as object arrays whose values stand in the order of the members of the source query's projection; a LINQ query returns objects whose members carry the names of those members. The caller compiles the translation, builds the session factory from the mapping documents, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "args": {
+        "groupName": "Staff"
+      },
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "Login"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrdersOfGroup.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindSettingValue",
+      "args": {
+        "key": "lang"
+      },
+      "ordered": false,
+      "fields": [
+        "Key",
+        "Value"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindSettingValue.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindLineAmounts",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "Amount"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindLineAmounts.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindProductVersions",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Version"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductVersions.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ internal static class RateImport
         arguments.PositionalAt(1, "a filled form");
         var items = Tsv.Read(run.ItemsFile);
         var known = items.Rows.ToDictionary(item => (item["attempt"], item["item"]));
+        var normalized = Items.OutcomeFromNormalized(run);
         var ratings = File.Exists(run.RatingsFile) ? Tsv.Read(run.RatingsFile) : new Tsv(Items.RatingColumns);
         ratings.Ensure(Items.RatingColumns);
 
@@ -60,7 +61,7 @@ internal static class RateImport
                     var rating = ratings.Rows.FirstOrDefault(candidate =>
                         candidate["attempt"] == row["attempt"] && candidate["item"] == row["item"] && candidate["rater"] == rater) ?? ratings.Add();
                     (rating["attempt"], rating["item"], rating["status"], rating["rater"], rating["named"], rating["quote"]) =
-                        (row["attempt"], row["item"], item["status"], rater, named, row["quote"]);
+                        (row["attempt"], row["item"], item[normalized ? "statusNormalized" : "status"], rater, named, row["quote"]);
                     taken++;
                 }
             }

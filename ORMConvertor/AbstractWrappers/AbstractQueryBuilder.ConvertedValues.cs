@@ -113,9 +113,10 @@ public abstract partial class AbstractQueryBuilder
         Dictionary<string, EntityMap> enclosing,
         bool top,
         Action<EntityMap, string> column,
-        Action<EntityMap> whole)
+        Action<EntityMap> whole,
+        Func<string, EntityMap?>? resolve = null)
     {
-        var aliases = ScopeAliases(body, enclosing, EntityFor);
+        var aliases = ScopeAliases(body, enclosing, resolve ?? EntityFor);
 
         void Operand(QueryOperand? operand)
         {
@@ -141,7 +142,7 @@ public abstract partial class AbstractQueryBuilder
 
             if (operand.SubQuery is { } nested)
             {
-                ReadColumns(Unwrap(nested.Instructions), aliases, top: false, column, whole);
+                ReadColumns(Unwrap(nested.Instructions), aliases, top: false, column, whole, resolve);
             }
 
             if (operand.Expression is { } expression)
@@ -207,11 +208,11 @@ public abstract partial class AbstractQueryBuilder
                     Condition(join.OnCondition);
                     break;
                 case SubQueryInstruction nested:
-                    ReadColumns(Unwrap(nested.Instructions), aliases, top, column, whole);
+                    ReadColumns(Unwrap(nested.Instructions), aliases, top, column, whole, resolve);
                     break;
                 case SetOperationInstruction operation:
-                    ReadColumns(Unwrap(operation.Left.Instructions), aliases, top, column, whole);
-                    ReadColumns(Unwrap(operation.Right.Instructions), aliases, top, column, whole);
+                    ReadColumns(Unwrap(operation.Left.Instructions), aliases, top, column, whole, resolve);
+                    ReadColumns(Unwrap(operation.Right.Instructions), aliases, top, column, whole, resolve);
                     break;
             }
         }

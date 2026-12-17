@@ -9,7 +9,7 @@ namespace Tests.Combined;
 /// (decision 158; measured in <c>EFCore/EFCoreDbSetDeclarationProviderTest</c>): a root alone that
 /// is its value - the expression body, the get, the assignment in the constructor - hands no
 /// query over, and the table is named after the property in every spelling. The queries of the
-/// unit are the chains over the set, numbered as if the sets were auto-properties. Every set
+/// unit are the chains over the set, named as if the sets were auto-properties. Every set
 /// written as an expression used to come out as a query over the whole table.
 /// </summary>
 public class DbSetDeclarationTest
@@ -55,7 +55,7 @@ public class DbSetDeclarationTest
             """);
 
         var query = Assert.Single(Artifacts(result, ConversionContentType.CSharpQuery));
-        Assert.Contains("public static List<Customer> Query(", query, StringComparison.Ordinal);
+        Assert.Contains("public static List<Customer> Over(", query, StringComparison.Ordinal);
         Assert.Contains("FROM Rich AS c", query, StringComparison.Ordinal);
         Assert.Contains("2000", query, StringComparison.Ordinal);
         Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);

@@ -114,7 +114,7 @@ public class TypeParameterRootTest
         Assert.Empty(Queries(result));
         Assert.Equal(2, Failures(result).Count);
         Assert.All(Failures(result), f => Assert.Contains("'TEntity', a type parameter of 'Repository<TEntity>'", f.Reason, StringComparison.Ordinal));
-        Assert.Equal(["Query01", "Query02"], Failures(result).Select(f => f.Query));
+        Assert.Equal(["ById", "All"], Failures(result).Select(f => f.Query));
         Assert.Contains(result.Records, r => r.Reason.Contains("'Repository'", StringComparison.Ordinal) && r.Reason.Contains("not as an entity", StringComparison.Ordinal));
     }
 
@@ -125,7 +125,7 @@ public class TypeParameterRootTest
         var result = Convert(Generic("public List<Order> Big() => ctx.Set<Order>().Where(o => o.Amount > 100).ToList();\n\n    public List<T> All() => ctx.Set<T>().ToList();"));
 
         Assert.Contains("FROM Orders AS o", Assert.Single(Queries(result)), StringComparison.Ordinal);
-        Assert.Equal("Query02", Assert.Single(Failures(result)).Query);
+        Assert.Equal("All", Assert.Single(Failures(result)).Query);
     }
 
     /// <summary>The reading is the shared one of LINQ, so NHibernate's root over a type parameter is refused the same way.</summary>

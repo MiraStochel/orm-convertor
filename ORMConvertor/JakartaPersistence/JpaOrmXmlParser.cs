@@ -171,7 +171,12 @@ public sealed class JpaOrmXmlParser(AbstractEntityBuilder entityBuilder, JpaRead
             context.MarkMetadataComplete(className);
         }
 
-        var facts = new JpaEntityFacts { ClassName = className, IsEmbeddable = entity.Name.LocalName == "embeddable" };
+        var facts = new JpaEntityFacts
+        {
+            ClassName = className,
+            IsEmbeddable = entity.Name.LocalName == "embeddable",
+            EntityName = entity.Name.LocalName == "entity" ? entity.Attribute("name")?.Value?.Trim() : null,
+        };
         foreach (var generator in rootGenerators)
         {
             facts.Generators[generator.Key] = generator.Value;

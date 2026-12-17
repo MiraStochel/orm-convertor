@@ -64,7 +64,7 @@ docker compose -f judge/compose.yml stop sqlserver
 | `--work` | the files of the reply are written to `<folder>/<attempt>/`, with `--normalize` to `<folder>/<attempt>.normalized/`. That subfolder is deleted and written again on every run. Without `--work` a folder inside the container is used and lost with it. |
 | `--batch <file>` | a tab-separated file. Either a table with the header `input`, `attempt`, `target`, `out`, `normalize`, `work` and one row per verdict (`normalize` is `yes` or empty, `work` may be empty), or one command line per line, its arguments separated by tabs (by spaces where no path holds one). Empty lines and lines that open with `#` are skipped. A line that cannot be judged does not stop the others. |
 
-Relative paths are read from the current folder. `judge.sh` maps them into the container: a folder under `experiments/` is read through the read-only mount `/experiments`, another folder gets a read-only mount of its own, and the folders of `--out` and `--work` are mounted writable. A batch runs in containers of at most `EXPERIMENTS_BATCH_SIZE` judgings (default 40), each with one JVM.
+Relative paths are read from the current folder. `judge.sh` maps them into the container: a folder under `experiments/` is read through the read-only mount `/experiments`, another folder gets a read-only mount of its own whose path ends in the last two parts of the folder's path, so that the attempt, its schema and the input keep their names, and the folders of `--out` and `--work` are mounted writable. A batch runs in containers of at most `EXPERIMENTS_BATCH_SIZE` judgings (default 40), each with one JVM.
 
 | Environment variable | Read by | Meaning | Default |
 |---|---|---|---|
@@ -290,7 +290,7 @@ The standard list of repair 5, asked in this order:
 |---|---|
 | every target | `java.io.Serializable`. `java.math.BigDecimal`, `BigInteger`. `java.time.Duration`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, `OffsetDateTime`, `ZonedDateTime`. `java.util.ArrayList`, `Collection`, `Collections`, `HashMap`, `HashSet`, `LinkedHashMap`, `List`, `Map`, `Objects`, `Optional`, `Set`, `UUID`. `java.util.stream.Collectors`. |
 | `Hibernate` | every public type of the package `jakarta.persistence`, then of `org.hibernate.annotations`, at the pinned versions |
-| `EclipseLink` | every public type of the package `jakarta.persistence`, then of `org.eclipse.persistence.annotations`, at the pinned versions |
+| `EclipseLink` | every public type of the package `jakarta.persistence`, then of `org.eclipse.persistence.annotations`, then of `org.eclipse.persistence.config` (`QueryHints`, `HintValues`, …), at the pinned versions |
 | `MyBatis` | every public type of the package `org.apache.ibatis.annotations`, at the pinned version |
 
 Repairs 1 to 4 work on the outline of a file: its package statement, its imports and its top-level type declarations, found with comments and literals blanked. No repair reads or changes a mapping annotation, a mapper statement, a type, a name the reply chose for a class or a member, or a query text. An import is added only for a name the compiler could not resolve, so a file that compiles is never changed by repair 5.
@@ -312,12 +312,15 @@ The items of the input: `FindFiltering` (no argument, returns entities), `FindLi
 | `hibernate-right` | `Hibernate` | 3, every item agrees | the same, no repair |
 | `eclipselink-right`: prose around, fences of four backticks and of tildes, a fence without a tag, emphasis, a heading mark, a quote mark and backticks around `FILE:` lines, a role in lower case, a block that is no file | `EclipseLink` | 3, every item agrees | |
 | `mybatis-right` | `MyBatis` | 3, every item agrees | the same, no repair |
+| `jpa-mapping-kinds`: an `@EmbeddedId` of an `@Embeddable` class, columns of a `@MappedSuperclass`, a `@Converter`, an enumeration and a class without any annotation | `Hibernate`, `EclipseLink` | 3, every item agrees | |
+| `mybatis-two-documents`: a result map and a fragment that only a second mapper document declares, a domain interface that is no mapper | `MyBatis` | 3, every item agrees | |
 | `hibernate-wrong`: a filter lost in one query, the order turned round in another | `Hibernate` | 3, one item has a row too many, one has the rows in another order, one agrees | |
 | `eclipselink-not-compiled`: a query file calls a method the entity manager does not have | `EclipseLink` | 1, that item failed, the others agree | the same, no repair |
 | `eclipselink-not-accepted`: an entity without an identifier | `EclipseLink` | 2, every item failed | |
 | `mybatis-partial`: one query is not in the reply | `MyBatis` | 3, that item missing, the others agree | |
 | `hibernate-envelope`: two public classes in one file, a query file named `.txt`, imports left out of three classes | `Hibernate` | 1, every item failed | 3, every item agrees, five repairs |
 | `eclipselink-bare-method`: a query file that holds its imports and a bare method | `EclipseLink` | not in `expected.tsv`: the parser of Java 25 reads a file without a class as a compact source file, and whether it stops at level 0 or 1 is not fixed here | 3, every item agrees, one repair |
+| `eclipselink-native-hint`: a bare method without imports that hands native SQL to `createNativeQuery` with the hint `QueryHints.PARAMETER_DELIMITER`, as the query of a query file | `EclipseLink` | not in `expected.tsv`, as `eclipselink-bare-method` | 3, every item agrees, three repairs |
 | `mybatis-envelope`: imports left out of the domain class and of the mapper interface, a mapper document whose namespace names no interface | `MyBatis` | 1, every item failed | 3, every item agrees, three repairs |
 | `unreadable`: no `FILE:` line | `Hibernate` | 0, every item failed | |
 

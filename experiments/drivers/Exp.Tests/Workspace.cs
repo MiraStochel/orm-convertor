@@ -16,10 +16,14 @@ internal sealed class Workspace : IDisposable
     /// <summary>What stands in for a started program. The judge tests replace it.</summary>
     public Func<ProcessRequest, int> Start { get; set; } = _ => throw new InvalidOperationException("No program is started by this test.");
 
+    /// <summary>What stands in for a download. No test reaches the network.</summary>
+    public Func<string, byte[]> Download { get; set; } = url => throw new InvalidOperationException($"No download is made by this test ({url}).");
+
     public Workspace()
     {
         Root = Path.Combine(Path.GetTempPath(), "exp-tests-" + Guid.NewGuid().ToString("N"));
         Copy(Path.Combine(AppContext.BaseDirectory, "Fixture"), Root);
+        TestCorpus.Write(Root);
     }
 
     public string PathOf(params string[] parts) => Path.Combine([Root, .. parts]);
@@ -29,7 +33,7 @@ internal sealed class Workspace : IDisposable
     {
         Out = new StringWriter();
         Error = new StringWriter();
-        return Program.Run([.. args, "--root", Root, "--date", Date], new Context(Out, Error) { Start = Start });
+        return Program.Run([.. args, "--root", Root, "--date", Date], new Context(Out, Error) { Start = Start, Download = Download });
     }
 
     /// <summary>The cells of the fixture with one pair per stratum, and a run over them.</summary>

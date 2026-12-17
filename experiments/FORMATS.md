@@ -71,16 +71,68 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 
 - `cell` is an opaque identifier: `c` and the first ten hexadecimal digits of the SHA-256 of `<set>/<input>|<target>|<variant>`.
 - `input` is `<set>/<input>`.
-- `variant` is `schema` or `no-schema`.
+- `variant` is `schema` or `no-schema`, or a further variant of `METHODOLOGY.md` 4: `tools` and `docs`, drawn like the two (`docs` only for a target the corpus has documentation of, 4.1), and `repair`, whose cells `exp repair` adds after the first round (same input and target, variant `repair`).
 
 ## 4. A prompt and a template
 
-`prompts/<template>.md`. Lines before the first section are a note. Sections: `=== prompt ===` and `=== shape <Framework> ===`. Slots, filled by the renderer: `{{SOURCE}}`, `{{SOURCE_VERSION}}`, `{{TARGET}}`, `{{TARGET_VERSION}}`, `{{DIALECT}}`, `{{SHAPE}}`, `{{ROLES}}`, `{{CALL}}`, `{{DATABASE}}`, `{{INPUT}}`. `{{schema}}` in lower case is no slot: it stays in the prompt and in the reply, and the judge replaces it.
+`prompts/<template>.md`. Lines before the first section are a note. Sections: `=== prompt ===` and `=== shape <Framework> ===`. Slots, filled by the renderer: `{{SOURCE}}`, `{{SOURCE_VERSION}}`, `{{TARGET}}`, `{{TARGET_VERSION}}`, `{{DIALECT}}`, `{{SHAPE}}`, `{{ROLES}}`, `{{CALL}}`, `{{DATABASE}}`, `{{INPUT}}`, `{{DOCUMENTATION}}`. `{{schema}}` in lower case is no slot: it stays in the prompt and in the reply, and the judge replaces it.
 
 - `{{INPUT}}`: for every file of the input, `FILE: <file>` and a fenced block with the tag `lang`.
-- `{{DATABASE}}`: `schema.sql` as one `sql` block. Only the variant `schema` has it.
+- `{{DATABASE}}`: `schema.sql` as one `sql` block. A variant is served by the template the run names for it: a template of `schema` has the slot, a template of `no-schema` has none. `tools-1` and `docs-1` have it.
+- `{{DOCUMENTATION}}`: the excerpts of the documentation of the target retrieved for the cell (4.1), at most 20 000 characters. Only a template of `docs` has the slot, and it has `{{DATABASE}}` too.
 - `{{CALL}}`: the text of `call` for the target, or the generated description: the first parameter by target, then for every item its name, its parameters by name and the fields the caller reads.
 - A rendered prompt is UTF-8 with LF. Its SHA-256 is computed over those bytes.
+
+| Template | Variant | Content |
+|---|---|---|
+| `schema-1` | `schema` | the task with the DDL |
+| `no-schema-1` | `no-schema` | the same without the DDL |
+| `tools-1` | `tools` | `schema-1` with a section naming the tools of the request (`check`, `search_documentation`), and its rules and form of the answer speaking of the final answer |
+| `docs-1` | `docs` | `schema-1` with a section "Documentation of the target" holding `{{DOCUMENTATION}}`: excerpts of the documentation of the target at its pinned version, chosen automatically, possibly irrelevant, part of the message and no source consulted |
+| `repair-1` | `repair` | one section `=== prompt ===` with the slots `{{FIRST_PROMPT}}`, `{{FIRST_REPLY}}` and `{{FEEDBACK}}` alone |
+
+A repair template is rendered per attempt, not per cell. `{{FIRST_PROMPT}}` is the prompt of the first attempt and `{{FIRST_REPLY}}` its reply as received, each as one fenced block with the tag `markdown` whose fence is longer than the longest run of backticks in it (trailing white space cut). `{{FEEDBACK}}` is the feedback of the first attempt's verdict after normalization (6.4).
+
+### 4.1 The corpus of the documentation
+
+`prompts/corpus.json` is the manifest. The files are not in git: `exp corpus fetch` downloads them into `corpus/<Framework>/<path>`, and every reader checks their SHA-256 against the manifest. The code is `drivers/Shared/Corpus*.cs`, compiled into `exp` and `attempt`. The licences and attributions are in `prompts/CORPUS-NOTICES.md`.
+
+```json
+{
+  "note": "…",
+  "frameworks": {
+    "EFCore": {
+      "version": "10.0.10", "title": "Entity Framework Core documentation",
+      "repository": "https://github.com/…", "revision": "<tag or commit>", "commit": "<commit>",
+      "licence": "CC-BY-4.0", "attribution": "…",
+      "sources": [
+        { "path": "<path in the repository>", "format": "markdown | asciidoc | code", "url": "<raw address at the revision>", "sha256": "…", "bytes": 0 },
+        { "path": "…", "format": "code", "url": "…", "sha256": "…", "bytes": 0, "licence": "MIT", "attribution": "…" }
+      ]
+    },
+    "NHibernate": { "version": "5.7.0", "licence": "…", "excluded": "<why there is no corpus>", "sources": [] }
+  }
+}
+```
+
+- Every framework of `frameworks.json` is named, at its pinned version. A framework without a document has `excluded` with the reason. `licence` and `attribution` of a source default to those of its framework.
+- A source of the format `code` is not cut into passages: a document of the same framework includes it.
+- The SHA-256 of the manifest is taken over its text as UTF-8 with LF and without a byte order mark, so a checkout with CRLF gives the same value. A run that uses the corpus records it (6).
+
+**Passages.** A document is cut into passages by section: the text under a heading down to the next heading of any level. The heading path (the titles of the enclosing headings, joined by ` > `) belongs to the passage. A section whose text is shorter than 200 characters is joined to the section after it in the same source, where the two fit into one passage, under the headings they share, the title of the second kept as a line `<title>:`. A section longer than 1 500 characters is cut between its blocks (paragraphs and code blocks), and a block longer than that between its lines; every part of a cut code block is fenced again. Markup is reduced to plain text and every code block is kept as a fenced block:
+
+| Format | Reduced |
+|---|---|
+| `markdown` | front matter (between `---` lines, or leading `key: value` lines), HTML comments, `:::` lines, hidden elements and `[!INCLUDE]` dropped; ATX and setext headings; links and images to their text; `<xref:…>` to the name in backticks; `**strong**` and simple HTML tags dropped; `> [!NOTE]` to `Note:`; a DocFX code include `[!code-<lang>[…](<path>?name=<region>)]` replaced by the region of that file of the corpus (a `#region <name>` … `#endregion`, or the whole file without a name), dedented, or dropped where the file is not in the corpus |
+| `asciidoc` | headings `=` to `======`; listing and literal blocks to fenced blocks with the language of `[source,<lang>]`, callouts and `include::` lines dropped; comment and passthrough blocks dropped; the delimiters of other blocks, attribute lists, attribute entries, anchors, directives and `//` comments dropped; block titles kept as a line; cross references, `link:` and URL macros to their text; `` `+x+` `` to `` `x` ``; `*strong*` and `_emphasis_` outside code dropped |
+
+**Tokens.** A token is a maximal run of letters and digits; every other character separates (`@OneToMany` gives `onetomany`, `jakarta.persistence.Id` gives `jakarta`, `persistence`, `id`). A run is taken in lower case, and where it has more than one part also each part: a part ends before an upper-case letter after a lower-case letter or a digit, before the last upper-case letter of a run of them that a lower-case letter follows, and between a letter and a digit (`HasForeignKey` gives `hasforeignkey`, `has`, `foreign`, `key`). Tokens of one character, tokens of digits only and the stop words are left out: common English words and the C# and Java keywords that name no construct (`class`, `public`, `import`, `return`, … as listed in `CorpusIndex.cs`).
+
+**Ranking.** BM25 with k1 = 1.2 and b = 0.75 and the IDF ln(1 + (N − df + 0.5) / (df + 0.5)), over the tokens of a passage's headings and text, the distinct tokens of the query counted once. A query of one part is ranked by its score. A query of several parts is fused: each part ranks on its own, a score is divided by the best score of its part, and a passage takes the highest of its divided scores; ties are broken by the sum of the divided scores. Scores are rounded to six decimals, and remaining ties go by the order of the corpus (the order of the sources in the manifest, then of the passages in a source). A passage without a token of the query is not ranked.
+
+**The query of a cell of `docs`.** Two parts at most: the query files of the input (a file whose name begins with the `query` of one of its items, compared without regard to case) and its other files, each part the text of its files in the order of `files` followed by the display name of the target. The tokens of the names of the tables and columns of `schema.sql` (each `CREATE TABLE` and the first word of each of its column definitions) are left out, unless they are reserved keywords of T-SQL: they name the domain of the application, not a construct.
+
+**Excerpts.** The passages are taken in the order of the ranking, at most one of a section (a source and a heading path), until the next would pass the budget: 20 000 characters for a prompt of `docs`, 6 000 for a result of `search_documentation`. A passage that holds a name of `prompts/forbidden.txt` is skipped; `exp run init` prints how many were. Each excerpt is written `### Excerpt <n>: <path> - <headings>`, an empty line and its text, and excerpts are separated by an empty line. Where no passage matches, the slot says so.
 
 ## 5. A reply
 
@@ -104,18 +156,20 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 
 | File | Content |
 |---|---|
-| `run.json` | manifest: `protocol`, `created`, `commit`, `treeClean`, `templates`, `attemptsPerCell`, `producers` (keys of `producers/`), `inputs`, `sampling` with the `seed`, `sites`, `environment` (readings before and after), `deviations`, and `outcomeBasis` (`received` or `normalized`) |
+| `run.json` | manifest: `protocol`, `created`, `commit`, `treeClean`, `templates`, `attemptsPerCell`, `producers` (keys of `producers/`), `inputs`, `sampling` with the `seed`, `sites`, `environment` (readings before and after), `deviations`, `outcomeBasis`: the verdict the outcome of an item is read from and the items are rated by, `normalized` (the verdict after normalization, `METHODOLOGY.md` 6.4; a manifest without the field is read so) or `received` (a deviation, listed in `deviations`), `repair` (`from`, `template`) once the run has a repair round, and `corpus` (`manifest`, `sha256` of `prompts/corpus.json` as 4.1 computes it, `frameworks` with documentation) where a cell is of `docs` or `tools` |
 | `cells.tsv` | the cells of the run |
 | `prompts/<cell>.md` | the rendered prompt of each cell |
-| `attempts.tsv` | the ledger, one row per request |
+| `prompts/<attempt>.md` | the prompt of a repair attempt, derived from its first attempt |
+| `attempts.tsv` | the ledger, one row per attempt. An attempt of the variant `tools` is several requests. |
 | `attempts/<attempt>/reply.md` | the reply as received |
 | `attempts/<attempt>/records.json` | tool only |
+| `attempts/<attempt>/turns.json` | variant `tools` only: every turn of the model and every tool result (6.4) |
 | `attempts/<attempt>/refused-<k>.md`, `.txt` | a reply that broke the protocol, and why |
 | `verdicts/<attempt>.json` | verdict as received |
 | `verdicts/<attempt>.normalized.json` | verdict after normalization |
 | `items.tsv` | one row per attempt and item, from the verdicts |
 | `timings.tsv` | the tool's conversion times: `cell`, `attempt`, `firstMs`, `warmMedianMs`, `warmRuns`, `catalogReadMs`, `inputBytes`, `coldMs` |
-| `ratings.tsv` | readings of the reports against the rubric: `attempt`, `item`, `status`, `rater`, `named`, `quote` |
+| `ratings.tsv` | readings of the reports against the rubric: `attempt`, `item`, `status` (of the item under `outcomeBasis`), `rater`, `named`, `quote` |
 | `summary.md` | generated |
 
 Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs.
@@ -136,7 +190,10 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 | `tokensIn`, `tokensOut`, `tokensReasoning`, `tokensCacheRead`, `tokensCacheWrite` | empty where the channel shows none. `tokensIn` includes the tokens read from and written to a cache. |
 | `costUsd`, `costBasis` | `billed`, `list price`, `machine` or empty |
 | `status` | `ok`, `truncated`, `refused` (the driver or the import did not accept the attempt), `failed` (the request failed). Empty: not made yet. A start without a status is an interrupted request. |
-| `note` | deviations, `unverified context`. A repeated attempt keeps the sums of its earlier requests at the head: `earlier requests: … tokensIn, tokensOut, costUsd`. |
+| `note` | deviations, `unverified context`. A repeated attempt keeps the sums of its earlier requests at the head: `earlier requests: … tokensIn, tokensOut, costUsd`. A row of `tools` carries `requests <n>, check <k>, search_documentation <m>, tool seconds <x>` (a count for every tool of the driver, by its name). A carried row begins with `carried from <attempt>: <reason>`. |
+
+- An attempt of `tools`: the tokens are the sums over its requests, `seconds` the whole loop with the tools, `secondsToFirstToken` that of the first request.
+- A row of `repair` with something to repair has `prompt` = `<attempt>.md` and the hash of that file, and waits like any other row. A carried row has no `prompt`, no hash, no time, no tokens and no cost. It keeps `model`, `version`, `channel`, `frontend`, `site` and `status` of its first attempt, and its folder holds the first `reply.md` (and `records.json`) byte for byte. It was no request and is never made again.
 
 ### 6.2 A verdict
 
@@ -162,7 +219,47 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 
 ### 6.3 Items
 
-`items.tsv`: `attempt`, `cell`, `producer`, `input`, `target`, `variant`, `population`, `item`, `reached`, `status`, `reachedNormalized`, `statusNormalized`, `outcome`. `outcome` is `correct`, `loud failure`, `flagged error` or `silent error`, `unresolved` where two raters disagree, and empty until the report is rated.
+`items.tsv`: `attempt`, `cell`, `producer`, `input`, `target`, `variant`, `population`, `item`, `reached`, `status`, `reachedNormalized`, `statusNormalized`, `outcome`. `outcome` is `correct`, `loud failure`, `flagged error` or `silent error`, `unresolved` where two raters disagree, and empty until the report is rated. It is read from `statusNormalized`, or from `status` where `outcomeBasis` is `received` (6).
+
+### 6.4 The feedback and the turns
+
+The feedback is the text a repair prompt and the tool `check` show of a verdict after normalization (`METHODOLOGY.md` 4.1). One builder makes it for both, `drivers/Shared/Feedback.cs`:
+
+```
+The check gave the verdict `<verdict>` and reached level <n> of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).
+
+Errors of the compiler and the framework:
+- <error>
+
+Queries:
+- `<item>`: agrees. It returned the same rows as the source query.
+- `<item>`: differs. It returned other rows than the source query returns over the same data.
+- `<item>`: failed. <error of the item>
+- `<item>`: missing. No query method of that name was found.
+```
+
+- From the verdict: `verdict`, `reached`, `errors` and of every item `name`, `status` and, for `failed`, `error`. Never `expected`, `actual`, `missingRows`, `extraRows`, `sql`, `notes`, `repairs`, `files`. An item of the input the verdict does not name is `missing`.
+- The schema of the attempt (`x_<attempt>` and `x_<attempt>_n`, as both judges name it) becomes `{{schema}}`, in any letter case. A path with a folder whose last part is a file name with an extension becomes that file name (the work folder of the judge is cut away). CRLF becomes LF, and a line break inside an entry is indented.
+- At most 50 errors are listed, the rest counted. An error is cut after 4000 characters.
+- An input without items: `Queries: none is run for this task; …`.
+- Something to repair: `reached` below 3, or an item that does not agree.
+
+`attempts/<attempt>/turns.json` of an attempt of `tools`, UTF-8 with LF:
+
+```json
+{
+  "maxToolCalls": 10,
+  "tools": [ { "name": "check", "description": "…", "parameters": { } }, { "name": "search_documentation", "description": "…", "parameters": { } } ],
+  "turns": [
+    { "request": 1, "seconds": 0.0, "stopReason": "…", "usage": { }, "text": "…",
+      "toolCalls": [ { "id": "…", "name": "check", "arguments": "<the arguments as streamed>" } ],
+      "results": [ { "id": "…", "name": "check", "seconds": 0.0, "content": "…" } ] }
+  ]
+}
+```
+
+- One entry per request: the text the model wrote, its calls with their arguments as received, the stop reason and the usage of the protocol, and the result of every call. The last turn has no `results`. Headers, keys and reasoning are not in it: reasoning goes to `work/transcripts/` as for every attempt.
+- An attempt that failed has its turns in `work/transcripts/<attempt>.turns.json` instead.
 
 ## 7. A producer
 
@@ -182,7 +279,7 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 }
 ```
 
-A key is never in the file. A field that does not apply is left out. The fields of `extra` per protocol are in `producers/README.md`.
+A key is never in the file. A field that does not apply is left out. The fields of `extra` per protocol are in `producers/README.md`. Among them, for `openai` and `anthropic`, `extra.maxToolCalls`: the bound of tool calls of one attempt of the variant `tools`, default 10, never sent to the model.
 
 ## 8. The judge
 
@@ -193,7 +290,7 @@ judge <input folder> <attempt folder> --target <Framework> --out <verdict file> 
 ```
 
 - Reads `reply.md` of the attempt folder and the input. Writes the verdict. Extracted files go to the work folder.
-- The Java judge also takes `judge --batch <file>`: many judgings in one JVM. The file is a table with the header `input attempt target out normalize work`, or one tab-separated command line per line. A line that fails does not stop the batch.
+- Both judges also take `judge --batch <file>`: many judgings with one start of the runtime (the .NET judge in one worker process, the Java judge in one JVM per container). The file is a table with the header `input attempt target out normalize work`, or one tab-separated command line per line. A line that fails does not stop the batch. The output lines of one judging stand together. Exit code 2 when a line is no command line, otherwise 1 when a verdict is missing.
 - Both judges print one line `verdict` and one line `item` per item to standard output, tab-separated.
 - Database: SQL Server. The connection comes from the environment: `EXPERIMENTS_SQLSERVER` (an ADO.NET connection string without a database) for the .NET judge, `EXPERIMENTS_JDBC` (a JDBC URL without a database) with `EXPERIMENTS_JDBC_USER` and `EXPERIMENTS_JDBC_PASSWORD` for the Java judge. The judge creates the database `Experiments` when it is missing, and for every attempt drops and recreates one schema from the fixture of the input. It touches nothing else on the server.
 - The schema of an attempt is `x_<attempt>` (sanitized, at most 100 characters), with the suffix `_n` for the normalized judging, so judges of different attempts run at once. It is dropped at the end unless `EXPERIMENTS_KEEP_SCHEMA=1`.

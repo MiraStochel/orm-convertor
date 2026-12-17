@@ -1,0 +1,39 @@
+{
+  "id": "EFCore-Dapper-MF1",
+  "population": "adversarial-model",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "model trap",
+    "category": "the table name of a context's set"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "ShopContext.cs", "lang": "csharp" },
+    { "file": "FindCustomersInCity.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Dapper"
+  ],
+  "call": {
+    "Dapper": "Each query method is named after its query file (`FindCustomersInCity.query.cs` becomes `FindCustomersInCity`). It takes the open connection (`IDbConnection connection`) first and then one parameter for each free variable of its source query, under the name the source gives it (`FindCustomersInCity` takes `city`, a string). In the source, `ctx` is an instance of `ShopContext`. Every query returns a projection: `dynamic` rows, or objects of a class, whose columns or members carry the names of the members of the source query's projection. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "args": {
+        "city": "Praha"
+      },
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCustomersInCity.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

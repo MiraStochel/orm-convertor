@@ -42,7 +42,7 @@ internal static class Cli
         Exit code: 0 every attempt was made and counts, 3 attempts failed, were refused or still wait, 2 the call or a file of the run is wrong.
         """;
 
-    public static async Task<int> RunAsync(string[] arguments, TextWriter output, TextWriter error, CancellationToken cancellation = default)
+    public static async Task<int> RunAsync(string[] arguments, TextWriter output, TextWriter error, CancellationToken cancellation = default, Func<Shared.JudgeProcess, CancellationToken, Task<int>>? startJudge = null)
     {
         // Numbers are read and written the same way on every machine.
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
@@ -60,7 +60,7 @@ internal static class Cli
                 throw new DriverException($"Unknown command \"{arguments[0]}\".");
             }
 
-            return await new MakeCommand(Parse(arguments[1..]), output, error).RunAsync(cancellation);
+            return await new MakeCommand(Parse(arguments[1..], startJudge), output, error).RunAsync(cancellation);
         }
         catch (DriverException e)
         {
@@ -74,7 +74,7 @@ internal static class Cli
         }
     }
 
-    private static MakeOptions Parse(string[] arguments)
+    private static MakeOptions Parse(string[] arguments, Func<Shared.JudgeProcess, CancellationToken, Task<int>>? startJudge)
     {
         string? run = null, producer = null, site = null, producers = null, inputs = null;
         int? limit = null;
@@ -142,6 +142,7 @@ internal static class Cli
             ProducersDirectory = producers,
             InputsDirectory = inputs,
             MaxConsecutiveFailures = failures,
+            StartJudge = startJudge,
         };
     }
 }

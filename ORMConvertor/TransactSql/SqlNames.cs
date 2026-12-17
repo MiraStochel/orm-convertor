@@ -31,7 +31,16 @@ public static class SqlNames
 
     /// <summary>The name as T-SQL reads it: bare where it is a regular identifier and no reserved word, otherwise delimited.</summary>
     public static string Written(string name)
-        => Identifiers.IsRegular(name) && !IsReserved(name) ? name : Delimited(name);
+        => NeedsDelimiter(name) ? Delimited(name) : name;
+
+    /// <summary>
+    /// Whether T-SQL reads the name only delimited: it is no regular identifier
+    /// (<c>Unit Price</c>, <c>Line-No</c>) or it is a reserved word. A mapping that names a
+    /// database object - NHibernate's backticks, the delimited identifier of Jakarta
+    /// Persistence - delimits by the same test, so that the SQL its framework generates reads
+    /// the name the way the SQL targets write it.
+    /// </summary>
+    public static bool NeedsDelimiter(string name) => !Identifiers.IsRegular(name) || IsReserved(name);
 
     /// <summary>A possibly schema-qualified table name (<c>Sales.Orders</c>), each part written on its own.</summary>
     public static string WrittenQualified(string name)

@@ -155,6 +155,10 @@ internal static class ResultRow
 
         string text => RenderString(text),
 
+        // A uniqueidentifier is the text the server writes it as, in upper case: the JDBC driver
+        // hands it over as that string, so both suites state one value.
+        Guid identifier => RenderString(identifier.ToString("D").ToUpperInvariant()),
+
         _ => throw new NotSupportedException(
             $"A value of type {value.GetType().FullName} has no rendering rule in decision 089, "
             + "so the canonical form cannot state it. Add the rule to both suites and to the "

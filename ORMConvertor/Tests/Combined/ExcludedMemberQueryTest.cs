@@ -393,6 +393,8 @@ public class ExcludedMemberQueryTest
         public class Order : BaseEntity
         {
             public decimal Total { get; set; }
+
+            public string Label => "#" + Id + " (" + Total + ")";
         }
 
         public class Party
@@ -417,7 +419,7 @@ public class ExcludedMemberQueryTest
         }
         """;
 
-    private static ConversionResult FromEFCore(string query, bool withContext = true)
+    private static ConversionResult FromEFCore(string query, bool withContext = true, ORMEnum target = ORMEnum.Dapper)
     {
         var units = new List<ConversionSource> { Unit("Model.cs", ConversionContentType.CSharp, EfEntities) };
         if (withContext)
@@ -432,7 +434,28 @@ public class ExcludedMemberQueryTest
             }
             """));
 
-        return ConversionHandler.Convert(ORMEnum.EFCore, ORMEnum.Dapper, units);
+        return ConversionHandler.Convert(ORMEnum.EFCore, target, units);
+    }
+
+    /// <summary>
+    /// A computed property - no setter, a getter that is code - is mapped by no framework; EF
+    /// Core evaluates it in the client after the query. The entity remembers it like a member
+    /// that left the model, and a query that names it is refused rather than written over a
+    /// column of its name.
+    /// </summary>
+    [Theory]
+    [InlineData(ORMEnum.Dapper)]
+    [InlineData(ORMEnum.EFCore)]
+    [InlineData(ORMEnum.NHibernate)]
+    [InlineData(ORMEnum.Hibernate)]
+    [InlineData(ORMEnum.MyBatis)]
+    public void AQueryThatNamesAComputedPropertyIsRefusedByName(ORMEnum target)
+    {
+        var result = FromEFCore("ctx.Orders.Select(o => new { o.Total, o.Label }).ToList()", target: target);
+
+        var refusal = Assert.Single(result.Records, r => NamesAnExcludedMember(r, "Order", "Label"));
+        Assert.Contains("computed property", refusal.Reason, StringComparison.Ordinal);
+        Assert.Empty(Queries(result));
     }
 
     [Theory]

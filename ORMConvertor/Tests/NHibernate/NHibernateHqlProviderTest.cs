@@ -1,3 +1,6 @@
+using NHibernate;
+using NHibernate.Engine;
+using NHibernate.Hql;
 using Tests.Verification;
 
 namespace Tests.NHibernate;
@@ -175,6 +178,14 @@ public class NHibernateHqlProviderTest
             "select Customer.CustomerName from Customer Customer where Customer.CustomerId in (select c.CustomerId from Customer c)",
             "in (select customer1_.CustomerId from Sales.Customers customer1_)"
         },
+        // A range variable spelled like its entity, read inside a subquery over the same entity
+        // (the SEDE query "users by type of first post"): correlated, with the class loadable
+        // by name (TheRootOfASubqueryIsReadAsAnOuterAliasOnlyWhereTheClassDoesNotLoad).
+        {
+            "an outer range variable spelled like the entity of the subquery's root",
+            "select Customer.CustomerName from Customer Customer where Customer.CustomerId = (select min(c.CustomerId) from Customer c where c.CustomerName = Customer.CustomerName)",
+            "(select min(customer1_.CustomerId) from Sales.Customers customer1_ where customer1_.CustomerName=customer0_.CustomerName)"
+        },
         {
             "a joined entity spelled like an outer alias in another case",
             "select customer.CustomerName from Customer customer where customer.CustomerId in (select p.CustomerId from Purchase p cross join Customer c where c.CustomerId = p.CustomerId)",
@@ -214,6 +225,51 @@ public class NHibernateHqlProviderTest
 
         Assert.Contains("Path expected for join!", failure.Message, StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// Why a query of the fourth level is compiled with the generated entities resolvable by
+    /// name (NHibernateAcceptance.WithEntities), as a consumer's classes are: NHibernate 5.7.0
+    /// resolves the class behind an entity name again when it compiles the query, and where the
+    /// class does not load, the root of a subquery whose entity is spelled like an alias of the
+    /// outer query is read as that alias - the subquery ranges over the outer row and is no
+    /// longer correlated. With the class loadable it is the subquery's own range variable.
+    /// </summary>
+    [Theory]
+    [InlineData(
+        "select Customer.CustomerName from Customer Customer where Customer.CustomerId = (select min(c.CustomerId) from Customer c where c.CustomerName = Customer.CustomerName)",
+        "(select min(customer0_.CustomerId) from Sales.Customers customer0_ where customer0_.CustomerName=customer0_.CustomerName)",
+        "(select min(customer1_.CustomerId) from Sales.Customers customer1_ where customer1_.CustomerName=customer0_.CustomerName)")]
+    [InlineData(
+        "select Purchase.CustomerName from Customer Purchase where Purchase.CustomerId = (select min(p.CustomerId) from Purchase p where p.CustomerId = Purchase.CustomerId)",
+        "(select min(customer0_.CustomerId) from Sales.Customers customer0_ where customer0_.CustomerId=customer0_.CustomerId)",
+        "(select min(purchase1_.CustomerId) from Sales.Orders purchase1_ where purchase1_.CustomerId=customer0_.CustomerId)")]
+    public void TheRootOfASubqueryIsReadAsAnOuterAliasOnlyWhereTheClassDoesNotLoad(string hql, string unloaded, string loaded)
+    {
+        var shape = string.Concat(hql.Where(char.IsLetter).Take(40));
+
+        var (withoutClass, _) = NHibernateAcceptance.OpenSessionFactory(
+            GeneratedEntityCompiler.CompileOrFail("NHibernateHqlUnloaded_" + shape, [Entities], GeneratedEntityCompiler.NHibernateConsumerReferences),
+            [Mapping]);
+        using (withoutClass)
+        {
+            Assert.Contains(unloaded, PlanSql(withoutClass, hql), StringComparison.Ordinal);
+        }
+
+        var (withClass, entities) = NHibernateAcceptance.OpenSessionFactory(
+            GeneratedEntityCompiler.CompileOrFail("NHibernateHqlLoaded_" + shape, [Entities], GeneratedEntityCompiler.NHibernateConsumerReferences),
+            [Mapping]);
+        using (withClass)
+        {
+            Assert.Contains(loaded, NHibernateAcceptance.WithEntities(entities, () => PlanSql(withClass, hql)), StringComparison.Ordinal);
+        }
+    }
+
+    private static string PlanSql(ISessionFactory factory, string hql)
+        => string.Join(
+            Environment.NewLine,
+            ((ISessionFactoryImplementor)factory).QueryPlanCache
+                .GetHQLQueryPlan(new StringQueryExpression(hql), false, new Dictionary<string, IFilter>())
+                .Translators.Select(translator => translator.SQLString));
 
     [Theory]
     [MemberData(nameof(Translated))]
@@ -324,7 +380,62 @@ public class NHibernateHqlProviderTest
         { "sum(l.Price)", typeof(decimal) },
         { "case when l.Quantity > 1 then l.Price else 0 end", typeof(decimal) },
         { "cast(l.Quantity * l.Price as decimal)", typeof(decimal) },
+
+        // A decimal literal makes a Double of whatever it stands in, an average over it and a
+        // round over it included, where SQL Server computes a decimal; converted into decimal
+        // the value is handed over as one (decision 256).
+        { "l.Quantity + 0.0", typeof(double) },
+        { "l.Price + 1.5", typeof(double) },
+        { "avg(l.Quantity + 0.0)", typeof(double) },
+        { "cast(avg(l.Quantity + 0.0) as decimal)", typeof(decimal) },
+        { "sum(l.Quantity) * 1.0 / count(l.LineId)", typeof(double) },
+        { "cast(sum(l.Quantity) * 1.0 / count(l.LineId) as decimal)", typeof(decimal) },
+        { "round(l.Quantity * 1.0 / l.LineId * 100.0, 1)", typeof(double) },
+        { "cast(round(l.Quantity * 1.0 / l.LineId * 100.0, 1) as decimal)", typeof(decimal) },
+        { "round(l.Price, 1)", typeof(decimal) },
+        { "abs(l.Price)", typeof(decimal) },
+        { "sum(l.Price * l.Plain)", typeof(decimal) },
     };
+
+    /// <summary>
+    /// HQL converts into decimal under the name of the type alone, which NHibernate 5.7.0 writes
+    /// as DECIMAL(29,10) (<see cref="AvgHandsOverItsType"/>); a precision and a scale after the
+    /// name are a syntax error, so no conversion states the size SQL Server computes (decision 256).
+    /// </summary>
+    [Theory]
+    [InlineData("select cast(l.Price as Decimal(38,6)) from Line l")]
+    [InlineData("select cast(l.Price as decimal(38, 6)) from Line l")]
+    public void TheProviderRefusesAConversionIntoADecimalOfAStatedSize(string hql)
+    {
+        var compiled = GeneratedEntityCompiler.CompileOrFail(
+            "NHibernateHqlArithmetic",
+            [LineEntities],
+            GeneratedEntityCompiler.NHibernateConsumerReferences);
+
+        Assert.ThrowsAny<Exception>(() => NHibernateQueryAcceptance.Sql(compiled, [LineMapping], hql));
+    }
+
+    /// <summary>
+    /// A parameter is bound as the type the provider gives the value it is compared with: as a
+    /// whole number against arithmetic of a decimal of stated precision and a whole number, as a
+    /// Double against arithmetic over a decimal literal, as a decimal against the conversion into
+    /// one - why the HQL writer converts the side compared with a parameter (decision 256).
+    /// </summary>
+    [Theory]
+    [InlineData("select l.LineId from Line l where l.Quantity * l.Price > :p", typeof(int))]
+    [InlineData("select l.LineId from Line l where :p < l.Quantity * l.Price", typeof(int))]
+    [InlineData("select l.LineId from Line l where l.Quantity * 1.0 > :p", typeof(double))]
+    [InlineData("select l.LineId from Line l where cast(l.Quantity * l.Price as decimal) > :p", typeof(decimal))]
+    [InlineData("select l.LineId from Line l where cast(l.Quantity * 1.0 as decimal) > :p", typeof(decimal))]
+    public void AParameterIsBoundAsTheValueItIsComparedWith(string hql, Type bound)
+    {
+        var compiled = GeneratedEntityCompiler.CompileOrFail(
+            "NHibernateHqlArithmetic",
+            [LineEntities],
+            GeneratedEntityCompiler.NHibernateConsumerReferences);
+
+        Assert.Equal(bound, NHibernateQueryAcceptance.ParameterType(compiled, [LineMapping], hql, "p"));
+    }
 
     [Theory]
     [MemberData(nameof(Arithmetic))]

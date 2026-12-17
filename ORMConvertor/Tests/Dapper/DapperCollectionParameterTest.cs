@@ -52,11 +52,11 @@ public class DapperCollectionParameterTest
         => [.. new DapperSqlQueryParser(() => new DapperSqlQueryBuilder { EntityMaps = [Customers()] }).Parse(contentType, source)];
 
     /// <summary>Two queries of one unit: the first binds a list to ids, the second one value.</summary>
-    private static void AssertListThenValue(List<AbstractQueryBuilder> builders)
+    private static void AssertListThenValue(List<AbstractQueryBuilder> builders, string name = "Query")
     {
         Assert.Equal(2, builders.Count);
-        Assert.Contains("Query01(IDbConnection connection, IEnumerable<int> ids)", CSharp(builders[0]));
-        Assert.Contains("Query02(IDbConnection connection, int ids)", CSharp(builders[1]));
+        Assert.Contains($"{name}01(IDbConnection connection, IEnumerable<int> ids)", CSharp(builders[0]));
+        Assert.Contains($"{name}02(IDbConnection connection, int ids)", CSharp(builders[1]));
         Assert.All(builders, builder => Assert.DoesNotContain(builder.Records, r => r.Kind == ConversionRecordKind.Failure));
     }
 
@@ -223,7 +223,7 @@ public class DapperCollectionParameterTest
             }
             """);
 
-        AssertListThenValue(builders);
+        AssertListThenValue(builders, "Load");
     }
 
     /// <summary>

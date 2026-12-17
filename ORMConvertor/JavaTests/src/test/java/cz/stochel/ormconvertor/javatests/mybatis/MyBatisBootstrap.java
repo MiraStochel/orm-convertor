@@ -74,10 +74,17 @@ public final class MyBatisBootstrap {
     /**
      * One mapper document. The resource name is the namespace, which is what MyBatis would
      * have called the file on the classpath and what it reports in the message when two
-     * documents state the same statement.
+     * documents state the same statement. MyBatis parses a resource once, so a second
+     * document of one namespace would be passed over without a word; it is refused here
+     * instead, because a project that holds two such documents is not the one the suite was
+     * handed.
      */
     private static void addMapper(Configuration configuration, String document) {
         String namespace = namespaceOf(document);
+        if (configuration.isResourceLoaded(namespace)) {
+            throw new IllegalStateException("Two mapper documents declare the namespace " + namespace
+                    + "; the suite reads a document by its namespace and would pass the second over.");
+        }
 
         try (InputStream stream = new ByteArrayInputStream(document.getBytes(StandardCharsets.UTF_8))) {
             new XMLMapperBuilder(stream, configuration, namespace, configuration.getSqlFragments()).parse();

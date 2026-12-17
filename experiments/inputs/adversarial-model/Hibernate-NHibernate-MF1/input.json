@@ -1,0 +1,83 @@
+{
+  "id": "Hibernate-NHibernate-MF1",
+  "population": "adversarial-model",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "ShopCustomer.java", "lang": "java" },
+    { "file": "ShopCard.java", "lang": "java" },
+    { "file": "ShopProfile.java", "lang": "java" },
+    { "file": "ShopOrder.java", "lang": "java" },
+    { "file": "ShopOrderNote.java", "lang": "java" },
+    { "file": "ShopShipment.java", "lang": "java" },
+    { "file": "FindCardNumbers.jpql", "lang": "jpql" },
+    { "file": "FindNicknames.jpql", "lang": "jpql" },
+    { "file": "FindOrderNotes.jpql", "lang": "jpql" },
+    { "file": "FindShipmentOrders.jpql", "lang": "jpql" }
+  ],
+  "targets": [
+    "NHibernate"
+  ],
+  "call": {
+    "NHibernate": "The JPQL of each `.jpql` file is one query of the application, run by `em.createQuery(text)` and listed with `getResultList()`; the target method is named after the file. Each query method takes the open session (`ISession session`) first; none of the queries has a parameter. A query returns one row per result row, an `object[]` whose values stand in the order of the select list (a LINQ query returns objects whose members carry the names of its aliases). The caller compiles the translation, builds the session factory from the mapping documents, lists every query and compares its rows, value by value, with the rows the JPQL returns through Hibernate over the same data."
+  },
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "CardNumber"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCardNumbers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindNicknames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "Nickname"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindNicknames.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindOrderNotes",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "OrderId",
+        "Text"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindOrderNotes.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindShipmentOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ShipmentId",
+        "CompanyId",
+        "OrderId",
+        "PlacedBy"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindShipmentOrders.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

@@ -25,6 +25,25 @@ public class JudgeAndRateTests
     private static string Verdict(int reached, params (string Name, string Status)[] items) =>
         $$"""{ "reached": {{reached}}, "verdict": "ran", "items": [ {{string.Join(", ", items.Select(item => $$"""{ "name": "{{item.Name}}", "status": "{{item.Status}}" }"""))}} ] }""";
 
+    /// <summary>A run reads the outcome from the verdict after normalization; the verdict as received is a stated deviation.</summary>
+    [Fact]
+    public void RunInitWritesTheOutcomeBasisAndAReceivedBasisIsADeviation()
+    {
+        using var workspace = new Workspace();
+        var run = new RunFolder(workspace.Run());
+        Assert.Equal("normalized", run.ReadManifest()["outcomeBasis"]?.ToString());
+        Assert.Empty(run.ReadManifest()["deviations"]!.AsArray());
+
+        var cells = workspace.PathOf("cells.tsv");
+        var received = workspace.PathOf("runs", "received");
+        Assert.Equal(0, workspace.Exp("run", "init", received, "--cells", cells, "--producers", "model-a", "--attempts", "1", "--protocol", "test", "--outcome-basis", "received"));
+        var manifest = new RunFolder(received).ReadManifest();
+        Assert.Equal("received", manifest["outcomeBasis"]?.ToString());
+        Assert.Contains("verdict as received", Assert.Single(manifest["deviations"]!.AsArray())!.ToString());
+
+        Assert.Equal(2, workspace.Exp("run", "init", workspace.PathOf("runs", "both"), "--cells", cells, "--producers", "model-a", "--attempts", "1", "--protocol", "test", "--outcome-basis", "both"));
+    }
+
     [Fact]
     public void MissingJudgeIsAnErrorThatNamesThePath()
     {
@@ -127,13 +146,33 @@ public class JudgeAndRateTests
         Assert.Equal(0, workspace.Exp("judge", run.Folder, "--attempts", "c8dca64efe7-model-a-*", "--normalize", "only"));
         Assert.Contains("--normalize", Assert.Single(calls).Arguments);
 
-        // The form of the raters: every item that does not agree or whose artifact was rejected,
-        // with the assumptions of the report, or the records of the tool where the attempt has them.
+        // The form of the raters: every item that does not agree or whose artifact did not reach
+        // level 3 under the verdict the run reads the outcome from, after normalization unless the
+        // run states otherwise, with the assumptions of the report, or the records of the tool
+        // where the attempt has them.
+        Assert.Equal("normalized", run.ReadManifest()["outcomeBasis"]?.ToString());
         File.WriteAllText(Path.Combine(run.Attempt(java), "records.json"), "[\n  { \"kind\": \"Loss\", \"unit\": \"FirstProducts\" }\n]\n");
         var form = workspace.PathOf("form.tsv");
         Assert.Equal(0, workspace.Exp("rate", "export", run.Folder, "--out", form));
+        Assert.Contains("3 items to rate by the verdict after normalization", workspace.Out.ToString());
         var rows = Tsv.Read(form);
         Assert.Equal(RateExport.Columns, rows.Header);
+        Assert.Equal(
+            new[]
+            {
+                $"{dotnet}|CountProducts|missing|differs",
+                $"{other}|FindCheapProducts|missing|missing", $"{other}|CountProducts|missing|missing",
+            },
+            rows.Rows.Select(row => $"{row["attempt"]}|{row["item"]}|{row["status"]}|{row["statusNormalized"]}"));
+        Assert.Equal("The price is compared without tax. | Names are trimmed.", rows.Rows[0]["said"]);
+        Assert.All(rows.Rows, row => Assert.Equal((string.Empty, string.Empty, string.Empty), (row["rater"], row["named"], row["quote"])));
+
+        // A run that reads the outcome from the verdict as received rates by that verdict.
+        var manifest = run.ReadManifest();
+        manifest["outcomeBasis"] = "received";
+        run.WriteManifest(manifest);
+        Assert.Equal(0, workspace.Exp("rate", "export", run.Folder, "--out", form));
+        rows = Tsv.Read(form);
         Assert.Equal(
             new[]
             {
@@ -142,9 +181,14 @@ public class JudgeAndRateTests
                 $"{java}|FirstProducts|differs|agrees",
             },
             rows.Rows.Select(row => $"{row["attempt"]}|{row["item"]}|{row["status"]}|{row["statusNormalized"]}"));
-        Assert.Equal("The price is compared without tax. | Names are trimmed.", rows.Rows[0]["said"]);
         Assert.Equal("[{\"kind\":\"Loss\",\"unit\":\"FirstProducts\"}]", rows.Rows[4]["said"]);
-        Assert.All(rows.Rows, row => Assert.Equal((string.Empty, string.Empty, string.Empty), (row["rater"], row["named"], row["quote"])));
+
+        // A basis that is neither is refused.
+        manifest["outcomeBasis"] = "both";
+        run.WriteManifest(manifest);
+        Assert.Equal(2, workspace.Exp("rate", "export", run.Folder, "--out", form));
+        manifest["outcomeBasis"] = "normalized";
+        run.WriteManifest(manifest);
 
         // A judge that writes no verdict is reported.
         File.Delete(run.Verdict(other, normalized: false));
@@ -192,14 +236,16 @@ public class JudgeAndRateTests
         var second = Form("second.tsv", string.Empty,
             ("Flagged", "YES", "The price is compared without tax."), ("Silent", "no", ""), ("Disputed", "no", ""));
 
+        // The outcome is read from the verdict after normalization (statusNormalized), the basis
+        // `exp run init` writes.
         Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, first, second, "--rater", "B"));
         Assert.Contains("8 ratings taken.", workspace.Out.ToString());
         var outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
         Assert.Equal("correct", outcome["Correct"]);
-        Assert.Equal("loud failure", outcome["Rejected"]);
+        Assert.Equal("silent error", outcome["Rejected"]);
         Assert.Equal("loud failure", outcome["Absent"]);
         Assert.Equal("flagged error", outcome["Flagged"]);
-        Assert.Equal("silent error", outcome["Silent"]);
+        Assert.Equal("correct", outcome["Silent"]);
         Assert.Equal("unresolved", outcome["Disputed"]);
         Assert.Equal(string.Empty, outcome["Unrated"]);
         Assert.Equal("silent error", outcome["OneRater"]);
@@ -217,14 +263,21 @@ public class JudgeAndRateTests
         Assert.Equal(1, workspace.Exp("rate", "import", run.Folder, Form("fourth.tsv", "A", ("Silent", "yes", ""), ("Nowhere", "no", ""))));
         Assert.Contains("fourth.tsv, row 1: `named` is yes and the quoted sentence is missing.", workspace.Out.ToString());
         Assert.Contains("fourth.tsv, row 2: the run has no item Nowhere", workspace.Out.ToString());
-        Assert.Equal("silent error", Tsv.Read(run.ItemsFile).Rows.Single(row => row["item"] == "Silent")["outcome"]);
+        Assert.Equal("correct", Tsv.Read(run.ItemsFile).Rows.Single(row => row["item"] == "Silent")["outcome"]);
 
-        // The run may read the outcome from the verdict after normalization instead.
+        // A manifest without the field reads the verdict after normalization too.
         var manifest = run.ReadManifest();
-        manifest["outcomeBasis"] = "normalized";
+        manifest.Remove("outcomeBasis");
         run.WriteManifest(manifest);
         Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, Form("fifth.tsv", "A", ("Rejected", "no", ""))));
         outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
         Assert.Equal(("silent error", "correct"), (outcome["Rejected"], outcome["Silent"]));
+
+        // The run may read the outcome from the verdict as received instead, a deviation.
+        manifest["outcomeBasis"] = "received";
+        run.WriteManifest(manifest);
+        Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, Form("sixth.tsv", "A", ("Rejected", "no", ""))));
+        outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
+        Assert.Equal(("loud failure", "silent error"), (outcome["Rejected"], outcome["Silent"]));
     }
 }

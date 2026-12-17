@@ -124,7 +124,7 @@ public class QueryOfItsOwnTest
         Assert.All(Failures(result), f => Assert.Contains("'source', a parameter", f.Reason, StringComparison.Ordinal));
     }
 
-    /// <summary>Beside a query over a root, the refused one keeps its number and refuses only itself.</summary>
+    /// <summary>Beside a query over a root, the refused one keeps its name and refuses only itself.</summary>
     [Fact]
     public void TheRefusedPlaceRefusesOnlyItself()
     {
@@ -138,7 +138,7 @@ public class QueryOfItsOwnTest
             """);
 
         Assert.Contains("1000", Assert.Single(Queries(result)), StringComparison.Ordinal);
-        Assert.Equal("Query02", Assert.Single(Failures(result)).Query);
+        Assert.Equal("Big", Assert.Single(Failures(result)).Query);
     }
 
     /// <summary>The reading is the shared one of LINQ, so a source of NHibernate refuses the same chain.</summary>

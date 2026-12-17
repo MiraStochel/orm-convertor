@@ -1,4 +1,4 @@
-public void Query()
+public void FindLargeLineCounts()
 {
     var q = ctx.ShopOrderLines
         .GroupBy(ol => ol.ProductId)

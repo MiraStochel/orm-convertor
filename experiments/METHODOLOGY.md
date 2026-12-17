@@ -20,7 +20,7 @@ Protocol version: draft. The first frozen version is 1. A run names the version 
 | input | the code of one source framework with its schema, data, items and reference rows. One folder on disk ([`FORMATS.md`](FORMATS.md)) |
 | cell | one translation task: an input, a target framework, a variant |
 | item | one checkable part of a cell: a query, or a mapping fact with a query that shows it |
-| attempt | one request for the translation of one cell and its one reply |
+| attempt | one request for the translation of one cell and its one reply. An attempt of the variant `tools` is several requests with one final reply (4.3) |
 | artifact | the files of one reply |
 | channel | the way an attempt reaches a model (5) |
 | site | the machine and network a step of a run is made on |
@@ -70,11 +70,41 @@ Every producer gets the same information. A prompt states everything the judge k
 |---|---|---|
 | `schema` (main) | connected to the database that holds the tables of the cell | the DDL of the same tables in the prompt |
 | `no-schema` (ablation, Q5) | no database connected | no DDL in the prompt |
+| `repair` (further) | carried: the tool has no second round, its row keeps the first reply | after a first attempt of `schema` that left something to repair, a new single request: the first prompt, the first reply and what the judge found in it |
+| `tools` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` and tools the model calls on its own: a check of an answer by the judge, and a search of the documentation of the target |
+| `docs` (further) | as `schema`: the same request to the instance with the database | the DDL and excerpts of the documentation of the target, retrieved for the input |
 
 - A prompt never carries the reference rows, the list of difficulties, an artifact of another producer, or the name of the tool or of its repository.
-- The attempts of one cell and variant get a byte-identical prompt. Its SHA-256 is in the ledger.
+- The attempts of one cell and variant get a byte-identical prompt. Its SHA-256 is in the ledger. A repair prompt is derived from one first attempt, so it is one per attempt, with its own hash.
 - A template used by a run is never edited. A change is a new template id.
-- Further variants (examples in the prompt, retrieved documentation, a repair round with the verdict, tools) are added as new variant names with their own templates. They do not enter the numbers of `schema` and `no-schema`.
+- Further variants are added as new variant names with their own templates. They do not enter the numbers of `schema` and `no-schema`. Every producer has their cells.
+
+### 4.1 What a check shows
+
+A repair round and the tool `check` show a producer what a user who has the judge would see of an artifact, and nothing of the reference: the word of the verdict, the level reached, the errors of the compiler and the framework, and for every item its status, with the error of a failed item. For an item with other rows they say only that it returned other rows than the source: no rows, no row counts, no SQL of the reference. The schema the judge filled in is written back as `{{schema}}`. The text is built from the verdict after normalization, the verdict producers are compared on (6.4).
+
+### 4.2 `repair`
+
+- A repair attempt is one new request with a self-contained prompt, so every channel serves it, packages included. The answer has the same form as the first: every file again, not a change.
+- It is made once per attempt of the first variant (`schema` unless the run names another variant of one request), with the same number. A run has one repair round.
+- A first attempt whose every item agrees at level 3 after normalization, every attempt of the tool, and a first attempt without a reply are carried: the row keeps the first status and the first reply, with no time and no cost. So `repair` has the cells and the denominators of its first variant, and the two are compared paired.
+- The time and cost of `repair` are those of the second request alone. The first round's stand with the first variant.
+
+### 4.3 `tools`
+
+- The request declares tools of the driver. The model calls them on its own, and the driver runs each call and returns its result, until the model answers without a call. That text is the reply. The tool `check` judges an answer the model passes to it and returns 4.1. The tool `search_documentation` returns the passages of the documentation of the target that rank best for the words the model passes to it (4.4), within a smaller budget than a prompt of `docs`.
+- The calls of one attempt are bounded. Past the bound the attempt ends with what the model last wrote, as `truncated`.
+- An attempt is several requests. Its time is the whole loop, the tools included, its tokens and cost the sums over its requests.
+- Only the channels `api` and `local` serve it: a client and a person in a frontend cannot be given the driver's tools.
+
+### 4.4 `docs` and the corpus of the documentation
+
+- The corpus is the official documentation of each target framework at its pinned version, taken from the project's own repository at the release tag or at a commit, limited to mapping and querying. `prompts/corpus.json` names every file with its address, SHA-256, format and licence. The files are downloaded, not kept in git, and every reader checks their hashes. A run that uses the corpus records the SHA-256 of the manifest.
+- A source is used only where its licence allows excerpts with attribution to be redistributed, because the prompts of a run are kept in git. The attributions are in `prompts/CORPUS-NOTICES.md`. A target without such a source has no corpus: it has no cell of `docs`, and the tool `search_documentation` says that no documentation is available for it.
+- Retrieval uses no model and gives the same passages on every machine: the sources are cut into passages, and the passages are ranked by BM25 over a stated tokenizer (`FORMATS.md` 4.1).
+- The prompt of `docs` is the prompt of `schema` with the best passages for the cell, up to a budget of characters, each with its source and headings. The query is built from the cell alone: the text of the input's source files and the name of the target. The prompt says that the excerpts were chosen automatically and may be irrelevant. A passage that holds a name a prompt must not hold is skipped.
+- The tool takes a cell of `docs` as one of `schema`, and every channel serves the variant: it is one request with a self-contained prompt.
+- The retrieval is part of the variant: what the excerpts hold is measured with it, not tuned per cell. A difference between `docs` and `schema` is a difference made by these excerpts, not by documentation as such.
 
 ## 5. Channels
 
@@ -153,7 +183,7 @@ The reference of an item is the rows its source returns when the source runs in 
 
 ### 6.3 Outcome of an item
 
-The same four outcomes for the tool and for a model.
+The same four outcomes for the tool and for a model, read from the verdict after normalization (6.4).
 
 | Outcome | Tool | Model |
 |---|---|---|
@@ -162,13 +192,13 @@ The same four outcomes for the tool and for a model.
 | flagged error | other rows, and a diagnostic record on that unit names the loss | other rows, and the report names the assumption that causes them |
 | silent error | other rows, no record | other rows, nothing in the report |
 
-Whether a report names the limit is read against a fixed rubric, with the sentence quoted, by two independent raters. It is the only judgment made by reading.
+Whether a report names the limit is read against a fixed rubric, with the sentence quoted, by two independent raters. It is the only judgment made by reading. Rated are the items that do not agree, or whose artifact did not reach level 3, under the verdict the outcome is read from.
 
 ### 6.4 Two verdicts
 
 Every artifact of every producer and variant gets two verdicts: as received, and after normalization. Normalization is a closed list of mechanical repairs of the file envelope: a missing import or using directive, a missing wrapper class around a bare method, the file extension of the role, one file per public Java type, the namespace of a MyBatis mapper document set to the reply's single mapper interface. It never touches a mapping fact, a type or a query text. Each judge documents its list exactly. Both verdicts are reported, with the repairs made.
 
-Producers are compared on the normalized verdict. The verdict as received shows how much of a result depends on the repairs: the tool, for one, returns a query as a bare method that its own consumer wraps, and such a file does not parse as received.
+Producers are compared on the normalized verdict, and the outcome of an item (6.3) is read from it. The verdict as received shows how much of a result depends on the repairs: the tool, for one, returns a query as a bare method that its own consumer wraps, and such a file does not parse as received. A run that reads the outcomes from the verdict as received instead states it as a deviation in its manifest.
 
 ### 6.5 Statistics
 
@@ -212,14 +242,14 @@ What is compared is the time until a user at the site has the translation.
 
 ## 9. Producers and settings
 
-Fixed and written into `producers/` before the first attempt: the exact identifier of the model, the channel, the temperature (0 where the model accepts it, otherwise the default, named), the reasoning effort, the output cap. No system prompt, no tools. The tool is named by its released version.
+Fixed and written into `producers/` before the first attempt: the exact identifier of the model, the channel, the temperature (0 where the model accepts it, otherwise the default, named), the reasoning effort, the output cap, and for the variant `tools` the bound of tool calls. No system prompt, and no tools outside the variant `tools`. The tool is named by its released version.
 
 ## 10. Order of a run and integrity
 
 1. **Freeze.** Protocol version, version of the tool, templates, list of cells with the seed, producer settings, price lists. One commit.
 2. **Rehearsal.** Ten cells through every step. Its results are not reported. It is the last point at which the protocol changes.
 3. **Tool.** Conversion and timing over the cells.
-4. **Models.** Attempts by the drivers, or by packages. Every request has a row in the ledger.
+4. **Models.** Attempts by the drivers, or by packages. Every request is accounted for in the ledger: a row per attempt, an attempt of `tools` with the number of its requests. A repair round follows the judging of the first round, and its attempts are judged in turn.
 5. **Judge.** Every artifact of every producer, from the commit of step 1.
 6. **Summary and record.** Deviations from the protocol are listed in the run's manifest.
 
@@ -234,6 +264,7 @@ Fixed and written into `producers/` before the first attempt: the exact identifi
 - `matrix` is the development set of the tool.
 - The latency of a vendor's API depends on the vendor's load.
 - Prices and models change. A number holds for its date.
+- The corpus of the documentation is retrieved by words, not by meaning: an excerpt can share words with the input and concern something else, most of all where the source and the target are written in different languages. NHibernate has no corpus, because its reference documentation is licensed under terms a prompt cannot meet.
 
 ## 12. Open questions
 

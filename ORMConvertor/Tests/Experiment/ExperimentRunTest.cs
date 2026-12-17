@@ -112,7 +112,7 @@ public class ExperimentRunTest(TestSchemaFixture fixture, ITestOutputHelper outp
         var (conversion, artifact, refusal) = ExperimentRun.Translate(input, target, fixture);
 
         var measure = artifact is null || conversion is null
-            ? new MappingMeasure(input.RowId(target), input.Key.ToString(), input.Source.ToString(), target.ToString(), ExperimentRun.Producer, 0, 0, 0, 0, "refused: " + refusal, "{}")
+            ? new MappingMeasure(input.RowId(target), input.Key.ToString(), input.Source.ToString(), target.ToString(), ExperimentRun.Producer, 0, 0, 0, 0, [], "refused: " + refusal, "{}")
             : MappingCompleteness.Measure(artifact, conversion);
 
         output.WriteLine(measure.Describe());

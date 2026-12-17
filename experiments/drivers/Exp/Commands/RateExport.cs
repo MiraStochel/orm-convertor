@@ -2,8 +2,9 @@ namespace Experiments.Drivers;
 
 /// <summary>
 /// `exp rate export`: the form a rater fills. One row for every item that does not return the
-/// reference rows or whose artifact was rejected, with what the producer said about it: the
-/// assumptions of the report, or the diagnostic records of the tool.
+/// reference rows or whose artifact did not reach level 3, under the verdict the run reads the
+/// outcome from (`outcomeBasis`), with what the producer said about it: the assumptions of the
+/// report, or the diagnostic records of the tool.
 /// </summary>
 internal static class RateExport
 {
@@ -22,12 +23,14 @@ internal static class RateExport
         var run = new RunFolder(arguments.PositionalAt(0, "the run folder"));
         var output = arguments.Option("out") ?? Path.Combine(run.Work, "rating-form.tsv");
         var items = Tsv.Read(run.ItemsFile);
+        var normalized = Items.OutcomeFromNormalized(run);
         var said = new Dictionary<string, string>(StringComparer.Ordinal);
         var form = new Tsv(Columns);
         foreach (var item in items.Rows.Where(item => item["item"].Length > 0))
         {
-            var rejected = Rejected(item["reached"]) || Rejected(item["reachedNormalized"]);
-            var disagrees = Disagrees(item["status"]) || Disagrees(item["statusNormalized"]);
+            // Rated is what the outcome is read from: the verdict of the basis of the run.
+            var rejected = Rejected(item[normalized ? "reachedNormalized" : "reached"]);
+            var disagrees = Disagrees(item[normalized ? "statusNormalized" : "status"]);
             if (!rejected && !disagrees)
             {
                 continue;
@@ -49,7 +52,7 @@ internal static class RateExport
         }
 
         form.Write(output);
-        context.Out.WriteLine($"{form.Rows.Count} items to rate, written to {Text.RelativeTo(run.Folder, output)}.");
+        context.Out.WriteLine($"{form.Rows.Count} items to rate by the verdict {(normalized ? "after normalization" : "as received")}, written to {Text.RelativeTo(run.Folder, output)}.");
         return 0;
 
         static bool Rejected(string reached) => int.TryParse(reached, out var level) && level < 3;

@@ -1,7 +1,7 @@
 # 109 — Dotazová jednotka v kódu nese každý dotaz, který předává frameworku, a dotaz složený přes proměnnou čte celý
 
 Datum: 2026-09-30
-Stav: platí; odmítnutí proměnné dotazu přiřazené pod podmínkou nahrazuje 241 tam, kde pokračování pod `if` jen filtruje
+Stav: platí; odmítnutí proměnné dotazu přiřazené pod podmínkou nahrazuje 241 tam, kde pokračování pod `if` jen filtruje; jméno dotazu předaného v pojmenované metodě nahrazuje 258
 Požadavky: F7, F8, F9, F10, F11, F14, S1, S2
 Podklad: rozhodnutí [026](026-home-of-shared-query-reading.md), [028](028-assembly-name-is-not-ours-to-invent.md), [048](048-a-fact-with-no-place-in-the-model-is-a-loss.md), [066](066-records-attributed-to-the-input-unit.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [081](081-a-unit-may-be-a-mapping-and-a-query-at-once.md), [103](103-a-query-expression-is-read-as-its-rewrite-and-a-single-row-terminal-as-a-slice.md) a [108](108-a-sql-unit-carries-a-query-per-select-numbered-by-position.md); sonda přes `ConversionHandler.Convert` z 2026-09-30 ve všech třech jazycích; README Dapperu, oddíly *Execute a Command* a *Multiple Results*; dokumentace EF Core, *How Queries Work*; sekce *Guarantees* kořenového [`README.md`](../../README.md)
 

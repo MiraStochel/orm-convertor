@@ -14,10 +14,14 @@ internal static class Program
         PackageBuild.Command,
         PackageImport.Command,
         Judge.Command,
+        Repair.Command,
         RateExport.Command,
         RateImport.Command,
         Summary.Command,
         Check.Command,
+        CorpusCommands.Fetch,
+        CorpusCommands.CheckCommand,
+        CorpusCommands.Search,
     ];
 
     /// <summary>Options every command takes: the folder of the experiments and the date written into manifests.</summary>
@@ -55,6 +59,7 @@ internal static class Program
                 Root = arguments.Option("root") ?? context.Root,
                 Date = arguments.Option("date") ?? context.Date,
                 Start = context.Start,
+                Download = context.Download,
             };
             return command.Run(arguments, scoped);
         }

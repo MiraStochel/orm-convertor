@@ -23,7 +23,8 @@ public class BenchmarkTrialDefectTest
             [
                 .. QueryShapeInputs.MappingUnits(ORMEnum.Dapper),
                 new ConversionSource { Name = "Query.sql", ContentType = ConversionContentType.SqlQuery, Content = sql.Replace("{{schema}}", QueryShapeInputs.Schema, StringComparison.Ordinal) },
-            ]);
+            ],
+            QueryShapeInputs.CatalogFor(ORMEnum.Dapper, target));
 
     /// <summary>The text of every query artifact, each run of whitespace one space.</summary>
     private static string Text(ConversionResult result)

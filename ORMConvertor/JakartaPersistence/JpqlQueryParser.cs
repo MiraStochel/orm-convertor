@@ -158,17 +158,15 @@ public abstract class JpqlQueryParser(
         // untouched by them.
         builders.AddRange(ReadDefinedQueries(source));
 
+        // Given before the reading, to every call, so that a refused query does not rename its
+        // neighbours (decisions 108 and 109): the method the call stands in, numbered within
+        // it, and outside every method the position in the unit (decision 258).
+        var names = QueryMethodNaming.InCode([.. calls.Select(call => EnclosingMethod(javaTokens, call))]);
+
         for (var i = 0; i < calls.Count; i++)
         {
             queryBuilder = queryBuilders();
-
-            // Given before the reading, to every call, so that a refused query does not
-            // renumber its neighbours (decisions 108 and 109); a single query keeps the fixed
-            // name.
-            if (calls.Count > 1)
-            {
-                queryBuilder.QueryName = QueryMethodNaming.Positional(i + 1);
-            }
+            queryBuilder.QueryName = names[i];
 
             var method = javaTokens[calls[i]].Text;
 
@@ -522,6 +520,7 @@ public abstract class JpqlQueryParser(
     {
         queryBuilder = queryBuilders();
         queryBuilder.QueryName = facts.Name;
+        queryBuilder.QueryNameStated = !string.IsNullOrWhiteSpace(facts.Name);
 
         if (string.IsNullOrWhiteSpace(facts.Name))
         {
@@ -1241,6 +1240,83 @@ public abstract class JpqlQueryParser(
     {
         var javaTokens = Calls(source, out var calls);
         return [.. calls.Select(i => javaTokens[i].Offset)];
+    }
+
+    /// <summary>
+    /// The name of the innermost method or constructor whose body holds the token at
+    /// <paramref name="index"/>, or null where it stands in none - a field initializer, an
+    /// initializer block (decision 258). A body is a brace that follows the parameter list of
+    /// a declaration, past a throws clause: a name, its parameters in parentheses, and before
+    /// the name no new, no dot and no word of a statement that takes parentheses.
+    /// </summary>
+    private static string? EnclosingMethod(List<JavaToken> javaTokens, int index)
+    {
+        var open = new Stack<string?>();
+
+        for (var i = 0; i < index; i++)
+        {
+            if (javaTokens[i] is not { Kind: JavaTokenKind.Symbol } symbol)
+            {
+                continue;
+            }
+
+            if (symbol.Text == "{")
+            {
+                open.Push(DeclaredBy(javaTokens, i));
+            }
+            else if (symbol.Text == "}" && open.Count > 0)
+            {
+                open.Pop();
+            }
+        }
+
+        return open.FirstOrDefault(name => name is not null);
+
+        static string? DeclaredBy(List<JavaToken> tokens, int brace)
+        {
+            var k = brace - 1;
+
+            // A throws clause stands between the parameters and the body: names, dots and
+            // commas back to the word throws. Without the word nothing is skipped.
+            var clause = k;
+            while (clause >= 0 && (tokens[clause] is { Kind: JavaTokenKind.Symbol, Text: "," or "." }
+                                   || tokens[clause].Kind == JavaTokenKind.Identifier && tokens[clause].Text != "throws"))
+            {
+                clause--;
+            }
+
+            if (clause >= 0 && tokens[clause] is { Kind: JavaTokenKind.Identifier, Text: "throws" })
+            {
+                k = clause - 1;
+            }
+
+            if (k < 0 || tokens[k] is not { Kind: JavaTokenKind.Symbol, Text: ")" })
+            {
+                return null;
+            }
+
+            var depth = 0;
+            for (; k >= 0; k--)
+            {
+                if (tokens[k] is { Kind: JavaTokenKind.Symbol, Text: ")" })
+                {
+                    depth++;
+                }
+                else if (tokens[k] is { Kind: JavaTokenKind.Symbol, Text: "(" } && --depth == 0)
+                {
+                    break;
+                }
+            }
+
+            if (k < 1 || tokens[k - 1] is not { Kind: JavaTokenKind.Identifier } name
+                || name.Text is "if" or "for" or "while" or "switch" or "catch" or "synchronized" or "try" or "return" or "throw" or "assert"
+                || k >= 2 && tokens[k - 2] is { Kind: JavaTokenKind.Identifier, Text: "new" or "record" } or { Kind: JavaTokenKind.Symbol, Text: "." or "->" or "@" })
+            {
+                return null;
+            }
+
+            return name.Text;
+        }
     }
 
     /// <summary>
@@ -4788,8 +4864,13 @@ public abstract class JpqlQueryParser(
 
     /* ---- names through the mapping IR ----------------------------------------------- */
 
+    /// <summary>
+    /// The map of the entity a query names: by its class name, or by the entity name the source
+    /// gave it (@Entity(name), orm.xml), which is the name JPQL knows it by.
+    /// </summary>
     private EntityMap? MapFor(string entity)
-        => maps?.FirstOrDefault(m => string.Equals(m.Entity?.Name, entity, StringComparison.OrdinalIgnoreCase));
+        => maps?.FirstOrDefault(m => string.Equals(m.Entity?.Name, entity, StringComparison.OrdinalIgnoreCase))
+           ?? maps?.FirstOrDefault(m => string.Equals(m.QueryName, entity, StringComparison.OrdinalIgnoreCase));
 
     private static string TableFor(EntityMap? map, string entity)
     {

@@ -117,6 +117,7 @@ internal sealed class PreparedQuery : IDisposable
     private readonly SqlConnection? contextConnection;
     private readonly DbContext? context;
     private readonly ISessionFactory? sessionFactory;
+    private readonly Assembly? entities;
     private readonly ConversionContentType form;
 
     private PreparedQuery(
@@ -126,6 +127,7 @@ internal sealed class PreparedQuery : IDisposable
         SqlConnection? contextConnection = null,
         DbContext? context = null,
         ISessionFactory? sessionFactory = null,
+        Assembly? entities = null,
         ConversionContentType form = ConversionContentType.CSharpQuery)
     {
         this.target = target;
@@ -134,6 +136,7 @@ internal sealed class PreparedQuery : IDisposable
         this.contextConnection = contextConnection;
         this.context = context;
         this.sessionFactory = sessionFactory;
+        this.entities = entities;
         this.form = form;
     }
 
@@ -242,7 +245,7 @@ internal sealed class PreparedQuery : IDisposable
                     NHibernateTypeRegistry.Forget(assembly);
                 }
 
-                return new PreparedQuery(target, connectionString, GeneratedMethod(assembly, target), sessionFactory: factory, form: form);
+                return new PreparedQuery(target, connectionString, GeneratedMethod(assembly, target), sessionFactory: factory, entities: assembly, form: form);
             }
 
             default:
@@ -290,10 +293,15 @@ internal sealed class PreparedQuery : IDisposable
                 using var session = sessionFactory!.WithOptions().Connection(connection).OpenSession();
 
                 // The HQL method returns the IQuery to list; the LINQ form the queryable itself,
-                // which runs as it is enumerated, inside the session (decision 118).
-                var returned = Invoke(id, session, arguments);
-                var rows = returned is IQuery query ? query.List() : returned;
-                return Rows(rows, id, fields, positional: projection && form == ConversionContentType.CSharpQuery);
+                // which runs as it is enumerated, inside the session (decision 118). Either is
+                // compiled with the entities resolvable by name, as a consumer's are
+                // (NHibernateAcceptance.WithEntities).
+                return NHibernateAcceptance.WithEntities(entities!, () =>
+                {
+                    var returned = Invoke(id, session, arguments);
+                    var rows = returned is IQuery query ? query.List() : returned;
+                    return Rows(rows, id, fields, positional: projection && form == ConversionContentType.CSharpQuery);
+                });
             }
         }
     }
@@ -305,7 +313,6 @@ internal sealed class PreparedQuery : IDisposable
     /// </summary>
     public int Count(string id, IReadOnlyList<object?> arguments)
     {
-        object? returned;
         switch (target)
         {
             case ORMEnum.Dapper:
@@ -323,8 +330,11 @@ internal sealed class PreparedQuery : IDisposable
                 using var connection = new SqlConnection(connectionString);
                 connection.Open();
                 using var session = sessionFactory!.WithOptions().Connection(connection).OpenSession();
-                returned = Invoke(id, session, arguments);
-                return CountOf(returned is IQuery query ? query.List() : returned, id);
+                return NHibernateAcceptance.WithEntities(entities!, () =>
+                {
+                    var listed = Invoke(id, session, arguments);
+                    return CountOf(listed is IQuery query ? query.List() : listed, id);
+                });
             }
         }
     }

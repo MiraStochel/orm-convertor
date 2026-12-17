@@ -24,9 +24,23 @@ internal static class Items
     public const string SilentError = "silent error";
     public const string Unresolved = "unresolved";
 
-    /// <summary>The verdict the outcome of an item is read from: `received` unless the manifest of the run says `normalized`.</summary>
-    public static bool OutcomeFromNormalized(RunFolder run) =>
-        run.ReadManifest()["outcomeBasis"]?.ToString() == "normalized";
+    public const string BasisNormalized = "normalized";
+    public const string BasisReceived = "received";
+
+    /// <summary>
+    /// The verdict producers are compared on and the outcome of an item is read from: the one
+    /// after normalization (METHODOLOGY 6.4), unless the manifest of the run states `received`,
+    /// a deviation. A manifest without the field is read as `normalized`.
+    /// </summary>
+    public static bool OutcomeFromNormalized(System.Text.Json.Nodes.JsonObject manifest) =>
+        manifest["outcomeBasis"]?.ToString() switch
+        {
+            null or BasisNormalized => true,
+            BasisReceived => false,
+            var other => throw new ExpException($"run.json: `outcomeBasis` is `{other}`; it is `{BasisNormalized}` or `{BasisReceived}`."),
+        };
+
+    public static bool OutcomeFromNormalized(RunFolder run) => OutcomeFromNormalized(run.ReadManifest());
 
     /// <summary>
     /// The outcome of an item. Reference rows are correct. An item that failed or is missing is a

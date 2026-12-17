@@ -8,6 +8,15 @@ public class EntityMap
 
     public string? Schema { get; set; }
 
+    /// <summary>
+    /// The name the source's query language names the entity by where the source states one
+    /// other than the class name - JPA's <c>@Entity(name)</c> and the <c>name</c> of an
+    /// <c>&lt;entity&gt;</c> of orm.xml -; null where the class name is that name. A query
+    /// parser resolves an entity by it as well as by the class name; the builders name the
+    /// entity by its class, so it is a fact of the source's reading alone.
+    /// </summary>
+    public string? QueryName { get; set; }
+
     public List<PropertyMap> PropertyMaps { get; set; } = [];
     
     public PrimaryKey? PrimaryKey { get; set; }

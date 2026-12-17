@@ -1,12 +1,14 @@
 // The judge of the .NET targets Dapper, EFCore and NHibernate.
 //
 //   judge <input folder> <attempt folder> --target <Framework> --out <verdict file> [--normalize] [--work <folder>]
+//   judge --batch <file>
 //
 // Reads reply.md of the attempt folder and the input, compiles the C# files of the reply, runs
 // every item of the input through the target framework against the schema of the attempt in the
 // database Experiments, compares the rows with the rows of the reference SQL and writes the
-// verdict. Exit code 0 when a verdict was written, 1 when the input, the database or the judge
-// itself failed, 2 when the command line is wrong. See ../README.md.
+// verdict. A batch file holds one judging per line (Batch.cs). Exit code 0 when every verdict
+// was written, 1 when an input, the database or the judge itself failed, 2 when the command line
+// is wrong. See ../README.md.
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.Encodings.Web;
@@ -19,62 +21,83 @@ using Microsoft.Data.SqlClient;
 
 Console.OutputEncoding = new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
 
-const string Usage ="usage: judge <input folder> <attempt folder> --target <Dapper|EFCore|NHibernate> --out <verdict file> [--normalize] [--work <folder>]";
-
-var positional = new List<string>();
-string? target = null, output = null, work = null;
-var normalize = false;
-for (var index = 0; index < args.Length; index++)
+if (args is [Batch.WorkerFlag])
 {
-    string? Value() => index + 1 < args.Length ? args[++index] : null;
-    switch (args[index])
+    return Batch.Work();
+}
+
+if (args.Length > 0 && args[0] == "--batch")
+{
+    if (args.Length != 2)
     {
-        case "--target": target = Value(); break;
-        case "--out": output = Value(); break;
-        case "--work": work = Value(); break;
-        case "--normalize": normalize = true; break;
-        case var option when option.StartsWith("--", StringComparison.Ordinal):
-            Console.Error.WriteLine($"unknown option {option}");
-            Console.Error.WriteLine(Usage);
-            return 2;
-        default: positional.Add(args[index]); break;
+        Console.Error.WriteLine(Job.Usage);
+        return 2;
     }
+
+    return Batch.Supervise(args[1]);
 }
 
-if (positional.Count != 2 || target is null || output is null)
-{
-    Console.Error.WriteLine(Usage);
-    return 2;
-}
-
-if (!Judging.Targets.Contains(target, StringComparer.Ordinal))
-{
-    Console.Error.WriteLine($"the .NET judge has no target {target}; its targets are {string.Join(", ", Judging.Targets)}");
-    return 2;
-}
-
+Job job;
 try
 {
-    var judging = new Judging(Input.Load(positional[0]), Path.TrimEndingDirectorySeparator(Path.GetFullPath(positional[1])), target, normalize, Path.GetFullPath(output), work);
-    judging.Run();
-    judging.Finish();
-    Console.Out.Flush();
-
-    // An item past its time limit may still hold a thread; the process ends here regardless.
-    Environment.Exit(0);
-    return 0;
+    job = Job.Parse(args);
 }
-catch (JudgeException exception)
+catch (ArgumentException exception)
 {
-    Console.Error.WriteLine("no verdict: " + exception.Message);
-    Console.Error.Flush();
-    Environment.Exit(1);
-    return 1;
+    Console.Error.WriteLine(exception.Message);
+    Console.Error.WriteLine(Job.Usage);
+    return 2;
 }
+
+var code = Judging.Judge(job, Console.Out, Console.Error, "no verdict: ");
+Console.Out.Flush();
+Console.Error.Flush();
+
+// An item past its time limit may still hold a thread; the process ends here regardless.
+Environment.Exit(code);
+return code;
 
 /// <summary>The judging of one attempt for one target, as received or normalized.</summary>
 internal sealed class Judging
 {
+    /// <summary>
+    /// Judges one job: writes its verdict file, its lines to <paramref name="output"/> and what
+    /// went wrong to <paramref name="error"/>. 0 when the verdict was written, 1 when none was.
+    /// </summary>
+    public static int Judge(Job job, TextWriter output, TextWriter error, string noVerdict)
+    {
+        try
+        {
+            var judging = new Judging(Input.Load(job.Input), Path.TrimEndingDirectorySeparator(Path.GetFullPath(job.Attempt)), job.Target, job.Normalize, Path.GetFullPath(job.Out), job.Work, error);
+            if (job.Target == "Dapper")
+            {
+                DapperState.Restore();
+            }
+
+            try
+            {
+                judging.Run();
+                judging.Finish(output);
+            }
+            finally
+            {
+                judging.Cleanup();
+            }
+
+            return 0;
+        }
+        catch (JudgeException exception)
+        {
+            error.WriteLine(noVerdict + exception.Message);
+            return 1;
+        }
+        catch (Exception exception)
+        {
+            error.WriteLine(noVerdict + "the judge failed: " + Describe(exception));
+            return 1;
+        }
+    }
+
     public static readonly string[] Targets = ["Dapper", "EFCore", "NHibernate"];
 
     private static readonly int LimitSeconds =
@@ -100,14 +123,19 @@ internal sealed class Judging
     private int reached;
     private string verdict = "unreadable";
     private bool schemaCreated;
+    private readonly TextWriter error;
 
-    public Judging(Input input, string attemptFolder, string target, bool normalize, string output, string? work)
+    /// <summary>The names of the assemblies this process has loaded, so that a batch that judges one attempt twice loads two names.</summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> AssemblyNames = new(StringComparer.Ordinal);
+
+    public Judging(Input input, string attemptFolder, string target, bool normalize, string output, string? work, TextWriter error)
     {
         this.input = input;
         this.attemptFolder = attemptFolder;
         this.target = target;
         this.normalize = normalize;
         this.output = output;
+        this.error = error;
         attempt = Path.GetFileName(attemptFolder);
         schema = Db.SchemaOf(attempt, normalize);
 
@@ -190,7 +218,15 @@ internal sealed class Judging
 
         // ---- level 2: the C# files compile against the pinned target ------------------------
         var sources = artifact.Where(file => file.Kind == FileKind.Source).ToList();
+
+        // The name of the compiled assembly. NHibernate finds the classes of a mapping by it, so a
+        // second judging of the same attempt in one process gets a name of its own.
         var assemblyName = "Attempt_" + schema;
+        var use = AssemblyNames.AddOrUpdate(assemblyName, 1, (_, count) => count + 1);
+        if (use > 1)
+        {
+            assemblyName += "_" + use;
+        }
         var compiled = Compiler.Compile(assemblyName, sources, target);
 
         if (!compiled.Success && normalize)
@@ -276,7 +312,7 @@ internal sealed class Judging
             host = target switch
             {
                 "Dapper" => new DapperHost(Db.ConnectionString),
-                "EFCore" => new EfHost(EntityTypes(assembly, compiled, hostNotes), Db.ConnectionString, LimitSeconds),
+                "EFCore" => EfHostOf(assembly, compiled, hostNotes),
                 _ => new NhHost(assembly, [.. artifact.Where(file => file.Kind == FileKind.Mapping).Select(file => (file.Name, file.Content))], Db.ConnectionString, LimitSeconds, hostNotes),
             };
         }
@@ -322,7 +358,7 @@ internal sealed class Judging
     }
 
     /// <summary>Writes the verdict, prints its summary and removes what the judging left behind.</summary>
-    public void Finish()
+    public void Finish(TextWriter console)
     {
         var document = new JsonObject
         {
@@ -355,16 +391,20 @@ internal sealed class Judging
 
         // One line for the verdict - attempt, target, kind, level reached, verdict, number of
         // repairs - and one per item, tab-separated.
-        Console.WriteLine($"verdict\t{attempt}\t{target}\t{(normalize ? "normalized" : "as received")}\t{reached}\t{verdict}\t{repairs.Count}");
+        console.WriteLine($"verdict\t{attempt}\t{target}\t{(normalize ? "normalized" : "as received")}\t{reached}\t{verdict}\t{repairs.Count}");
         foreach (var item in items.OfType<JsonObject>())
         {
             var counts = item["expected"] is not null || item["actual"] is not null ? $"expected {item["expected"]?.ToString() ?? "-"}, actual {item["actual"]?.ToString() ?? "-"}" : string.Empty;
             var missing = item["missingRows"] is JsonArray m && m.Count > 0 ? $", {m.Count} missing" : string.Empty;
             var extra = item["extraRows"] is JsonArray x && x.Count > 0 ? $", {x.Count} extra" : string.Empty;
             var error = item["error"] is { } e ? (counts.Length > 0 ? " - " : string.Empty) + Shorten(e.ToString()) : string.Empty;
-            Console.WriteLine($"item\t{item["name"]}\t{item["status"]}\t{counts}{missing}{extra}{error}");
+            console.WriteLine($"item\t{item["name"]}\t{item["status"]}\t{counts}{missing}{extra}{error}");
         }
+    }
 
+    /// <summary>Removes what the judging left behind: its schema and a temporary work folder. Runs whether a verdict was written or not.</summary>
+    public void Cleanup()
+    {
         if (schemaCreated && Environment.GetEnvironmentVariable("EXPERIMENTS_KEEP_SCHEMA") != "1")
         {
             try
@@ -373,7 +413,7 @@ internal sealed class Judging
             }
             catch (SqlException exception)
             {
-                Console.Error.WriteLine($"the schema {schema} was not dropped: {exception.Message}");
+                error.WriteLine($"the schema {schema} was not dropped: {exception.Message}");
             }
         }
 
@@ -887,28 +927,95 @@ internal sealed class Judging
     }
 
     /// <summary>
-    /// The entity types of an EF Core model: every public, non-abstract, non-static class declared
-    /// in a file of role CSharpEntity, and a class of a file of another role that is no query file
-    /// and holds no query method.
+    /// The EF Core host of a reply, as an application would make its context. Where the reply
+    /// declares a context class, that class is the context. Otherwise the judge's own context
+    /// registers the entity types of <see cref="EntityTypes"/>.
+    /// </summary>
+    private static EfHost EfHostOf(Assembly assembly, Compiled compiled, List<string> notes)
+    {
+        var contexts = assembly.GetTypes()
+            .Where(type => type.IsClass && !type.IsAbstract && !type.IsGenericTypeDefinition && typeof(Microsoft.EntityFrameworkCore.DbContext).IsAssignableFrom(type))
+            .OrderBy(type => type.FullName, StringComparer.Ordinal)
+            .ToList();
+        if (contexts.Count > 1)
+        {
+            throw new InvalidOperationException($"the reply declares several contexts ({string.Join(", ", contexts.Select(type => type.FullName))}); the caller cannot tell which one the queries run on");
+        }
+
+        if (contexts is [var context])
+        {
+            notes.Add($"{context.FullName} of the reply is the context: every query gets an instance of it, and its model is the one it builds");
+            return new EfHost(context, Db.ConnectionString, LimitSeconds);
+        }
+
+        return new EfHost(EntityTypes(assembly, compiled, notes), Db.ConnectionString, LimitSeconds);
+    }
+
+    /// <summary>
+    /// The entity types of an EF Core model when the reply declares no context: every public,
+    /// non-abstract, non-static, non-generic class declared in a file of role CSharpEntity, nested
+    /// classes included, and such a class of a file of another role that is no query file and holds
+    /// no query method. Left out is a class that says itself that it is no entity type: one marked
+    /// [Owned], [ComplexType] or [NotMapped], and one that derives from a class or implements an
+    /// interface of EF Core (a configuration, a value converter). EF Core's conventions then reach
+    /// an owned or complex type through the navigations of the entity types.
     /// </summary>
     private static List<Type> EntityTypes(Assembly assembly, Compiled compiled, List<string> notes)
     {
         var types = new List<Type>();
-        foreach (var type in assembly.GetTypes().Where(type => type.IsClass && type.IsPublic && !type.IsAbstract && !type.Name.Contains('<')))
+        foreach (var type in assembly.GetTypes().Where(type => type.IsClass && type.IsVisible && !type.IsAbstract && !type.IsGenericTypeDefinition && !type.Name.Contains('<')))
         {
             var roles = compiled.RolesOfType.GetValueOrDefault(type.FullName!) ?? [];
-            if (roles.Contains("CSharpEntity"))
+            var inEntityFile = roles.Contains("CSharpEntity");
+            if (!inEntityFile && (roles.Overlaps(["CSharpQuery", "CSharpLinqQuery"]) || HoldsAQuery(type)))
             {
-                types.Add(type);
+                continue;
             }
-            else if (!roles.Overlaps(["CSharpQuery", "CSharpLinqQuery"]) && !HoldsAQuery(type))
+
+            if (NoEntityType(type) is { } reason)
             {
-                types.Add(type);
+                notes.Add($"{type.FullName} is not registered as an entity type: {reason}");
+                continue;
+            }
+
+            types.Add(type);
+            if (!inEntityFile)
+            {
                 notes.Add($"{type.FullName} is declared in a file of role {(roles.All(role => role.Length == 0) ? "none" : string.Join("/", roles))} and registered as an entity type");
             }
         }
 
         return types;
+    }
+
+    /// <summary>Why a class is no entity type by its own declaration, or null.</summary>
+    private static string? NoEntityType(Type type)
+    {
+        if (type.IsDefined(typeof(Microsoft.EntityFrameworkCore.OwnedAttribute), inherit: true))
+        {
+            return "it is marked [Owned]";
+        }
+
+        if (type.IsDefined(typeof(System.ComponentModel.DataAnnotations.Schema.ComplexTypeAttribute), inherit: true))
+        {
+            return "it is marked [ComplexType]";
+        }
+
+        if (type.IsDefined(typeof(System.ComponentModel.DataAnnotations.Schema.NotMappedAttribute), inherit: true))
+        {
+            return "it is marked [NotMapped]";
+        }
+
+        static bool OfEfCore(Type candidate) => candidate.Assembly.GetName().Name?.StartsWith("Microsoft.EntityFrameworkCore", StringComparison.Ordinal) == true;
+        for (var baseType = type.BaseType; baseType is not null; baseType = baseType.BaseType)
+        {
+            if (OfEfCore(baseType))
+            {
+                return $"it derives from {baseType.Name.Split('`')[0]} of EF Core";
+            }
+        }
+
+        return type.GetInterfaces().FirstOrDefault(OfEfCore) is { } contract ? $"it implements {contract.Name.Split('`')[0]} of EF Core" : null;
     }
 
     private static bool HoldsAQuery(Type type)

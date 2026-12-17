@@ -218,14 +218,39 @@
     <section id="run">
       <h2>The documented run</h2>
       <p>
-        The catalog has been run in both suites, and what the runs found is in the run records
-        of the documentation. They did not make the judge: the two suites took the rows a
-        target is compared with from different sources, so their judge candidates differ in
-        extent. Both suites now take those rows from the catalog's own text, run as it stands.
-        A documented run made that way makes the judge of the catalog from the rows the texts
-        return, records the share of queries that return no rows over this site's data, and
-        gives the table of every framework its numbers; until then this section says so, and
-        the overview below is what the reader can fill from the running instance.
+        On 2026-11-10 the catalog ran in the .NET suite against the container's
+        <code>Sede</code> database in the fixed environment of the measurements (four
+        processors, the server on two of them and the clients on the other two, one-threaded
+        plans, turbo off), over the tree of release 2.4.0: twelve hours for the 1&nbsp;714
+        queries in Dapper, EF&nbsp;Core and NHibernate. The rows a target is compared with are
+        those of the catalog's own text, run as it stands: 1&nbsp;197 of the 1&nbsp;201
+        queries the catalog claims ran, and 286 of them returned no rows over this site's
+        data. The record with every number, and with the cause of every difference between a
+        target and the text, is in the run records of the documentation; this is what it
+        says, and the numbers are that version's.
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Framework</th><th>In its own language</th><th>In native SQL</th><th>Refused</th><th>Not compiled</th><th>Failed over the data</th><th>Rows agree with the text</th><th>Median of a cell's medians</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Dapper</td><td>1&nbsp;060</td><td>&mdash;</td><td>508</td><td>6</td><td>140</td><td>915 of 922</td><td>337.9 ms</td></tr>
+            <tr><td>EF&nbsp;Core</td><td>216</td><td>77</td><td>1&nbsp;367</td><td>11</td><td>43</td><td>275 of 283</td><td>325.4 ms</td></tr>
+            <tr><td>NHibernate</td><td>230</td><td>802</td><td>508</td><td>5</td><td>169</td><td>884 of 900</td><td>335.4 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        The judge of the catalog is made from the rows the texts returned in that run. It
+        holds a query only where a second run of the same text, through JDBC in the Java
+        suite's run of 2026-11-09, returned the same rows, and where a later check of the judge over the data did so too: 1&nbsp;149 queries. The others are
+        named in the judge and left out, because their text does not determine their rows
+        &mdash; a slice without a deciding order, a read of the current time, a sum of
+        approximate numbers. The judge is a regression judge: it says that a version returns
+        what that run returned, not what is true elsewhere.
       </p>
     </section>
 

@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Experiments.Drivers.Shared;
 
 namespace Experiments.Drivers;
 
@@ -57,11 +58,51 @@ internal sealed partial class Template
         sections.TryGetValue("shape " + framework, out var shape) ? shape : throw new ExpException($"The template {Id} has no section '=== shape {framework} ==='.");
 }
 
-/// <summary>Renders the prompt of a cell from a template, the frameworks and an input.</summary>
-internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<string> forbidden)
+/// <summary>
+/// Renders the prompt of a cell from a template, the frameworks and an input. A template with the slot
+/// {{DOCUMENTATION}} also needs the corpus: the excerpts of the documentation of the target retrieved
+/// for the input.
+/// </summary>
+internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<string> forbidden, Func<CorpusLibrary>? corpus = null)
 {
     public const string Schema = "schema";
     public const string NoSchema = "no-schema";
+    public const string Tools = "tools";
+
+    /// <summary>The variant whose prompt holds excerpts of the documentation of the target (METHODOLOGY 4).</summary>
+    public const string Docs = "docs";
+
+    /// <summary>The variants whose cells are drawn by `exp sample`.</summary>
+    public static readonly string[] Sampled = [Schema, NoSchema, Tools, Docs];
+
+    /// <summary>The passages of the documentation left out of the prompts rendered so far because they hold a forbidden name.</summary>
+    public int SkippedPassages { get; private set; }
+
+    /// <summary>
+    /// The query of the variant `docs` for a cell, in at most two parts: the query files of the input
+    /// (a file whose name begins with the `query` of one of its items, compared without regard to
+    /// case) and its other files. A part is the text of its files in the order of `files`, followed by
+    /// the name of the target framework; a group without a file gives no part. The tokens of the names
+    /// of the tables and columns of the input's schema are left out.
+    /// </summary>
+    public static CorpusQuery DocumentationQuery(Input input, Framework target)
+    {
+        var queries = input.Items.Select(item => item.Query).Distinct(StringComparer.Ordinal).ToList();
+        var groups = input.Files
+            .GroupBy(file => queries.Any(query => file.File.StartsWith(query, StringComparison.OrdinalIgnoreCase)))
+            .OrderByDescending(group => group.Key)
+            .Select(group => string.Join("\n", group.Select(file => Text.Read(Path.Combine(input.Folder, "files", file.File)))) + "\n" + target.Name);
+        return new CorpusQuery([.. groups], CorpusQuery.SchemaNames(Text.Read(input.SchemaFile)));
+    }
+
+    /// <summary>
+    /// The variant of a repair round. Its prompt is derived from a first attempt by `exp repair`,
+    /// one per attempt, and never rendered from a cell.
+    /// </summary>
+    public const string Repair = "repair";
+
+    /// <summary>The slots of a repair template, filled by `exp repair`.</summary>
+    public static readonly string[] RepairSlots = ["{{FIRST_PROMPT}}", "{{FIRST_REPLY}}", "{{FEEDBACK}}"];
 
     [GeneratedRegex(@"\{\{[A-Z_]+\}\}")]
     private static partial Regex Slot();
@@ -84,15 +125,34 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
     {
         var source = frameworks.Get(input.Source);
         var target = frameworks.Get(targetId);
+        // A variant is served by the template the run names for it. Two rules guard the main pair:
+        // the prompt of `schema` holds the DDL, the prompt of `no-schema` holds none.
         var hasDatabase = template.Prompt.Contains("{{DATABASE}}", StringComparison.Ordinal);
         if (variant == Schema && !hasDatabase)
         {
             throw new ExpException($"The template {template.Id} has no slot {{{{DATABASE}}}}, which the variant {Schema} needs.");
         }
 
-        if (variant != Schema && hasDatabase)
+        if (variant == NoSchema && hasDatabase)
         {
-            throw new ExpException($"The template {template.Id} has the slot {{{{DATABASE}}}}, which only the variant {Schema} fills.");
+            throw new ExpException($"The template {template.Id} has the slot {{{{DATABASE}}}}, which the variant {NoSchema} must not fill.");
+        }
+
+        if (variant == Repair)
+        {
+            throw new ExpException($"The prompt of the variant {Repair} is derived from a first attempt by `exp repair`, not rendered from a cell.");
+        }
+
+        // The excerpts of the documentation belong to the variant docs alone, which holds the DDL too.
+        var hasDocumentation = template.Prompt.Contains("{{DOCUMENTATION}}", StringComparison.Ordinal);
+        if (variant == Docs && !(hasDocumentation && hasDatabase))
+        {
+            throw new ExpException($"The template {template.Id} lacks the slot {{{{DOCUMENTATION}}}} or {{{{DATABASE}}}}, which the variant {Docs} needs.");
+        }
+
+        if (variant != Docs && hasDocumentation)
+        {
+            throw new ExpException($"The template {template.Id} has the slot {{{{DOCUMENTATION}}}}, which serves the variant {Docs} alone.");
         }
 
         var values = new Dictionary<string, Func<string>>(StringComparer.Ordinal)
@@ -108,6 +168,7 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
             ["{{DATABASE}}"] = () => Block("sql", Text.Read(input.SchemaFile)),
             ["{{INPUT}}"] = () => string.Join("\n\n", input.Files.Select(file =>
                 $"FILE: {file.File}\n{Block(file.Lang, Text.Read(Path.Combine(input.Folder, "files", file.File)))}")),
+            ["{{DOCUMENTATION}}"] = () => Documentation(input, target),
         };
 
         var prompt = Slot().Replace(template.Prompt, match => values.TryGetValue(match.Value, out var value)
@@ -125,8 +186,64 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
         return prompt;
     }
 
+    /// <summary>
+    /// The excerpts of the documentation of the target for the input: the best passages of the
+    /// corpus for <see cref="DocumentationQuery"/> within <see cref="CorpusIndex.PromptBudget"/>
+    /// characters. A passage that holds a forbidden name is skipped and counted.
+    /// </summary>
+    private string Documentation(Input input, Framework target)
+    {
+        if (corpus is null)
+        {
+            throw new ExpException($"The prompt of {input.Key} for {target.Id} needs the corpus of the documentation, and none was given.");
+        }
+
+        try
+        {
+            var library = corpus();
+            var index = library.Index(target.Id)
+                ?? throw new ExpException($"The variant {Docs} has no documentation of {target.Id}: {library.Absence(target.Id)}");
+            var retrieval = index.Retrieve(DocumentationQuery(input, target), CorpusIndex.PromptBudget, forbidden);
+            SkippedPassages += retrieval.Skipped;
+            return retrieval.Taken.Count > 0 ? retrieval.Text : $"No passage of the documentation of {target.Name} matches the input.";
+        }
+        catch (CorpusException exception)
+        {
+            throw new ExpException(exception.Message);
+        }
+    }
+
+    /// <summary>
+    /// The prompt of a repair round, from a repair template: the first prompt and the first reply,
+    /// each as one fenced block, and the feedback of the verdict. Filled in one pass, so a slot name
+    /// inside the first prompt or reply stays as it stands. LF, one line break at the end.
+    /// </summary>
+    public string RenderRepair(Template template, string firstPrompt, string firstReply, string feedback, string attempt)
+    {
+        var values = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["{{FIRST_PROMPT}}"] = Block("markdown", Text.Normalize(firstPrompt)),
+            ["{{FIRST_REPLY}}"] = Block("markdown", Text.Normalize(firstReply)),
+            ["{{FEEDBACK}}"] = Text.Normalize(feedback).Trim(),
+        };
+
+        var prompt = Slot().Replace(template.Prompt, match => values.TryGetValue(match.Value, out var value)
+            ? value
+            : throw new ExpException($"The template {template.Id} has the slot {match.Value}, which a repair template does not fill. Its slots: {string.Join(", ", RepairSlots)}.")) + "\n";
+
+        foreach (var name in forbidden)
+        {
+            if (prompt.Contains(name, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ExpException($"The repair prompt of {attempt} holds the forbidden name '{name}'.");
+            }
+        }
+
+        return prompt;
+    }
+
     /// <summary>One fenced block. The fence is longer than the longest run of backticks in the content.</summary>
-    private static string Block(string tag, string content)
+    internal static string Block(string tag, string content)
     {
         var body = content.TrimEnd();
         var longest = 0;

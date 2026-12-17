@@ -9,7 +9,12 @@ efcore-not-compiling	Shop-Dapper	EFCore	normalized	1	not compiled	0	FindAverageI
 efcore-syntax-error	Shop-Dapper	EFCore	received	0	unreadable	0	FindAverageInAProjection=failed;FindLinesFromAQuantity=agrees
 efcore-envelope	Shop-Dapper	EFCore	received	1	not compiled	0	FindAverageInAProjection=failed;FindLinesFromAQuantity=failed
 efcore-envelope	Shop-Dapper	EFCore	normalized	3	ran	3	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
+efcore-bare-method-with-type	Shop-Dapper	EFCore	received	0	unreadable	0	FindAverageInAProjection=failed;FindLinesFromAQuantity=failed
+efcore-bare-method-with-type	Shop-Dapper	EFCore	normalized	3	ran	4	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
 efcore-source	Shop-EFCore	EFCore	received	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
+efcore-owned	Shop-Dapper	EFCore	received	3	ran	0	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
+efcore-context	Shop-Dapper	EFCore	received	3	ran	0	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
+efcore-context	Shop-Dapper	EFCore	normalized	3	ran	0	FindAverageInAProjection=agrees;FindLinesFromAQuantity=agrees
 nhibernate-right	Shop-EFCore	NHibernate	received	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
 nhibernate-right	Shop-EFCore	NHibernate	normalized	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
 nhibernate-wrong-filter-in-where	Shop-EFCore	NHibernate	received	3	ran	0	FindOuterJoinWithAFilterInOn=differs;FindOrdersPlacedSince=agrees

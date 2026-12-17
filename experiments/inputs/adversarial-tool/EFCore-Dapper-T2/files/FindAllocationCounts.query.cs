@@ -1,4 +1,4 @@
-public void Query()
+public void FindAllocationCounts()
 {
     var q = (from o in ctx.ShopOrders
              let allocations = ctx.ShopOrderLineAllocations

@@ -11,8 +11,8 @@ internal static class RunInit
 {
     public static readonly Command Command = new(
         "run init",
-        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> [--inputs <root>] [--templates <variant=template,…>] [--skip-producer-check]",
-        ["cells", "producers", "attempts", "protocol", "inputs", "templates"],
+        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> [--inputs <root>] [--templates <variant=template,…>] [--outcome-basis normalized|received] [--skip-producer-check]",
+        ["cells", "producers", "attempts", "protocol", "inputs", "templates", "outcome-basis"],
         ["skip-producer-check"],
         Run);
 
@@ -28,6 +28,11 @@ internal static class RunInit
         var cellsFile = arguments.Required("cells");
         var layout = Layout.Find(context, run.Folder, cellsFile);
         var cells = Cell.Read(cellsFile);
+        if (cells.Any(cell => cell.Variant == Renderer.Repair))
+        {
+            throw new ExpException($"{cellsFile} holds cells of the variant {Renderer.Repair}. Its cells and rows are added by `exp repair` after the first round is judged.");
+        }
+
         var producers = arguments.List("producers");
         if (producers.Length == 0)
         {
@@ -65,8 +70,19 @@ internal static class RunInit
             templates[parts[0]] = parts[1];
         }
 
+        // Producers are compared on the verdict after normalization (METHODOLOGY 6.4). The verdict as
+        // received can be named instead, and the run then states it as a deviation.
+        var basis = arguments.Option("outcome-basis") ?? Items.BasisNormalized;
+        if (basis is not (Items.BasisNormalized or Items.BasisReceived))
+        {
+            throw new ExpException($"--outcome-basis takes {Items.BasisNormalized} or {Items.BasisReceived}, not '{basis}'.");
+        }
+
         var inputsRoot = arguments.Option("inputs") ?? layout.Inputs;
-        var prompts = PromptsRender.RenderAll(layout, inputsRoot, templates, cells);
+        var (prompts, skipped) = PromptsRender.RenderAll(layout, inputsRoot, templates, cells);
+
+        // The variants docs and tools read the corpus. The run records the manifest it was made with.
+        var corpus = cells.Any(cell => PromptsRender.UsesCorpus(cell.Variant)) ? layout.Corpus().Manifest : null;
 
         var (commit, clean) = Git(layout.Root);
         var manifest = new JsonObject
@@ -77,6 +93,7 @@ internal static class RunInit
             ["treeClean"] = clean,
             ["templates"] = new JsonObject(templates.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)pair.Value))),
             ["attemptsPerCell"] = attempts,
+            ["outcomeBasis"] = basis,
         };
 
         var recorded = Text.RelativeTo(layout.Root, inputsRoot);
@@ -110,10 +127,22 @@ internal static class RunInit
             };
         }
 
+        if (corpus is not null)
+        {
+            manifest["corpus"] = new JsonObject
+            {
+                ["manifest"] = "prompts/corpus.json",
+                ["sha256"] = corpus.Sha256,
+                ["frameworks"] = new JsonArray([.. corpus.Frameworks.Where(entry => entry.HasDocuments).Select(entry => (JsonNode)entry.Id)]),
+            };
+        }
+
         manifest["producers"] = new JsonArray([.. producers.Select(producer => (JsonNode)producer)]);
         manifest["sites"] = new JsonArray();
         manifest["environment"] = new JsonArray();
-        manifest["deviations"] = new JsonArray();
+        manifest["deviations"] = basis == Items.BasisReceived
+            ? new JsonArray("The outcome of an item is read from the verdict as received, not from the verdict after normalization (METHODOLOGY 6.4).")
+            : new JsonArray();
 
         var ledger = new Tsv(Ledger.Columns);
         foreach (var cell in cells)
@@ -144,6 +173,11 @@ internal static class RunInit
         ledger.Write(run.LedgerFile);
         run.WriteManifest(manifest);
         context.Out.WriteLine($"{run.Name}: {cells.Count} cells, {producers.Length} producers, {ledger.Rows.Count} rows in the ledger.");
+        if (cells.Any(cell => cell.Variant == Renderer.Docs))
+        {
+            context.Out.WriteLine($"{skipped} passages of the documentation were skipped because they hold a name of prompts/forbidden.txt.");
+        }
+
         return 0;
 
         static JsonNode? Whole(string text) => long.TryParse(text, out var number) ? number : text;

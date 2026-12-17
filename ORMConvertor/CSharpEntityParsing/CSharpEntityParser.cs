@@ -145,6 +145,7 @@ public abstract class CSharpEntityParser(AbstractEntityBuilder entityBuilder) : 
             ParseClassHeader(cls);
             ParseProperties(cls);
             ReportFields(cls);
+            RememberComputedProperties(cls, entityMap);
 
             if (!read.Contains(entityMap))
             {
@@ -325,6 +326,25 @@ public abstract class CSharpEntityParser(AbstractEntityBuilder entityBuilder) : 
     /// </summary>
     protected static IEnumerable<PropertyDeclarationSyntax> StoredProperties(ClassDeclarationSyntax classDeclaration)
         => classDeclaration.Members.OfType<PropertyDeclarationSyntax>().Where(property => !IsComputed(property));
+
+    /// <summary>
+    /// The computed properties the reading leaves out (<see cref="StoredProperties"/>) are
+    /// members the entity remembers it does not carry (decision 230): no framework maps them to
+    /// a column, so a query that names one - EF Core evaluates it in the client after the
+    /// query - would name a column no table has, and the gate of the query builder refuses it.
+    /// A mapping that does map a member of that name keeps it in the model, and the gate
+    /// passes it.
+    /// </summary>
+    private static void RememberComputedProperties(ClassDeclarationSyntax classDeclaration, EntityMap entityMap)
+    {
+        foreach (var property in classDeclaration.Members.OfType<PropertyDeclarationSyntax>()
+            .Where(p => IsComputed(p) && !p.Modifiers.Any(SyntaxKind.StaticKeyword)))
+        {
+            entityMap.ExcludedMembers.TryAdd(
+                property.Identifier.Text,
+                "code of the class: it is a computed property without a setter, which no framework maps to a column");
+        }
+    }
 
     private static bool IsComputed(PropertyDeclarationSyntax property)
     {

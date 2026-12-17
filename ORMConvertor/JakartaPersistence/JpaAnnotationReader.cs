@@ -81,8 +81,11 @@ public class JpaAnnotationReader
         switch (annotation.SimpleName)
         {
             case "Entity":
+                // The name JPQL names the entity by and the default of its table name.
+                facts.EntityName = annotation.String("name") ?? facts.EntityName;
+                break;
+
             case "Access":
-                // @Entity names the entity for JPQL only and the IR names entities by class;
                 // @Access is read by the parser before the attributes are collected.
                 break;
 

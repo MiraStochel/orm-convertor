@@ -1,0 +1,4 @@
+{
+  "key": "tool", "kind": "tool", "channel": "tool", "protocol": "orm-convertor-http",
+  "url": "http://localhost:5072/orm", "version": "2.4.2"
+}

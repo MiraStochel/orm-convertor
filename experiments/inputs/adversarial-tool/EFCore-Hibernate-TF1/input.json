@@ -1,0 +1,63 @@
+{
+  "id": "EFCore-Hibernate-TF1",
+  "population": "adversarial-tool",
+  "source": "EFCore",
+  "stratum": {
+    "kind": "tool limit",
+    "category": "stored enumeration values, a shared key and a conventional foreign key"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "ShopContext.cs", "lang": "csharp" },
+    { "file": "FindShippedOrders.query.cs", "lang": "csharp" },
+    { "file": "FindBuyerNames.query.cs", "lang": "csharp" },
+    { "file": "FindNicknames.query.cs", "lang": "csharp" }
+  ],
+  "targets": [
+    "Hibernate"
+  ],
+  "call": {
+    "Hibernate": "Each query method is named after its query file with a lower-case first letter (`FindShippedOrders.query.cs` becomes `findShippedOrders`). It takes the entity manager (`EntityManager em`) first; none of the queries has a parameter. In the source, `ctx` is an instance of `ShopContext`. Every query returns a projection: each row is an `Object[]` whose elements stand in the order of the members of the source query's projection. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the source query returns over the same data."
+  },
+  "items": [
+    {
+      "name": "FindShippedOrders",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindShippedOrders.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindBuyerNames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "OrderId",
+        "BuyerName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindBuyerNames.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindNicknames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "CustomerId",
+        "Nickname"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindNicknames.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

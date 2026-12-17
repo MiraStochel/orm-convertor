@@ -1,4 +1,4 @@
-public void Query()
+public void FindDepartmentsNotUnderTools()
 {
     var q = session.Query<ShopDepartment>()
         .Where(d => d.Parent.Name != "Tools")

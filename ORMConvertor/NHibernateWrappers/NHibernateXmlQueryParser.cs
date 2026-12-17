@@ -347,6 +347,7 @@ public class NHibernateXmlQueryParser(
     {
         var builder = queryBuilders();
         builder.QueryName = name;
+        builder.QueryNameStated = !string.IsNullOrWhiteSpace(name);
         return builder;
     }
 

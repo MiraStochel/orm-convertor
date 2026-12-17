@@ -77,7 +77,7 @@ MAPPED=""
 # map_folder <existing folder> <ro|rw>: sets MAPPED to the path of the folder in the container.
 # A folder under experiments/ that is only read needs no mount of its own.
 map_folder() {
-  local absolute key index
+  local absolute key index leaf parent
   absolute="$(canonical "$1")" || { echo "$1 is no folder" >&2; return 1; }
   if [ "$2" = ro ]; then
     case "$absolute" in
@@ -95,8 +95,16 @@ map_folder() {
   index=${#MOUNT_KEYS[@]}
   MOUNT_KEYS+=("$key")
   if [ "$2" = ro ]; then
-    MOUNT_PATHS+=("/r/$index")
-    MOUNT_ARGS+=(-v "$(host_path "$absolute"):/r/$index:ro")
+    # The folder keeps the last two parts of its path: the judge names the attempt after its
+    # folder and the input after its set and folder, and so does the schema of the attempt.
+    leaf="$(basename "$absolute")"
+    parent="$(basename "$(dirname "$absolute")")"
+    case "$parent" in
+      / | . | '') ;;
+      *) leaf="$parent/$leaf" ;;
+    esac
+    MOUNT_PATHS+=("/r/$index/$leaf")
+    MOUNT_ARGS+=(-v "$(host_path "$absolute"):/r/$index/$leaf:ro")
   else
     MOUNT_PATHS+=("/w/$index")
     MOUNT_ARGS+=(-v "$(host_path "$absolute"):/w/$index")

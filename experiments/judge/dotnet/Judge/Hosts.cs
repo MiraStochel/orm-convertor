@@ -106,34 +106,70 @@ internal sealed class DapperHost(string connectionString) : Host
 }
 
 /// <summary>
-/// EF Core: a context whose model registers every public, non-abstract, non-static class of the
-/// files of role CSharpEntity, over the SQL Server provider. The model is built (and validated)
-/// once in the constructor; every query gets a context of its own.
+/// EF Core over the SQL Server provider. Where the reply declares a context, every query gets an
+/// instance of that class, made through its constructor that takes the options: its model is the
+/// one its sets, its OnModelCreating and EF Core's conventions make. Otherwise every query gets the
+/// judge's own context, whose model registers the given entity types and leaves the rest to EF
+/// Core's conventions. The model is built (and validated) once in the constructor.
 /// </summary>
 internal sealed class EfHost : Host
 {
-    private readonly DbContextOptions<RunContext> options;
-    private readonly IReadOnlyList<Type> entityTypes;
+    private readonly Func<DbContext> create;
+    private readonly Type handle;
 
+    /// <summary>The judge's own context over the given entity types.</summary>
     public EfHost(IReadOnlyList<Type> entityTypes, string connectionString, int timeoutSeconds)
     {
-        this.entityTypes = entityTypes;
-        options = new DbContextOptionsBuilder<RunContext>()
+        // EF Core caches a model by the class of its context. The judge's own context is one class
+        // for every reply, so its model is cached by the host as well: a batch judges many
+        // replies in one process, each with its own entity types.
+        var options = new DbContextOptionsBuilder<RunContext>()
             .UseSqlServer(connectionString, sql => sql.CommandTimeout(timeoutSeconds))
+            .ReplaceService<Microsoft.EntityFrameworkCore.Infrastructure.IModelCacheKeyFactory, RunModelCacheKeyFactory>()
             .Options;
-
-        using var probe = new RunContext(options, entityTypes);
-        _ = probe.Model;
+        var key = Interlocked.Increment(ref hosts);
+        create = () => new RunContext(options, entityTypes, key);
+        handle = typeof(RunContext);
+        Probe();
     }
 
-    public override Type Handle => typeof(RunContext);
+    /// <summary>The context class the reply declares.</summary>
+    public EfHost(Type contextType, string connectionString, int timeoutSeconds)
+    {
+        var builder = (DbContextOptionsBuilder)Activator.CreateInstance(typeof(DbContextOptionsBuilder<>).MakeGenericType(contextType))!;
+        builder.UseSqlServer(connectionString, sql => sql.CommandTimeout(timeoutSeconds));
+        var options = builder.Options;
+        var constructor = contextType.GetConstructors()
+            .FirstOrDefault(candidate => candidate.GetParameters() is [var only] && only.ParameterType.IsInstanceOfType(options))
+            ?? throw new InvalidOperationException($"the context {contextType.FullName} of the reply has no public constructor that takes DbContextOptions alone, so the caller cannot give it the connection");
+        create = () =>
+        {
+            try
+            {
+                return (DbContext)constructor.Invoke([options]);
+            }
+            catch (TargetInvocationException exception) when (exception.InnerException is not null)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exception.InnerException).Throw();
+                throw;
+            }
+        };
+        handle = contextType;
+        Probe();
+    }
 
-    public IEnumerable<string> EntityNames => entityTypes.Select(type => type.FullName ?? type.Name);
+    public override Type Handle => handle;
+
+    private void Probe()
+    {
+        using var probe = create();
+        _ = probe.Model;
+    }
 
     public override Executed Execute(MethodInfo method, object?[] arguments, IReadOnlyList<string> fields)
     {
         var notes = new List<string>();
-        using var context = new RunContext(options, entityTypes);
+        using var context = create();
         using var capture = SqlCapture.Begin();
         var returned = Invoke(method, context, arguments, notes);
 
@@ -158,8 +194,13 @@ internal sealed class EfHost : Host
         return new Executed { Rows = executed.Rows, Count = executed.Count, Problem = executed.Problem, Notes = notes, Sql = sql ?? capture.Text };
     }
 
-    internal sealed class RunContext(DbContextOptions<RunContext> options, IReadOnlyList<Type> types) : DbContext(options)
+    private static long hosts;
+
+    internal sealed class RunContext(DbContextOptions<RunContext> options, IReadOnlyList<Type> types, long key) : DbContext(options)
     {
+        /// <summary>The host the context belongs to: the key its model is cached by.</summary>
+        public long Key => key;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             foreach (var type in types)
@@ -167,6 +208,13 @@ internal sealed class EfHost : Host
                 modelBuilder.Entity(type);
             }
         }
+    }
+
+    /// <summary>The cache key of a model of the judge's own context: the class, the host and design time.</summary>
+    internal sealed class RunModelCacheKeyFactory : Microsoft.EntityFrameworkCore.Infrastructure.IModelCacheKeyFactory
+    {
+        public object Create(DbContext context, bool designTime)
+            => context is RunContext run ? (run.GetType(), run.Key, designTime) : (context.GetType(), designTime);
     }
 }
 
@@ -178,11 +226,26 @@ internal sealed class EfHost : Host
 internal sealed class NhHost : Host
 {
     private readonly ISessionFactory factory;
+    private readonly ResolveEventHandler resolve;
 
     public NhHost(Assembly assembly, IReadOnlyList<(string Name, string Content)> mappings, string connectionString, int timeoutSeconds, List<string> notes)
     {
         var assemblyName = assembly.GetName().Name!;
-        AppDomain.CurrentDomain.AssemblyResolve += (_, args) => new AssemblyName(args.Name).Name == assemblyName ? assembly : null;
+        resolve = (_, args) => new AssemblyName(args.Name).Name == assemblyName ? assembly : null;
+        AppDomain.CurrentDomain.AssemblyResolve += resolve;
+        try
+        {
+            factory = Build(assemblyName, mappings, connectionString, timeoutSeconds, notes);
+        }
+        catch
+        {
+            AppDomain.CurrentDomain.AssemblyResolve -= resolve;
+            throw;
+        }
+    }
+
+    private static ISessionFactory Build(string assemblyName, IReadOnlyList<(string Name, string Content)> mappings, string connectionString, int timeoutSeconds, List<string> notes)
+    {
 
         var configuration = new Configuration();
         configuration.SetProperty(NHEnvironment.Dialect, typeof(MsSql2012Dialect).AssemblyQualifiedName);
@@ -204,7 +267,7 @@ internal sealed class NhHost : Host
             configuration.AddXmlString(document.ToString());
         }
 
-        factory = configuration.BuildSessionFactory();
+        return configuration.BuildSessionFactory();
     }
 
     public override Type Handle => typeof(ISession);
@@ -226,7 +289,11 @@ internal sealed class NhHost : Host
         return new Executed { Rows = executed.Rows, Count = executed.Count, Problem = executed.Problem, Notes = notes, Sql = recorder.Text };
     }
 
-    public override void Dispose() => factory.Dispose();
+    public override void Dispose()
+    {
+        factory.Dispose();
+        AppDomain.CurrentDomain.AssemblyResolve -= resolve;
+    }
 
     private sealed class SqlRecorder : EmptyInterceptor
     {
@@ -242,11 +309,16 @@ internal sealed class NhHost : Host
     }
 }
 
-/// <summary>The command texts SqlClient reports through its DiagnosticListener while a capture is open.</summary>
+/// <summary>
+/// The command texts SqlClient reports through its DiagnosticListener while a capture is open.
+/// The open capture belongs to the flow of the call that opened it (SqlClient raises its events
+/// in the flow of the command), so the items of judgings that run at once in a batch each record
+/// their own statements.
+/// </summary>
 internal sealed class SqlCapture : IDisposable
 {
     private static readonly object Gate = new();
-    private static SqlCapture? current;
+    private static readonly AsyncLocal<SqlCapture?> Current = new();
     private static bool subscribed;
 
     private readonly List<string> statements = [];
@@ -272,27 +344,28 @@ internal sealed class SqlCapture : IDisposable
                 subscribed = true;
             }
 
-            current = new SqlCapture();
-            return current;
+            var capture = new SqlCapture();
+            Current.Value = capture;
+            return capture;
         }
     }
 
     public void Dispose()
     {
-        lock (Gate)
+        if (ReferenceEquals(Current.Value, this))
         {
-            if (ReferenceEquals(current, this))
-            {
-                current = null;
-            }
+            Current.Value = null;
         }
     }
 
     private static void Record(string text)
     {
-        lock (Gate)
+        if (Current.Value is { } capture)
         {
-            current?.statements.Add(text);
+            lock (Gate)
+            {
+                capture.statements.Add(text);
+            }
         }
     }
 

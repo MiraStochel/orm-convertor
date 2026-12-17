@@ -1,6 +1,7 @@
 using AbstractWrappers.Descriptors;
 using Model;
 using OrmConvertor;
+using Tests.Catalog;
 
 namespace Tests.Combined;
 
@@ -11,6 +12,8 @@ namespace Tests.Combined;
 /// (BooleanComparedWithANumberClaimsTest of the Java suite, both packages), so the JPQL
 /// visitor writes the number as the truth value it stands for, as the LINQ visitor does for
 /// C#; NHibernate reads the number (NHibernateHqlProviderTest) and its HQL keeps it.
+/// The catalog states the key a Dapper class does not, without which the two languages over
+/// entities would get no entity to name (decision 259).
 /// </summary>
 public class BooleanAgainstNumberTest
 {
@@ -35,7 +38,8 @@ public class BooleanAgainstNumberTest
             [
                 new ConversionSource { Name = "Users.cs", ContentType = ConversionContentType.CSharp, Content = Users },
                 new ConversionSource { Name = "Query.sql", ContentType = ConversionContentType.SqlQuery, Content = sql },
-            ])
+            ],
+            KeyOnlyCatalog.Of(("dbo", "Users", ["UserId"])))
             .Sources.Single(s => s.ContentType == type).Content;
 
     [Theory]

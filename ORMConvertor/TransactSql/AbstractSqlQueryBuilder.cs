@@ -99,6 +99,19 @@ public abstract class AbstractSqlQueryBuilder : AbstractQueryBuilder
             return;
         }
 
+        // The whole row goes over as the entity of its table, and the output of the conversion
+        // declares none for a table no entity maps or whose entity the target refused (decision
+        // 259): the method would name a type nobody declares.
+        if (UndeclaredRow(materialized) is { } why)
+        {
+            Report(
+                ConversionRecordKind.Failure,
+                $"The query hands over the whole row of '{materialized}', which {Descriptor.Framework} hands over as an entity of the output, and the output declares none for it: {why.TrimEnd('.')}; no artifact was generated.",
+                QueryFeature.Projection,
+                entity: RenderedEntity(materialized));
+            return;
+        }
+
         var map = EntityFor(materialized);
         var table = materialized.Split('.').LastOrDefault();
 

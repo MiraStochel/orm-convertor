@@ -126,7 +126,7 @@ public class DapperSqlQueryParser(
     {
         var handovers = contentType == ConversionContentType.CSharp
             ? ExtractCalls(source, Limits)
-            : [new Handover(source, IsScript: true, Refusal: null, Losses: [])];
+            : [new Handover(source, IsScript: true, Refusal: null, Losses: [], Method: null)];
 
         // Every query of the unit, each with a builder fresh from the factory the
         // orchestration supplied (decision 081): the parser may not make one itself - a
@@ -134,6 +134,7 @@ public class DapperSqlQueryParser(
         // handover refused as a whole is one query holding the records of what went wrong,
         // and it leaves with the rest: only the parser can say that this unit yielded a query.
         var queries = new List<(AbstractQueryBuilder Builder, SqlSelect? Select, IReadOnlyList<DapperCollectionParameters.Occurrence>? Occurrences)>();
+        var methods = new List<string?>();
 
         foreach (var handover in handovers)
         {
@@ -148,6 +149,7 @@ public class DapperSqlQueryParser(
             {
                 report(refusal.Kind, refusal.Reason, null);
                 queries.Add((builder, null, null));
+                methods.Add(handover.Method);
                 continue;
             }
 
@@ -161,6 +163,7 @@ public class DapperSqlQueryParser(
             if (selects is null)
             {
                 queries.Add((builder, null, null));
+                methods.Add(handover.Method);
                 continue;
             }
 
@@ -176,22 +179,23 @@ public class DapperSqlQueryParser(
                 }
 
                 queries.Add((query, selects[i], occurrences));
+                methods.Add(handover.Method);
             }
         }
 
         // One query, one fresh builder and one reader (decision 081), so a query the reading
-        // refuses refuses itself alone. The number is given before the reading, to every query
-        // of the unit, so that a refused query does not renumber its neighbours - and a later
-        // version that reads it does not either (decisions 108 and 109). A single query keeps
-        // the fixed name, as there is nothing to tell it from.
+        // refuses refuses itself alone. The name is given before the reading, to every query
+        // of the unit, so that a refused query does not rename its neighbours - and a later
+        // version that reads it does not either (decisions 108 and 109): the method of code the
+        // call stands in, numbered within it, and otherwise the position in the unit; a single
+        // query outside a method keeps the fixed name, as there is nothing to tell it from
+        // (decision 258). A script's name is its unit's, which only the orchestration knows.
+        var names = QueryMethodNaming.InCode(methods);
+
         for (var i = 0; i < queries.Count; i++)
         {
             var (builder, select, occurrences) = queries[i];
-
-            if (queries.Count > 1)
-            {
-                builder.QueryName = QueryMethodNaming.Positional(i + 1);
-            }
+            builder.QueryName = names[i];
 
             if (select is null)
             {
@@ -213,13 +217,14 @@ public class DapperSqlQueryParser(
     /// <summary>
     /// A place where the source hands Dapper a text: the SQL with whether it is a script, or
     /// the reason it could not be taken, for the query it is to report on, and the losses of
-    /// what the call states beside the text.
+    /// what the call states beside the text, and the method of code it stands in (decision 258).
     /// </summary>
     private sealed record Handover(
         string? Sql,
         bool IsScript,
         (ConversionRecordKind Kind, string Reason)? Refusal,
-        IReadOnlyList<(string Reason, QueryFeature? Feature)> Losses);
+        IReadOnlyList<(string Reason, QueryFeature? Feature)> Losses,
+        string? Method);
 
     /// <summary>
     /// Every Dapper call of the unit, in the order of the text (decision 109). The SQL is the
@@ -246,7 +251,7 @@ public class DapperSqlQueryParser(
             // by the name of the call (decision 133).
             if (DapperContrib.IsCall(invocation))
             {
-                handovers.Add(new Handover(null, false, (ConversionRecordKind.Failure, DapperContrib.Refusal(invocation)), []));
+                handovers.Add(new Handover(null, false, (ConversionRecordKind.Failure, DapperContrib.Refusal(invocation)), [], CSharpUnit.EnclosingMethod(invocation)));
                 continue;
             }
 
@@ -329,8 +334,8 @@ public class DapperSqlQueryParser(
             }
 
             handovers.Add(refusal is null
-                ? new Handover(((LiteralExpressionSyntax)sql!).Token.ValueText, ScriptMethods.Contains(member.Name.Identifier.Text), null, losses)
-                : new Handover(null, false, refusal, []));
+                ? new Handover(((LiteralExpressionSyntax)sql!).Token.ValueText, ScriptMethods.Contains(member.Name.Identifier.Text), null, losses, CSharpUnit.EnclosingMethod(invocation))
+                : new Handover(null, false, refusal, [], CSharpUnit.EnclosingMethod(invocation)));
         }
 
         return handovers;

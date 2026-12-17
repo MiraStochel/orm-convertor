@@ -50,6 +50,7 @@ public abstract class MyBatisQueryParser(Func<AbstractQueryBuilder> queryBuilder
     {
         var builder = queryBuilders();
         builder.QueryName = id;
+        builder.QueryNameStated = !string.IsNullOrWhiteSpace(id);
         return builder;
     }
 

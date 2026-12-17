@@ -1,7 +1,7 @@
 # 066 — Záznam se připisuje vstupní jednotce, ze které vzešel
 
 Datum: 2026-08-26
-Stav: platí
+Stav: platí; větu, že nástroj se jménem jednotky nic nedělá, nahrazuje 258 u jména dotazů holé dotazové jednotky
 Požadavky: F11, F14, S1, S2, S6, S7
 Podklad: rozhodnutí [045](045-a-conversion-that-produced-nothing-says-so.md), [047](047-content-type-reaches-the-query-parser.md), [025](025-query-language-as-content-type.md) a [010](010-diagnostics-as-returned-data.md)
 

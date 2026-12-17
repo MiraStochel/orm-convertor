@@ -1,4 +1,4 @@
-public void Query()
+public void FindLastCancelledOrder()
 {
     var order = ctx.ShopOrders
         .OrderBy(o => o.IsCancelled)

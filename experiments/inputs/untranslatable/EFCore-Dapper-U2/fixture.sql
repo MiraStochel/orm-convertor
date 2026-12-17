@@ -29,9 +29,9 @@ CREATE TABLE [{{schema}}].[ShopProducts] (
 );
 GO
 INSERT INTO [{{schema}}].[ShopCustomers] ([CustomerId], [Name], [DisplayName], [Email]) VALUES
-    (1, N'NOVAK TRADING S.R.O.', N'Novak',         N'orders@novak-trading.cz'),
+    (1, N'NOVAK TRADING S.R.O.', N'Novak',         N'orders@novak-trading.example.org'),
     (2, NULL,                    N'Bauer',         N'jan.bauer@example.com'),
-    (3, N'KOVAC A SYNOVE',       N'Kovac & Sons',  N'office@kovac.cz'),
+    (3, N'KOVAC A SYNOVE',       N'Kovac & Sons',  N'office@kovac.example.org'),
     (4, N'Novak',                N'Petra Novak',   N'petra.novak@example.com');
 GO
 INSERT INTO [{{schema}}].[Payments] ([PaymentId], [CustomerId], [Amount], [PaidAt], [Discriminator], [CardLast4], [Iban]) VALUES

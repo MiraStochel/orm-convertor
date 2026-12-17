@@ -1,7 +1,7 @@
 # 212 — Vlastnost, jejíž getter by byl `getClass()`, je v Javě členem s podtržítkem, a dotaz MyBatisu, který materializuje entitu převodu, ji mapuje jejím vlastním `<resultMap>`
 
 Datum: 2026-11-09
-Stav: platí; nahrazuje zápis dotazu nad entitou převodu s `resultType` rozh. 082 a větu *Dotaz bez projekce zůstává `resultType="balík.Entita"`* rozh. 104
+Stav: platí; nahrazuje zápis dotazu nad entitou převodu s `resultType` rozh. 082 a větu *Dotaz bez projekce zůstává `resultType="balík.Entita"`* rozh. 104; větu, že typ odvozený z tabulky bez entity převodu zůstává u `resultType`, nahrazuje 259
 Požadavky: F7, F8, F9, F10, F11, T3
 Podklad: rozhodnutí [067](067-a-derived-convention-is-a-statement-a-default-is-not.md), [076](076-java-wrappers-in-csharp-jvm-in-containers.md), [082](082-t-sql-read-and-written-by-a-shared-project.md), [084](084-mybatis-wrapper-over-the-shared-sql-reading.md), [104](104-a-projection-into-a-sql-target-materializes-as-an-untyped-row.md), [150](150-a-part-of-a-decision-is-replaced-by-a-new-file-and-both-statuses-say-so.md), [181](181-an-alias-in-a-mybatis-select-with-a-result-type-states-the-column-of-the-property.md) a [208](208-sede-as-the-fourth-reference-domain-over-the-dba-stack-exchange-dump-judged-by-a-judge-of-our-own.md); [záznam běhu SEDE 2026-11-08](../runs/2026-11-08-sede-2.md)
 

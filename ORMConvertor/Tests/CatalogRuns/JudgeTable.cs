@@ -31,7 +31,7 @@ internal static class JudgeTable
         while (reader.Read())
         {
             var key = reader.GetString(0);
-            if (!judge.TryGetValue(key, out var entry))
+            if (!judge.TryGetValue(key, out var entry) || entry.Digest.StartsWith(CatalogRun.LeftOutOfTheJudge, StringComparison.Ordinal))
             {
                 judge[key] = entry = (string.Empty, []);
             }
@@ -52,11 +52,12 @@ internal static class JudgeTable
     /// <summary>
     /// Whether rows in the canonical form agree with the judge's entry: by the digest, which
     /// every entry has, and by the rows where the judge keeps them. Null where the judge has
-    /// no entry for the key - the run it was made from did not run the query.
+    /// no entry for the key - the run it was made from did not run the query - or leaves the
+    /// query out (<see cref="CatalogRun.LeftOutOfTheJudge"/>).
     /// </summary>
     public static bool? Agrees(IReadOnlyDictionary<string, (string Digest, List<string> Rows)> judge, string key, IReadOnlyList<string> rows)
     {
-        if (!judge.TryGetValue(key, out var entry))
+        if (!judge.TryGetValue(key, out var entry) || entry.Digest.StartsWith(CatalogRun.LeftOutOfTheJudge, StringComparison.Ordinal))
         {
             return null;
         }

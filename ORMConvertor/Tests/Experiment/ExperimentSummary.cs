@@ -170,6 +170,7 @@ internal static class ExperimentSummary
             toolMapping.Where(row => ForeignKey.Parse(row.Answers).Kind is ForeignKey.Fiben or ForeignKey.Ldbc).ToList(),
             row => $"{CategoryOf(row.Answers)} | {row.Target}",
             "category | target"));
+        lines.AddRange(MappingByCategory("## The tool's mapping facts, by category of fact and target", toolMapping));
 
         if (foreign.Count > 0)
         {
@@ -192,6 +193,111 @@ internal static class ExperimentSummary
         lines.AddRange(Limits(directory, javaSeries));
 
         return lines;
+    }
+
+    /// <summary>
+    /// The completeness of transferred mapping facts split by the category of the fact and by
+    /// target (T2 × T3 over the mapping constructs, decision 183): per category, the facts the
+    /// parser of the target read back of the facts the target can express, pooled over every
+    /// mapping row of the group, with the ledger's count beside it where it differs - a fact the
+    /// ledger carries and the read-back does not find is a fact the artifact states in a form the
+    /// measure does not read, or one the artifact lost; the stated limits of the measure (decision
+    /// 188) stand there. The facts the artifact states and the reference does not hold have a
+    /// table of their own. A row written before the column of categories has only its four sums:
+    /// it counts in the column <c>mapping</c> of the tables above and is left out here, by count.
+    /// </summary>
+    internal static IEnumerable<string> MappingByCategory(string title, List<SummaryRow> mapping)
+    {
+        yield return title;
+        yield return string.Empty;
+
+        if (mapping.Count == 0)
+        {
+            yield return "_no rows_";
+            yield return string.Empty;
+            yield break;
+        }
+
+        var split = mapping.Where(row => row.Columns.ContainsKey(MappingMeasure.CategoriesColumn)).ToList();
+        yield return "A cell is the facts of the category the parser of the target read back, of the facts the reference holds that the target can express (\"—\" where it expresses none), pooled over the mapping rows of the target;";
+        yield return "ledger n follows where the tool's ledger counts n of them carried and that differs from what was read back: the artifact states the fact in a form the measure does not read (decision 188), or lost it; a share short of 100 % with no ledger count is a fact the ledger itself reports dropped.";
+        if (split.Count < mapping.Count)
+        {
+            yield return $"Mapping rows without the column {MappingMeasure.CategoriesColumn}, written before it: {mapping.Count - split.Count}, left out of this section; their sums count in the column mapping above.";
+        }
+
+        yield return string.Empty;
+
+        if (split.Count == 0)
+        {
+            yield break;
+        }
+
+        var targets = Enum.GetValues<ORMEnum>();
+        var counts = split
+            .SelectMany(row => MappingCategoryCount.Parse(row[MappingMeasure.CategoriesColumn]).Select(count => (row.Target, Count: count)))
+            .GroupBy(entry => (entry.Count.Category, entry.Target))
+            .ToDictionary(
+                group => group.Key,
+                group => new MappingCategoryCount(
+                    group.Key.Category,
+                    group.Sum(entry => entry.Count.Expressible),
+                    group.Sum(entry => entry.Count.Carried),
+                    group.Sum(entry => entry.Count.ReadBack),
+                    group.Sum(entry => entry.Count.Invented)));
+
+        var categories = counts.Keys.Select(key => key.Category).Distinct()
+            .OrderBy(MappingCategoryCount.OrderOf).ThenBy(category => category, StringComparer.Ordinal)
+            .ToList();
+
+        MappingCategoryCount Of(string? category, ORMEnum target)
+        {
+            if (category is not null)
+            {
+                return counts.GetValueOrDefault((category, target));
+            }
+
+            var all = counts.Where(pair => pair.Key.Target == target).Select(pair => pair.Value).ToList();
+            return new MappingCategoryCount(string.Empty, all.Sum(count => count.Expressible), all.Sum(count => count.Carried), all.Sum(count => count.ReadBack), all.Sum(count => count.Invented));
+        }
+
+        static string Cell(MappingCategoryCount count)
+            => count.Expressible == 0
+                ? "—"
+                : ShareOf(count.ReadBack, count.Expressible) + (count.Carried != count.ReadBack ? string.Create(CultureInfo.InvariantCulture, $", ledger {count.Carried}") : string.Empty);
+
+        var header = $"| category | {string.Join(" | ", targets)} |";
+        var rule = $"|---|{string.Concat(Enumerable.Repeat("---|", targets.Length))}";
+
+        yield return header;
+        yield return rule;
+        foreach (var category in categories.Where(category => targets.Any(target => Of(category, target).Expressible > 0)))
+        {
+            yield return $"| {category} | {string.Join(" | ", targets.Select(target => Cell(Of(category, target))))} |";
+        }
+
+        yield return $"| all categories | {string.Join(" | ", targets.Select(target => Cell(Of(null, target))))} |";
+        yield return string.Empty;
+
+        yield return "### Facts the artifact states and the reference does not hold";
+        yield return string.Empty;
+
+        var invented = categories.Where(category => targets.Any(target => Of(category, target).Invented > 0)).ToList();
+        if (invented.Count == 0)
+        {
+            yield return "_none_";
+            yield return string.Empty;
+            yield break;
+        }
+
+        yield return header;
+        yield return rule;
+        foreach (var category in invented)
+        {
+            yield return $"| {category} | {string.Join(" | ", targets.Select(target => Of(category, target).Invented.ToString(CultureInfo.InvariantCulture)))} |";
+        }
+
+        yield return string.Empty;
     }
 
     /// <summary>

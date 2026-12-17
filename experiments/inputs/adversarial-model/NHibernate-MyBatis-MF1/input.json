@@ -1,0 +1,50 @@
+{
+  "id": "NHibernate-MyBatis-MF1",
+  "population": "adversarial-model",
+  "source": "NHibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "one-to-one over a unique foreign key and over a shared key"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindCardNumbers.hql", "lang": "hql" },
+    { "file": "FindNicknames.hql", "lang": "hql" }
+  ],
+  "targets": [
+    "MyBatis"
+  ],
+  "call": {
+    "MyBatis": "The HQL of each `.hql` file is one query of the application, passed to `session.CreateQuery` and listed; the target is a method of a mapper interface named after the file with a lower-case first letter (`FindCardNumbers.hql` becomes `findCardNumbers`). None of the queries has a parameter. Every query returns a projection: a row is a map, or an object of a class, whose keys or properties carry the names `Name` and `CardNumber` or `Nickname`, in the order of the select list, for its second value. The caller compiles the translation, builds the mapper, runs every query and compares its rows, value by value, with the rows the HQL returns through NHibernate over the same data."
+  },
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "CardNumber"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindCardNumbers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindNicknames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "Nickname"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindNicknames.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

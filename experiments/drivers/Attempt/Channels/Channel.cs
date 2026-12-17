@@ -30,6 +30,9 @@ internal sealed class MakeOptions
     public string? InputsDirectory { get; init; }
 
     public int MaxConsecutiveFailures { get; init; } = 3;
+
+    /// <summary>How the tool <c>check</c> starts a judge. Null: as a process. A test stands in for the judge here.</summary>
+    public Func<Shared.JudgeProcess, CancellationToken, Task<int>>? StartJudge { get; init; }
 }
 
 /// <summary>One attempt to make: a row of the ledger with what the channel needs of the run.</summary>
@@ -51,6 +54,9 @@ internal sealed class AttemptRequest
 
     /// <summary>The earlier attempts of the same cell and producer that have a reply, by attempt identifier.</summary>
     public IReadOnlyList<string> Siblings { get; init; } = [];
+
+    /// <summary>The tools of an attempt of the variant <c>tools</c>. Null for every other variant: its request carries no tool.</summary>
+    public ToolContext? Tools { get; init; }
 
     public string PromptText => Text.StrictUtf8.GetString(PromptBytes ?? throw new InvalidOperationException("The attempt has no prompt."));
 
@@ -137,6 +143,15 @@ internal interface IChannel : IAsyncDisposable
 
     /// <summary>Whether the channel sends the prompt file. False for the tool.</summary>
     bool SendsPrompt { get; }
+
+    /// <summary>
+    /// Whether the channel takes attempts of the variant <c>tools</c>: a model over an API runs the
+    /// tool loop, the tool treats the cell as one of <c>schema</c>. A client and a person do not.
+    /// </summary>
+    bool ServesTools => false;
+
+    /// <summary>Whether an attempt of the variant <c>tools</c> runs the loop of tool calls, and so needs the judges.</summary>
+    bool RunsToolLoop => false;
 
     /// <summary>Seconds to wait between two attempts.</summary>
     double PauseSeconds => 0;

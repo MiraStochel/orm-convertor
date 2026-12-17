@@ -43,7 +43,8 @@ internal static partial class Check
 
         var findings = 0;
         var files = 0;
-        foreach (var file in Files(folder))
+        var notRead = new List<string>();
+        foreach (var file in Files(folder, notRead))
         {
             var bytes = File.ReadAllBytes(file);
             if (bytes.AsSpan(0, Math.Min(bytes.Length, 8000)).Contains((byte)0))
@@ -63,29 +64,101 @@ internal static partial class Check
             }
         }
 
+        if (notRead.Count > 0)
+        {
+            context.Out.WriteLine($"Not read, because git does not hold them: {string.Join(", ", notRead.Select(path => Text.RelativeTo(folder, path) + "/"))}.");
+        }
+
         context.Out.WriteLine(findings == 0 ? $"{files} text files, no finding." : $"{files} text files, {findings} findings.");
         return findings == 0 ? 0 : 1;
     }
 
-    private static IEnumerable<string> Files(string folder)
+    /// <summary>
+    /// The files to read. Build output and the folders git does not hold are left out: every
+    /// `work/` (a run's files extracted from replies, transcripts, logs and batch files of the
+    /// judges, the work folders of the judges), `corpus/` beside `prompts/corpus.json`, and a
+    /// folder that a `.gitignore` of the folder or above it names by its name (`out/`). Those are
+    /// listed in <paramref name="notRead"/>.
+    /// </summary>
+    private static IEnumerable<string> Files(string folder, List<string> notRead) => Files(folder, notRead, Ignored(Directory.GetParent(folder)?.FullName));
+
+    private static IEnumerable<string> Files(string folder, List<string> notRead, IReadOnlySet<string> inherited)
     {
         foreach (var file in Directory.EnumerateFiles(folder).Order(StringComparer.Ordinal))
         {
             yield return file;
         }
 
+        var (anywhere, here) = IgnoredNames(folder);
+        var below = new HashSet<string>(inherited.Concat(anywhere), StringComparer.Ordinal);
         foreach (var directory in Directory.EnumerateDirectories(folder).Order(StringComparer.Ordinal))
         {
-            if (SkippedFolders.Contains(Path.GetFileName(directory)))
+            var name = Path.GetFileName(directory);
+            if (SkippedFolders.Contains(name))
             {
                 continue;
             }
 
-            foreach (var file in Files(directory))
+            if (name == "work" || below.Contains(name) || here.Contains(name)
+                || (name == "corpus" && File.Exists(Path.Combine(folder, "prompts", "corpus.json"))))
+            {
+                notRead.Add(directory);
+                continue;
+            }
+
+            foreach (var file in Files(directory, notRead, below))
             {
                 yield return file;
             }
         }
+    }
+
+    /// <summary>The folder names the `.gitignore` files above a folder name for every folder below them.</summary>
+    private static HashSet<string> Ignored(string? folder)
+    {
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        for (var current = folder; current is not null; current = Directory.GetParent(current)?.FullName)
+        {
+            names.UnionWith(IgnoredNames(current).Anywhere);
+        }
+
+        return names;
+    }
+
+    /// <summary>
+    /// The plain names in the `.gitignore` of a folder: those that apply at any depth below it
+    /// (`out/`, `work/`) and those anchored to it (`/corpus/`). A pattern with a wildcard, a
+    /// negation or a path inside is not read.
+    /// </summary>
+    private static (List<string> Anywhere, List<string> Here) IgnoredNames(string folder)
+    {
+        var anywhere = new List<string>();
+        var here = new List<string>();
+        var file = Path.Combine(folder, ".gitignore");
+        if (!File.Exists(file))
+        {
+            return (anywhere, here);
+        }
+
+        foreach (var raw in Text.Normalize(File.ReadAllText(file)).Split('\n'))
+        {
+            var line = raw.Trim();
+            if (line.Length == 0 || line[0] is '#' or '!' || line.IndexOfAny(['*', '?', '[', '\\']) >= 0)
+            {
+                continue;
+            }
+
+            var anchored = line.StartsWith('/');
+            var name = line.Trim('/');
+            if (name.Length == 0 || name.Contains('/'))
+            {
+                continue;
+            }
+
+            (anchored ? here : anywhere).Add(name);
+        }
+
+        return (anywhere, here);
     }
 
     /// <summary>The names of this machine and of its user, as they would stand in a file: at least three characters each.</summary>

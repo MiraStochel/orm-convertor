@@ -1,0 +1,78 @@
+{
+  "id": "NHibernate-EclipseLink-MF1",
+  "population": "adversarial-model",
+  "source": "NHibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "a row version, delimited names, a fixed-width column and one-to-one over a shared key"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" },
+    { "file": "Shop.hbm.xml", "lang": "xml" },
+    { "file": "FindProductVersions.hql", "lang": "hql" },
+    { "file": "FindUserByKey.hql", "lang": "hql" },
+    { "file": "FindItemCodes.hql", "lang": "hql" },
+    { "file": "FindNicknames.hql", "lang": "hql" }
+  ],
+  "targets": [
+    "EclipseLink"
+  ],
+  "call": {
+    "EclipseLink": "The HQL of each `.hql` file is one query of the application, passed to `session.CreateQuery` with its parameters set and listed; the target method is named after the file with a lower-case first letter (`FindItemCodes.hql` becomes `findItemCodes`). Each query method takes the entity manager (`EntityManager em`) first and then one parameter for each named parameter of its HQL, under that name (`FindUserByKey` takes `key`, a string). Every query returns a projection: each row is an `Object[]` whose elements stand in the order of the select list. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the HQL returns through NHibernate over the same data."
+  },
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ProductId",
+        "Version"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindProductVersions.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindUserByKey",
+      "args": {
+        "key": "k-200"
+      },
+      "ordered": false,
+      "fields": [
+        "UserId",
+        "Login"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindUserByKey.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindItemCodes",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ItemId",
+        "Code"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindItemCodes.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindNicknames",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "Name",
+        "Nickname"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindNicknames.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

@@ -151,7 +151,7 @@ public sealed class ToolTests : IDisposable
 
         // A second artifact of one role gets a number, a fence inside the content a longer fence around it,
         // and a word that only looks like the schema's name stays.
-        Assert.Contains("FILE: CSharpQuery-2.cs | CSharpQuery\n````csharp\n```\nvar exp = Math.Exp(1);", reply);
+        Assert.Contains("FILE: CSharpQuery2.cs | CSharpQuery\n````csharp\n```\nvar exp = Math.Exp(1);", reply);
         Assert.Contains("\n```\n````\n", reply);
 
         var report = JsonNode.Parse(reply[(reply.IndexOf("REPORT:\n```json\n", StringComparison.Ordinal) + 16)..reply.LastIndexOf("\n```", StringComparison.Ordinal)])!;
@@ -318,6 +318,53 @@ public sealed class ToolTests : IDisposable
         Assert.Contains("cold: the instance was restarted", run.Row(attempt)["note"]);
     }
 
+    /// <summary>
+    /// The restarted instance outlives the driver. It is started without the driver's handles, so
+    /// a caller that reads the output of the driver to its end does not wait for the instance.
+    /// </summary>
+    [Fact]
+    public async Task With_cold_the_restarted_instance_does_not_hold_the_output_of_the_driver()
+    {
+        Input();
+        await using var tool = await ToolAsync(catalogState: 0);
+        const int Lives = 40;
+        var extra = new JsonObject
+        {
+            ["stopCommandNoSchema"] = new JsonArray("dotnet", "--version"),
+            // A stand-in for an instance: a process that keeps running after the driver ends.
+            ["startCommandNoSchema"] = OperatingSystem.IsWindows()
+                ? new JsonArray("powershell", "-NoProfile", "-Command", $"Start-Sleep -Seconds {Lives}")
+                : new JsonArray("sleep", Lives.ToString(CultureInfo.InvariantCulture)),
+            ["readyUrlNoSchema"] = tool.Url + "/ready",
+        };
+        run.Producer("tool", Settings(null, tool.Url, extra));
+        run.Cell("c0000000307", "tool", "unused\n", variant: "no-schema");
+
+        var driver = Path.Combine(AppContext.BaseDirectory, "attempt.dll");
+        var start = new System.Diagnostics.ProcessStartInfo("dotnet")
+        {
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+        foreach (var argument in new[] { driver, "make", run.Folder, "--producer", "tool", "--site", "test-site", "--cold" })
+        {
+            start.ArgumentList.Add(argument);
+        }
+
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        using var process = System.Diagnostics.Process.Start(start)!;
+        var output = process.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
+        var error = process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken);
+        await Task.WhenAll(output, error).WaitAsync(TimeSpan.FromSeconds(Lives * 2), TestContext.Current.CancellationToken);
+        await process.WaitForExitAsync(TestContext.Current.CancellationToken);
+
+        Assert.True(process.ExitCode == 0, await output + await error);
+        Assert.Contains("made 1 attempts", await output);
+        Assert.True(clock.Elapsed < TimeSpan.FromSeconds(Lives - 10), $"the output of the driver ended after {clock.Elapsed.TotalSeconds:0} s");
+    }
+
     [Fact]
     public async Task For_the_variant_schema_the_tables_of_the_cell_replace_what_the_catalog_schema_held()
     {
@@ -368,6 +415,10 @@ public sealed class ToolTests : IDisposable
             run.Producer("tool", Settings(tool.Url, null, new JsonObject { ["catalogConnection"] = catalog }));
             var attempt = run.Cell("c0000000307", "tool", "unused\n", variant: "schema")[0];
 
+            // For the tool a cell of the variant tools or docs is a cell of schema: the same request to the instance with the catalog.
+            var tools = run.Cell("c0000000310", "tool", "unused\n", variant: "tools")[0];
+            var docs = run.Cell("c0000000311", "tool", "unused\n", variant: "docs")[0];
+
             var (exit, output, error) = await run.MakeAsync("tool");
 
             Assert.True(exit == 0, output + error);
@@ -382,6 +433,15 @@ public sealed class ToolTests : IDisposable
             Assert.Contains("Schema = \"{{schema}}\"", run.Reply(attempt));
             Assert.Equal("12.5", File.ReadAllLines(Path.Combine(run.Folder, "timings.tsv"))[1].Split('\t')[5]);
             Assert.Contains("Schema = \\\"exp\\\"", tool.Requests[0].Body);
+
+            var asSchema = run.Row(tools);
+            Assert.Equal("ok", asSchema["status"]);
+            Assert.Contains("catalog Reached", asSchema["note"]);
+            Assert.Contains("\"database catalog: Reached\"", run.Reply(tools));
+            Assert.Equal("ok", run.Row(docs)["status"]);
+            Assert.Contains("\"database catalog: Reached\"", run.Reply(docs));
+            Assert.Equal(12, tool.Requests.Count);
+            Assert.All(tool.Requests, request => Assert.Equal(tool.Requests[0].Body, request.Body));
         }
         finally
         {

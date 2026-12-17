@@ -17,6 +17,8 @@
          reads them from the source folder when it finds it, and from its output folder otherwise. -->
     <None Include="Templates\**" CopyToOutputDirectory="PreserveNewest" />
     <InternalsVisibleTo Include="Exp.Tests" />
+    <!-- What exp and attempt share: the feedback of a verdict and the start of a judge. -->
+    <Compile Include="..\Shared\**\*.cs" LinkBase="Shared" />
   </ItemGroup>
 
 </Project>

@@ -91,10 +91,12 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
         // The document's own name, which the tool invents the way it invents the name of a
         // generated method: our artifact's identity, made the same way at every conversion,
         // so it is deterministic (S2) and carries no record (decisions 010 and 028). Being
-        // unique by construction, nothing here relies on how MyBatis merges two documents of
-        // one namespace, which we have not measured.
-        var mapper = $"{JavaClass.Capitalize(MethodName)}Mapper";
-        var mapperNamespace = string.IsNullOrEmpty(package) ? mapper : $"{package}.{mapper}";
+        // unique, nothing here relies on how MyBatis merges two documents of one namespace,
+        // which we have not measured. The names of the queries are unique in the output
+        // (decision 258), but a query may be named like an entity - a unit Product.jpql, a
+        // method Product - whose own mapper is <package>.<Entity>Mapper: such a name takes the
+        // lowest free number from 02 on, the way decision 258 numbers a name the output holds.
+        var mapperNamespace = MapperNamespace(package, $"{JavaClass.Capitalize(MethodName)}Mapper");
 
         var method = $"{returns} {MethodName}({JavaParameters()});";
 
@@ -126,6 +128,29 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
             new() { Content = method, ContentType = ConversionContentType.JavaQuery },
             new() { Content = document.ToString(), ContentType = ConversionContentType.XML },
         ];
+    }
+
+    /// <summary>
+    /// The namespace of the query's mapper document: &lt;package&gt;.&lt;mapper&gt;, unless an
+    /// entity of the output has its own mapper there (<see cref="MyBatisEntityBuilder.MapperNamespace"/>,
+    /// compared without regard to case), in which case the mapper takes the lowest free number
+    /// from 02 on (<c>ProductMapper02</c>).
+    /// </summary>
+    private string MapperNamespace(string? package, string mapper)
+    {
+        var entityMappers = EntityMaps
+            .Select(map => MyBatisEntityBuilder.MapperNamespace(map.Entity.Namespace, map.Entity.Name))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        string Qualified(string name) => string.IsNullOrEmpty(package) ? name : $"{package}.{name}";
+
+        var candidate = Qualified(mapper);
+        for (var number = 2; entityMappers.Contains(candidate); number++)
+        {
+            candidate = Qualified(QueryMethodNaming.Positional(mapper, number));
+        }
+
+        return candidate;
     }
 
     /// <summary>

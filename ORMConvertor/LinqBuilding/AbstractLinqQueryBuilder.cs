@@ -90,6 +90,9 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
     /// <summary>How a column is reached as a member of its entity in this target's LINQ.</summary>
     protected abstract ILinqMembers Members { get; }
 
+    /// <summary>The member this target's LINQ names the column as (decision 259 asks whether there is one).</summary>
+    protected override string? MemberPathOf(EntityMap map, string column) => Members.PathOf(map, column);
+
     /// <summary>The visitor of the target's provider over a scope of the chain; <paramref name="outer"/> is the visitor of the scope around a subquery (decision 061).</summary>
     protected abstract LinqQueryVisitor CreateVisitor(
         LinqScope scope,

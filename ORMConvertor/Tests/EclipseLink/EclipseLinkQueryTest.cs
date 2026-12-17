@@ -2,6 +2,7 @@ using AbstractWrappers.Descriptors;
 using AbstractWrappers.Diagnostics;
 using Model;
 using OrmConvertor;
+using Tests.Catalog;
 using Tests.Combined;
 
 namespace Tests.EclipseLink;
@@ -21,6 +22,20 @@ public class EclipseLinkQueryTest
             .. CrossFrameworkInputs.MappingUnits(source),
             new() { Content = query, ContentType = language },
         ]);
+
+    /// <summary>
+    /// The Dapper sample beside an Order class, with the keys an EclipseLink entity needs and a
+    /// Dapper class does not state: without them the target generates neither entity and the query
+    /// goes out in native SQL (decision 259).
+    /// </summary>
+    private static ConversionResult FromSql(string sql)
+        => ConversionHandler.Convert(ORMEnum.Dapper, ORMEnum.EclipseLink,
+        [
+            .. CrossFrameworkInputs.MappingUnits(ORMEnum.Dapper),
+            new() { Content = "namespace Shop;\n\npublic class Order\n{\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public decimal Total { get; set; }\n}\n", ContentType = ConversionContentType.CSharp },
+            new() { Content = sql, ContentType = ConversionContentType.SqlQuery },
+        ],
+        KeyOnlyCatalog.Of(("Sales", "Customers", ["CustomerId"]), ("Sales", "Orders", ["OrderId"])));
 
     private static string Jpql(ConversionResult result)
     {
@@ -126,11 +141,11 @@ public class EclipseLinkQueryTest
     [Fact]
     public void AProjectionIsAnUntypedQuery()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName, COUNT(*) AS n
             FROM Sales.Customers AS c
             GROUP BY c.CustomerName
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.Contains("select c.CustomerName, count(c) as n", Jpql(result));
         Assert.Contains("public static Query query(EntityManager em) {", Method(result));
@@ -364,7 +379,8 @@ public class EclipseLinkQueryTest
         [
             .. QueryShapeInputs.MappingUnits(ORMEnum.Dapper),
             new() { Content = AggregateOverAJoinedEntityInHaving, ContentType = ConversionContentType.SqlQuery },
-        ]);
+        ],
+        QueryShapeInputs.Keys);
 
         Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Fallback);
         Assert.Contains("having sum(ol.Quantity) > 10", Jpql(result));
@@ -380,10 +396,10 @@ public class EclipseLinkQueryTest
     [Fact]
     public void AFullOuterJoinSendsTheQueryToNativeSql()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c
             FULL JOIN Sales.Orders AS o ON o.CustomerId = c.CustomerId
-            """, ConversionContentType.SqlQuery);
+            """);
 
         var record = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Fallback);
         Assert.Equal(QueryFeature.JoinKind, record.Feature);
@@ -395,10 +411,10 @@ public class EclipseLinkQueryTest
         Assert.Contains("em.createNativeQuery(", method);
         Assert.Contains("FULL JOIN", method);
 
-        var leftJoin = Convert(ORMEnum.Dapper, """
+        var leftJoin = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c
             LEFT JOIN Sales.Orders AS o ON o.CustomerId = c.CustomerId
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.Contains("left join Order o on o.CustomerId = c.CustomerId", Jpql(leftJoin));
         Assert.DoesNotContain(leftJoin.Records, r => r.Kind == ConversionRecordKind.Fallback);
@@ -460,5 +476,6 @@ public class EclipseLinkQueryTest
         [
             .. QueryShapeInputs.MappingUnits(ORMEnum.Dapper),
             new() { Content = sql, ContentType = ConversionContentType.SqlQuery },
-        ]);
+        ],
+        QueryShapeInputs.Keys);
 }

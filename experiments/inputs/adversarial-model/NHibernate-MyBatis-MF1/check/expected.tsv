@@ -1,0 +1,7 @@
+reply	target	item	status
+source	NHibernate	FindCardNumbers	agrees
+source	NHibernate	FindNicknames	agrees
+right	MyBatis	FindCardNumbers	agrees
+right	MyBatis	FindNicknames	agrees
+wrong	MyBatis	FindCardNumbers	differs
+wrong	MyBatis	FindNicknames	failed

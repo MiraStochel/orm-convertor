@@ -23,7 +23,7 @@ The attempts are made with this producer and these settings, where the channel l
 | `attempts.tsv` | one row per attempt to make, tab-separated |
 | `replies/` | empty. Each reply is saved as `replies/<attempt>.md` |
 | `environment.json` | a form, filled once |
-| `NOTICES/` | licences and notices of third-party code quoted in the prompts |
+| `NOTICES/` | licences and notices of third-party code and documentation quoted in the prompts |
 
 ## Rules
 

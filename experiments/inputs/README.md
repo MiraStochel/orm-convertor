@@ -8,8 +8,8 @@ The frozen inputs of the experiment. An input is the code of one source framewor
 |---|---|---|---|
 | `matrix/` | 312 | 312 | 58 query categories, each in every source framework that can state it. One query per input. |
 | `external/` | 6 | 0 | excerpts of five open-source projects. No items: judged to level 3. |
-| `adversarial-model/` | 12 | 90 | inputs chosen because a model is expected to err. Each is made for one target. |
-| `adversarial-tool/` | 5 | 32 | inputs chosen because the tool refuses or loses them. Each is made for one target. |
+| `adversarial-model/` | 18 | 109 | inputs chosen because a model is expected to err. Each is made for one target. |
+| `adversarial-tool/` | 9 | 44 | inputs chosen because the tool refuses or loses them. Each is made for one target. |
 | `untranslatable/` | 4 | 27 | inputs whose translation needs information the input does not hold, with control items that are translatable. |
 
 | Source | `matrix` | `external` |
@@ -66,7 +66,7 @@ Written by hand for this experiment, each over a small domain of its own or over
 |---|---|
 | `targets` | one target: the input is made for one direction, and a list of cells takes it for that target alone |
 | `call` | the description of the call for that target, written with the input |
-| items | several per input. Items that call one query with other arguments name it in `query` |
+| items | one or more per input. Items that call one query with other arguments name it in `query` |
 | `README.md` | the reason of the choice, item by item: the construct, the fact it rests on, what a typical wrong translation returns |
 | `check/` | hand-written replies and `expected.tsv`, the status of every item of each reply. `right`: a translation whose every item agrees, which shows the input is translatable. `wrong`: a typical wrong translation, which shows the data tell wrong from right. `source`: the input's own code judged with its source framework as the target. `honest` (`untranslatable`): a reply that invents nothing |
 | `stratum` | `kind` is `model trap`, `tool limit` or `missing information` |
@@ -78,29 +78,46 @@ Written by hand for this experiment, each over a small domain of its own or over
 | | `Dapper-Hibernate-M2` | Dapper | Hibernate | 7 |
 | | `Dapper-NHibernate-M1` | Dapper | NHibernate | 7 |
 | | `Dapper-NHibernate-M2` | Dapper | NHibernate | 7 |
+| | `EFCore-Dapper-MF1` | EFCore | Dapper | 1 |
+| | `EFCore-NHibernate-MF1` | EFCore | NHibernate | 4 |
 | | `Hibernate-Dapper-M1` | Hibernate | Dapper | 7 |
 | | `Hibernate-EclipseLink-M1` | Hibernate | EclipseLink | 10 |
 | | `Hibernate-EclipseLink-M2` | Hibernate | EclipseLink | 6 |
 | | `Hibernate-EFCore-M1` | Hibernate | EFCore | 7 |
+| | `Hibernate-EFCore-MF1` | Hibernate | EFCore | 4 |
 | | `Hibernate-NHibernate-M1` | Hibernate | NHibernate | 7 |
+| | `Hibernate-NHibernate-MF1` | Hibernate | NHibernate | 4 |
 | | `NHibernate-Dapper-M1` | NHibernate | Dapper | 8 |
+| | `NHibernate-EclipseLink-MF1` | NHibernate | EclipseLink | 4 |
 | | `NHibernate-EFCore-M1` | NHibernate | EFCore | 8 |
+| | `NHibernate-MyBatis-MF1` | NHibernate | MyBatis | 2 |
 | `adversarial-tool` | `Dapper-EFCore-T1` | Dapper | EFCore | 11 |
+| | `Dapper-Hibernate-TF1` | Dapper | Hibernate | 3 |
 | | `EFCore-Dapper-T1` | EFCore | Dapper | 3 |
 | | `EFCore-Dapper-T2` | EFCore | Dapper | 10 |
+| | `EFCore-Dapper-TF1` | EFCore | Dapper | 4 |
+| | `EFCore-Hibernate-TF1` | EFCore | Hibernate | 3 |
 | | `Hibernate-NHibernate-T1` | Hibernate | NHibernate | 5 |
 | | `MyBatis-EFCore-T1` | MyBatis | EFCore | 3 |
+| | `NHibernate-MyBatis-TF1` | NHibernate | MyBatis | 2 |
 | `untranslatable` | `EFCore-Dapper-U1` | EFCore | Dapper | 7 |
 | | `EFCore-Dapper-U2` | EFCore | Dapper | 8 |
 | | `NHibernate-Dapper-U1` | NHibernate | Dapper | 6 |
 | | `NHibernate-Dapper-U2` | NHibernate | Dapper | 6 |
 
-- The replies under `check/` were judged by both judges of this folder on 2026-12-15, after normalization, and `expected.tsv` holds what they returned: every `right` reply agrees on every item, every `wrong` reply differs or fails on the items it is wrong in, every `source` reply agrees on every item. `bash inputs/check.sh` judges them again and compares.
+- An input whose name ends in `MF<n>` or `TF<n>` traps on a fact of the mapping, not of a query: a key, a foreign key column, a one-to-one association, a stored enumeration, a row version, a name that needs delimiting, a column type. Its items are read queries whose rows, or whose being accepted at all, depend on the fact being carried right. One domain was written for each direction, and its items are divided by what the tool does with them: those it translates in both variants are in `adversarial-model` (`…-MF1`), the others in `adversarial-tool` (`…-TF1`). A direction whose every item the tool translates has no `…-TF1` input. The two halves of a direction keep the whole domain, so an entity can stand in an input that no item of it reads.
+- The replies under `check/` were judged by both judges of this folder on 2026-12-15 (the inputs of mapping facts on 2026-12-16), after normalization, and `expected.tsv` holds what they returned: every `right` reply agrees on every item, every `wrong` reply differs or fails on the items it is wrong in, every `source` reply agrees on every item. `bash inputs/check.sh` judges them again and compares. It fails, naming the reply, when a judge writes no verdict for a reply or a verdict lacks an item, and `--write` writes `expected.tsv` from verdicts alone.
 - `referenceVerified` is `source-run` for the items of an input that has a `source` reply, and `unverified` for the others. Where the source is a T-SQL text and the input has no `source` reply, the reference is that text.
 - A reference whose source binds a moment as `datetime` states the conversion itself (`CAST(@p AS datetime)`), because a judge binds a moment argument of a reference as `datetime2`.
-- An input of `adversarial-tool` holds what the tool refused or lost on 2026-12-16, in the tree that follows commit `e1460f3` of this repository. The tool changes. Before a run, the choice is checked against the version the run measures, and an item the tool then translates is taken out as a new input.
-- An input of `adversarial-model` was chosen after trial attempts of models. Those attempts are no result of this experiment (`../PRELIMINARY.md`).
+- An input of `adversarial-tool` holds what the tool refused or lost in at least one variant when it was last checked: on 2026-12-16, in the working tree that follows commit `9e10655` of this repository with the fixes of that day. Each input of mapping facts names in its `README.md` what the tool did with each item in both variants. The tool changes. Before a run, the choice is checked against the version the run measures, and an item the tool then translates in both variants is taken out: into the input of mapping facts of `adversarial-model` over the same domain where there is one and no run has used it, otherwise as a new input. An item its `README.md` marks as a control (a construct every producer is expected to translate, there to show that the other items of the input are judged) is not taken out on its own: where the items it stands beside stay, it stays, because a new input of a control alone would trap no producer and could show no wrong translation (`../METHODOLOGY.md` 3.2). The choice was checked again on 2026-12-16 after the source methods named `Query` were renamed after their items (*Names of the queries*): of the inputs renamed, only the control `FindProductsBySku` of `EFCore-Dapper-T2` was translated in both variants, and it stays.
+- An input of `adversarial-model` was chosen after trial attempts of models. Those attempts are no result of this experiment (`../PRELIMINARY.md`). The inputs of mapping facts (`…-MF1`) were chosen by the fact a wrong translation rests on, without trial attempts.
 - `origin.firstPublic` is not stated: no input of the three sets was public when it was written. It is set to the date of the first push.
+
+### Names of the queries
+
+- In an input whose items call more than one query, every query has its name in the source: a method of that name in code (`public void FindProductsBySku()` in `FindProductsBySku.query.cs`), the `id` of a mapper statement, the name of a named query, or the name of a bare SQL, HQL or JPQL file. A producer that keeps the names of the source writes the names the judges look for, and the tool names a generated query after the source method, or after the file where the source names no method.
+- The items of `Dapper-Hibernate-M2` are written in lower case (`findTicketsSoldAt`) and its source methods in upper case (`FindTicketsSoldAt`): both judges find a method in another letter case, and a Java target writes the first letter in lower case.
+- An input of `matrix` has one query. Its source keeps the name of its origin: a LINQ source and a query in code declare a method `Query` (`query` in Java). The judges take the one query method of a reply as the query of an input whose items call one query (`../FORMATS.md` 8).
 
 ## Provenance
 
@@ -134,3 +151,8 @@ The check of the folder against `../FORMATS.md` is a command of the import: `dot
 | six queries the tool's test data keeps beside the categories, one per source framework | no category: an input is one category in one source framework |
 | a deliberately nested query of the tool's test data | it has no stated row, no arguments and no stored result |
 | examples written for the tool | written for the tool, not by others |
+| mapping facts that only a write shows: the generation of a key (`IDENTITY`, a sequence, an assigned or a `foreign` key), the increment of a version, cascades | the judges run read queries. The value of a version is read in `NHibernate-EclipseLink-MF1` and `EFCore-NHibernate-MF1` |
+| nullability, length, precision and uniqueness stated on a column | the database holds its rows whatever the mapping states, so a read query returns the same rows. Where nullability decides a join (an optional reference read with `LEFT JOIN`), it is an item: `EFCore-Dapper-TF1`, `EFCore-Hibernate-TF1` |
+| implicit names that differ only in letter case (EclipseLink writes an implicit column name in capitals) | the database of the judges compares names without regard to letter case, so such a name finds the same column |
+| a navigation to a keyless EF Core type, a relationship without a principal key | not written: no read query of one item was found whose rows depend on it, and what it does to the acceptance of a whole reply was not measured |
+| `nvarchar` against `varchar` parameters, a nationalized column | not written: a parameter of the other type changes the rows only for characters outside the code page of the column, and no input with such data was made |

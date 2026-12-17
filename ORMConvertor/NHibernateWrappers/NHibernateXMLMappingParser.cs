@@ -1877,8 +1877,20 @@ public class NHibernateXMLMappingParser(
                 });
             }
 
-            // <one-to-one> admits no column by schema, so only <many-to-one> can state any.
+            // <one-to-one> admits no column by schema, so only <many-to-one> can state any. A
+            // constrained <one-to-one> without property-ref is the shared primary key: NHibernate
+            // joins the entity's own key with the key of the other one, so its columns are the
+            // identifier's, which pair with the referenced key as any stated columns do and give
+            // the inverse <one-to-one> of the other side its pairs too (decision 012).
             var columns = ReadRelationColumns(relation);
+            if (columns is null or { Count: 0 }
+                && role == RelationRole.Owning
+                && relation.Name.LocalName == "one-to-one"
+                && string.IsNullOrWhiteSpace(relation.Attribute("property-ref")?.Value)
+                && identifierColumns.Count > 0)
+            {
+                columns = [.. identifierColumns];
+            }
 
             using (Scope(relation, relation: true))
             {

@@ -100,7 +100,7 @@ if (!string.IsNullOrEmpty(address))
         {
             Content = new StringContent(body.ToJsonString(), utf8, "application/json"),
         };
-        message.Headers.TryAddWithoutValidation("authorization", "Bearer credential-of-the-stub-account");
+        message.Headers.TryAddWithoutValidation("authorization", "Bearer stub-credential");
         using var response = http.Send(message);
         using var reader = new StreamReader(response.Content.ReadAsStream(), utf8);
         var answer = JsonNode.Parse(reader.ReadToEnd());

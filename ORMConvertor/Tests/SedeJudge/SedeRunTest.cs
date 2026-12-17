@@ -122,6 +122,12 @@ public class SedeRunTest(ITestOutputHelper output)
 
         var source = run.Source(key);
         Assert.True(source.Ran, source.Describe());
+
+        if (run.JudgeLeavesOut(key) is { } reason)
+        {
+            Assert.Skip($"{key} is left out of the judge: {reason}");
+        }
+
         Assert.True(run.AgreesWithJudge(key) == true, $"{key}: the source differs from the judge: {run.JudgeDifference(key)}");
     }
 

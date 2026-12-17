@@ -654,7 +654,7 @@ public class EFCoreEntityBuilder : AbstractEntityBuilder
     /// </summary>
     private void ReportVersionIncrementLoss(EntityMap entityMap, PropertyMap propertyMap)
     {
-        if (!propertyMap.IsVersion || propertyMap.IsApplicationManagedVersion || IsStoreGeneratedVersion(propertyMap))
+        if (!propertyMap.IsVersion || propertyMap.IsApplicationManagedVersion || IsBinaryVersion(propertyMap))
         {
             return;
         }
@@ -674,25 +674,11 @@ public class EFCoreEntityBuilder : AbstractEntityBuilder
     }
 
     /// <summary>
-    /// Whether the version's value is produced by the database rather than by the framework
-    /// that maps it. A binary version is the shape of a SQL Server rowversion column, which
-    /// the store fills on every write, and where no type family arrived a byte array is the
-    /// only language type such a column has; a numeric or date-time version is one the
-    /// source's framework increments itself - JPA's @Version int, NHibernate's version
-    /// element over Int32. The NHibernate builder reads the family the same way when it
-    /// decides on generated="always".
-    /// </summary>
-    private static bool IsStoreGeneratedVersion(PropertyMap propMap)
-        => propMap.Type is DatabaseType.Binary or DatabaseType.VarBinary or DatabaseType.Blob
-           || (propMap.Type is null
-               && propMap.Property.Type is { Category: LangTypeCategory.Scalar, ScalarType: ScalarType.ByteArray });
-
-    /// <summary>
     /// Whether the property is written as [Timestamp]: a version the store produces, which a
     /// stated application-managed version never is (decision 116).
     /// </summary>
     private static bool WritesTimestamp(PropertyMap propMap)
-        => propMap.IsVersion && !propMap.IsApplicationManagedVersion && IsStoreGeneratedVersion(propMap);
+        => propMap.IsVersion && !propMap.IsApplicationManagedVersion && IsBinaryVersion(propMap);
 
     /// <summary>
     /// Builds the property attributes for EF Core.

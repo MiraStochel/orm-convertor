@@ -236,17 +236,17 @@ public class VersionColumnTest
     }
 
     [Fact]
-    public void NHibernateVersionWithoutAStatedTypeClaimsOnlyTheFlag()
+    public void NHibernateVersionOverAByteArrayWithoutAStatedTypeIsTheBinaryTheDatabaseGenerates()
     {
         var builder = new NHibernateEntityBuilder();
         new EFCoreEntityParser(builder).Parse(VersionedSource);
 
         var mapping = builder.Build().Single(o => o.ContentType == Model.ConversionContentType.XML).Content;
 
-        // No type family arrived, so neither type nor generated is claimed - NHibernate
-        // infers the type from the persistent class, as with any property.
-        Assert.Contains("<version name=\"RowVersion\">", mapping);
-        Assert.DoesNotContain("generated=", mapping);
+        // No type family arrived, but the byte array is the row version the source states:
+        // a version element without a type is Int32 in NHibernate, whatever the property
+        // (Combined/BinaryVersionWithoutCatalogTest), so the binary type is written.
+        Assert.Contains("<version name=\"RowVersion\" generated=\"always\" type=\"binary\"", mapping);
     }
 
     [Fact]
@@ -271,7 +271,7 @@ public class VersionColumnTest
 
         // The schema admits a single <version> element; the second flag is a loss, and
         // the column itself survives as a plain property.
-        Assert.Contains("<version name=\"RowVersion\">", mapping);
+        Assert.Contains("<version name=\"RowVersion\" generated=\"always\" type=\"binary\"", mapping);
         Assert.Contains("<property name=\"SecondVersion\"", mapping);
 
         var loss = Assert.Single(builder.Records, r =>

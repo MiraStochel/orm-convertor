@@ -35,6 +35,7 @@ One file per producer: `producers/<key>.json`. The file fixes the settings of th
 | `extra.reasoningTokensInOutput` | `false` where the endpoint reports reasoning tokens outside its output tokens. Default `true` |
 | `extra.timeoutSeconds` | per request. Default 3600 |
 | `extra.headers` | further request headers. No credentials |
+| `extra.maxToolCalls` | the bound of tool calls of one attempt of the variant `tools`, 0 to 1000. Default 10. Not sent |
 
 ## `anthropic`
 
@@ -48,9 +49,9 @@ One file per producer: `producers/<key>.json`. The file fixes the settings of th
 | `extra.anthropicVersion` | header `anthropic-version`. Default `2026-10-21` |
 | `extra.anthropicBeta` | header `anthropic-beta`: a string or an array |
 | `extra.<field>` | any other field is merged into the request body: `"thinking": { "type": "adaptive" }` |
-| `extra.reasoningTokensInOutput`, `extra.timeoutSeconds`, `extra.headers` | as for `openai` |
+| `extra.reasoningTokensInOutput`, `extra.timeoutSeconds`, `extra.headers`, `extra.maxToolCalls` | as for `openai` |
 
-No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver refuses the file.
+No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver refuses the file. The tools of the variant `tools` are the driver's, declared by it alone.
 
 ## `client`
 
@@ -74,13 +75,13 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 | `extra.volatilePatterns` | regular expressions of further volatile parts of the context |
 | `extra.stopAfterAttempts`, `extra.pauseSecondsBetweenAttempts`, `extra.stopAtUtilization` | bounds for a usage window |
 
-`measuredContext` holds for one version of the client at one site. A new version of the client is measured again.
+`measuredContext` holds for one version of the client at one site. A new version of the client is measured again. A client does not serve the variant `tools`: the call stops before it sends anything.
 
 ## `orm-convertor-http`
 
 | Field | Meaning |
 |---|---|
-| `url` | instance for the variant `schema`, with the path base: `http://localhost:5072/orm` |
+| `url` | instance for the variants `schema`, `tools` and `docs` (the tool takes a cell of either as one of `schema`), with the path base: `http://localhost:5072/orm` |
 | `version` | released version of the tool. The driver refuses an instance that reports another |
 | `machine` | the cost of a conversion is its time × the machine rate |
 | `extra.urlNoSchema` | instance for the variant `no-schema`, started without a catalog connection |
@@ -90,4 +91,15 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 | `extra.warmRepeats` | default: until at least 3 requests and 1 s |
 | `extra.stopCommand`, `extra.startCommand`, `extra.readyUrl` | for `--cold`, instance of `url` |
 | `extra.stopCommandNoSchema`, `extra.startCommandNoSchema`, `extra.readyUrlNoSchema` | for `--cold`, instance of `urlNoSchema` |
-| `extra.timeoutSeconds` | default 600 |
+| `extra.commandTimeoutSeconds` | for `--cold`: the longest a stop command may run. Default 120 |
+| `extra.readyTimeoutSeconds` | for `--cold`: the longest the instance may take after its start command to answer the ready address. Default 120 |
+| `extra.timeoutSeconds` | per request. Default 600 |
+
+**The build of the instances.** The tool reports in `toolVersion` its version number alone (`2.4.2`), not the commit it was built from, so the driver cannot tell a build of the release tag from a build of a later tree that carries the same number. A run measures a released version ([`METHODOLOGY.md`](../METHODOLOGY.md), 9 and 10), so before the first attempt the operator:
+
+1. checks out the tag the producer file names (`git worktree add <folder> <version>`) and publishes the application from that checkout (`dotnet publish <folder>/ORMConvertor/ORMConvertorAPI/ORMConvertorAPI.csproj -c Release -o <publish folder>`);
+2. starts both instances from that publish folder, the one of `url` with the catalog connection and the one of `urlNoSchema` without it;
+3. reads the informational version of the published `ORMConvertorAPI.dll`, which carries `+<commit>` after the number (PowerShell: `(Get-Item <publish folder>/ORMConvertorAPI.dll).VersionInfo.ProductVersion`), and checks that the commit is the one the tag names (`git rev-list -n 1 <version>`);
+4. writes that commit into `sites` of `run.json`, beside the site.
+
+An instance started from the working tree, or with `dotnet run`, is no measured version, whatever it reports.

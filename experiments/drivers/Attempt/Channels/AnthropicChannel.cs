@@ -7,7 +7,10 @@ namespace Experiments.Drivers.Attempts.Channels;
 /// The protocol <c>anthropic</c>: the Messages API of the vendor, streamed. The request is one user
 /// message with <c>max_tokens</c>, and <c>output_config.effort</c> where the producer file sets an
 /// effort. It carries no system prompt, no tool, no cache marker and no fallback model: the model
-/// that answers is the one the producer file names.
+/// that answers is the one the producer file names. In the variant <c>tools</c> the request declares
+/// the driver's tools, a call streams as a <c>tool_use</c> block with <c>input_json_delta</c>
+/// fragments, and the next request carries the assistant turn with every block as it came, thinking
+/// blocks and their signatures included, and one <c>tool_result</c> block per result.
 /// </summary>
 internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(producer)
 {
@@ -17,7 +20,7 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
 
     private static readonly HashSet<string> Settings = new(StringComparer.Ordinal)
     {
-        "anthropicVersion", "anthropicBeta", "reasoningTokensInOutput", "timeoutSeconds", "headers",
+        "anthropicVersion", "anthropicBeta", "reasoningTokensInOutput", "timeoutSeconds", "headers", "maxToolCalls",
     };
 
     protected override ISet<string> DriverFields => Settings;
@@ -56,14 +59,19 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
         return base.PrepareAsync(run, options, output, cancellation);
     }
 
-    protected override JsonObject Body(string prompt)
+    protected override JsonObject Body(JsonArray messages, JsonArray? tools)
     {
         var body = new JsonObject
         {
             ["model"] = Producer.Model,
             ["max_tokens"] = Producer.MaxTokens,
-            ["messages"] = new JsonArray(new JsonObject { ["role"] = "user", ["content"] = prompt }),
+            ["messages"] = messages.DeepClone(),
         };
+
+        if (tools is not null)
+        {
+            body["tools"] = tools.DeepClone();
+        }
 
         if (Producer.Temperature is double temperature)
         {
@@ -79,6 +87,59 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
         return WithExtra(body);
     }
 
+    protected override JsonArray Declare(IReadOnlyList<ToolSpec> tools) =>
+        new([.. tools.Select(tool => (JsonNode)new JsonObject
+        {
+            ["name"] = tool.Name,
+            ["description"] = tool.Description,
+            ["input_schema"] = tool.Parameters.DeepClone(),
+        })]);
+
+    protected override IReadOnlyList<ToolCall> CallsOf(StreamState state, int request)
+    {
+        var calls = new List<ToolCall>();
+        foreach (var (index, call) in state.Calls)
+        {
+            call.Id ??= $"toolu_{request}_{index}";
+            if (state.Blocks.TryGetValue(index, out var block))
+            {
+                block["id"] = call.Id;
+            }
+
+            calls.Add(new ToolCall(call.Id, call.Name, call.Arguments.ToString()));
+        }
+
+        return calls;
+    }
+
+    protected override void AppendTurn(JsonArray messages, StreamState state, IReadOnlyList<(ToolCall Call, string Result)> results)
+    {
+        // The turn goes back as it came: every block in its order, thinking and redacted thinking
+        // unchanged. Only a text block left empty is dropped, which the API does not take.
+        var content = new JsonArray();
+        foreach (var (_, block) in state.Blocks)
+        {
+            if (Json.Str(block, "type") == "text" && (Json.Str(block, "text") ?? string.Empty).Length == 0)
+            {
+                continue;
+            }
+
+            content.Add(block.DeepClone());
+        }
+
+        messages.Add(new JsonObject { ["role"] = "assistant", ["content"] = content });
+        messages.Add(new JsonObject
+        {
+            ["role"] = "user",
+            ["content"] = new JsonArray([.. results.Select(result => (JsonNode)new JsonObject
+            {
+                ["type"] = "tool_result",
+                ["tool_use_id"] = result.Call.Id,
+                ["content"] = result.Result,
+            })]),
+        });
+    }
+
     protected override void Headers(HttpRequestHeaders headers)
     {
         headers.TryAddWithoutValidation("x-api-key", Producer.ApiKey());
@@ -92,6 +153,7 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
 
     protected override void Handle(string? eventName, JsonObject data, StreamState state, Func<double> clock)
     {
+        var index = (int)(Json.Long(data, "index") ?? 0);
         switch (Json.Str(data, "type") ?? eventName)
         {
             case "message_start":
@@ -104,9 +166,30 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
 
                 break;
 
+            case "content_block_start":
+                // The block as it starts. The deltas below complete it, so that it can go back unchanged.
+                if (Json.Obj(data, "content_block") is { } started)
+                {
+                    var block = started.DeepClone().AsObject();
+                    state.Blocks[index] = block;
+                    if (Json.Str(block, "type") == "tool_use")
+                    {
+                        var call = new StreamedCall { Id = Json.Str(block, "id"), Name = Json.Str(block, "name") ?? string.Empty };
+                        if (Json.Obj(block, "input") is { Count: > 0 } whole)
+                        {
+                            call.Arguments.Append(whole.ToJsonString(Json.Compact));
+                        }
+
+                        state.Calls[index] = call;
+                    }
+                }
+
+                break;
+
             case "content_block_delta":
                 var delta = Json.Obj(data, "delta");
                 var kind = Json.Str(delta, "type");
+                state.Blocks.TryGetValue(index, out var current);
 
                 // A signature closes a thinking block. It is no token of the reply.
                 if (kind != "signature_delta" && state.FirstTokenSeconds is null)
@@ -117,11 +200,43 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
                 switch (kind)
                 {
                     case "text_delta":
-                        state.Reply.Append(Json.Str(delta, "text"));
+                        var text = Json.Str(delta, "text");
+                        state.Reply.Append(text);
+                        Append(current, "text", text);
                         break;
                     case "thinking_delta":
-                        state.Reasoning.Append(Json.Str(delta, "thinking"));
+                        var thinking = Json.Str(delta, "thinking");
+                        state.Reasoning.Append(thinking);
+                        Append(current, "thinking", thinking);
                         break;
+                    case "signature_delta":
+                        Append(current, "signature", Json.Str(delta, "signature"));
+                        break;
+                    case "input_json_delta":
+                        if (state.Calls.TryGetValue(index, out var call))
+                        {
+                            call.Arguments.Append(Json.Str(delta, "partial_json"));
+                        }
+
+                        break;
+                    case "citations_delta" when current is not null && Json.Obj(delta, "citation") is { } citation:
+                        if (current["citations"] is not JsonArray citations)
+                        {
+                            current["citations"] = citations = [];
+                        }
+
+                        citations.Add(citation.DeepClone());
+                        break;
+                }
+
+                break;
+
+            case "content_block_stop":
+                // The input of a tool call is whole now: the block that goes back carries it as an object.
+                if (state.Blocks.TryGetValue(index, out var stopped) && state.Calls.TryGetValue(index, out var finished))
+                {
+                    var arguments = finished.Arguments.ToString();
+                    stopped["input"] = Json.TryParse(arguments.Trim().Length == 0 ? "{}" : arguments) is JsonObject input ? input : new JsonObject();
                 }
 
                 break;
@@ -154,6 +269,14 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
                 state.Error = $"the API reported {Json.Str(error, "type") ?? "an error"}: {Text.OneLine(Json.Str(error, "message"), 300)}";
                 break;
         }
+
+        static void Append(JsonObject? block, string field, string? piece)
+        {
+            if (block is not null && piece is not null)
+            {
+                block[field] = (Json.Str(block, field) ?? string.Empty) + piece;
+            }
+        }
     }
 
     protected override void Finish(StreamState state, AttemptOutcome outcome)
@@ -182,7 +305,7 @@ internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(pro
             case "max_tokens":
                 outcome.Status = AttemptOutcome.Truncated;
                 break;
-            case "end_turn" or "stop_sequence" or null:
+            case "end_turn" or "stop_sequence" or "tool_use" or null:
                 break;
             default:
                 outcome.Notes.Add($"stop_reason={state.StopReason}");

@@ -7,17 +7,19 @@ namespace Experiments.Drivers.Attempts.Channels;
 /// <summary>
 /// The protocol <c>openai</c>: a chat completion of an OpenAI-compatible endpoint, streamed, with
 /// the usage asked for in the last chunk. It serves a vendor's API (channel <c>api</c>) and a server
-/// that runs open weights (channel <c>local</c>).
+/// that runs open weights (channel <c>local</c>). In the variant <c>tools</c> the request declares
+/// the tools as functions, a call streams as <c>delta.tool_calls</c>, and the next request carries
+/// the assistant message with its calls and one <c>tool</c> message per result.
 /// </summary>
 internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(producer)
 {
-    private static readonly HashSet<string> Settings = new(StringComparer.Ordinal) { "reasoningTokensInOutput", "timeoutSeconds", "headers" };
+    private static readonly HashSet<string> Settings = new(StringComparer.Ordinal) { "reasoningTokensInOutput", "timeoutSeconds", "headers", "maxToolCalls" };
 
     protected override ISet<string> DriverFields => Settings;
 
     protected override Uri Endpoint => new((Producer.Url ?? throw new DriverException($"{Producer.File}: \"url\" is missing.")) + "/chat/completions");
 
-    protected override JsonObject Body(string prompt)
+    protected override JsonObject Body(JsonArray messages, JsonArray? tools)
     {
         var body = new JsonObject();
         if (Producer.Model is not null)
@@ -25,7 +27,12 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
             body["model"] = Producer.Model;
         }
 
-        body["messages"] = new JsonArray(new JsonObject { ["role"] = "user", ["content"] = prompt });
+        body["messages"] = messages.DeepClone();
+        if (tools is not null)
+        {
+            body["tools"] = tools.DeepClone();
+        }
+
         if (Producer.Temperature is double temperature)
         {
             body["temperature"] = temperature;
@@ -49,6 +56,46 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
         body["stream"] = true;
         body["stream_options"] = new JsonObject { ["include_usage"] = true };
         return WithExtra(body);
+    }
+
+    protected override JsonArray Declare(IReadOnlyList<ToolSpec> tools) =>
+        new([.. tools.Select(tool => (JsonNode)new JsonObject
+        {
+            ["type"] = "function",
+            ["function"] = new JsonObject { ["name"] = tool.Name, ["description"] = tool.Description, ["parameters"] = tool.Parameters.DeepClone() },
+        })]);
+
+    protected override IReadOnlyList<ToolCall> CallsOf(StreamState state, int request)
+    {
+        var calls = new List<ToolCall>();
+        foreach (var (index, call) in state.Calls)
+        {
+            call.Id ??= $"call_{request}_{index}";
+            calls.Add(new ToolCall(call.Id, call.Name, call.Arguments.ToString()));
+        }
+
+        return calls;
+    }
+
+    protected override void AppendTurn(JsonArray messages, StreamState state, IReadOnlyList<(ToolCall Call, string Result)> results)
+    {
+        var text = state.Reply.ToString();
+        messages.Add(new JsonObject
+        {
+            ["role"] = "assistant",
+            ["content"] = text.Length > 0 ? text : null,
+            ["tool_calls"] = new JsonArray([.. results.Select(result => (JsonNode)new JsonObject
+            {
+                ["id"] = result.Call.Id,
+                ["type"] = "function",
+                ["function"] = new JsonObject { ["name"] = result.Call.Name, ["arguments"] = result.Call.Arguments.Length > 0 ? result.Call.Arguments : "{}" },
+            })]),
+        });
+
+        foreach (var (call, result) in results)
+        {
+            messages.Add(new JsonObject { ["role"] = "tool", ["tool_call_id"] = call.Id, ["content"] = result });
+        }
     }
 
     protected override void Headers(HttpRequestHeaders headers)
@@ -95,13 +142,43 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
         var delta = Json.Obj(choice, "delta");
         var text = Json.Str(delta, "content");
         var reasoning = Json.Str(delta, "reasoning_content") ?? Json.Str(delta, "reasoning");
-        if ((text is { Length: > 0 } || reasoning is { Length: > 0 }) && state.FirstTokenSeconds is null)
+        var calls = Json.Arr(delta, "tool_calls");
+        if ((text is { Length: > 0 } || reasoning is { Length: > 0 } || calls is { Count: > 0 }) && state.FirstTokenSeconds is null)
         {
             state.FirstTokenSeconds = clock();
         }
 
         state.Reply.Append(text);
         state.Reasoning.Append(reasoning);
+
+        // A call streams in pieces under its index: the first piece carries the identifier and the
+        // name, every piece a fragment of the arguments. A server that sends a call whole sends one piece.
+        for (var position = 0; position < (calls?.Count ?? 0); position++)
+        {
+            if (calls![position] is not JsonObject piece)
+            {
+                continue;
+            }
+
+            var index = (int)(Json.Long(piece, "index") ?? position);
+            if (!state.Calls.TryGetValue(index, out var call))
+            {
+                state.Calls[index] = call = new StreamedCall();
+            }
+
+            if (Json.Str(piece, "id") is { Length: > 0 } id)
+            {
+                call.Id = id;
+            }
+
+            var function = Json.Obj(piece, "function");
+            if (Json.Str(function, "name") is { Length: > 0 } name && call.Name.Length == 0)
+            {
+                call.Name = name;
+            }
+
+            call.Arguments.Append(Json.Str(function, "arguments"));
+        }
 
         if (Json.Str(choice, "finish_reason") is { Length: > 0 } finish)
         {
@@ -138,7 +215,7 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
             case "length":
                 outcome.Status = AttemptOutcome.Truncated;
                 break;
-            case "stop" or null:
+            case "stop" or "tool_calls" or null:
                 break;
             default:
                 outcome.Notes.Add($"finish_reason={state.StopReason}");

@@ -160,17 +160,49 @@ internal sealed class TestRun : IDisposable
         return row;
     }
 
+    /// <summary>The documentation of EF Core in a corpus of two files, as `exp corpus fetch` leaves it: its manifest in prompts/ and the files under corpus/. MyBatis is named without documentation.</summary>
+    public const string CorpusGuide = "# Querying\n\n## Group by\n\nUse `GroupBy` with `Sum` and a filter on the groups after it, as a SQL `having` does.\n\n## Like\n\nUse `EF.Functions.Like` for a pattern with wildcards.\n\n[!code-csharp[Main](../samples/Like.cs?name=Like)]\n\n## Hidden\n\nThis passage names ORMConvertor and like and having, so it is never shown.\n";
+
+    public const string CorpusSample = "namespace S;\n\n#region Like\nvar found = ctx.Products.Where(p => EF.Functions.Like(p.Name, \"a%\"));\n#endregion\n";
+
+    public void Corpus()
+    {
+        var files = new (string Path, string Format, string Text)[] { ("docs/guide.md", "markdown", CorpusGuide), ("samples/Like.cs", "code", CorpusSample) };
+        var sources = new JsonArray();
+        foreach (var (path, format, text) in files)
+        {
+            var file = Path.Combine(Root, "corpus", "EFCore", path.Replace('/', Path.DirectorySeparatorChar));
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.WriteAllText(file, text, new UTF8Encoding(false));
+            sources.Add(new JsonObject { ["path"] = path, ["format"] = format, ["url"] = "https://example.org/" + path, ["sha256"] = Sha(text) });
+        }
+
+        Directory.CreateDirectory(Path.Combine(Root, "prompts"));
+        File.WriteAllText(Path.Combine(Root, "prompts", "forbidden.txt"), "# names\nORMConvertor\n");
+        File.WriteAllText(Path.Combine(Root, "prompts", "corpus.json"), new JsonObject
+        {
+            ["frameworks"] = new JsonObject
+            {
+                ["EFCore"] = new JsonObject { ["version"] = "10.0.10", ["title"] = "EF Core test documentation", ["licence"] = "CC-BY-4.0", ["sources"] = sources },
+                ["MyBatis"] = new JsonObject { ["version"] = "3.5.19", ["excluded"] = "not in the test corpus", ["sources"] = new JsonArray() },
+            },
+        }.ToJsonString());
+    }
+
     public string Reply(string attempt) => File.ReadAllText(Path.Combine(Folder, "attempts", attempt, "reply.md"));
 
     public bool HasReply(string attempt) => File.Exists(Path.Combine(Folder, "attempts", attempt, "reply.md"));
 
     public string AttemptFile(string attempt, string name) => Path.Combine(Folder, "attempts", attempt, name);
 
-    public async Task<(int Exit, string Output, string Error)> MakeAsync(string producer, params string[] more)
+    public Task<(int Exit, string Output, string Error)> MakeAsync(string producer, params string[] more) => MakeAsync(null, producer, more);
+
+    /// <summary>Makes the attempts with <paramref name="judge"/> standing in for the start of a judge.</summary>
+    public async Task<(int Exit, string Output, string Error)> MakeAsync(Func<Shared.JudgeProcess, CancellationToken, Task<int>>? judge, string producer, params string[] more)
     {
         var output = new StringWriter();
         var error = new StringWriter();
-        var exit = await Cli.RunAsync(["make", Folder, "--producer", producer, "--site", "test-site", .. more], output, error, TestContext.Current.CancellationToken);
+        var exit = await Cli.RunAsync(["make", Folder, "--producer", producer, "--site", "test-site", .. more], output, error, TestContext.Current.CancellationToken, judge);
         return (exit, output.ToString(), error.ToString());
     }
 

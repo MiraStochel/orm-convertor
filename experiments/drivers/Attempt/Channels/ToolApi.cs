@@ -184,7 +184,7 @@ internal static class ToolApi
         }
 
         var dot = name.IndexOf('.');
-        return dot > 0 ? $"{name[..dot]}-{count}{name[dot..]}" : $"{name}-{count}";
+        return dot > 0 ? $"{name[..dot]}{count}{name[dot..]}" : $"{name}{count}";
     }
 
     /// <summary>A fence longer than every run of backticks in the content.</summary>

@@ -2,6 +2,7 @@ using AbstractWrappers.Descriptors;
 using AbstractWrappers.Diagnostics;
 using Model;
 using OrmConvertor;
+using Tests.Catalog;
 using Tests.Combined;
 
 namespace Tests.Hibernate;
@@ -19,10 +20,23 @@ public class HibernateJpqlQueryBuilderTest
             new() { Content = query, ContentType = language },
         ]);
 
+    /// <summary>
+    /// The Dapper sample beside an Order class, with the keys a Hibernate entity needs and a Dapper
+    /// class does not state: without them the target generates neither entity and the query goes
+    /// out in native SQL (decision 259). The query branch is what is under test here.
+    /// </summary>
+    private static ConversionResult FromSql(string sql)
+        => ConversionHandler.Convert(ORMEnum.Dapper, ORMEnum.Hibernate,
+        [
+            .. CrossFrameworkInputs.MappingUnits(ORMEnum.Dapper),
+            new() { Content = "namespace Shop;\n\npublic class Order\n{\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public decimal Total { get; set; }\n}\n", ContentType = ConversionContentType.CSharp },
+            new() { Content = sql, ContentType = ConversionContentType.SqlQuery },
+        ],
+        KeyOnlyCatalog.Of(("Sales", "Customers", ["CustomerId"]), ("Sales", "Orders", ["OrderId"])));
+
     private static string Jpql(ConversionResult result)
     {
-        // The Dapper sample states no key, so the entity is refused by the Hibernate target
-        // (decision 010); only the query branch is under test here.
+        // Only the query branch is under test here.
         Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure && r.Artifact?.IsQuery() == true);
         return result.Sources.Single(s => s.ContentType == ConversionContentType.JpqlQuery).Content;
     }
@@ -52,12 +66,12 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void AProjectionFromSqlIsAnUntypedQuery()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName, COUNT(*) AS n
             FROM Sales.Customers AS c
             GROUP BY c.CustomerName
             HAVING SUM(c.CreditLimit) > 1
-            """, ConversionContentType.SqlQuery);
+            """);
 
         var jpql = Jpql(result);
         Assert.Contains("select c.CustomerName, count(c) as n", jpql);
@@ -84,11 +98,11 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void ASetOperationFromSqlIsWrittenInJpql()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit > 2000
             UNION ALL
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit < 10
-            """, ConversionContentType.SqlQuery);
+            """);
 
         var jpql = Jpql(result);
         Assert.Contains("union all", jpql);
@@ -105,13 +119,13 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void AChainOfSetOperationsIsWrittenBareFromTheLeftAndParenthesizedOnTheRight()
     {
-        var chain = Convert(ORMEnum.Dapper, """
+        var chain = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit > 2000
             UNION
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit < 10
             EXCEPT
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit = 100
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.Equal(
             "select c.CustomerName from Customer c where c.CreditLimit > 2000\n"
@@ -121,13 +135,13 @@ public class HibernateJpqlQueryBuilderTest
             + "select c.CustomerName from Customer c where c.CreditLimit = 100",
             Jpql(chain).Replace("\r\n", "\n"));
 
-        var rightNested = Convert(ORMEnum.Dapper, """
+        var rightNested = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit > 2000
             UNION
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit < 10
             INTERSECT
             SELECT c.CustomerName FROM Sales.Customers AS c WHERE c.CreditLimit = 100
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.DoesNotContain(rightNested.Records, r => r.Kind == ConversionRecordKind.Fallback);
         Assert.Equal(
@@ -142,10 +156,10 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void ASubQueryFromSqlIsWrittenInJpql()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c
             WHERE c.CustomerId IN (SELECT o.CustomerId FROM Sales.Orders AS o WHERE o.Total > 100)
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.Contains("where c.CustomerId in (select o.CustomerId from Order o where o.Total > 100)", Jpql(result));
     }
@@ -153,10 +167,10 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void AFullOuterJoinIsExpressible()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c
             FULL JOIN Sales.Orders AS o ON o.CustomerId = c.CustomerId
-            """, ConversionContentType.SqlQuery);
+            """);
 
         var jpql = Jpql(result);
         Assert.True(jpql.Contains("full join Order o on o.CustomerId = c.CustomerId"), jpql);
@@ -166,10 +180,10 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void ALikePatternAndAnInListFromSqlAreWrittenAsTheyAre()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c
             WHERE c.CustomerName LIKE 'A%' AND c.CreditLimit IN (1000, 2000)
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.Contains("where c.CustomerName like 'A%' and c.CreditLimit in (1000, 2000)", Jpql(result));
     }
@@ -177,10 +191,10 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void AnExistsSubQueryIsWrittenInJpql()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName FROM Sales.Customers AS c
             WHERE EXISTS (SELECT o.CustomerId FROM Sales.Orders AS o WHERE o.CustomerId = c.CustomerId)
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.Contains("where exists (select o.CustomerId from Order o where o.CustomerId = c.CustomerId)", Jpql(result));
     }
@@ -188,7 +202,7 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void DistinctIsWrittenInsideTheSelectClause()
     {
-        var result = Convert(ORMEnum.Dapper, "SELECT DISTINCT c.CustomerName FROM Sales.Customers AS c", ConversionContentType.SqlQuery);
+        var result = FromSql("SELECT DISTINCT c.CustomerName FROM Sales.Customers AS c");
 
         Assert.StartsWith("select distinct c.CustomerName", Jpql(result));
     }
@@ -216,10 +230,10 @@ public class HibernateJpqlQueryBuilderTest
     [Fact]
     public void ACaseInTheElseOfACaseStaysNested()
     {
-        var result = Convert(ORMEnum.Dapper, """
+        var result = FromSql("""
             SELECT c.CustomerName, CASE WHEN c.CreditLimit > 2000 THEN 'gold' ELSE CASE WHEN c.CreditLimit > 100 THEN 'silver' ELSE 'none' END END AS Tier
             FROM Sales.Customers AS c
-            """, ConversionContentType.SqlQuery);
+            """);
 
         Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Fallback);
         Assert.Contains(

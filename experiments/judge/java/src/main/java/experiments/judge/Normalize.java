@@ -33,7 +33,7 @@ final class Normalize {
     static List<String> packagesOf(String target) {
         return switch (target) {
             case "Hibernate" -> List.of("jakarta.persistence", "org.hibernate.annotations");
-            case "EclipseLink" -> List.of("jakarta.persistence", "org.eclipse.persistence.annotations");
+            case "EclipseLink" -> List.of("jakarta.persistence", "org.eclipse.persistence.annotations", "org.eclipse.persistence.config");
             case "MyBatis" -> List.of("org.apache.ibatis.annotations");
             default -> List.of();
         };

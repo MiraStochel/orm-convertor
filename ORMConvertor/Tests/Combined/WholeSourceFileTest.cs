@@ -58,8 +58,8 @@ public class WholeSourceFileTest
 
         var queries = Artifacts(result, ConversionContentType.CSharpQuery);
         Assert.Equal(2, queries.Count);
-        Assert.Contains(queries, q => q.Contains("Query01", StringComparison.Ordinal) && q.Contains("2000", StringComparison.Ordinal));
-        Assert.Contains(queries, q => q.Contains("Query02", StringComparison.Ordinal) && !q.Contains("2000", StringComparison.Ordinal));
+        Assert.Contains(queries, q => q.Contains(" Rich(", StringComparison.Ordinal) && q.Contains("2000", StringComparison.Ordinal));
+        Assert.Contains(queries, q => q.Contains(" Ordered(", StringComparison.Ordinal) && !q.Contains("2000", StringComparison.Ordinal));
 
         var record = Assert.Single(NotEntities(result));
         Assert.Equal(ConversionRecordKind.Convention, record.Kind);

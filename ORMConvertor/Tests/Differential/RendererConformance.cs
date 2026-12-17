@@ -54,6 +54,9 @@ internal static class RendererConformance
         [new DateTime(2026, 1, 2, 3, 4, 5, 678)],
         [new DateOnly(2024, 6, 10)],
 
+        // A uniqueidentifier: upper case, as the server writes it and the JDBC driver hands it over.
+        [Guid.Parse("b00def15-6be6-4c68-b4e8-d3c039d586e2")],
+
         [1, "Zither", 1250.5m, null, true],
     ];
 

@@ -134,9 +134,10 @@ public class ExpressionOperandTest
     }
 
     /// <summary>
-    /// NHibernate 5.7.0 does not type an arithmetic result over a decimal and a whole number
-    /// as a decimal and cuts the fraction off; the HQL visitor casts the value to the decimal
-    /// the gate typed it as and says so. Two decimals need no cast.
+    /// NHibernate 5.7.0 hands an arithmetic result over a decimal and a whole number over as the
+    /// whole number, and one over a decimal literal as a Double; the HQL visitor casts the value
+    /// it hands over to the decimal the gate typed it as and says so (decision 256). Two decimal
+    /// properties need no cast.
     /// </summary>
     [Fact]
     public void TheHqlTargetKeepsTheFractionOfAnArithmeticResult()
@@ -145,8 +146,12 @@ public class ExpressionOperandTest
         Assert.Contains("cast(p.Quantity * p.UnitPrice as decimal) as Total", ToHql(mixed), StringComparison.Ordinal);
         Assert.Contains(mixed.Records, r => r.Kind == ConversionRecordKind.Convention && r.Feature == QueryFeature.Expression);
 
-        var decimals = Sql(new NHibernateHqlQueryBuilder(), "SELECT p.UnitPrice * 1.5 AS Raised FROM Sales.Products p");
-        Assert.Contains("p.UnitPrice * 1.5 as Raised", ToHql(decimals), StringComparison.Ordinal);
+        var literal = Sql(new NHibernateHqlQueryBuilder(), "SELECT p.UnitPrice * 1.5 AS Raised FROM Sales.Products p");
+        Assert.Contains("cast(p.UnitPrice * 1.5 as decimal) as Raised", ToHql(literal), StringComparison.Ordinal);
+        Assert.Contains(literal.Records, r => r.Kind == ConversionRecordKind.Convention && r.Feature == QueryFeature.Expression);
+
+        var decimals = Sql(new NHibernateHqlQueryBuilder(), "SELECT p.UnitPrice * p.UnitPrice AS Squared FROM Sales.Products p");
+        Assert.Contains("p.UnitPrice * p.UnitPrice as Squared", ToHql(decimals), StringComparison.Ordinal);
         Assert.DoesNotContain(decimals.Records, r => r.Kind == ConversionRecordKind.Convention && r.Feature == QueryFeature.Expression);
     }
 
@@ -303,7 +308,7 @@ public class ExpressionOperandTest
 
         Assert.Contains("SUM(p.UnitPrice * p.Quantity) AS Total", ToSql(Sql(new DapperSqlQueryBuilder(), sql)), StringComparison.Ordinal);
         Assert.Contains("Total = g.Sum(p => p.UnitPrice * p.Quantity)", ToLinq(Sql(new EFCoreLinqQueryBuilder(), sql)), StringComparison.Ordinal);
-        Assert.Contains("sum(cast(p.UnitPrice * p.Quantity as decimal)) as Total", ToHql(Sql(new NHibernateHqlQueryBuilder(), sql)), StringComparison.Ordinal);
+        Assert.Contains("cast(sum(p.UnitPrice * p.Quantity) as decimal) as Total", ToHql(Sql(new NHibernateHqlQueryBuilder(), sql)), StringComparison.Ordinal);
         Assert.Contains("SUM(p.UnitPrice * p.Quantity) AS Total", ToSql(Linq(new DapperSqlQueryBuilder(), "GroupBy(p => p.Sku).Select(g => new { Sku = g.Key, Total = g.Sum(x => x.UnitPrice * x.Quantity) })")), StringComparison.Ordinal);
     }
 

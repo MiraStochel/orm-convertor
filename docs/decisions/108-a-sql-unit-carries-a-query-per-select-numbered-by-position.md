@@ -1,7 +1,7 @@
 # 108 — Holá jednotka SQL nese dotaz za každý `SELECT` a nepojmenované dotazy čísluje pořadím
 
 Datum: 2026-09-30
-Stav: platí
+Stav: platí; jméno dotazů jednotky, která nese jméno souboru, nahrazuje 258
 Požadavky: F8, F11, F14, S1, S2, S7
 Podklad: rozhodnutí [028](028-assembly-name-is-not-ours-to-invent.md), [047](047-content-type-reaches-the-query-parser.md), [066](066-records-attributed-to-the-input-unit.md), [069](069-major-marks-a-milestone-not-a-break.md), [070](070-a-parser-refuses-what-would-change-the-row-set.md), [081](081-a-unit-may-be-a-mapping-and-a-query-at-once.md), [082](082-t-sql-read-and-written-by-a-shared-project.md) a [084](084-mybatis-wrapper-over-the-shared-sql-reading.md); oprava z 2026-09-21 ([`architecture.md`](../architecture.md), §5); README Dapperu, oddíl *Multiple Results*; dokumentace MyBatisu k atributu `resultSets` prvku `<select>`
 

@@ -45,6 +45,14 @@ internal static class NHibernateQueryAcceptance
         => Plan(compiledEntities, mappingXmls, hql).ReturnTypes;
 
     /// <summary>
+    /// The type the provider expects a named parameter of the query in, from the same plan and
+    /// still without a connection: <c>SetParameter</c> without a type binds the value as this
+    /// type, which NHibernate takes from the value the parameter is compared with (decision 256).
+    /// </summary>
+    public static Type? ParameterType(byte[] compiledEntities, IEnumerable<string> mappingXmls, string hql, string name)
+        => Plan(compiledEntities, mappingXmls, hql).ParameterTypes.GetValueOrDefault(name);
+
+    /// <summary>
     /// Compiles every HQL text of a project as <see cref="CompileQuery"/> compiles one, against
     /// one session factory: the entities are loaded and the factory built once, not once per
     /// query. Per query, a project of n queries over n entities loaded n copies of the entities,
@@ -77,7 +85,7 @@ internal static class NHibernateQueryAcceptance
             return 0;
         });
 
-    private static (string Sql, IReadOnlyList<Type> ReturnTypes) Plan(byte[] compiledEntities, IEnumerable<string> mappingXmls, string hql)
+    private static (string Sql, IReadOnlyList<Type> ReturnTypes, IReadOnlyDictionary<string, Type?> ParameterTypes) Plan(byte[] compiledEntities, IEnumerable<string> mappingXmls, string hql)
         => WithSessionFactory(compiledEntities, mappingXmls, sessionFactory =>
         {
             using var session = sessionFactory.OpenSession();
@@ -89,7 +97,10 @@ internal static class NHibernateQueryAcceptance
                 .GetHQLQueryPlan(new StringQueryExpression(hql), false, new Dictionary<string, IFilter>());
             return (
                 string.Join(System.Environment.NewLine, plan.Translators.Select(translator => translator.SQLString)),
-                (IReadOnlyList<Type>)plan.ReturnMetadata.ReturnTypes.Select(type => type.ReturnedClass).ToList());
+                (IReadOnlyList<Type>)(plan.ReturnMetadata?.ReturnTypes.Select(type => type.ReturnedClass).ToList() ?? []),
+                (IReadOnlyDictionary<string, Type?>)plan.ParameterMetadata.NamedParameterNames.ToDictionary(
+                    name => name,
+                    name => plan.ParameterMetadata.GetNamedParameterExpectedType(name)?.ReturnedClass));
         });
 
     /// <summary>A session factory over the generated mapping, with the generated entities resolvable while it is used.</summary>

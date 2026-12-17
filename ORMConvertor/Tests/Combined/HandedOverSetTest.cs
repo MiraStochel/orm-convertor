@@ -24,6 +24,13 @@ public class HandedOverSetTest
     private static ConversionSource Unit(string content, string name = File)
         => new() { ContentType = ConversionContentType.CSharp, Content = content, Name = name };
 
+    /// <summary>
+    /// The entities a unit without its context queries, in a file of their own: a query hands
+    /// the whole row over only as an entity the output declares (decision 259).
+    /// </summary>
+    private static ConversionSource Model()
+        => Unit("public class Order\n{\n    public int OrderID { get; set; }\n\n    public decimal Amount { get; set; }\n}\n\npublic class Customer\n{\n    public int CustomerID { get; set; }\n\n    public decimal CreditLimit { get; set; }\n}\n", "Model.cs");
+
     private static List<string> Artifacts(ConversionResult result, ConversionContentType type)
         => [.. result.Sources.Where(s => s.ContentType == type).Select(s => s.Content)];
 
@@ -134,7 +141,7 @@ public class HandedOverSetTest
     [InlineData("public int Total() => new Runner(ctx.Orders).Run();\n}\n\npublic class Runner(IQueryable<Order> orders)\n{\n    public int Run() => 0;")]
     public void ASetKnownByItsPositionIsAQueryWhereTheUnitStatesAQueryType(string code)
     {
-        var result = Convert(Unit("public class Repo(ShopContext ctx)\n{\n    " + code + "\n}\n"));
+        var result = Convert(Unit("public class Repo(ShopContext ctx)\n{\n    " + code + "\n}\n"), Model());
 
         AssertTheWholeTable(result);
         Assert.Contains(NotEntities(result), r => r.Reason.Contains("'Repo'", StringComparison.Ordinal));
@@ -151,7 +158,7 @@ public class HandedOverSetTest
 
                 public IQueryable<Order> Open { get; }
             }
-            """));
+            """), Model());
 
         AssertTheWholeTable(result);
     }
@@ -179,8 +186,8 @@ public class HandedOverSetTest
 
     /// <summary>
     /// A variable the code assigns more than once and does not continue hands over whichever value
-    /// reaches it: the whole table is a query, as the filtered chain beside it is, each numbered by
-    /// where it is written.
+    /// reaches it: the whole table is a query, as the filtered chain beside it is, each numbered in
+    /// its method by where it is written.
     /// </summary>
     [Fact]
     public void EveryValueOfAVariableAssignedTwiceIsAQuery()
@@ -195,12 +202,12 @@ public class HandedOverSetTest
                     return q;
                 }
             }
-            """));
+            """), Model());
 
         var methods = Artifacts(result, ConversionContentType.CSharpQuery);
         Assert.Equal(2, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query01(", StringComparison.Ordinal) && !m.Contains("WHERE", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query02(", StringComparison.Ordinal) && m.Contains("100", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("All01(", StringComparison.Ordinal) && !m.Contains("WHERE", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("All02(", StringComparison.Ordinal) && m.Contains("100", StringComparison.Ordinal));
         Assert.DoesNotContain(result.Records, r => r.Kind == ConversionRecordKind.Failure);
     }
 
@@ -218,7 +225,7 @@ public class HandedOverSetTest
             {
                 public IQueryable<Customer> Rich() => repo.Rich;
             }
-            """));
+            """), Model());
 
         Assert.Contains("2000", Assert.Single(Artifacts(result, ConversionContentType.SqlQuery)), StringComparison.Ordinal);
         Assert.Contains("'repo.Rich'", Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Failure).Reason, StringComparison.Ordinal);

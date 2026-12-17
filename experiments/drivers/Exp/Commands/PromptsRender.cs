@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Experiments.Drivers.Shared;
 
 namespace Experiments.Drivers;
 
@@ -19,15 +20,23 @@ internal static class PromptsRender
     public static string InputsRoot(Layout layout, JsonObject manifest, string? named) =>
         named ?? (manifest["inputs"]?.GetValue<string>() is { Length: > 0 } recorded ? Path.Combine(layout.Root, recorded) : layout.Inputs);
 
-    /// <summary>The prompt of every cell, by cell.</summary>
-    public static Dictionary<string, string> RenderAll(Layout layout, string inputsRoot, IReadOnlyDictionary<string, string> templates, IReadOnlyList<Cell> cells)
+    /// <summary>The variants that use the corpus: `docs` in its prompt, `tools` in the tool `search_documentation`.</summary>
+    public static bool UsesCorpus(string variant) => variant is Renderer.Docs or Renderer.Tools;
+
+    /// <summary>
+    /// The prompt of every cell, by cell, and the number of passages of the documentation skipped for a
+    /// forbidden name. A cell of the variant `repair` has none: its prompts are per attempt, derived by
+    /// `exp repair`. The corpus is opened when a prompt needs it.
+    /// </summary>
+    public static (Dictionary<string, string> Prompts, int SkippedPassages) RenderAll(Layout layout, string inputsRoot, IReadOnlyDictionary<string, string> templates, IReadOnlyList<Cell> cells)
     {
         var frameworks = Frameworks.Load(layout);
-        var renderer = new Renderer(frameworks, layout.Forbidden());
+        CorpusLibrary? library = null;
+        var renderer = new Renderer(frameworks, layout.Forbidden(), () => library ??= layout.Corpus());
         var loadedTemplates = new Dictionary<string, Template>(StringComparer.Ordinal);
         var loadedInputs = new Dictionary<string, Input>(StringComparer.Ordinal);
         var prompts = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var cell in cells)
+        foreach (var cell in cells.Where(cell => cell.Variant != Renderer.Repair))
         {
             if (!templates.TryGetValue(cell.Variant, out var templateId))
             {
@@ -47,7 +56,25 @@ internal static class PromptsRender
             prompts[cell.Id] = renderer.Render(template, input, cell.Target, cell.Variant);
         }
 
-        return prompts;
+        return (prompts, renderer.SkippedPassages);
+    }
+
+    /// <summary>
+    /// The SHA-256 of `prompts/corpus.json` that a run records (`corpus.sha256` of `run.json`), and a
+    /// check that the manifest still has it. A run keeps the corpus it was initialized with.
+    /// </summary>
+    public static void CheckCorpus(Layout layout, JsonObject manifest)
+    {
+        if (manifest["corpus"]?["sha256"]?.GetValue<string>() is not { Length: > 0 } recorded)
+        {
+            return;
+        }
+
+        var current = layout.Corpus().Manifest.Sha256;
+        if (current != recorded)
+        {
+            throw new ExpException($"prompts/corpus.json has the SHA-256 {current}, and the run was initialized with {recorded}. A run keeps the corpus it was initialized with.");
+        }
     }
 
     private static int Run(Arguments arguments, Context context)
@@ -57,12 +84,30 @@ internal static class PromptsRender
         var layout = Layout.Find(context, run.Folder);
         var manifest = run.ReadManifest();
         var cells = run.Cells();
-        var prompts = RenderAll(layout, InputsRoot(layout, manifest, arguments.Option("inputs")), run.Templates(manifest), cells);
+        CheckCorpus(layout, manifest);
+        var (prompts, _) = RenderAll(layout, InputsRoot(layout, manifest, arguments.Option("inputs")), run.Templates(manifest), cells);
         var ledger = run.ReadLedger();
 
         var changed = new List<string>();
         var updated = 0;
-        foreach (var cell in cells)
+
+        // A repair prompt is derived from a first attempt and is not rendered again: its hash is verified.
+        var derived = cells.Where(cell => cell.Variant == Renderer.Repair).Select(cell => cell.Id).ToHashSet(StringComparer.Ordinal);
+        var broken = new List<string>();
+        foreach (var row in ledger.Rows.Where(row => derived.Contains(row["cell"]) && row["promptSha256"].Length > 0))
+        {
+            var file = run.PromptOf(row);
+            if (!File.Exists(file))
+            {
+                broken.Add($"{row["attempt"]}: the repair prompt {Path.GetFileName(file)} is missing. It is derived from the first attempt and not rendered again.");
+            }
+            else if (Text.Sha256OfTextFile(file) != row["promptSha256"])
+            {
+                broken.Add($"{row["attempt"]}: the repair prompt {Path.GetFileName(file)} does not have the hash the ledger holds for it.");
+            }
+        }
+
+        foreach (var cell in cells.Where(cell => !derived.Contains(cell.Id)))
         {
             var hash = Text.Sha256(prompts[cell.Id]);
             var rows = ledger.Rows.Where(row => row["cell"] == cell.Id && row["promptSha256"].Length > 0 && row["promptSha256"] != hash).ToList();
@@ -86,19 +131,24 @@ internal static class PromptsRender
             }
         }
 
-        if (changed.Count > 0)
+        if (changed.Count > 0 || broken.Count > 0)
         {
             foreach (var cell in changed)
             {
                 context.Out.WriteLine($"{cell}: the prompt would change, and its hash is in the ledger.");
             }
 
-            context.Out.WriteLine($"{changed.Count} prompts would change. Nothing was written.");
+            foreach (var line in broken)
+            {
+                context.Out.WriteLine(line);
+            }
+
+            context.Out.WriteLine(changed.Count > 0 ? $"{changed.Count} prompts would change. Nothing was written." : $"{broken.Count} repair prompts are not as the ledger records them. Nothing was written.");
             return 1;
         }
 
         var written = 0;
-        foreach (var cell in cells)
+        foreach (var cell in cells.Where(cell => !derived.Contains(cell.Id)))
         {
             var file = run.Prompt(cell.Id);
             if (!File.Exists(file) || Text.Read(file) != prompts[cell.Id])
@@ -113,7 +163,8 @@ internal static class PromptsRender
             ledger.Write(run.LedgerFile);
         }
 
-        context.Out.WriteLine($"{cells.Count} prompts rendered, {written} written, {updated} hashes of the ledger updated.");
+        context.Out.WriteLine($"{cells.Count - derived.Count} prompts rendered, {written} written, {updated} hashes of the ledger updated"
+            + (derived.Count > 0 ? $", the repair prompts of {derived.Count} cells verified." : "."));
         return 0;
     }
 }

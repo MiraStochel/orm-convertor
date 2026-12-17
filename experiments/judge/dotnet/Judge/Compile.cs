@@ -38,7 +38,8 @@ internal static class Compiler
 
     private static readonly string RuntimeDirectory = Path.TrimEndingDirectorySeparator(Path.GetDirectoryName(typeof(object).Assembly.Location)!);
 
-    private static readonly Dictionary<string, IReadOnlyList<MetadataReference>> ReferenceCache = new(StringComparer.Ordinal);
+    /// <summary>The references of every target, read once per process; the judgings of a batch share them.</summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<IReadOnlyList<MetadataReference>>> ReferenceCache = new(StringComparer.Ordinal);
 
     public static SyntaxTree Parse(string name, string content) => CSharpSyntaxTree.ParseText(content, ParseOptions, path: name);
 
@@ -70,12 +71,10 @@ internal static class Compiler
     }
 
     public static IReadOnlyList<MetadataReference> References(string target)
-    {
-        if (ReferenceCache.TryGetValue(target, out var cached))
-        {
-            return cached;
-        }
+        => ReferenceCache.GetOrAdd(target, key => new Lazy<IReadOnlyList<MetadataReference>>(() => ReadReferences(key))).Value;
 
+    private static IReadOnlyList<MetadataReference> ReadReferences(string target)
+    {
         string[] packages = target switch
         {
             "Dapper" => ["Dapper"],
@@ -84,7 +83,7 @@ internal static class Compiler
             _ => throw new ArgumentOutOfRangeException(nameof(target), target, "no .NET target"),
         };
 
-        return ReferenceCache[target] = SharedFramework()
+        return SharedFramework()
             .Concat(packages.SelectMany(Closure))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Select(path => (MetadataReference)MetadataReference.CreateFromFile(path))
@@ -110,7 +109,15 @@ internal static class Compiler
 
         using var image = new MemoryStream();
         var emitted = compilation.Emit(image);
-        var errors = emitted.Diagnostics.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error).ToList();
+        // The compiler builds the methods in parallel and reports in the order they finish; the
+        // errors are sorted by file and position so that a verdict does not depend on it.
+        var errors = emitted.Diagnostics
+            .Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error)
+            .OrderBy(diagnostic => diagnostic.Location.SourceTree?.FilePath ?? string.Empty, StringComparer.Ordinal)
+            .ThenBy(diagnostic => diagnostic.Location.SourceSpan.Start)
+            .ThenBy(diagnostic => diagnostic.Id, StringComparer.Ordinal)
+            .ThenBy(diagnostic => diagnostic.ToString(), StringComparer.Ordinal)
+            .ToList();
 
         var roles = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         foreach (var (tree, role) in roleOfTree)

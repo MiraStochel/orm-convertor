@@ -37,14 +37,15 @@ public class NHibernateXmlEscapingTest
         var document = XDocument.Parse(xml);
         var element = document.Descendants().Single(e => e.Name.LocalName == "class");
 
-        Assert.Equal("R&D \"Products\"", element.Attribute("table")!.Value);
-        Assert.Equal("<Sales>", element.Attribute("schema")!.Value);
+        // None of the names is an identifier, so each goes out in backticks as well (architecture §5).
+        Assert.Equal("`R&D \"Products\"`", element.Attribute("table")!.Value);
+        Assert.Equal("`<Sales>`", element.Attribute("schema")!.Value);
 
         var property = document.Descendants().Single(e => e.Name.LocalName == "property");
-        Assert.Equal("R&D \"Name\"", property.Attribute("column")!.Value);
+        Assert.Equal("`R&D \"Name\"`", property.Attribute("column")!.Value);
 
         // The escaped forms, not the raw characters, are what stands in the text.
-        Assert.Contains("table=\"R&amp;D &quot;Products&quot;\"", xml, StringComparison.Ordinal);
+        Assert.Contains("table=\"`R&amp;D &quot;Products&quot;`\"", xml, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -75,7 +76,7 @@ public class NHibernateXmlEscapingTest
 
         var xml = GeneratedMapping(builder);
 
-        Assert.Equal("R&D", XDocument.Parse(xml).Descendants().Single(e => e.Name.LocalName == "class").Attribute("table")!.Value);
+        Assert.Equal("`R&D`", XDocument.Parse(xml).Descendants().Single(e => e.Name.LocalName == "class").Attribute("table")!.Value);
 
         // Second verification level (decision 016): the schema validator parses first, so an
         // unescaped ampersand fails here before any schema rule is even consulted.

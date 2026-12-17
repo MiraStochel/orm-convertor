@@ -1,4 +1,4 @@
-public void Query()
+public void FindDepartmentsBesideBranch()
 {
     var q = session.Query<ShopDepartment>()
         .Where(d => d.Parent.ParentDepartmentId != departmentId)

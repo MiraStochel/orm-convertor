@@ -1039,6 +1039,10 @@ public abstract class AbstractEntityBuilder
     /// [ForeignKey], HasForeignKey and convention all name properties, and the column is
     /// whatever the property maps to - [Column], HasColumnName, the catalog -, so the pairing
     /// finds the property by its name; the other sources state columns.</param>
+    /// <param name="referencedColumns">The column of the referenced key each stated column
+    /// references, in the same order - JPA's referencedColumnName on every join column. A
+    /// source that pairs by name rather than by position states the columns in any order; the
+    /// pairing orders them by the referenced key (decision 012).</param>
     public void AddForeignKey(
         Cardinality cardinality,
         string propertyName,
@@ -1048,7 +1052,8 @@ public abstract class AbstractEntityBuilder
         JunctionFacts? junction = null,
         string? inverseNavigation = null,
         Func<EntityMap, EntityMap, IReadOnlyList<string>?>? conventionalColumns = null,
-        bool namesProperties = false)
+        bool namesProperties = false,
+        IReadOnlyList<string>? referencedColumns = null)
     {
         var propertyMap = GetOrCreatePropertyMap(propertyName); // the navigation property must exist in the model
 
@@ -1080,7 +1085,8 @@ public abstract class AbstractEntityBuilder
         {
             if (!pendingForeignKeyColumns.TryGetValue(standing, out var stated))
             {
-                pendingForeignKeyColumns[standing] = new StatedForeignKey(foreignKeyColumns, namesProperties);
+                pendingForeignKeyColumns[standing] = new StatedForeignKey(
+                    foreignKeyColumns, namesProperties, referencedColumns?.Count == foreignKeyColumns.Count ? referencedColumns : null);
             }
             else if (!stated.Names.SequenceEqual(foreignKeyColumns, StringComparer.Ordinal))
             {
@@ -2201,10 +2207,57 @@ public abstract class AbstractEntityBuilder
     private readonly Dictionary<Relation, StatedForeignKey> pendingForeignKeyColumns = [];
 
     /// <summary>
-    /// A foreign key as the source stated it: the names in the source's order, and whether
-    /// they are properties of the side holding the key (EF Core) rather than its columns.
+    /// A foreign key as the source stated it: the names in the source's order, whether they
+    /// are properties of the side holding the key (EF Core) rather than its columns, and the
+    /// referenced column of each where the source pairs by name (JPA's referencedColumnName).
     /// </summary>
-    private sealed record StatedForeignKey(IReadOnlyList<string> Names, bool NamesProperties);
+    private sealed record StatedForeignKey(IReadOnlyList<string> Names, bool NamesProperties, IReadOnlyList<string>? Referenced = null);
+
+    /// <summary>
+    /// The stated names in the order of the key they reference (decision 012). A source that
+    /// pairs by position - NHibernate's columns, EF Core's HasForeignKey - states them in that
+    /// order already. JPA pairs a join column with the column its referencedColumnName names,
+    /// so a composite foreign key may list its columns in another order than the referenced
+    /// key; paired by position, every column would reference another part. Where each
+    /// referenced column names a distinct part of the key, the names are put in the key's
+    /// order; where they do not - another column than the key, which decision 226 refuses to
+    /// navigate - or the key is not known, they stay in the source's order.
+    /// </summary>
+    private IReadOnlyList<string> InReferencedKeyOrder(Relation relation, StatedForeignKey stated, EntityMap? holder = null, EntityMap? target = null)
+    {
+        if (stated.Referenced is not { } referenced || relation.Cardinality == Cardinality.ManyToMany)
+        {
+            return stated.Names;
+        }
+
+        holder ??= FindEntityMap(relation.SourceEntity);
+        target ??= FindEntityMap(relation.TargetEntity);
+
+        var key = relation.Role == RelationRole.Owning ? target?.PrimaryKey : holder?.PrimaryKey;
+
+        if (key is null || key.Parts.Count != referenced.Count)
+        {
+            return stated.Names;
+        }
+
+        var ordered = new List<string>(referenced.Count);
+        var used = new HashSet<int>();
+
+        foreach (var part in key.Parts)
+        {
+            var column = part.PropertyMap.ColumnName ?? part.PropertyMap.Property.Name;
+            var index = referenced.ToList().FindIndex(r => string.Equals(r, column, StringComparison.OrdinalIgnoreCase));
+
+            if (index < 0 || !used.Add(index))
+            {
+                return stated.Names;
+            }
+
+            ordered.Add(stated.Names[index]);
+        }
+
+        return ordered;
+    }
 
     /// <summary>
     /// Junction table facts of many-to-many relations, waiting for
@@ -2226,13 +2279,15 @@ public abstract class AbstractEntityBuilder
             return null;
         }
 
+        var names = InReferencedKeyOrder(relation, stated);
+
         var keyHolder = stated.NamesProperties && relation.Cardinality != Cardinality.ManyToMany
             ? FindEntityMap(relation.Role == RelationRole.Owning ? relation.SourceEntity : relation.TargetEntity)
             : null;
 
         return keyHolder is null
-            ? stated.Names
-            : [.. stated.Names
+            ? names
+            : [.. names
                 .Select(name => ForeignKeyColumnMap(keyHolder, name, namesProperty: true))
                 .Select(map => map.ColumnName ?? map.Property.Name)];
     }
@@ -2744,7 +2799,7 @@ public abstract class AbstractEntityBuilder
             return;
         }
 
-        var columns = stated.Names;
+        var columns = InReferencedKeyOrder(relation, stated, entityMap, target);
 
         if (referencedKey is null || referencedKey.Parts.Count != columns.Count)
         {
@@ -3573,6 +3628,27 @@ public abstract class AbstractEntityBuilder
     /// </summary>
     public IReadOnlyList<TranslationDefect> Defects => defects;
 
+    /// <summary>Whether <see cref="Build"/> has begun: before it, no entity is told apart as generated or not.</summary>
+    private bool building;
+
+    /// <summary>The entities whose artifacts <see cref="Build"/> wrote.</summary>
+    private readonly HashSet<EntityMap> generated = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>Why <see cref="Build"/> wrote no artifact of an entity: the reasons of the failure records it left.</summary>
+    private readonly Dictionary<EntityMap, string> refusals = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>
+    /// Why the output declares no type of the entity (decision 259): the reasons the build
+    /// refused it for, or that the build of the entities did not complete; null where its
+    /// artifacts were written, and for every entity before <see cref="Build"/> has begun. The
+    /// query builders of the conversion ask it, because a query whose language names entities
+    /// cannot name one the output does not declare.
+    /// </summary>
+    public string? WhyNotGenerated(EntityMap map)
+        => !building || generated.Contains(map)
+            ? null
+            : refusals.GetValueOrDefault(map) ?? "the generation of the entities did not complete";
+
     /// <summary>
     /// Attributes every record from <paramref name="fromIndex"/> on to one input unit
     /// (decision 066). Called by the orchestration around each entity parser's Parse call -
@@ -4025,6 +4101,24 @@ public abstract class AbstractEntityBuilder
             && (record.Property is null || record.Property == fact.Property);
 
     /// <summary>
+    /// Whether the version is the shape of a SQL Server rowversion column, which the database
+    /// fills on every write (decision 179): a binary family, or no family and a byte array, the
+    /// only language type such a column has - so the source's own statement (EF Core's
+    /// [Timestamp] or IsRowVersion() on byte[], a JPA @Version byte[], NHibernate's binary
+    /// version) decides it without a catalog. EF Core writes it as [Timestamp], NHibernate with
+    /// generated="always" and the binary type, a JPA profile that refuses a binary version as
+    /// a read-only column.
+    /// </summary>
+    protected static bool IsBinaryVersion(PropertyMap propertyMap)
+    {
+        ArgumentNullException.ThrowIfNull(propertyMap);
+
+        return propertyMap.Type is DatabaseType.Binary or DatabaseType.VarBinary or DatabaseType.Blob
+               || (propertyMap.Type is null
+                   && propertyMap.Property.Type is { Category: LangTypeCategory.Scalar, ScalarType: ScalarType.ByteArray });
+    }
+
+    /// <summary>
     /// Marks the facts of a finished XML mapping document by reading it back structurally
     /// (decision 125): every attribute of every element for which <paramref name="categoryOf"/>
     /// names a category is marked at its exact range, for the property
@@ -4084,6 +4178,8 @@ public abstract class AbstractEntityBuilder
     /// <returns>List of ConversionSource containing the generated content and type (C#, XML, ...)</returns>
     public List<ConversionSource> Build()
     {
+        building = true;
+
         // Key classes dissolve before anything else reads the entity list, so that no
         // later phase takes one for an entity; what excluded area 2 maps leaves next and
         // convention navigations follow, for the same reason. A conversion that never met
@@ -4120,10 +4216,13 @@ public abstract class AbstractEntityBuilder
             // The completeness gate of decision 010, per §3.3 of the paper: a category the
             // descriptor requires and nobody supplied refuses the entity with a failure
             // record before half an artifact is written.
+            var before = records.Count;
             if (!CheckCompleteness(entityMap))
             {
                 // No artifact, so the ledger says of every fact of the entity that there was
-                // nothing to carry it into (decision 124); the Failure records say why.
+                // nothing to carry it into (decision 124); the Failure records say why, and a
+                // query over the entity is told the same (decision 259).
+                refusals[entityMap] = string.Join(" ", records.Skip(before).Where(r => r.Kind == ConversionRecordKind.Failure).Select(r => r.Reason));
                 RecordFacts(entityMap, generated: false);
                 continue;
             }
@@ -4131,6 +4230,7 @@ public abstract class AbstractEntityBuilder
             try
             {
                 BuildOne(entityMap, outputs);
+                generated.Add(entityMap);
             }
             catch (Exception exception)
             {
@@ -4145,6 +4245,7 @@ public abstract class AbstractEntityBuilder
                     Entity = entityMap.Entity.Name,
                     Reason = TranslationDefect.Reason($"generating the entity {entityMap.Entity.Name}", exception),
                 });
+                refusals[entityMap] = TranslationDefect.Reason($"generating the entity {entityMap.Entity.Name}", exception);
                 defects.Add(new TranslationDefect(exception, Entity: entityMap.Entity.Name));
                 RecordFacts(entityMap, generated: false);
             }

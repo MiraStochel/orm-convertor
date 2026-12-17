@@ -8,9 +8,9 @@ namespace Tests.Combined;
 /// A query unit in code carries a query for every place where the source hands the framework
 /// a query, not for the first one alone (decision 109): every call of Dapper that sends SQL,
 /// every createQuery of JPA, every LINQ chain over a query root. Each is read into a builder
-/// of its own, so one that the reading refuses refuses itself alone, and the queries of one
-/// unit are numbered by the position of their place in the text, as the SELECTs of a script
-/// are (decision 108). The unit used to yield its first query and say nothing of the rest.
+/// of its own, so one that the reading refuses refuses itself alone, and each query is named
+/// after the method it is handed over in, numbered within a method that hands over several,
+/// and by its position in the unit only outside every method (decisions 108, 109 and 258). The unit used to yield its first query and say nothing of the rest.
 ///
 /// What one query is in LINQ is the tree the provider gets. A chain the code keeps in a
 /// variable assigned once and continues in another statement is one query with its
@@ -48,10 +48,10 @@ public class CodeQueryUnitTest
         $"public object {method}(IDbConnection connection) => connection.Query<Customer>(\"{sql}\").ToList();";
 
     [Theory]
-    [InlineData(ORMEnum.Dapper, ConversionContentType.CSharpQuery, "Query01(IDbConnection connection)", "Query02(IDbConnection connection)")]
-    [InlineData(ORMEnum.EFCore, ConversionContentType.CSharpQuery, "Query01(DbContext ctx)", "Query02(DbContext ctx)")]
-    [InlineData(ORMEnum.Hibernate, ConversionContentType.JavaQuery, "query01(EntityManager em)", "query02(EntityManager em)")]
-    public void EveryDapperCallIsAQueryNamedByItsPosition(ORMEnum target, ConversionContentType artifact, string first, string second)
+    [InlineData(ORMEnum.Dapper, ConversionContentType.CSharpQuery, " Rich(IDbConnection connection)", " Ordered(IDbConnection connection)")]
+    [InlineData(ORMEnum.EFCore, ConversionContentType.CSharpQuery, " Rich(DbContext ctx)", " Ordered(DbContext ctx)")]
+    [InlineData(ORMEnum.Hibernate, ConversionContentType.JavaQuery, " rich(EntityManager em)", " ordered(EntityManager em)")]
+    public void EveryDapperCallIsAQueryNamedByItsMethod(ORMEnum target, ConversionContentType artifact, string first, string second)
     {
         var result = Convert(
             ORMEnum.Dapper,
@@ -68,9 +68,9 @@ public class CodeQueryUnitTest
     }
 
     /// <summary>
-    /// The number is given before the reading, to every call: a call whose SQL is composed at
-    /// run time keeps its place, the call after it stays the third, and the record names the
-    /// query by the name it would have stood under.
+    /// The name is given before the reading, to every call: in a method that hands over three,
+    /// a call whose SQL is composed at run time keeps its place, the call after it stays the
+    /// third, and the record names the query by the name it would have stood under.
     /// </summary>
     [Fact]
     public void ACallThatCannotBeReadKeepsItsNumber()
@@ -79,24 +79,29 @@ public class CodeQueryUnitTest
             ORMEnum.Dapper,
             ORMEnum.Dapper,
             ConversionContentType.CSharp,
-            DapperCall("Rich", RichSql) + "\n"
-                + "public object Built(IDbConnection connection, string sql) => connection.Query<Customer>(sql).ToList();\n"
-                + DapperCall("Ordered", OrderedSql));
+            $$"""
+            public void Load(IDbConnection connection, string sql)
+            {
+                var rich = connection.Query<Customer>("{{RichSql}}").ToList();
+                var built = connection.Query<Customer>(sql).ToList();
+                var ordered = connection.Query<Customer>("{{OrderedSql}}").ToList();
+            }
+            """);
 
         var methods = Methods(result, ConversionContentType.CSharpQuery);
 
         Assert.Equal(2, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query01(IDbConnection connection)", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query03(IDbConnection connection)", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Load01(IDbConnection connection)", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Load03(IDbConnection connection)", StringComparison.Ordinal));
 
         var unread = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Incompleteness && r.Unit == Unit);
-        Assert.Equal("Query02", unread.Query);
+        Assert.Equal("Load02", unread.Query);
         Assert.Contains("does not pass the SQL as a string literal", unread.Reason, StringComparison.Ordinal);
     }
 
     /// <summary>
     /// QueryMultiple maps every result set of its text, so the text is a script and each of its
-    /// SELECTs is a query, numbered in the order of the unit with the calls around it. It used
+    /// SELECTs is a query, numbered in the order of its method with the calls around it. It used
     /// to be no Dapper call at all: alone in a unit it drew the record that no query was found.
     /// </summary>
     [Fact]
@@ -119,9 +124,9 @@ public class CodeQueryUnitTest
         var methods = Methods(result, ConversionContentType.CSharpQuery);
 
         Assert.Equal(3, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query01(", StringComparison.Ordinal) && m.Contains("2000", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query02(", StringComparison.Ordinal) && m.Contains("ORDER BY", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query03(", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Load01(", StringComparison.Ordinal) && m.Contains("2000", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Load02(", StringComparison.Ordinal) && m.Contains("ORDER BY", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Load03(", StringComparison.Ordinal));
         Assert.Empty(Failures(result));
     }
 
@@ -147,18 +152,21 @@ public class CodeQueryUnitTest
             """);
 
         var method = Assert.Single(Methods(result, ConversionContentType.CSharpQuery));
-        Assert.Contains("Query02(IDbConnection connection)", method, StringComparison.Ordinal);
+        Assert.Contains("Purge02(IDbConnection connection)", method, StringComparison.Ordinal);
 
         var refused = Assert.Single(Failures(result));
-        Assert.Equal("Query01", refused.Query);
+        Assert.Equal("Purge01", refused.Query);
         Assert.Contains("DELETE", refused.Reason, StringComparison.Ordinal);
     }
 
-    /// <summary>A unit of one call is not numbered: nothing to tell its query from.</summary>
+    /// <summary>
+    /// A unit of one call outside every method is neither named nor numbered: nothing names its
+    /// query and nothing is to be told from it, so it keeps the fixed name (decision 258).
+    /// </summary>
     [Fact]
-    public void ASingleCallKeepsTheFixedName()
+    public void ASingleCallOutsideAMethodKeepsTheFixedName()
     {
-        var result = Convert(ORMEnum.Dapper, ORMEnum.Dapper, ConversionContentType.CSharp, DapperCall("Rich", RichSql));
+        var result = Convert(ORMEnum.Dapper, ORMEnum.Dapper, ConversionContentType.CSharp, $"var rows = connection.Query<Customer>(\"{RichSql}\").ToList();");
 
         var method = Assert.Single(Methods(result, ConversionContentType.CSharpQuery));
 
@@ -169,7 +177,7 @@ public class CodeQueryUnitTest
     [Theory]
     [InlineData(ORMEnum.EFCore, "ctx.Customers")]
     [InlineData(ORMEnum.NHibernate, "session.Query<Customer>()")]
-    public void EveryLinqChainIsAQueryNamedByItsPosition(ORMEnum source, string queryRoot)
+    public void EveryLinqChainIsAQueryNamedByItsMethod(ORMEnum source, string queryRoot)
     {
         var result = Convert(
             source,
@@ -184,8 +192,8 @@ public class CodeQueryUnitTest
         var methods = Methods(result, ConversionContentType.CSharpQuery);
 
         Assert.Equal(2, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query01(IDbConnection connection)", StringComparison.Ordinal) && m.Contains("2000", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query02(IDbConnection connection)", StringComparison.Ordinal) && m.Contains("ORDER BY", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains(" Rich(IDbConnection connection)", StringComparison.Ordinal) && m.Contains("2000", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains(" Ordered(IDbConnection connection)", StringComparison.Ordinal) && m.Contains("ORDER BY", StringComparison.Ordinal));
         Assert.Empty(Failures(result));
     }
 
@@ -201,7 +209,7 @@ public class CodeQueryUnitTest
 
         var method = Assert.Single(Methods(result, ConversionContentType.CSharpQuery));
 
-        Assert.Contains(" Query(IDbConnection connection)", method, StringComparison.Ordinal);
+        Assert.Contains(" AboveAverage(IDbConnection connection)", method, StringComparison.Ordinal);
         Assert.Contains("AVG(", method, StringComparison.Ordinal);
     }
 
@@ -266,8 +274,8 @@ public class CodeQueryUnitTest
 
         Assert.Equal(3, methods.Count);
         Assert.All(methods, m => Assert.Contains("2000", m, StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query01(", StringComparison.Ordinal) && !m.Contains("ORDER BY", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query02(", StringComparison.Ordinal) && m.Contains("ORDER BY", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Load01(", StringComparison.Ordinal) && !m.Contains("ORDER BY", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains("Load02(", StringComparison.Ordinal) && m.Contains("ORDER BY", StringComparison.Ordinal));
         Assert.Empty(Failures(result));
     }
 
@@ -502,10 +510,10 @@ public class CodeQueryUnitTest
             "public object Rich() => ctx.Customers.Where(c => c.CreditLimit > 2000).ToList();\n" + refused);
 
         var method = Assert.Single(Methods(result, ConversionContentType.CSharpQuery));
-        Assert.Contains("Query01(IDbConnection connection)", method, StringComparison.Ordinal);
+        Assert.Contains(" Rich(IDbConnection connection)", method, StringComparison.Ordinal);
 
         var failure = Assert.Single(Failures(result));
-        Assert.Equal("Query02", failure.Query);
+        Assert.Equal("Named", failure.Query);
         Assert.Contains("let n", failure.Reason, StringComparison.Ordinal);
     }
 
@@ -533,14 +541,14 @@ public class CodeQueryUnitTest
 
         var method = Assert.Single(Methods(result, ConversionContentType.CSharpQuery));
 
-        Assert.Contains(" Query(IDbConnection connection)", method, StringComparison.Ordinal);
+        Assert.Contains(" Lines(IDbConnection connection)", method, StringComparison.Ordinal);
         Assert.Empty(Failures(result));
     }
 
     [Theory]
-    [InlineData(ORMEnum.EFCore, ConversionContentType.CSharpQuery, "Query01(DbContext ctx)", "Query02(DbContext ctx)")]
-    [InlineData(ORMEnum.Hibernate, ConversionContentType.JavaQuery, "query01(EntityManager em)", "query02(EntityManager em)")]
-    public void EveryCreateQueryIsAQueryNamedByItsPosition(ORMEnum target, ConversionContentType artifact, string first, string second)
+    [InlineData(ORMEnum.EFCore, ConversionContentType.CSharpQuery, " Rich(DbContext ctx)", " Ordered(DbContext ctx)")]
+    [InlineData(ORMEnum.Hibernate, ConversionContentType.JavaQuery, " rich(EntityManager em)", " ordered(EntityManager em)")]
+    public void EveryCreateQueryIsAQueryNamedByItsMethod(ORMEnum target, ConversionContentType artifact, string first, string second)
     {
         var result = Convert(
             ORMEnum.Hibernate,
@@ -564,9 +572,9 @@ public class CodeQueryUnitTest
         Assert.Empty(Failures(result));
     }
 
-    /// <summary>A createQuery composed at run time refuses itself alone and keeps its number.</summary>
+    /// <summary>A createQuery composed at run time refuses itself alone and keeps its name.</summary>
     [Fact]
-    public void ACreateQueryComposedAtRunTimeKeepsItsNumber()
+    public void ACreateQueryComposedAtRunTimeKeepsItsName()
     {
         var result = Convert(
             ORMEnum.Hibernate,
@@ -589,10 +597,10 @@ public class CodeQueryUnitTest
         var methods = Methods(result, ConversionContentType.CSharpQuery);
 
         Assert.Equal(2, methods.Count);
-        Assert.Contains(methods, m => m.Contains("Query01(DbContext ctx)", StringComparison.Ordinal));
-        Assert.Contains(methods, m => m.Contains("Query03(DbContext ctx)", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains(" Rich(DbContext ctx)", StringComparison.Ordinal));
+        Assert.Contains(methods, m => m.Contains(" Ordered(DbContext ctx)", StringComparison.Ordinal));
 
         var unread = Assert.Single(result.Records, r => r.Kind == ConversionRecordKind.Incompleteness && r.Unit == Unit);
-        Assert.Equal("Query02", unread.Query);
+        Assert.Equal("above", unread.Query);
     }
 }

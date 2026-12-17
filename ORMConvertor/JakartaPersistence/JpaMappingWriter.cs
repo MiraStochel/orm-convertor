@@ -53,11 +53,25 @@ public sealed class JpaMappingWriter(
         // Every write below opens the builder's reading scope at the annotation or element
         // that stated the fact (decision 125), through the positions both readers recorded
         // under the annotation's name; where a reader recorded none, the scope is no scope.
+        // An entity name other than the class name is the name JPQL names the entity by, and
+        // the table a class without @Table(name) maps (the default of @Table's name): a
+        // default the source's own annotation fixes, read as if the source had written it
+        // (decision 067).
+        var entityName = string.IsNullOrWhiteSpace(facts.EntityName) || facts.EntityName == facts.ClassName ? null : facts.EntityName;
+        if (entityName is not null)
+        {
+            entityBuilder.EntityMap.QueryName ??= entityName;
+        }
+
         using (At(facts.Positions, "Table"))
         {
             if (!string.IsNullOrWhiteSpace(facts.Table))
             {
                 entityBuilder.AddTable(facts.Table);
+            }
+            else if (entityName is not null)
+            {
+                entityBuilder.AddTable(entityName);
             }
 
             if (!string.IsNullOrWhiteSpace(facts.Schema))
@@ -524,7 +538,7 @@ public sealed class JpaMappingWriter(
         var generator = id.Generator
             ?? (id.GeneratorName is not null && facts.Generators.TryGetValue(id.GeneratorName, out var named) ? named : null);
         var parameters = ParametersOf(generator);
-        var table = facts.Table ?? facts.ClassName.Split('.').Last();
+        var table = facts.Table ?? facts.EntityName ?? facts.ClassName.Split('.').Last();
 
         switch (id.GenerationStrategy)
         {
@@ -739,7 +753,8 @@ public sealed class JpaMappingWriter(
             case JpaAttributeKind.ManyToOne:
                 entityBuilder.AddForeignKey(Cardinality.ManyToOne, attribute.Name, target, RelationRole.Owning,
                     joinColumns.Count > 0 ? joinColumns : null,
-                    conventionalColumns: DefaultJoinColumn(attribute, joinColumns));
+                    conventionalColumns: DefaultJoinColumn(attribute, joinColumns),
+                    referencedColumns: ReferencedColumnsOf(attribute));
                 break;
 
             case JpaAttributeKind.OneToOne:
@@ -756,14 +771,16 @@ public sealed class JpaMappingWriter(
                 entityBuilder.AddForeignKey(Cardinality.OneToOne, attribute.Name, target,
                     inverse ? RelationRole.Inverse : RelationRole.Owning,
                     joinColumns.Count > 0 ? joinColumns : null,
-                    conventionalColumns: inverse ? null : DefaultJoinColumn(attribute, joinColumns));
+                    conventionalColumns: inverse ? null : DefaultJoinColumn(attribute, joinColumns),
+                    referencedColumns: attribute.MapsId || inverse ? null : ReferencedColumnsOf(attribute));
                 break;
 
             case JpaAttributeKind.OneToMany:
                 // A unidirectional one-to-many with @JoinColumn names the child's columns,
                 // which is what NHibernate's <key> states; mappedBy states none.
                 entityBuilder.AddForeignKey(Cardinality.OneToMany, attribute.Name, target, RelationRole.Inverse,
-                    !inverse && joinColumns.Count > 0 ? joinColumns : null);
+                    !inverse && joinColumns.Count > 0 ? joinColumns : null,
+                    referencedColumns: inverse ? null : ReferencedColumnsOf(attribute));
                 break;
 
             case JpaAttributeKind.ManyToMany:
@@ -864,6 +881,20 @@ public sealed class JpaMappingWriter(
                 : null;
         };
     }
+
+    /// <summary>
+    /// The referenced column of every join column, in the order the source lists them, where
+    /// each of two or more names one: JPA pairs a join column with the column its
+    /// referencedColumnName names, not with the part of the key at its position, so the builder
+    /// orders the columns by the referenced key before it pairs them (decision 012). Null where
+    /// one column states none, and for a single column, which has nothing to order.
+    /// </summary>
+    private static IReadOnlyList<string>? ReferencedColumnsOf(JpaAttributeFacts attribute)
+        => attribute.JoinTable is null
+           && attribute.JoinColumns.Count > 1
+           && attribute.JoinColumns.All(c => !string.IsNullOrWhiteSpace(c.Name) && !string.IsNullOrWhiteSpace(c.ReferencedColumnName))
+            ? [.. attribute.JoinColumns.Select(c => c.ReferencedColumnName!)]
+            : null;
 
     /// <summary>The entity a navigation's type names: the element of a collection, or the type itself.</summary>
     private static string? TargetOfType(string typeText)

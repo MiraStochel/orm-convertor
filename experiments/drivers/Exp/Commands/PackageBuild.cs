@@ -31,13 +31,21 @@ internal static partial class PackageBuild
         var cells = run.Cells().ToDictionary(cell => cell.Id, StringComparer.Ordinal);
         var ledger = run.ReadLedger();
 
-        // An attempt is to make while it has no status, and again after its reply was refused.
-        var rows = ledger.Rows
-            .Where(row => row["producer"] == producer && row["status"] is "" or Ledger.Refused && cells.ContainsKey(row["cell"]))
+        // An attempt is to make while it has no status, and again after its reply was refused. A row
+        // carried by `exp repair` was never a request. The variant `tools` needs a driver that runs
+        // the tools, so a package does not serve it.
+        var open = ledger.Rows
+            .Where(row => row["producer"] == producer && row["status"] is "" or Ledger.Refused && !Ledger.Carried(row) && cells.ContainsKey(row["cell"]))
             .ToList();
+        var rows = open.Where(row => cells[row["cell"]].Variant != Renderer.Tools).ToList();
+        if (open.Count > rows.Count)
+        {
+            context.Out.WriteLine($"{open.Count - rows.Count} attempts of the variant {Renderer.Tools} are left out: a package serves no tools, `attempt make` over the channel api or local does.");
+        }
+
         if (rows.Count == 0)
         {
-            throw new ExpException($"The ledger has no attempt of the producer '{producer}' that is still to make.");
+            throw new ExpException($"The ledger has no attempt of the producer '{producer}' that is still to make" + (open.Count > 0 ? $" outside the variant {Renderer.Tools}." : "."));
         }
 
         var id = "p" + Text.Sha256(Text.Bytes($"{run.Name}|{producer}|{string.Join('\n', rows.Select(row => row["attempt"]))}"))[..10];
@@ -47,47 +55,48 @@ internal static partial class PackageBuild
             throw new ExpException($"{folder} exists and is not empty. A package that may hold replies is not overwritten.");
         }
 
-        // Prompts: the rendered files of the run, with LF, each under its hash of the ledger.
-        var prompts = new SortedDictionary<string, (string Text, string Hash)>(StringComparer.Ordinal);
+        // Prompts: the files of the run, with LF, each under its hash of the ledger. A prompt is one
+        // per cell, or one per attempt for a repair round. They are keyed by the name of the file.
+        var prompts = new SortedDictionary<string, (string Text, string Hash, string Cell)>(StringComparer.Ordinal);
         foreach (var row in rows)
         {
-            var cell = row["cell"];
-            if (prompts.ContainsKey(cell))
+            var file = run.PromptOf(row);
+            var name = Path.GetFileNameWithoutExtension(file);
+            if (prompts.ContainsKey(name))
             {
                 continue;
             }
 
-            var file = run.Prompt(cell);
             if (!File.Exists(file))
             {
-                throw new ExpException($"prompts/{cell}.md is missing. `exp prompts render` writes it again.");
+                throw new ExpException($"prompts/{name}.md is missing." + (cells[row["cell"]].Variant == Renderer.Repair ? " A repair prompt is derived from the first attempt by `exp repair`." : " `exp prompts render` writes it again."));
             }
 
             var text = Text.Read(file);
             var hash = Text.Sha256(text);
             if (hash != row["promptSha256"])
             {
-                throw new ExpException($"prompts/{cell}.md does not have the hash the ledger holds for it.");
+                throw new ExpException($"prompts/{name}.md does not have the hash the ledger holds for it.");
             }
 
-            prompts[cell] = (text, hash);
+            prompts[name] = (text, hash, row["cell"]);
         }
 
         foreach (var name in layout.Forbidden())
         {
-            foreach (var (cell, prompt) in prompts)
+            foreach (var (file, prompt) in prompts)
             {
                 if (prompt.Text.Contains(name, StringComparison.OrdinalIgnoreCase))
                 {
-                    throw new ExpException($"prompts/{cell}.md holds the forbidden name '{name}'.");
+                    throw new ExpException($"prompts/{file}.md holds the forbidden name '{name}'.");
                 }
             }
         }
 
         Directory.CreateDirectory(Path.Combine(folder, "replies"));
-        foreach (var (cell, prompt) in prompts)
+        foreach (var (file, prompt) in prompts)
         {
-            Text.Write(Path.Combine(folder, "prompts", cell + ".md"), prompt.Text);
+            Text.Write(Path.Combine(folder, "prompts", file + ".md"), prompt.Text);
         }
 
         // The rows stand in a seeded random order, so that a pause of the operator does not fall
@@ -113,7 +122,7 @@ internal static partial class PackageBuild
         var inputsRoot = PromptsRender.InputsRoot(layout, manifest, arguments.Option("inputs"));
         var frameworks = Frameworks.Load(layout);
         var notices = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var group in prompts.Keys.GroupBy(cell => cells[cell].Input, StringComparer.Ordinal))
+        foreach (var group in prompts.GroupBy(prompt => cells[prompt.Value.Cell].Input, StringComparer.Ordinal))
         {
             var files = Inputs.Load(inputsRoot, group.Key, frameworks).Notices().ToList();
             if (files.Count == 0)
@@ -121,16 +130,31 @@ internal static partial class PackageBuild
                 continue;
             }
 
-            var name = group.Min(StringComparer.Ordinal)!;
+            var name = group.Select(prompt => prompt.Value.Cell).Min(StringComparer.Ordinal)!;
             foreach (var file in files)
             {
                 Text.WriteBytes(Path.Combine(folder, "NOTICES", name, Path.GetFileName(file)), File.ReadAllBytes(file));
             }
 
-            foreach (var cell in group)
+            foreach (var prompt in group)
             {
-                notices[cell] = "NOTICES/" + name;
+                notices[prompt.Key] = "NOTICES/" + name;
             }
+        }
+
+        // The prompts of the variant docs quote the documentation of a target: its notices travel too.
+        string? documentationNotices = null;
+        if (prompts.Values.Any(prompt => cells[prompt.Cell].Variant == Renderer.Docs))
+        {
+            var corpusNotices = Path.Combine(layout.Prompts, "CORPUS-NOTICES.md");
+            if (!File.Exists(corpusNotices))
+            {
+                Directory.Delete(folder, recursive: true);
+                throw new ExpException("prompts/CORPUS-NOTICES.md is missing. The prompts of the variant docs quote the documentation, whose licences ask for these notices. Nothing was built.");
+            }
+
+            documentationNotices = "NOTICES/documentation.md";
+            Text.WriteBytes(Path.Combine(folder, "NOTICES", "documentation.md"), File.ReadAllBytes(corpusNotices));
         }
 
         var producerFile = Path.Combine(layout.Producers, producer + ".json");
@@ -155,6 +179,11 @@ internal static partial class PackageBuild
             })]),
             ["settings"] = settings.DeepClone(),
         };
+        if (documentationNotices is not null)
+        {
+            package["documentationNotices"] = documentationNotices;
+        }
+
         Text.WriteJson(Path.Combine(folder, "package.json"), package);
 
         Text.WriteJson(Path.Combine(folder, "environment.json"), new JsonObject
@@ -169,7 +198,7 @@ internal static partial class PackageBuild
             ["notes"] = string.Empty,
         });
 
-        var tokens = rows.Sum(row => (long)prompts[row["cell"]].Text.Length) / 4;
+        var tokens = rows.Sum(row => (long)prompts[Path.GetFileNameWithoutExtension(run.PromptOf(row))].Text.Length) / 4;
         var slots = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["{{PACKAGE}}"] = id,

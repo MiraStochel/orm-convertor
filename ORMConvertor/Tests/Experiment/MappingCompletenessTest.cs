@@ -61,6 +61,7 @@ public class MappingCompletenessTest(ITestOutputHelper output)
         var artifact = Artifact(conversion, source, target);
         var measure = MappingCompleteness.Measure(artifact, conversion);
         output.WriteLine(measure.Describe());
+        AssertTheSumsAreTheCategories(measure);
 
         var descriptor = OrmConvertor.Factories.DescriptorFactory.Create(target);
         var carried = conversion.Facts
@@ -116,6 +117,98 @@ public class MappingCompletenessTest(ITestOutputHelper output)
 
         Assert.Equal(whole.ReadBack - 1, measure.ReadBack);
         Assert.Contains("Customer TableName: expected 'Customers', read 'CustomersX'", measure.Detail);
+
+        // The fact not transferred is missing from its own category and from no other.
+        AssertTheSumsAreTheCategories(measure);
+        var before = whole.Categories.ToDictionary(count => count.Category);
+        var after = measure.Categories.ToDictionary(count => count.Category);
+        Assert.Equal(before["TableName"].ReadBack - 1, after["TableName"].ReadBack);
+        Assert.All(after.Where(pair => pair.Key != "TableName"), pair => Assert.Equal(before[pair.Key], pair.Value));
+    }
+
+    /// <summary>
+    /// The column of categories as the row writes it is read back as the same counts: categories
+    /// in the order of their values, a comma between them, none whose four numbers are zero, and
+    /// the four sums of the row are the sums over it.
+    /// </summary>
+    [Fact]
+    public void TheColumnOfCategoriesReadsBackAsItWasWritten()
+    {
+        var conversion = ConversionHandler.Convert(ORMEnum.EFCore, ORMEnum.NHibernate, CrossFrameworkInputs.Units(ORMEnum.EFCore));
+        var measure = MappingCompleteness.Measure(Artifact(conversion, ORMEnum.EFCore, ORMEnum.NHibernate), conversion);
+
+        var column = measure.Row().Split('\t')[MappingMeasure.Header.Split('\t').ToList().IndexOf(MappingMeasure.CategoriesColumn)];
+        output.WriteLine(column);
+
+        var read = MappingCategoryCount.Parse(column);
+        Assert.Equal(measure.Categories.Where(count => !count.IsZero), read);
+        Assert.Equal(read.Select(count => MappingCategoryCount.OrderOf(count.Category)).Order(), read.Select(count => MappingCategoryCount.OrderOf(count.Category)));
+        Assert.All(read, count => Assert.True(Enum.IsDefined(Enum.Parse<MappingFactCategory>(count.Category))));
+        Assert.Equal(measure.Expressible, read.Sum(count => count.Expressible));
+        Assert.Equal(measure.ReadBack, read.Sum(count => count.ReadBack));
+
+        Assert.Empty(MappingCategoryCount.Parse(string.Empty));
+        Assert.Equal(string.Empty, MappingCategoryCount.Format([new MappingCategoryCount("TableName", 0, 0, 0, 0)]));
+        Assert.Throws<FormatException>(() => MappingCategoryCount.Parse("TableName=1/1/1"));
+    }
+
+    /// <summary>
+    /// The section of the summary by category of fact over the tool's own artifacts of the
+    /// scenario in every direction: the stated limits of the measure (decision 188) show where
+    /// the decision puts them - the key of a MyBatis target under <c>PrimaryKey</c>, the database
+    /// type of a JPA target under <c>DatabaseType</c> - as facts the ledger carries and the
+    /// read-back does not find.
+    /// </summary>
+    [Fact]
+    public void TheSectionByCategoryShowsTheStatedLimitsOfTheMeasure()
+    {
+        var measures = new List<MappingMeasure>();
+        foreach (var (source, target) in from source in Enum.GetValues<ORMEnum>() from target in Enum.GetValues<ORMEnum>() select (source, target))
+        {
+            var conversion = ConversionHandler.Convert(source, target, CrossFrameworkInputs.Units(source));
+            if (conversion.Records.All(record => record.Kind != ConversionRecordKind.Failure))
+            {
+                measures.Add(MappingCompleteness.Measure(Artifact(conversion, source, target), conversion));
+            }
+        }
+
+        var temp = Directory.CreateTempSubdirectory("ormconvertor-mapping-");
+        try
+        {
+            MappingMeasure.Write(temp.FullName, ExperimentRun.MappingRowsFileName, measures);
+            var rows = SummaryRow.Read(Path.Combine(temp.FullName, ExperimentRun.MappingRowsFileName));
+            var lines = ExperimentSummary.MappingByCategory("## By category", rows).ToList();
+            foreach (var line in lines)
+            {
+                output.WriteLine(line);
+            }
+
+            var header = lines.First(line => line.StartsWith("| category |", StringComparison.Ordinal)).Split('|').Select(cell => cell.Trim()).ToList();
+            string CellOf(string category, ORMEnum target)
+                => lines.First(line => line.StartsWith($"| {category} |", StringComparison.Ordinal)).Split('|')[header.IndexOf(target.ToString())].Trim();
+
+            Assert.Contains("ledger", CellOf("PrimaryKey", ORMEnum.MyBatis));
+            Assert.DoesNotContain("(100 %)", CellOf("PrimaryKey", ORMEnum.MyBatis));
+            Assert.Contains("ledger", CellOf("DatabaseType", ORMEnum.Hibernate));
+            Assert.Contains("ledger", CellOf("DatabaseType", ORMEnum.EclipseLink));
+            Assert.Contains("(100 %)", CellOf("PrimaryKey", ORMEnum.NHibernate));
+            Assert.DoesNotContain("ledger", CellOf("PrimaryKey", ORMEnum.NHibernate));
+        }
+        finally
+        {
+            temp.Delete(recursive: true);
+        }
+    }
+
+    /// <summary>The four sums of a row are the sums over its categories, and no category is listed twice or empty.</summary>
+    private static void AssertTheSumsAreTheCategories(MappingMeasure measure)
+    {
+        Assert.Equal(measure.Expressible, measure.Categories.Sum(count => count.Expressible));
+        Assert.Equal(measure.Carried, measure.Categories.Sum(count => count.Carried));
+        Assert.Equal(measure.ReadBack, measure.Categories.Sum(count => count.ReadBack));
+        Assert.Equal(measure.Invented, measure.Categories.Sum(count => count.Invented));
+        Assert.Equal(measure.Categories.Count, measure.Categories.Select(count => count.Category).Distinct().Count());
+        Assert.DoesNotContain(measure.Categories, count => count.IsZero);
     }
 
     /// <summary>

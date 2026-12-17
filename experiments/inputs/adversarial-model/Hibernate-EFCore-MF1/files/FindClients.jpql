@@ -1,0 +1,2 @@
+select c.ClientId as ClientId, c.Name as Name
+from Client c

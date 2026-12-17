@@ -37,7 +37,10 @@ import org.junit.jupiter.api.Test;
  * the dialect's brackets in every statement - a read, a join along the reference, a join
  * through a join table, an insert -, a join column's {@code referencedColumnName} and a unique
  * constraint's column name in the same spelling match the column, and Hibernate's own backticks
- * read the same. The other half of the measurement is the EclipseLink test of the same name.
+ * read the same. A name that is no identifier ({@code Unit Price}) is not left bare: Hibernate puts
+ * it in the dialect's brackets by itself and the column is read, and delimited it is read the same
+ * way - where EclipseLink leaves it bare and the server refuses it. The other half of the
+ * measurement is the EclipseLink test of the same name.
  */
 @Tag("integration")
 class ReservedSqlNameClaimsTest {
@@ -91,6 +94,28 @@ class ReservedSqlNameClaimsTest {
         private RsUser user;
     }
 
+    @Entity(name = "RsSpacedLine")
+    @Table(name = "\"Order Line\"")
+    public static class RsSpacedLine {
+        @Id
+        @Column(name = "LineId")
+        private Integer id;
+
+        @Column(name = "\"Unit Price\"")
+        private java.math.BigDecimal unitPrice;
+    }
+
+    @Entity(name = "RsBareSpacedLine")
+    @Table(name = "\"Order Line\"")
+    public static class RsBareSpacedLine {
+        @Id
+        @Column(name = "LineId")
+        private Integer id;
+
+        @Column(name = "Unit Price")
+        private java.math.BigDecimal unitPrice;
+    }
+
     @Entity(name = "RsBacktickedUser")
     @Table(name = "`User`")
     public static class RsBacktickedUser {
@@ -126,6 +151,8 @@ class ReservedSqlNameClaimsTest {
             statement.execute("INSERT INTO " + schema + ".[User] VALUES (1, 'ann'), (2, 'bob')");
             statement.execute("INSERT INTO " + schema + ".[Rule] VALUES (10, 1), (11, 2), (12, NULL)");
             statement.execute("INSERT INTO " + schema + ".[Plan] VALUES (1, 10), (1, 11), (2, 12)");
+            statement.execute("CREATE TABLE " + schema + ".[Order Line] (LineId int PRIMARY KEY, [Unit Price] decimal(10,2) NOT NULL)");
+            statement.execute("INSERT INTO " + schema + ".[Order Line] VALUES (1, 2.50), (2, 10.00)");
         }
     }
 
@@ -214,6 +241,33 @@ class ReservedSqlNameClaimsTest {
              Session session = factory.openSession()) {
             assertEquals(List.of("1,ann", "2,bob"),
                     rows(session, "select u.id, u.login from RsBacktickedUser u order by u.id"));
+        }
+    }
+
+    /**
+     * A name that is no identifier, written bare, is quoted by Hibernate itself: it reaches the SQL
+     * in brackets and the column is read - unlike a reserved word, which stays bare.
+     */
+    @Test
+    void aBareColumnNameThatIsNoIdentifierIsBracketedByHibernate() {
+        Map<String, String> settings = Map.of("hibernate.session_factory.statement_inspector", Seen.class.getName());
+        try (SessionFactory factory = HibernateBootstrap.build("none", settings, RsBareSpacedLine.class);
+             Session session = factory.openSession()) {
+            Seen.SQL.clear();
+            assertEquals(List.of("1,2.50", "2,10.00"), rows(session, "select l.id, l.unitPrice from RsBareSpacedLine l order by l.id"));
+            assertTrue(Seen.SQL.get(0).contains(".[Unit Price]"), Seen.SQL.get(0));
+        }
+    }
+
+    /** Delimited, the same name reaches the SQL in brackets, the table's as well. */
+    @Test
+    void aDelimitedNameThatIsNoIdentifierIsRead() {
+        Map<String, String> settings = Map.of("hibernate.session_factory.statement_inspector", Seen.class.getName());
+        try (SessionFactory factory = HibernateBootstrap.build("none", settings, RsSpacedLine.class);
+             Session session = factory.openSession()) {
+            Seen.SQL.clear();
+            assertEquals(List.of("1,2.50", "2,10.00"), rows(session, "select l.id, l.unitPrice from RsSpacedLine l order by l.id"));
+            assertTrue(Seen.SQL.get(0).contains(".[Order Line] ") && Seen.SQL.get(0).contains(".[Unit Price]"), Seen.SQL.get(0));
         }
     }
 

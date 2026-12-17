@@ -51,6 +51,9 @@ internal sealed class CatalogSource : CatalogMeasured
 
     public string? JudgeDifference { get; set; }
 
+    /// <summary>Why the judge leaves the query out, or null where it judges it or has no entry.</summary>
+    public string? LeftOutOfTheJudge { get; set; }
+
     public bool Ran => RowCount is not null;
 
     public string Describe()
@@ -247,6 +250,13 @@ internal sealed class CatalogRun
     /// over 100 000 rows and the judge is a file of the repository.
     /// </summary>
     public const int RowsKeptByTheJudge = 1000;
+
+    /// <summary>
+    /// How the judge's line at position 0 begins for a query the judge leaves out: the reason
+    /// follows. Such a query was run when the judge was made, and its text does not determine
+    /// its rows, so no later run is held to them.
+    /// </summary>
+    public const string LeftOutOfTheJudge = "left out: ";
 
     private readonly Dictionary<(string Key, ORMEnum Framework), CatalogCell> cells = [];
     private readonly Dictionary<string, CatalogSource> sources = new(StringComparer.OrdinalIgnoreCase);
@@ -548,6 +558,12 @@ internal sealed class CatalogRun
             return;
         }
 
+        if (expected.StartsWith(LeftOutOfTheJudge, StringComparison.Ordinal))
+        {
+            source.LeftOutOfTheJudge = expected[LeftOutOfTheJudge.Length..];
+            return;
+        }
+
         var kept = JudgeRows(source.Key) ?? [];
         if (digest == expected && (kept.Count == 0 || kept.SequenceEqual(rows)))
         {
@@ -793,6 +809,9 @@ internal sealed class CatalogRun
     /// with nothing. Decided when the source's rows were read.
     /// </summary>
     public bool? AgreesWithJudge(string key) => sources.TryGetValue(key, out var source) ? source.AgreesWithJudge : null;
+
+    /// <summary>Why the judge leaves a query out (<see cref="LeftOutOfTheJudge"/>), or null where it does not.</summary>
+    public string? JudgeLeavesOut(string key) => sources.TryGetValue(key, out var source) ? source.LeftOutOfTheJudge : null;
 
     /// <summary>What the source differed from the judge in, for a failure message.</summary>
     public string JudgeDifference(string key)

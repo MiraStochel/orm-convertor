@@ -203,6 +203,12 @@ public final class ResultRow {
             return renderString(text);
         }
 
+        // A uniqueidentifier is the text the server writes it as, in upper case: the driver hands it
+        // over as that string, and a UUID object states the same value.
+        if (value instanceof java.util.UUID identifier) {
+            return renderString(identifier.toString().toUpperCase(java.util.Locale.ROOT));
+        }
+
         throw new UnsupportedOperationException(
                 "A value of type " + value.getClass().getName() + " has no rendering rule in decision 089, "
                         + "so the canonical form cannot state it. Add the rule to both suites and to the "

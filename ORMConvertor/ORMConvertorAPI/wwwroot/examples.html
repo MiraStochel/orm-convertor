@@ -125,7 +125,11 @@
         framework included. On the <a href="translation.html">Translation</a> page it is the
         first six entries of the example list, one per framework. Dapper and MyBatis have no
         place for a key, so into NHibernate, Hibernate and EclipseLink they go only where the
-        server reads the database catalog, which supplies it.
+        server reads the database catalog, which supplies it; without it a query over a refused
+        entity goes out in native SQL where it returns columns and is refused where it returns
+        the whole entity. The MyBatis statement over the transactions reads a table whose class the
+        base input does not carry, so EF Core, which types the row of its native SQL by the
+        classes of the output, refuses it; the example from MyBatis below carries the class.
       </p>
       <p class="example-error problem" role="alert" hidden></p>
       <div class="base-inputs panes"></div>
@@ -410,9 +414,9 @@
       gets the members its target requires. The two examples below are larger, one
       in each direction across the ecosystems. Their input and output are folded
       because they carry dozens of files; open them from the summaries. Every
-      generated query method is called <code>Query</code> or <code>query</code>: a
-      LINQ method's or a JPQL file's own name is not read as the name of its query,
-      so the output panels follow the order of the input files.
+      generated query method carries the name its query has in the input: the LINQ
+      method it stands in (<code>OpenOrders</code>) or the JPQL file it is the text of
+      (<code>OverdueLoans.jpql</code> becomes <code>OverdueLoans</code>).
     </p>
 
     <section id="order-book" data-example="order-book">
@@ -509,9 +513,11 @@
       The input of these three examples is what a project has: a class that hands its
       queries to the framework. Such a class is read as the code around the queries,
       not as an entity, and every place where it hands a query over is one query of the
-      conversion, named by its position in the text &mdash; <code>Query01</code>,
-      <code>Query02</code>, &hellip; (<code>query01</code> in Java). The query methods
-      close the output, after the entities.
+      conversion, named after the method it stands in &mdash; <code>busiestMembers</code>
+      becomes <code>BusiestMembers</code> in C# &mdash;, numbered where one method hands over
+      several (<code>FindOrders01</code>, <code>FindOrders02</code>), and by its position in the
+      text only outside every method (<code>Query01</code>, <code>query01</code> in Java). The
+      query methods close the output, after the entities.
     </p>
 
     <section id="lending-reports-efcore" data-example="lending-reports-efcore">
@@ -707,7 +713,9 @@
         its name as the id of its <code>&lt;select&gt;</code> and the name of the mapper
         method, the SQL query stays SQL, and every parameter is typed &mdash; from
         <code>&lt;query-param&gt;</code>, or from the column it is compared with. The two
-        queries the source does not name are called <code>query</code>.
+        queries the mapping does not name take the name of their file
+        (<code>bestSellers</code>) and of the method that hands them over
+        (<code>costlyShipments</code>).
       </p>
       <div class="toolbar">
         <button type="button" class="example-run secondary">Run again</button>

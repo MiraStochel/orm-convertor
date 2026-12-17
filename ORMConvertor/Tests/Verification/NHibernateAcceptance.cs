@@ -63,9 +63,10 @@ internal static class NHibernateAcceptance
     /// <summary>
     /// Builds the session factory the same way and hands it out for as long as the caller
     /// keeps it, for a run that executes one generated query many times over (decision 117).
-    /// The resolve handler and the gate are held only while the factory is built: that is
-    /// when NHibernate resolves the classes the mapping names, and a built factory resolves
-    /// nothing new at runtime - it holds the types themselves. The caller disposes the factory.
+    /// The resolve handler and the gate are held while the factory is built, when NHibernate
+    /// resolves the classes the mapping names; a query the factory compiles later resolves
+    /// names again, so whoever compiles or runs one holds them through
+    /// <see cref="WithEntities{T}"/>. The caller disposes the factory.
     /// </summary>
     public static (global::NHibernate.ISessionFactory Factory, Assembly Entities) OpenSessionFactory(
         byte[] compiledEntities,
@@ -77,6 +78,23 @@ internal static class NHibernateAcceptance
         using var resolve = new GeneratedEntitiesResolver(entities);
 
         return (Configure(mappingXmls, entities).BuildSessionFactory(), entities);
+    }
+
+    /// <summary>
+    /// Runs the callback with the generated entities resolvable by name, as they are in a
+    /// consumer's application, whose assembly the runtime loads by name. NHibernate 5.7.0
+    /// resolves the class behind an entity name again when it compiles an HQL query: where the
+    /// class does not load, the root of a subquery whose entity is spelled like an alias of an
+    /// outer query is read as that alias, and the subquery comes out uncorrelated
+    /// (<c>NHibernate/NHibernateHqlProviderTest</c>). So a query of a factory from
+    /// <see cref="OpenSessionFactory"/> is compiled and run inside this, under the same gate.
+    /// </summary>
+    public static T WithEntities<T>(Assembly entities, Func<T> use)
+    {
+        using var gate = AssemblyResolveGate.EnterScope();
+        using var resolve = new GeneratedEntitiesResolver(entities);
+
+        return use();
     }
 
     /// <summary>

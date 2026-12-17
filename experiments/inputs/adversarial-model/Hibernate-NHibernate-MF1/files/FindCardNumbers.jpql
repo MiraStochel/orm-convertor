@@ -1,0 +1,3 @@
+select c.Name as Name, k.CardNumber as CardNumber
+from ShopCustomer c
+    join c.Card k

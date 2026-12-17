@@ -1,0 +1,3 @@
+select s.ShipmentId as ShipmentId, c.Name as CarrierName
+from ShopShipment s
+    join s.Carrier c

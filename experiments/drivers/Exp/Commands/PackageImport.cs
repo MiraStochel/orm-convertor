@@ -124,7 +124,7 @@ internal static partial class PackageImport
                 (row["promptSha256"].Length > 0 && row["promptSha256"] != expected) ? "the hash in the returned ledger"
                 : (declared.TryGetValue(promptFile, out var declaredHash) && declaredHash != expected) ? "the hash in package.json"
                 : (File.Exists(returnedPrompt) && Text.Sha256OfTextFile(returnedPrompt) != expected) ? "the returned prompt file"
-                : (File.Exists(run.Prompt(target["cell"])) && Text.Sha256OfTextFile(run.Prompt(target["cell"])) != expected) ? "the prompt file of the run"
+                : (File.Exists(run.PromptOf(target)) && Text.Sha256OfTextFile(run.PromptOf(target)) != expected) ? "the prompt file of the run"
                 : null;
             if (mismatch is not null)
             {

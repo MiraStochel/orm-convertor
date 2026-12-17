@@ -1,0 +1,84 @@
+{
+  "id": "Hibernate-EFCore-MF1",
+  "population": "adversarial-model",
+  "source": "Hibernate",
+  "stratum": {
+    "kind": "model trap",
+    "category": "a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order"
+  },
+  "origin": {
+    "from": "Written by hand for this experiment on 2026-12-16, over a small domain of its own. Not taken from any project."
+  },
+  "files": [
+    { "file": "ShopClient.java", "lang": "java" },
+    { "file": "ShopCarrier.java", "lang": "java" },
+    { "file": "PurchaseState.java", "lang": "java" },
+    { "file": "ShopPurchase.java", "lang": "java" },
+    { "file": "ShopShipment.java", "lang": "java" },
+    { "file": "FindShipmentCarriers.jpql", "lang": "jpql" },
+    { "file": "FindPurchasesInState.jpql", "lang": "jpql" },
+    { "file": "FindClients.jpql", "lang": "jpql" },
+    { "file": "FindShipmentPurchases.jpql", "lang": "jpql" }
+  ],
+  "targets": [
+    "EFCore"
+  ],
+  "call": {
+    "EFCore": "The JPQL of each `.jpql` file is one query of the application, run by `em.createQuery(text)` with its parameters set and listed with `getResultList()`; the target method is named after the file. Each query method takes the context (`DbContext ctx`) first and then one parameter for each named parameter of its JPQL, under that name (`FindPurchasesInState` takes `state`, a value of the enumeration of the domain, given by the name of its constant). Every query returns a projection: each element is an object - an anonymous type or a class - whose members carry the names of the aliases of the select list. The caller compiles the translation, runs every query and compares its rows, value by value, with the rows the JPQL returns through Hibernate over the same data."
+  },
+  "items": [
+    {
+      "name": "FindShipmentCarriers",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ShipmentId",
+        "CarrierName"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindShipmentCarriers.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindPurchasesInState",
+      "args": {
+        "state": "SHIPPED"
+      },
+      "ordered": false,
+      "fields": [
+        "CompanyId",
+        "PurchaseId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindPurchasesInState.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindClients",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ClientId",
+        "Name"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindClients.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "FindShipmentPurchases",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "ShipmentId",
+        "CompanyId",
+        "PurchaseId",
+        "Total"
+      ],
+      "returns": "projection",
+      "reference": "reference/FindShipmentPurchases.sql",
+      "referenceVerified": "source-run"
+    }
+  ]
+}

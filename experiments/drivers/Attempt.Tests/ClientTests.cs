@@ -133,12 +133,12 @@ public sealed class ClientTests : IDisposable
         // The capture is under work/ and nowhere else, and it keeps the body, not the credentials.
         var capture = File.ReadAllText(Path.Combine(run.Folder, "work", "captures", attempts[1] + ".json"));
         Assert.Contains("account-of-the-stub", capture);
-        Assert.DoesNotContain("credential-of-the-stub-account", capture);
+        Assert.DoesNotContain("stub-credential", capture);
         Assert.Empty(Directory.GetFiles(Path.Combine(run.Folder, "attempts"), "*.json", SearchOption.AllDirectories));
         Assert.Empty(Directory.EnumerateFileSystemEntries(working));
 
         // The upstream got what the client sent, credentials included: the proxy passes the request on unchanged.
-        Assert.All(upstream.Requests, request => Assert.Equal("Bearer credential-of-the-stub-account", request.Headers["authorization"]));
+        Assert.All(upstream.Requests, request => Assert.Equal("Bearer stub-credential", request.Headers["authorization"]));
     }
 
     [Theory]

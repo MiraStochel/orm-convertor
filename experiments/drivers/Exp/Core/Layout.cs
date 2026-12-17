@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Experiments.Drivers.Shared;
 
 namespace Experiments.Drivers;
 
@@ -61,6 +62,22 @@ internal sealed class Layout
 
         var built = Path.Combine(AppContext.BaseDirectory, "Templates", name);
         return File.Exists(built) ? built : throw new ExpException($"The template file {name} was found neither in drivers/Exp/Templates nor beside the program.");
+    }
+
+    /// <summary>`prompts/corpus.json`, the manifest of the documentation of the targets.</summary>
+    public string CorpusManifestFile => Path.Combine(Root, CorpusManifest.RelativeFile);
+
+    /// <summary>The manifest of the corpus. Its files are read and checked when an index is asked for.</summary>
+    public CorpusLibrary Corpus()
+    {
+        try
+        {
+            return CorpusLibrary.Open(Root);
+        }
+        catch (CorpusException exception)
+        {
+            throw new ExpException(exception.Message);
+        }
     }
 
     /// <summary>The names of `prompts/forbidden.txt`: a prompt holds none of them, and a reply that holds one is refused.</summary>

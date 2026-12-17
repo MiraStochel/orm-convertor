@@ -60,6 +60,14 @@ public abstract partial class AbstractQueryBuilder
     public ParseLimits Limits { get; set; } = ParseLimits.Default;
 
     /// <summary>
+    /// Why the output of the conversion declares no type of an entity of <see cref="EntityMaps"/>
+    /// - the target refused it -, null for one it declares (decision 259); handed over by the
+    /// orchestration with the maps. Null as a whole for a builder used outside a conversion,
+    /// which knows nothing of an output and gates nothing by it.
+    /// </summary>
+    public Func<EntityMap, string?>? NotDeclared { get; set; }
+
+    /// <summary>
     /// Associates each table alias used by the query with the entity it stands for, so that
     /// a condition naming a column can be rendered as a property.
     /// </summary>
@@ -221,18 +229,26 @@ public abstract partial class AbstractQueryBuilder
     protected virtual ConversionContentType MethodArtifact => ConversionContentType.CSharpQuery;
 
     /// <summary>
-    /// The name the source gave this query, verbatim (decision 081): the name attribute of
-    /// an hbm.xml &lt;query&gt;, of a @NamedQuery, the id of a MyBatis &lt;select&gt;. A bare SQL
-    /// unit names nothing, and neither does a unit of code - a Dapper call, a createQuery, a
-    /// LINQ chain -, so when such a unit carries several queries, each gets its position in
-    /// the text - Query01, Query02 (decisions 108 and 109, <c>QueryMethodNaming.Positional</c>) -
-    /// because that is the only name under which the user finds it among the output. Null
-    /// for a query that shares its unit with no other, which needs no name to be told from a
-    /// neighbour. Set by the parser that read the query; the orchestration copies it into
-    /// the records of this builder, so three failed queries of one document stop being three
-    /// records distinguishable only by their order.
+    /// The name of this query (decisions 081 and 258): the name the source's framework gives
+    /// it, verbatim - the name attribute of an hbm.xml &lt;query&gt;, of a @NamedQuery, the id
+    /// of a MyBatis &lt;select&gt; (<see cref="QueryNameStated"/>) -; else the name of the method
+    /// of code it is handed over in, numbered where the method hands over more than one
+    /// (<c>QueryMethodNaming.InCode</c>), or the name of the bare query unit it is the text of,
+    /// which the orchestration gives; else its position among several queries of the unit -
+    /// Query01, Query02 (decisions 108 and 109). Null for a query nothing names that shares
+    /// its unit with no other. The orchestration keeps the names it did not take from the
+    /// framework unique in the output and copies the name into the records of this builder,
+    /// so three failed queries of one document stop being three records distinguishable only
+    /// by their order.
     /// </summary>
     public string? QueryName { get; set; }
+
+    /// <summary>
+    /// Whether <see cref="QueryName"/> is the name the source's framework gives the query - a
+    /// fact of the mapping the target states again, which the orchestration never renames -
+    /// rather than one the tool takes from the code, the unit or the position (decision 258).
+    /// </summary>
+    public bool QueryNameStated { get; set; }
 
     /// <summary>
     /// The name of the generated method: the source's name spelled as an identifier of the
@@ -751,8 +767,10 @@ public abstract partial class AbstractQueryBuilder
 
         second.writesSecondForm = true;
         second.EntityMaps = EntityMaps;
+        second.NotDeclared = NotDeclared;
         second.Limits = Limits;
         second.QueryName = QueryName;
+        second.QueryNameStated = QueryNameStated;
         second.instructions.AddRange(instructions);
         second.definitions.AddRange(definitions);
         second.recursionLimit = recursionLimit;
@@ -861,8 +879,10 @@ public abstract partial class AbstractQueryBuilder
 
         fallback.writesNativeSql = true;
         fallback.EntityMaps = EntityMaps;
+        fallback.NotDeclared = NotDeclared;
         fallback.Limits = Limits;
         fallback.QueryName = QueryName;
+        fallback.QueryNameStated = QueryNameStated;
         fallback.instructions.AddRange(instructions);
         fallback.definitions.AddRange(definitions);
         fallback.recursionLimit = recursionLimit;
@@ -982,6 +1002,15 @@ public abstract partial class AbstractQueryBuilder
         // A member that left the model with its construct has no column to be read from
         // (decision 230): once every column has its row, before anything types it.
         if (!GateExcludedMembers(body))
+        {
+            return [];
+        }
+
+        // An entity the output does not declare - refused by the target, or none maps the
+        // table - and a column no member maps have no name in a language over entities
+        // (decision 259): the attempt ends here and falls back to native SQL.
+        GateUndeclaredNames(body);
+        if (unspoken.Count > 0)
         {
             return [];
         }
@@ -1870,8 +1899,14 @@ public abstract partial class AbstractQueryBuilder
             return false;
         }
 
-        // The aliases a missing row leaves NULL: the right side of a left join, everything
-        // before a right join, both sides of a full one.
+        var aliases = ScopeAliases(select, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), RenderedEntityFor);
+        var optional = OptionalAliases(select);
+        return !projections.Any(p => NeverNull(p.Operand, aliases, optional));
+    }
+
+    /// <summary>The aliases a missing row leaves NULL: the right side of a left join, everything before a right join, both sides of a full one.</summary>
+    private static HashSet<string> OptionalAliases(IReadOnlyList<QueryInstruction> select)
+    {
         var optional = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var seen = new List<string>();
         foreach (var instruction in select)
@@ -1898,8 +1933,7 @@ public abstract partial class AbstractQueryBuilder
             }
         }
 
-        var aliases = ScopeAliases(select, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), RenderedEntityFor);
-        return !projections.Any(p => NeverNull(p.Operand, aliases, optional));
+        return optional;
     }
 
     private bool NeverNull(QueryOperand operand, Dictionary<string, EntityMap> aliases, HashSet<string> optional)
@@ -2161,6 +2195,9 @@ public abstract partial class AbstractQueryBuilder
             Table = name,
         };
 
+        var optional = OptionalAliases(select);
+        var grouped = select.OfType<GroupByInstruction>().Any();
+
         foreach (var projection in select.OfType<ProjectInstruction>())
         {
             // A column without a name, or a second one of a name, is the gate's to refuse.
@@ -2173,7 +2210,9 @@ public abstract partial class AbstractQueryBuilder
             var property = new Property
             {
                 Name = column,
-                Type = ScalarOf(projection.Operand, aliases) is { } scalar ? LangType.Scalar(scalar) : null,
+                Type = ScalarOf(projection.Operand, aliases) is { } scalar
+                    ? LangType.Scalar(scalar, isNullable: !HoldsNoNull(projection.Operand, aliases, optional, grouped))
+                    : null,
             };
 
             map.Entity.Properties.Add(property);
@@ -2181,6 +2220,47 @@ public abstract partial class AbstractQueryBuilder
         }
 
         return map;
+    }
+
+    /// <summary>
+    /// Whether a column of an intermediate result holds no NULL in any of its rows, so that a
+    /// query reading it may treat it as a value that is always there - the guard of SQL's SUM
+    /// over a value that may be NULL (decision 155) asks this of a column of a definition as of
+    /// a column of a table. A count, a literal other than NULL and a column the mapping holds
+    /// no NULL in off the optional side of an outer join hold none (<see cref="NeverNull"/>);
+    /// an aggregate other than a count holds none over such a value in a grouped select, whose
+    /// every group has a row, and may be NULL over all the rows of an ungrouped one; COALESCE
+    /// holds none where its last value holds none; an operation, a function and a CASE with an
+    /// ELSE hold none where none of their values holds one; a CASE without an ELSE, a
+    /// subquery, a parameter, a window and a list aggregate may be NULL.
+    /// </summary>
+    private bool HoldsNoNull(QueryOperand operand, Dictionary<string, EntityMap> aliases, HashSet<string> optional, bool grouped)
+    {
+        if (NeverNull(operand, aliases, optional))
+        {
+            return true;
+        }
+
+        if (operand.IsAggregate)
+        {
+            return grouped && HoldsNoNull(operand.Bare(), aliases, optional, grouped);
+        }
+
+        if (!operand.IsExpression)
+        {
+            return false;
+        }
+
+        var expression = operand.Expression!;
+        if (expression.Function is QueryFunction.Coalesce or QueryFunction.IsNull)
+        {
+            return HoldsNoNull(expression.Arguments![^1], aliases, optional, grouped);
+        }
+
+        return !expression.IsListAggregate
+               && !expression.IsWindow
+               && (!expression.IsCase || expression.Else is not null)
+               && expression.Leaves().All(leaf => HoldsNoNull(leaf, aliases, optional, grouped));
     }
 
     /// <summary>
