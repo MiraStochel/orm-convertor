@@ -35,7 +35,8 @@ Numbers of different populations are never pooled.
 | Population | Content | Selection bias | Use |
 |---|---|---|---|
 | `matrix` | query categories and mapping scenarios in every direction between the six frameworks | written during the development of the tool | coverage of directions |
-| `external` | excerpts of open-source projects, public benchmark query sets | none known, written by others | the headline numbers |
+| `external` | excerpts of open-source projects | none known, written by others | the headline numbers |
+| `benchmark` | the queries of public benchmark query sets (LDBC SNB, FIBEN, SEDE), each over the data set of its benchmark | the queries are written by others, and a query enters by rules that look at no producer (`inputs/README.md`); the three sets are data the tool was developed against | queries others wrote, over data of real size |
 | `adversarial-model` | inputs chosen because a model is expected to err | against models | limits of models |
 | `adversarial-tool` | inputs chosen because the tool refuses or loses them | against the tool | limits of the tool |
 | `untranslatable` | inputs whose translation needs information the input does not hold | none | whether a producer states the limit |
@@ -51,7 +52,7 @@ An input is a folder of plain files: the source files as a project has them, `sc
 
 ### 3.3 Sample
 
-- `matrix` and `external`: a stratified random sample with a recorded seed, or the population whole (12 takes `external` whole). Strata: kind of input, pair of ecosystems, category. A stratum smaller than its quota is taken whole.
+- `matrix`, `external` and `benchmark`: a stratified random sample with a recorded seed, or the population whole (12 takes `external` whole). Strata: kind of input, pair of ecosystems, category. A stratum smaller than its quota is taken whole.
 - The adversarial populations and `untranslatable`: every cell, each with the reason of its choice.
 - The list of cells and the seed are frozen before the first attempt.
 - The tool is deterministic and gets one attempt per cell. A model gets the same number of attempts for every cell. Attempts of one cell are not independent tasks.

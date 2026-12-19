@@ -180,7 +180,7 @@ internal static class Check
             }
         }
 
-        if (String(input, "population") == ExternalImport.Population)
+        if (String(input, "population") is ExternalImport.Population or BenchmarkImport.Population && !(String(input, "population") == BenchmarkImport.Population && String(input, "id").StartsWith("ldbc-", StringComparison.Ordinal)))
         {
             foreach (var required in (string[])["NOTICE.md", "LICENSE.txt"])
             {
@@ -278,7 +278,8 @@ internal static class Check
         var loaded = database.Load(scripts["fixture"]);
         try
         {
-            if (!database.Columns(bare).SequenceEqual(database.Columns(loaded), StringComparer.Ordinal))
+            // The fixture of a benchmark input creates no table: it names the tables of a loaded data set.
+            if (String(input, "population") != BenchmarkImport.Population && !database.Columns(bare).SequenceEqual(database.Columns(loaded), StringComparer.Ordinal))
             {
                 finding("the schema and the fixture do not create the same tables and columns");
             }

@@ -126,6 +126,17 @@ Rendering:
 - A prompt that holds a name of `prompts/forbidden.txt` is refused. The comparison ignores case.
 - A prompt is written as UTF-8 without a byte order mark, with LF. Its hash is taken over those bytes. A checkout with CRLF gives the same hash, because every reader normalizes before it hashes.
 
+A run over the population `benchmark` is a run of its own. Its data sets are loaded first, and both judges use the server that holds them ([`../datasets/README.md`](../datasets/README.md)):
+
+```sh
+bash datasets/load.sh ldbc fiben sede
+exp sample --inputs inputs --populations benchmark --targets all --variants schema,no-schema --quota 2 --seed 20261218 --out work/benchmark.tsv
+exp run init runs/2026-12-20-benchmark --cells work/benchmark.tsv --protocol 1 --attempts 3 \
+  --producers orm-convertor-2-5-0-tool,claude-haiku-5-5-api --attempts-of orm-convertor-2-5-0-tool=1
+# ... attempts as below, then:
+EXPERIMENTS_SQLSERVER='Server=localhost,1450;User ID=sa;Password=<password>;TrustServerCertificate=true' exp judge runs/2026-12-20-benchmark
+```
+
 ### 2. Rehearsal
 
 The same commands over ten cells and a run folder of its own.

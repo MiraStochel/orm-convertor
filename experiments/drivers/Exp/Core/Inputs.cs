@@ -59,7 +59,7 @@ internal sealed class Input
 /// <summary>Reads the inputs and checks them against the format of an input.</summary>
 internal static partial class Inputs
 {
-    public static readonly string[] Populations = ["matrix", "external", "adversarial-model", "adversarial-tool", "untranslatable"];
+    public static readonly string[] Populations = ["matrix", "external", "benchmark", "adversarial-model", "adversarial-tool", "untranslatable"];
 
     public static readonly string[] Languages = ["csharp", "java", "xml", "sql", "hql", "jpql"];
 
@@ -330,9 +330,9 @@ internal static partial class Inputs
             }
         }
 
-        if (input.Population == "external" && !File.Exists(Path.Combine(folder, "NOTICE.md")))
+        if (input.Population is "external" or "benchmark" && !File.Exists(Path.Combine(folder, "NOTICE.md")))
         {
-            Problem("an input of the population external needs a NOTICE.md.");
+            Problem($"an input of the population {input.Population} needs a NOTICE.md.");
         }
 
         return input;

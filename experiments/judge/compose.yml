@@ -22,6 +22,9 @@ services:
       - "${EXPERIMENTS_SQL_PORT:-1450}:1433"
     volumes:
       - sqlserver-data:/var/opt/mssql
+      # The unpacked files of a data set of the benchmark inputs, while the loader loads it:
+      # BULK INSERT runs in the server and reads them here.
+      - dataset-files:/datasets:ro
     networks:
       - judge
       - published
@@ -68,6 +71,27 @@ services:
     mem_limit: 2g
     restart: "no"
 
+  # The loader of the data sets of the benchmark inputs (../datasets/README.md), started by
+  # ../datasets/load.sh. It downloads from the publishers, so it is on the published network.
+  datasets:
+    profiles:
+      - datasets
+    build:
+      context: ../datasets
+    image: experiments-datasets
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${EXPERIMENTS_SA_PASSWORD:-Experiments_123}
+      EXPERIMENTS_SQL_HOST: sqlserver
+      DATASETS_PRINT_CHECKSUM: ${DATASETS_PRINT_CHECKSUM:-0}
+    volumes:
+      - dataset-files:/datasets
+    networks:
+      - published
+    restart: "no"
+
 networks:
   judge:
     internal: true
@@ -75,3 +99,4 @@ networks:
 
 volumes:
   sqlserver-data: {}
+  dataset-files: {}

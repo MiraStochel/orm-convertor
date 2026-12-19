@@ -1,0 +1,29 @@
+{
+  "id": "ldbc-bi17-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "LDBC SNB business intelligence" },
+  "origin": {
+    "from": "The query bi17 of the LDBC Social Network Benchmark catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/ldbc); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set ldbc-snb-interactive-v1-sf1 was loaded into. firstPublic is the day the text was first public; the specification of the query is older.",
+    "firstPublic": "2026-09-30"
+  },
+  "fixture": "../_shared/ldbc-fixture.sql",
+  "files": [
+    { "file": "Forum_hasMember_Person.cs", "lang": "csharp" },
+    { "file": "Message.cs", "lang": "csharp" },
+    { "file": "Message_hasTag_Tag.cs", "lang": "csharp" },
+    { "file": "Tag.cs", "lang": "csharp" },
+    { "file": "LdbcBi17.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "LdbcBi17",
+      "args": { "tag": "A_Whiter_Shade_of_Pale", "delta": 4 },
+      "ordered": false,
+      "fields": [ "Person1Id", "MessageCount" ],
+      "returns": "projection",
+      "reference": "reference/LdbcBi17.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

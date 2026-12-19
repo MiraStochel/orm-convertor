@@ -31,6 +31,8 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [Levé spojení s podmínkou mimo klíč v EF Core](#levé-spojení-s-podmínkou-mimo-klíč-vrací-v-ef-core-jiný-součet-než-zdroj) | Užitečné | práce, rozhodnutí | F10, F11, T3 |
 | [Alias s tečkou v MyBatisu](#sloupec-výsledku-s-tečkou-v-aliasu-vrací-mybatis-jako-prázdný) | Užitečné | práce, rozhodnutí | F10, F11, T3 |
 | [Soudce SEDE a řadicí klíč katalogu](#soudce-sede-drží-texty-které-své-řádky-neurčují-a-katalog-dává-jednomu-dotazu-za-řadicí-klíč-celý-řádek) | Užitečné | práce | T3 |
+| [Schéma z textu dotazu v LINQ EF Core bez katalogu](#linq-ef-core-ze-zdroje-dapper-čte-bez-katalogu-tabulku-bez-schématu-které-text-dotazu-jmenuje) | Užitečné | práce, rozhodnutí | F10, F11, T3 |
+| [`DATEPART` a `DATETIMEFROMPARTS` mimo slovník](#datepart-a-datetimefromparts-jsou-mimo-slovník-výrazů-a-katalog-mezí-je-nejmenuje) | Užitečné | práce | F10, F11 |
 
 ---
 
@@ -170,6 +172,20 @@ Projekce T-SQL s aliasem, který nese tečku (`[Ave. score]`, `[Q. Score]`), doj
 *Práce. Zjištění [běhu SEDE 2026-12-19](./runs/2026-12-19-sede.md); pravidlo vynechání je rozh. [257](./decisions/257-the-sede-judge-holds-the-queries-two-documented-runs-of-the-text-agree-on-and-names-the-others-as-left-out.md), srovnání remíz rozh. [170](./decisions/170-rows-tied-on-the-ordering-key-compare-as-a-set-and-a-fiben-slice-gets-a-deciding-key.md). Požadavek T3.*
 
 Tři texty vrátily jiné řádky, než drží `database/sede/judge.tsv`: `s435670` čte čas běhu, `s376556` seskupuje podle jména, jehož zápis kolace nerozliší, `s551084` řeže `TOP` na remíze. Podle rozh. 257 dostanou řádek „left out" s během, který rozdíl ukázal. Dotazu `s211745` dává `SampleData/Sede/queries.json` za řadicí klíč celý řádek, ačkoli text řadí podle `ViewCount`, takže sada srovnává i pořadí uvnitř remízy a hlásí rozdíl tří cílů; odvození klíče v `SedeImport` zřejmě nespojí nekvalifikovaný sloupec řazení s kvalifikovanou projekcí bez aliasu. Opravuje se v importu, ne v generovaném souboru, a týká se každého dotazu téhož tvaru.
+
+#### LINQ EF Core ze zdroje Dapper čte bez katalogu tabulku bez schématu, které text dotazu jmenuje
+*Práce, případně rozhodnutí; nejdřív ověřit. Zjištění zkoušky populace `benchmark` (2026-12-19, vstupy [`fiben-q162-Dapper`](../experiments/inputs/benchmark/fiben-q162-Dapper/) a [`fiben-q224-Dapper`](../experiments/inputs/benchmark/fiben-q224-Dapper/), varianta bez katalogu) a běhu [`experiments/runs/2026-12-17-headline`](../experiments/runs/2026-12-17-headline/). Doplnění z katalogu je rozh. [015](./decisions/015-mapping-fact-completion-from-the-catalog.md). Požadavky F10, F11, T3.*
+
+Zdroj Dapper jmenuje schéma jen v textu dotazu (`FROM {{schema}}.EXPENSE`), třída entity žádné nenese. S katalogem doplní schéma katalog a překlad do EF Core souhlasí. Bez katalogu vydá nástroj entity s `[Keyless]` a bez jména tabulky a schématu, dotaz zapíše v LINQ nad `ctx.Set<EXPENSE>()` a EF Core pak čte `EXPENSE` ve výchozím schématu: „Invalid object name 'EXPENSE'". Tam, kde dotaz padne na nativní SQL (záznam `Fallback`), text schéma nese a výsledek souhlasí. V běhu `headline` má nástroj ve směru Dapper → EF Core bez katalogu nad populací `matrix` pět selhání ze sedmi buněk, s katalogem žádné ze sedmi.
+
+Je třeba ověřit, než se cokoli mění: zda všech pět selhání má tuto příčinu (čtení kódu ani verdikty po jednom jsme neprošli), zda jde o chybu, nebo o důsledek pravidla, že bez katalogu padá chybějící fakt na konvenci, a zda o něm překlad vydává záznam. Teprve potom rozhodnout, zda schéma z kvalifikovaného jména v textu dotazu přenést do mapování entity, nebo mez uvést v [`subset.md`](./subset.md). Nástroj je v experimentech měřený producent, takže oprava mění, co další běh srovnává s předchozím.
+
+#### `DATEPART` a `DATETIMEFROMPARTS` jsou mimo slovník výrazů a katalog mezí je nejmenuje
+*Práce; nejdřív ověřit. Zjištění zkoušky populace `benchmark` (2026-12-19, vstup [`sede-s1003115-Dapper`](../experiments/inputs/benchmark/sede-s1003115-Dapper/), cíl NHibernate). Slovník datových částí je rozh. [247](./decisions/247-a-quarter-a-week-and-a-millisecond-are-units-of-date-arithmetic-and-a-target-writes-the-ones-its-language-has.md). Požadavky F10, F11.*
+
+Dotaz, který seskupuje podle `datepart(year, creationdate)` a promítá `datetimefromparts(…)`, nástroj do NHibernatu nepřeloží v žádné variantě: vydá `Failure` pro seskupení („the function DATEPART … is outside the vocabulary of expressions") a `Loss` pro projekci s `DATETIMEFROMPARTS`. Odmítnutí je hlasité, takže nejde o tichou chybu. [`subset.md`](./subset.md) ale jmenuje jen `DATEADD` a `DATEDIFF` s datovou částí mimo slovník, ne tyto dvě funkce.
+
+Je třeba ověřit, zda totéž platí pro ostatní cíle a zda mez plyne z existujícího rozhodnutí; pokud ano, doplnit řádek do záporné poloviny `subset.md`, pokud ne, rozhodnout, zda `DATEPART` nést (rok a měsíc slovník datových částí zná).
 
 ## Mimo rozsah
 

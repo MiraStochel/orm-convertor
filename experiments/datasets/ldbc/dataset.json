@@ -1,0 +1,12 @@
+{
+  "name": "ldbc-snb-interactive-v1-sf1",
+  "database": "ExperimentsLdbc",
+  "title": "LDBC Social Network Benchmark, Interactive v1 data set, scale factor 1",
+  "publisher": "Linked Data Benchmark Council",
+  "licence": "the licence of the LDBC data sets (https://ldbcouncil.org/benchmarks/snb/), stated by the publisher",
+  "archive": "social_network-sf1-CsvMergeForeign-StringDateFormatter.tar.zst",
+  "urls": [ "https://datasets.ldbcouncil.org/snb-interactive-v1/social_network-sf1-CsvMergeForeign-StringDateFormatter.tar.zst" ],
+  "sha256": "bfa76cb798e507e931e1bc46830ade8f22d0096bcd7ec820856252c5ec17f6c2",
+  "unpack": "tar.zst",
+  "scripts": [ "schema.sql", "load.sql", "constraints.sql", "indexes.sql" ]
+}

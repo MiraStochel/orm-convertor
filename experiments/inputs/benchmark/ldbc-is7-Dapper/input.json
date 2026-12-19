@@ -1,0 +1,36 @@
+{
+  "id": "ldbc-is7-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "LDBC SNB interactive short" },
+  "origin": {
+    "from": "The query is7 of the LDBC Social Network Benchmark catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/ldbc); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set ldbc-snb-interactive-v1-sf1 was loaded into. firstPublic is the day the text was first public; the specification of the query is older.",
+    "firstPublic": "2026-09-30"
+  },
+  "fixture": "../_shared/ldbc-fixture.sql",
+  "files": [
+    { "file": "Message.cs", "lang": "csharp" },
+    { "file": "Person.cs", "lang": "csharp" },
+    { "file": "Person_knows_Person.cs", "lang": "csharp" },
+    { "file": "LdbcIs7.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "LdbcIs7",
+      "args": { "messageId": 1374390048303 },
+      "ordered": false,
+      "fields": [
+        "CommentId",
+        "CommentContent",
+        "CommentCreationDate",
+        "ReplyAuthorId",
+        "ReplyAuthorFirstName",
+        "ReplyAuthorLastName",
+        "ReplyAuthorKnowsOriginalMessageAuthor"
+      ],
+      "returns": "projection",
+      "reference": "reference/LdbcIs7.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

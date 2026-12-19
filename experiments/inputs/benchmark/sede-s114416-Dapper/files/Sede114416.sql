@@ -1,0 +1,1 @@
+SELECT  p.id, p.creationdate, Count(*) as CommentCount from {{schema}}.posts p inner join {{schema}}.Comments c on c.PostId = p.Id group by p.id, p.title, p.creationdate, CommentCount having CommentCount > 10 order by commentcount desc

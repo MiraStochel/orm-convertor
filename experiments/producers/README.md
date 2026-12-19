@@ -64,7 +64,7 @@ A value that could not be read from an official source or measured is not in a f
 
 | What | Where | Why it is open |
 |---|---|---|
-| `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest |
+| `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. The files hold the context of Claude Code 2.1.353, measured on 2026-12-19; another version of the client is measured again |
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
 | the flags of the server, `-c` among them, and `maxPromptCharacters` | run manifest, `qwen3-5-9b-local` | above. No value follows from a documented context: the context is the server's, set by its flag |
 | `trainingCutoff` | `qwen3-5-9b-local` | its vendor states none; the summary says "not stated" |

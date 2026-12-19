@@ -1,0 +1,12 @@
+{
+  "name": "fiben-benchmark-96eaffc",
+  "database": "ExperimentsFiben",
+  "title": "FIBEN benchmark, data.zip of IBM/fiben-benchmark at commit 96eaffc (2020-12-06)",
+  "publisher": "IBM Research; the repository is gone, the archive is kept in the release data_sets of this repository",
+  "licence": "Apache-2.0",
+  "archive": "fiben-benchmark-96eaffc.zip",
+  "urls": [ "https://github.com/MiraStochel/orm-convertor/releases/download/data_sets/fiben-benchmark-96eaffc-data.zip" ],
+  "sha256": "17b4ef1ad5051f73ce01a2237a22bbedd8179de7ac4b6c345b14c8e98e9f7a9e",
+  "unpack": "zip-data",
+  "scripts": [ "schema.sql", "load.sql", "constraints.sql" ]
+}

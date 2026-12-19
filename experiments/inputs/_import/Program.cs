@@ -5,6 +5,10 @@ using Experiments.Inputs.Import;
 // check <output root> [--verify "<connection string>"]
 //     Checks the inputs under the output root against FORMATS, section 2. Reads nothing else.
 //
+// benchmarks <output root> --tool <address> --release <version> --verify "<connection string>" [--sets <ldbc,fiben,sede>]
+//     Writes the population benchmark under the output root: the catalogs an instance of the tool serves at the address,
+//     over the data sets loaded into the server (datasets/README.md), and checks the inputs it wrote.
+//
 // The connection string names a SQL Server without a database. The import and the check create the database
 // ExperimentsImport there when it is missing, and a schema per check, which they drop again.
 
@@ -22,6 +26,41 @@ try
 
         server = arguments[verify + 1];
         arguments.RemoveRange(verify, 2);
+    }
+
+    if (arguments is ["benchmarks", ..])
+    {
+        string Option(string name)
+        {
+            var at = arguments.IndexOf(name);
+            if (at < 0 || at + 1 >= arguments.Count)
+            {
+                throw new ImportException($"benchmarks needs {name} <value>.");
+            }
+
+            var value = arguments[at + 1];
+            arguments.RemoveRange(at, 2);
+            return value;
+        }
+
+        var tool = Option("--tool");
+        var release = Option("--release");
+        var sets = arguments.Contains("--sets") ? Option("--sets").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) : [];
+        if (server is null || arguments is not ["benchmarks", var benchmarkRoot])
+        {
+            Console.Error.WriteLine("usage: Import benchmarks <output root> --tool <address> --release <version> --verify \"<connection string>\" [--sets <ldbc,fiben,sede>]");
+            return 2;
+        }
+
+        var written = new Summary();
+        await BenchmarkImport.Run(Path.GetFullPath(benchmarkRoot), tool, release, server, sets, written);
+        foreach (var (kind, count) in written.Inputs.Concat(written.Items).OrderBy(pair => pair.Key, StringComparer.Ordinal))
+        {
+            Console.WriteLine($"{kind}: {count}");
+        }
+
+        Section("left out", written.LeftOut);
+        return 0;
     }
 
     var database = server is null ? null : new Database(server);

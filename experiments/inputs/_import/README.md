@@ -25,6 +25,28 @@ dotnet run --project experiments/inputs/_import -- check <output root> [--verify
 - Every file is written as UTF-8 with CRLF. A second import over the same commit writes the same bytes.
 - `dotnet run` puts its build output into `bin/` and `obj/` beside the project. Git ignores both.
 
+## The population `benchmark`
+
+A third command writes `benchmark`, on its own and from other sources: it reads no file of the tool.
+
+```sh
+dotnet run --project experiments/inputs/_import -c Release -- benchmarks <output root> --tool <address> --release <version> \
+  --verify "<connection string>" [--sets <ldbc,fiben,sede>]
+```
+
+| Read | From | Used for |
+|---|---|---|
+| the catalog of a set: its queries with their arguments and its entity classes | an instance of the tool at `--tool`, over HTTP (`/ldbc`, `/fiben`, `/sede`); `--release` is the release the instance was published from, written into `origin.from` | the query file, the entity files, `args`, the stratum, the notice |
+| the tables of a set with their columns, keys and foreign keys | the database of the data set on the server of `--verify` (`datasets/<set>/dataset.json` names it; `datasets/README.md` loads it) | `schema.sql` of an input, `_shared/<set>-fixture.sql` |
+| the columns and the rows of every query | the query run over that database | `fields`, and whether the query is an input at all |
+| the licence texts | `benchmarks/` beside the program | `LICENSE.txt` |
+
+- A text names its tables without a schema. The import parses it (ScriptDom) and writes every table as `{{schema}}.Table`; a name of a common table expression is left alone.
+- One query is one input with one item. Its reference is the text of the query, and its files are the text and the entity classes of the tables it reads.
+- A query is left out, with the reason printed, where it does not parse, is not one `SELECT`, reads something that is no table of the data set, calls a function whose value changes between two calls, fails or passes 30 seconds over the data with its arguments, returns a column without a name that is an identifier or two columns of one name, returns no row, or returns other rows in a second run. None of the rules looks at what a producer does with the query.
+- The inputs of a set are deleted and written again. The import ends with nothing checked: `check` above does that, and with `--verify` it runs every reference over the data sets.
+- Two imports must not run over one server at once: each drops the schemas of the other.
+
 ## What it reads
 
 | Path under `ORMConvertor/` | Used for |

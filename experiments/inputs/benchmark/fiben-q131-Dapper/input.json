@@ -1,0 +1,30 @@
+{
+  "id": "fiben-q131-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "FIBEN nested, type N" },
+  "origin": {
+    "from": "The query q131 of the FIBEN catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/fiben); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set fiben-benchmark-96eaffc was loaded into. firstPublic is the day of the commit of the benchmark the query was taken from.",
+    "firstPublic": "2020-12-06"
+  },
+  "fixture": "../_shared/fiben-fixture.sql",
+  "files": [
+    { "file": "FINANCIALSERVICEACCOUNT.cs", "lang": "csharp" },
+    { "file": "HOLDING.cs", "lang": "csharp" },
+    { "file": "LISTEDSECURITY.cs", "lang": "csharp" },
+    { "file": "PERSON.cs", "lang": "csharp" },
+    { "file": "SECURITIESTRANSACTION.cs", "lang": "csharp" },
+    { "file": "Fiben131.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "Fiben131",
+      "args": {},
+      "ordered": false,
+      "fields": [ "oPerson_hasPersonName" ],
+      "returns": "projection",
+      "reference": "reference/Fiben131.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

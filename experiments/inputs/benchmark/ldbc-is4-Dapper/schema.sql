@@ -1,0 +1,21 @@
+CREATE TABLE [{{schema}}].[Message] (
+    [Id] BIGINT NOT NULL,
+    [CreationDate] DATETIME2(3) NOT NULL,
+    [LocationIp] VARCHAR(40) COLLATE Latin1_General_100_BIN2 NOT NULL,
+    [BrowserUsed] VARCHAR(40) COLLATE Latin1_General_100_BIN2 NOT NULL,
+    [Content] NVARCHAR(2000) COLLATE Latin1_General_100_BIN2 NULL,
+    [ImageFile] VARCHAR(256) COLLATE Latin1_General_100_BIN2 NULL,
+    [Length] INT NOT NULL,
+    [CreatorPersonId] BIGINT NOT NULL,
+    [LocationCountryId] BIGINT NOT NULL,
+    [ParentMessageId] BIGINT NULL,
+    [RootPostId] BIGINT NOT NULL,
+    [ContainerForumId] BIGINT NOT NULL,
+    [RootPostLanguage] VARCHAR(40) COLLATE Latin1_General_100_BIN2 NULL,
+    CONSTRAINT [PK_Message] PRIMARY KEY ([Id])
+);
+GO
+ALTER TABLE [{{schema}}].[Message] ADD CONSTRAINT [FK_Message_ParentMessage] FOREIGN KEY ([ParentMessageId]) REFERENCES [{{schema}}].[Message] ([Id]);
+GO
+ALTER TABLE [{{schema}}].[Message] ADD CONSTRAINT [FK_Message_RootPost] FOREIGN KEY ([RootPostId]) REFERENCES [{{schema}}].[Message] ([Id]);
+GO

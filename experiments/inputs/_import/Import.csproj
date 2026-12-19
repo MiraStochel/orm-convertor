@@ -13,13 +13,15 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+    <!-- Reads the tables a benchmark query names, to write them with a schema. -->
+    <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="180.78.1" />
     <!-- Not chosen for itself: Microsoft.Data.SqlClient pulls a version with a known advisory. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
   </ItemGroup>
 
   <!-- The hand-written tables the import reads beside its code. -->
   <ItemGroup>
-    <None Include="items\**\*.json;external.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="items\**\*.json;external.json;benchmarks\*.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

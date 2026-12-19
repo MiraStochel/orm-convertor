@@ -8,6 +8,7 @@ The frozen inputs of the experiment. An input is the code of one source framewor
 |---|---|---|---|
 | `matrix/` | 312 | 312 | 58 query categories, each in every source framework that can state it. One query per input. |
 | `external/` | 6 | 0 | excerpts of five open-source projects. No items: judged to level 3. |
+| `benchmark/` | 457 | 457 | the queries of three public benchmark query sets, in Dapper, each over the data set of its benchmark, which is not in git. One query per input. |
 | `adversarial-model/` | 18 | 109 | inputs chosen because a model is expected to err. Each is made for one target. |
 | `adversarial-tool/` | 9 | 44 | inputs chosen because the tool refuses or loses them. Each is made for one target. |
 | `untranslatable/` | 4 | 27 | inputs whose translation needs information the input does not hold, with control items that are translatable. |
@@ -21,7 +22,7 @@ The frozen inputs of the experiment. An input is the code of one source framewor
 | `EclipseLink` | 44 | 1 |
 | `MyBatis` | 57 | 1 |
 
-Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 0.84 MB.
+Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 0.84 MB. `benchmark/` 3 873 files, 17 MB.
 
 ## `matrix/<Category>-<Source>/`
 
@@ -57,6 +58,50 @@ Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 
 - 81 files of the three .NET inputs begin with a byte order mark, as the excerpt has them. A renderer of prompts has to drop it.
 - The code names the schema of its project or none. The scripts write `{{schema}}`.
 - `stratum` is `{ "kind": "case study", "category": "<project>" }`.
+
+## `benchmark/<set>-<query>-Dapper/`
+
+| Set | Queries of the catalog | Inputs | Categories (inputs) | Data set (`../datasets/README.md`) | `firstPublic` |
+|---|---|---|---|---|---|
+| `ldbc` | 41 | 39 | LDBC SNB interactive short (7), interactive complex (14), business intelligence (18) | LDBC SNB Interactive v1, scale factor 1 | 2026-09-30, the day the T-SQL texts were first committed; the specification of the queries is older |
+| `fiben` | 237 | 137 | FIBEN non-nested (70), nested of type N (22), A (24), J (11), JA (10) | FIBEN, `data.zip` of the benchmark | 2020-12-06, the commit of the benchmark |
+| `sede` | 1 714 | 281 | SEDE (281) | the data dump of dba.stackexchange.com of 2024-04-06 | the day the author created the query, 2010 to 2020 |
+
+| Part | Content |
+|---|---|
+| `files/` | the Dapper entity class of every table the query reads, one file each, and the query as `<Item>.sql` |
+| `schema.sql` | those tables with their keys, and the foreign keys among them, as the loaded data set has them |
+| `fixture` | `_shared/<set>-fixture.sql`: no rows. It stops where the data set is not loaded into the server and makes a synonym for each of its tables in the schema of the attempt |
+| item | one: `LdbcIc1`, `Fiben17`, `Sede1308`. `args` are the example values of the catalog. `ordered` is `false`: the ordering key of a benchmark query need not fix the order of its rows |
+| `reference/<Item>.sql` | the text of the query itself, `unverified` |
+| `stratum` | `{ "kind": "benchmark query", "category": "<category>" }` |
+| `NOTICE.md`, `LICENSE.txt` | the benchmark, its publication and licence; for `sede` the title, the licence version and the address of the query, which names its author. `ldbc` has no `LICENSE.txt`: its texts are this repository's |
+
+**Where the queries come from.** The catalogs of the three sets as an instance of the release `2.5.0` of the tool serves them over HTTP: the queries, their example arguments and the entity classes. The import (`_import/README.md`, *The population `benchmark`*) writes every table of a text as `{{schema}}.Table` and changes nothing else. The tables, the fields and the rows are read from the loaded data sets.
+
+**Which queries are inputs.** Every query of a catalog but those a rule below leaves out. No rule looks at what a producer does with a query.
+
+| Left out | `ldbc` | `fiben` | `sede` |
+|---|---|---|---|
+| a column of the result has no name that is an identifier, so a caller cannot read it as a field (`[User Link]`) | | | 956 |
+| the text is not one `SELECT`, or does not parse | | | 179 |
+| it calls a function whose value changes between two calls (`GETDATE`) | | | 94 |
+| it returns no row over the data: a reference without a row tells no translation from another | | 97 | 71 |
+| it fails over the data with its arguments, or its arguments and its text disagree | | | 66 |
+| a second run returns other rows | | 2 | 37 |
+| two columns of the result share a name | | | 18 |
+| it reads something that is no table of the data set | | | 8 |
+| no result within 30 seconds | 2 | 1 | 4 |
+
+- The time limit depends on the load of the server during the import: `bi6` and `bi18` of LDBC passed it in one import and not in another. The inputs are those of the import of 2026-12-19.
+- A query whose rows are cut by `TOP` under an ordering that does not fix them may return other rows from another plan. The second run catches the texts where that showed, not every one.
+- `sede` loses more than half of its queries to the first rule: the authors name their columns for the Data Explorer, with spaces. What stays is a part of the set chosen by a property of the result, not of the query.
+
+**What a number over this population can say.**
+
+- The three sets are data the tool was developed against, and the catalogs are the tool's own. Its numbers over them are not numbers over inputs it has not seen, as those over `external` are.
+- The queries of `fiben` and `sede` were public years before the training cutoff of every model measured so far, so their cells fall on one side of the table by the cutoff (`../METHODOLOGY.md` 3.4). What a model could have seen is the SQL text and its description, not its translation into a target framework. The texts of `ldbc` were written after that cutoff, to a specification that is older.
+- The data are of real size: a reference takes up to 30 seconds, and a run over this population needs the SQL Server that holds the data sets for both judges. It is a run of its own (`../drivers/README.md`, 1).
 
 ## `adversarial-model/`, `adversarial-tool/`, `untranslatable/`
 
@@ -148,7 +193,6 @@ The check of the folder against `../FORMATS.md` is a command of the import: `dot
 
 | Left out | Why |
 |---|---|
-| the query sets of LDBC SNB, FIBEN and SEDE | each needs a database of gigabytes, which a fixture cannot hold; *The benchmark sets* below says how they enter |
 | six queries the tool's test data keeps beside the categories, one per source framework | no category: an input is one category in one source framework |
 | a deliberately nested query of the tool's test data | it has no stated row, no arguments and no stored result |
 | examples written for the tool | written for the tool, not by others |
@@ -157,27 +201,3 @@ The check of the folder against `../FORMATS.md` is a command of the import: `dot
 | implicit names that differ only in letter case (EclipseLink writes an implicit column name in capitals) | the database of the judges compares names without regard to letter case, so such a name finds the same column |
 | a navigation to a keyless EF Core type, a relationship without a principal key | not written: no read query of one item was found whose rows depend on it, and what it does to the acceptance of a whole reply was not measured |
 | `nvarchar` against `varchar` parameters, a nationalized column | not written: a parameter of the other type changes the rows only for characters outside the code page of the column, and no input with such data was made |
-
-## The benchmark sets
-
-How the query sets of LDBC SNB Interactive, FIBEN and SEDE enter the experiments. None of it is built: no input, no command and no mode of a judge below exists, and no run reads a benchmark set.
-
-| What | Where | In git |
-|---|---|---|
-| the queries in the source framework, the entities, the items, the references, `schema.sql` | `inputs/benchmark-ldbc/`, `inputs/benchmark-fiben/`, `inputs/benchmark-sede/`, of the population `external` | yes |
-| the description of the data: address, size, SHA-256, licence, version, name of the database | `inputs/<set>/_shared/dataset.json`; `input.json` names it in place of `fixture` | yes |
-| the DDL and the scripts that load the data | `inputs/<set>/_shared/` | yes |
-| the downloaded archive and its unpacked files | `work/datasets/<set>/` | no |
-| the loaded database | the volume of the SQL Server of `judge/compose.yml` | no |
-
-- **Getting the data.** A command `exp dataset fetch <set>` downloads the archive from the address `dataset.json` names, checks its SHA-256 and loads the database, as `exp corpus fetch` does for the documentation. The publishers: LDBC (`datasets.ldbcouncil.org`) for LDBC SNB at the scale factor 0.1, archive.org for the data dump of SEDE, and the release `data_sets` of this repository for FIBEN, whose own repository is gone.
-- **One SQL Server.** The data are loaded into the SQL Server of the judges, beside the database `Experiments`, each set into a database of its own. The tool's instance of the variant `schema` reads its catalog from the empty tables of `schema.sql`, as for every other input.
-- **The judge.** An input with `dataset` is not judged over a schema made from a fixture. Both judges read its database, never write to it, check the mark the load left (an extended property with the checksum of the data) before the first attempt, and the run manifest names the data set and that mark.
-- **The reference** of an item is the T-SQL text of the benchmark's query, run over the same database. No published expected results are used.
-- **Separate from the tool.** The DDL, the load scripts and the queries are taken over once by `inputs/_import` at a named commit. Nothing reads the tool's own database images.
-- **A run of its own.** The sets are not part of the headline list: their databases need the memory of the site for one SQL Server and one judge at a time.
-
-What a number over these sets can say:
-
-- The queries have been public for years, so every cell falls among the inputs first public before the training cutoff of every model (`../METHODOLOGY.md` 3.4), and the table by the cutoff has no second group for them. What a model could have seen is the SQL text of a query and its description, not its translation into a target framework.
-- The three sets are data the tool was developed against. Its numbers over them are not numbers over inputs it has not seen, as those over the excerpts of projects are.

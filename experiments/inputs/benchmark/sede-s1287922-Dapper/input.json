@@ -1,0 +1,27 @@
+{
+  "id": "sede-s1287922-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "SEDE" },
+  "origin": {
+    "from": "The query s1287922 of the SEDE catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/sede); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set dba.stackexchange.com-2024-04-06 was loaded into. firstPublic is the day the author created the query in the Stack Exchange Data Explorer.",
+    "firstPublic": "2020-08-29"
+  },
+  "fixture": "../_shared/sede-fixture.sql",
+  "files": [
+    { "file": "Posts.cs", "lang": "csharp" },
+    { "file": "PostTypes.cs", "lang": "csharp" },
+    { "file": "Sede1287922.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "Sede1287922",
+      "args": {},
+      "ordered": false,
+      "fields": [ "dow", "name", "cnt" ],
+      "returns": "projection",
+      "reference": "reference/Sede1287922.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

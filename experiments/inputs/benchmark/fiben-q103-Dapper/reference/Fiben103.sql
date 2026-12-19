@@ -1,0 +1,4 @@
+SELECT oCorporation.HASLEGALNAME AS oCorporation_hasLegalName, oIndustrySectorClassifier.HASNUMERICCODE AS oIndustrySectorClassifier_hasNumericCode, oIndustrySectorClassifier.HASUNIQUEIDENTIFIER AS oIndustrySectorClassifier_hasUniqueIdentifier, oIndustrySectorClassifier.HASFORMALNAME AS oIndustrySectorClassifier_hasFormalName, oIndustrySectorClassifier.HASDESCRIPTION AS oIndustrySectorClassifier_hasDescription
+FROM {{schema}}.CORPORATION oCorporation
+INNER JOIN {{schema}}.INDUSTRYSECTORCLASSIFIER oIndustrySectorClassifier ON oCorporation.ISCLASSIFIEDBY=oIndustrySectorClassifier.INDUSTRYSECTORCLASSIFIERID
+WHERE oIndustrySectorClassifier.HASFORMALNAME IN ('Mining', 'Services')

@@ -1,0 +1,47 @@
+{
+  "id": "ldbc-ic1-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "LDBC SNB interactive complex" },
+  "origin": {
+    "from": "The query ic1 of the LDBC Social Network Benchmark catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/ldbc); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set ldbc-snb-interactive-v1-sf1 was loaded into. firstPublic is the day the text was first public; the specification of the query is older.",
+    "firstPublic": "2026-09-30"
+  },
+  "fixture": "../_shared/ldbc-fixture.sql",
+  "files": [
+    { "file": "Organisation.cs", "lang": "csharp" },
+    { "file": "Person.cs", "lang": "csharp" },
+    { "file": "Person_email_EmailAddress.cs", "lang": "csharp" },
+    { "file": "Person_knows_Person.cs", "lang": "csharp" },
+    { "file": "Person_speaks_Language.cs", "lang": "csharp" },
+    { "file": "Person_studyAt_University.cs", "lang": "csharp" },
+    { "file": "Person_workAt_Company.cs", "lang": "csharp" },
+    { "file": "Place.cs", "lang": "csharp" },
+    { "file": "LdbcIc1.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "LdbcIc1",
+      "args": { "personId": 4398046513938, "firstName": "John" },
+      "ordered": false,
+      "fields": [
+        "FriendId",
+        "FriendLastName",
+        "DistanceFromPerson",
+        "FriendBirthday",
+        "FriendCreationDate",
+        "FriendGender",
+        "FriendBrowserUsed",
+        "FriendLocationIp",
+        "FriendCityName",
+        "FriendEmails",
+        "FriendLanguages",
+        "FriendUniversities",
+        "FriendCompanies"
+      ],
+      "returns": "projection",
+      "reference": "reference/LdbcIc1.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

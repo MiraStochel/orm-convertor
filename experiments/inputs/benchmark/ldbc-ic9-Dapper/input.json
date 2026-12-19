@@ -1,0 +1,35 @@
+{
+  "id": "ldbc-ic9-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "LDBC SNB interactive complex" },
+  "origin": {
+    "from": "The query ic9 of the LDBC Social Network Benchmark catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/ldbc); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set ldbc-snb-interactive-v1-sf1 was loaded into. firstPublic is the day the text was first public; the specification of the query is older.",
+    "firstPublic": "2026-09-30"
+  },
+  "fixture": "../_shared/ldbc-fixture.sql",
+  "files": [
+    { "file": "Message.cs", "lang": "csharp" },
+    { "file": "Person.cs", "lang": "csharp" },
+    { "file": "Person_knows_Person.cs", "lang": "csharp" },
+    { "file": "LdbcIc9.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "LdbcIc9",
+      "args": { "personId": 4398046513938, "maxDate": "2011-01-01T00:00:00" },
+      "ordered": false,
+      "fields": [
+        "OtherPersonId",
+        "OtherPersonFirstName",
+        "OtherPersonLastName",
+        "MessageId",
+        "MessageContent",
+        "MessageCreationDate"
+      ],
+      "returns": "projection",
+      "reference": "reference/LdbcIc9.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

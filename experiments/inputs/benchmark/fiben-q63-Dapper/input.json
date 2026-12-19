@@ -1,0 +1,36 @@
+{
+  "id": "fiben-q63-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "FIBEN non-nested" },
+  "origin": {
+    "from": "The query q63 of the FIBEN catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/fiben); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set fiben-benchmark-96eaffc was loaded into. firstPublic is the day of the commit of the benchmark the query was taken from.",
+    "firstPublic": "2020-12-06"
+  },
+  "fixture": "../_shared/fiben-fixture.sql",
+  "files": [
+    { "file": "FINANCIALINSTRUMENT.cs", "lang": "csharp" },
+    { "file": "FINANCIALMARKET.cs", "lang": "csharp" },
+    { "file": "LISTEDSECURITY.cs", "lang": "csharp" },
+    { "file": "MONETARYAMOUNT.cs", "lang": "csharp" },
+    { "file": "SECURITY.cs", "lang": "csharp" },
+    { "file": "Fiben63.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "Fiben63",
+      "args": {},
+      "ordered": false,
+      "fields": [
+        "oListedSecurity_hasTickerSymbol",
+        "oListedSecurity_hasLegalName",
+        "oMonetaryAmount_hasAmount",
+        "oFinancialMarket_hasName",
+        "oSecurity_isTransferable"
+      ],
+      "returns": "projection",
+      "reference": "reference/Fiben63.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

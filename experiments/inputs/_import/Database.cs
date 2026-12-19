@@ -32,6 +32,11 @@ internal sealed class Database
         JOIN sys.schemas s ON s.schema_id = t.schema_id
         WHERE s.name = @schema;
 
+        SELECT @sql = @sql + N'DROP SYNONYM ' + QUOTENAME(s.name) + N'.' + QUOTENAME(y.name) + N';'
+        FROM sys.synonyms y
+        JOIN sys.schemas s ON s.schema_id = y.schema_id
+        WHERE s.name = @schema;
+
         IF EXISTS (SELECT 1 FROM sys.schemas WHERE name = @schema)
             SET @sql = @sql + N'DROP SCHEMA ' + QUOTENAME(@schema) + N';';
 
@@ -110,11 +115,11 @@ internal sealed class Database
     /// Runs a reference in the schema and returns the names of its columns and its rows. A parameter bound to an array is
     /// written as a parenthesized list of scalar parameters, so <c>IN @ids</c> runs as <c>IN (@ids_0, @ids_1)</c>.
     /// </summary>
-    public (List<string> Columns, List<object?[]> Rows) Run(string schema, string reference, JsonObject? arguments)
+    public (List<string> Columns, List<object?[]> Rows) Run(string schema, string reference, JsonObject? arguments, int timeout = 120, bool columnsOnly = false)
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
-        command.CommandTimeout = 120;
+        command.CommandTimeout = timeout;
 
         var used = new HashSet<string>(StringComparer.Ordinal);
         command.CommandText = Parameter.Replace(reference.Replace(Text.SchemaPlaceholder, schema, StringComparison.Ordinal), match =>
@@ -159,7 +164,8 @@ internal sealed class Database
             throw new ImportException($"the reference binds no @{string.Join(", @", unused)}, which the item states as an argument");
         }
 
-        using var reader = command.ExecuteReader();
+        // With columnsOnly the server describes the result and reads no row.
+        using var reader = command.ExecuteReader(columnsOnly ? System.Data.CommandBehavior.SchemaOnly : System.Data.CommandBehavior.Default);
         var columns = Enumerable.Range(0, reader.FieldCount).Select(reader.GetName).ToList();
         var rows = new List<object?[]>();
         while (reader.Read())

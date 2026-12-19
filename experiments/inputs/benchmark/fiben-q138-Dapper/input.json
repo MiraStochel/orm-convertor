@@ -1,0 +1,30 @@
+{
+  "id": "fiben-q138-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "FIBEN nested, type A" },
+  "origin": {
+    "from": "The query q138 of the FIBEN catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/fiben); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set fiben-benchmark-96eaffc was loaded into. firstPublic is the day of the commit of the benchmark the query was taken from.",
+    "firstPublic": "2020-12-06"
+  },
+  "fixture": "../_shared/fiben-fixture.sql",
+  "files": [
+    { "file": "CORPORATION.cs", "lang": "csharp" },
+    { "file": "ELEMENTOFFINANCIALSTATEMENT.cs", "lang": "csharp" },
+    { "file": "ELEMENTSOFFINANCIALREPORT.cs", "lang": "csharp" },
+    { "file": "EXPENSE.cs", "lang": "csharp" },
+    { "file": "FINANCIALREPORT.cs", "lang": "csharp" },
+    { "file": "Fiben138.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "Fiben138",
+      "args": {},
+      "ordered": false,
+      "fields": [ "AggResult1" ],
+      "returns": "projection",
+      "reference": "reference/Fiben138.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+SELECT COUNT(oPostalAddress.HASSTATE) AS AggResult1
+FROM {{schema}}.POSTALADDRESS oPostalAddress
+INNER JOIN {{schema}}.ADDRESS Address1 ON oPostalAddress.POSTALADDRESSID=Address1.POSTALADDRESS
+INNER JOIN {{schema}}.AUTONOMOUSAGENT AutonomousAgent1 ON Address1.ISINDEXTO=AutonomousAgent1.AUTONOMOUSAGENTID
+INNER JOIN {{schema}}.PERSON oPerson ON AutonomousAgent1.AUTONOMOUSAGENTID=oPerson.PERSONID
+WHERE oPerson.HASFIRSTNAME = 'Luis'
+  AND oPerson.HASLASTNAME = 'Statz'

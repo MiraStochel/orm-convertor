@@ -1,0 +1,45 @@
+{
+  "id": "sede-s174334-Dapper",
+  "population": "benchmark",
+  "source": "Dapper",
+  "stratum": { "kind": "benchmark query", "category": "SEDE" },
+  "origin": {
+    "from": "The query s174334 of the SEDE catalog and the entity classes of its tables, as an instance of the release 2.5.0 of the tool this folder compares serves them over HTTP (/sede); the tables of the text written with a schema. schema.sql and the fields of the item from the database the data set dba.stackexchange.com-2024-04-06 was loaded into. firstPublic is the day the author created the query in the Stack Exchange Data Explorer.",
+    "firstPublic": "2014-06-26"
+  },
+  "fixture": "../_shared/sede-fixture.sql",
+  "files": [
+    { "file": "Posts.cs", "lang": "csharp" },
+    { "file": "PostTags.cs", "lang": "csharp" },
+    { "file": "Tags.cs", "lang": "csharp" },
+    { "file": "Users.cs", "lang": "csharp" },
+    { "file": "Sede174334.sql", "lang": "sql" }
+  ],
+  "items": [
+    {
+      "name": "Sede174334",
+      "args": { "TagName": "sql-server" },
+      "ordered": false,
+      "fields": [
+        "Id",
+        "Reputation",
+        "CreationDate",
+        "DisplayName",
+        "LastAccessDate",
+        "WebsiteUrl",
+        "Location",
+        "AboutMe",
+        "Views",
+        "UpVotes",
+        "DownVotes",
+        "ProfileImageUrl",
+        "EmailHash",
+        "AccountId",
+        "Score"
+      ],
+      "returns": "projection",
+      "reference": "reference/Sede174334.sql",
+      "referenceVerified": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "dba.stackexchange.com-2024-04-06",
+  "database": "ExperimentsSede",
+  "title": "The public data dump of dba.stackexchange.com, the file of 2024-04-06 of the item stackexchange on archive.org",
+  "publisher": "Stack Exchange, Inc., through archive.org",
+  "licence": "CC BY-SA, in the version of the day of each contribution (the column ContentLicense of the dump)",
+  "archive": "dba.stackexchange.com-2024-04-06.7z",
+  "urls": [ "https://archive.org/download/stackexchange/dba.stackexchange.com.7z" ],
+  "sha256": "4db21874f8bad5e6cfc4dcba9c6489bd27a571cbec62f402f0a7b7ebb702bc0e",
+  "unpack": "7z-xml",
+  "scripts": [ "schema.sql", "load.sql", "constraints.sql" ]
+}

@@ -19,7 +19,7 @@
     "command": "claude",
     "args": [
       "-p",
-      "--output-format", "json",
+      "--output-format", "stream-json", "--verbose",
       "--model", "{model}",
       "--effort", "{effort}",
       "--tools", "",
@@ -41,10 +41,15 @@
     "capture": true,
     "upstream": "https://api.anthropic.com",
     "baseUrlVariable": "ANTHROPIC_BASE_URL",
-    "measuredContext": [],
+    "measuredContext": [
+      "2c7f859c4da74490628fdd99325d1d750fb7a3b4d0a37a48d690962e9994a096",
+      "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
+      "aac93fdf3b5602a98d4ec9dfa7442c315a984ca92bcc9ed5acd6885f1ff5dad8",
+      "0923d4fb2e2736949a2b41ced65a013c649af2b9ca7635fa0e1065776222c969"
+    ],
     "volatilePatterns": [],
     "stopAfterAttempts": 20,
     "pauseSecondsBetweenAttempts": 5,
-    "stopAtUtilization": 0.8
+    "stopAtUtilization": 0.9
   }
 }
