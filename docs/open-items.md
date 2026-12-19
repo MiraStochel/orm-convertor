@@ -28,6 +28,9 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [Konstanta se zlomkem mezi JPA a SQL](#konstantu-se-zlomkem-čte-a-píše-jpql-jako-jiný-typ-než-jakým-ji-počítá-druhá-strana) | Užitečné | práce, rozhodnutí | F10, F11, T3 |
 | [Měřítko průměru nad výrazem](#průměr-nad-výrazem-s-měřítkem-nad-šest-míst-se-v-jpql-a-hql-zaokrouhlí) | Užitečné | práce, rozhodnutí | F10, F11, T3 |
 | [Sloupec stínového cizího klíče EF Core](#jméno-sloupce-stínového-cizího-klíče-ef-core-čtečka-neodvodí) | Užitečné | rozhodnutí | F1, F4, F10 |
+| [Levé spojení s podmínkou mimo klíč v EF Core](#levé-spojení-s-podmínkou-mimo-klíč-vrací-v-ef-core-jiný-součet-než-zdroj) | Užitečné | práce, rozhodnutí | F10, F11, T3 |
+| [Alias s tečkou v MyBatisu](#sloupec-výsledku-s-tečkou-v-aliasu-vrací-mybatis-jako-prázdný) | Užitečné | práce, rozhodnutí | F10, F11, T3 |
+| [Soudce SEDE a řadicí klíč katalogu](#soudce-sede-drží-texty-které-své-řádky-neurčují-a-katalog-dává-jednomu-dotazu-za-řadicí-klíč-celý-řádek) | Užitečné | práce | T3 |
 
 ---
 
@@ -152,6 +155,21 @@ Převod průměru bere měřítko jen ze sloupce (`LeafScale`); nad výrazem, je
 *Rozhodnutí. Poptávka dotazu v katalogu rozh. [262](./decisions/262-a-query-demands-the-foreign-key-columns-of-a-relation-it-joins-along-and-the-catalog-supplies-them-for-the-query-where-the-target-maps-no-foreign-key.md); konvenční navigace a sloupce cizího klíče v [`architecture.md`](./architecture.md) §5. Požadavky F1, F4, F10.*
 
 Navigaci EF Core bez vlastnosti cizího klíče dává EF Core stínový sloupec jména `<navigace><klíč protistrany>` (`BuyerCustomerId`). Čtečka EF Core ho jako sloupec vztahu nečte, takže vztah zůstane bez párů a dotaz po něm do Dapperu a MyBatisu závisí na katalogu: s jediným cizím klíčem mezi tabulkami ho rozh. 262 doplní, se dvěma (kupující a plátce téže objednávky) či bez katalogu se join vypustí nebo dotaz odmítne. Konvenční jméno by oba případy rozhodlo ze zdroje. Je třeba změřit, jaké jméno EF Core 10 stínovému sloupci dá (včetně složeného klíče a navigace jen na straně kolekce), a rozhodnout, zda ho čtečka odvodí jako fakt zdroje, nebo zůstane u katalogu.
+
+#### Levé spojení s podmínkou mimo klíč vrací v EF Core jiný součet než zdroj
+*Práce, případně rozhodnutí. Zjištění [běhu SEDE 2026-12-19](./runs/2026-12-19-sede.md), dotaz `s95333`; trojhodnotová logika predikátu LINQ je rozh. [156](./decisions/156-a-linq-predicate-carries-sql-three-valued-logic-in-both-directions.md). Požadavky F10, F11, T3.*
+
+Dotaz T-SQL, který počítá `SUM(CASE WHEN b.Id IS NULL THEN 1 ELSE 0 END)` nad `LEFT JOIN`, jehož podmínka vedle rovnosti sloupců nese ještě nerovnost, vrátí v EF Core jiné číslo než text (246 proti 268); Dapper, NHibernate i javové cíle s textem souhlasí a překlad nevydá žádný záznam. Čtení kódu míří na korelované `SelectMany(… .Where(…).DefaultIfEmpty())`, kde EF Core porovnává dva sloupce s `NULL` jako rovné, takže řádek s prázdným vlastníkem najde protějšek, který v SQL nemá. Je třeba to změřit (`EFCoreQueryAcceptance`, `ToQueryString()`) a podle výsledku buď rozšířit rozh. 156 na vnitřní predikát korelovaného spojení, nebo příčinu hledat jinde.
+
+#### Sloupec výsledku s tečkou v aliasu vrací MyBatis jako prázdný
+*Práce, případně rozhodnutí. Zjištění [běhu SEDE 2026-12-19](./runs/2026-12-19-sede.md), dotazy `s360094`, `s542974`, `s862485`. Požadavky F10, F11, T3.*
+
+Projekce T-SQL s aliasem, který nese tečku (`[Ave. score]`, `[Q. Score]`), dojde do MyBatisu s týmž aliasem a `resultType="map"`; řádek pak pod tím jménem hodnotu nemá a sada ji doplní jako `NULL`, takže se celý sloupec liší od zdroje, zatímco ostatní sloupce i ostatní cíle souhlasí. Čtení kódu míří na MyBatis, který jméno vlastnosti při plnění mapy dělí v tečce a hodnotu uloží do vnořené mapy. Je třeba to změřit testem tvrzení nad MyBatisem a rozhodnout, zda builder takový alias přepíše se záznamem, nebo dotaz odmítne; zároveň sada nemá sloupec, který v řádku chybí, doplňovat mlčky tam, kde dotaz nic neztratil.
+
+#### Soudce SEDE drží texty, které své řádky neurčují, a katalog dává jednomu dotazu za řadicí klíč celý řádek
+*Práce. Zjištění [běhu SEDE 2026-12-19](./runs/2026-12-19-sede.md); pravidlo vynechání je rozh. [257](./decisions/257-the-sede-judge-holds-the-queries-two-documented-runs-of-the-text-agree-on-and-names-the-others-as-left-out.md), srovnání remíz rozh. [170](./decisions/170-rows-tied-on-the-ordering-key-compare-as-a-set-and-a-fiben-slice-gets-a-deciding-key.md). Požadavek T3.*
+
+Tři texty vrátily jiné řádky, než drží `database/sede/judge.tsv`: `s435670` čte čas běhu, `s376556` seskupuje podle jména, jehož zápis kolace nerozliší, `s551084` řeže `TOP` na remíze. Podle rozh. 257 dostanou řádek „left out" s během, který rozdíl ukázal. Dotazu `s211745` dává `SampleData/Sede/queries.json` za řadicí klíč celý řádek, ačkoli text řadí podle `ViewCount`, takže sada srovnává i pořadí uvnitř remízy a hlásí rozdíl tří cílů; odvození klíče v `SedeImport` zřejmě nespojí nekvalifikovaný sloupec řazení s kvalifikovanou projekcí bez aliasu. Opravuje se v importu, ne v generovaném souboru, a týká se každého dotazu téhož tvaru.
 
 ## Mimo rozsah
 
