@@ -1,0 +1,386 @@
+{
+  "attempt": "c09dd61bc48-orm-convertor-2-5-0-tool-1",
+  "cell": "c09dd61bc48",
+  "input": "external/keycloak-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CredentialEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery39.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery40.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery41.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery42.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery43.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery44.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery45.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery46.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery47.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetClientById is wrapped in the public static class GetClientByIdQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery2.cs: the bare method GetAlwaysDisplayInConsoleClients is wrapped in the public static class GetAlwaysDisplayInConsoleClientsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery3.cs: the bare method FindClientIdByClientId is wrapped in the public static class FindClientIdByClientIdQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery4.cs: the bare method FindClientByClientId is wrapped in the public static class FindClientByClientIdQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery5.cs: the bare method ClientScopeClientMappingIdsByClient is wrapped in the public static class ClientScopeClientMappingIdsByClientQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery6.cs: the bare method GetClientScopeIds is wrapped in the public static class GetClientScopeIdsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery7.cs: the bare method GetClientScopesByProtocol is wrapped in the public static class GetClientScopesByProtocolQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery8.cs: the bare method CredentialByUser is wrapped in the public static class CredentialByUserQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery9.cs: the bare method FindFederatedIdentityByUser is wrapped in the public static class FindFederatedIdentityByUserQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery10.cs: the bare method FindFederatedIdentityByUserAndProvider is wrapped in the public static class FindFederatedIdentityByUserAndProviderQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery11.cs: the bare method FindUserByFederatedIdentityAndRealm is wrapped in the public static class FindUserByFederatedIdentityAndRealmQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery12.cs: the bare method GetGroupAttributesByNameAndValue is wrapped in the public static class GetGroupAttributesByNameAndValueQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery13.cs: the bare method GetGroupIdsByParent is wrapped in the public static class GetGroupIdsByParentQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery14.cs: the bare method GetChildGroupIdsByParentIds is wrapped in the public static class GetChildGroupIdsByParentIdsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery15.cs: the bare method GroupHasRole is wrapped in the public static class GroupHasRoleQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery16.cs: the bare method GroupRoleMappings is wrapped in the public static class GroupRoleMappingsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery17.cs: the bare method GroupRoleMappingIds is wrapped in the public static class GroupRoleMappingIdsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery18.cs: the bare method GetClientRoles is wrapped in the public static class GetClientRolesQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery19.cs: the bare method GetClientRoleIds is wrapped in the public static class GetClientRoleIdsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery20.cs: the bare method GetClientRoleByName is wrapped in the public static class GetClientRoleByNameQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery21.cs: the bare method GetClientRoleIdByName is wrapped in the public static class GetClientRoleIdByNameQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery22.cs: the bare method SearchForClientRoles is wrapped in the public static class SearchForClientRolesQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery23.cs: the bare method GetRealmRoles is wrapped in the public static class GetRealmRolesQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery24.cs: the bare method GetRealmRoleIds is wrapped in the public static class GetRealmRoleIdsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery25.cs: the bare method GetRealmRoleByName is wrapped in the public static class GetRealmRoleByNameQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery26.cs: the bare method GetRealmRoleIdByName is wrapped in the public static class GetRealmRoleIdByNameQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery27.cs: the bare method SearchForRealmRoles is wrapped in the public static class SearchForRealmRolesQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery28.cs: the bare method GetRoleIdsFromIdList is wrapped in the public static class GetRoleIdsFromIdListQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery29.cs: the bare method GetRoleIdsByNameContainingFromIdList is wrapped in the public static class GetRoleIdsByNameContainingFromIdListQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery30.cs: the bare method GetChildRoles is wrapped in the public static class GetChildRolesQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery31.cs: the bare method GetChildRolesFromParentIds is wrapped in the public static class GetChildRolesFromParentIdsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery32.cs: the bare method UserConsentByUserAndClient is wrapped in the public static class UserConsentByUserAndClientQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery33.cs: the bare method UserConsentByUserAndExternalClient is wrapped in the public static class UserConsentByUserAndExternalClientQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery34.cs: the bare method UserConsentsByUser is wrapped in the public static class UserConsentsByUserQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery35.cs: the bare method GetRealmUserByUsername is wrapped in the public static class GetRealmUserByUsernameQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery36.cs: the bare method GetRealmUserByEmail is wrapped in the public static class GetRealmUserByEmailQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery37.cs: the bare method GetRealmUserByLastName is wrapped in the public static class GetRealmUserByLastNameQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery38.cs: the bare method GetRealmUserByFirstLastName is wrapped in the public static class GetRealmUserByFirstLastNameQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery39.cs: the bare method GetRealmUserByServiceAccount is wrapped in the public static class GetRealmUserByServiceAccountQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery40.cs: the bare method GetRealmUsersByAttributeNameAndValue is wrapped in the public static class GetRealmUsersByAttributeNameAndValueQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery41.cs: the bare method GetRealmUsersByAttributeNameAndLongValue is wrapped in the public static class GetRealmUsersByAttributeNameAndLongValueQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery42.cs: the bare method UserMemberOf is wrapped in the public static class UserMemberOfQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery43.cs: the bare method UserGroupMembership is wrapped in the public static class UserGroupMembershipQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery44.cs: the bare method UserCountInGroups is wrapped in the public static class UserCountInGroupsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery45.cs: the bare method UserHasRole is wrapped in the public static class UserHasRoleQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery46.cs: the bare method UserRoleMappings is wrapped in the public static class UserRoleMappingsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery47.cs: the bare method UserRoleMappingIds is wrapped in the public static class UserRoleMappingIdsQuery of the namespace org.keycloak.models.jpa.entities.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery2.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery3.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery4.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery5.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery6.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery7.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery8.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery9.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery10.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery11.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery12.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery13.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery14.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery15.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery16.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery17.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery18.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery19.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery20.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery21.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery22.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery23.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery24.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery25.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery26.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery27.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery28.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery29.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery30.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery31.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery32.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery33.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery34.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery35.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery36.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery37.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery38.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery39.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery40.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery41.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery42.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery43.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery44.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery45.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery46.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery47.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": []
+}

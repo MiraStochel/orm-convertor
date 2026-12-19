@@ -1,0 +1,39 @@
+{
+  "attempt": "ce1092c3a0f-orm-convertor-2-5-0-tool-1",
+  "cell": "ce1092c3a0f",
+  "input": "matrix/IntermediateResultReadTwice-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindIntermediateResultReadTwice is wrapped in the public static class FindIntermediateResultReadTwiceQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH LineCount AS (\r\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\r\n    FROM x_ce1092c3a0f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\n    GROUP BY ol.CompanyId, ol.OrderId\r\n)\r\nSELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\r\nFROM x_ce1092c3a0f_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\r\nINNER JOIN LineCount lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId\r\nWHERE lc.Lines >= (SELECT MAX(m.Lines) FROM LineCount AS m)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

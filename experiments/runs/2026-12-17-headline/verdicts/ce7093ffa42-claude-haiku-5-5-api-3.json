@@ -1,0 +1,184 @@
+{
+  "attempt": "ce7093ffa42-claude-haiku-5-5-api-3",
+  "cell": "ce7093ffa42",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentParents.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBulkQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBusyProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, 5],
+        [4, 1],
+        [6, 6]
+      ],
+      "extraRows": [
+        [1, 5.5],
+        [4, 1.5],
+        [6, 6.5]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], AVG(CAST([s].[Quantity] AS float)) AS [AverageQuantity]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
+      "seconds": 0.02,
+      "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, null],
+        [3, null],
+        [4, null],
+        [5, null]
+      ],
+      "extraRows": [
+        [1, 0],
+        [3, 0],
+        [4, 0],
+        [5, 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], (\r\n    SELECT COALESCE(SUM(CAST([s0].[Quantity] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10) AS [BulkQuantity]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopProducts] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [1]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING AVG(CAST([s].[Quantity] AS float)) > 5.0E0",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL AND ([s0].[Name] <> N'Tools' OR [s0].[Name] IS NULL)",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "differs",
+      "expected": 5,
+      "actual": 4,
+      "missingRows": [
+        [9, 6]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopOrderLines] AS [s]\r\nWHERE CAST([s].[Quantity] AS float) >= (\r\n    SELECT AVG(CAST([s0].[Quantity] AS float))\r\n    FROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopOrderLines] AS [s0])",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "differs",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [
+        ["Garden", null],
+        ["Tools", null]
+      ],
+      "extraRows": [
+        ["Garden", 0],
+        ["Tools", 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

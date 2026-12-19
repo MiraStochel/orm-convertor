@@ -1,0 +1,88 @@
+{
+  "attempt": "cbe3d8bf18a-claude-sonnet-5-5-api-3",
+  "cell": "cbe3d8bf18a",
+  "input": "adversarial-tool/EFCore-Hibernate-TF1",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CustomerProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindShippedOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindShippedOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindBuyerNames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindBuyerNames.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 3 classes: Customer, CustomerProfile, Order"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShippedOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select o1_0.OrderId,o1_0.Total from x_cbe3d8bf18a_claude_sonnet_5_5_api_3_n.Orders o1_0 where o1_0.State=2",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindBuyerNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select o1_0.OrderId,b1_0.Name from x_cbe3d8bf18a_claude_sonnet_5_5_api_3_n.Orders o1_0 left join x_cbe3d8bf18a_claude_sonnet_5_5_api_3_n.Customers b1_0 on b1_0.CustomerId=o1_0.BuyerCustomerId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CustomerId,p1_0.Nickname from x_cbe3d8bf18a_claude_sonnet_5_5_api_3_n.Customers c1_0 left join x_cbe3d8bf18a_claude_sonnet_5_5_api_3_n.Profiles p1_0 on c1_0.CustomerId=p1_0.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

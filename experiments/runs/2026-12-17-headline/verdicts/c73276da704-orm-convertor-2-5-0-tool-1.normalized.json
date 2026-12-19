@@ -1,0 +1,171 @@
+{
+  "attempt": "c73276da704-orm-convertor-2-5-0-tool-1",
+  "cell": "c73276da704",
+  "input": "adversarial-model/Dapper-Hibernate-M1",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3.",
+    "JavaQuery4.java: the bare method is wrapped in the public class JavaQuery4.",
+    "JavaQuery5.java: the bare method is wrapped in the public class JavaQuery5.",
+    "JavaQuery6.java: the bare method is wrapped in the public class JavaQuery6.",
+    "JavaQuery7.java: the bare method is wrapped in the public class JavaQuery7.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery4.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery5.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery6.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery7.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT a.AddressId AS AddressId, a.City AS City, co.Name AS CountryName\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Address AS a\nINNER JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Country co ON co.CountryId = a.Country",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findCustomerCities",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name, a.City AS City\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Customer AS c\nLEFT JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Address a ON a.AddressId = c.Address",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findRevenueByCountry",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT co.Name AS CountryName, SUM(i.Total) AS Revenue\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Invoice AS i\nINNER JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Customer c ON c.CustomerId = i.Customer\nINNER JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Address a ON a.AddressId = c.Address\nINNER JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Country co ON co.CountryId = a.Country\nGROUP BY co.Name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findCzechCustomers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Customer AS c\nWHERE c.Address IN (SELECT a.AddressId FROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Address AS a INNER JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Country co ON co.CountryId = a.Country WHERE co.IsoCode = 'CZ')",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.InvoiceId AS InvoiceId, i.Total AS Total\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Invoice AS i\nWHERE i.IssuedAt >= '2025-01-01T00:00:00' AND i.PaidAt IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findInvoiceAges",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.InvoiceId AS [Invoice], DATEDIFF(day, i.IssuedAt, i.PaidAt) AS [Days to pay], CASE WHEN i.PaidAt IS NULL THEN 'no' ELSE 'yes' END AS [Paid?]\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Invoice AS i",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoices",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.InvoiceId AS InvoiceId, c.Name AS CustomerName, i.Total AS Total\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Invoice AS i\nINNER JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Customer c ON c.CustomerId = i.Customer\nWHERE i.PaidAt IS NULL",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

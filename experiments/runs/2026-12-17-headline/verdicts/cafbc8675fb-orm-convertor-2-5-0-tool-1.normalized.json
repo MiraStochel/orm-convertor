@@ -1,0 +1,27 @@
+{
+  "attempt": "cafbc8675fb-orm-convertor-2-5-0-tool-1",
+  "cell": "cafbc8675fb",
+  "input": "matrix/LikeWithAnEscapedWildcard-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindLikeWithAnEscapedWildcard",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

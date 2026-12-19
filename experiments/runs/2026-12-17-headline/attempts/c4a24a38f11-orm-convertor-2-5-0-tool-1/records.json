@@ -1,0 +1,62 @@
+[
+  {
+    "kind": 4,
+    "framework": 20,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 3,
+    "framework": 20,
+    "artifact": 30,
+    "entity": "ShopCustomer",
+    "property": "CustomerId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; the generator 'assigned' is written, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 20,
+    "artifact": 30,
+    "entity": "ShopCard",
+    "property": "CardId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; the generator 'assigned' is written, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 20,
+    "artifact": 30,
+    "entity": "ShopProfile",
+    "property": "CustomerId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; the generator 'assigned' is written, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 20,
+    "artifact": 30,
+    "entity": "ShopShipment",
+    "property": "ShipmentId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; the generator 'assigned' is written, which is a convention of the target, not a fact of the source."
+  }
+]

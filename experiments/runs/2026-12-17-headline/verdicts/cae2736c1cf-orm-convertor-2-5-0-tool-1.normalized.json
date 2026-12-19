@@ -1,0 +1,67 @@
+{
+  "attempt": "cae2736c1cf-orm-convertor-2-5-0-tool-1",
+  "cell": "cae2736c1cf",
+  "input": "matrix/DateArithmetic-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindDateArithmetic is wrapped in the public static class FindDateArithmeticQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindDateArithmetic",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, DATEADD(day, 30, o.PlacedAt) AS DueAt, DATEDIFF(hour, '2025-01-01T00:00:00', o.PlacedAt) AS HoursFromNewYear\nFROM x_cae2736c1cf_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\nWHERE DATEDIFF(day, o.PlacedAt, '2025-03-01T00:00:00') > 0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

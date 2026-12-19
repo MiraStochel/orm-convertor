@@ -1,0 +1,56 @@
+{
+  "attempt": "c03ae35dc64-orm-convertor-2-5-0-tool-1",
+  "cell": "c03ae35dc64",
+  "input": "external/chinook-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetByTrackId02 is wrapped in the public static class GetByTrackId02Query.",
+    "CSharpQuery2.cs: the bare method GetByInvoiceId02 is wrapped in the public static class GetByInvoiceId02Query.",
+    "CSharpQuery3.cs: the bare method GetByPlaylistId02 is wrapped in the public static class GetByPlaylistId02Query.",
+    "CSharpQuery4.cs: the bare method GetByArtistId02 is wrapped in the public static class GetByArtistId02Query.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery4.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": []
+}

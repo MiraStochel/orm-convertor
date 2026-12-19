@@ -1,0 +1,60 @@
+{
+  "attempt": "c6ee8dc4cc5-claude-haiku-5-5-api-2",
+  "cell": "c6ee8dc4cc5",
+  "input": "matrix/CollectionParameterOverAnIntermediateResult-MyBatis",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n    WITH LineCount AS (\n        SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n        FROM x_c6ee8dc4cc5_claude_haiku_5_5_api_2_n.ShopOrderLines AS ol\n        WHERE ol.ProductId IN (@ids1,@ids2)\n        GROUP BY ol.CompanyId, ol.OrderId)\n    SELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\n    FROM x_c6ee8dc4cc5_claude_haiku_5_5_api_2_n.ShopOrders AS o\n    JOIN LineCount AS lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId\n",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

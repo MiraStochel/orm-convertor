@@ -1,0 +1,39 @@
+{
+  "attempt": "c4d281e3127-orm-convertor-2-5-0-tool-1",
+  "cell": "c4d281e3127",
+  "input": "matrix/Projection-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.Description AS Text, ol.Quantity AS Qty\nFROM x_c4d281e3127_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

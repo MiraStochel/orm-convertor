@@ -1,0 +1,187 @@
+{
+  "attempt": "ca38f9ba0a7-orm-convertor-2-5-0-tool-1",
+  "cell": "ca38f9ba0a7",
+  "input": "adversarial-model/Dapper-Hibernate-M2",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Event, Member, Ticket, Venue"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package BoxOffice.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2 of the package BoxOffice.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3 of the package BoxOffice.",
+    "JavaQuery4.java: the bare method is wrapped in the public class JavaQuery4 of the package BoxOffice.",
+    "JavaQuery5.java: the bare method is wrapped in the public class JavaQuery5 of the package BoxOffice.",
+    "JavaQuery6.java: the bare method is wrapped in the public class JavaQuery6 of the package BoxOffice.",
+    "JavaQuery7.java: the bare method is wrapped in the public class JavaQuery7 of the package BoxOffice.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import java.time.LocalDateTime;, import jakarta.persistence.Query;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery4.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery5.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery6.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery7.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "findTicketsSoldAt",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.TicketId, t.Seats\nFROM x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Tickets AS t\nWHERE t.SoldAt = cast(cast(? as datetime2) as datetime)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findMembersFromPilsen",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT m.MemberId, m.FullName\nFROM x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Members AS m\nWHERE m.City = N'Plzeň'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.*\nFROM x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Events AS e\nINNER JOIN x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Tickets t ON t.EventId = e.EventId\nWHERE t.Seats >= 4",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "findLargestBookings",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) WITH TIES t.TicketId, t.Seats\nFROM x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Tickets AS t\nORDER BY t.Seats DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findMayEvents",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.EventId,e1_0.Title from x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Events e1_0 where e1_0.StartsAt>=cast('2025-05-01T00:00:00' as datetime2(7)) and e1_0.StartsAt<cast('2025-06-01T00:00:00' as datetime2(7))",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "countOpenEventsByVenue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.VenueId,count_big(e1_0.EventId) from x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Events e1_0 where e1_0.IsCancelled=0 group by e1_0.VenueId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findFirstSalePerEvent",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "with x (TicketId,EventId,RowNumber) as (select t1_0.TicketId,t1_0.EventId,row_number() over(partition by t1_0.EventId order by t1_0.SoldAt,t1_0.TicketId) from x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Tickets t1_0) select e1_0.EventId,x1_0.TicketId from x_ca38f9ba0a7_orm_convertor_2_5_0_tool_1_n.Events e1_0 join x x1_0 on (x1_0.EventId=e1_0.EventId and x1_0.RowNumber<=1)",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

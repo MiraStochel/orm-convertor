@@ -1,0 +1,76 @@
+{
+  "attempt": "c1633ec305c-claude-haiku-5-5-api-2",
+  "cell": "c1633ec305c",
+  "input": "matrix/CollectionParameterOverAnIntermediateResult-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "findCollectionParameterOverAnIntermediateResult.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.CompanyId, t0.OrderId, COUNT(t1.LineNumber) FROM x_c1633ec305c_claude_haiku_5_5_api_2.ShopOrders t0, x_c1633ec305c_claude_haiku_5_5_api_2.ShopOrderLines t1 WHERE (((t1.CompanyId = t0.CompanyId) AND (t1.OrderId = t0.OrderId)) AND (t1.ProductId IN (?,?))) GROUP BY t0.CompanyId, t0.OrderId\n\tbind => [2, 4]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

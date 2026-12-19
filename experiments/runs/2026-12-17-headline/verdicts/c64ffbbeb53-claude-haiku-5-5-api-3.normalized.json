@@ -1,0 +1,64 @@
+{
+  "attempt": "c64ffbbeb53-claude-haiku-5-5-api-3",
+  "cell": "c64ffbbeb53",
+  "input": "matrix/ListAggregation-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindListAggregation.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindListAggregation.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindListAggregation",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId,\r\n       STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC) AS Descriptions\r\nFROM x_c64ffbbeb53_claude_haiku_5_5_api_3_n.ShopOrderLines AS ol\r\nWHERE ol.Quantity > 1\r\nGROUP BY ol.ProductId\r\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

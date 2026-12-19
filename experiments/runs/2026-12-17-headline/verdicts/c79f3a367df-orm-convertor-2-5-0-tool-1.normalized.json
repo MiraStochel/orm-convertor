@@ -1,0 +1,95 @@
+{
+  "attempt": "c79f3a367df-orm-convertor-2-5-0-tool-1",
+  "cell": "c79f3a367df",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public interface QueryMapper of the package Shop, which the mapper document of its statement names as its namespace; the file is named QueryMapper.java.",
+    "QueryMapper.java: added import java.util.List;, import java.util.Map;."
+  ],
+  "items": [
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Walk AS (\n            SELECT l.ToProductId AS ProductId, ',1,' + CAST(l.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\n            FROM x_c79f3a367df_orm_convertor_2_5_0_tool_1_n.ShopProductLinks AS l\n            WHERE l.FromProductId = 1\n        \n            UNION ALL\n        \n            SELECT n.ToProductId AS ProductId, w.Path + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\n            FROM Walk AS w\n            INNER JOIN x_c79f3a367df_orm_convertor_2_5_0_tool_1_n.ShopProductLinks n ON n.FromProductId = w.ProductId\n            WHERE NOT (w.Path LIKE '%,' + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',%')\n        )\n        SELECT DISTINCT w.ProductId AS ProductId\n        FROM Walk AS w\n        OPTION (MAXRECURSION 10)",
+      "seconds": 0.02,
+      "notes": ["the method is QueryMapper.query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

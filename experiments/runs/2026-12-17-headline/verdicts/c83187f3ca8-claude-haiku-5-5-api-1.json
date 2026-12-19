@@ -1,0 +1,60 @@
+{
+  "attempt": "c83187f3ca8-claude-haiku-5-5-api-1",
+  "cell": "c83187f3ca8",
+  "input": "matrix/CountOverDistinctValues-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCountOverDistinctValues.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCountOverDistinctValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId], COUNT(DISTINCT [OrderId]) AS [Orders]\nFROM [x_c83187f3ca8_claude_haiku_5_5_api_1].[ShopOrderLines]\nGROUP BY [ProductId]",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

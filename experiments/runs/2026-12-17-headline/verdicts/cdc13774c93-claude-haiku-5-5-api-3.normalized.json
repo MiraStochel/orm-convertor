@@ -1,0 +1,68 @@
+{
+  "attempt": "cdc13774c93-claude-haiku-5-5-api-3",
+  "cell": "cdc13774c93",
+  "input": "matrix/ConcatenationOverANullableColumn-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindConcatenationOverANullableColumn",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_cdc13774c93_claude_haiku_5_5_api_3_n].[ShopCustomers] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

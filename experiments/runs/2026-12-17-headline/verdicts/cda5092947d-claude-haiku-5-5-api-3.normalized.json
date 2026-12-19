@@ -1,0 +1,76 @@
+{
+  "attempt": "cda5092947d-claude-haiku-5-5-api-3",
+  "cell": "cda5092947d",
+  "input": "matrix/Filtering-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindFiltering.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFiltering.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindFiltering",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, LineNumber, Description, ProductId, Quantity, UnitPrice FROM x_cda5092947d_claude_haiku_5_5_api_3_n.ShopOrderLines WHERE ((((Quantity > ?) OR (UnitPrice >= ?)) AND (Description IS NOT NULL)) AND NOT ((ProductId = ?)))\n\tbind => [5, 100.5, 3]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

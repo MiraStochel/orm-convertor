@@ -1,0 +1,64 @@
+{
+  "attempt": "ca9a1b46f32-claude-haiku-5-5-api-2",
+  "cell": "ca9a1b46f32",
+  "input": "matrix/InListWithABoundValue-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindInListWithABoundValue.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindInListWithABoundValue.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInListWithABoundValue",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT * FROM x_ca9a1b46f32_claude_haiku_5_5_api_2_n.ShopOrderLines AS ol WHERE ol.ProductId IN (1, 2, ?)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

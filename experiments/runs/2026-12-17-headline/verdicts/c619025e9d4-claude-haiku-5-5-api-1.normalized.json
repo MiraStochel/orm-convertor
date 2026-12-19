@@ -1,0 +1,76 @@
+{
+  "attempt": "c619025e9d4-claude-haiku-5-5-api-1",
+  "cell": "c619025e9d4",
+  "input": "matrix/AverageInAProjection-EFCore",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAverageInAProjection.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAverageInAProjection.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInAProjection",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId],\n       CAST(AVG(CAST([Quantity] AS FLOAT)) AS INT) AS [AverageQuantity],\n       AVG([UnitPrice]) AS [AveragePrice]\nFROM [x_c619025e9d4_claude_haiku_5_5_api_1_n].[ShopOrderLines]\nGROUP BY [ProductId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

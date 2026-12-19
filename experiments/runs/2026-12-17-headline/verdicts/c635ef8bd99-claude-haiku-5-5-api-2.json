@@ -1,0 +1,66 @@
+{
+  "attempt": "c635ef8bd99-claude-haiku-5-5-api-2",
+  "cell": "c635ef8bd99",
+  "input": "matrix/AggregationGroupingAndHaving-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductAggregate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAggregationGroupingAndHaving.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.ShopProductAggregate is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregationGroupingAndHaving",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], COALESCE(SUM(CAST([s].[Quantity] AS bigint)), CAST(0 AS bigint)) AS [Total], COUNT_BIG(*) AS [Lines]\r\nFROM [x_c635ef8bd99_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING COALESCE(SUM(CAST([s].[Quantity] AS bigint)), CAST(0 AS bigint)) > CAST(10 AS bigint)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

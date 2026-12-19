@@ -1,0 +1,78 @@
+{
+  "attempt": "cdc13774c93-claude-haiku-5-5-api-2",
+  "cell": "cdc13774c93",
+  "input": "matrix/ConcatenationOverANullableColumn-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CustomerLabel.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.CustomerLabel is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindConcatenationOverANullableColumn",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT c.[CustomerId] AS [CustomerId], CONCAT(c.[Name], N' (', c.[Notes], N')') AS [Label] FROM [x_cdc13774c93_claude_haiku_5_5_api_2_n].[ShopCustomers] AS c\r\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "attempt": "c25553e3ec1-claude-haiku-5-5-api-2",
+  "cell": "c25553e3ec1",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindBestRowPerGroup.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBestRowPerGroup",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT [s].[ProductId], [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c25553e3ec1_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s]\r\nWHERE NOT EXISTS (\r\n    SELECT 1\r\n    FROM [x_c25553e3ec1_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[ProductId] = [s].[ProductId] AND ([s0].[Quantity] > [s].[Quantity] OR ([s0].[Quantity] = [s].[Quantity] AND [s0].[LineNumber] < [s].[LineNumber])))",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

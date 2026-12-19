@@ -1,0 +1,67 @@
+{
+  "attempt": "c25f59528d0-orm-convertor-2-5-0-tool-1",
+  "cell": "c25f59528d0",
+  "input": "matrix/CorrelatedExistsOverThreeColumns-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindCorrelatedExistsOverThreeColumns is wrapped in the public static class FindCorrelatedExistsOverThreeColumnsQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindCorrelatedExistsOverThreeColumns",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\nFROM x_c25f59528d0_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nWHERE EXISTS (SELECT a.AllocationId FROM x_c25f59528d0_orm_convertor_2_5_0_tool_1_n.ShopOrderLineAllocations AS a WHERE a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

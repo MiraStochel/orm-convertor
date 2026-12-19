@@ -1,0 +1,39 @@
+{
+  "attempt": "c4aef78fab2-orm-convertor-2-5-0-tool-1",
+  "cell": "c4aef78fab2",
+  "input": "matrix/RecursiveDescentOfAHierarchy-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindRecursiveDescentOfAHierarchy",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH DepartmentTree AS (\n    SELECT d.DepartmentId AS DepartmentId, d.Name AS Name, 0 AS Depth\n    FROM x_c4aef78fab2_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS d\n    WHERE d.ParentDepartmentId IS NULL\n\n    UNION ALL\n\n    SELECT c.DepartmentId AS DepartmentId, c.Name AS Name, t.Depth + 1 AS Depth\n    FROM x_c4aef78fab2_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS c\n    INNER JOIN DepartmentTree t ON c.ParentDepartmentId = t.DepartmentId\n)\nSELECT t.DepartmentId AS DepartmentId, t.Name AS Name, t.Depth AS Depth\nFROM DepartmentTree AS t\nWHERE t.Depth >= 2",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

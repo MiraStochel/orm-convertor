@@ -1,0 +1,105 @@
+{
+  "attempt": "c13e7c1c70c-orm-convertor-2-5-0-tool-1",
+  "cell": "c13e7c1c70c",
+  "input": "matrix/AverageInFloatingPoint-Hibernate",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery.cs(1,53): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(3,26): error CS0246: The type or namespace name 'ShopOrderLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,49): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInFloatingPoint",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "attempt": "c72f79fa1c8-orm-convertor-2-5-0-tool-1",
+  "cell": "c72f79fa1c8",
+  "input": "matrix/GroupingByAnExpression-MyBatis",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "JavaQuery.java(1,48): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery",
+    "JavaQuery.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery",
+    "JavaQuery.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

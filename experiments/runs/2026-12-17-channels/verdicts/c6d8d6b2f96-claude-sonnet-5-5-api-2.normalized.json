@@ -1,0 +1,164 @@
+{
+  "attempt": "c6d8d6b2f96-claude-sonnet-5-5-api-2",
+  "cell": "c6d8d6b2f96",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProductLineCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineCounts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindActiveSkus.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindActiveSkus.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "attempt": "c2e5850d0bc-orm-convertor-2-5-0-tool-1",
+  "cell": "c2e5850d0bc",
+  "input": "matrix/PaginationWithBoundCounts-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package Shop.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;."
+  ],
+  "items": [
+    {
+      "name": "FindPaginationWithBoundCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, LineNumber, Description, ProductId, Quantity, UnitPrice FROM x_c2e5850d0bc_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ORDER BY LineNumber ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [2, 3]",
+      "seconds": 0.26,
+      "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

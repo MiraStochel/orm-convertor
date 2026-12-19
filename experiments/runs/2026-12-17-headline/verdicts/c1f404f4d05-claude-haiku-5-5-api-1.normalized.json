@@ -1,0 +1,36 @@
+{
+  "attempt": "c1f404f4d05-claude-haiku-5-5-api-1",
+  "cell": "c1f404f4d05",
+  "input": "matrix/GroupingOverAGroupedResult-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindGroupingOverAGroupedResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingOverAGroupedResult",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT lc.Lines, COUNT(*) AS Orders\nFROM (\n    SELECT ol.CompanyId, ol.OrderId, COUNT(*) AS Lines\n    FROM x_c1f404f4d05_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol\n    GROUP BY ol.CompanyId, ol.OrderId\n) AS lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines;",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

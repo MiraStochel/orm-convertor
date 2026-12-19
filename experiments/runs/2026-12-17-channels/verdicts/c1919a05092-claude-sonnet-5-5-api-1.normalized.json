@@ -1,0 +1,186 @@
+{
+  "attempt": "c1919a05092-claude-sonnet-5-5-api-1",
+  "cell": "c1919a05092",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.03,
+      "notes": ["the method is FindCustomerLabels.FindCustomerLabelsQuery"]
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId], p.[ProductName] AS [ProductName],\r\n       (SELECT STRING_AGG(CAST(ol.[Description] AS nvarchar(max)), N'; ') WITHIN GROUP (ORDER BY ol.[LineNumber] ASC)\r\n        FROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopOrderLines] ol\r\n        WHERE ol.[ProductId] = p.[ProductId] AND ol.[Quantity] > 2) AS [Descriptions]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopProducts] p\r\nWHERE p.[UnitPrice] > 20\r\n",
+      "seconds": 0.04,
+      "notes": ["the method is FindProductLineDescriptions.FindProductLineDescriptionsQuery"]
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "differs",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [
+        ["Garden", null],
+        ["Tools", null]
+      ],
+      "extraRows": [
+        ["Garden", 0],
+        ["Tools", 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
+      "seconds": 0.04,
+      "notes": ["the method is FindParentSumByName.FindParentSumByNameQuery"]
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Alice"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopCustomers] AS [s]\r\nWHERE [s].[Name] + N' ' + COALESCE([s].[Notes], N'') LIKE N'%e%'",
+      "seconds": 0.03,
+      "notes": ["the method is FindCustomersByLabel.FindCustomersByLabelQuery"]
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT a.[CompanyId] AS [CompanyId], a.[OrderId] AS [OrderId], a.[LineNumber] AS [LineNumber],\r\n       STRING_AGG(CAST(a.[Notes] AS nvarchar(max)), N'; ') WITHIN GROUP (ORDER BY a.[AllocationId] ASC) AS [Notes]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopOrderLineAllocations] a\r\nGROUP BY a.[CompanyId], a.[OrderId], a.[LineNumber]\r\n",
+      "seconds": 0.04,
+      "notes": ["the method is FindAllocationNotes.FindAllocationNotesQuery"]
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [5]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopProducts] AS [s]\r\nWHERE CAST([s].[ProductId] AS bigint) >= (\r\n    SELECT COALESCE(SUM(CAST([s0].[LinkId] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopProductLinks] AS [s0]\r\n    WHERE [s0].[FromProductId] = [s].[ProductId])",
+      "seconds": 0.05,
+      "notes": ["the method is FindProductsAtOrAboveLinkSum.FindProductsAtOrAboveLinkSumQuery"]
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, "Walk-in"],
+        [1, "Alice"],
+        [3, "Carol"]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [DisplayName]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.03,
+      "notes": ["the method is FindDisplayNames.FindDisplayNamesQuery"]
+    }
+  ]
+}

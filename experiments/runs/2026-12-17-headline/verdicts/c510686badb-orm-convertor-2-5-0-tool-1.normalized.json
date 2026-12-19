@@ -1,0 +1,101 @@
+{
+  "attempt": "c510686badb-orm-convertor-2-5-0-tool-1",
+  "cell": "c510686badb",
+  "input": "matrix/ScalarSubquery-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindScalarSubquery is wrapped in the public static class FindScalarSubqueryQuery of the namespace Shop.",
+    "CSharpLinqQuery.cs: the bare method FindScalarSubquery is wrapped in the public static class CSharpLinqQueryWrapper of the namespace Shop.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindScalarSubquery",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_c510686badb_orm_convertor_2_5_0_tool_1_n.ShopOrderLines shoporderl0_ where shoporderl0_.UnitPrice>(select cast(avg(shopproduc1_.UnitPrice) as DECIMAL(29, 10)) from x_c510686badb_orm_convertor_2_5_0_tool_1_n.ShopProducts shopproduc1_ where shopproduc1_.UnitPrice>1)",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindScalarSubquery; the one in a file of role CSharpQuery (FindScalarSubqueryQuery) is run"]
+    }
+  ]
+}

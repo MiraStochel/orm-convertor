@@ -1,0 +1,110 @@
+[
+  {
+    "kind": 4,
+    "framework": 50,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopCustomer",
+    "property": "CustomerId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source recorded no key class, so the key class of the composite key is named 'ShopOrderId' by convention (decision 077)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source recorded no key class, so the key class of the composite key is named 'ShopOrderLineId' by convention (decision 077)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrderLineAllocation",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source recorded no key class, so the key class of the composite key is named 'ShopOrderLineAllocationId' by convention (decision 077)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopProduct",
+    "property": "ProductId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopDepartment",
+    "property": "DepartmentId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopProductLink",
+    "property": "LinkId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187)."
+  },
+  {
+    "kind": 7,
+    "framework": 50,
+    "artifact": 70,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 13,
+    "unit": "FindAverageInFloatingPoint.query.cs",
+    "query": "Query",
+    "reason": "The function Cast is not one the query language of EclipseLink speaks, and the tool does not invent a spelling for it, so the whole query was written in the native SQL of SqlServer2022 and handed to EntityManager.createNativeQuery; the artifact is bound to that dialect."
+  }
+]

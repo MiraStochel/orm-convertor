@@ -1,0 +1,194 @@
+{
+  "attempt": "c59180cd987-claude-sonnet-5-5-api-1",
+  "cell": "c59180cd987",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nselect d.DepartmentId as DepartmentId\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] d\ninner join [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] p on d.ParentDepartmentId = p.DepartmentId\nwhere p.Name <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "differs",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [
+        [5, 112]
+      ],
+      "extraRows": [
+        [5, 112.5000]
+      ],
+      "error": null,
+      "sql": "\nselect ol.LineNumber as LineNumber, ol.Quantity * ol.UnitPrice as Total\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopOrderLines] ol",
+      "seconds": 0,
+      "notes": ["Total: the reference gives integer (Int32), the query decimal (Decimal)"]
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nselect d.DepartmentId as DepartmentId, d.Name as Name\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] d\ninner join [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] p on d.ParentDepartmentId = p.DepartmentId\nwhere (p.Name <> @parentName or @parentName is null)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, 3, 112]
+      ],
+      "extraRows": [
+        [1, 3, 112.5000]
+      ],
+      "error": null,
+      "sql": "\nselect ol.CompanyId as CompanyId, ol.OrderId as OrderId, sum(ol.Quantity * ol.UnitPrice) as Total\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopOrderLines] ol\ngroup by ol.CompanyId, ol.OrderId",
+      "seconds": 0.01,
+      "notes": ["Total: the reference gives integer (Int64), the query decimal (Decimal)"]
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nselect d.DepartmentId as DepartmentId, d.Name as Name\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] d\ninner join [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] p on d.ParentDepartmentId = p.DepartmentId\nwhere (p.ParentDepartmentId <> @departmentId or p.ParentDepartmentId is null)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [3, 112]
+      ],
+      "extraRows": [
+        [3, 112.5000]
+      ],
+      "error": null,
+      "sql": "\nselect ol.ProductId as ProductId, max(ol.Quantity * ol.UnitPrice) as TopLineValue\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopOrderLines] ol\ngroup by ol.ProductId",
+      "seconds": 0.01,
+      "notes": ["TopLineValue: the reference gives integer (Int32), the query decimal (Decimal)"]
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nselect d.DepartmentId as DepartmentId, d.Name as Name\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] d\ninner join [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] p on d.ParentDepartmentId = p.DepartmentId\ninner join [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopDepartments] g on p.ParentDepartmentId = g.DepartmentId\nwhere g.Name <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [2, 4],
+        [3, 3],
+        [4, 62],
+        [6, 313]
+      ],
+      "extraRows": [
+        [2, 3.875000],
+        [3, 3.125000],
+        [4, 62.500000],
+        [6, 312.625000]
+      ],
+      "error": null,
+      "sql": "\nselect p.ProductId as ProductId, p.UnitPrice / 4 as Installment\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopProducts] p",
+      "seconds": 0.01,
+      "notes": ["Installment: the reference gives integer (Int32), the query decimal (Decimal)"]
+    }
+  ]
+}

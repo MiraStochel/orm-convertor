@@ -1,0 +1,36 @@
+{
+  "attempt": "c8abf103616-claude-haiku-5-5-api-1",
+  "cell": "c8abf103616",
+  "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindSubqueryWithAJoinAsTheRightSideOfIn.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSubqueryWithAJoinAsTheRightSideOfIn",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\nFROM x_c8abf103616_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol\nWHERE ol.ProductId IN (\n    SELECT ol2.ProductId\n    FROM x_c8abf103616_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol2\n    INNER JOIN x_c8abf103616_claude_haiku_5_5_api_1_n.ShopOrders AS o\n        ON o.CompanyId = ol2.CompanyId AND o.OrderId = ol2.OrderId\n    WHERE o.CustomerId > 1)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

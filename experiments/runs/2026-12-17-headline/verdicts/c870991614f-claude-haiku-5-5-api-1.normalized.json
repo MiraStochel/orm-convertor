@@ -1,0 +1,44 @@
+{
+  "attempt": "c870991614f-claude-haiku-5-5-api-1",
+  "cell": "c870991614f",
+  "input": "matrix/LikeWithABoundPrefix-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindLikeWithABoundPrefix.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLikeWithABoundPrefix.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindLikeWithABoundPrefix",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as productid1_4_, shopproduc0_.ProductName as productname2_4_, shopproduc0_.Sku as sku3_4_, shopproduc0_.UnitPrice as unitprice4_4_, shopproduc0_.IsDiscontinued as isdiscontinued5_4_ from x_c870991614f_claude_haiku_5_5_api_1_n.ShopProducts shopproduc0_ where shopproduc0_.ProductName like ? escape '\\'",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

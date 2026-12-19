@@ -1,0 +1,60 @@
+{
+  "attempt": "c1fbbd58a1f-claude-haiku-5-5-api-2",
+  "cell": "c1fbbd58a1f",
+  "input": "matrix/OrderingByAnAggregate-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderingByAnAggregate.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderingByAnAggregate",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select ol.ProductId as ProductId, count(*) as Lines from x_c1fbbd58a1f_claude_haiku_5_5_api_2.ShopOrderLines ol group by ol.ProductId order by count(*) desc, ol.ProductId asc",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

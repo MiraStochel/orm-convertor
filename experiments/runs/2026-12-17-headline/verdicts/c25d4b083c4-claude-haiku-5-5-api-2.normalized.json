@@ -1,0 +1,60 @@
+{
+  "attempt": "c25d4b083c4-claude-haiku-5-5-api-2",
+  "cell": "c25d4b083c4",
+  "input": "matrix/InOverASetOperation-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindInOverASetOperation.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInOverASetOperation",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductName], p.[UnitPrice]\nFROM [x_c25d4b083c4_claude_haiku_5_5_api_2_n].[ShopProducts] AS p\nWHERE p.[ProductId] IN (\n    SELECT ol.[ProductId]\n    FROM [x_c25d4b083c4_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS ol\n    WHERE ol.[Quantity] > 5\n    UNION\n    SELECT l.[ToProductId]\n    FROM [x_c25d4b083c4_claude_haiku_5_5_api_2_n].[ShopProductLinks] AS l\n    WHERE l.[FromProductId] = 4\n)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

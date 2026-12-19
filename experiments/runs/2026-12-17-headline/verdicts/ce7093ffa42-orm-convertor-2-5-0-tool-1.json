@@ -1,0 +1,209 @@
+{
+  "attempt": "ce7093ffa42-orm-convertor-2-5-0-tool-1",
+  "cell": "ce7093ffa42",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery8.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,48): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(3,20): error CS0246: The type or namespace name 'ShopDepartment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(4,23): error CS0246: The type or namespace name 'ShopDepartment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,47): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(3,20): error CS0246: The type or namespace name 'ShopOrderLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,45): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(3,20): error CS0246: The type or namespace name 'ShopProduct' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(4,76): error CS0246: The type or namespace name 'ShopOrderLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,43): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(3,20): error CS0246: The type or namespace name 'ShopOrderLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,45): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(3,20): error CS0246: The type or namespace name 'ShopCustomer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,55): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(3,20): error CS0246: The type or namespace name 'ShopDepartment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(4,23): error CS0246: The type or namespace name 'ShopDepartment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,52): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(3,20): error CS0246: The type or namespace name 'ShopOrderLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(4,51): error CS0246: The type or namespace name 'ShopOrderLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery8.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(3,20): error CS0246: The type or namespace name 'ShopDepartment' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpQuery8.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

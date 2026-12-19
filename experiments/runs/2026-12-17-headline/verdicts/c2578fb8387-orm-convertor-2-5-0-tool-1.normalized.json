@@ -1,0 +1,39 @@
+{
+  "attempt": "c2578fb8387-orm-convertor-2-5-0-tool-1",
+  "cell": "c2578fb8387",
+  "input": "matrix/InOverASetOperation-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindInOverASetOperation is wrapped in the public static class FindInOverASetOperationQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindInOverASetOperation",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName, p.UnitPrice\r\nFROM x_c2578fb8387_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\r\nWHERE p.ProductId IN (SELECT ol.ProductId FROM x_c2578fb8387_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol WHERE ol.Quantity > 5 UNION SELECT l.ToProductId FROM x_c2578fb8387_orm_convertor_2_5_0_tool_1_n.ShopProductLinks AS l WHERE l.FromProductId = 4)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

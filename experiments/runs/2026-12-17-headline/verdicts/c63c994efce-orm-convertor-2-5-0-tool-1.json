@@ -1,0 +1,101 @@
+{
+  "attempt": "c63c994efce-orm-convertor-2-5-0-tool-1",
+  "cell": "c63c994efce",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,38): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(3,20): error CS0246: The type or namespace name 'Category' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,42): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(3,20): error CS0246: The type or namespace name 'Category' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,48): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(3,20): error CS0246: The type or namespace name 'LineItem' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,37): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(3,20): error CS0246: The type or namespace name 'Product' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,51): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(3,20): error CS0246: The type or namespace name 'Product' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,44): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(3,20): error CS0246: The type or namespace name 'Product' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(4,27): error CS0103: The name 'EF' does not exist in the current context",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,38): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(3,20): error CS0246: The type or namespace name 'Sequence' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

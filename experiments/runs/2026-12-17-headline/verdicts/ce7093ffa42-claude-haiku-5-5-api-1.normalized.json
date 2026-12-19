@@ -1,0 +1,196 @@
+{
+  "attempt": "ce7093ffa42-claude-haiku-5-5-api-1",
+  "cell": "ce7093ffa42",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentParents.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBulkQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBusyProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["FindDepartmentParents.cs(13,30): error CS8072: An expression tree lambda may not contain a null propagating operator."],
+  "notes": ["FindDepartmentParents.cs does not compile and is left out; the items that do not depend on it are judged"],
+  "repairs": ["ShopProduct.cs: added using Microsoft.EntityFrameworkCore;."],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "failed",
+      "expected": 7,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindDepartmentParents.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], CAST(COALESCE(SUM([s].[Quantity]), 0) / COUNT(*) AS float) AS [AverageQuantity]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
+      "seconds": 0.02,
+      "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, null],
+        [3, null],
+        [4, null],
+        [5, null]
+      ],
+      "extraRows": [
+        [1, 0],
+        [3, 0],
+        [4, 0],
+        [5, 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], (\r\n    SELECT COALESCE(SUM(CAST([s0].[Quantity] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10) AS [BulkQuantity]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopProducts] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING COALESCE(SUM([s].[Quantity]), 0) / COUNT(*) > 5",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL AND ([s0].[Name] <> N'Tools' OR [s0].[Name] IS NULL)",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @Count int = 10;\r\n\r\nSELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nWHERE [s].[Quantity] >= (\r\n    SELECT COALESCE(SUM([s0].[Quantity]), 0)\r\n    FROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s0]) / @Count",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "differs",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [
+        ["Garden", null],
+        ["Tools", null]
+      ],
+      "extraRows": [
+        ["Garden", 0],
+        ["Tools", 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_1_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

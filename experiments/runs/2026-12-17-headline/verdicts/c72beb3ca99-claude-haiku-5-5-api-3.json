@@ -1,0 +1,36 @@
+{
+  "attempt": "c72beb3ca99-claude-haiku-5-5-api-3",
+  "cell": "c72beb3ca99",
+  "input": "matrix/ArithmeticInAProjection-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindArithmeticInAProjection.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindArithmeticInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[LineNumber] AS [LineNumber], ol.[Quantity] * ol.[UnitPrice] AS [Total] FROM [x_c72beb3ca99_claude_haiku_5_5_api_3].[ShopOrderLines] AS ol",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "attempt": "c6dd0816b13-orm-convertor-2-5-0-tool-1",
+  "cell": "c6dd0816b13",
+  "input": "matrix/ListAggregationOverACorrelatedSubquery-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindListAggregationOverACorrelatedSubquery is wrapped in the public static class FindListAggregationOverACorrelatedSubqueryQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindListAggregationOverACorrelatedSubquery",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], (\r\n    SELECT MAX([s2].[c])\r\n    FROM (\r\n        SELECT COALESCE(STRING_AGG([s1].[Description], N'; ') WITHIN GROUP (ORDER BY [s1].[LineNumber]), N'') AS [c]\r\n        FROM (\r\n            SELECT [s0].[LineNumber], [s0].[Description], 1 AS [Key]\r\n            FROM [x_c6dd0816b13_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]\r\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 2\r\n        ) AS [s1]\r\n        GROUP BY [s1].[Key]\r\n    ) AS [s2]) AS [Descriptions]\r\nFROM [x_c6dd0816b13_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]\r\nWHERE [s].[UnitPrice] > 20.0",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

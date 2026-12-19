@@ -1,0 +1,64 @@
+{
+  "attempt": "c7c8e1bd85f-claude-haiku-5-5-api-1",
+  "cell": "c7c8e1bd85f",
+  "input": "matrix/IntermediateResultReadTwice-Hibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindIntermediateResultReadTwice.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindIntermediateResultReadTwice.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH LineCount AS (\n            SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n            FROM [x_c7c8e1bd85f_claude_haiku_5_5_api_1].[ShopOrderLines] ol\n            GROUP BY ol.CompanyId, ol.OrderId)\n        SELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\n        FROM [x_c7c8e1bd85f_claude_haiku_5_5_api_1].[ShopOrders] o\n        JOIN LineCount lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId\n        WHERE lc.Lines >= (SELECT MAX(m.Lines) FROM LineCount m)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

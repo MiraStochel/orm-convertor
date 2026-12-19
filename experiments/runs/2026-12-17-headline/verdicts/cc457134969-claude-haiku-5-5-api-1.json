@@ -1,0 +1,64 @@
+{
+  "attempt": "cc457134969-claude-haiku-5-5-api-1",
+  "cell": "cc457134969",
+  "input": "matrix/AggregationGroupingAndHaving-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAggregationGroupingAndHaving.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindAggregationGroupingAndHaving.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregationGroupingAndHaving",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId,\n           SUM(ol.Quantity) AS Total,\n           COUNT(*) AS Lines\n    FROM x_cc457134969_claude_haiku_5_5_api_1.ShopOrderLines AS ol\n    GROUP BY ol.ProductId\n    HAVING SUM(ol.Quantity) > 10",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

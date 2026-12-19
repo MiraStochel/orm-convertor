@@ -1,0 +1,36 @@
+{
+  "attempt": "c15ee307f5c-claude-haiku-5-5-api-2",
+  "cell": "c15ee307f5c",
+  "input": "matrix/GroupingByAnExpression-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindGroupingByAnExpression.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount], COUNT(*) AS [OrderCount]\r\nFROM (\r\n    SELECT [s].[CompanyId], DATEPART(year, [s].[PlacedAt]) AS [PlacedYear], CASE\r\n        WHEN [s].[CustomerId] = 1 THEN 1\r\n        ELSE 0\r\n    END AS [KeyAccount]\r\n    FROM [x_c15ee307f5c_claude_haiku_5_5_api_2].[ShopOrders] AS [s]\r\n    WHERE [s].[CustomerId] > 0\r\n) AS [s0]\r\nGROUP BY [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 20,
+    "entity": "ShopProduct",
+    "property": null,
+    "category": null,
+    "feature": 1,
+    "unit": "FindListAggregationOverACorrelatedSubquery.sql",
+    "query": "FindListAggregationOverACorrelatedSubquery",
+    "reason": "No entity was mapped to table 'exp.ShopProducts', so the entity name 'ShopProduct' was derived from it."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 20,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": null,
+    "feature": 1,
+    "unit": "FindListAggregationOverACorrelatedSubquery.sql",
+    "query": "FindListAggregationOverACorrelatedSubquery",
+    "reason": "No entity was mapped to table 'exp.ShopOrderLines', so the entity name 'ShopOrderLine' was derived from it."
+  }
+]

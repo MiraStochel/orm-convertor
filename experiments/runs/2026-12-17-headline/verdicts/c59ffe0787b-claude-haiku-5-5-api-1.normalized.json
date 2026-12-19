@@ -1,0 +1,72 @@
+{
+  "attempt": "c59ffe0787b-claude-haiku-5-5-api-1",
+  "cell": "c59ffe0787b",
+  "input": "adversarial-tool/NHibernate-MyBatis-TF1",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindOrderCounts.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOpenOrderTotals.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrderCounts.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenOrderTotals.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name],\n           (SELECT COUNT(*)\n              FROM [x_c59ffe0787b_claude_haiku_5_5_api_1_n].[ShopOrders] o\n             WHERE o.[CustomerId] = c.[CustomerId]) AS [OrderCount]\n      FROM [x_c59ffe0787b_claude_haiku_5_5_api_1_n].[ShopCustomers] c",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderTotals",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name],\n           SUM(o.[Amount]) AS [Total]\n      FROM [x_c59ffe0787b_claude_haiku_5_5_api_1_n].[ShopCustomers] c\n     INNER JOIN [x_c59ffe0787b_claude_haiku_5_5_api_1_n].[ShopOrders] o\n             ON o.[CustomerId] = c.[CustomerId]\n            AND o.[IsCancelled] = 0\n     GROUP BY c.[Name]",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "attempt": "c5e89a133d8-claude-haiku-5-5-api-3",
+  "cell": "c5e89a133d8",
+  "input": "matrix/ScalarSubqueryAgainstABoundValue-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

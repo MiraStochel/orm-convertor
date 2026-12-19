@@ -1,0 +1,76 @@
+{
+  "attempt": "c3bb8d8ee78-claude-haiku-5-5-api-3",
+  "cell": "c3bb8d8ee78",
+  "input": "matrix/AggregateOverTheWholeResult-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select count_big(*),sum(sol1_0.Quantity) from x_c3bb8d8ee78_claude_haiku_5_5_api_3.ShopOrderLines sol1_0 where sol1_0.Quantity>5",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

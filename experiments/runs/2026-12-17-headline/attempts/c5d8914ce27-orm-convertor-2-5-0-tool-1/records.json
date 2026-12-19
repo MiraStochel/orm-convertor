@@ -1,0 +1,74 @@
+[
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 30,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": "ShopProductMapper.xml",
+    "query": "findProductsByIds",
+    "reason": "The statement states resultType=\"Shop.ShopProduct\", which says how its result is mapped; the query representation does not carry it, so it was dropped and the result type is derived from the table."
+  },
+  {
+    "kind": 1,
+    "framework": 30,
+    "artifact": 30,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": "ShopProductMapper.xml",
+    "query": "findProductsByIds",
+    "reason": "The statement carries <if test=\"ids != null and !ids.isEmpty()\">, whose test tests 'ids', the list a <foreach> binds, which has no single value a condition of SQL could test; the branch could not be written as a condition of one statement, and a single member of the family would return other rows; no artifact was generated."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 30,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": "ShopProductMapper.xml",
+    "query": "findProductsMatching",
+    "reason": "The statement states resultType=\"Shop.ShopProduct\", which says how its result is mapped; the query representation does not carry it, so it was dropped and the result type is derived from the table."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 30,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 12,
+    "unit": "ShopProductMapper.xml",
+    "query": "findProductsMatching",
+    "reason": "The statement binds 'pattern' to the value of the OGNL expression ''%' + text + '%'', which MyBatis computes before the statement; the generated method takes it as a parameter, so its caller computes the value."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 20,
+    "entity": "ShopProduct",
+    "property": null,
+    "category": null,
+    "feature": 1,
+    "unit": "ShopProductMapper.xml",
+    "query": "findProductsMatching",
+    "reason": "No entity was mapped to table 'exp.ShopProducts', so the entity name 'ShopProduct' was derived from it."
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "attempt": "c167dfc9294-orm-convertor-2-5-0-tool-1",
+  "cell": "c167dfc9294",
+  "input": "matrix/AggregateOverTheWholeResult-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindAggregateOverTheWholeResult is wrapped in the public static class FindAggregateOverTheWholeResultQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopOrderLine'.",
+      "sql": null,
+      "seconds": 0.07,
+      "notes": []
+    }
+  ]
+}

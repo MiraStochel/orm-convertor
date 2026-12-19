@@ -1,0 +1,589 @@
+cell	input	target	variant	population	stratum
+c27ac0948e8	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c745bec1e5f	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c16cc2effb5	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+c73276da704	adversarial-model/Dapper-Hibernate-M1	Hibernate	no-schema	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+ca38f9ba0a7	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+cd302a573aa	adversarial-model/Dapper-Hibernate-M2	Hibernate	no-schema	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+c975b870c32	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	model trap|dotnet>java|tables without a primary key
+c703c46564f	adversarial-model/Dapper-Hibernate-MF1	Hibernate	no-schema	adversarial-model	model trap|dotnet>java|tables without a primary key
+c6d8d6b2f96	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+c5d922c7e0f	adversarial-model/Dapper-NHibernate-M1	NHibernate	no-schema	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+ca087e2e882	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+c99d6af0ef5	adversarial-model/Dapper-NHibernate-M2	NHibernate	no-schema	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+c46c660a71c	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c1faae64351	adversarial-model/EFCore-Dapper-MF1	Dapper	no-schema	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c243eb99112	adversarial-model/EFCore-NHibernate-MF1	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+c53e3198e66	adversarial-model/EFCore-NHibernate-MF1	NHibernate	no-schema	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+cf72725e10b	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+c73edf0f565	adversarial-model/Hibernate-Dapper-M1	Dapper	no-schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+c1919a05092	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+c8d67d9940d	adversarial-model/Hibernate-EFCore-M1	EFCore	no-schema	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+c8f76e0d8c7	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+cca3465d580	adversarial-model/Hibernate-EFCore-MF1	EFCore	no-schema	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+cb9d41029a4	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+c6d0b41febd	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+c44b3c9cc13	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+cd7b94e6772	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	no-schema	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+c97d2616a48	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+c587059ceb5	adversarial-model/Hibernate-NHibernate-M1	NHibernate	no-schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+c1d438ba7aa	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+c4a24a38f11	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	no-schema	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+c59180cd987	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c6fb94862c9	adversarial-model/NHibernate-Dapper-M1	Dapper	no-schema	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c1392eb1922	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+ce7093ffa42	adversarial-model/NHibernate-EFCore-M1	EFCore	no-schema	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+c5266d0198c	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+c19ef206974	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+ca74f1aa699	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	schema	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c8e1e4b3257	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	no-schema	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c7b360e3ebb	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry
+cd4421bf51a	adversarial-tool/Dapper-EFCore-T1	EFCore	no-schema	adversarial-tool	tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry
+c6d1eb1b9ca	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	schema	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+ca41486d8d9	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	no-schema	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+c983424a00d	adversarial-tool/EFCore-Dapper-T1	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|a whole row per group and code before the query
+c598461c55c	adversarial-tool/EFCore-Dapper-T1	Dapper	no-schema	adversarial-tool	tool limit|dotnet>dotnet|a whole row per group and code before the query
+ca8be6bdf82	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|LINQ shapes the tool does not carry
+c9fe5d246c2	adversarial-tool/EFCore-Dapper-T2	Dapper	no-schema	adversarial-tool	tool limit|dotnet>dotnet|LINQ shapes the tool does not carry
+c0c98c3c2e3	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+ccd4e26c99f	adversarial-tool/EFCore-Dapper-TF1	Dapper	no-schema	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+cbe3d8bf18a	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	schema	adversarial-tool	tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key
+c451a7ce6d6	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	no-schema	adversarial-tool	tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key
+c8d3461ce21	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+c10362aa531	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+cc1e06cb500	adversarial-tool/MyBatis-EFCore-T1	EFCore	schema	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+c5d8914ce27	adversarial-tool/MyBatis-EFCore-T1	EFCore	no-schema	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+c59ffe0787b	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	schema	adversarial-tool	tool limit|dotnet>java|a formula and a filtered collection
+cb5bf9fc030	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	no-schema	adversarial-tool	tool limit|dotnet>java|a formula and a filtered collection
+c65fe417841	external/ambari-EclipseLink	Dapper	schema	external	case study|java>dotnet|ambari
+cc7df714763	external/ambari-EclipseLink	Dapper	no-schema	external	case study|java>dotnet|ambari
+c1cb52437c8	external/ambari-EclipseLink	EFCore	schema	external	case study|java>dotnet|ambari
+cb73b79a66d	external/ambari-EclipseLink	EFCore	no-schema	external	case study|java>dotnet|ambari
+cf08d97c986	external/ambari-EclipseLink	Hibernate	schema	external	case study|java>java|ambari
+c19fcfd9910	external/ambari-EclipseLink	Hibernate	no-schema	external	case study|java>java|ambari
+c7ea95ce3d6	external/ambari-EclipseLink	MyBatis	schema	external	case study|java>java|ambari
+c5b5472fdfb	external/ambari-EclipseLink	MyBatis	no-schema	external	case study|java>java|ambari
+ca57f6f8acd	external/ambari-EclipseLink	NHibernate	schema	external	case study|java>dotnet|ambari
+ca49c90e46a	external/ambari-EclipseLink	NHibernate	no-schema	external	case study|java>dotnet|ambari
+ccdd35f8309	external/chinook-Dapper	EFCore	schema	external	case study|dotnet>dotnet|chinook
+c2c77c49985	external/chinook-Dapper	EFCore	no-schema	external	case study|dotnet>dotnet|chinook
+c638dd2f89d	external/chinook-Dapper	EclipseLink	schema	external	case study|dotnet>java|chinook
+c66b0fdeef8	external/chinook-Dapper	EclipseLink	no-schema	external	case study|dotnet>java|chinook
+c371f244274	external/chinook-Dapper	Hibernate	schema	external	case study|dotnet>java|chinook
+c9b5aa2adae	external/chinook-Dapper	Hibernate	no-schema	external	case study|dotnet>java|chinook
+cea819e11b9	external/chinook-Dapper	MyBatis	schema	external	case study|dotnet>java|chinook
+c7519aa1a31	external/chinook-Dapper	MyBatis	no-schema	external	case study|dotnet>java|chinook
+cca36e87de0	external/chinook-Dapper	NHibernate	schema	external	case study|dotnet>dotnet|chinook
+c03ae35dc64	external/chinook-Dapper	NHibernate	no-schema	external	case study|dotnet>dotnet|chinook
+ce25aaa6182	external/chinook-EFCore	Dapper	schema	external	case study|dotnet>dotnet|chinook
+cb9c4fb3a91	external/chinook-EFCore	Dapper	no-schema	external	case study|dotnet>dotnet|chinook
+c2524653de0	external/chinook-EFCore	EclipseLink	schema	external	case study|dotnet>java|chinook
+c289d303e0e	external/chinook-EFCore	EclipseLink	no-schema	external	case study|dotnet>java|chinook
+c3d0101ff1f	external/chinook-EFCore	Hibernate	schema	external	case study|dotnet>java|chinook
+cf69cbffc68	external/chinook-EFCore	Hibernate	no-schema	external	case study|dotnet>java|chinook
+c731477b188	external/chinook-EFCore	MyBatis	schema	external	case study|dotnet>java|chinook
+c046c74bf0e	external/chinook-EFCore	MyBatis	no-schema	external	case study|dotnet>java|chinook
+c66d1b3a549	external/chinook-EFCore	NHibernate	schema	external	case study|dotnet>dotnet|chinook
+cfa90bda7fa	external/chinook-EFCore	NHibernate	no-schema	external	case study|dotnet>dotnet|chinook
+ce52419fe2d	external/cofoundry-EFCore	Dapper	schema	external	case study|dotnet>dotnet|cofoundry
+cdbe54f6eee	external/cofoundry-EFCore	Dapper	no-schema	external	case study|dotnet>dotnet|cofoundry
+c0bc6cdbf09	external/cofoundry-EFCore	EclipseLink	schema	external	case study|dotnet>java|cofoundry
+cccf7fb9083	external/cofoundry-EFCore	EclipseLink	no-schema	external	case study|dotnet>java|cofoundry
+cf47e35625f	external/cofoundry-EFCore	Hibernate	schema	external	case study|dotnet>java|cofoundry
+c360f0a095d	external/cofoundry-EFCore	Hibernate	no-schema	external	case study|dotnet>java|cofoundry
+cf8fa523c96	external/cofoundry-EFCore	MyBatis	schema	external	case study|dotnet>java|cofoundry
+c47db40f711	external/cofoundry-EFCore	MyBatis	no-schema	external	case study|dotnet>java|cofoundry
+cb2f0f56aed	external/cofoundry-EFCore	NHibernate	schema	external	case study|dotnet>dotnet|cofoundry
+c6fd77df305	external/cofoundry-EFCore	NHibernate	no-schema	external	case study|dotnet>dotnet|cofoundry
+ccbb933c2f2	external/jpetstore-MyBatis	Dapper	schema	external	case study|java>dotnet|jpetstore
+c7c06ea8825	external/jpetstore-MyBatis	Dapper	no-schema	external	case study|java>dotnet|jpetstore
+c63c994efce	external/jpetstore-MyBatis	EFCore	schema	external	case study|java>dotnet|jpetstore
+cdcdca05fd1	external/jpetstore-MyBatis	EFCore	no-schema	external	case study|java>dotnet|jpetstore
+cbbed772bc3	external/jpetstore-MyBatis	EclipseLink	schema	external	case study|java>java|jpetstore
+c8189cad8b0	external/jpetstore-MyBatis	EclipseLink	no-schema	external	case study|java>java|jpetstore
+c715be1a631	external/jpetstore-MyBatis	Hibernate	schema	external	case study|java>java|jpetstore
+c098bb1e4ba	external/jpetstore-MyBatis	Hibernate	no-schema	external	case study|java>java|jpetstore
+cb706197e76	external/jpetstore-MyBatis	NHibernate	schema	external	case study|java>dotnet|jpetstore
+cd170618167	external/jpetstore-MyBatis	NHibernate	no-schema	external	case study|java>dotnet|jpetstore
+cc30e0502ec	external/keycloak-Hibernate	Dapper	schema	external	case study|java>dotnet|keycloak
+cfdafa33914	external/keycloak-Hibernate	Dapper	no-schema	external	case study|java>dotnet|keycloak
+c09dd61bc48	external/keycloak-Hibernate	EFCore	schema	external	case study|java>dotnet|keycloak
+c214a5202ed	external/keycloak-Hibernate	EFCore	no-schema	external	case study|java>dotnet|keycloak
+cb4c1cfec02	external/keycloak-Hibernate	EclipseLink	schema	external	case study|java>java|keycloak
+c1104b4e1c8	external/keycloak-Hibernate	EclipseLink	no-schema	external	case study|java>java|keycloak
+cca15376304	external/keycloak-Hibernate	MyBatis	schema	external	case study|java>java|keycloak
+c73f1316315	external/keycloak-Hibernate	MyBatis	no-schema	external	case study|java>java|keycloak
+c54ddf58c55	external/keycloak-Hibernate	NHibernate	schema	external	case study|java>dotnet|keycloak
+cb724c14a7c	external/keycloak-Hibernate	NHibernate	no-schema	external	case study|java>dotnet|keycloak
+c3a9c4ce6d8	matrix/AggregateOverTheWholeResult-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|AggregateOverTheWholeResult
+c167dfc9294	matrix/AggregateOverTheWholeResult-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|AggregateOverTheWholeResult
+cf33c2a1f1a	matrix/AggregateOverTheWholeResult-Dapper	MyBatis	schema	matrix	query category|dotnet>java|AggregateOverTheWholeResult
+ccb39ee511a	matrix/AggregateOverTheWholeResult-Dapper	MyBatis	no-schema	matrix	query category|dotnet>java|AggregateOverTheWholeResult
+cc818f70652	matrix/AggregateOverTheWholeResult-EclipseLink	EFCore	schema	matrix	query category|java>dotnet|AggregateOverTheWholeResult
+c79a83745d5	matrix/AggregateOverTheWholeResult-EclipseLink	EFCore	no-schema	matrix	query category|java>dotnet|AggregateOverTheWholeResult
+c3bb8d8ee78	matrix/AggregateOverTheWholeResult-MyBatis	Hibernate	schema	matrix	query category|java>java|AggregateOverTheWholeResult
+c21aa60bdcf	matrix/AggregateOverTheWholeResult-MyBatis	Hibernate	no-schema	matrix	query category|java>java|AggregateOverTheWholeResult
+cfdb0a24190	matrix/AggregationGroupingAndHaving-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|AggregationGroupingAndHaving
+c4869c4539e	matrix/AggregationGroupingAndHaving-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|AggregationGroupingAndHaving
+cbe8f26a311	matrix/AggregationGroupingAndHaving-EFCore	MyBatis	schema	matrix	query category|dotnet>java|AggregationGroupingAndHaving
+cc457134969	matrix/AggregationGroupingAndHaving-EFCore	MyBatis	no-schema	matrix	query category|dotnet>java|AggregationGroupingAndHaving
+c635ef8bd99	matrix/AggregationGroupingAndHaving-Hibernate	EFCore	schema	matrix	query category|java>dotnet|AggregationGroupingAndHaving
+c0b70e0a5f2	matrix/AggregationGroupingAndHaving-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|AggregationGroupingAndHaving
+ca83e7ab179	matrix/AggregationGroupingAndHaving-MyBatis	Hibernate	schema	matrix	query category|java>java|AggregationGroupingAndHaving
+c05ebcfd45b	matrix/AggregationGroupingAndHaving-MyBatis	Hibernate	no-schema	matrix	query category|java>java|AggregationGroupingAndHaving
+c72beb3ca99	matrix/ArithmeticInAProjection-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|ArithmeticInAProjection
+cebb85cac96	matrix/ArithmeticInAProjection-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|ArithmeticInAProjection
+c4fb9ff855a	matrix/ArithmeticInAProjection-Hibernate	EclipseLink	schema	matrix	query category|java>java|ArithmeticInAProjection
+c6674393c91	matrix/ArithmeticInAProjection-Hibernate	EclipseLink	no-schema	matrix	query category|java>java|ArithmeticInAProjection
+c61cbe0079d	matrix/ArithmeticInAProjection-MyBatis	Dapper	schema	matrix	query category|java>dotnet|ArithmeticInAProjection
+ca84360edc0	matrix/ArithmeticInAProjection-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|ArithmeticInAProjection
+c0ece120430	matrix/ArithmeticInAProjection-NHibernate	Hibernate	schema	matrix	query category|dotnet>java|ArithmeticInAProjection
+c8a472d67c5	matrix/ArithmeticInAProjection-NHibernate	Hibernate	no-schema	matrix	query category|dotnet>java|ArithmeticInAProjection
+cd91b905653	matrix/AverageInAProjection-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|AverageInAProjection
+c1dcc2317cd	matrix/AverageInAProjection-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|AverageInAProjection
+c619025e9d4	matrix/AverageInAProjection-EFCore	Hibernate	schema	matrix	query category|dotnet>java|AverageInAProjection
+cf6f3e94b35	matrix/AverageInAProjection-EFCore	Hibernate	no-schema	matrix	query category|dotnet>java|AverageInAProjection
+ccd02c71af3	matrix/AverageInAProjection-EclipseLink	Hibernate	schema	matrix	query category|java>java|AverageInAProjection
+c8849c42e1e	matrix/AverageInAProjection-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|AverageInAProjection
+cf84059422f	matrix/AverageInAProjection-Hibernate	NHibernate	schema	matrix	query category|java>dotnet|AverageInAProjection
+c06454b5138	matrix/AverageInAProjection-Hibernate	NHibernate	no-schema	matrix	query category|java>dotnet|AverageInAProjection
+c2aef16cf17	matrix/AverageInFloatingPoint-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|AverageInFloatingPoint
+c5937688d9b	matrix/AverageInFloatingPoint-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|AverageInFloatingPoint
+c1745f01e95	matrix/AverageInFloatingPoint-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|AverageInFloatingPoint
+c097f2d7be6	matrix/AverageInFloatingPoint-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|AverageInFloatingPoint
+c975593a96a	matrix/AverageInFloatingPoint-Hibernate	MyBatis	schema	matrix	query category|java>java|AverageInFloatingPoint
+cfe7b308f59	matrix/AverageInFloatingPoint-Hibernate	MyBatis	no-schema	matrix	query category|java>java|AverageInFloatingPoint
+cd4de6fc183	matrix/AverageInFloatingPoint-Hibernate	NHibernate	schema	matrix	query category|java>dotnet|AverageInFloatingPoint
+c13e7c1c70c	matrix/AverageInFloatingPoint-Hibernate	NHibernate	no-schema	matrix	query category|java>dotnet|AverageInFloatingPoint
+c25553e3ec1	matrix/BestRowPerGroup-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|BestRowPerGroup
+cc804f30149	matrix/BestRowPerGroup-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|BestRowPerGroup
+c65295ed3b5	matrix/BestRowPerGroup-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|BestRowPerGroup
+c6ead8ab507	matrix/BestRowPerGroup-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|BestRowPerGroup
+cfd490b7107	matrix/BestRowPerGroup-MyBatis	Dapper	schema	matrix	query category|java>dotnet|BestRowPerGroup
+c9645adb411	matrix/BestRowPerGroup-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|BestRowPerGroup
+cacebb67387	matrix/BestRowPerGroup-MyBatis	Hibernate	schema	matrix	query category|java>java|BestRowPerGroup
+cf481442087	matrix/BestRowPerGroup-MyBatis	Hibernate	no-schema	matrix	query category|java>java|BestRowPerGroup
+c2d4105f015	matrix/CaseInAProjection-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|CaseInAProjection
+ca0cebbbda2	matrix/CaseInAProjection-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|CaseInAProjection
+c52d91689a4	matrix/CaseInAProjection-Hibernate	EFCore	schema	matrix	query category|java>dotnet|CaseInAProjection
+c02b4624970	matrix/CaseInAProjection-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|CaseInAProjection
+c5968e30b74	matrix/CaseInAProjection-MyBatis	EclipseLink	schema	matrix	query category|java>java|CaseInAProjection
+cdcd5a20c6c	matrix/CaseInAProjection-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|CaseInAProjection
+c1fce0966f3	matrix/CaseInAProjection-NHibernate	EclipseLink	schema	matrix	query category|dotnet>java|CaseInAProjection
+c8c9c46df58	matrix/CaseInAProjection-NHibernate	EclipseLink	no-schema	matrix	query category|dotnet>java|CaseInAProjection
+c2ed986f910	matrix/CaseNestedInAnElseInAProjection-Dapper	MyBatis	schema	matrix	query category|dotnet>java|CaseNestedInAnElseInAProjection
+c45751865c3	matrix/CaseNestedInAnElseInAProjection-Dapper	MyBatis	no-schema	matrix	query category|dotnet>java|CaseNestedInAnElseInAProjection
+cd7c1817d93	matrix/CaseNestedInAnElseInAProjection-EclipseLink	Hibernate	schema	matrix	query category|java>java|CaseNestedInAnElseInAProjection
+c946f34f2f9	matrix/CaseNestedInAnElseInAProjection-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|CaseNestedInAnElseInAProjection
+c837e8a8a59	matrix/CaseNestedInAnElseInAProjection-Hibernate	Dapper	schema	matrix	query category|java>dotnet|CaseNestedInAnElseInAProjection
+cc87c6ce874	matrix/CaseNestedInAnElseInAProjection-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|CaseNestedInAnElseInAProjection
+c0e73d0c372	matrix/CaseNestedInAnElseInAProjection-NHibernate	EFCore	schema	matrix	query category|dotnet>dotnet|CaseNestedInAnElseInAProjection
+c54cead64af	matrix/CaseNestedInAnElseInAProjection-NHibernate	EFCore	no-schema	matrix	query category|dotnet>dotnet|CaseNestedInAnElseInAProjection
+c79025de500	matrix/CaseOverExistsInAProjection-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|CaseOverExistsInAProjection
+cd061eaa7cb	matrix/CaseOverExistsInAProjection-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|CaseOverExistsInAProjection
+ce2dc5ce50c	matrix/CaseOverExistsInAProjection-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|CaseOverExistsInAProjection
+c82a1a4a835	matrix/CaseOverExistsInAProjection-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|CaseOverExistsInAProjection
+c75490f2ebe	matrix/CaseOverExistsInAProjection-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|CaseOverExistsInAProjection
+cc92f6ae131	matrix/CaseOverExistsInAProjection-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|CaseOverExistsInAProjection
+cebe681e826	matrix/CaseOverExistsInAProjection-MyBatis	Hibernate	schema	matrix	query category|java>java|CaseOverExistsInAProjection
+cf321552577	matrix/CaseOverExistsInAProjection-MyBatis	Hibernate	no-schema	matrix	query category|java>java|CaseOverExistsInAProjection
+cafa8fe565d	matrix/CastInAConcatenation-Hibernate	Dapper	schema	matrix	query category|java>dotnet|CastInAConcatenation
+c939eccfb76	matrix/CastInAConcatenation-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|CastInAConcatenation
+c528b9e9935	matrix/CastInAConcatenation-Hibernate	MyBatis	schema	matrix	query category|java>java|CastInAConcatenation
+c00b504612f	matrix/CastInAConcatenation-Hibernate	MyBatis	no-schema	matrix	query category|java>java|CastInAConcatenation
+ccab6350a7b	matrix/CastInAConcatenation-NHibernate	EFCore	schema	matrix	query category|dotnet>dotnet|CastInAConcatenation
+c9b4f59a640	matrix/CastInAConcatenation-NHibernate	EFCore	no-schema	matrix	query category|dotnet>dotnet|CastInAConcatenation
+cedc47da659	matrix/CastInAConcatenation-NHibernate	Hibernate	schema	matrix	query category|dotnet>java|CastInAConcatenation
+c555ed28a7b	matrix/CastInAConcatenation-NHibernate	Hibernate	no-schema	matrix	query category|dotnet>java|CastInAConcatenation
+c0a6270b323	matrix/CoalesceInAFilter-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|CoalesceInAFilter
+c3013087712	matrix/CoalesceInAFilter-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|CoalesceInAFilter
+c463327e5e2	matrix/CoalesceInAFilter-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|CoalesceInAFilter
+cd2403c1935	matrix/CoalesceInAFilter-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|CoalesceInAFilter
+c68f7efdb82	matrix/CoalesceInAFilter-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|CoalesceInAFilter
+c7bd31ff8b7	matrix/CoalesceInAFilter-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|CoalesceInAFilter
+c1dc6dabe4a	matrix/CoalesceInAFilter-MyBatis	EclipseLink	schema	matrix	query category|java>java|CoalesceInAFilter
+ca67b088b98	matrix/CoalesceInAFilter-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|CoalesceInAFilter
+c9f388221a9	matrix/CollectionParameter-EFCore	Hibernate	schema	matrix	query category|dotnet>java|CollectionParameter
+c365bfce73d	matrix/CollectionParameter-EFCore	Hibernate	no-schema	matrix	query category|dotnet>java|CollectionParameter
+cde5dcccaaf	matrix/CollectionParameter-Hibernate	Dapper	schema	matrix	query category|java>dotnet|CollectionParameter
+c9ec039207b	matrix/CollectionParameter-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|CollectionParameter
+c36450c4e86	matrix/CollectionParameter-MyBatis	Hibernate	schema	matrix	query category|java>java|CollectionParameter
+c7524876197	matrix/CollectionParameter-MyBatis	Hibernate	no-schema	matrix	query category|java>java|CollectionParameter
+c7dab75a50d	matrix/CollectionParameter-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|CollectionParameter
+c8dfa1153b8	matrix/CollectionParameter-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|CollectionParameter
+c763bdd0730	matrix/CollectionParameterOverAnIntermediateResult-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|CollectionParameterOverAnIntermediateResult
+cdc906eae92	matrix/CollectionParameterOverAnIntermediateResult-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|CollectionParameterOverAnIntermediateResult
+c1633ec305c	matrix/CollectionParameterOverAnIntermediateResult-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|CollectionParameterOverAnIntermediateResult
+cf1119e1302	matrix/CollectionParameterOverAnIntermediateResult-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|CollectionParameterOverAnIntermediateResult
+ce8d502ab3f	matrix/CollectionParameterOverAnIntermediateResult-Hibernate	EclipseLink	schema	matrix	query category|java>java|CollectionParameterOverAnIntermediateResult
+c01a290e97f	matrix/CollectionParameterOverAnIntermediateResult-Hibernate	EclipseLink	no-schema	matrix	query category|java>java|CollectionParameterOverAnIntermediateResult
+c284109a098	matrix/CollectionParameterOverAnIntermediateResult-MyBatis	Dapper	schema	matrix	query category|java>dotnet|CollectionParameterOverAnIntermediateResult
+c6ee8dc4cc5	matrix/CollectionParameterOverAnIntermediateResult-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|CollectionParameterOverAnIntermediateResult
+c9785ea2381	matrix/ConcatenationOverANullableColumn-EFCore	MyBatis	schema	matrix	query category|dotnet>java|ConcatenationOverANullableColumn
+c509b01d0c6	matrix/ConcatenationOverANullableColumn-EFCore	MyBatis	no-schema	matrix	query category|dotnet>java|ConcatenationOverANullableColumn
+cdc13774c93	matrix/ConcatenationOverANullableColumn-Hibernate	EFCore	schema	matrix	query category|java>dotnet|ConcatenationOverANullableColumn
+c50e2d80d3c	matrix/ConcatenationOverANullableColumn-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|ConcatenationOverANullableColumn
+c71b4baa3ea	matrix/ConcatenationOverANullableColumn-MyBatis	Hibernate	schema	matrix	query category|java>java|ConcatenationOverANullableColumn
+c58803b9d1a	matrix/ConcatenationOverANullableColumn-MyBatis	Hibernate	no-schema	matrix	query category|java>java|ConcatenationOverANullableColumn
+cf03dc066bc	matrix/ConcatenationOverANullableColumn-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|ConcatenationOverANullableColumn
+cd18b5b553c	matrix/ConcatenationOverANullableColumn-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|ConcatenationOverANullableColumn
+c2c83194fef	matrix/ConstantOfAMoment-EclipseLink	MyBatis	schema	matrix	query category|java>java|ConstantOfAMoment
+cccee3dc2a5	matrix/ConstantOfAMoment-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|ConstantOfAMoment
+ceb22780396	matrix/ConstantOfAMoment-Hibernate	EFCore	schema	matrix	query category|java>dotnet|ConstantOfAMoment
+c553c2ed158	matrix/ConstantOfAMoment-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|ConstantOfAMoment
+c44dbeb62b9	matrix/ConstantOfAMoment-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|ConstantOfAMoment
+ce4a7a135cb	matrix/ConstantOfAMoment-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|ConstantOfAMoment
+cd05a51a664	matrix/ConstantOfAMoment-NHibernate	MyBatis	schema	matrix	query category|dotnet>java|ConstantOfAMoment
+c83fb2dc78a	matrix/ConstantOfAMoment-NHibernate	MyBatis	no-schema	matrix	query category|dotnet>java|ConstantOfAMoment
+c7feaf0a39a	matrix/CorrelatedExistsOverThreeColumns-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|CorrelatedExistsOverThreeColumns
+cc6dd5adaca	matrix/CorrelatedExistsOverThreeColumns-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|CorrelatedExistsOverThreeColumns
+c25f59528d0	matrix/CorrelatedExistsOverThreeColumns-Hibernate	Dapper	schema	matrix	query category|java>dotnet|CorrelatedExistsOverThreeColumns
+ce1a87e510a	matrix/CorrelatedExistsOverThreeColumns-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|CorrelatedExistsOverThreeColumns
+cb771dfb0e2	matrix/CorrelatedExistsOverThreeColumns-MyBatis	Hibernate	schema	matrix	query category|java>java|CorrelatedExistsOverThreeColumns
+c4db2932b97	matrix/CorrelatedExistsOverThreeColumns-MyBatis	Hibernate	no-schema	matrix	query category|java>java|CorrelatedExistsOverThreeColumns
+cc9768a9b00	matrix/CorrelatedExistsOverThreeColumns-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|CorrelatedExistsOverThreeColumns
+ccf22b246e8	matrix/CorrelatedExistsOverThreeColumns-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|CorrelatedExistsOverThreeColumns
+c19d406ac5d	matrix/CorrelatedExistsWithAJoin-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|CorrelatedExistsWithAJoin
+c0e2b7dc751	matrix/CorrelatedExistsWithAJoin-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|CorrelatedExistsWithAJoin
+c71a5f26ce0	matrix/CorrelatedExistsWithAJoin-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|CorrelatedExistsWithAJoin
+c0fdd99b724	matrix/CorrelatedExistsWithAJoin-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|CorrelatedExistsWithAJoin
+ced45095fae	matrix/CorrelatedExistsWithAJoin-Hibernate	EclipseLink	schema	matrix	query category|java>java|CorrelatedExistsWithAJoin
+c15598c2274	matrix/CorrelatedExistsWithAJoin-Hibernate	EclipseLink	no-schema	matrix	query category|java>java|CorrelatedExistsWithAJoin
+c8f980e538c	matrix/CorrelatedExistsWithAJoin-MyBatis	EFCore	schema	matrix	query category|java>dotnet|CorrelatedExistsWithAJoin
+c9fc446c030	matrix/CorrelatedExistsWithAJoin-MyBatis	EFCore	no-schema	matrix	query category|java>dotnet|CorrelatedExistsWithAJoin
+c83187f3ca8	matrix/CountOverDistinctValues-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|CountOverDistinctValues
+c1878dfc17e	matrix/CountOverDistinctValues-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|CountOverDistinctValues
+c6dc8aa75cf	matrix/CountOverDistinctValues-MyBatis	EFCore	schema	matrix	query category|java>dotnet|CountOverDistinctValues
+c91b14e487c	matrix/CountOverDistinctValues-MyBatis	EFCore	no-schema	matrix	query category|java>dotnet|CountOverDistinctValues
+c453f20bb02	matrix/CountOverDistinctValues-MyBatis	Hibernate	schema	matrix	query category|java>java|CountOverDistinctValues
+ce819bd86bc	matrix/CountOverDistinctValues-MyBatis	Hibernate	no-schema	matrix	query category|java>java|CountOverDistinctValues
+c7fa1337dac	matrix/CountOverDistinctValues-NHibernate	MyBatis	schema	matrix	query category|dotnet>java|CountOverDistinctValues
+c64d0bd120c	matrix/CountOverDistinctValues-NHibernate	MyBatis	no-schema	matrix	query category|dotnet>java|CountOverDistinctValues
+c36bec924b9	matrix/CrossJoinWithTheConditionInWhere-Hibernate	EFCore	schema	matrix	query category|java>dotnet|CrossJoinWithTheConditionInWhere
+cd3602a9b5f	matrix/CrossJoinWithTheConditionInWhere-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|CrossJoinWithTheConditionInWhere
+c593e0cb237	matrix/CrossJoinWithTheConditionInWhere-MyBatis	Hibernate	schema	matrix	query category|java>java|CrossJoinWithTheConditionInWhere
+c6748ddc9da	matrix/CrossJoinWithTheConditionInWhere-MyBatis	Hibernate	no-schema	matrix	query category|java>java|CrossJoinWithTheConditionInWhere
+ce4947da5d8	matrix/CrossJoinWithTheConditionInWhere-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|CrossJoinWithTheConditionInWhere
+c324c0118da	matrix/CrossJoinWithTheConditionInWhere-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|CrossJoinWithTheConditionInWhere
+c4eef7e2a14	matrix/CrossJoinWithTheConditionInWhere-NHibernate	Hibernate	schema	matrix	query category|dotnet>java|CrossJoinWithTheConditionInWhere
+ca226729273	matrix/CrossJoinWithTheConditionInWhere-NHibernate	Hibernate	no-schema	matrix	query category|dotnet>java|CrossJoinWithTheConditionInWhere
+cfbc90dfcf8	matrix/DateArithmetic-EFCore	Hibernate	schema	matrix	query category|dotnet>java|DateArithmetic
+c9a815a3af8	matrix/DateArithmetic-EFCore	Hibernate	no-schema	matrix	query category|dotnet>java|DateArithmetic
+cd1d9d7619c	matrix/DateArithmetic-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|DateArithmetic
+caf6f68ca5e	matrix/DateArithmetic-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|DateArithmetic
+cfc544c75ca	matrix/DateArithmetic-Hibernate	Dapper	schema	matrix	query category|java>dotnet|DateArithmetic
+cae2736c1cf	matrix/DateArithmetic-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|DateArithmetic
+c9bc84c26a3	matrix/DateArithmetic-Hibernate	MyBatis	schema	matrix	query category|java>java|DateArithmetic
+c21aa65c2ae	matrix/DateArithmetic-Hibernate	MyBatis	no-schema	matrix	query category|java>java|DateArithmetic
+c1294da0883	matrix/DistinctProjection-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|DistinctProjection
+c8a8e8a3546	matrix/DistinctProjection-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|DistinctProjection
+c3ba654ad62	matrix/DistinctProjection-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|DistinctProjection
+c96dfde3a6f	matrix/DistinctProjection-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|DistinctProjection
+c01ba87c38f	matrix/DistinctProjection-Hibernate	MyBatis	schema	matrix	query category|java>java|DistinctProjection
+c05d28152cb	matrix/DistinctProjection-Hibernate	MyBatis	no-schema	matrix	query category|java>java|DistinctProjection
+c69118dceff	matrix/DistinctProjection-MyBatis	EFCore	schema	matrix	query category|java>dotnet|DistinctProjection
+c76185b1bf9	matrix/DistinctProjection-MyBatis	EFCore	no-schema	matrix	query category|java>dotnet|DistinctProjection
+cda5092947d	matrix/Filtering-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|Filtering
+c81a767ee61	matrix/Filtering-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|Filtering
+c76ee8a3bd5	matrix/Filtering-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|Filtering
+c502198f332	matrix/Filtering-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|Filtering
+cb137a209d1	matrix/Filtering-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|Filtering
+c6c79744cd7	matrix/Filtering-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|Filtering
+cf960e72b62	matrix/Filtering-MyBatis	Hibernate	schema	matrix	query category|java>java|Filtering
+cbaec2a2cc7	matrix/Filtering-MyBatis	Hibernate	no-schema	matrix	query category|java>java|Filtering
+cb2b6e301c7	matrix/FunctionInAFilter-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|FunctionInAFilter
+cbb70d6955f	matrix/FunctionInAFilter-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|FunctionInAFilter
+c744ecdb3b3	matrix/FunctionInAFilter-Hibernate	NHibernate	schema	matrix	query category|java>dotnet|FunctionInAFilter
+ca84ff56075	matrix/FunctionInAFilter-Hibernate	NHibernate	no-schema	matrix	query category|java>dotnet|FunctionInAFilter
+c837ce24350	matrix/FunctionInAFilter-MyBatis	Hibernate	schema	matrix	query category|java>java|FunctionInAFilter
+c8a7a305011	matrix/FunctionInAFilter-MyBatis	Hibernate	no-schema	matrix	query category|java>java|FunctionInAFilter
+c1bb1a9f2a8	matrix/FunctionInAFilter-NHibernate	EclipseLink	schema	matrix	query category|dotnet>java|FunctionInAFilter
+c328cf3c861	matrix/FunctionInAFilter-NHibernate	EclipseLink	no-schema	matrix	query category|dotnet>java|FunctionInAFilter
+c15ee307f5c	matrix/GroupingByAnExpression-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|GroupingByAnExpression
+c28f53075a7	matrix/GroupingByAnExpression-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|GroupingByAnExpression
+cfb2be22404	matrix/GroupingByAnExpression-MyBatis	EFCore	schema	matrix	query category|java>dotnet|GroupingByAnExpression
+c318d7ffde1	matrix/GroupingByAnExpression-MyBatis	EFCore	no-schema	matrix	query category|java>dotnet|GroupingByAnExpression
+cd5d092057a	matrix/GroupingByAnExpression-MyBatis	EclipseLink	schema	matrix	query category|java>java|GroupingByAnExpression
+c72f79fa1c8	matrix/GroupingByAnExpression-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|GroupingByAnExpression
+c810b018ed6	matrix/GroupingByAnExpression-NHibernate	Hibernate	schema	matrix	query category|dotnet>java|GroupingByAnExpression
+c496d37afd7	matrix/GroupingByAnExpression-NHibernate	Hibernate	no-schema	matrix	query category|dotnet>java|GroupingByAnExpression
+c27ff434ddb	matrix/GroupingOverAGroupedResult-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|GroupingOverAGroupedResult
+c6d6b9792e2	matrix/GroupingOverAGroupedResult-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|GroupingOverAGroupedResult
+c0bbc37880c	matrix/GroupingOverAGroupedResult-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|GroupingOverAGroupedResult
+c1f404f4d05	matrix/GroupingOverAGroupedResult-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|GroupingOverAGroupedResult
+c51ec681350	matrix/GroupingOverAGroupedResult-Hibernate	Dapper	schema	matrix	query category|java>dotnet|GroupingOverAGroupedResult
+ce685696cc2	matrix/GroupingOverAGroupedResult-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|GroupingOverAGroupedResult
+ce9caff8a4d	matrix/GroupingOverAGroupedResult-MyBatis	Hibernate	schema	matrix	query category|java>java|GroupingOverAGroupedResult
+c766bf85ba9	matrix/GroupingOverAGroupedResult-MyBatis	Hibernate	no-schema	matrix	query category|java>java|GroupingOverAGroupedResult
+ca9a1b46f32	matrix/InListWithABoundValue-Dapper	MyBatis	schema	matrix	query category|dotnet>java|InListWithABoundValue
+cfa5f3f249c	matrix/InListWithABoundValue-Dapper	MyBatis	no-schema	matrix	query category|dotnet>java|InListWithABoundValue
+c0de72c031d	matrix/InListWithABoundValue-EclipseLink	Hibernate	schema	matrix	query category|java>java|InListWithABoundValue
+c4e3fec6470	matrix/InListWithABoundValue-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|InListWithABoundValue
+c6db4ed3761	matrix/InListWithABoundValue-MyBatis	EFCore	schema	matrix	query category|java>dotnet|InListWithABoundValue
+c6aa1c2fb00	matrix/InListWithABoundValue-MyBatis	EFCore	no-schema	matrix	query category|java>dotnet|InListWithABoundValue
+ce8439b9db2	matrix/InListWithABoundValue-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|InListWithABoundValue
+cd308ff4b1d	matrix/InListWithABoundValue-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|InListWithABoundValue
+ca8fe8e5f8c	matrix/InOverAListOfValues-Dapper	Hibernate	schema	matrix	query category|dotnet>java|InOverAListOfValues
+cb9c294571a	matrix/InOverAListOfValues-Dapper	Hibernate	no-schema	matrix	query category|dotnet>java|InOverAListOfValues
+c5268b09f6f	matrix/InOverAListOfValues-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|InOverAListOfValues
+c83ea470e74	matrix/InOverAListOfValues-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|InOverAListOfValues
+ca313a2c56c	matrix/InOverAListOfValues-EclipseLink	Dapper	schema	matrix	query category|java>dotnet|InOverAListOfValues
+cd6fa78deee	matrix/InOverAListOfValues-EclipseLink	Dapper	no-schema	matrix	query category|java>dotnet|InOverAListOfValues
+c23a15b8ce7	matrix/InOverAListOfValues-EclipseLink	Hibernate	schema	matrix	query category|java>java|InOverAListOfValues
+c3f1973b298	matrix/InOverAListOfValues-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|InOverAListOfValues
+cc9074b335d	matrix/InOverASetOperation-Dapper	MyBatis	schema	matrix	query category|dotnet>java|InOverASetOperation
+c833af2acac	matrix/InOverASetOperation-Dapper	MyBatis	no-schema	matrix	query category|dotnet>java|InOverASetOperation
+c5dfcbc92ad	matrix/InOverASetOperation-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|InOverASetOperation
+c2578fb8387	matrix/InOverASetOperation-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|InOverASetOperation
+c838d5b9cf1	matrix/InOverASetOperation-EclipseLink	MyBatis	schema	matrix	query category|java>java|InOverASetOperation
+c697bddc076	matrix/InOverASetOperation-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|InOverASetOperation
+c25d4b083c4	matrix/InOverASetOperation-Hibernate	Dapper	schema	matrix	query category|java>dotnet|InOverASetOperation
+c003e56b006	matrix/InOverASetOperation-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|InOverASetOperation
+c9458086f2d	matrix/IntermediateResultReadTwice-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|IntermediateResultReadTwice
+ce1092c3a0f	matrix/IntermediateResultReadTwice-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|IntermediateResultReadTwice
+cdda3cad252	matrix/IntermediateResultReadTwice-EFCore	MyBatis	schema	matrix	query category|dotnet>java|IntermediateResultReadTwice
+cf0830dc5c8	matrix/IntermediateResultReadTwice-EFCore	MyBatis	no-schema	matrix	query category|dotnet>java|IntermediateResultReadTwice
+c7c8e1bd85f	matrix/IntermediateResultReadTwice-Hibernate	MyBatis	schema	matrix	query category|java>java|IntermediateResultReadTwice
+cc0f37ddca1	matrix/IntermediateResultReadTwice-Hibernate	MyBatis	no-schema	matrix	query category|java>java|IntermediateResultReadTwice
+cc2b312884e	matrix/IntermediateResultReadTwice-MyBatis	Dapper	schema	matrix	query category|java>dotnet|IntermediateResultReadTwice
+cca1dd42133	matrix/IntermediateResultReadTwice-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|IntermediateResultReadTwice
+ccfb0ea2218	matrix/JoinBeyondEqualities-EclipseLink	Hibernate	schema	matrix	query category|java>java|JoinBeyondEqualities
+cd7743e8a16	matrix/JoinBeyondEqualities-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|JoinBeyondEqualities
+c0677a67b2f	matrix/JoinBeyondEqualities-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|JoinBeyondEqualities
+c144c0dd970	matrix/JoinBeyondEqualities-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|JoinBeyondEqualities
+c9da8ad91ea	matrix/JoinBeyondEqualities-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|JoinBeyondEqualities
+c77bbe1e3ac	matrix/JoinBeyondEqualities-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|JoinBeyondEqualities
+c0a33ac5e44	matrix/JoinBeyondEqualities-NHibernate	MyBatis	schema	matrix	query category|dotnet>java|JoinBeyondEqualities
+cf9f5101c71	matrix/JoinBeyondEqualities-NHibernate	MyBatis	no-schema	matrix	query category|dotnet>java|JoinBeyondEqualities
+c99aa717c9c	matrix/JoinOverTwoColumns-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|JoinOverTwoColumns
+c19e84d6d93	matrix/JoinOverTwoColumns-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|JoinOverTwoColumns
+cc7f76729d2	matrix/JoinOverTwoColumns-MyBatis	Dapper	schema	matrix	query category|java>dotnet|JoinOverTwoColumns
+c873828895e	matrix/JoinOverTwoColumns-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|JoinOverTwoColumns
+cd144a30cd7	matrix/JoinOverTwoColumns-MyBatis	Hibernate	schema	matrix	query category|java>java|JoinOverTwoColumns
+c60b030ab62	matrix/JoinOverTwoColumns-MyBatis	Hibernate	no-schema	matrix	query category|java>java|JoinOverTwoColumns
+c14f84f3405	matrix/JoinOverTwoColumns-NHibernate	Hibernate	schema	matrix	query category|dotnet>java|JoinOverTwoColumns
+c0c366554ae	matrix/JoinOverTwoColumns-NHibernate	Hibernate	no-schema	matrix	query category|dotnet>java|JoinOverTwoColumns
+c870991614f	matrix/LikeWithABoundPrefix-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|LikeWithABoundPrefix
+ce99eed9608	matrix/LikeWithABoundPrefix-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|LikeWithABoundPrefix
+cc452b4e282	matrix/LikeWithABoundPrefix-EclipseLink	Hibernate	schema	matrix	query category|java>java|LikeWithABoundPrefix
+cc0c29b73d2	matrix/LikeWithABoundPrefix-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|LikeWithABoundPrefix
+c6baf481470	matrix/LikeWithABoundPrefix-Hibernate	EFCore	schema	matrix	query category|java>dotnet|LikeWithABoundPrefix
+c9af4916c53	matrix/LikeWithABoundPrefix-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|LikeWithABoundPrefix
+c3edc38f14f	matrix/LikeWithABoundPrefix-NHibernate	MyBatis	schema	matrix	query category|dotnet>java|LikeWithABoundPrefix
+c315b5702c4	matrix/LikeWithABoundPrefix-NHibernate	MyBatis	no-schema	matrix	query category|dotnet>java|LikeWithABoundPrefix
+c31fe539de4	matrix/LikeWithAnAnchoredPattern-EFCore	MyBatis	schema	matrix	query category|dotnet>java|LikeWithAnAnchoredPattern
+c76f32f56c4	matrix/LikeWithAnAnchoredPattern-EFCore	MyBatis	no-schema	matrix	query category|dotnet>java|LikeWithAnAnchoredPattern
+cfe62770c93	matrix/LikeWithAnAnchoredPattern-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|LikeWithAnAnchoredPattern
+c3568fa73d8	matrix/LikeWithAnAnchoredPattern-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|LikeWithAnAnchoredPattern
+ca1667ecffc	matrix/LikeWithAnAnchoredPattern-MyBatis	Dapper	schema	matrix	query category|java>dotnet|LikeWithAnAnchoredPattern
+c84831bba6f	matrix/LikeWithAnAnchoredPattern-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|LikeWithAnAnchoredPattern
+c81deda25ed	matrix/LikeWithAnAnchoredPattern-MyBatis	EclipseLink	schema	matrix	query category|java>java|LikeWithAnAnchoredPattern
+cd4a248deba	matrix/LikeWithAnAnchoredPattern-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|LikeWithAnAnchoredPattern
+c711cafb9f5	matrix/LikeWithAnEscapedWildcard-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|LikeWithAnEscapedWildcard
+c1d46d36435	matrix/LikeWithAnEscapedWildcard-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|LikeWithAnEscapedWildcard
+c0b7daf7081	matrix/LikeWithAnEscapedWildcard-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|LikeWithAnEscapedWildcard
+c9e61e46ab6	matrix/LikeWithAnEscapedWildcard-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|LikeWithAnEscapedWildcard
+c1725dc92b8	matrix/LikeWithAnEscapedWildcard-Hibernate	EFCore	schema	matrix	query category|java>dotnet|LikeWithAnEscapedWildcard
+cb9b5ad2fc8	matrix/LikeWithAnEscapedWildcard-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|LikeWithAnEscapedWildcard
+cfc46626a01	matrix/LikeWithAnEscapedWildcard-MyBatis	EclipseLink	schema	matrix	query category|java>java|LikeWithAnEscapedWildcard
+cafbc8675fb	matrix/LikeWithAnEscapedWildcard-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|LikeWithAnEscapedWildcard
+c0ee2f4075e	matrix/ListAggregation-Dapper	MyBatis	schema	matrix	query category|dotnet>java|ListAggregation
+c4864defbbf	matrix/ListAggregation-Dapper	MyBatis	no-schema	matrix	query category|dotnet>java|ListAggregation
+c3553b6aaca	matrix/ListAggregation-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|ListAggregation
+c7ec5c06fd7	matrix/ListAggregation-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|ListAggregation
+c2f40d1d739	matrix/ListAggregation-Hibernate	EFCore	schema	matrix	query category|java>dotnet|ListAggregation
+c64ffbbeb53	matrix/ListAggregation-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|ListAggregation
+c54fde6987a	matrix/ListAggregation-MyBatis	Hibernate	schema	matrix	query category|java>java|ListAggregation
+c443a99dda2	matrix/ListAggregation-MyBatis	Hibernate	no-schema	matrix	query category|java>java|ListAggregation
+c6dd0816b13	matrix/ListAggregationOverACorrelatedSubquery-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|ListAggregationOverACorrelatedSubquery
+c9d551df042	matrix/ListAggregationOverACorrelatedSubquery-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|ListAggregationOverACorrelatedSubquery
+c0157d8199e	matrix/ListAggregationOverACorrelatedSubquery-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|ListAggregationOverACorrelatedSubquery
+c9fed1baf8a	matrix/ListAggregationOverACorrelatedSubquery-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|ListAggregationOverACorrelatedSubquery
+ca67d7ffaa3	matrix/ListAggregationOverACorrelatedSubquery-MyBatis	Dapper	schema	matrix	query category|java>dotnet|ListAggregationOverACorrelatedSubquery
+c16af6bc1e8	matrix/ListAggregationOverACorrelatedSubquery-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|ListAggregationOverACorrelatedSubquery
+c801951fd22	matrix/ListAggregationOverACorrelatedSubquery-MyBatis	EclipseLink	schema	matrix	query category|java>java|ListAggregationOverACorrelatedSubquery
+c4e9a69a35a	matrix/ListAggregationOverACorrelatedSubquery-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|ListAggregationOverACorrelatedSubquery
+c4c3416a04a	matrix/NativeSqlInCode-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|NativeSqlInCode
+c94bac7fb93	matrix/NativeSqlInCode-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|NativeSqlInCode
+c782cdf8882	matrix/NativeSqlInCode-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|NativeSqlInCode
+c6588f09817	matrix/NativeSqlInCode-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|NativeSqlInCode
+c56a95dd965	matrix/NativeSqlInCode-Hibernate	EclipseLink	schema	matrix	query category|java>java|NativeSqlInCode
+c8024bfb98e	matrix/NativeSqlInCode-Hibernate	EclipseLink	no-schema	matrix	query category|java>java|NativeSqlInCode
+ca311dde683	matrix/NativeSqlInCode-NHibernate	Hibernate	schema	matrix	query category|dotnet>java|NativeSqlInCode
+cd91d62cd2d	matrix/NativeSqlInCode-NHibernate	Hibernate	no-schema	matrix	query category|dotnet>java|NativeSqlInCode
+cb971bb3f17	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Dapper	Hibernate	schema	matrix	query category|dotnet>java|NestedInUnderADisjunctionAsTheRightSideOfIn
+ca0d311fc7b	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Dapper	Hibernate	no-schema	matrix	query category|dotnet>java|NestedInUnderADisjunctionAsTheRightSideOfIn
+c4051de3774	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Hibernate	Dapper	schema	matrix	query category|java>dotnet|NestedInUnderADisjunctionAsTheRightSideOfIn
+cd8a76f2dcb	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|NestedInUnderADisjunctionAsTheRightSideOfIn
+c5a7ccbbe99	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-MyBatis	Hibernate	schema	matrix	query category|java>java|NestedInUnderADisjunctionAsTheRightSideOfIn
+c602f747c1e	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-MyBatis	Hibernate	no-schema	matrix	query category|java>java|NestedInUnderADisjunctionAsTheRightSideOfIn
+cd3a09ca7bf	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|NestedInUnderADisjunctionAsTheRightSideOfIn
+ca2c795301b	matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|NestedInUnderADisjunctionAsTheRightSideOfIn
+c0624f5149d	matrix/Ordering-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|Ordering
+c183fa2a0b6	matrix/Ordering-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|Ordering
+c6fcaa76637	matrix/Ordering-EclipseLink	MyBatis	schema	matrix	query category|java>java|Ordering
+c2b53f052d6	matrix/Ordering-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|Ordering
+c13dee7cfab	matrix/Ordering-Hibernate	NHibernate	schema	matrix	query category|java>dotnet|Ordering
+c1fd290b15f	matrix/Ordering-Hibernate	NHibernate	no-schema	matrix	query category|java>dotnet|Ordering
+cd9b86ff594	matrix/Ordering-NHibernate	EclipseLink	schema	matrix	query category|dotnet>java|Ordering
+c0458b2d663	matrix/Ordering-NHibernate	EclipseLink	no-schema	matrix	query category|dotnet>java|Ordering
+c286aa2fb1e	matrix/OrderingByAnAggregate-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|OrderingByAnAggregate
+cf9edf77d1d	matrix/OrderingByAnAggregate-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|OrderingByAnAggregate
+cc7393bd22a	matrix/OrderingByAnAggregate-EclipseLink	MyBatis	schema	matrix	query category|java>java|OrderingByAnAggregate
+c5853f72c8e	matrix/OrderingByAnAggregate-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|OrderingByAnAggregate
+c3f4397f500	matrix/OrderingByAnAggregate-Hibernate	Dapper	schema	matrix	query category|java>dotnet|OrderingByAnAggregate
+c1fbbd58a1f	matrix/OrderingByAnAggregate-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|OrderingByAnAggregate
+c7a50afd54a	matrix/OrderingByAnAggregate-NHibernate	EFCore	schema	matrix	query category|dotnet>dotnet|OrderingByAnAggregate
+c080cda50e4	matrix/OrderingByAnAggregate-NHibernate	EFCore	no-schema	matrix	query category|dotnet>dotnet|OrderingByAnAggregate
+c1e74e064ac	matrix/OrderingByAnUnprojectedKeyUnderASlice-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|OrderingByAnUnprojectedKeyUnderASlice
+c665fcd28fa	matrix/OrderingByAnUnprojectedKeyUnderASlice-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|OrderingByAnUnprojectedKeyUnderASlice
+c6f5bd5ca60	matrix/OrderingByAnUnprojectedKeyUnderASlice-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|OrderingByAnUnprojectedKeyUnderASlice
+c42890beecd	matrix/OrderingByAnUnprojectedKeyUnderASlice-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|OrderingByAnUnprojectedKeyUnderASlice
+cdf9b01fa0c	matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis	EclipseLink	schema	matrix	query category|java>java|OrderingByAnUnprojectedKeyUnderASlice
+c995aedbad9	matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|OrderingByAnUnprojectedKeyUnderASlice
+c635d13cfa1	matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis	NHibernate	schema	matrix	query category|java>dotnet|OrderingByAnUnprojectedKeyUnderASlice
+ca625d9b138	matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis	NHibernate	no-schema	matrix	query category|java>dotnet|OrderingByAnUnprojectedKeyUnderASlice
+c666cfe33cf	matrix/OuterJoinWithAFilterInOn-Dapper	Hibernate	schema	matrix	query category|dotnet>java|OuterJoinWithAFilterInOn
+cf68b92f1ca	matrix/OuterJoinWithAFilterInOn-Dapper	Hibernate	no-schema	matrix	query category|dotnet>java|OuterJoinWithAFilterInOn
+c96b1d3c298	matrix/OuterJoinWithAFilterInOn-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|OuterJoinWithAFilterInOn
+ce1a0b41d0c	matrix/OuterJoinWithAFilterInOn-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|OuterJoinWithAFilterInOn
+cad079a533b	matrix/OuterJoinWithAFilterInOn-EclipseLink	Hibernate	schema	matrix	query category|java>java|OuterJoinWithAFilterInOn
+ce89dd3e87f	matrix/OuterJoinWithAFilterInOn-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|OuterJoinWithAFilterInOn
+c479b62a617	matrix/OuterJoinWithAFilterInOn-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|OuterJoinWithAFilterInOn
+c2d7c137f08	matrix/OuterJoinWithAFilterInOn-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|OuterJoinWithAFilterInOn
+cf038b6fd9a	matrix/PaginationWithBoundCounts-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|PaginationWithBoundCounts
+cc62746cbea	matrix/PaginationWithBoundCounts-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|PaginationWithBoundCounts
+c2e5850d0bc	matrix/PaginationWithBoundCounts-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|PaginationWithBoundCounts
+ceda5c669da	matrix/PaginationWithBoundCounts-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|PaginationWithBoundCounts
+ceb26cad2c1	matrix/PaginationWithBoundCounts-Hibernate	Dapper	schema	matrix	query category|java>dotnet|PaginationWithBoundCounts
+ced7c203fad	matrix/PaginationWithBoundCounts-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|PaginationWithBoundCounts
+c295034cfe8	matrix/PaginationWithBoundCounts-MyBatis	Hibernate	schema	matrix	query category|java>java|PaginationWithBoundCounts
+c0b4546722c	matrix/PaginationWithBoundCounts-MyBatis	Hibernate	no-schema	matrix	query category|java>java|PaginationWithBoundCounts
+c7bb36442aa	matrix/Projection-Dapper	MyBatis	schema	matrix	query category|dotnet>java|Projection
+ca57271b5a5	matrix/Projection-Dapper	MyBatis	no-schema	matrix	query category|dotnet>java|Projection
+c72f5174033	matrix/Projection-EFCore	Dapper	schema	matrix	query category|dotnet>dotnet|Projection
+caed5fbd09b	matrix/Projection-EFCore	Dapper	no-schema	matrix	query category|dotnet>dotnet|Projection
+c83043e7532	matrix/Projection-Hibernate	NHibernate	schema	matrix	query category|java>dotnet|Projection
+cbe2980c6ea	matrix/Projection-Hibernate	NHibernate	no-schema	matrix	query category|java>dotnet|Projection
+c2fb97535a6	matrix/Projection-MyBatis	EclipseLink	schema	matrix	query category|java>java|Projection
+c4d281e3127	matrix/Projection-MyBatis	EclipseLink	no-schema	matrix	query category|java>java|Projection
+ce251029caf	matrix/QuantifiedComparisonOverAll-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|QuantifiedComparisonOverAll
+c6a0ad82021	matrix/QuantifiedComparisonOverAll-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|QuantifiedComparisonOverAll
+cf9a12e003f	matrix/QuantifiedComparisonOverAll-EclipseLink	Dapper	schema	matrix	query category|java>dotnet|QuantifiedComparisonOverAll
+c440c0313fe	matrix/QuantifiedComparisonOverAll-EclipseLink	Dapper	no-schema	matrix	query category|java>dotnet|QuantifiedComparisonOverAll
+c1a47b52c95	matrix/QuantifiedComparisonOverAll-Hibernate	MyBatis	schema	matrix	query category|java>java|QuantifiedComparisonOverAll
+cba7739db1f	matrix/QuantifiedComparisonOverAll-Hibernate	MyBatis	no-schema	matrix	query category|java>java|QuantifiedComparisonOverAll
+c35905d10cb	matrix/QuantifiedComparisonOverAll-NHibernate	EFCore	schema	matrix	query category|dotnet>dotnet|QuantifiedComparisonOverAll
+cc404991124	matrix/QuantifiedComparisonOverAll-NHibernate	EFCore	no-schema	matrix	query category|dotnet>dotnet|QuantifiedComparisonOverAll
+c02d48b695b	matrix/QuantifiedComparisonOverAny-EclipseLink	MyBatis	schema	matrix	query category|java>java|QuantifiedComparisonOverAny
+cd345098417	matrix/QuantifiedComparisonOverAny-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|QuantifiedComparisonOverAny
+c89d055bbbb	matrix/QuantifiedComparisonOverAny-MyBatis	EFCore	schema	matrix	query category|java>dotnet|QuantifiedComparisonOverAny
+cba98dd2841	matrix/QuantifiedComparisonOverAny-MyBatis	EFCore	no-schema	matrix	query category|java>dotnet|QuantifiedComparisonOverAny
+c4048888420	matrix/QuantifiedComparisonOverAny-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|QuantifiedComparisonOverAny
+ccd482668b5	matrix/QuantifiedComparisonOverAny-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|QuantifiedComparisonOverAny
+ce569aec9ee	matrix/QuantifiedComparisonOverAny-NHibernate	Hibernate	schema	matrix	query category|dotnet>java|QuantifiedComparisonOverAny
+c0fc47fc75d	matrix/QuantifiedComparisonOverAny-NHibernate	Hibernate	no-schema	matrix	query category|dotnet>java|QuantifiedComparisonOverAny
+c96095fadc3	matrix/RecursiveDescentOfAHierarchy-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|RecursiveDescentOfAHierarchy
+cece24687c6	matrix/RecursiveDescentOfAHierarchy-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|RecursiveDescentOfAHierarchy
+c0f48725758	matrix/RecursiveDescentOfAHierarchy-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|RecursiveDescentOfAHierarchy
+c035388da75	matrix/RecursiveDescentOfAHierarchy-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|RecursiveDescentOfAHierarchy
+c1554471e67	matrix/RecursiveDescentOfAHierarchy-MyBatis	Dapper	schema	matrix	query category|java>dotnet|RecursiveDescentOfAHierarchy
+c9889d5869f	matrix/RecursiveDescentOfAHierarchy-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|RecursiveDescentOfAHierarchy
+ce33737dffd	matrix/RecursiveDescentOfAHierarchy-MyBatis	Hibernate	schema	matrix	query category|java>java|RecursiveDescentOfAHierarchy
+c4aef78fab2	matrix/RecursiveDescentOfAHierarchy-MyBatis	Hibernate	no-schema	matrix	query category|java>java|RecursiveDescentOfAHierarchy
+c897ebcf7d3	matrix/RecursiveWalkOfACyclicGraph-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|RecursiveWalkOfACyclicGraph
+cf4b9687f1c	matrix/RecursiveWalkOfACyclicGraph-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|RecursiveWalkOfACyclicGraph
+c9fb2336679	matrix/RecursiveWalkOfACyclicGraph-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|RecursiveWalkOfACyclicGraph
+ccc766862ae	matrix/RecursiveWalkOfACyclicGraph-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|RecursiveWalkOfACyclicGraph
+cb791b1aaea	matrix/RecursiveWalkOfACyclicGraph-Hibernate	EFCore	schema	matrix	query category|java>dotnet|RecursiveWalkOfACyclicGraph
+cb2bb7c8890	matrix/RecursiveWalkOfACyclicGraph-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|RecursiveWalkOfACyclicGraph
+cd666c4b5c3	matrix/RecursiveWalkOfACyclicGraph-Hibernate	MyBatis	schema	matrix	query category|java>java|RecursiveWalkOfACyclicGraph
+c79f3a367df	matrix/RecursiveWalkOfACyclicGraph-Hibernate	MyBatis	no-schema	matrix	query category|java>java|RecursiveWalkOfACyclicGraph
+cb5ad561dea	matrix/RoundingAndSquareRoot-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|RoundingAndSquareRoot
+cffb7ef250e	matrix/RoundingAndSquareRoot-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|RoundingAndSquareRoot
+cae1e38acb9	matrix/RoundingAndSquareRoot-EclipseLink	Dapper	schema	matrix	query category|java>dotnet|RoundingAndSquareRoot
+c0ae06cdeb2	matrix/RoundingAndSquareRoot-EclipseLink	Dapper	no-schema	matrix	query category|java>dotnet|RoundingAndSquareRoot
+ced94332b9f	matrix/RoundingAndSquareRoot-Hibernate	MyBatis	schema	matrix	query category|java>java|RoundingAndSquareRoot
+c2acd18b778	matrix/RoundingAndSquareRoot-Hibernate	MyBatis	no-schema	matrix	query category|java>java|RoundingAndSquareRoot
+c402a015646	matrix/RoundingAndSquareRoot-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|RoundingAndSquareRoot
+c971115204b	matrix/RoundingAndSquareRoot-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|RoundingAndSquareRoot
+c9c4f083f8f	matrix/ScalarParameter-EFCore	MyBatis	schema	matrix	query category|dotnet>java|ScalarParameter
+ca974efc6de	matrix/ScalarParameter-EFCore	MyBatis	no-schema	matrix	query category|dotnet>java|ScalarParameter
+c269779b5e3	matrix/ScalarParameter-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|ScalarParameter
+c40f2ea8c78	matrix/ScalarParameter-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|ScalarParameter
+c0aeb1ae778	matrix/ScalarParameter-Hibernate	EFCore	schema	matrix	query category|java>dotnet|ScalarParameter
+c111d4202f5	matrix/ScalarParameter-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|ScalarParameter
+cb141f01454	matrix/ScalarParameter-Hibernate	MyBatis	schema	matrix	query category|java>java|ScalarParameter
+ccb09e94aab	matrix/ScalarParameter-Hibernate	MyBatis	no-schema	matrix	query category|java>java|ScalarParameter
+c510686badb	matrix/ScalarSubquery-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|ScalarSubquery
+c6c1612bf5e	matrix/ScalarSubquery-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|ScalarSubquery
+cd624b32e6f	matrix/ScalarSubquery-EFCore	Hibernate	schema	matrix	query category|dotnet>java|ScalarSubquery
+cc12aac09f7	matrix/ScalarSubquery-EFCore	Hibernate	no-schema	matrix	query category|dotnet>java|ScalarSubquery
+c0642733c66	matrix/ScalarSubquery-EclipseLink	MyBatis	schema	matrix	query category|java>java|ScalarSubquery
+c62252cd90f	matrix/ScalarSubquery-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|ScalarSubquery
+c849b768e9c	matrix/ScalarSubquery-MyBatis	Dapper	schema	matrix	query category|java>dotnet|ScalarSubquery
+c77ae33d4e6	matrix/ScalarSubquery-MyBatis	Dapper	no-schema	matrix	query category|java>dotnet|ScalarSubquery
+c5e89a133d8	matrix/ScalarSubqueryAgainstABoundValue-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|ScalarSubqueryAgainstABoundValue
+cb62a5bcc52	matrix/ScalarSubqueryAgainstABoundValue-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|ScalarSubqueryAgainstABoundValue
+c022289f3b8	matrix/ScalarSubqueryAgainstABoundValue-EFCore	Hibernate	schema	matrix	query category|dotnet>java|ScalarSubqueryAgainstABoundValue
+c4714a198a8	matrix/ScalarSubqueryAgainstABoundValue-EFCore	Hibernate	no-schema	matrix	query category|dotnet>java|ScalarSubqueryAgainstABoundValue
+c3a733a87c7	matrix/ScalarSubqueryAgainstABoundValue-Hibernate	EFCore	schema	matrix	query category|java>dotnet|ScalarSubqueryAgainstABoundValue
+c9a05265daa	matrix/ScalarSubqueryAgainstABoundValue-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|ScalarSubqueryAgainstABoundValue
+c7db1cf11aa	matrix/ScalarSubqueryAgainstABoundValue-Hibernate	MyBatis	schema	matrix	query category|java>java|ScalarSubqueryAgainstABoundValue
+c78d1eddef8	matrix/ScalarSubqueryAgainstABoundValue-Hibernate	MyBatis	no-schema	matrix	query category|java>java|ScalarSubqueryAgainstABoundValue
+c750d7218d4	matrix/SetOperation-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|SetOperation
+c5c5cb7f50e	matrix/SetOperation-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|SetOperation
+c81dde33149	matrix/SetOperation-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|SetOperation
+c92d213ea10	matrix/SetOperation-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|SetOperation
+cdac746b87c	matrix/SetOperation-EclipseLink	Hibernate	schema	matrix	query category|java>java|SetOperation
+c0e884d4e4a	matrix/SetOperation-EclipseLink	Hibernate	no-schema	matrix	query category|java>java|SetOperation
+ce37ef2a803	matrix/SetOperation-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|SetOperation
+c12874bdd46	matrix/SetOperation-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|SetOperation
+c1c0c607f15	matrix/SetOperationChain-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|SetOperationChain
+c1ac380db1c	matrix/SetOperationChain-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|SetOperationChain
+cf09f264e41	matrix/SetOperationChain-EFCore	NHibernate	schema	matrix	query category|dotnet>dotnet|SetOperationChain
+c90220d89fe	matrix/SetOperationChain-EFCore	NHibernate	no-schema	matrix	query category|dotnet>dotnet|SetOperationChain
+cbe78a4b154	matrix/SetOperationChain-EclipseLink	MyBatis	schema	matrix	query category|java>java|SetOperationChain
+c1385f50068	matrix/SetOperationChain-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|SetOperationChain
+c5724f4af5d	matrix/SetOperationChain-EclipseLink	NHibernate	schema	matrix	query category|java>dotnet|SetOperationChain
+cae61656d30	matrix/SetOperationChain-EclipseLink	NHibernate	no-schema	matrix	query category|java>dotnet|SetOperationChain
+c9617ba204a	matrix/SubqueryAsTheRightSideOfIn-EclipseLink	Dapper	schema	matrix	query category|java>dotnet|SubqueryAsTheRightSideOfIn
+cae62578a3d	matrix/SubqueryAsTheRightSideOfIn-EclipseLink	Dapper	no-schema	matrix	query category|java>dotnet|SubqueryAsTheRightSideOfIn
+c39f23beb83	matrix/SubqueryAsTheRightSideOfIn-Hibernate	EclipseLink	schema	matrix	query category|java>java|SubqueryAsTheRightSideOfIn
+c8cc7ba5eab	matrix/SubqueryAsTheRightSideOfIn-Hibernate	EclipseLink	no-schema	matrix	query category|java>java|SubqueryAsTheRightSideOfIn
+c910ac42252	matrix/SubqueryAsTheRightSideOfIn-NHibernate	EFCore	schema	matrix	query category|dotnet>dotnet|SubqueryAsTheRightSideOfIn
+c43ec5f5a20	matrix/SubqueryAsTheRightSideOfIn-NHibernate	EFCore	no-schema	matrix	query category|dotnet>dotnet|SubqueryAsTheRightSideOfIn
+c3c0616aef2	matrix/SubqueryAsTheRightSideOfIn-NHibernate	MyBatis	schema	matrix	query category|dotnet>java|SubqueryAsTheRightSideOfIn
+cc3b8f0ca10	matrix/SubqueryAsTheRightSideOfIn-NHibernate	MyBatis	no-schema	matrix	query category|dotnet>java|SubqueryAsTheRightSideOfIn
+cb4c67d7102	matrix/SubqueryInAJoinCondition-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|SubqueryInAJoinCondition
+c2b57ee30cc	matrix/SubqueryInAJoinCondition-Dapper	EclipseLink	no-schema	matrix	query category|dotnet>java|SubqueryInAJoinCondition
+c85eb269e4f	matrix/SubqueryInAJoinCondition-EclipseLink	Dapper	schema	matrix	query category|java>dotnet|SubqueryInAJoinCondition
+cbdc5e96104	matrix/SubqueryInAJoinCondition-EclipseLink	Dapper	no-schema	matrix	query category|java>dotnet|SubqueryInAJoinCondition
+c36650e8d3c	matrix/SubqueryInAJoinCondition-Hibernate	EclipseLink	schema	matrix	query category|java>java|SubqueryInAJoinCondition
+cd92d1c36be	matrix/SubqueryInAJoinCondition-Hibernate	EclipseLink	no-schema	matrix	query category|java>java|SubqueryInAJoinCondition
+ca89add88c9	matrix/SubqueryInAJoinCondition-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|SubqueryInAJoinCondition
+c066ac7faba	matrix/SubqueryInAJoinCondition-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|SubqueryInAJoinCondition
+c5e6a3542ac	matrix/SubqueryWithAJoinAsTheRightSideOfIn-EFCore	EclipseLink	schema	matrix	query category|dotnet>java|SubqueryWithAJoinAsTheRightSideOfIn
+cd15ce9f4f4	matrix/SubqueryWithAJoinAsTheRightSideOfIn-EFCore	EclipseLink	no-schema	matrix	query category|dotnet>java|SubqueryWithAJoinAsTheRightSideOfIn
+c95719027e1	matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink	Dapper	schema	matrix	query category|java>dotnet|SubqueryWithAJoinAsTheRightSideOfIn
+c05067a79e6	matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink	Dapper	no-schema	matrix	query category|java>dotnet|SubqueryWithAJoinAsTheRightSideOfIn
+cc2891b66d0	matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink	MyBatis	schema	matrix	query category|java>java|SubqueryWithAJoinAsTheRightSideOfIn
+ceaf1a4d010	matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink	MyBatis	no-schema	matrix	query category|java>java|SubqueryWithAJoinAsTheRightSideOfIn
+cd910014f98	matrix/SubqueryWithAJoinAsTheRightSideOfIn-NHibernate	Dapper	schema	matrix	query category|dotnet>dotnet|SubqueryWithAJoinAsTheRightSideOfIn
+c8abf103616	matrix/SubqueryWithAJoinAsTheRightSideOfIn-NHibernate	Dapper	no-schema	matrix	query category|dotnet>dotnet|SubqueryWithAJoinAsTheRightSideOfIn
+c2c3e252a32	matrix/WindowAggregate-Dapper	Hibernate	schema	matrix	query category|dotnet>java|WindowAggregate
+c137b164446	matrix/WindowAggregate-Dapper	Hibernate	no-schema	matrix	query category|dotnet>java|WindowAggregate
+c502edef41a	matrix/WindowAggregate-Dapper	NHibernate	schema	matrix	query category|dotnet>dotnet|WindowAggregate
+cd66d871579	matrix/WindowAggregate-Dapper	NHibernate	no-schema	matrix	query category|dotnet>dotnet|WindowAggregate
+c4e93c4551d	matrix/WindowAggregate-Hibernate	EFCore	schema	matrix	query category|java>dotnet|WindowAggregate
+c11b7f16b52	matrix/WindowAggregate-Hibernate	EFCore	no-schema	matrix	query category|java>dotnet|WindowAggregate
+c6161d41036	matrix/WindowAggregate-Hibernate	EclipseLink	schema	matrix	query category|java>java|WindowAggregate
+c706af3d0d1	matrix/WindowAggregate-Hibernate	EclipseLink	no-schema	matrix	query category|java>java|WindowAggregate
+c5cc315e687	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+c206094816b	untranslatable/EFCore-Dapper-U1	Dapper	no-schema	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+ce102934ced	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+c04a7532392	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+c281b5da252	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+c4a7e151055	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+cbd709a0ed1	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input
+cb5b271a69e	untranslatable/NHibernate-Dapper-U2	Dapper	no-schema	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input

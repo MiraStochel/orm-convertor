@@ -1,0 +1,64 @@
+{
+  "attempt": "cfe7b308f59-claude-haiku-5-5-api-3",
+  "cell": "cfe7b308f59",
+  "input": "matrix/AverageInFloatingPoint-Hibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInFloatingPoint",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId,\n               AVG(CAST(ol.Quantity AS FLOAT)) AS AverageQuantity\n        FROM x_cfe7b308f59_claude_haiku_5_5_api_3.ShopOrderLines AS ol\n        GROUP BY ol.ProductId",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

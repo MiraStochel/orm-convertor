@@ -1,0 +1,60 @@
+{
+  "attempt": "ccd482668b5-claude-haiku-5-5-api-2",
+  "cell": "ccd482668b5",
+  "input": "matrix/QuantifiedComparisonOverAny-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAny.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAny",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId, d.ParentDepartmentId, d.Name\nFROM x_ccd482668b5_claude_haiku_5_5_api_2_n.ShopDepartments d\nWHERE d.ParentDepartmentId < ANY (SELECT c.DepartmentId FROM x_ccd482668b5_claude_haiku_5_5_api_2_n.ShopDepartments c WHERE c.ParentDepartmentId = d.DepartmentId)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "attempt": "cb791b1aaea-orm-convertor-2-5-0-tool-1",
+  "cell": "cb791b1aaea",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method Query is wrapped in the public static class QueryQuery of the namespace Shop; the type it declares beside it stays as written, after the class.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Walk AS (\r\n    SELECT l.ToProductId AS ProductId, ',1,' + CAST(l.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\r\n    FROM x_cb791b1aaea_orm_convertor_2_5_0_tool_1_n.ShopProductLinks AS l\r\n    WHERE l.FromProductId = 1\r\n\r\n    UNION ALL\r\n\r\n    SELECT n.ToProductId AS ProductId, w.Path + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\r\n    FROM Walk AS w\r\n    INNER JOIN x_cb791b1aaea_orm_convertor_2_5_0_tool_1_n.ShopProductLinks n ON n.FromProductId = w.ProductId\r\n    WHERE NOT (w.Path LIKE '%,' + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',%')\r\n)\r\nSELECT DISTINCT w.ProductId AS ProductId\r\nFROM Walk AS w\r\nOPTION (MAXRECURSION 10)\r\n",
+      "seconds": 0.01,
+      "notes": ["the method is QueryQuery.Query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "attempt": "c745bec1e5f-claude-haiku-5-5-api-1",
+  "cell": "c745bec1e5f",
+  "input": "adversarial-model/Dapper-EclipseLink-M1",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCarrier.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductsWithCheapLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithCheapLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindPremiumOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPremiumOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineVolumes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineVolumes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCarriers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCarriers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindTopOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTopOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineAllocations.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineAllocations.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 6 classes: ShopCarrier, ShopCustomer, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "status": "differs",
+      "expected": 4,
+      "actual": 3,
+      "missingRows": [
+        [4, 2]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductId, COUNT(t1.CompanyId) FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t0, x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId HAVING (MIN(t0.UnitPrice) < ?)\n\tbind => [100]",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindProductsWithCheapLines"]
+    },
+    {
+      "name": "findPremiumOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [2, 1, 2]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.CompanyId, t0.OrderId, COUNT(t0.CompanyId) FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t0, x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.CompanyId, t0.OrderId HAVING (MIN(t0.UnitPrice) >= ?)\n\tbind => [100]",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindPremiumOrders"]
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, "Widget"],
+        [4, "Anvil"],
+        [6, "Zither"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductId, t0.ProductName FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t0, x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId, t0.ProductName HAVING (COUNT(DISTINCT(t0.UnitPrice)) > ?)\n\tbind => [1]",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindProductsWithVaryingPrices"]
+    },
+    {
+      "name": "findLineVolumes",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
+      "seconds": 0,
+      "notes": ["the method is spelled FindLineVolumes"]
+    },
+    {
+      "name": "findCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId,\n       CASE WHEN c.Notes IS NULL THEN c.Name\n            ELSE c.Name + ' (' + CASE WHEN LEN(c.Notes) > 10 THEN 'see notes' ELSE c.Notes END + ')'\n       END AS Label\nFROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopCustomers AS c",
+      "seconds": 0,
+      "notes": ["the method is spelled FindCustomerLabels"]
+    },
+    {
+      "name": "findCarriers",
+      "status": "differs",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [
+        [1, "DHL  ", "DHL Express"],
+        [2, "UPS  ", "United Parcel Service"],
+        [3, "POST ", "Czech Post"]
+      ],
+      "extraRows": [
+        [1, "DHL", "DHL Express"],
+        [2, "UPS", "United Parcel Service"],
+        [3, "POST", "Czech Post"]
+      ],
+      "error": null,
+      "sql": "SELECT CarrierId, Code, Name FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopCarriers",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindCarriers"]
+    },
+    {
+      "name": "findCustomerLines",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: An exception occurred while creating a query in EntityManager: \nException Description: Syntax error parsing [SELECT c.Name, ol.Description\nFROM ShopOrder o\nJOIN ShopOrderLine ol ON ol.CompanyId = o.CompanyId AND ol.OrderId = o.OrderId\nJOIN ShopCustomer c ON c.CustomerId = o.CustomerId\nWHERE ol.Quantity > 8\n]. \n[103, 176] The right expression is not a valid expression. (SELECT c.Name, ol.Description FROM ShopOrder o JOIN ShopOrderLine ol ON ol.CompanyId = o.CompanyId AND  [ ol.CompanyId = o.CompanyId AND ol.OrderId = o.OrderId JOIN ShopCustomer c ON c.CustomerId = o.CustomerId ] ... ---> JPQLException: Exception Description: Syntax error parsing [SELECT c.Name, ol.Description\nFROM ShopOrder o\nJOIN ShopOrderLine ol ON ol.CompanyId = o.CompanyId AND ol.OrderId = o.OrderId\nJOIN ShopCustomer c ON c.CustomerId = o.CustomerId\nWHERE ol.Quantity > 8\n]. \n[103, 176] The right expression is not a valid expression. (SELECT c.Name, ol.Description FROM ShopOrder o JOIN ShopOrderLine ol ON ol.CompanyId = o.CompanyId AND  [ ol.CompanyId = o.CompanyId AND ol.OrderId = o.OrderId JOIN ShopCustomer c ON c.CustomerId = o.CustomerId ] ...",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindCustomerLines"]
+    },
+    {
+      "name": "findTopOrders",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, SUM((Quantity * UnitPrice)) FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines GROUP BY CompanyId, OrderId ORDER BY SUM((Quantity * UnitPrice)) DESC",
+      "seconds": 0,
+      "notes": ["the method is spelled FindTopOrders"]
+    },
+    {
+      "name": "findLineAllocations",
+      "status": "failed",
+      "expected": 11,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: The multi-part identifier \"t1.IsDiscontinued\" could not be bound.\nError Code: 4104\nCall: SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t0 LEFT OUTER JOIN x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\n\tbind => [false]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t0 LEFT OUTER JOIN x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: The multi-part identifier \"t1.IsDiscontinued\" could not be bound.\nError Code: 4104\nCall: SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t0 LEFT OUTER JOIN x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\n\tbind => [false]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t0 LEFT OUTER JOIN x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\") ---> SQLServerException: The multi-part identifier \"t1.IsDiscontinued\" could not be bound.",
+      "sql": "SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines t0 LEFT OUTER JOIN x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\n\tbind => [false]",
+      "seconds": 0,
+      "notes": ["the method is spelled FindLineAllocations"]
+    }
+  ]
+}

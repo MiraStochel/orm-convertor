@@ -1,0 +1,27 @@
+{
+  "attempt": "cbb70d6955f-orm-convertor-2-5-0-tool-1",
+  "cell": "cbb70d6955f",
+  "input": "matrix/FunctionInAFilter-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindFunctionInAFilter",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "ccb09e94aab-claude-haiku-5-5-api-2",
+  "cell": "ccb09e94aab",
+  "input": "matrix/ScalarParameter-Hibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindScalarParameter.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindScalarParameter.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarParameter",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\n        FROM x_ccb09e94aab_claude_haiku_5_5_api_2.ShopOrderLines ol\n        WHERE ol.Quantity >= ?",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

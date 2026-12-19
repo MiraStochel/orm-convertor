@@ -1,0 +1,44 @@
+{
+  "attempt": "c9458086f2d-claude-haiku-5-5-api-1",
+  "cell": "c9458086f2d",
+  "input": "matrix/IntermediateResultReadTwice-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindIntermediateResultReadTwice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindIntermediateResultReadTwice.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH LineCount AS (\r\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\r\n    FROM x_c9458086f2d_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol\r\n    GROUP BY ol.CompanyId, ol.OrderId)\r\nSELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\r\nFROM x_c9458086f2d_claude_haiku_5_5_api_1_n.ShopOrders AS o\r\nJOIN LineCount AS lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId\r\nWHERE lc.Lines >= (SELECT MAX(m.Lines) FROM LineCount AS m)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

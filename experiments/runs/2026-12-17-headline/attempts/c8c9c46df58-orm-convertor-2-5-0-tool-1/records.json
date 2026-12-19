@@ -1,0 +1,122 @@
+[
+  {
+    "kind": 4,
+    "framework": 50,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopCustomer",
+    "property": "Name",
+    "category": 5,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No length was stated and the literal type that carries the unicode facet needs one, so the artifact writes 255, the length Jakarta Persistence gives @Column when nobody states it (decision 080)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopCustomer",
+    "property": "Notes",
+    "category": 5,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No length was stated and the literal type that carries the unicode facet needs one, so the artifact writes 255, the length Jakarta Persistence gives @Column when nobody states it (decision 080)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source recorded no key class, so the key class of the composite key is named 'ShopOrderId' by convention (decision 077)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source recorded no key class, so the key class of the composite key is named 'ShopOrderLineId' by convention (decision 077)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrderLine",
+    "property": "Description",
+    "category": 5,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No length was stated and the literal type that carries the unicode facet needs one, so the artifact writes 255, the length Jakarta Persistence gives @Column when nobody states it (decision 080)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrderLineAllocation",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The source recorded no key class, so the key class of the composite key is named 'ShopOrderLineAllocationId' by convention (decision 077)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopOrderLineAllocation",
+    "property": "Notes",
+    "category": 5,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No length was stated and the literal type that carries the unicode facet needs one, so the artifact writes 255, the length Jakarta Persistence gives @Column when nobody states it (decision 080)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopProduct",
+    "property": "ProductName",
+    "category": 5,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No length was stated and the literal type that carries the unicode facet needs one, so the artifact writes 255, the length Jakarta Persistence gives @Column when nobody states it (decision 080)."
+  },
+  {
+    "kind": 3,
+    "framework": 50,
+    "artifact": 60,
+    "entity": "ShopDepartment",
+    "property": "Name",
+    "category": 5,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No length was stated and the literal type that carries the unicode facet needs one, so the artifact writes 255, the length Jakarta Persistence gives @Column when nobody states it (decision 080)."
+  }
+]

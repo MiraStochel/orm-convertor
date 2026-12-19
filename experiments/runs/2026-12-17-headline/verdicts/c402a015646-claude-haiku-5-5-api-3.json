@@ -1,0 +1,36 @@
+{
+  "attempt": "c402a015646-claude-haiku-5-5-api-3",
+  "cell": "c402a015646",
+  "input": "matrix/RoundingAndSquareRoot-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindRoundingAndSquareRoot.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindRoundingAndSquareRoot",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductId] AS [ProductId],\n       ROUND(p.[UnitPrice], 0) AS [RoundedPrice],\n       SQRT(p.[UnitPrice]) AS [PriceRoot]\nFROM [x_c402a015646_claude_haiku_5_5_api_3].[ShopProducts] AS p\nWHERE ROUND(p.[UnitPrice], 0) > 50\n",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

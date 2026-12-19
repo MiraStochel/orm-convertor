@@ -1,0 +1,367 @@
+{
+  "protocol": "1",
+  "created": "2026-12-17",
+  "commit": "dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+  "treeClean": true,
+  "templates": {
+    "schema": "schema-1"
+  },
+  "attemptsPerCell": 3,
+  "attemptsOf": {
+    "orm-convertor-2-5-0-tool": 1
+  },
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "seed": 20261218,
+  "sampling": {
+    "draw": "per stratum: pairs sorted ordinally, Fisher-Yates with SplitMix64 seeded by the SHA-256 of `<seed>|<population>|<stratum>`, the first `quota` pairs",
+    "strata": [
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|decimal arithmetic in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|the table name of a context's set",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|entity names shadowed by attributes in HQL joins",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|aggregates and concatenation over NULL and over nothing",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|HQL whose rows EclipseLink returns otherwise",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|LINQ shapes the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|a whole row per group and code before the query",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|a formula and a filtered collection",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|dynamic statements over a list test and a bound value",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|chinook",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|cofoundry",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|chinook",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|cofoundry",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|ambari",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|jpetstore",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|keycloak",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|ambari",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|jpetstore",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|keycloak",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      }
+    ]
+  },
+  "producers": [
+    "orm-convertor-2-5-0-tool",
+    "claude-sonnet-5-5-api"
+  ],
+  "assistance": [
+    "The tool, the judges and the drivers of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2026-12-17",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power",
+      "tool": {
+        "producer": "orm-convertor-2-5-0-tool",
+        "version": "2.5.0",
+        "commit": "dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+        "build": "dotnet publish -c Release from a checkout of the tag 2.5.0; the informational version of the published ORMConvertorAPI.dll reads 2.5.0+dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+        "instances": "two processes of that publish folder: one with its catalog on SQL Server LocalDB (variant schema), one without a catalog connection (variant no-schema)",
+        "attempts": "2026-12-17T16:50Z to 2026-12-17T16:52Z"
+      },
+      "model": {
+        "producer": "claude-sonnet-5-5-api",
+        "driver": "attempt 1.0.0, protocol anthropic, one request at a time in the random order of the seed of the run",
+        "attempts": "2026-12-17T17:05Z to 2026-12-17T20:11Z"
+      },
+      "judges": {
+        "dotnet": "Judge built in Release from the commit of the run, on the host, over SQL Server LocalDB",
+        "java": "image experiments-judge-java built from the commit of the run, over the service sqlserver of judge/compose.yml"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2026-12-19",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "the power plan of the machine as it stood during the run: turbo on"
+    }
+  ],
+  "deviations": [
+    "The processor state of the site was read after the run only, not before it (METHODOLOGY 7).",
+    "The tool was timed without --cold: the producer file names no commands to restart an instance, so timings.tsv has no coldMs.",
+    "The producer file of the tool has no machine block, so the tool has no cost (METHODOLOGY 8).",
+    "The billed amount of the API key is not recorded in the run; the cost of the model is tokens at the list price of the producer file.",
+    "The run has the cells of the channels list of METHODOLOGY 12 and one producer of the channel api, Claude Sonnet 5.5, in place of the producers of subscription and web, which join by exp run add-producer."
+  ],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-0-tool": null,
+    "claude-sonnet-5-5-api": "2026-06"
+  }
+}

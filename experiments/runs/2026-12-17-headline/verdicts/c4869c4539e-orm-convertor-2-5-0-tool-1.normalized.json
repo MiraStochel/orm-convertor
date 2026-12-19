@@ -1,0 +1,39 @@
+{
+  "attempt": "c4869c4539e-orm-convertor-2-5-0-tool-1",
+  "cell": "c4869c4539e",
+  "input": "matrix/AggregationGroupingAndHaving-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindAggregationGroupingAndHaving is wrapped in the public static class FindAggregationGroupingAndHavingQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindAggregationGroupingAndHaving",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, SUM(ol.Quantity) AS Total, COUNT(*) AS Lines\r\nFROM x_c4869c4539e_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\nGROUP BY ol.ProductId\r\nHAVING SUM(ol.Quantity) > 10",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

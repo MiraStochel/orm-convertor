@@ -1,0 +1,165 @@
+{
+  "attempt": "c44b3c9cc13-orm-convertor-2-5-0-tool-1",
+  "cell": "c44b3c9cc13",
+  "input": "adversarial-model/Hibernate-EclipseLink-M2",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Event, Member, Ticket, Venue"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package BoxOffice.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2 of the package BoxOffice.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3 of the package BoxOffice.",
+    "JavaQuery4.java: the bare method is wrapped in the public class JavaQuery4 of the package BoxOffice.",
+    "JavaQuery5.java: the bare method is wrapped in the public class JavaQuery5 of the package BoxOffice.",
+    "JavaQuery6.java: the bare method is wrapped in the public class JavaQuery6 of the package BoxOffice.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery4.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery5.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery6.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT t1.EventId, t1.IsCancelled, t1.Capacity, t1.StartsAt, t1.Title, t1.VenueId FROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Tickets t0, x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Events t1 WHERE ((t0.Seats >= ?) AND (t0.EventId = t1.EventId))\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Venues WHERE (VenueId = ?)\n\tbind => [2]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Venues WHERE (VenueId = ?)\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Venues WHERE (VenueId = ?)\n\tbind => [1]",
+      "seconds": 0.23,
+      "notes": []
+    },
+    {
+      "name": "findTicketHolders",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.TicketId, t.MemberId\nFROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Tickets AS t",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findRegularBuyers",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT t_member.*\nFROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Tickets AS t\nINNER JOIN x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Members t_member ON t.MemberId = t_member.MemberId\nWHERE t.Seats >= 2",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findFeaturedNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT v.Name\nFROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Venues AS v\nWHERE v.City = 'Brno'\n\nUNION ALL\n\nSELECT sliced.*\nFROM (\n    SELECT TOP (2) e.Title\n    FROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Events AS e\n    WHERE e.Capacity >= 500\n    ORDER BY e.Title DESC\n) AS sliced",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findTicketBuyers",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.TicketId, m.FullName\nFROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Tickets AS t\nLEFT JOIN x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Members m ON t.MemberId = m.MemberId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findAverageSeats",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.EventId, AVG(CAST(t.Seats AS FLOAT)) AS averageSeats\nFROM x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Events AS e\nINNER JOIN x_c44b3c9cc13_orm_convertor_2_5_0_tool_1_n.Tickets t ON t.EventId = e.EventId\nGROUP BY e.EventId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

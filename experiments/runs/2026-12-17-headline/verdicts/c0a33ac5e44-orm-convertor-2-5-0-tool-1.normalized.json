@@ -1,0 +1,95 @@
+{
+  "attempt": "c0a33ac5e44-orm-convertor-2-5-0-tool-1",
+  "cell": "c0a33ac5e44",
+  "input": "matrix/JoinBeyondEqualities-NHibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public interface FindJoinBeyondEqualitiesMapper of the package Shop, which the mapper document of its statement names as its namespace; the file is named FindJoinBeyondEqualitiesMapper.java.",
+    "FindJoinBeyondEqualitiesMapper.java: added import java.util.List;, import java.util.Map;."
+  ],
+  "items": [
+    {
+      "name": "FindJoinBeyondEqualities",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\n        FROM x_c0a33ac5e44_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\n        LEFT JOIN x_c0a33ac5e44_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ol ON ol.ProductId = p.ProductId AND ol.UnitPrice < p.UnitPrice",
+      "seconds": 0.09,
+      "notes": ["the key Description is absent from a map row and present in another; read as NULL (MyBatis leaves a NULL column out of a map)"]
+    }
+  ]
+}

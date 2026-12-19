@@ -1,0 +1,156 @@
+{
+  "attempt": "c8189cad8b0-orm-convertor-2-5-0-tool-1",
+  "cell": "c8189cad8b0",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3.",
+    "JavaQuery4.java: the bare method is wrapped in the public class JavaQuery4.",
+    "JavaQuery5.java: the bare method is wrapped in the public class JavaQuery5.",
+    "JavaQuery6.java: the bare method is wrapped in the public class JavaQuery6.",
+    "JavaQuery7.java: the bare method is wrapped in the public class JavaQuery7.",
+    "JavaQuery8.java: the bare method is wrapped in the public class JavaQuery8.",
+    "JavaQuery9.java: the bare method is wrapped in the public class JavaQuery9.",
+    "JavaQuery10.java: the bare method is wrapped in the public class JavaQuery10.",
+    "JavaQuery11.java: the bare method is wrapped in the public class JavaQuery11.",
+    "JavaQuery12.java: the bare method is wrapped in the public class JavaQuery12.",
+    "JavaQuery13.java: the bare method is wrapped in the public class JavaQuery13.",
+    "JavaQuery14.java: the bare method is wrapped in the public class JavaQuery14.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery4.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery5.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery6.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery7.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery8.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery9.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery10.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery11.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery12.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery13.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery14.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": []
+}

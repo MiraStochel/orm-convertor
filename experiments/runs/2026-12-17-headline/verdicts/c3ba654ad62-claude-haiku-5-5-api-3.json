@@ -1,0 +1,44 @@
+{
+  "attempt": "c3ba654ad62-claude-haiku-5-5-api-3",
+  "cell": "c3ba654ad62",
+  "input": "matrix/DistinctProjection-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindDistinctProjection.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDistinctProjection.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDistinctProjection",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

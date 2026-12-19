@@ -1,0 +1,198 @@
+{
+  "attempt": "c59180cd987-claude-haiku-5-5-api-1",
+  "cell": "c59180cd987",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> N'Tools'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "differs",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [
+        [5, 112]
+      ],
+      "extraRows": [
+        [5, 112.5000]
+      ],
+      "error": null,
+      "sql": "SELECT ol.[LineNumber] AS [LineNumber],\n       ol.[Quantity] * ol.[UnitPrice] AS [Total]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS ol",
+      "seconds": 0,
+      "notes": ["Total: the reference gives integer (Int32), the query decimal (Decimal)"]
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> @parentName",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, 3, 112]
+      ],
+      "extraRows": [
+        [1, 3, 112.5000]
+      ],
+      "error": null,
+      "sql": "SELECT ol.[CompanyId] AS [CompanyId],\n       ol.[OrderId] AS [OrderId],\n       SUM(ol.[Quantity] * ol.[UnitPrice]) AS [Total]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS ol\nGROUP BY ol.[CompanyId], ol.[OrderId]",
+      "seconds": 0,
+      "notes": ["Total: the reference gives integer (Int64), the query decimal (Decimal)"]
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "differs",
+      "expected": 5,
+      "actual": 2,
+      "missingRows": [
+        [2, "Hand tools"],
+        [5, "Power tools"],
+        [8, "Hoses"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[ParentDepartmentId] <> @departmentId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [3, 112]
+      ],
+      "extraRows": [
+        [3, 112.5000]
+      ],
+      "error": null,
+      "sql": "SELECT ol.[ProductId] AS [ProductId],\n       MAX(ol.[Quantity] * ol.[UnitPrice]) AS [TopLineValue]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS ol\nGROUP BY ol.[ProductId]",
+      "seconds": 0,
+      "notes": ["TopLineValue: the reference gives integer (Int32), the query decimal (Decimal)"]
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopDepartments] AS g\n    ON g.[DepartmentId] = p.[ParentDepartmentId]\nWHERE g.[Name] <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [2, 4],
+        [3, 3],
+        [4, 62],
+        [6, 313]
+      ],
+      "extraRows": [
+        [2, 3.875000],
+        [3, 3.125000],
+        [4, 62.500000],
+        [6, 312.625000]
+      ],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId],\n       p.[UnitPrice] / 4 AS [Installment]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1_n].[ShopProducts] AS p",
+      "seconds": 0,
+      "notes": ["Installment: the reference gives integer (Int32), the query decimal (Decimal)"]
+    }
+  ]
+}

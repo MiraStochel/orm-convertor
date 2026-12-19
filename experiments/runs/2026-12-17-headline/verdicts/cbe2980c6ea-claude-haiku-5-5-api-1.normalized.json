@@ -1,0 +1,68 @@
+{
+  "attempt": "cbe2980c6ea-claude-haiku-5-5-api-1",
+  "cell": "cbe2980c6ea",
+  "input": "matrix/Projection-Hibernate",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProjection.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProjection.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.Description as col_0_0_, shoporderl0_.Quantity as col_1_0_ from x_cbe2980c6ea_claude_haiku_5_5_api_1_n.ShopOrderLines shoporderl0_",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "attempt": "cdcd5a20c6c-orm-convertor-2-5-0-tool-1",
+  "cell": "cdcd5a20c6c",
+  "input": "matrix/CaseInAProjection-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindCaseInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, CASE WHEN ol.Quantity > 5 THEN 'bulk' ELSE 'single' END AS Volume\nFROM x_cdcd5a20c6c_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

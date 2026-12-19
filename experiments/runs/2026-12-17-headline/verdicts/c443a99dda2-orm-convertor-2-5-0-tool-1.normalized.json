@@ -1,0 +1,39 @@
+{
+  "attempt": "c443a99dda2-orm-convertor-2-5-0-tool-1",
+  "cell": "c443a99dda2",
+  "input": "matrix/ListAggregation-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindListAggregation",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC) AS Descriptions\nFROM x_c443a99dda2_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nWHERE ol.Quantity > 1\nGROUP BY ol.ProductId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

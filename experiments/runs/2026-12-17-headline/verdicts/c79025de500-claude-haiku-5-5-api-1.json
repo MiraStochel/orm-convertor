@@ -1,0 +1,36 @@
+{
+  "attempt": "c79025de500-claude-haiku-5-5-api-1",
+  "cell": "c79025de500",
+  "input": "matrix/CaseOverExistsInAProjection-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCaseOverExistsInAProjection.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseOverExistsInAProjection",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[LineNumber] AS [LineNumber],\n       CASE WHEN EXISTS (\n           SELECT 1\n           FROM [x_c79025de500_claude_haiku_5_5_api_1].[ShopOrderLineAllocations] a\n           WHERE a.[CompanyId] = ol.[CompanyId]\n             AND a.[OrderId] = ol.[OrderId]\n             AND a.[LineNumber] = ol.[LineNumber]\n       ) THEN 1 ELSE 0 END AS [IsAllocated]\nFROM [x_c79025de500_claude_haiku_5_5_api_1].[ShopOrderLines] ol\nWHERE ol.[Quantity] > 1",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

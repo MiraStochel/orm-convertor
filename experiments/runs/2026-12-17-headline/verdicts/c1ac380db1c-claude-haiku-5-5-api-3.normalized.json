@@ -1,0 +1,76 @@
+{
+  "attempt": "c1ac380db1c-claude-haiku-5-5-api-3",
+  "cell": "c1ac380db1c",
+  "input": "matrix/SetOperationChain-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindSetOperationChain.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindSetOperationChain.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSetOperationChain",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [u].[Text]\nFROM (\n    SELECT [ol].[Description] AS [Text]\n    FROM x_c1ac380db1c_claude_haiku_5_5_api_3_n.ShopOrderLines AS [ol]\n    WHERE [ol].[Quantity] > 5\n    UNION\n    SELECT [p].[ProductName] AS [Text]\n    FROM x_c1ac380db1c_claude_haiku_5_5_api_3_n.ShopProducts AS [p]\n    WHERE [p].[UnitPrice] > 100\n) AS [u]\nEXCEPT\nSELECT [p].[ProductName] AS [Text]\nFROM x_c1ac380db1c_claude_haiku_5_5_api_3_n.ShopProducts AS [p]\nWHERE [p].[UnitPrice] < 20",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

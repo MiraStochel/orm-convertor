@@ -1,0 +1,122 @@
+[
+  {
+    "kind": 4,
+    "framework": 50,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopCustomer",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopOrderLineAllocation",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopProduct",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopDepartment",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopProductLink",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": 70,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": null,
+    "feature": 1,
+    "unit": "FindFiltering.sql",
+    "query": "FindFiltering",
+    "reason": "The query hands over the whole row of 'exp.ShopOrderLines', which EclipseLink hands over as an entity of the output, and the output declares none for it: the target did not generate the entity 'ShopOrderLine' the table 'exp.ShopOrderLines' is mapped to: The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated; no artifact was generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No source unit yielded an entity or a query to generate from; check that each unit's content is written in the language the unit declares."
+  }
+]

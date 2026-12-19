@@ -1,0 +1,60 @@
+{
+  "attempt": "ce1a87e510a-claude-haiku-5-5-api-1",
+  "cell": "ce1a87e510a",
+  "input": "matrix/CorrelatedExistsOverThreeColumns-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCorrelatedExistsOverThreeColumns.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCorrelatedExistsOverThreeColumns",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId,\n       ol.OrderId,\n       ol.LineNumber,\n       ol.ProductId,\n       ol.Description,\n       ol.Quantity,\n       ol.UnitPrice\nFROM x_ce1a87e510a_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol\nWHERE EXISTS (\n    SELECT a.AllocationId\n    FROM x_ce1a87e510a_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations AS a\n    WHERE a.CompanyId = ol.CompanyId\n      AND a.OrderId = ol.OrderId\n      AND a.LineNumber = ol.LineNumber\n)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

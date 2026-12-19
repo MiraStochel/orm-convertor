@@ -1,0 +1,64 @@
+{
+  "attempt": "c45751865c3-claude-haiku-5-5-api-1",
+  "cell": "c45751865c3",
+  "input": "matrix/CaseNestedInAnElseInAProjection-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCaseNestedInAnElseInAProjection.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCaseNestedInAnElseInAProjection.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseNestedInAnElseInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, CASE WHEN ol.Quantity > 10 THEN 'bulk' ELSE CASE WHEN ol.Quantity > 5 THEN 'several' ELSE 'single' END END AS Volume FROM x_c45751865c3_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

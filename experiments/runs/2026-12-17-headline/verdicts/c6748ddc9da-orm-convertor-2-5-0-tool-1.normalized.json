@@ -1,0 +1,39 @@
+{
+  "attempt": "c6748ddc9da-orm-convertor-2-5-0-tool-1",
+  "cell": "c6748ddc9da",
+  "input": "matrix/CrossJoinWithTheConditionInWhere-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.Description AS Text, o.CustomerId AS CustomerId\nFROM x_c6748ddc9da_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nCROSS JOIN x_c6748ddc9da_orm_convertor_2_5_0_tool_1_n.ShopOrders o\nWHERE o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId AND o.CustomerId > 0",
+      "seconds": 0.1,
+      "notes": []
+    }
+  ]
+}

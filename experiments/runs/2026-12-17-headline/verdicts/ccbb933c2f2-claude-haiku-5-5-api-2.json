@@ -1,0 +1,99 @@
+{
+  "attempt": "ccbb933c2f2-claude-haiku-5-5-api-2",
+  "cell": "ccbb933c2f2",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

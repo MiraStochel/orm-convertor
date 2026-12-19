@@ -1,0 +1,44 @@
+{
+  "attempt": "c510686badb-claude-haiku-5-5-api-2",
+  "cell": "c510686badb",
+  "input": "matrix/ScalarSubquery-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindScalarSubquery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindScalarSubquery.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarSubquery",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_c510686badb_claude_haiku_5_5_api_2_n.ShopOrderLines shoporderl0_ where shoporderl0_.UnitPrice>(select avg(shopproduc1_.UnitPrice) from x_c510686badb_claude_haiku_5_5_api_2_n.ShopProducts shopproduc1_ where shopproduc1_.UnitPrice>1)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

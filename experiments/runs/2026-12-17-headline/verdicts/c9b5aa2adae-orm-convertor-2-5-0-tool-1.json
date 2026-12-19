@@ -1,0 +1,60 @@
+{
+  "attempt": "c9b5aa2adae-orm-convertor-2-5-0-tool-1",
+  "cell": "c9b5aa2adae",
+  "input": "external/chinook-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "JavaQuery.java(1,36): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery",
+    "JavaQuery.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery",
+    "JavaQuery2.java(1,38): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery2",
+    "JavaQuery2.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery2",
+    "JavaQuery3.java(1,39): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery3",
+    "JavaQuery3.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery3",
+    "JavaQuery4.java(1,37): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery4",
+    "JavaQuery4.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery4",
+    "JavaQuery.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery2.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery3.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery4.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

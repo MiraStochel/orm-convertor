@@ -1,0 +1,76 @@
+{
+  "attempt": "cacebb67387-claude-haiku-5-5-api-1",
+  "cell": "cacebb67387",
+  "input": "matrix/BestRowPerGroup-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindBestRowPerGroup.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindBestRowPerGroup.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBestRowPerGroup",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct sol1_0.ProductId,sol1_0.LineNumber,sol1_0.Quantity from x_cacebb67387_claude_haiku_5_5_api_1.ShopOrderLines sol1_0 where sol1_0.Quantity=(select max(sol2_0.Quantity) from x_cacebb67387_claude_haiku_5_5_api_1.ShopOrderLines sol2_0 where sol2_0.ProductId=sol1_0.ProductId) and sol1_0.LineNumber=(select min(sol3_0.LineNumber) from x_cacebb67387_claude_haiku_5_5_api_1.ShopOrderLines sol3_0 where sol3_0.ProductId=sol1_0.ProductId and sol3_0.Quantity=sol1_0.Quantity)",
+      "seconds": 0.2,
+      "notes": []
+    }
+  ]
+}

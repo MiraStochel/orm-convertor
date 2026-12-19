@@ -1,0 +1,120 @@
+{
+  "attempt": "c243eb99112-claude-haiku-5-5-api-2",
+  "cell": "c243eb99112",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Group.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Setting.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroup.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindSettingValue.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineAmounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductVersions.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[OrderId], u.[Login]\r\nFROM [x_c243eb99112_claude_haiku_5_5_api_2_n].[Order] o\r\nINNER JOIN [x_c243eb99112_claude_haiku_5_5_api_2_n].[User] u ON u.[UserId] = o.[UserId]\r\nINNER JOIN [x_c243eb99112_claude_haiku_5_5_api_2_n].[Group] g ON g.[GroupId] = u.[GroupId]\r\nWHERE g.[Name] = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT s.[Key], s.[Value]\r\nFROM [x_c243eb99112_claude_haiku_5_5_api_2_n].[Setting] s\r\nWHERE s.[Key] = ?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[OrderId], o.[Unit Price] * o.[Quantity]\r\nFROM [x_c243eb99112_claude_haiku_5_5_api_2_n].[Order] o",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId], p.[Version]\r\nFROM [x_c243eb99112_claude_haiku_5_5_api_2_n].[Products] p",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

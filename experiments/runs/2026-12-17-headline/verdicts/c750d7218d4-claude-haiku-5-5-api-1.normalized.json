@@ -1,0 +1,76 @@
+{
+  "attempt": "c750d7218d4-claude-haiku-5-5-api-1",
+  "cell": "c750d7218d4",
+  "input": "matrix/SetOperation-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindSetOperation.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindSetOperation.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSetOperation",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [Description] AS [Text] FROM [x_c750d7218d4_claude_haiku_5_5_api_1_n].[ShopOrderLines] WHERE [Quantity] > 5 UNION SELECT [ProductName] AS [Text] FROM [x_c750d7218d4_claude_haiku_5_5_api_1_n].[ShopProducts] WHERE [UnitPrice] > 100",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

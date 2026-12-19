@@ -1,0 +1,63 @@
+{
+  "attempt": "c5d8914ce27-orm-convertor-2-5-0-tool-1",
+  "cell": "c5d8914ce27",
+  "input": "adversarial-tool/MyBatis-EFCore-T1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindProductsMatching is wrapped in the public static class FindProductsMatchingQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindProductsByIds_1",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindProductsMatchingQuery.FindProductsMatching"]
+    },
+    {
+      "name": "FindProductsByIds_2",
+      "status": "missing",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindProductsMatchingQuery.FindProductsMatching"]
+    },
+    {
+      "name": "FindProductsMatching",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopProduct'.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": ["the parameter pattern takes the argument text by position: the names differ"]
+    }
+  ]
+}

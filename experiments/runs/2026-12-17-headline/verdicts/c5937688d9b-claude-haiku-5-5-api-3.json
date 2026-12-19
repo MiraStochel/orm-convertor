@@ -1,0 +1,44 @@
+{
+  "attempt": "c5937688d9b-claude-haiku-5-5-api-3",
+  "cell": "c5937688d9b",
+  "input": "matrix/AverageInFloatingPoint-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInFloatingPoint",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, AVG(CAST(ol.Quantity AS FLOAT)) AS AverageQuantity FROM x_c5937688d9b_claude_haiku_5_5_api_3.ShopOrderLines AS ol GROUP BY ol.ProductId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

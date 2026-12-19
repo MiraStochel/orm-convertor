@@ -1,0 +1,67 @@
+{
+  "attempt": "c003e56b006-orm-convertor-2-5-0-tool-1",
+  "cell": "c003e56b006",
+  "input": "matrix/InOverASetOperation-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindInOverASetOperation is wrapped in the public static class FindInOverASetOperationQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindInOverASetOperation",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName, p.UnitPrice\nFROM x_c003e56b006_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nWHERE p.ProductId IN (SELECT ol.ProductId FROM x_c003e56b006_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol WHERE ol.Quantity > 5 UNION SELECT l.ToProductId FROM x_c003e56b006_orm_convertor_2_5_0_tool_1_n.ShopProductLinks AS l WHERE l.FromProductId = 4)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

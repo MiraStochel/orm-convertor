@@ -1,0 +1,44 @@
+{
+  "attempt": "c99aa717c9c-claude-haiku-5-5-api-1",
+  "cell": "c99aa717c9c",
+  "input": "matrix/JoinOverTwoColumns-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindJoinOverTwoColumns.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindJoinOverTwoColumns.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindJoinOverTwoColumns",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.Description as col_0_0_, shoporder1_.CustomerId as col_1_0_ from x_c99aa717c9c_claude_haiku_5_5_api_1.ShopOrderLines shoporderl0_, x_c99aa717c9c_claude_haiku_5_5_api_1.ShopOrders shoporder1_ where shoporder1_.CompanyId=shoporderl0_.CompanyId and shoporder1_.OrderId=shoporderl0_.OrderId and shoporder1_.CustomerId>0",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "attempt": "c269779b5e3-claude-haiku-5-5-api-2",
+  "cell": "c269779b5e3",
+  "input": "matrix/ScalarParameter-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindScalarParameter.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindScalarParameter.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarParameter",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(15,65): XML validation error: The 'sql-type' attribute is not declared. ---> XmlSchemaValidationException: The 'sql-type' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "c76f32f56c4-claude-haiku-5-5-api-2",
+  "cell": "c76f32f56c4",
+  "input": "matrix/LikeWithAnAnchoredPattern-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindLikeWithAnAnchoredPattern.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindLikeWithAnAnchoredPattern.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindLikeWithAnAnchoredPattern",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n    FROM [x_c76f32f56c4_claude_haiku_5_5_api_2].[ShopProducts] AS p\n    WHERE p.ProductName LIKE N'W%'",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

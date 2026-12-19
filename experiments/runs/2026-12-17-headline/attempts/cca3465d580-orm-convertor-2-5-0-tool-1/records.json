@@ -1,0 +1,62 @@
+[
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": null,
+    "entity": "ShopPurchase",
+    "property": "State",
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The property is typed by the enumeration 'PurchaseState', and the intermediate representation carries neither the declaration of an enumeration nor how the source stores its values, so the output types the property by the stored value - String, the name of the value, as the mapping stores it - and a query compares it with that value (decision 231). The type and its conversion are the consumer's to declare in the target's own terms."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopClient",
+    "property": "ClientId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; EF Core generates the value of a single-property integer or Guid key on its own, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopCarrier",
+    "property": "CarrierId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; EF Core generates the value of a single-property integer or Guid key on its own, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopShipment",
+    "property": "ShipmentId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; EF Core generates the value of a single-property integer or Guid key on its own, which is a convention of the target, not a fact of the source."
+  }
+]

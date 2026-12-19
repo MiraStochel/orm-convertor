@@ -1,0 +1,44 @@
+{
+  "attempt": "c665fcd28fa-claude-haiku-5-5-api-1",
+  "cell": "c665fcd28fa",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc1_.ProductName as col_0_0_, cast(count(shoporderl0_.ProductId) as INT) as col_1_0_ from x_c665fcd28fa_claude_haiku_5_5_api_1.ShopOrderLines shoporderl0_, x_c665fcd28fa_claude_haiku_5_5_api_1.ShopProducts shopproduc1_ where shopproduc1_.ProductId=shoporderl0_.ProductId group by shopproduc1_.ProductId , shopproduc1_.ProductName order by count(shoporderl0_.ProductId) desc, shopproduc1_.ProductId asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

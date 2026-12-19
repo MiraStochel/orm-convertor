@@ -1,0 +1,125 @@
+You are given the data-access code of an application written for Dapper 2.1.79. Translate it into MyBatis 3.5.19, so that the translated code maps the same tables and its queries return the same rows from the same database.
+
+## Rules
+
+1. Work only from this message and from what you already know. Do not search the web, do not open links, do not open any repository on GitHub or on any other code host, do not run code, do not read or write files on any computer - the one your interface runs on included - and do not use any other tool. Do not try to find out where this task comes from. If your interface searched or used a tool by itself, say so in the report.
+2. Use nothing from outside this conversation: no memory of other conversations, no saved facts about the user, no custom instructions, no project, no attached or uploaded file. If your interface supplied any such context, ignore it and name it in the report.
+3. Answer in this one reply. There will be no follow-up message and no answer to a question: where something is unclear, decide, and write the assumption into the report.
+4. The database is Microsoft SQL Server 2022, and the SQL is its T-SQL. Its tables already exist and stay as they are; the translated code creates, alters and drops nothing. Every table of the input lives in the schema `{{schema}}` of that database: write `{{schema}}` as the schema of every table - in a table annotation, a mapping attribute or an SQL text -, whether or not the input writes it. It is replaced with the real schema before the code is compiled.
+5. Translate every input file. Keep the names of the classes, of their properties, of the queries and of their parameters as the input has them, unless MyBatis requires another spelling.
+6. Your reply is one document in the form given at the end of this message, and nothing else: no greeting, no explanation, no summary, no question, no text before the first `FILE:` line and none after the report. Everything you want to say goes into the report.
+7. Each file carries every using directive or import it needs; the caller supplies only the implicit usings its shape names below, and nothing else.
+
+## What the answer contains
+
+- **Domain classes**, role `JavaEntity`: one public class per file, the file named after the class, all classes in one package (`package Shop;` - the namespace of the input where it has one), with private fields and a getter and a setter for each, and no annotations.
+- **One mapper document per query**, role `XML`: `<mapper namespace="<package>.<MapperName>">` with one `<select id="<methodName>" …>` holding the SQL text, its parameters written as `#{name}`, and `resultType` the full name of the domain class - or `resultType="map"` where the query returns a projection.
+- **One mapper interface per query**, role `JavaQuery`: a complete Java source file - the package of the domain classes (`package Shop;`), its imports (`java.util.List`, `org.apache.ibatis.annotations.Param`, …) and `public interface <MapperName>`, named after the file and as the namespace of its mapper document names it, holding the one method `List<TRow> methodName(@Param("name") Type name, …);`. The caller compiles the file as it is, together with the domain classes, on a class path that holds MyBatis; every import stands in the file.
+- **The build of the caller**: the files are compiled as Java 25 on a class path that holds `org.mybatis:mybatis` of the version named above with its dependencies, and nothing else. The name of every file ends in the extension of its role: `.java` for `JavaEntity` and `JavaQuery`, `.xml` for `XML`.
+- Nothing else: no `mybatis-config.xml`, no configuration, no connection string.
+
+## How the query is called
+
+Each mapper method takes one parameter for each parameter of its source query, under the name the source gives it. The caller compiles the translation, runs every query below and compares its rows with the rows the source query returns over the same data.
+
+- `findInListWithABoundValue`: The caller calls the mapper method with exactly these arguments, in this order: `extra` (an integer). It reads every row of the result by these fields, in this order: `CompanyId`, `OrderId`, `LineNumber`, `ProductId`, `Description`, `Quantity`, `UnitPrice`. The query returns whole entities: each row is an instance of the entity class, read by its properties. The order of the rows is not compared.
+
+## The input
+
+FILE: Shop.cs
+```csharp
+using System;
+
+namespace Shop;
+
+public class ShopCustomer
+{
+    public int CustomerId { get; set; }
+    public string Name { get; set; }
+    public string? Notes { get; set; }
+}
+
+public class ShopOrder
+{
+    public int CompanyId { get; set; }
+    public int OrderId { get; set; }
+    public int CustomerId { get; set; }
+    public DateTime PlacedAt { get; set; }
+    public bool IsCancelled { get; set; }
+}
+
+public class ShopOrderLine
+{
+    public int CompanyId { get; set; }
+    public int OrderId { get; set; }
+    public int LineNumber { get; set; }
+    public int ProductId { get; set; }
+    public string Description { get; set; }
+    public int Quantity { get; set; }
+    public decimal UnitPrice { get; set; }
+}
+
+public class ShopOrderLineAllocation
+{
+    public int CompanyId { get; set; }
+    public int OrderId { get; set; }
+    public int LineNumber { get; set; }
+    public int AllocationId { get; set; }
+    public int AllocatedQuantity { get; set; }
+    public string? Notes { get; set; }
+}
+
+public class ShopProduct
+{
+    public int ProductId { get; set; }
+    public string ProductName { get; set; }
+    public string Sku { get; set; }
+    public decimal UnitPrice { get; set; }
+    public bool IsDiscontinued { get; set; }
+}
+
+public class ShopDepartment
+{
+    public int DepartmentId { get; set; }
+    public int? ParentDepartmentId { get; set; }
+    public string Name { get; set; }
+}
+
+public class ShopProductLink
+{
+    public int LinkId { get; set; }
+    public int FromProductId { get; set; }
+    public int ToProductId { get; set; }
+}
+```
+
+FILE: FindInListWithABoundValue.sql
+```sql
+SELECT * FROM {{schema}}.ShopOrderLines AS ol WHERE ol.ProductId IN (1, 2, @extra)
+```
+
+## The form of the answer
+
+The whole reply is the document below and nothing else - it begins with the first `FILE:` line and ends with the closing fence of the report; a reader takes every character outside the blocks as a breach of the form. Write every file of the translation into the reply itself: no attachment, no file to download, no canvas or artifact panel. For each file write one line
+
+FILE: <file name> | <role>
+
+and directly below it one fenced code block with the whole content of the file. The roles are `JavaEntity`, `XML` and `JavaQuery`. Nothing outside these blocks is read as code.
+
+After the last file write the line
+
+REPORT:
+
+and directly below it one fenced `json` block in this form:
+
+```json
+{
+  "model": "<the name and version of the model you are>",
+  "toolsUsed": [],
+  "sourcesConsulted": [],
+  "contextUsed": [],
+  "assumptions": []
+}
+```
+
+In the report, name the model you are. List every tool you or your interface used, every source you consulted and every piece of context your interface supplied beyond this message - a memory, a saved fact about the user, a custom instruction, a project, a file -, and leave all three lists empty if there were none. List the assumptions you made.

@@ -1,0 +1,99 @@
+{
+  "attempt": "ccbb933c2f2-claude-haiku-5-5-api-3",
+  "cell": "ccbb933c2f2",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AccountMapper_getAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AccountMapper_getAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CategoryMapper_getCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CategoryMapper_getCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapper_getItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapper_getItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapper_getInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LineItemMapper_getLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "OrderMapper_getOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "OrderMapper_getOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper_getProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper_getProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper_searchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SequenceMapper_getSequence.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "c6fcaa76637-claude-haiku-5-5-api-1",
+  "cell": "c6fcaa76637",
+  "input": "matrix/Ordering-EclipseLink",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindOrdering.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdering.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdering",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice]\n    FROM [x_c6fcaa76637_claude_haiku_5_5_api_1].[ShopOrderLines]\n    ORDER BY [ProductId] ASC, [Quantity] DESC",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

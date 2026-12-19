@@ -1,0 +1,44 @@
+{
+  "attempt": "c83ea470e74-claude-haiku-5-5-api-2",
+  "cell": "c83ea470e74",
+  "input": "matrix/InOverAListOfValues-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindInOverAListOfValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInOverAListOfValues.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInOverAListOfValues",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_c83ea470e74_claude_haiku_5_5_api_2.ShopOrderLines shoporderl0_ where shoporderl0_.ProductId in (1 , 2 , 3)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

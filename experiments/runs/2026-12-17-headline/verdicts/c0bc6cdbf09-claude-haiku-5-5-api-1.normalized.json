@@ -1,0 +1,501 @@
+{
+  "attempt": "c0bc6cdbf09-claude-haiku-5-5-api-1",
+  "cell": "c0bc6cdbf09",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "getAllActiveLocales.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllActiveLocales.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUserForAuthentication.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserForAuthentication.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getAllPageBlockTypeSummaries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageBlockTypeSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getAllPageDirectoryRoutes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageDirectoryRoutes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getAllPageGroupMicroSummaries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageGroupMicroSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getAllPageGroupSummaries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageGroupSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getAllPageTemplateMicroSummaries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageTemplateMicroSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageAccessRuleSetDetailsByPageId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageAccessRuleSetDetailsByPageId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getInheritedPageAccessRules.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getInheritedPageAccessRules.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageVersionForDetails.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageVersionForDetails.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageDirectoryAccessDetailsByPageDirectoryId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageDirectoryAccessDetailsByPageDirectoryId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getInheritedPageDirectoryAccessRules.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getInheritedPageDirectoryAccessRules.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageDirectoryEntityMicroSummariesByIdRange.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageDirectoryEntityMicroSummariesByIdRange.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageDirectoryTree.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageDirectoryTree.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getActivePageVersionBlocks.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getActivePageVersionBlocks.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageRegionsByPageVersionId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageRegionsByPageVersionId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getSpecificPageVersionForRender.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getSpecificPageVersionForRender.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageRenderBlocks.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageRenderBlocks.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getActivePageVersionBlocksForVersions.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getActivePageVersionBlocksForVersions.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getSpecificPageVersionForSummary.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getSpecificPageVersionForSummary.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getAllPagesWithAccessRules.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPagesWithAccessRules.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageVersionRouteRows.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageVersionRouteRows.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageTemplateRegionFlags.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageTemplateRegionFlags.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageAccessRulesOrdered.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageAccessRulesOrdered.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getLatestPagesByIdRange.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getLatestPagesByIdRange.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageTemplateDetailsById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageTemplateDetailsById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageVersionBlockEntityMicroSummaries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageVersionBlockEntityMicroSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageVersionBlockForRender.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageVersionBlockForRender.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getOrderedPageVersionBlockIds.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getOrderedPageVersionBlockIds.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageVersionEntityMicroSummaries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageVersionEntityMicroSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getPageVersionSummariesByPageId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageVersionSummariesByPageId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getRoleCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getRoleCodes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdateCurrentUserCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdateCurrentUserCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdatePageAccessRuleSetCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdatePageAccessRuleSetCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdatePageCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdatePageCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdatePageDirectoryAccessRuleSetCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdatePageDirectoryAccessRuleSetCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdatePageDirectoryCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdatePageDirectoryCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdatePageDraftVersionCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdatePageDraftVersionCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdatePageVersionBlockCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdatePageVersionBlockCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUpdateUserCommandById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdateUserCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUserDetailsById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserDetailsById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUserMicroSummaryByEmail.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserMicroSummaryByEmail.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUserMicroSummaryById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserMicroSummaryById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUserMicroSummaryByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserMicroSummaryByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUserSummaryById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserSummaryById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getUserEmailForVerification.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserEmailForVerification.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "the persistence unit lists 29 classes: EmailDomain, ImageAsset, ImageAssetGroup, ImageAssetGroupItem, ImageAssetTag, Locale, Page, PageAccessRule, PageBlockType, PageBlockTypeTemplate, PageDirectory, PageDirectoryAccessRule, PageDirectoryClosure, PageDirectoryLocale, PageDirectoryPath, PageGroup, PageGroupItem, PagePublishStatusQuery, PageTag, PageTemplate, PageTemplateRegion, PageVersion, PageVersionBlock, Permission, Role, RolePermission, Tag, User, UserArea"
+  ],
+  "repairs": [],
+  "items": []
+}

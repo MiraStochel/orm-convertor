@@ -1,0 +1,27 @@
+{
+  "attempt": "cbaec2a2cc7-orm-convertor-2-5-0-tool-1",
+  "cell": "cbaec2a2cc7",
+  "input": "matrix/Filtering-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindFiltering",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

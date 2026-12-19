@@ -1,0 +1,63 @@
+{
+  "attempt": "c89d055bbbb-orm-convertor-2-5-0-tool-1",
+  "cell": "c89d055bbbb",
+  "input": "matrix/QuantifiedComparisonOverAny-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindQuantifiedComparisonOverAny is wrapped in the public static class FindQuantifiedComparisonOverAnyQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAny",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name], [s].[ParentDepartmentId]\r\nFROM [x_c89d055bbbb_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nWHERE EXISTS (\r\n    SELECT 1\r\n    FROM [x_c89d055bbbb_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0]\r\n    WHERE [s0].[ParentDepartmentId] = [s].[DepartmentId] AND [s].[ParentDepartmentId] < [s0].[DepartmentId])",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

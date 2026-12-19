@@ -1,0 +1,36 @@
+{
+  "attempt": "caed5fbd09b-claude-haiku-5-5-api-1",
+  "cell": "caed5fbd09b",
+  "input": "matrix/Projection-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindProjection.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ol].[Description] AS [Text], [ol].[Quantity] AS [Qty] FROM [x_caed5fbd09b_claude_haiku_5_5_api_1].[ShopOrderLines] AS [ol]",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

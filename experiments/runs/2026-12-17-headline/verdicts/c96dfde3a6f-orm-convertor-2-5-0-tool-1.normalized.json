@@ -1,0 +1,39 @@
+{
+  "attempt": "c96dfde3a6f-orm-convertor-2-5-0-tool-1",
+  "cell": "c96dfde3a6f",
+  "input": "matrix/DistinctProjection-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindDistinctProjection is wrapped in the public static class FindDistinctProjectionQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindDistinctProjection",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT ol.ProductId AS ProductId\r\nFROM x_c96dfde3a6f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "cf9edf77d1d-claude-haiku-5-5-api-1",
+  "cell": "cf9edf77d1d",
+  "input": "matrix/OrderingByAnAggregate-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindOrderingByAnAggregate.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "findOrderingByAnAggregate.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderingByAnAggregate",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, COUNT(LineNumber) FROM x_cf9edf77d1d_claude_haiku_5_5_api_1.ShopOrderLines GROUP BY ProductId ORDER BY COUNT(LineNumber) DESC, ProductId ASC",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

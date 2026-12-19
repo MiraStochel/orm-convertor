@@ -1,0 +1,95 @@
+{
+  "attempt": "c7c8e1bd85f-orm-convertor-2-5-0-tool-1",
+  "cell": "c7c8e1bd85f",
+  "input": "matrix/IntermediateResultReadTwice-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public interface FindIntermediateResultReadTwiceMapper of the package Shop, which the mapper document of its statement names as its namespace; the file is named FindIntermediateResultReadTwiceMapper.java.",
+    "FindIntermediateResultReadTwiceMapper.java: added import java.util.List;, import java.util.Map;."
+  ],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH LineCount AS (\n            SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n            FROM x_c7c8e1bd85f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\n            GROUP BY ol.CompanyId, ol.OrderId\n        )\n        SELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\n        FROM x_c7c8e1bd85f_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\n        INNER JOIN LineCount lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId\n        WHERE lc.Lines >= (SELECT MAX(m.Lines) FROM LineCount AS m)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "attempt": "ce1a0b41d0c-claude-haiku-5-5-api-3",
+  "cell": "ce1a0b41d0c",
+  "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOuterJoinWithAFilterInOn.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOuterJoinWithAFilterInOn.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOuterJoinWithAFilterInOn",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductName as col_0_0_, shoporderl1_.Description as col_1_0_ from x_ce1a0b41d0c_claude_haiku_5_5_api_3_n.ShopProducts shopproduc0_ left outer join x_ce1a0b41d0c_claude_haiku_5_5_api_3_n.ShopOrderLines shoporderl1_ on  (shoporderl1_.ProductId=shopproduc0_.ProductId and shoporderl1_.Quantity>5)",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+cell	input	target	variant	population	stratum
+c27ac0948e8	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c745bec1e5f	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c46c660a71c	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c1faae64351	adversarial-model/EFCore-Dapper-MF1	Dapper	no-schema	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c65fe417841	external/ambari-EclipseLink	Dapper	schema	external	case study|java>dotnet|ambari
+cc7df714763	external/ambari-EclipseLink	Dapper	no-schema	external	case study|java>dotnet|ambari
+cf08d97c986	external/ambari-EclipseLink	Hibernate	schema	external	case study|java>java|ambari
+c19fcfd9910	external/ambari-EclipseLink	Hibernate	no-schema	external	case study|java>java|ambari
+c3a9c4ce6d8	matrix/AggregateOverTheWholeResult-Dapper	EFCore	schema	matrix	query category|dotnet>dotnet|AggregateOverTheWholeResult
+c167dfc9294	matrix/AggregateOverTheWholeResult-Dapper	EFCore	no-schema	matrix	query category|dotnet>dotnet|AggregateOverTheWholeResult

@@ -1,0 +1,167 @@
+{
+  "attempt": "c1919a05092-claude-sonnet-5-5-api-3",
+  "cell": "c1919a05092",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels-2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCustomerLabels-2.cs(5,21): error CS0101: The namespace 'Shop' already contains a definition for 'FindCustomerLabels'",
+    "FindCustomerLabels-2.cs(7,30): error CS0111: Type 'FindCustomerLabels' already defines a member called 'FindCustomerLabelsQuery' with the same parameter types"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

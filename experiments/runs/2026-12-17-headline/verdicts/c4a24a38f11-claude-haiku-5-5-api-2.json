@@ -1,0 +1,124 @@
+{
+  "attempt": "c4a24a38f11-claude-haiku-5-5-api-2",
+  "cell": "c4a24a38f11",
+  "input": "adversarial-model/Hibernate-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCard.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProfile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderNote.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCardNumbers.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindNicknames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNicknames.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderNotes.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindShipmentOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentOrders.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.Name as col_0_0_, shopcard1_.CardNumber as col_1_0_ from x_c4a24a38f11_claude_haiku_5_5_api_2.ShopCustomers shopcustom0_ inner join x_c4a24a38f11_claude_haiku_5_5_api_2.ShopCards shopcard1_ on shopcustom0_.CustomerId=shopcard1_.CustomerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.Name as col_0_0_, shopprofil1_.Nickname as col_1_0_ from x_c4a24a38f11_claude_haiku_5_5_api_2.ShopCustomers shopcustom0_ inner join x_c4a24a38f11_claude_haiku_5_5_api_2.ShopProfiles shopprofil1_ on shopcustom0_.CustomerId=shopprofil1_.CustomerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderNotes",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: could not resolve property: CompanyId of: Shop.ShopOrder [select o.CompanyId as CompanyId, o.OrderId as OrderId, n.Text as Text\nfrom ShopOrder o\n    join o.Note n]",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentOrders",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: could not resolve property: CompanyId of: Shop.ShopOrder [select s.ShipmentId as ShipmentId, o.CompanyId as CompanyId, o.OrderId as OrderId, o.PlacedBy as PlacedBy\nfrom ShopShipment s\n    join s.Order o]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "cc9074b335d-claude-haiku-5-5-api-3",
+  "cell": "cc9074b335d",
+  "input": "matrix/InOverASetOperation-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindInOverASetOperation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindInOverASetOperation.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInOverASetOperation",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName, p.UnitPrice FROM x_cc9074b335d_claude_haiku_5_5_api_3_n.ShopProducts AS p\n    WHERE p.ProductId IN (SELECT ol.ProductId FROM x_cc9074b335d_claude_haiku_5_5_api_3_n.ShopOrderLines AS ol WHERE ol.Quantity > 5\n                          UNION\n                          SELECT l.ToProductId FROM x_cc9074b335d_claude_haiku_5_5_api_3_n.ShopProductLinks AS l WHERE l.FromProductId = 4)",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

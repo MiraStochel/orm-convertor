@@ -1,0 +1,104 @@
+{
+  "attempt": "cd2403c1935-orm-convertor-2-5-0-tool-1",
+  "cell": "cd2403c1935",
+  "input": "matrix/CoalesceInAFilter-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method Query is wrapped in the public static class QueryQuery of the namespace Shop.",
+    "CSharpLinqQuery.cs: the bare method Query is wrapped in the public static class CSharpLinqQueryWrapper of the namespace Shop.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindCoalesceInAFilter",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.CustomerId as customerid1_0_, shopcustom0_.Name as name2_0_, shopcustom0_.Notes as notes3_0_ from x_cd2403c1935_orm_convertor_2_5_0_tool_1_n.ShopCustomers shopcustom0_ where coalesce(shopcustom0_.Notes, 'none')='none'",
+      "seconds": 0.01,
+      "notes": [
+        "the method is QueryQuery.Query, the only query of the reply for the only item of the input",
+        "2 methods are named Query; the one in a file of role CSharpQuery (QueryQuery) is run"
+      ]
+    }
+  ]
+}

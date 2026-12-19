@@ -1,0 +1,39 @@
+{
+  "attempt": "ca625d9b138-orm-convertor-2-5-0-tool-1",
+  "cell": "ca625d9b138",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindOrderingByAnUnprojectedKeyUnderASlice is wrapped in the public static class FindOrderingByAnUnprojectedKeyUnderASliceQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) p.ProductName AS ProductName, COUNT(*) AS Lines\r\nFROM x_ca625d9b138_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\nINNER JOIN x_ca625d9b138_orm_convertor_2_5_0_tool_1_n.ShopProducts p ON p.ProductId = ol.ProductId\r\nGROUP BY p.ProductId, p.ProductName\r\nORDER BY Lines DESC, p.ProductId ASC",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

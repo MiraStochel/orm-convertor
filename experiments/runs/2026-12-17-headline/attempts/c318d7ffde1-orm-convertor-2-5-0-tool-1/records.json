@@ -1,0 +1,122 @@
+[
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": 30,
+    "entity": "ShopCustomer",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": "ShopMapper.xml",
+    "query": null,
+    "reason": "The source marks CustomerId as the identity of a result row, which is what MyBatis means by <id> - not the primary key of the table, which MyBatis never states; the key was therefore not read and a database catalog can supply it (F6)."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": 30,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": "ShopMapper.xml",
+    "query": null,
+    "reason": "The source marks CompanyId, OrderId as the identity of a result row, which is what MyBatis means by <id> - not the primary key of the table, which MyBatis never states; the key was therefore not read and a database catalog can supply it (F6)."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": 30,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": "ShopMapper.xml",
+    "query": null,
+    "reason": "The source marks CompanyId, OrderId, LineNumber as the identity of a result row, which is what MyBatis means by <id> - not the primary key of the table, which MyBatis never states; the key was therefore not read and a database catalog can supply it (F6)."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": 30,
+    "entity": "ShopOrderLineAllocation",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": "ShopMapper.xml",
+    "query": null,
+    "reason": "The source marks CompanyId, OrderId, LineNumber, AllocationId as the identity of a result row, which is what MyBatis means by <id> - not the primary key of the table, which MyBatis never states; the key was therefore not read and a database catalog can supply it (F6)."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": 30,
+    "entity": "ShopProduct",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": "ShopMapper.xml",
+    "query": null,
+    "reason": "The source marks ProductId as the identity of a result row, which is what MyBatis means by <id> - not the primary key of the table, which MyBatis never states; the key was therefore not read and a database catalog can supply it (F6)."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": 30,
+    "entity": "ShopDepartment",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": "ShopMapper.xml",
+    "query": null,
+    "reason": "The source marks DepartmentId as the identity of a result row, which is what MyBatis means by <id> - not the primary key of the table, which MyBatis never states; the key was therefore not read and a database catalog can supply it (F6)."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": 30,
+    "entity": "ShopProductLink",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": "ShopMapper.xml",
+    "query": null,
+    "reason": "The source marks LinkId as the identity of a result row, which is what MyBatis means by <id> - not the primary key of the table, which MyBatis never states; the key was therefore not read and a database catalog can supply it (F6)."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 30,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": "FindGroupingByAnExpressionMapper.xml",
+    "query": "findGroupingByAnExpression",
+    "reason": "The statement states resultType=\"ShopOrder\", which says how its result is mapped; the query representation does not carry it, so it was dropped and the result type is derived from the table."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 20,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": null,
+    "feature": 1,
+    "unit": "FindGroupingByAnExpressionMapper.xml",
+    "query": "findGroupingByAnExpression",
+    "reason": "No entity was mapped to table 'exp.ShopOrders', so the entity name 'ShopOrder' was derived from it."
+  }
+]

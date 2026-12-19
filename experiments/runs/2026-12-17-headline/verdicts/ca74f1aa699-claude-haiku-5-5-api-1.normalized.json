@@ -1,0 +1,72 @@
+{
+  "attempt": "ca74f1aa699-claude-haiku-5-5-api-1",
+  "cell": "ca74f1aa699",
+  "input": "adversarial-model/NHibernate-MyBatis-MF1",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCardNumbers.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name], k.[CardNumber] AS [CardNumber]\n    FROM [x_ca74f1aa699_claude_haiku_5_5_api_1_n].[ShopCustomers] AS c\n    INNER JOIN [x_ca74f1aa699_claude_haiku_5_5_api_1_n].[ShopCards] AS k ON k.[OwnerId] = c.[CustomerId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name], p.[Nickname] AS [Nickname]\n    FROM [x_ca74f1aa699_claude_haiku_5_5_api_1_n].[ShopCustomers] AS c\n    INNER JOIN [x_ca74f1aa699_claude_haiku_5_5_api_1_n].[ShopProfiles] AS p ON p.[ProfileId] = c.[CustomerId]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

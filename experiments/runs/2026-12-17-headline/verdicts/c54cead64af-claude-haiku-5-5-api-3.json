@@ -1,0 +1,36 @@
+{
+  "attempt": "c54cead64af-claude-haiku-5-5-api-3",
+  "cell": "c54cead64af",
+  "input": "matrix/CaseNestedInAnElseInAProjection-NHibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCaseNestedInAnElseInAProjection.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseNestedInAnElseInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[LineNumber], CASE\r\n    WHEN [s].[Quantity] > 10 THEN N'bulk'\r\n    WHEN [s].[Quantity] > 5 THEN N'several'\r\n    ELSE N'single'\r\nEND AS [Volume]\r\nFROM [x_c54cead64af_claude_haiku_5_5_api_3].[ShopOrderLines] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

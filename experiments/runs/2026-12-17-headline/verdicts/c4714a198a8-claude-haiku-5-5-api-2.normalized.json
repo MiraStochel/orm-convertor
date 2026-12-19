@@ -1,0 +1,76 @@
+{
+  "attempt": "c4714a198a8-claude-haiku-5-5-api-2",
+  "cell": "c4714a198a8",
+  "input": "matrix/ScalarSubqueryAgainstABoundValue-EFCore",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select so1_0.CompanyId,so1_0.OrderId,so1_0.CustomerId,so1_0.IsCancelled,so1_0.PlacedAt from x_c4714a198a8_claude_haiku_5_5_api_2_n.ShopOrders so1_0 where (select count_big(sol1_0.LineNumber) from x_c4714a198a8_claude_haiku_5_5_api_2_n.ShopOrderLines sol1_0 where sol1_0.CompanyId=so1_0.CompanyId and sol1_0.OrderId=so1_0.OrderId)>=?",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

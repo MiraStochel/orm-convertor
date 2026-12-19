@@ -1,0 +1,72 @@
+{
+  "attempt": "c59ffe0787b-orm-convertor-2-5-0-tool-1",
+  "cell": "c59ffe0787b",
+  "input": "adversarial-tool/NHibernate-MyBatis-TF1",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCounts",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no mapper interface method"]
+    },
+    {
+      "name": "FindOpenOrderTotals",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no mapper interface method"]
+    }
+  ]
+}

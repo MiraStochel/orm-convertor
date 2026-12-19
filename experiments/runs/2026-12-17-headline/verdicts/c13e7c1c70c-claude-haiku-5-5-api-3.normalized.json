@@ -1,0 +1,76 @@
+{
+  "attempt": "c13e7c1c70c-claude-haiku-5-5-api-3",
+  "cell": "c13e7c1c70c",
+  "input": "matrix/AverageInFloatingPoint-Hibernate",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInFloatingPoint",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, 5.5],
+        [4, 1.5],
+        [6, 6.5]
+      ],
+      "extraRows": [
+        [1, 5],
+        [4, 1],
+        [6, 6]
+      ],
+      "error": null,
+      "sql": "select shoporderl0_.ProductId as col_0_0_, avg(shoporderl0_.Quantity) as col_1_0_ from x_c13e7c1c70c_claude_haiku_5_5_api_3_n.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

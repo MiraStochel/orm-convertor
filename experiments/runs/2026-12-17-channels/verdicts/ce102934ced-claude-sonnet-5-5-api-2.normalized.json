@@ -1,0 +1,159 @@
+{
+  "attempt": "ce102934ced-claude-sonnet-5-5-api-2",
+  "cell": "ce102934ced",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PaymentRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByName.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductPage.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPremiumProducts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerIdsByEmail.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDiscontinuedProducts.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 120.00, "2025-01-10T09:00:00.000", "4242"],
+        [4, 3, 560.00, "2025-02-20T08:15:00.000", "0005"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [PaymentId], [CustomerId], [Amount], [PaidAt], [CardLast4] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[Payments] WHERE [Discriminator] = N'CardPayment' AND [Amount] >= @minAmount",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [1, "Novak", "orders@novak-trading.example.org"]
+      ],
+      "extraRows": [
+        [4, "Novak", "petra.novak@example.com"]
+      ],
+      "error": null,
+      "sql": "SELECT [CustomerId], [Name], [Email] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopCustomers] WHERE [Name] = @name OR (@name IS NULL AND [Name] IS NULL)",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bauer", "jan.bauer@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId], [Name], [Email] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopCustomers] WHERE [Name] = @name OR (@name IS NULL AND [Name] IS NULL)",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopProducts] ORDER BY [ProductName], [ProductId] OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Widget", "SKU-W1", 120.0000, false]
+      ],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopProducts] WHERE [IsDiscontinued] = 0 AND [UnitPrice] >= @threshold",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [PaymentId], [CustomerId], [Amount], [PaidAt] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[Payments] WHERE [CustomerId] = @customerId ORDER BY [PaidAt], [PaymentId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopCustomers] WHERE [Email] LIKE N'%' + @pattern ESCAPE N'\\'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopProducts] WHERE [IsDiscontinued] = 1",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

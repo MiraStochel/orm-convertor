@@ -1,0 +1,187 @@
+{
+  "attempt": "c53e3198e66-orm-convertor-2-5-0-tool-1",
+  "cell": "c53e3198e66",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Group.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Group.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Setting.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Setting.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery2.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery3.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery4.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery.cs(1,44): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(3,26): error CS0246: The type or namespace name 'Order' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(4,29): error CS0246: The type or namespace name 'User' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(5,29): error CS0246: The type or namespace name 'Group' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery2.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(3,26): error CS0246: The type or namespace name 'Setting' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery3.cs(1,42): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(3,26): error CS0246: The type or namespace name 'Order' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery4.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(3,26): error CS0246: The type or namespace name 'Product' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,40): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,39): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,38): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,42): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

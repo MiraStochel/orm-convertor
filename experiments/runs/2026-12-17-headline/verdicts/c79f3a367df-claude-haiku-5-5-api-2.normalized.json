@@ -1,0 +1,64 @@
+{
+  "attempt": "c79f3a367df-claude-haiku-5-5-api-2",
+  "cell": "c79f3a367df",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "with Walk as (\n        select l.ToProductId as ProductId,\n               concat(cast(',1,' as varchar(max)), cast(l.ToProductId as varchar(20)), ',') as Path\n        from x_c79f3a367df_claude_haiku_5_5_api_2_n.ShopProductLinks l\n        where l.FromProductId = 1\n        union all\n        select n.ToProductId as ProductId,\n               concat(w.Path, cast(n.ToProductId as varchar(20)), ',') as Path\n        from Walk w\n        join x_c79f3a367df_claude_haiku_5_5_api_2_n.ShopProductLinks n on n.FromProductId = w.ProductId\n        where w.Path not like concat('%,', cast(n.ToProductId as varchar(20)), ',%')\n    )\n    select distinct w.ProductId as ProductId\n    from Walk w\n    OPTION (MAXRECURSION 10)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

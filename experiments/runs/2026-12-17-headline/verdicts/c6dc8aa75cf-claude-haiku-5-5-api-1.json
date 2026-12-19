@@ -1,0 +1,60 @@
+{
+  "attempt": "c6dc8aa75cf-claude-haiku-5-5-api-1",
+  "cell": "c6dc8aa75cf",
+  "input": "matrix/CountOverDistinctValues-MyBatis",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCountOverDistinctValues.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCountOverDistinctValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], COUNT(DISTINCT ([s].[OrderId])) AS [Orders]\r\nFROM [x_c6dc8aa75cf_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

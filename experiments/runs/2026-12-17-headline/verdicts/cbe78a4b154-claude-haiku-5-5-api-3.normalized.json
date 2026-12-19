@@ -1,0 +1,64 @@
+{
+  "attempt": "cbe78a4b154-claude-haiku-5-5-api-3",
+  "cell": "cbe78a4b154",
+  "input": "matrix/SetOperationChain-EclipseLink",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindSetOperationChain.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindSetOperationChain.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSetOperationChain",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[Description] AS [Text]\n    FROM [x_cbe78a4b154_claude_haiku_5_5_api_3_n].[ShopOrderLines] ol\n    WHERE ol.[Quantity] > 5\n    UNION\n    SELECT p.[ProductName] AS [Text]\n    FROM [x_cbe78a4b154_claude_haiku_5_5_api_3_n].[ShopProducts] p\n    WHERE p.[UnitPrice] > 100\n    EXCEPT\n    SELECT p.[ProductName] AS [Text]\n    FROM [x_cbe78a4b154_claude_haiku_5_5_api_3_n].[ShopProducts] p\n    WHERE p.[UnitPrice] < 20",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

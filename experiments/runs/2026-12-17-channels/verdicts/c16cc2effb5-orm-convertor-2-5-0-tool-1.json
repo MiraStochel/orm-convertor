@@ -1,0 +1,194 @@
+{
+  "attempt": "c16cc2effb5-orm-convertor-2-5-0-tool-1",
+  "cell": "c16cc2effb5",
+  "input": "adversarial-model/Dapper-Hibernate-M1",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Country.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Address.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "JavaQuery.java(1,42): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery",
+    "JavaQuery.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery",
+    "JavaQuery2.java(1,40): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery2",
+    "JavaQuery2.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery2",
+    "JavaQuery3.java(1,42): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery3",
+    "JavaQuery3.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery3",
+    "JavaQuery4.java(1,40): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery4",
+    "JavaQuery4.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery4",
+    "JavaQuery5.java(1,44): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery5",
+    "JavaQuery5.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery5",
+    "JavaQuery6.java(1,37): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery6",
+    "JavaQuery6.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery6",
+    "JavaQuery7.java(1,38): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery7",
+    "JavaQuery7.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery7",
+    "JavaQuery.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery2.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery3.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery4.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery5.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery6.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery7.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerCities",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findRevenueByCountry",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCzechCustomers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findInvoiceAges",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

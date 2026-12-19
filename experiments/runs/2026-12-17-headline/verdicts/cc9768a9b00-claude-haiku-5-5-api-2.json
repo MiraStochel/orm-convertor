@@ -1,0 +1,36 @@
+{
+  "attempt": "cc9768a9b00-claude-haiku-5-5-api-2",
+  "cell": "cc9768a9b00",
+  "input": "matrix/CorrelatedExistsOverThreeColumns-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCorrelatedExistsOverThreeColumns.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCorrelatedExistsOverThreeColumns",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId], ol.[Description], ol.[Quantity], ol.[UnitPrice]\nFROM [x_cc9768a9b00_claude_haiku_5_5_api_2].[ShopOrderLines] AS ol\nWHERE EXISTS (\n    SELECT a.[AllocationId]\n    FROM [x_cc9768a9b00_claude_haiku_5_5_api_2].[ShopOrderLineAllocations] AS a\n    WHERE a.[CompanyId] = ol.[CompanyId]\n      AND a.[OrderId] = ol.[OrderId]\n      AND a.[LineNumber] = ol.[LineNumber])",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

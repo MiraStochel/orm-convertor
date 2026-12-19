@@ -1,0 +1,159 @@
+{
+  "attempt": "cb706197e76-claude-sonnet-5-5-api-3",
+  "cell": "cb706197e76",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPasswordQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategoryListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemListByProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetSequenceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

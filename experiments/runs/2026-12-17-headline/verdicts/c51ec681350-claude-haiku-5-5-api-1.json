@@ -1,0 +1,60 @@
+{
+  "attempt": "c51ec681350-claude-haiku-5-5-api-1",
+  "cell": "c51ec681350",
+  "input": "matrix/GroupingOverAGroupedResult-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindGroupingOverAGroupedResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingOverAGroupedResult",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT lc.Lines AS Lines, COUNT(*) AS Orders\nFROM (SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n      FROM [x_c51ec681350_claude_haiku_5_5_api_1].[ShopOrderLines] ol\n      GROUP BY ol.CompanyId, ol.OrderId) lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

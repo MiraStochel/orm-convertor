@@ -1,0 +1,63 @@
+{
+  "attempt": "c91b14e487c-orm-convertor-2-5-0-tool-1",
+  "cell": "c91b14e487c",
+  "input": "matrix/CountOverDistinctValues-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindCountOverDistinctValues is wrapped in the public static class FindCountOverDistinctValuesQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindCountOverDistinctValues",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopOrderLine'.",
+      "sql": null,
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

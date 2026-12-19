@@ -1,0 +1,60 @@
+{
+  "attempt": "c1725dc92b8-claude-haiku-5-5-api-3",
+  "cell": "c1725dc92b8",
+  "input": "matrix/LikeWithAnEscapedWildcard-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindLikeWithAnEscapedWildcard.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["FindLikeWithAnEscapedWildcard.cs(10,66): error CS1503: Argument 4: cannot convert from 'char' to 'string?'"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindLikeWithAnEscapedWildcard",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

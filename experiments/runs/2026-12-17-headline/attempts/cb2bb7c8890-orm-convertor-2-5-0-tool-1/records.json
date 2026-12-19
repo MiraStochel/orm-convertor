@@ -1,0 +1,74 @@
+[
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopCustomer",
+    "property": "CustomerId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "EF Core pins an IDENTITY column only through the fluent UseIdentityColumn, which the artifact does not use; the key is generated on add and the provider's default strategy makes the column IDENTITY, but a model-level UseHiLo() or UseKeySequences() would change that (decision 187)."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopProduct",
+    "property": "ProductId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; EF Core generates the value of a single-property integer or Guid key on its own, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopDepartment",
+    "property": "DepartmentId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; EF Core generates the value of a single-property integer or Guid key on its own, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopProductLink",
+    "property": "LinkId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; EF Core generates the value of a single-property integer or Guid key on its own, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 7,
+    "framework": 30,
+    "artifact": 20,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 15,
+    "unit": "FindRecursiveWalkOfACyclicGraph.query.java",
+    "query": "query",
+    "reason": "The query reads the recursive definition 'Walk', which the query language of EFCore cannot express, so the whole query was written in the native SQL of SqlServer2022 and handed to DatabaseFacade.SqlQuery and DbSet.FromSql; the artifact is bound to that dialect."
+  }
+]

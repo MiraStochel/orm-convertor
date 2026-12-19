@@ -1,0 +1,1994 @@
+{
+  "protocol": "1",
+  "created": "2026-12-17",
+  "commit": "dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+  "treeClean": true,
+  "templates": {
+    "no-schema": "no-schema-1",
+    "schema": "schema-1"
+  },
+  "attemptsPerCell": 3,
+  "attemptsOf": {
+    "orm-convertor-2-5-0-tool": 1
+  },
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "seed": 20261218,
+  "sampling": {
+    "draw": "per stratum: pairs sorted ordinally, Fisher-Yates with SplitMix64 seeded by the SHA-256 of `<seed>|<population>|<stratum>`, the first `quota` pairs",
+    "strata": [
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|decimal arithmetic in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|the table name of a context's set",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|entity names shadowed by attributes in HQL joins",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|aggregates and concatenation over NULL and over nothing",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|HQL whose rows EclipseLink returns otherwise",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|LINQ shapes the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|a whole row per group and code before the query",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|a formula and a filtered collection",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|dynamic statements over a list test and a bound value",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|chinook",
+        "size": 4,
+        "quota": "all",
+        "drawn": 4
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|cofoundry",
+        "size": 2,
+        "quota": "all",
+        "drawn": 2
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|chinook",
+        "size": 6,
+        "quota": "all",
+        "drawn": 6
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|cofoundry",
+        "size": 3,
+        "quota": "all",
+        "drawn": 3
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|ambari",
+        "size": 3,
+        "quota": "all",
+        "drawn": 3
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|jpetstore",
+        "size": 3,
+        "quota": "all",
+        "drawn": 3
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|keycloak",
+        "size": 3,
+        "quota": "all",
+        "drawn": 3
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|ambari",
+        "size": 2,
+        "quota": "all",
+        "drawn": 2
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|jpetstore",
+        "size": 2,
+        "quota": "all",
+        "drawn": 2
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|keycloak",
+        "size": 2,
+        "quota": "all",
+        "drawn": 2
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|AggregateOverTheWholeResult",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|AggregationGroupingAndHaving",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ArithmeticInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|AverageInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|AverageInFloatingPoint",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|BestRowPerGroup",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CaseInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CaseNestedInAnElseInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CaseOverExistsInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CastInAConcatenation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CoalesceInAFilter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CollectionParameter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CollectionParameterOverAnIntermediateResult",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ConcatenationOverANullableColumn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ConstantOfAMoment",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CorrelatedExistsOverThreeColumns",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CorrelatedExistsWithAJoin",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CountOverDistinctValues",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|CrossJoinWithTheConditionInWhere",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|DateArithmetic",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|DistinctProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|Filtering",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|FunctionInAFilter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|GroupingByAnExpression",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|GroupingOverAGroupedResult",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|InListWithABoundValue",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|InOverAListOfValues",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|InOverASetOperation",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|IntermediateResultReadTwice",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|JoinBeyondEqualities",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|JoinOverTwoColumns",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|LikeWithABoundPrefix",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|LikeWithAnAnchoredPattern",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|LikeWithAnEscapedWildcard",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ListAggregation",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ListAggregationOverACorrelatedSubquery",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|NativeSqlInCode",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|NestedInUnderADisjunctionAsTheRightSideOfIn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|Ordering",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|OrderingByAnAggregate",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|OrderingByAnUnprojectedKeyUnderASlice",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|OuterJoinWithAFilterInOn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|PaginationWithBoundCounts",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|Projection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|QuantifiedComparisonOverAll",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|QuantifiedComparisonOverAny",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|RecursiveDescentOfAHierarchy",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|RecursiveWalkOfACyclicGraph",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|RoundingAndSquareRoot",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ScalarParameter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ScalarSubquery",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|ScalarSubqueryAgainstABoundValue",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|SetOperation",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|SetOperationChain",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|SubqueryAsTheRightSideOfIn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|SubqueryInAJoinCondition",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|SubqueryWithAJoinAsTheRightSideOfIn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>dotnet|WindowAggregate",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|AggregateOverTheWholeResult",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|AggregationGroupingAndHaving",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ArithmeticInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|AverageInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|AverageInFloatingPoint",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|BestRowPerGroup",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CaseInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CaseNestedInAnElseInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CaseOverExistsInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CastInAConcatenation",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CoalesceInAFilter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CollectionParameter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CollectionParameterOverAnIntermediateResult",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ConcatenationOverANullableColumn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ConstantOfAMoment",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CorrelatedExistsOverThreeColumns",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CorrelatedExistsWithAJoin",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CountOverDistinctValues",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|CrossJoinWithTheConditionInWhere",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|DateArithmetic",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|DistinctProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|Filtering",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|FunctionInAFilter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|GroupingByAnExpression",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|GroupingOverAGroupedResult",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|InListWithABoundValue",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|InOverAListOfValues",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|InOverASetOperation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|IntermediateResultReadTwice",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|JoinBeyondEqualities",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|JoinOverTwoColumns",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|LikeWithABoundPrefix",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|LikeWithAnAnchoredPattern",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|LikeWithAnEscapedWildcard",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ListAggregation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ListAggregationOverACorrelatedSubquery",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|NativeSqlInCode",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|NestedInUnderADisjunctionAsTheRightSideOfIn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|Ordering",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|OrderingByAnAggregate",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|OrderingByAnUnprojectedKeyUnderASlice",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|OuterJoinWithAFilterInOn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|PaginationWithBoundCounts",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|Projection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|QuantifiedComparisonOverAll",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|QuantifiedComparisonOverAny",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|RecursiveDescentOfAHierarchy",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|RecursiveWalkOfACyclicGraph",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|RoundingAndSquareRoot",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ScalarParameter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ScalarSubquery",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|ScalarSubqueryAgainstABoundValue",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|SetOperation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|SetOperationChain",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|SubqueryAsTheRightSideOfIn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|SubqueryInAJoinCondition",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|SubqueryWithAJoinAsTheRightSideOfIn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|dotnet>java|WindowAggregate",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|AggregateOverTheWholeResult",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|AggregationGroupingAndHaving",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ArithmeticInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|AverageInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|AverageInFloatingPoint",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|BestRowPerGroup",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CaseInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CaseNestedInAnElseInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CaseOverExistsInAProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CastInAConcatenation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CoalesceInAFilter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CollectionParameter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CollectionParameterOverAnIntermediateResult",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ConcatenationOverANullableColumn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ConstantOfAMoment",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CorrelatedExistsOverThreeColumns",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CorrelatedExistsWithAJoin",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CountOverDistinctValues",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|CrossJoinWithTheConditionInWhere",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|DateArithmetic",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|DistinctProjection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|Filtering",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|FunctionInAFilter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|GroupingByAnExpression",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|GroupingOverAGroupedResult",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|InListWithABoundValue",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|InOverAListOfValues",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|InOverASetOperation",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|IntermediateResultReadTwice",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|JoinBeyondEqualities",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|JoinOverTwoColumns",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|LikeWithABoundPrefix",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|LikeWithAnAnchoredPattern",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|LikeWithAnEscapedWildcard",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ListAggregation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ListAggregationOverACorrelatedSubquery",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|NativeSqlInCode",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|NestedInUnderADisjunctionAsTheRightSideOfIn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|Ordering",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|OrderingByAnAggregate",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|OrderingByAnUnprojectedKeyUnderASlice",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|OuterJoinWithAFilterInOn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|PaginationWithBoundCounts",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|Projection",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|QuantifiedComparisonOverAll",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|QuantifiedComparisonOverAny",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|RecursiveDescentOfAHierarchy",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|RecursiveWalkOfACyclicGraph",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|RoundingAndSquareRoot",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ScalarParameter",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ScalarSubquery",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|ScalarSubqueryAgainstABoundValue",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|SetOperation",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|SetOperationChain",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|SubqueryAsTheRightSideOfIn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|SubqueryInAJoinCondition",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|SubqueryWithAJoinAsTheRightSideOfIn",
+        "size": 9,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>dotnet|WindowAggregate",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|AggregateOverTheWholeResult",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|AggregationGroupingAndHaving",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ArithmeticInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|AverageInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|AverageInFloatingPoint",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|BestRowPerGroup",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CaseInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CaseNestedInAnElseInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CaseOverExistsInAProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CastInAConcatenation",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CoalesceInAFilter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CollectionParameter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CollectionParameterOverAnIntermediateResult",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ConcatenationOverANullableColumn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ConstantOfAMoment",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CorrelatedExistsOverThreeColumns",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CorrelatedExistsWithAJoin",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CountOverDistinctValues",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|CrossJoinWithTheConditionInWhere",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|DateArithmetic",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|DistinctProjection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|Filtering",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|FunctionInAFilter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|GroupingByAnExpression",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|GroupingOverAGroupedResult",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|InListWithABoundValue",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|InOverAListOfValues",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|InOverASetOperation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|IntermediateResultReadTwice",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|JoinBeyondEqualities",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|JoinOverTwoColumns",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|LikeWithABoundPrefix",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|LikeWithAnAnchoredPattern",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|LikeWithAnEscapedWildcard",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ListAggregation",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ListAggregationOverACorrelatedSubquery",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|NativeSqlInCode",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|NestedInUnderADisjunctionAsTheRightSideOfIn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|Ordering",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|OrderingByAnAggregate",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|OrderingByAnUnprojectedKeyUnderASlice",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|OuterJoinWithAFilterInOn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|PaginationWithBoundCounts",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|Projection",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|QuantifiedComparisonOverAll",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|QuantifiedComparisonOverAny",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|RecursiveDescentOfAHierarchy",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|RecursiveWalkOfACyclicGraph",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|RoundingAndSquareRoot",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ScalarParameter",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ScalarSubquery",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|ScalarSubqueryAgainstABoundValue",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|SetOperation",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|SetOperationChain",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|SubqueryAsTheRightSideOfIn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|SubqueryInAJoinCondition",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|SubqueryWithAJoinAsTheRightSideOfIn",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "matrix",
+        "stratum": "query category|java>java|WindowAggregate",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      }
+    ]
+  },
+  "producers": [
+    "orm-convertor-2-5-0-tool",
+    "claude-haiku-5-5-api"
+  ],
+  "assistance": [
+    "The tool, the judges and the drivers of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2026-12-17",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power",
+      "tool": {
+        "producer": "orm-convertor-2-5-0-tool",
+        "version": "2.5.0",
+        "commit": "dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+        "build": "dotnet publish -c Release from a checkout of the tag 2.5.0; the informational version of the published ORMConvertorAPI.dll reads 2.5.0+dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+        "instances": "two processes of that publish folder: one with its catalog on SQL Server LocalDB (variant schema), one without a catalog connection (variant no-schema)",
+        "attempts": "2026-12-17T16:52Z to 2026-12-17T17:05Z"
+      },
+      "model": {
+        "producer": "claude-haiku-5-5-api",
+        "driver": "attempt 1.0.0, protocol anthropic, one request at a time in the random order of the seed of the run",
+        "attempts": "2026-12-17T17:15Z to 2026-12-19T12:05Z"
+      },
+      "judges": {
+        "dotnet": "Judge built in Release from the commit of the run, on the host, over SQL Server LocalDB",
+        "java": "image experiments-judge-java built from the commit of the run, over the service sqlserver of judge/compose.yml"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2026-12-19",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "the power plan of the machine as it stood during the run: turbo on"
+    }
+  ],
+  "deviations": [
+    "The processor state of the site was read after the run only, not before it (METHODOLOGY 7).",
+    "The tool was timed without --cold: the producer file names no commands to restart an instance, so timings.tsv has no coldMs.",
+    "The producer file of the tool has no machine block, so the tool has no cost (METHODOLOGY 8).",
+    "The billed amount of the API key is not recorded in the run; the cost of the model is tokens at the list price of the producer file.",
+    "The attempts of claude-haiku-5-5-api were stopped on 2026-12-18 after 827 replies and continued the same day by the same command; one request was out when the driver stopped, its row was made again and its tokens are unknown.",
+    "The judging was stopped once by the host for low memory and continued by the same command, which judges only what has no verdict.",
+    "The run lists two of the three models of the headline run of METHODOLOGY 12: the tool and Claude Haiku 5.5. Further producers join by exp run add-producer."
+  ],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-0-tool": null,
+    "claude-haiku-5-5-api": "2026-06"
+  }
+}

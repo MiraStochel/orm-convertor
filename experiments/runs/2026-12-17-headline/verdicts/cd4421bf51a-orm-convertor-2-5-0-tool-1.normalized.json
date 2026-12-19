@@ -1,0 +1,207 @@
+{
+  "attempt": "cd4421bf51a-orm-convertor-2-5-0-tool-1",
+  "cell": "cd4421bf51a",
+  "input": "adversarial-tool/Dapper-EFCore-T1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindRunningQuantities is wrapped in the public static class FindRunningQuantitiesQuery of the namespace Shop.",
+    "CSharpQuery2.cs: the bare method FindPreviousOrderDates is wrapped in the public static class FindPreviousOrderDatesQuery of the namespace Shop.",
+    "CSharpQuery3.cs: the bare method FindPriceQuartiles is wrapped in the public static class FindPriceQuartilesQuery of the namespace Shop.",
+    "CSharpQuery4.cs: the bare method FindCustomerLabels is wrapped in the public static class FindCustomerLabelsQuery of the namespace Shop.",
+    "CSharpQuery5.cs: the bare method FindMonthEnds is wrapped in the public static class FindMonthEndsQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery2.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery3.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery4.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery5.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "status": "missing",
+      "expected": 8,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds"
+      ]
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds"
+      ]
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "missing",
+      "expected": 0,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds"
+      ]
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds"
+      ]
+    },
+    {
+      "name": "FindRunningQuantities",
+      "status": "failed",
+      "expected": 10,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopOrderLine'.",
+      "sql": null,
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopOrder'.",
+      "sql": null,
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopProduct'.",
+      "sql": null,
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopCustomer'.",
+      "sql": null,
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "status": "missing",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds"
+      ]
+    },
+    {
+      "name": "FindMonthEnds",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid object name 'ShopOrder'.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds"
+      ]
+    }
+  ]
+}

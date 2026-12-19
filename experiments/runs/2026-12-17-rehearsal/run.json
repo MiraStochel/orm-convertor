@@ -1,0 +1,67 @@
+{
+  "protocol": "1",
+  "created": "2026-12-17",
+  "commit": "dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+  "treeClean": true,
+  "templates": {
+    "no-schema": "no-schema-1",
+    "schema": "schema-1"
+  },
+  "attemptsPerCell": 1,
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "seed": null,
+  "sampling": null,
+  "producers": [
+    "orm-convertor-2-5-0-tool",
+    "claude-haiku-5-5-api"
+  ],
+  "assistance": [
+    "The tool, the judges and the drivers of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2026-12-17",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power",
+      "tool": {
+        "producer": "orm-convertor-2-5-0-tool",
+        "version": "2.5.0",
+        "commit": "dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+        "build": "dotnet publish -c Release from a checkout of the tag 2.5.0; the informational version of the published ORMConvertorAPI.dll reads 2.5.0+dbdc23c4176efa76b687d096f7a4a1d954e396ad",
+        "instances": "two processes of that publish folder: one with its catalog on SQL Server LocalDB (variant schema), one without a catalog connection (variant no-schema)",
+        "attempts": "2026-12-17T16:29Z"
+      },
+      "model": {
+        "producer": "claude-haiku-5-5-api",
+        "driver": "attempt 1.0.0, protocol anthropic, one request at a time in the random order of the seed of the run",
+        "attempts": "2026-12-17T16:29Z to 2026-12-17T16:48Z"
+      },
+      "judges": {
+        "dotnet": "Judge built in Release from the commit of the run, on the host, over SQL Server LocalDB",
+        "java": "image experiments-judge-java built from the commit of the run, over the service sqlserver of judge/compose.yml"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2026-12-19",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "the power plan of the machine as it stood during the run: turbo on"
+    }
+  ],
+  "deviations": [
+    "The processor state of the site was read after the run only, not before it (METHODOLOGY 7).",
+    "The tool was timed without --cold: the producer file names no commands to restart an instance, so timings.tsv has no coldMs.",
+    "The producer file of the tool has no machine block, so the tool has no cost (METHODOLOGY 8).",
+    "The billed amount of the API key is not recorded in the run; the cost of the model is tokens at the list price of the producer file.",
+    "A rehearsal (METHODOLOGY 10, step 2): ten cells picked by hand from the headline list, one attempt per cell. Its results are not reported."
+  ],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-0-tool": null,
+    "claude-haiku-5-5-api": "2026-06"
+  }
+}

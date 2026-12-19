@@ -1,0 +1,64 @@
+{
+  "attempt": "cf33c2a1f1a-claude-haiku-5-5-api-3",
+  "cell": "cf33c2a1f1a",
+  "input": "matrix/AggregateOverTheWholeResult-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(*) AS Lines, SUM(ol.Quantity) AS Quantity\n    FROM [x_cf33c2a1f1a_claude_haiku_5_5_api_3].[ShopOrderLines] AS ol\n    WHERE ol.Quantity > 5",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

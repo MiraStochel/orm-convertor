@@ -1,0 +1,61 @@
+{
+  "attempt": "c703c46564f-orm-convertor-2-5-0-tool-1",
+  "cell": "c703c46564f",
+  "input": "adversarial-model/Dapper-Hibernate-MF1",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindPriceHistory",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT h.ProductId, h.ValidFrom, h.Price\nFROM x_c703c46564f_orm_convertor_2_5_0_tool_1_n.ShopPriceHistory AS h",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPricesOf",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT h.ProductId, h.ValidFrom, h.Price\nFROM x_c703c46564f_orm_convertor_2_5_0_tool_1_n.ShopPriceHistory AS h\nWHERE h.ProductId = ?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

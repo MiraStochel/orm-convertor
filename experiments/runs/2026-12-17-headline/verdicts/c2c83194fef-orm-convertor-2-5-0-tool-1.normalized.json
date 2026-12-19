@@ -1,0 +1,95 @@
+{
+  "attempt": "c2c83194fef-orm-convertor-2-5-0-tool-1",
+  "cell": "c2c83194fef",
+  "input": "matrix/ConstantOfAMoment-EclipseLink",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public interface FindConstantOfAMomentMapper of the package Shop, which the mapper document of its statement names as its namespace; the file is named FindConstantOfAMomentMapper.java.",
+    "FindConstantOfAMomentMapper.java: added import java.util.List;."
+  ],
+  "items": [
+    {
+      "name": "FindConstantOfAMoment",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\n        FROM x_c2c83194fef_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\n        WHERE o.PlacedAt > '2025-01-01T00:00:00'",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

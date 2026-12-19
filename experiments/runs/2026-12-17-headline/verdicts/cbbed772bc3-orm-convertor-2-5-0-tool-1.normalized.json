@@ -1,0 +1,180 @@
+{
+  "attempt": "cbbed772bc3-orm-convertor-2-5-0-tool-1",
+  "cell": "cbbed772bc3",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery7.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 6 classes: Category, Item, LineItem, Order, Product, Sequence"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery4.java: the bare method is wrapped in the public class JavaQuery4 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery5.java: the bare method is wrapped in the public class JavaQuery5 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery6.java: the bare method is wrapped in the public class JavaQuery6 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery7.java: the bare method is wrapped in the public class JavaQuery7 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery8.java: the bare method is wrapped in the public class JavaQuery8 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery9.java: the bare method is wrapped in the public class JavaQuery9 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery10.java: the bare method is wrapped in the public class JavaQuery10 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery11.java: the bare method is wrapped in the public class JavaQuery11 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery12.java: the bare method is wrapped in the public class JavaQuery12 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery13.java: the bare method is wrapped in the public class JavaQuery13 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery14.java: the bare method is wrapped in the public class JavaQuery14 of the package org.mybatis.jpetstore.domain.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery4.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery5.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery6.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery7.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery8.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery9.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery10.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery11.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery12.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery13.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery14.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": []
+}

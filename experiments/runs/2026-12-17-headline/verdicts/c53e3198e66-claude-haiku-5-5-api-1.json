@@ -1,0 +1,120 @@
+{
+  "attempt": "c53e3198e66-claude-haiku-5-5-api-1",
+  "cell": "c53e3198e66",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Group.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Setting.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroup.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindSettingValue.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineAmounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductVersions.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.OrderId as col_0_0_, user1_.Login as col_1_0_ from x_c53e3198e66_claude_haiku_5_5_api_1.[Order] order0_ inner join x_c53e3198e66_claude_haiku_5_5_api_1.[User] user1_ on order0_.UserId=user1_.UserId inner join x_c53e3198e66_claude_haiku_5_5_api_1.[Group] group2_ on user1_.GroupId=group2_.GroupId where group2_.Name=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select setting0_.[Key] as col_0_0_, setting0_.[Value] as col_1_0_ from x_c53e3198e66_claude_haiku_5_5_api_1.Setting setting0_ where setting0_.[Key]=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.OrderId as col_0_0_, order0_.[Unit Price]*order0_.Quantity as col_1_0_ from x_c53e3198e66_claude_haiku_5_5_api_1.[Order] order0_",
+      "seconds": 0,
+      "notes": ["Amount: the reference gives decimal (Decimal), the query integer (Int32)"]
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.ProductId as col_0_0_, product0_.Version as col_1_0_ from x_c53e3198e66_claude_haiku_5_5_api_1.Products product0_",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "attempt": "c666cfe33cf-claude-haiku-5-5-api-2",
+  "cell": "c666cfe33cf",
+  "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindOuterJoinWithAFilterInOn.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOuterJoinWithAFilterInOn.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOuterJoinWithAFilterInOn",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sp1_0.ProductName,sol1_0.Description from x_c666cfe33cf_claude_haiku_5_5_api_2_n.ShopProducts sp1_0 left join x_c666cfe33cf_claude_haiku_5_5_api_2_n.ShopOrderLines sol1_0 on sol1_0.ProductId=sp1_0.ProductId and sol1_0.Quantity>5",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

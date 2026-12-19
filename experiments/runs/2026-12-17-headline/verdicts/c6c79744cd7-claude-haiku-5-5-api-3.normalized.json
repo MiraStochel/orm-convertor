@@ -1,0 +1,64 @@
+{
+  "attempt": "c6c79744cd7-claude-haiku-5-5-api-3",
+  "cell": "c6c79744cd7",
+  "input": "matrix/Filtering-EclipseLink",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopMappings.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindFiltering.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindFiltering",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_c6c79744cd7_claude_haiku_5_5_api_3_n.ShopOrderLines shoporderl0_ where (shoporderl0_.Quantity>? or shoporderl0_.UnitPrice>=?) and (shoporderl0_.Description is not null) and  not (shoporderl0_.ProductId=?)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

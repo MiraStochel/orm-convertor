@@ -1,0 +1,135 @@
+{
+  "attempt": "cdcdca05fd1-claude-haiku-5-5-api-1",
+  "cell": "cdcdca05fd1",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AccountRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ItemRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InventoryRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderStatusRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SignonRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ProfileRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BannerDataRecord.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AccountMapper.getAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AccountMapper.getAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CategoryMapper.getCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CategoryMapper.getCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapper.getItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapper.getItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapper.getInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LineItemMapper.getLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "OrderMapper.getOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "OrderMapper.getOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper.getProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper.getProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper.searchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SequenceMapper.getSequence.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Org.Mybatis.Jpetstore.Domain.Account is not registered as an entity type: it is marked [NotMapped]",
+    "Org.Mybatis.Jpetstore.Domain.Item is not registered as an entity type: it is marked [NotMapped]",
+    "Org.Mybatis.Jpetstore.Domain.Order is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": []
+}

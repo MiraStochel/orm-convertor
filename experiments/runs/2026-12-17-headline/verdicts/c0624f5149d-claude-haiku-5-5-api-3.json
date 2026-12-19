@@ -1,0 +1,44 @@
+{
+  "attempt": "c0624f5149d-claude-haiku-5-5-api-3",
+  "cell": "c0624f5149d",
+  "input": "matrix/Ordering-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdering.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdering.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdering",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(1,55): XML validation error: The 'default-package' attribute is not declared. ---> XmlSchemaValidationException: The 'default-package' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

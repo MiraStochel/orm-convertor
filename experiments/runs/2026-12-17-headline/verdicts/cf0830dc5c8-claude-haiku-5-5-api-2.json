@@ -1,0 +1,64 @@
+{
+  "attempt": "cf0830dc5c8-claude-haiku-5-5-api-2",
+  "cell": "cf0830dc5c8",
+  "input": "matrix/IntermediateResultReadTwice-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindIntermediateResultReadTwice.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindIntermediateResultReadTwice.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId AS CompanyId,\n               o.OrderId AS OrderId,\n               lc.Lines AS Lines\n        FROM x_cf0830dc5c8_claude_haiku_5_5_api_2.ShopOrders AS o\n        INNER JOIN (\n            SELECT ol.CompanyId AS CompanyId,\n                   ol.OrderId AS OrderId,\n                   COUNT(*) AS Lines\n            FROM x_cf0830dc5c8_claude_haiku_5_5_api_2.ShopOrderLines AS ol\n            GROUP BY ol.CompanyId, ol.OrderId\n        ) AS lc\n            ON lc.CompanyId = o.CompanyId\n           AND lc.OrderId = o.OrderId\n        WHERE lc.Lines >= (\n            SELECT MAX(m.Lines)\n            FROM (\n                SELECT COUNT(*) AS Lines\n                FROM x_cf0830dc5c8_claude_haiku_5_5_api_2.ShopOrderLines AS ol2\n                GROUP BY ol2.CompanyId, ol2.OrderId\n            ) AS m\n        )",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

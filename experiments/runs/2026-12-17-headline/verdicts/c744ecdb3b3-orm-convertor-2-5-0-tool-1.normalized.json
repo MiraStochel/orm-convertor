@@ -1,0 +1,101 @@
+{
+  "attempt": "c744ecdb3b3-orm-convertor-2-5-0-tool-1",
+  "cell": "c744ecdb3b3",
+  "input": "matrix/FunctionInAFilter-Hibernate",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindFunctionInAFilter is wrapped in the public static class FindFunctionInAFilterQuery of the namespace Shop.",
+    "CSharpLinqQuery.cs: the bare method FindFunctionInAFilter is wrapped in the public static class CSharpLinqQueryWrapper of the namespace Shop.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindFunctionInAFilter",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as productid1_4_, shopproduc0_.ProductName as productname2_4_, shopproduc0_.Sku as sku3_4_, shopproduc0_.UnitPrice as unitprice4_4_, shopproduc0_.IsDiscontinued as isdiscontinued5_4_ from x_c744ecdb3b3_orm_convertor_2_5_0_tool_1_n.ShopProducts shopproduc0_ where len(shopproduc0_.ProductName)=6",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindFunctionInAFilter; the one in a file of role CSharpQuery (FindFunctionInAFilterQuery) is run"]
+    }
+  ]
+}

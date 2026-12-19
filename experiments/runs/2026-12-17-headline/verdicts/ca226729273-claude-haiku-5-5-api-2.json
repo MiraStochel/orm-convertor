@@ -1,0 +1,76 @@
+{
+  "attempt": "ca226729273-claude-haiku-5-5-api-2",
+  "cell": "ca226729273",
+  "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/FindCrossJoinWithTheConditionInWhere.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere",
+      "status": "failed",
+      "expected": 7,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Could not resolve attribute 'Description' of 'Shop.ShopOrderLine' [select ol.Description as Text, o.CustomerId as CustomerId from ShopOrderLine ol, ShopOrder o where o.CompanyId = ol.CompanyId and o.OrderId = ol.OrderId and o.CustomerId > 0] ---> UnknownPathException: Could not resolve attribute 'Description' of 'Shop.ShopOrderLine' [select ol.Description as Text, o.CustomerId as CustomerId from ShopOrderLine ol, ShopOrder o where o.CompanyId = ol.CompanyId and o.OrderId = ol.OrderId and o.CustomerId > 0] ---> PathElementException: Could not resolve attribute 'Description' of 'Shop.ShopOrderLine'",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

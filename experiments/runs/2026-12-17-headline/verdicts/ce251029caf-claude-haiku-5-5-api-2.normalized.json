@@ -1,0 +1,78 @@
+{
+  "attempt": "ce251029caf-claude-haiku-5-5-api-2",
+  "cell": "ce251029caf",
+  "input": "matrix/QuantifiedComparisonOverAll-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAll.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAll",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [6, 5, "Drills"]
+      ],
+      "error": null,
+      "sql": "SELECT t0.DepartmentId, t0.Name, t0.ParentDepartmentId FROM x_ce251029caf_claude_haiku_5_5_api_2_n.ShopDepartments t0 WHERE NOT EXISTS (SELECT ? FROM x_ce251029caf_claude_haiku_5_5_api_2_n.ShopDepartments t1 WHERE ((t1.DepartmentId > t0.DepartmentId) AND NOT ((t0.DepartmentId < t1.ParentDepartmentId))))\n\tbind => [1]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

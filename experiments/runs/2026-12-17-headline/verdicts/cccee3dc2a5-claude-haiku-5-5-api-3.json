@@ -1,0 +1,64 @@
+{
+  "attempt": "cccee3dc2a5-claude-haiku-5-5-api-3",
+  "cell": "cccee3dc2a5",
+  "input": "matrix/ConstantOfAMoment-EclipseLink",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindConstantOfAMoment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindConstantOfAMoment.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindConstantOfAMoment",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\n    FROM x_cccee3dc2a5_claude_haiku_5_5_api_3.ShopOrders AS o\n    WHERE o.PlacedAt > CAST('2025-01-01 00:00:00' AS DATETIME2)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

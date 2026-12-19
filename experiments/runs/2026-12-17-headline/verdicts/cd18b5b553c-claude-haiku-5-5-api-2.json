@@ -1,0 +1,60 @@
+{
+  "attempt": "cd18b5b553c-claude-haiku-5-5-api-2",
+  "cell": "cd18b5b553c",
+  "input": "matrix/ConcatenationOverANullableColumn-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindConcatenationOverANullableColumn",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c.CustomerId as CustomerId, (c.Name + ' (' + c.Notes + ')') as Label\nfrom x_cd18b5b553c_claude_haiku_5_5_api_2.ShopCustomers c",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

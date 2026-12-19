@@ -1,0 +1,178 @@
+{
+  "attempt": "c04a7532392-claude-haiku-5-5-api-1",
+  "cell": "c04a7532392",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CardPayment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BankTransfer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PaymentRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByName.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductPage.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPremiumProducts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerIdsByEmail.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDiscontinuedProducts.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 120.00, "2025-01-10T09:00:00.000", "4242"],
+        [4, 3, 560.00, "2025-02-20T08:15:00.000", "0005"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PaymentId, CustomerId, Amount, PaidAt, CardLast4\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.Payments\nWHERE Discriminator = 'CardPayment'\n  AND Amount >= @minAmount",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [1, "Novak", "orders@novak-trading.example.org"]
+      ],
+      "extraRows": [
+        [4, "Novak", "petra.novak@example.com"]
+      ],
+      "error": null,
+      "sql": "SELECT CustomerId, Name, Email\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.ShopCustomers\nWHERE Name = @name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bauer", "jan.bauer@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CustomerId, Name, Email\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.ShopCustomers\nWHERE Name = @name",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.ShopProducts\nORDER BY ProductName, ProductId\nOFFSET @offset ROWS FETCH NEXT @size ROWS ONLY",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Widget", "SKU-W1", 120.0000, false]
+      ],
+      "error": null,
+      "sql": "SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.ShopProducts\nWHERE IsDiscontinued = 0\n  AND UnitPrice >= @premiumThreshold",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [3, 2, 35.50, "2025-02-03T16:45:00.000"],
+        [6, 2, 1500.00, "2025-03-15T14:20:00.000"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PaymentId, CustomerId, Amount, PaidAt\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.Payments\nWHERE CustomerId = @customerId\n  AND Discriminator IN ('CardPayment', 'BankTransfer')\nORDER BY PaidAt, PaymentId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CustomerId\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.ShopCustomers\nWHERE Email LIKE @pattern ESCAPE '\\'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.ShopProducts\nWHERE IsDiscontinued = 1",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

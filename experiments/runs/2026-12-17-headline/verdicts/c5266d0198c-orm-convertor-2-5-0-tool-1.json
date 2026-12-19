@@ -1,0 +1,129 @@
+{
+  "attempt": "c5266d0198c-orm-convertor-2-5-0-tool-1",
+  "cell": "c5266d0198c",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "JavaQuery.java(1,41): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery",
+    "JavaQuery.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery",
+    "JavaQuery2.java(1,35): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery2",
+    "JavaQuery2.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery2",
+    "JavaQuery3.java(1,35): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery3",
+    "JavaQuery3.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery3",
+    "JavaQuery4.java(1,35): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery4",
+    "JavaQuery4.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery4",
+    "JavaQuery.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery2.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery3.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery4.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

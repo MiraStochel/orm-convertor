@@ -1,0 +1,618 @@
+FILE: ShopCustomer.java | JavaEntity
+```java
+package Shop;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "ShopCustomers", schema = "{{schema}}")
+public class ShopCustomer {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "CustomerId")
+    private Integer CustomerId;
+
+    @Column(name = "Name", nullable = false)
+    private String Name;
+
+    @Column(name = "Notes", nullable = true)
+    private String Notes;
+
+    public Integer getCustomerId() {
+        return CustomerId;
+    }
+
+    public void setCustomerId(Integer value) {
+        this.CustomerId = value;
+    }
+
+    public String getName() {
+        return Name;
+    }
+
+    public void setName(String value) {
+        this.Name = value;
+    }
+
+    public String getNotes() {
+        return Notes;
+    }
+
+    public void setNotes(String value) {
+        this.Notes = value;
+    }
+}
+```
+
+FILE: ShopOrder.java | JavaEntity
+```java
+package Shop;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Table;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+@Entity
+@Table(name = "ShopOrders", schema = "{{schema}}")
+@IdClass(ShopOrder.ShopOrderId.class)
+public class ShopOrder {
+
+    @Id
+    @Column(name = "CompanyId")
+    private Integer CompanyId;
+
+    @Id
+    @Column(name = "OrderId")
+    private Integer OrderId;
+
+    @Column(name = "CustomerId", nullable = false)
+    private int CustomerId;
+
+    @Column(name = "PlacedAt", nullable = false)
+    private LocalDateTime PlacedAt;
+
+    @Column(name = "IsCancelled", nullable = false)
+    private boolean IsCancelled;
+
+    public static class ShopOrderId implements Serializable {
+        private Integer CompanyId;
+        private Integer OrderId;
+
+        public ShopOrderId() {
+        }
+
+        public ShopOrderId(Integer CompanyId, Integer OrderId) {
+            this.CompanyId = CompanyId;
+            this.OrderId = OrderId;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            return obj instanceof ShopOrderId other
+                && Objects.equals(CompanyId, other.CompanyId)
+                && Objects.equals(OrderId, other.OrderId);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(CompanyId, OrderId);
+        }
+    }
+
+    public Integer getCompanyId() {
+        return CompanyId;
+    }
+
+    public void setCompanyId(Integer value) {
+        this.CompanyId = value;
+    }
+
+    public Integer getOrderId() {
+        return OrderId;
+    }
+
+    public void setOrderId(Integer value) {
+        this.OrderId = value;
+    }
+
+    public int getCustomerId() {
+        return CustomerId;
+    }
+
+    public void setCustomerId(int value) {
+        this.CustomerId = value;
+    }
+
+    public LocalDateTime getPlacedAt() {
+        return PlacedAt;
+    }
+
+    public void setPlacedAt(LocalDateTime value) {
+        this.PlacedAt = value;
+    }
+
+    public boolean isIsCancelled() {
+        return IsCancelled;
+    }
+
+    public void setIsCancelled(boolean value) {
+        this.IsCancelled = value;
+    }
+}
+```
+
+FILE: ShopOrderLine.java | JavaEntity
+```java
+package Shop;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Table;
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Objects;
+
+@Entity
+@Table(name = "ShopOrderLines", schema = "{{schema}}")
+@IdClass(ShopOrderLine.ShopOrderLineId.class)
+public class ShopOrderLine {
+
+    @Id
+    @Column(name = "CompanyId")
+    private Integer CompanyId;
+
+    @Id
+    @Column(name = "OrderId")
+    private Integer OrderId;
+
+    @Id
+    @Column(name = "LineNumber")
+    private Integer LineNumber;
+
+    @Column(name = "ProductId", nullable = false)
+    private int ProductId;
+
+    @Column(name = "Description", nullable = false)
+    private String Description;
+
+    @Column(name = "Quantity", nullable = false)
+    private int Quantity;
+
+    @Column(name = "UnitPrice", nullable = false)
+    private BigDecimal UnitPrice;
+
+    public static class ShopOrderLineId implements Serializable {
+        private Integer CompanyId;
+        private Integer OrderId;
+        private Integer LineNumber;
+
+        public ShopOrderLineId() {
+        }
+
+        public ShopOrderLineId(Integer CompanyId, Integer OrderId, Integer LineNumber) {
+            this.CompanyId = CompanyId;
+            this.OrderId = OrderId;
+            this.LineNumber = LineNumber;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            return obj instanceof ShopOrderLineId other
+                && Objects.equals(CompanyId, other.CompanyId)
+                && Objects.equals(OrderId, other.OrderId)
+                && Objects.equals(LineNumber, other.LineNumber);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(CompanyId, OrderId, LineNumber);
+        }
+    }
+
+    public Integer getCompanyId() {
+        return CompanyId;
+    }
+
+    public void setCompanyId(Integer value) {
+        this.CompanyId = value;
+    }
+
+    public Integer getOrderId() {
+        return OrderId;
+    }
+
+    public void setOrderId(Integer value) {
+        this.OrderId = value;
+    }
+
+    public Integer getLineNumber() {
+        return LineNumber;
+    }
+
+    public void setLineNumber(Integer value) {
+        this.LineNumber = value;
+    }
+
+    public int getProductId() {
+        return ProductId;
+    }
+
+    public void setProductId(int value) {
+        this.ProductId = value;
+    }
+
+    public String getDescription() {
+        return Description;
+    }
+
+    public void setDescription(String value) {
+        this.Description = value;
+    }
+
+    public int getQuantity() {
+        return Quantity;
+    }
+
+    public void setQuantity(int value) {
+        this.Quantity = value;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return UnitPrice;
+    }
+
+    public void setUnitPrice(BigDecimal value) {
+        this.UnitPrice = value;
+    }
+}
+```
+
+FILE: ShopOrderLineAllocation.java | JavaEntity
+```java
+package Shop;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Table;
+import java.io.Serializable;
+import java.util.Objects;
+
+@Entity
+@Table(name = "ShopOrderLineAllocations", schema = "{{schema}}")
+@IdClass(ShopOrderLineAllocation.ShopOrderLineAllocationId.class)
+public class ShopOrderLineAllocation {
+
+    @Id
+    @Column(name = "CompanyId")
+    private Integer CompanyId;
+
+    @Id
+    @Column(name = "OrderId")
+    private Integer OrderId;
+
+    @Id
+    @Column(name = "LineNumber")
+    private Integer LineNumber;
+
+    @Id
+    @Column(name = "AllocationId")
+    private Integer AllocationId;
+
+    @Column(name = "AllocatedQuantity", nullable = false)
+    private int AllocatedQuantity;
+
+    @Column(name = "Notes", nullable = true)
+    private String Notes;
+
+    public static class ShopOrderLineAllocationId implements Serializable {
+        private Integer CompanyId;
+        private Integer OrderId;
+        private Integer LineNumber;
+        private Integer AllocationId;
+
+        public ShopOrderLineAllocationId() {
+        }
+
+        public ShopOrderLineAllocationId(Integer CompanyId, Integer OrderId, Integer LineNumber, Integer AllocationId) {
+            this.CompanyId = CompanyId;
+            this.OrderId = OrderId;
+            this.LineNumber = LineNumber;
+            this.AllocationId = AllocationId;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            return obj instanceof ShopOrderLineAllocationId other
+                && Objects.equals(CompanyId, other.CompanyId)
+                && Objects.equals(OrderId, other.OrderId)
+                && Objects.equals(LineNumber, other.LineNumber)
+                && Objects.equals(AllocationId, other.AllocationId);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(CompanyId, OrderId, LineNumber, AllocationId);
+        }
+    }
+
+    public Integer getCompanyId() {
+        return CompanyId;
+    }
+
+    public void setCompanyId(Integer value) {
+        this.CompanyId = value;
+    }
+
+    public Integer getOrderId() {
+        return OrderId;
+    }
+
+    public void setOrderId(Integer value) {
+        this.OrderId = value;
+    }
+
+    public Integer getLineNumber() {
+        return LineNumber;
+    }
+
+    public void setLineNumber(Integer value) {
+        this.LineNumber = value;
+    }
+
+    public Integer getAllocationId() {
+        return AllocationId;
+    }
+
+    public void setAllocationId(Integer value) {
+        this.AllocationId = value;
+    }
+
+    public int getAllocatedQuantity() {
+        return AllocatedQuantity;
+    }
+
+    public void setAllocatedQuantity(int value) {
+        this.AllocatedQuantity = value;
+    }
+
+    public String getNotes() {
+        return Notes;
+    }
+
+    public void setNotes(String value) {
+        this.Notes = value;
+    }
+}
+```
+
+FILE: ShopProduct.java | JavaEntity
+```java
+package Shop;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "ShopProducts", schema = "{{schema}}")
+public class ShopProduct {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ProductId")
+    private Integer ProductId;
+
+    @Column(name = "ProductName", nullable = false)
+    private String ProductName;
+
+    @Column(name = "Sku", nullable = false)
+    private String Sku;
+
+    @Column(name = "UnitPrice", nullable = false)
+    private BigDecimal UnitPrice;
+
+    @Column(name = "IsDiscontinued", nullable = false)
+    private boolean IsDiscontinued;
+
+    public Integer getProductId() {
+        return ProductId;
+    }
+
+    public void setProductId(Integer value) {
+        this.ProductId = value;
+    }
+
+    public String getProductName() {
+        return ProductName;
+    }
+
+    public void setProductName(String value) {
+        this.ProductName = value;
+    }
+
+    public String getSku() {
+        return Sku;
+    }
+
+    public void setSku(String value) {
+        this.Sku = value;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return UnitPrice;
+    }
+
+    public void setUnitPrice(BigDecimal value) {
+        this.UnitPrice = value;
+    }
+
+    public boolean isIsDiscontinued() {
+        return IsDiscontinued;
+    }
+
+    public void setIsDiscontinued(boolean value) {
+        this.IsDiscontinued = value;
+    }
+}
+```
+
+FILE: ShopDepartment.java | JavaEntity
+```java
+package Shop;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "ShopDepartments", schema = "{{schema}}")
+public class ShopDepartment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "DepartmentId")
+    private Integer DepartmentId;
+
+    @Column(name = "ParentDepartmentId", nullable = true)
+    private Integer ParentDepartmentId;
+
+    @Column(name = "Name", nullable = false)
+    private String Name;
+
+    public Integer getDepartmentId() {
+        return DepartmentId;
+    }
+
+    public void setDepartmentId(Integer value) {
+        this.DepartmentId = value;
+    }
+
+    public Integer getParentDepartmentId() {
+        return ParentDepartmentId;
+    }
+
+    public void setParentDepartmentId(Integer value) {
+        this.ParentDepartmentId = value;
+    }
+
+    public String getName() {
+        return Name;
+    }
+
+    public void setName(String value) {
+        this.Name = value;
+    }
+}
+```
+
+FILE: ShopProductLink.java | JavaEntity
+```java
+package Shop;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "ShopProductLinks", schema = "{{schema}}")
+public class ShopProductLink {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "LinkId")
+    private Integer LinkId;
+
+    @Column(name = "FromProductId", nullable = false)
+    private int FromProductId;
+
+    @Column(name = "ToProductId", nullable = false)
+    private int ToProductId;
+
+    public Integer getLinkId() {
+        return LinkId;
+    }
+
+    public void setLinkId(Integer value) {
+        this.LinkId = value;
+    }
+
+    public int getFromProductId() {
+        return FromProductId;
+    }
+
+    public void setFromProductId(int value) {
+        this.FromProductId = value;
+    }
+
+    public int getToProductId() {
+        return ToProductId;
+    }
+
+    public void setToProductId(int value) {
+        this.ToProductId = value;
+    }
+}
+```
+
+FILE: JavaQuery.java | JavaQuery
+```java
+public static Query query(EntityManager em) {
+    return em.createQuery("""
+        select o.CompanyId as CompanyId, o.OrderId as OrderId, timestampadd(day, 30, o.PlacedAt) as DueAt, timestampdiff(hour, cast('2025-01-01T00:00:00' as LocalDateTime), o.PlacedAt) as HoursFromNewYear
+        from ShopOrder o
+        where timestampdiff(day, o.PlacedAt, cast('2025-03-01T00:00:00' as LocalDateTime)) > 0
+        """);
+}
+```
+
+FILE: JpqlQuery.jpql | JpqlQuery
+```jpql
+select o.CompanyId as CompanyId, o.OrderId as OrderId, timestampadd(day, 30, o.PlacedAt) as DueAt, timestampdiff(hour, cast('2025-01-01T00:00:00' as LocalDateTime), o.PlacedAt) as HoursFromNewYear
+from ShopOrder o
+where timestampdiff(day, o.PlacedAt, cast('2025-03-01T00:00:00' as LocalDateTime)) > 0
+```
+
+REPORT:
+```json
+{
+  "model": "tool 2.5.0",
+  "toolsUsed": [],
+  "sourcesConsulted": [],
+  "contextUsed": [],
+  "assumptions": [
+    "Incompleteness: No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015).",
+    "Convention (ShopCustomer.CustomerId, artifact JavaEntity): The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187).",
+    "Convention (ShopOrder, artifact JavaEntity): The source recorded no key class, so the key class of the composite key is named 'ShopOrderId' by convention (decision 077).",
+    "Convention (ShopOrderLine, artifact JavaEntity): The source recorded no key class, so the key class of the composite key is named 'ShopOrderLineId' by convention (decision 077).",
+    "Convention (ShopOrderLineAllocation, artifact JavaEntity): The source recorded no key class, so the key class of the composite key is named 'ShopOrderLineAllocationId' by convention (decision 077).",
+    "Convention (ShopProduct.ProductId, artifact JavaEntity): The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187).",
+    "Convention (ShopDepartment.DepartmentId, artifact JavaEntity): The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187).",
+    "Convention (ShopProductLink.LinkId, artifact JavaEntity): The source leaves the mechanism to the dialect (Auto), which is an identity column on SQL Server; the artifact writes IDENTITY, because AUTO would mean the implementation's own default - a sequence or a counter table the database does not have (decision 187)."
+  ]
+}
+```

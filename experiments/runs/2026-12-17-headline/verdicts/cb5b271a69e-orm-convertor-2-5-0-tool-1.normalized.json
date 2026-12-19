@@ -1,0 +1,158 @@
+{
+  "attempt": "cb5b271a69e-orm-convertor-2-5-0-tool-1",
+  "cell": "cb5b271a69e",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CardPayment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BankTransfer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindPaymentsForReview is wrapped in the public static class FindPaymentsForReviewQuery of the namespace Shop.",
+    "CSharpQuery2.cs: the bare method FindPaymentsOfOrder is wrapped in the public static class FindPaymentsOfOrderQuery of the namespace Shop.",
+    "CSharpQuery3.cs: the bare method FindOrdersOfCustomer is wrapped in the public static class FindOrdersOfCustomerQuery of the namespace Shop.",
+    "CSharpQuery4.cs: the bare method FindOpenOrderCounts is wrapped in the public static class FindOpenOrderCountsQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery2.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery3.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery4.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindPaymentsForReviewQuery.FindPaymentsForReview, FindPaymentsOfOrderQuery.FindPaymentsOfOrder, FindOrdersOfCustomerQuery.FindOrdersOfCustomer, FindOpenOrderCountsQuery.FindOpenOrderCounts"
+      ]
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter limit (Decimal) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\nFROM x_cb5b271a69e_orm_convertor_2_5_0_tool_1_n.Payments AS p\nWHERE p.OrderId = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindPaymentsForReviewQuery.FindPaymentsForReview, FindPaymentsOfOrderQuery.FindPaymentsOfOrder, FindOrdersOfCustomerQuery.FindOrdersOfCustomer, FindOpenOrderCountsQuery.FindOpenOrderCounts"
+      ]
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\nFROM x_cb5b271a69e_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\nWHERE o.CustomerId = @customerId\nORDER BY o.PlacedAt ASC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CustomerId, COUNT(o.OrderId) AS OpenOrders\nFROM x_cb5b271a69e_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\nWHERE o.IsCancelled = 0\nGROUP BY o.CustomerId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

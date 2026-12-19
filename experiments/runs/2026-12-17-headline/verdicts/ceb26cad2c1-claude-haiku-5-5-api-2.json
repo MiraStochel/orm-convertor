@@ -1,0 +1,60 @@
+{
+  "attempt": "ceb26cad2c1-claude-haiku-5-5-api-2",
+  "cell": "ceb26cad2c1",
+  "input": "matrix/PaginationWithBoundCounts-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindPaginationWithBoundCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindPaginationWithBoundCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ol].[CompanyId], [ol].[OrderId], [ol].[LineNumber], [ol].[ProductId],\n       [ol].[Description], [ol].[Quantity], [ol].[UnitPrice]\nFROM [x_ceb26cad2c1_claude_haiku_5_5_api_2].[ShopOrderLines] AS [ol]\nORDER BY [ol].[LineNumber] ASC, [ol].[CompanyId] ASC, [ol].[OrderId] ASC\nOFFSET @skip ROWS FETCH NEXT @take ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

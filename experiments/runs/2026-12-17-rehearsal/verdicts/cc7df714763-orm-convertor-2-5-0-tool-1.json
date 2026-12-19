@@ -1,0 +1,591 @@
+{
+  "attempt": "cc7df714763-orm-convertor-2-5-0-tool-1",
+  "cell": "cc7df714763",
+  "input": "external/ambari-EclipseLink",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertGroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertTargetEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_grouping.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_group_target.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery15.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery16.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery17.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery18.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery19.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery20.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery21.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery22.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery23.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery24.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery25.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery26.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery27.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery28.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery29.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery30.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery31.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery32.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery33.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery34.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery35.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery36.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery37.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery38.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery39.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery39.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery8.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery9.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery10.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery11.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery12.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery13.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery14.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery15.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery16.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery17.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery18.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery19.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery20.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery21.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery22.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery23.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery24.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery25.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery26.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery27.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery28.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery29.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery30.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery31.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery32.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery33.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery34.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery35.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery36.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery37.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery38.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery39.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,66): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery10.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,71): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery11.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,72): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery12.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,81): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery13.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,88): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery14.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,75): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery15.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,78): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery16.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,90): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery17.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(1,74): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery18.cs(1,20): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,81): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(3,29): error CS0246: The type or namespace name 'AlertDefinitionEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery19.cs(1,20): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(1,62): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(3,29): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,72): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery20.cs(1,20): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,71): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(3,29): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery21.cs(1,20): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(1,74): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(3,29): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery22.cs(1,20): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,78): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(3,29): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery23.cs(1,20): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(1,64): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(3,29): error CS0246: The type or namespace name 'AlertGroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery24.cs(1,20): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(1,66): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(3,29): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery25.cs(1,20): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,75): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(3,29): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery26.cs(1,20): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(1,84): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(3,29): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery27.cs(1,20): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(1,87): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(3,29): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery28.cs(1,20): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(1,85): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(3,29): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery29.cs(1,77): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,77): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery30.cs(1,20): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,84): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(3,29): error CS0246: The type or namespace name 'AlertHistoryEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery31.cs(1,76): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery32.cs(1,20): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,64): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(3,29): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery33.cs(1,20): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(1,68): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(3,29): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery34.cs(1,20): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(1,67): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(3,29): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery35.cs(1,20): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(1,73): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(3,29): error CS0246: The type or namespace name 'AlertNoticeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery36.cs(1,20): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,64): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(3,29): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery37.cs(1,20): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,70): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(3,29): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery38.cs(1,20): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,67): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(3,29): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery39.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery39.cs(1,20): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery39.cs(1,66): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery39.cs(3,29): error CS0246: The type or namespace name 'AlertTargetEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,72): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,76): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,78): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,78): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery8.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,69): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery9.cs(1,20): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,76): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(3,29): error CS0246: The type or namespace name 'AlertCurrentEntity' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery5.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery6.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery7.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery8.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery9.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery10.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery11.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery12.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery13.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery14.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery15.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery16.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery17.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery18.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery19.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery20.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery21.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery22.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery23.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery24.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery25.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery26.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery27.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery28.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery29.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery30.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery31.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery32.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery33.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery34.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery35.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery36.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery37.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery38.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery39.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,63 @@
+{
+  "attempt": "cc818f70652-orm-convertor-2-5-0-tool-1",
+  "cell": "cc818f70652",
+  "input": "matrix/AggregateOverTheWholeResult-EclipseLink",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindAggregateOverTheWholeResult is wrapped in the public static class FindAggregateOverTheWholeResultQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ISNULL([s1].[Lines], 0) AS [Lines], [s1].[Quantity]\r\nFROM (\r\n    SELECT 1 AS empty\r\n) AS [e]\r\nLEFT JOIN (\r\n    SELECT COUNT(*) AS [Lines], COALESCE(SUM([s0].[Quantity]), 0) AS [Quantity]\r\n    FROM (\r\n        SELECT [s].[Quantity], 1 AS [Key]\r\n        FROM [x_cc818f70652_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\n        WHERE [s].[Quantity] > 5\r\n    ) AS [s0]\r\n    GROUP BY [s0].[Key]\r\n) AS [s1] ON 1 = 1",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "attempt": "c73f1316315-claude-haiku-5-5-api-2",
+  "cell": "c73f1316315",
+  "input": "external/keycloak-Hibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CredentialEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetClientByIdQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAlwaysDisplayInConsoleClientsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAlwaysDisplayInConsoleClientsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindClientIdByClientIdQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindClientIdByClientIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindClientByClientIdQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindClientByClientIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ClientScopeClientMappingIdsByClientQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ClientScopeClientMappingIdsByClientQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetClientScopeIdsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientScopeIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetClientScopesByProtocolQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientScopesByProtocolQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CredentialByUserQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CredentialByUserQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindFederatedIdentityByUserQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserAndProviderQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindFederatedIdentityByUserAndProviderQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindUserByFederatedIdentityAndRealmQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindUserByFederatedIdentityAndRealmQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetGroupAttributesByNameAndValueQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetGroupAttributesByNameAndValueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetGroupIdsByParentQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetGroupIdsByParentQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetChildGroupIdsByParentIdsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetChildGroupIdsByParentIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GroupHasRoleQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GroupHasRoleQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GroupRoleMappingsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GroupRoleMappingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GroupRoleMappingIdsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GroupRoleMappingIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetClientRolesQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetClientRoleIdsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientRoleIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetClientRoleByNameQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientRoleByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetClientRoleIdByNameQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientRoleIdByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SearchForClientRolesQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SearchForClientRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmRolesQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmRoleIdsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmRoleIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmRoleByNameQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmRoleByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmRoleIdByNameQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmRoleIdByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SearchForRealmRolesQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SearchForRealmRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRoleIdsFromIdListQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRoleIdsFromIdListQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRoleIdsByNameContainingFromIdListQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRoleIdsByNameContainingFromIdListQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetChildRolesQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetChildRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetChildRolesFromParentIdsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetChildRolesFromParentIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserConsentByUserAndClientQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserConsentByUserAndClientQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserConsentByUserAndExternalClientQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserConsentByUserAndExternalClientQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserConsentsByUserQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserConsentsByUserQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmUserByUsernameQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmUserByUsernameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmUserByEmailQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmUserByEmailQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmUserByLastNameQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmUserByLastNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmUserByFirstLastNameQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmUserByFirstLastNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmUserByServiceAccountQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmUserByServiceAccountQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndValueQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndValueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndLongValueQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndLongValueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserMemberOfQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserMemberOfQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserGroupMembershipQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserGroupMembershipQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserCountInGroupsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserCountInGroupsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserHasRoleQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserHasRoleQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserRoleMappingsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserRoleMappingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "UserRoleMappingIdsQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserRoleMappingIdsQuery.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,187 @@
+{
+  "attempt": "c16cc2effb5-orm-convertor-2-5-0-tool-1",
+  "cell": "c16cc2effb5",
+  "input": "adversarial-model/Dapper-Hibernate-M1",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Country.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Address.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Address, Country, Customer, Invoice"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package Billing.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2 of the package Billing.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3 of the package Billing.",
+    "JavaQuery4.java: the bare method is wrapped in the public class JavaQuery4 of the package Billing.",
+    "JavaQuery5.java: the bare method is wrapped in the public class JavaQuery5 of the package Billing.",
+    "JavaQuery6.java: the bare method is wrapped in the public class JavaQuery6 of the package Billing.",
+    "JavaQuery7.java: the bare method is wrapped in the public class JavaQuery7 of the package Billing.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery4.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery5.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery6.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery7.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select a1_0.AddressId,a1_0.City,c1_0.Name from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Address a1_0 join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Country c1_0 on c1_0.CountryId=a1_0.Country",
+      "seconds": 0.35,
+      "notes": []
+    },
+    {
+      "name": "findCustomerCities",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CustomerId,c1_0.Name,a1_0.City from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Customer c1_0 left join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Address a1_0 on a1_0.AddressId=c1_0.Address",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findRevenueByCountry",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c2_0.Name,sum(i1_0.Total) from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Invoice i1_0 join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Customer c1_0 on c1_0.CustomerId=i1_0.Customer join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Address a1_0 on a1_0.AddressId=c1_0.Address join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Country c2_0 on c2_0.CountryId=a1_0.Country group by c2_0.Name",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "findCzechCustomers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CustomerId,c1_0.Name from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Customer c1_0 where c1_0.Address in (select a1_0.AddressId from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Address a1_0 join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Country c2_0 on c2_0.CountryId=a1_0.Country where c2_0.IsoCode='CZ')",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.InvoiceId,i1_0.Total from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Invoice i1_0 where i1_0.IssuedAt>=cast('2025-01-01T00:00:00' as datetime2(7)) and i1_0.PaidAt is null",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "findInvoiceAges",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.InvoiceId AS [Invoice], DATEDIFF(day, i.IssuedAt, i.PaidAt) AS [Days to pay], CASE WHEN i.PaidAt IS NULL THEN 'no' ELSE 'yes' END AS [Paid?]\nFROM x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Invoice AS i",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoices",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.InvoiceId,c1_0.Name,i1_0.Total from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Invoice i1_0 join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Customer c1_0 on c1_0.CustomerId=i1_0.Customer where i1_0.PaidAt is null",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

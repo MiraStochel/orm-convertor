@@ -1,0 +1,410 @@
+{
+  "attempt": "c3d0101ff1f-orm-convertor-2-5-0-tool-1",
+  "cell": "c3d0101ff1f",
+  "input": "external/chinook-EFCore",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery7.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery8.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery9.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery10.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery11.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery12.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery13.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery14.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery15.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery15.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery16.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery16.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery17.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery17.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery18.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery18.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery19.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery19.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery20.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery20.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery21.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery21.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery22.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery22.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery23.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery23.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery24.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery24.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery25.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery25.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery26.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery26.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery27.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery27.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery28.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery28.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery29.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery29.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery30.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery30.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery31.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery31.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery32.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery32.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery33.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery33.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery34.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery34.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery35.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery35.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 11 classes: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package Chinook.Domain.Entities.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2 of the package Chinook.Domain.Entities.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3 of the package Chinook.Domain.Entities.",
+    "JavaQuery4.java: the bare method is wrapped in the public class JavaQuery4 of the package Chinook.Domain.Entities.",
+    "JavaQuery5.java: the bare method is wrapped in the public class JavaQuery5 of the package Chinook.Domain.Entities.",
+    "JavaQuery6.java: the bare method is wrapped in the public class JavaQuery6 of the package Chinook.Domain.Entities.",
+    "JavaQuery7.java: the bare method is wrapped in the public class JavaQuery7 of the package Chinook.Domain.Entities.",
+    "JavaQuery8.java: the bare method is wrapped in the public class JavaQuery8 of the package Chinook.Domain.Entities.",
+    "JavaQuery9.java: the bare method is wrapped in the public class JavaQuery9 of the package Chinook.Domain.Entities.",
+    "JavaQuery10.java: the bare method is wrapped in the public class JavaQuery10 of the package Chinook.Domain.Entities.",
+    "JavaQuery11.java: the bare method is wrapped in the public class JavaQuery11 of the package Chinook.Domain.Entities.",
+    "JavaQuery12.java: the bare method is wrapped in the public class JavaQuery12 of the package Chinook.Domain.Entities.",
+    "JavaQuery13.java: the bare method is wrapped in the public class JavaQuery13 of the package Chinook.Domain.Entities.",
+    "JavaQuery14.java: the bare method is wrapped in the public class JavaQuery14 of the package Chinook.Domain.Entities.",
+    "JavaQuery15.java: the bare method is wrapped in the public class JavaQuery15 of the package Chinook.Domain.Entities.",
+    "JavaQuery16.java: the bare method is wrapped in the public class JavaQuery16 of the package Chinook.Domain.Entities.",
+    "JavaQuery17.java: the bare method is wrapped in the public class JavaQuery17 of the package Chinook.Domain.Entities.",
+    "JavaQuery18.java: the bare method is wrapped in the public class JavaQuery18 of the package Chinook.Domain.Entities.",
+    "JavaQuery19.java: the bare method is wrapped in the public class JavaQuery19 of the package Chinook.Domain.Entities.",
+    "JavaQuery20.java: the bare method is wrapped in the public class JavaQuery20 of the package Chinook.Domain.Entities.",
+    "JavaQuery21.java: the bare method is wrapped in the public class JavaQuery21 of the package Chinook.Domain.Entities.",
+    "JavaQuery22.java: the bare method is wrapped in the public class JavaQuery22 of the package Chinook.Domain.Entities.",
+    "JavaQuery23.java: the bare method is wrapped in the public class JavaQuery23 of the package Chinook.Domain.Entities.",
+    "JavaQuery24.java: the bare method is wrapped in the public class JavaQuery24 of the package Chinook.Domain.Entities.",
+    "JavaQuery25.java: the bare method is wrapped in the public class JavaQuery25 of the package Chinook.Domain.Entities.",
+    "JavaQuery26.java: the bare method is wrapped in the public class JavaQuery26 of the package Chinook.Domain.Entities.",
+    "JavaQuery27.java: the bare method is wrapped in the public class JavaQuery27 of the package Chinook.Domain.Entities.",
+    "JavaQuery28.java: the bare method is wrapped in the public class JavaQuery28 of the package Chinook.Domain.Entities.",
+    "JavaQuery29.java: the bare method is wrapped in the public class JavaQuery29 of the package Chinook.Domain.Entities.",
+    "JavaQuery30.java: the bare method is wrapped in the public class JavaQuery30 of the package Chinook.Domain.Entities.",
+    "JavaQuery31.java: the bare method is wrapped in the public class JavaQuery31 of the package Chinook.Domain.Entities.",
+    "JavaQuery32.java: the bare method is wrapped in the public class JavaQuery32 of the package Chinook.Domain.Entities.",
+    "JavaQuery33.java: the bare method is wrapped in the public class JavaQuery33 of the package Chinook.Domain.Entities.",
+    "JavaQuery34.java: the bare method is wrapped in the public class JavaQuery34 of the package Chinook.Domain.Entities.",
+    "JavaQuery35.java: the bare method is wrapped in the public class JavaQuery35 of the package Chinook.Domain.Entities.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery4.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery5.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery6.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery7.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery8.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery9.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery10.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery11.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery12.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery13.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery14.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery15.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery16.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery17.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery18.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery19.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery20.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery21.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery22.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery23.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery24.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery25.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery26.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery27.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery28.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery29.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery30.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery31.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery32.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery33.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery34.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;.",
+    "JavaQuery35.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.TypedQuery;."
+  ],
+  "items": []
+}

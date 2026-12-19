@@ -1,0 +1,209 @@
+{
+  "attempt": "cd170618167-orm-convertor-2-5-0-tool-1",
+  "cell": "cd170618167",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery8.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery9.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery10.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery11.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery12.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery13.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery14.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery10.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,42): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery11.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,33): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery11.cs(10,28): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery11.cs(11,35): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery11.cs(12,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery12.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery12.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,47): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery12.cs(10,28): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery12.cs(11,35): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery12.cs(12,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery13.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery13.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,40): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery13.cs(10,28): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery13.cs(11,35): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery13.cs(12,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery14.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery14.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,34): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(9,28): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery14.cs(10,30): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,54): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,34): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(9,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery3.cs(10,28): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery3.cs(11,35): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,38): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(8,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery4.cs(9,28): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery4.cs(10,35): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,30): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery8.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,44): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(9,31): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery8.cs(10,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery8.cs(11,30): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery8.cs(12,32): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery8.cs(13,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery9.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery9.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

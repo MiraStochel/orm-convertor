@@ -1,0 +1,60 @@
+{
+  "attempt": "c0ae06cdeb2-claude-haiku-5-5-api-3",
+  "cell": "c0ae06cdeb2",
+  "input": "matrix/RoundingAndSquareRoot-EclipseLink",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindRoundingAndSquareRoot.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindRoundingAndSquareRoot",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId,\n       ROUND(p.UnitPrice, 0) AS RoundedPrice,\n       SQRT(p.UnitPrice) AS PriceRoot\nFROM x_c0ae06cdeb2_claude_haiku_5_5_api_3_n.ShopProducts AS p\nWHERE ROUND(p.UnitPrice, 0) > 50",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

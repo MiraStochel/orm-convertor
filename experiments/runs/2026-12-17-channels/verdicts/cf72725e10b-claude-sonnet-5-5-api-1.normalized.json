@@ -1,0 +1,155 @@
+{
+  "attempt": "cf72725e10b-claude-sonnet-5-5-api-1",
+  "cell": "cf72725e10b",
+  "input": "adversarial-model/Hibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedAt.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Alena Nováková"]
+      ],
+      "error": null,
+      "sql": "\nselect c.[CustomerId], c.[Name], c.[City]\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Customers] c\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o on o.[CustomerId] = c.[CustomerId]\nwhere o.[Total] >= 1000",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "differs",
+      "expected": 3,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Anvil", 120.00],
+        [2, "Bracket", 4.50],
+        [3, "Chisel", 18.00],
+        [3, "Chisel", 18.00]
+      ],
+      "error": null,
+      "sql": "\nselect p.[ProductId], p.[Name], p.[UnitPrice]\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[OrderLines] l\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Products] p on p.[ProductId] = l.[ProductId]\nwhere l.[Quantity] >= 5",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Cyril Dvořák"]
+      ],
+      "error": null,
+      "sql": "\nselect c.[CustomerId], c.[Name], c.[City]\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Customers] c\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o on o.[CustomerId] = c.[CustomerId]\nwhere o.[Total] < 500",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Cyril Dvořák"]
+      ],
+      "error": null,
+      "sql": "\nselect c.[CustomerId], c.[Name], c.[City]\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Customers] c\ncross join [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[OrderLines] l\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o on o.[OrderId] = l.[OrderId]\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Products] p on p.[ProductId] = l.[ProductId]\nwhere o.[CustomerId] = c.[CustomerId]\n  and p.[Name] = 'Chisel'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nselect o.[OrderId] as orderId, o.[Total] as total\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o\nwhere o.[PlacedAt] >= @since",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nselect o.[OrderId] as orderId, c.[Name] as customerName\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Customers] c on c.[CustomerId] = o.[CustomerId]\nwhere o.[PlacedAt] = @placedAt",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nselect c.[CustomerId] as customerId, count_big(o.[OrderId]) as orderCount\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Customers] c\nleft join [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o on o.[CustomerId] = c.[CustomerId]\ngroup by c.[CustomerId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

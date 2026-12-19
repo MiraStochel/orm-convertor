@@ -1,0 +1,524 @@
+{
+  "attempt": "c09dd61bc48-orm-convertor-2-5-0-tool-1",
+  "cell": "c09dd61bc48",
+  "input": "external/keycloak-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CredentialEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery39.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery40.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery41.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery42.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery43.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery44.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery45.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery46.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery47.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery8.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery9.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery10.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery11.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery12.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery13.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery14.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery15.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery16.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery17.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery18.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery19.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery20.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery21.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery22.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery23.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery24.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery25.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery26.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery27.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery28.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery29.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery30.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery31.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery32.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery33.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery34.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery35.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery36.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery37.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery38.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery39.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery40.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery41.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery42.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery43.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery44.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery45.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery46.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery47.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,26): error CS0246: The type or namespace name 'ClientEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,54): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(3,20): error CS0246: The type or namespace name 'ClientEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery10.cs(1,26): error CS0246: The type or namespace name 'FederatedIdentityEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,90): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(3,20): error CS0246: The type or namespace name 'FederatedIdentityEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery11.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,74): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(4,29): error CS0246: The type or namespace name 'FederatedIdentityEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery12.cs(1,26): error CS0246: The type or namespace name 'GroupAttributeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,81): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(3,20): error CS0246: The type or namespace name 'GroupAttributeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery13.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(3,20): error CS0246: The type or namespace name 'GroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery14.cs(1,54): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(3,20): error CS0246: The type or namespace name 'GroupEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery15.cs(1,26): error CS0246: The type or namespace name 'GroupRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,63): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(3,20): error CS0246: The type or namespace name 'GroupRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery16.cs(1,26): error CS0246: The type or namespace name 'GroupRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,68): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(3,20): error CS0246: The type or namespace name 'GroupRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery17.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(3,20): error CS0246: The type or namespace name 'GroupRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery18.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,53): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery19.cs(1,43): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,59): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(3,20): error CS0246: The type or namespace name 'ClientEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery20.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,58): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery21.cs(1,48): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery22.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,59): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(4,52): error CS0103: The name 'EF' does not exist in the current context",
+    "CSharpQuery22.cs(4,102): error CS0103: The name 'EF' does not exist in the current context",
+    "CSharpQuery23.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery23.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(1,52): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery24.cs(1,42): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery25.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,57): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery26.cs(1,47): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery27.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(1,58): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(4,78): error CS0103: The name 'EF' does not exist in the current context",
+    "CSharpQuery27.cs(4,128): error CS0103: The name 'EF' does not exist in the current context",
+    "CSharpQuery28.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery28.cs(1,47): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery29.cs(1,63): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(4,49): error CS0103: The name 'EF' does not exist in the current context",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,49): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(3,20): error CS0246: The type or namespace name 'ClientEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery30.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,52): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(4,23): error CS0246: The type or namespace name 'CompositeRoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery31.cs(1,26): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(1,65): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(3,20): error CS0246: The type or namespace name 'RoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(4,23): error CS0246: The type or namespace name 'CompositeRoleEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery32.cs(1,26): error CS0246: The type or namespace name 'UserConsentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,72): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(3,20): error CS0246: The type or namespace name 'UserConsentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery33.cs(1,26): error CS0246: The type or namespace name 'UserConsentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(1,80): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(3,20): error CS0246: The type or namespace name 'UserConsentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery34.cs(1,26): error CS0246: The type or namespace name 'UserConsentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(1,64): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(3,20): error CS0246: The type or namespace name 'UserConsentEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery35.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(1,61): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery36.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,58): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery37.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,61): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery38.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,66): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery39.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery39.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery39.cs(1,67): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery39.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,26): error CS0246: The type or namespace name 'ClientEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,61): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(3,20): error CS0246: The type or namespace name 'ClientEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery40.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery40.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery40.cs(1,75): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery40.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery40.cs(4,23): error CS0246: The type or namespace name 'UserAttributeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery41.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery41.cs(1,26): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery41.cs(1,79): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery41.cs(3,20): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery41.cs(4,23): error CS0246: The type or namespace name 'UserAttributeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery42.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery42.cs(1,26): error CS0246: The type or namespace name 'UserGroupMembershipEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery42.cs(1,66): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery42.cs(3,20): error CS0246: The type or namespace name 'UserGroupMembershipEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery43.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery43.cs(1,26): error CS0246: The type or namespace name 'UserGroupMembershipEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery43.cs(1,73): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery43.cs(3,20): error CS0246: The type or namespace name 'UserGroupMembershipEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery44.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery44.cs(1,44): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery44.cs(3,20): error CS0246: The type or namespace name 'UserGroupMembershipEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery44.cs(4,23): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery45.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery45.cs(1,26): error CS0246: The type or namespace name 'UserRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery45.cs(1,61): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery45.cs(3,20): error CS0246: The type or namespace name 'UserRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery46.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery46.cs(1,26): error CS0246: The type or namespace name 'UserRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery46.cs(1,66): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery46.cs(3,20): error CS0246: The type or namespace name 'UserRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery47.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery47.cs(1,45): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery47.cs(3,20): error CS0246: The type or namespace name 'UserRoleMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,62): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(3,20): error CS0246: The type or namespace name 'ClientScopeClientMappingEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,44): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(3,20): error CS0246: The type or namespace name 'ClientScopeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,26): error CS0246: The type or namespace name 'ClientScopeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,71): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(3,20): error CS0246: The type or namespace name 'ClientScopeEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery8.cs(1,26): error CS0246: The type or namespace name 'CredentialEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,61): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(3,20): error CS0246: The type or namespace name 'CredentialEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(4,32): error CS0246: The type or namespace name 'UserEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery9.cs(1,26): error CS0246: The type or namespace name 'FederatedIdentityEntity' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,79): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(3,20): error CS0246: The type or namespace name 'FederatedIdentityEntity' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

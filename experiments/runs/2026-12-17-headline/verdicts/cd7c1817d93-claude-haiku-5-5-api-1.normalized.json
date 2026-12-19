@@ -1,0 +1,64 @@
+{
+  "attempt": "cd7c1817d93-claude-haiku-5-5-api-1",
+  "cell": "cd7c1817d93",
+  "input": "matrix/CaseNestedInAnElseInAProjection-EclipseLink",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCaseNestedInAnElseInAProjection.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCaseNestedInAnElseInAProjection.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseNestedInAnElseInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.LineNumber,case when sol1_0.Quantity>10 then 'bulk' else case when sol1_0.Quantity>5 then 'several' else 'single' end end from x_cd7c1817d93_claude_haiku_5_5_api_1_n.ShopOrderLines sol1_0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

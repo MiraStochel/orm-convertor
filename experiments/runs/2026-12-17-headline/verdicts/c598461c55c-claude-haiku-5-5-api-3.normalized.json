@@ -1,0 +1,64 @@
+{
+  "attempt": "c598461c55c-claude-haiku-5-5-api-3",
+  "cell": "c598461c55c",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, LineNumber, ProductId, Description, Quantity, UnitPrice\nFROM (\n    SELECT CompanyId, OrderId, LineNumber, ProductId, Description, Quantity, UnitPrice,\n           ROW_NUMBER() OVER (PARTITION BY ProductId\n                              ORDER BY UnitPrice DESC, CompanyId ASC, OrderId ASC) AS RowNo\n    FROM x_c598461c55c_claude_haiku_5_5_api_3_n.ShopOrderLines\n) AS Ranked\nWHERE Ranked.RowNo = 1\nORDER BY ProductId;",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued\nFROM x_c598461c55c_claude_haiku_5_5_api_3_n.ShopProducts\nWHERE ProductName LIKE @pattern;",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

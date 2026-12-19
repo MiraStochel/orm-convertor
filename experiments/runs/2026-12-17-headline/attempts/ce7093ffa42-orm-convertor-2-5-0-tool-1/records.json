@@ -1,0 +1,62 @@
+[
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 90,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": "Shop.cs",
+    "query": null,
+    "reason": "The annotation [Serializable] on the class 'ShopOrder' is not read: the source framework carries no mapping in the class, so the reading takes its structure alone and what the annotation states is dropped."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 90,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": "Shop.cs",
+    "query": null,
+    "reason": "The annotation [Serializable] on the class 'ShopOrderLine' is not read: the source framework carries no mapping in the class, so the reading takes its structure alone and what the annotation states is dropped."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 90,
+    "entity": "ShopOrderLineAllocation",
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": "Shop.cs",
+    "query": null,
+    "reason": "The annotation [Serializable] on the class 'ShopOrderLineAllocation' is not read: the source framework carries no mapping in the class, so the reading takes its structure alone and what the annotation states is dropped."
+  },
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 2,
+    "framework": 30,
+    "artifact": 10,
+    "entity": "ShopCustomer",
+    "property": "CustomerId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "EF Core pins an IDENTITY column only through the fluent UseIdentityColumn, which the artifact does not use; the key is generated on add and the provider's default strategy makes the column IDENTITY, but a model-level UseHiLo() or UseKeySequences() would change that (decision 187)."
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "attempt": "cf4b9687f1c-claude-haiku-5-5-api-1",
+  "cell": "cf4b9687f1c",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "Shop.cs(111,1): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(111,5): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Shop.cs(111,42): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(111,45): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Shop.cs(111,47): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(112,1): error CS1056: Unexpected character '`'",
+    "Shop.cs(112,2): error CS1056: Unexpected character '`'",
+    "Shop.cs(112,3): error CS1056: Unexpected character '`'",
+    "Shop.cs(112,4): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(113,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations",
+    "FindRecursiveWalkOfACyclicGraph.cs(9,41): error CS0246: The type or namespace name 'FindRecursiveWalkOfACyclicGraphRow' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop.cs(115,11): error CS8954: Source file can only contain one file-scoped namespace declaration."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Shop.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

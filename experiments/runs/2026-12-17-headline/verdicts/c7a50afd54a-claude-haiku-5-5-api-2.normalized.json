@@ -1,0 +1,44 @@
+{
+  "attempt": "c7a50afd54a-claude-haiku-5-5-api-2",
+  "cell": "c7a50afd54a",
+  "input": "matrix/OrderingByAnAggregate-NHibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "Shop.cs(136,1): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(136,5): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Shop.cs(136,33): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(136,36): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Shop.cs(136,38): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(137,1): error CS1056: Unexpected character '`'",
+    "Shop.cs(137,2): error CS1056: Unexpected character '`'",
+    "Shop.cs(137,3): error CS1056: Unexpected character '`'",
+    "Shop.cs(137,4): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop.cs(138,1): error CS1529: A using clause must precede all other elements defined in the namespace except extern alias declarations",
+    "Shop.cs(140,11): error CS8954: Source file can only contain one file-scoped namespace declaration."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderingByAnAggregate",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Shop.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

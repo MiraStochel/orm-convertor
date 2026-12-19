@@ -1,0 +1,111 @@
+{
+  "attempt": "cb706197e76-claude-haiku-5-5-api-2",
+  "cell": "cb706197e76",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Domain.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "getAccountByUsername.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getAccountByUsernameAndPassword.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getCategory.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getCategoryList.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getItemListByProduct.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getItem.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getInventoryQuantity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "getLineItemsByOrderId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getOrder.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getOrdersByUsername.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getProduct.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "getProductListByCategory.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "searchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "searchProductList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "getSequence.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

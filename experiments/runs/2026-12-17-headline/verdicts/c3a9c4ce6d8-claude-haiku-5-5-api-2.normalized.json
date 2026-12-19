@@ -1,0 +1,40 @@
+{
+  "attempt": "c3a9c4ce6d8-claude-haiku-5-5-api-2",
+  "cell": "c3a9c4ce6d8",
+  "input": "matrix/AggregateOverTheWholeResult-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(*) AS Lines, SUM(ol.Quantity) AS Quantity\r\nFROM [x_c3a9c4ce6d8_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS ol\r\nWHERE ol.Quantity > 5\r\n",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "attempt": "cb706197e76-orm-convertor-2-5-0-tool-1",
+  "cell": "cb706197e76",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery2.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery3.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery4.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery5.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery6.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery7.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetAccountByUsername is wrapped in the public static class GetAccountByUsernameQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery2.cs: the bare method GetAccountByUsernameAndPassword is wrapped in the public static class GetAccountByUsernameAndPasswordQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery3.cs: the bare method GetCategory is wrapped in the public static class GetCategoryQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpLinqQuery.cs: the bare method GetCategory is wrapped in the public static class CSharpLinqQueryWrapper of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery4.cs: the bare method GetCategoryList is wrapped in the public static class GetCategoryListQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpLinqQuery2.cs: the bare method GetCategoryList is wrapped in the public static class CSharpLinqQuery2Wrapper of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery5.cs: the bare method GetItemListByProduct is wrapped in the public static class GetItemListByProductQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery6.cs: the bare method GetItem is wrapped in the public static class GetItemQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery7.cs: the bare method GetInventoryQuantity is wrapped in the public static class GetInventoryQuantityQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery8.cs: the bare method GetLineItemsByOrderId is wrapped in the public static class GetLineItemsByOrderIdQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpLinqQuery3.cs: the bare method GetLineItemsByOrderId is wrapped in the public static class CSharpLinqQuery3Wrapper of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery9.cs: the bare method GetOrder is wrapped in the public static class GetOrderQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery10.cs: the bare method GetOrdersByUsername is wrapped in the public static class GetOrdersByUsernameQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery11.cs: the bare method GetProduct is wrapped in the public static class GetProductQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpLinqQuery4.cs: the bare method GetProduct is wrapped in the public static class CSharpLinqQuery4Wrapper of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery12.cs: the bare method GetProductListByCategory is wrapped in the public static class GetProductListByCategoryQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpLinqQuery5.cs: the bare method GetProductListByCategory is wrapped in the public static class CSharpLinqQuery5Wrapper of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery13.cs: the bare method SearchProductList is wrapped in the public static class SearchProductListQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpLinqQuery6.cs: the bare method SearchProductList is wrapped in the public static class CSharpLinqQuery6Wrapper of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery14.cs: the bare method GetSequence is wrapped in the public static class GetSequenceQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpLinqQuery7.cs: the bare method GetSequence is wrapped in the public static class CSharpLinqQuery7Wrapper of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery5.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery6.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery7.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery8.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery9.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery10.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery11.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery12.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery5.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery13.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery6.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery14.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery7.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": []
+}

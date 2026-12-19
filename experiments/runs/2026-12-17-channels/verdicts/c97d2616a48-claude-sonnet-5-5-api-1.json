@@ -1,0 +1,176 @@
+{
+  "attempt": "c97d2616a48-claude-sonnet-5-5-api-1",
+  "cell": "c97d2616a48",
+  "input": "adversarial-model/Hibernate-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLargestInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestInvoices.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeInvoices",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: could not resolve property: invoices of: Shop.Customer [select c\nfrom Customer c\njoin c.invoices i\nwhere i.total >= 1000]",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: could not resolve property: product of: Shop.InvoiceLine [select p\nfrom InvoiceLine l\njoin l.product p\nwhere l.quantity >= 5]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: could not resolve property: customer of: Shop.Invoice [select c\nfrom Customer c, Invoice i\nwhere i.customer = c\n  and i.total < 500]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: could not resolve property: invoice of: Shop.InvoiceLine [select c\nfrom Customer c, InvoiceLine l\nwhere l.invoice.customer = c\n  and l.product.name = 'Chisel']",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLargestInvoices",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (2) with ties i.[InvoiceId] as invoiceId, i.[Total] as total\r\nfrom [x_c97d2616a48_claude_sonnet_5_5_api_1].[Invoices] i\r\norder by i.[Total] desc",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindWeeksToPayment",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i.[InvoiceId] as invoiceId, datediff_big(week, i.[IssuedAt], i.[PaidAt]) as weeksToPay\r\nfrom [x_c97d2616a48_claude_sonnet_5_5_api_1].[Invoices] i\r\nwhere i.[PaidAt] is not null",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: could not resolve property: invoices of: Shop.Customer [select c.customerId as customerId, count(i.invoiceId) as invoiceCount\nfrom Customer c\nleft join c.invoices i\ngroup by c.customerId]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

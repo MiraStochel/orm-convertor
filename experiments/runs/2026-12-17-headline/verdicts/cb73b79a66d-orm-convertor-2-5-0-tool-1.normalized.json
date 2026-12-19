@@ -1,0 +1,282 @@
+{
+  "attempt": "cb73b79a66d-orm-convertor-2-5-0-tool-1",
+  "cell": "cb73b79a66d",
+  "input": "external/ambari-EclipseLink",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertGroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertTargetEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_grouping.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_group_target.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery39.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method AlertCurrentEntityFindAll is wrapped in the public static class AlertCurrentEntityFindAllQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery2.cs: the bare method AlertCurrentEntityFindByCluster is wrapped in the public static class AlertCurrentEntityFindByClusterQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery3.cs: the bare method AlertCurrentEntityFindByDefinitionId is wrapped in the public static class AlertCurrentEntityFindByDefinitionIdQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery4.cs: the bare method AlertCurrentEntityFindByService is wrapped in the public static class AlertCurrentEntityFindByServiceQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery5.cs: the bare method AlertCurrentEntityFindByHostAndName is wrapped in the public static class AlertCurrentEntityFindByHostAndNameQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery6.cs: the bare method AlertCurrentEntityFindByNameAndNoHost is wrapped in the public static class AlertCurrentEntityFindByNameAndNoHostQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery7.cs: the bare method AlertCurrentEntityFindByHostComponent is wrapped in the public static class AlertCurrentEntityFindByHostComponentQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery8.cs: the bare method AlertCurrentEntityFindByHost is wrapped in the public static class AlertCurrentEntityFindByHostQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery9.cs: the bare method AlertCurrentEntityFindByServiceName is wrapped in the public static class AlertCurrentEntityFindByServiceNameQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery10.cs: the bare method AlertCurrentEntityFindDisabled is wrapped in the public static class AlertCurrentEntityFindDisabledQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery11.cs: the bare method AlertDefinitionEntityFindAll is wrapped in the public static class AlertDefinitionEntityFindAllQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery12.cs: the bare method AlertDefinitionEntityFindAllInCluster is wrapped in the public static class AlertDefinitionEntityFindAllInClusterQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery13.cs: the bare method AlertDefinitionEntityFindAllEnabledInCluster is wrapped in the public static class AlertDefinitionEntityFindAllEnabledInClusterQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery14.cs: the bare method AlertDefinitionEntityFindByName is wrapped in the public static class AlertDefinitionEntityFindByNameQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery15.cs: the bare method AlertDefinitionEntityFindByService is wrapped in the public static class AlertDefinitionEntityFindByServiceQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery16.cs: the bare method AlertDefinitionEntityFindByServiceAndComponent is wrapped in the public static class AlertDefinitionEntityFindByServiceAndComponentQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery17.cs: the bare method AlertDefinitionEntityFindByIds is wrapped in the public static class AlertDefinitionEntityFindByIdsQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery18.cs: the bare method AlertDefinitionEntityFindBySourceType is wrapped in the public static class AlertDefinitionEntityFindBySourceTypeQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery19.cs: the bare method AlertGroupEntityFindAll is wrapped in the public static class AlertGroupEntityFindAllQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery20.cs: the bare method AlertGroupEntityFindAllInCluster is wrapped in the public static class AlertGroupEntityFindAllInClusterQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery21.cs: the bare method AlertGroupEntityFindByNameInCluster is wrapped in the public static class AlertGroupEntityFindByNameInClusterQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery22.cs: the bare method AlertGroupEntityFindServiceDefaultGroup is wrapped in the public static class AlertGroupEntityFindServiceDefaultGroupQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery23.cs: the bare method AlertGroupEntityFindByIds is wrapped in the public static class AlertGroupEntityFindByIdsQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery24.cs: the bare method AlertHistoryEntityFindAll is wrapped in the public static class AlertHistoryEntityFindAllQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery25.cs: the bare method AlertHistoryEntityFindAllInCluster is wrapped in the public static class AlertHistoryEntityFindAllInClusterQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery26.cs: the bare method AlertHistoryEntityFindAllInClusterWithState is wrapped in the public static class AlertHistoryEntityFindAllInClusterWithStateQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery27.cs: the bare method AlertHistoryEntityFindAllInClusterBetweenDates is wrapped in the public static class AlertHistoryEntityFindAllInClusterBetweenDatesQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery28.cs: the bare method AlertHistoryEntityFindAllInClusterBeforeDate is wrapped in the public static class AlertHistoryEntityFindAllInClusterBeforeDateQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery29.cs: the bare method AlertHistoryEntityFindAllIdsInClusterBeforeDate is wrapped in the public static class AlertHistoryEntityFindAllIdsInClusterBeforeDateQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery30.cs: the bare method AlertHistoryEntityFindAllInClusterAfterDate is wrapped in the public static class AlertHistoryEntityFindAllInClusterAfterDateQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery31.cs: the bare method AlertHistoryEntityFindHistoryIdsByDefinitionId is wrapped in the public static class AlertHistoryEntityFindHistoryIdsByDefinitionIdQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery32.cs: the bare method AlertNoticeEntityFindAll is wrapped in the public static class AlertNoticeEntityFindAllQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery33.cs: the bare method AlertNoticeEntityFindByState is wrapped in the public static class AlertNoticeEntityFindByStateQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery34.cs: the bare method AlertNoticeEntityFindByUuid is wrapped in the public static class AlertNoticeEntityFindByUuidQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery35.cs: the bare method AlertNoticeEntityFindByHistoryIds is wrapped in the public static class AlertNoticeEntityFindByHistoryIdsQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery36.cs: the bare method AlertTargetEntityFindAll is wrapped in the public static class AlertTargetEntityFindAllQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery37.cs: the bare method AlertTargetEntityFindAllGlobal is wrapped in the public static class AlertTargetEntityFindAllGlobalQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery38.cs: the bare method AlertTargetEntityFindByName is wrapped in the public static class AlertTargetEntityFindByNameQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery39.cs: the bare method AlertTargetEntityFindByIds is wrapped in the public static class AlertTargetEntityFindByIdsQuery of the namespace org.apache.ambari.server.orm.entities.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery2.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery3.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery4.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery5.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery6.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery7.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery8.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery9.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery10.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery11.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery12.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery13.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery14.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery15.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery16.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery17.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery18.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery19.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery20.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery21.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery22.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery23.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery24.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery25.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery26.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery27.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery28.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery29.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery30.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery31.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery32.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery33.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery34.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery35.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery36.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery37.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery38.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery39.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": []
+}

@@ -1,0 +1,67 @@
+{
+  "attempt": "ca84360edc0-orm-convertor-2-5-0-tool-1",
+  "cell": "ca84360edc0",
+  "input": "matrix/ArithmeticInAProjection-MyBatis",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindArithmeticInAProjection is wrapped in the public static class FindArithmeticInAProjectionQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindArithmeticInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\nFROM x_ca84360edc0_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

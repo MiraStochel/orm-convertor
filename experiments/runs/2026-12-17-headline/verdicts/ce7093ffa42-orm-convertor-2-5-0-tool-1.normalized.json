@@ -1,0 +1,189 @@
+{
+  "attempt": "ce7093ffa42-orm-convertor-2-5-0-tool-1",
+  "cell": "ce7093ffa42",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindDepartmentParents is wrapped in the public static class FindDepartmentParentsQuery of the namespace Shop.",
+    "CSharpQuery2.cs: the bare method FindAverageByProduct is wrapped in the public static class FindAverageByProductQuery of the namespace Shop.",
+    "CSharpQuery3.cs: the bare method FindBulkQuantities is wrapped in the public static class FindBulkQuantitiesQuery of the namespace Shop.",
+    "CSharpQuery4.cs: the bare method FindBusyProducts is wrapped in the public static class FindBusyProductsQuery of the namespace Shop.",
+    "CSharpQuery5.cs: the bare method FindCustomerLabels is wrapped in the public static class FindCustomerLabelsQuery of the namespace Shop.",
+    "CSharpQuery6.cs: the bare method FindDepartmentsNotUnderTools is wrapped in the public static class FindDepartmentsNotUnderToolsQuery of the namespace Shop.",
+    "CSharpQuery7.cs: the bare method FindLinesAtOrAboveAverage is wrapped in the public static class FindLinesAtOrAboveAverageQuery of the namespace Shop.",
+    "CSharpQuery8.cs: the bare method FindParentSumByName is wrapped in the public static class FindParentSumByNameQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery2.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery3.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery4.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery5.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery6.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery7.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery8.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nINNER JOIN [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
+      "seconds": 0.07,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], CAST(AVG(CAST([s].[Quantity] AS float)) AS int) AS [AverageQuantity]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], (\r\n    SELECT MAX([s2].[c])\r\n    FROM (\r\n        SELECT COALESCE(SUM([s1].[Quantity]), 0) AS [c]\r\n        FROM (\r\n            SELECT [s0].[Quantity], 1 AS [Key]\r\n            FROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]\r\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10\r\n        ) AS [s1]\r\n        GROUP BY [s1].[Key]\r\n    ) AS [s2]) AS [BulkQuantity]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING CAST(AVG(CAST([s].[Quantity] AS float)) AS int) > 5",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND AS [Label]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nINNER JOIN [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[Name] <> N'Tools'",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nWHERE [s].[Quantity] >= CAST((\r\n    SELECT AVG(CAST([s0].[Quantity] AS float))\r\n    FROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]) AS int)",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[Name], CASE\r\n    WHEN COUNT(CASE\r\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\r\n    END) > 0 THEN COALESCE(SUM([s].[ParentDepartmentId]), 0)\r\nEND AS [ParentSum]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

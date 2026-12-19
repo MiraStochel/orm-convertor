@@ -1,0 +1,36 @@
+{
+  "attempt": "c9da8ad91ea-claude-haiku-5-5-api-3",
+  "cell": "c9da8ad91ea",
+  "input": "matrix/JoinBeyondEqualities-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindJoinBeyondEqualities.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindJoinBeyondEqualities",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductName] AS ProductName,\n       ol.[Description] AS Description\nFROM [x_c9da8ad91ea_claude_haiku_5_5_api_3].[ShopProducts] AS p\nLEFT JOIN [x_c9da8ad91ea_claude_haiku_5_5_api_3].[ShopOrderLines] AS ol\n    ON ol.[ProductId] = p.[ProductId]\n   AND ol.[UnitPrice] < p.[UnitPrice];",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

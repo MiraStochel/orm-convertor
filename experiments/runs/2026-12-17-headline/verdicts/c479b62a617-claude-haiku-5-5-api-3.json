@@ -1,0 +1,68 @@
+{
+  "attempt": "c479b62a617-claude-haiku-5-5-api-3",
+  "cell": "c479b62a617",
+  "input": "matrix/OuterJoinWithAFilterInOn-EclipseLink",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOuterJoinWithAFilterInOnQueries.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOuterJoinWithAFilterInOn.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOuterJoinWithAFilterInOn",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductName as col_0_0_, shoporderl1_.Description as col_1_0_ from x_c479b62a617_claude_haiku_5_5_api_3.ShopProducts shopproduc0_ left outer join x_c479b62a617_claude_haiku_5_5_api_3.ShopOrderLines shoporderl1_ on  (shoporderl1_.ProductId=shopproduc0_.ProductId and shoporderl1_.Quantity>5)",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

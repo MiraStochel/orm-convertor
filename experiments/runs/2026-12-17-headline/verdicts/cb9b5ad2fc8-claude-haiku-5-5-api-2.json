@@ -1,0 +1,60 @@
+{
+  "attempt": "cb9b5ad2fc8-claude-haiku-5-5-api-2",
+  "cell": "cb9b5ad2fc8",
+  "input": "matrix/LikeWithAnEscapedWildcard-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindLikeWithAnEscapedWildcard.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindLikeWithAnEscapedWildcard",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_cb9b5ad2fc8_claude_haiku_5_5_api_2].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] LIKE N'W!_%' ESCAPE N'!'",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

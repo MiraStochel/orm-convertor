@@ -1,0 +1,122 @@
+[
+  {
+    "kind": 4,
+    "framework": 50,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopCustomer",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopOrderLine",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopOrderLineAllocation",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopProduct",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopDepartment",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 50,
+    "artifact": null,
+    "entity": "ShopProductLink",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 7,
+    "framework": 50,
+    "artifact": 70,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 1,
+    "unit": "FindSubqueryInAJoinCondition.sql",
+    "query": "FindSubqueryInAJoinCondition",
+    "reason": "The query language of EclipseLink names entities, and the query reads the table 'exp.ShopProducts', for which the output declares none: the target did not generate the entity 'ShopProduct' the table 'exp.ShopProducts' is mapped to: The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated, so the whole query was written in the native SQL of SqlServer2022 and handed to EntityManager.createNativeQuery; the artifact is bound to that dialect."
+  },
+  {
+    "kind": 7,
+    "framework": 50,
+    "artifact": 70,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 1,
+    "unit": "FindSubqueryInAJoinCondition.sql",
+    "query": "FindSubqueryInAJoinCondition",
+    "reason": "The query language of EclipseLink names entities, and the query reads the table 'exp.ShopOrderLines', for which the output declares none: the target did not generate the entity 'ShopOrderLine' the table 'exp.ShopOrderLines' is mapped to: The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated, so the whole query was written in the native SQL of SqlServer2022 and handed to EntityManager.createNativeQuery; the artifact is bound to that dialect."
+  }
+]

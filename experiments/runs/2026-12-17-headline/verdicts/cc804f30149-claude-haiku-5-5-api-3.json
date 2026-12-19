@@ -1,0 +1,70 @@
+{
+  "attempt": "cc804f30149-claude-haiku-5-5-api-3",
+  "cell": "cc804f30149",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopBestRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindBestRowPerGroup.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBestRowPerGroup.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [
+    "Shop.ShopBestRow is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBestRowPerGroup",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the EF Core model: InvalidOperationException: The entity type 'ShopCustomer' requires a primary key to be defined. If you intended to use a keyless entity type, call 'HasNoKey' in 'OnModelCreating'. For more information on keyless entity types, see https://go.microsoft.com/fwlink/?linkid=2141943.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "attempt": "cc62746cbea-claude-haiku-5-5-api-3",
+  "cell": "cc62746cbea",
+  "input": "matrix/PaginationWithBoundCounts-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindPaginationWithBoundCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindPaginationWithBoundCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @p int = 2;\r\nDECLARE @p1 int = 3;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\r\nFROM [x_cc62746cbea_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s]\r\nORDER BY [s].[LineNumber], [s].[CompanyId], [s].[OrderId]\r\nOFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

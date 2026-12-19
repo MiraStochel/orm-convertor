@@ -1,0 +1,60 @@
+{
+  "attempt": "cd3602a9b5f-claude-haiku-5-5-api-2",
+  "cell": "cd3602a9b5f",
+  "input": "matrix/CrossJoinWithTheConditionInWhere-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[Description] AS [Text], [s0].[CustomerId]\r\nFROM [x_cd3602a9b5f_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s]\r\nCROSS JOIN [x_cd3602a9b5f_claude_haiku_5_5_api_2].[ShopOrders] AS [s0]\r\nWHERE [s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] = [s].[OrderId] AND [s0].[CustomerId] > 0",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "attempt": "c06454b5138-claude-haiku-5-5-api-1",
+  "cell": "c06454b5138",
+  "input": "matrix/AverageInAProjection-Hibernate",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindAverageInAProjection.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageInAProjection.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInAProjection",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId,\r\n       CAST(AVG(ol.Quantity) AS INT) AS AverageQuantity,\r\n       CAST(AVG(ol.UnitPrice) AS DECIMAL(38, 6)) AS AveragePrice\r\nFROM x_c06454b5138_claude_haiku_5_5_api_1.ShopOrderLines AS ol\r\nGROUP BY ol.ProductId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

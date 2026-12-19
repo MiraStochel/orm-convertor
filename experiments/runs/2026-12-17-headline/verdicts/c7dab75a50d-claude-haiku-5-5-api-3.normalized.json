@@ -1,0 +1,36 @@
+{
+  "attempt": "c7dab75a50d-claude-haiku-5-5-api-3",
+  "cell": "c7dab75a50d",
+  "input": "matrix/CollectionParameter-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCollectionParameter.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCollectionParameter",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice] FROM [x_c7dab75a50d_claude_haiku_5_5_api_3_n].[ShopOrderLines] WHERE [ProductId] IN (@ids1,@ids2)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

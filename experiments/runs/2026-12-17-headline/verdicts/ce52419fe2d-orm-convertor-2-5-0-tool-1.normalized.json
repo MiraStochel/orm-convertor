@@ -1,0 +1,628 @@
+{
+  "attempt": "ce52419fe2d-orm-convertor-2-5-0-tool-1",
+  "cell": "ce52419fe2d",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery15.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery16.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery17.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery18.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery19.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery20.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery21.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery22.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery23.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery24.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery25.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery26.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery27.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery28.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery29.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery30.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery31.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery32.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery33.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery34.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery35.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery36.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery37.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery38.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery39.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery39.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery40.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery40.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery41.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery41.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery42.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery42.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery43.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery43.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery44.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery44.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery45.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery45.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery5.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery6.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery7.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery8.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery9.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery10.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery11.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery12.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery13.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery14.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery15.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery16.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery17.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery18.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery19.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery20.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery21.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery22.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery23.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery24.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery25.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery26.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery27.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery28.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery29.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery30.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery31.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery32.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery33.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery34.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery35.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery36.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery37.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery38.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery39.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery40.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery41.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery42.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery43.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery44.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery45.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetUserAsync is wrapped in the public static class GetUserAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery2.cs: the bare method GetAllLocales is wrapped in the public static class GetAllLocalesQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery3.cs: the bare method Query is wrapped in the public static class QueryQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery4.cs: the bare method ExecuteAsync is wrapped in the public static class ExecuteAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery5.cs: the bare method ExecuteAsync02 is wrapped in the public static class ExecuteAsync02Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery6.cs: the bare method ExecuteAsync03 is wrapped in the public static class ExecuteAsync03Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery7.cs: the bare method ExecuteAsync04 is wrapped in the public static class ExecuteAsync04Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery8.cs: the bare method ExecuteAsync05 is wrapped in the public static class ExecuteAsync05Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery9.cs: the bare method MapInheritedRules is wrapped in the public static class MapInheritedRulesQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery10.cs: the bare method GetPageVersionByIdAsync is wrapped in the public static class GetPageVersionByIdAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery11.cs: the bare method ExecuteAsync06 is wrapped in the public static class ExecuteAsync06Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery12.cs: the bare method MapInheritedRules02 is wrapped in the public static class MapInheritedRules02Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery13.cs: the bare method ExecuteAsync07 is wrapped in the public static class ExecuteAsync07Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery14.cs: the bare method ExecuteAsync08 is wrapped in the public static class ExecuteAsync08Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery15.cs: the bare method GetPageVersionBlocksAsync is wrapped in the public static class GetPageVersionBlocksAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery16.cs: the bare method QueryPageAsync is wrapped in the public static class QueryPageAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery17.cs: the bare method GetPageBlocksAsync is wrapped in the public static class GetPageBlocksAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery18.cs: the bare method GetPageBlocksAsync02 is wrapped in the public static class GetPageBlocksAsync02Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery19.cs: the bare method QueryPageAsync02 is wrapped in the public static class QueryPageAsync02Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery20.cs: the bare method GetPagesAsync is wrapped in the public static class GetPagesAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery21.cs: the bare method GetPageVersionsAsync is wrapped in the public static class GetPageVersionsAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery22.cs: the bare method GetPageTemplatesAsync is wrapped in the public static class GetPageTemplatesAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery23.cs: the bare method GetAccessRulesAsync is wrapped in the public static class GetAccessRulesAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery24.cs: the bare method QueryPages is wrapped in the public static class QueryPagesQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery25.cs: the bare method ExecuteAsync09 is wrapped in the public static class ExecuteAsync09Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery26.cs: the bare method ExecuteAsync10 is wrapped in the public static class ExecuteAsync10Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery27.cs: the bare method GetOrderedBlockIds is wrapped in the public static class GetOrderedBlockIdsQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery28.cs: the bare method QueryBlock is wrapped in the public static class QueryBlockQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery29.cs: the bare method ExecuteAsync11 is wrapped in the public static class ExecuteAsync11Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery30.cs: the bare method Query02 is wrapped in the public static class Query02Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery31.cs: the bare method GetRoleCodesAsync is wrapped in the public static class GetRoleCodesAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery32.cs: the bare method ExecuteAsync12 is wrapped in the public static class ExecuteAsync12Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery33.cs: the bare method ExecuteAsync13 is wrapped in the public static class ExecuteAsync13Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery34.cs: the bare method ExecuteAsync14 is wrapped in the public static class ExecuteAsync14Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery35.cs: the bare method ExecuteAsync15 is wrapped in the public static class ExecuteAsync15Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery36.cs: the bare method ExecuteAsync16 is wrapped in the public static class ExecuteAsync16Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery37.cs: the bare method ExecuteAsync17 is wrapped in the public static class ExecuteAsync17Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery38.cs: the bare method ExecuteAsync18 is wrapped in the public static class ExecuteAsync18Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery39.cs: the bare method ExecuteAsync19 is wrapped in the public static class ExecuteAsync19Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery40.cs: the bare method ExecuteAsync20 is wrapped in the public static class ExecuteAsync20Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery41.cs: the bare method ExecuteAsync21 is wrapped in the public static class ExecuteAsync21Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery42.cs: the bare method Query03 is wrapped in the public static class Query03Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery43.cs: the bare method ExecuteAsync22 is wrapped in the public static class ExecuteAsync22Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery44.cs: the bare method ExecuteAsync23 is wrapped in the public static class ExecuteAsync23Query of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery45.cs: the bare method RunAdditionalValidationAsync is wrapped in the public static class RunAdditionalValidationAsyncQuery of the namespace Cofoundry.Domain.Data.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery2.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery3.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery4.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery5.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery6.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery7.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery8.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery9.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery10.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery11.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery12.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery13.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery14.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery15.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery16.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery17.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery18.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery19.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery20.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery21.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery22.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery23.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery24.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery25.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery26.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery27.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery28.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery29.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery30.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery31.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery32.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery33.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery34.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery35.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery36.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery37.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery38.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery39.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery40.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery41.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery42.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery43.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery44.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery45.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": []
+}

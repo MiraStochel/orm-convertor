@@ -1,0 +1,64 @@
+{
+  "attempt": "c58803b9d1a-claude-haiku-5-5-api-3",
+  "cell": "c58803b9d1a",
+  "input": "matrix/ConcatenationOverANullableColumn-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindConcatenationOverANullableColumn",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sc1_0.CustomerId,case when sc1_0.Name is null then sc1_0.Name when sc1_0.Notes is null then sc1_0.Notes else (sc1_0.Name+' ('+sc1_0.Notes+')') end from x_c58803b9d1a_claude_haiku_5_5_api_3_n.ShopCustomers sc1_0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

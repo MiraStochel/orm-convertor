@@ -1,0 +1,44 @@
+{
+  "attempt": "cd66d871579-claude-haiku-5-5-api-1",
+  "cell": "cd66d871579",
+  "input": "matrix/WindowAggregate-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindWindowAggregate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindWindowAggregate.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindWindowAggregate",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Averaged AS (\r\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice,\r\n           AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS AveragePrice\r\n    FROM x_cd66d871579_claude_haiku_5_5_api_1.ShopOrderLines AS ol)\r\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\r\nFROM Averaged AS a\r\nWHERE a.UnitPrice > a.AveragePrice",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

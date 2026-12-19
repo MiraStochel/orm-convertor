@@ -1,0 +1,404 @@
+{
+  "attempt": "c2c77c49985-orm-convertor-2-5-0-tool-1",
+  "cell": "c2c77c49985",
+  "input": "external/chinook-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery8.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery9.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery10.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery11.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery12.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery13.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery14.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery15.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery16.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery17.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery18.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery19.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery20.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery21.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery22.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery23.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery24.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery25.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery26.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery27.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery28.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery29.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery30.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery31.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery32.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery33.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery34.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery35.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery36.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery37.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery38.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,40): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(3,20): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery10.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(3,20): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery11.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,49): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(3,20): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery12.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,53): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(3,20): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery13.cs(1,26): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,42): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(3,20): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery14.cs(1,26): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,43): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(3,20): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery15.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,48): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(3,20): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery16.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,49): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(3,20): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery17.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(1,54): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(3,20): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery18.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,52): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(3,20): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery19.cs(1,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(1,44): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(3,20): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,41): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(3,20): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery20.cs(1,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,45): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(3,20): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery21.cs(1,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(1,51): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(3,20): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery22.cs(1,26): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(3,20): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery23.cs(1,26): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(1,47): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(3,20): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery24.cs(1,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(1,45): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(3,20): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery25.cs(1,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(3,20): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery26.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(1,54): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(3,20): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(4,23): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(5,23): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery27.cs(1,41): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(3,20): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(4,23): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery28.cs(1,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(1,50): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(3,20): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery29.cs(1,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(1,57): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(3,20): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,47): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(3,20): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery30.cs(1,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,56): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(3,20): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery31.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(1,42): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery32.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,43): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery33.cs(1,43): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(4,23): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery34.cs(1,44): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(4,23): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery35.cs(1,42): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(4,23): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery36.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery37.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery38.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,50): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(3,20): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,26): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,43): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(3,20): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,26): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,44): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(3,20): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,45): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(3,20): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,46): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(3,20): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery8.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,54): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(3,20): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery9.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,45): error CS0246: The type or namespace name 'DbContext' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(3,20): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

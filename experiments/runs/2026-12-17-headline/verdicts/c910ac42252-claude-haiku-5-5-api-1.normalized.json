@@ -1,0 +1,36 @@
+{
+  "attempt": "c910ac42252-claude-haiku-5-5-api-1",
+  "cell": "c910ac42252",
+  "input": "matrix/SubqueryAsTheRightSideOfIn-NHibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindSubqueryAsTheRightSideOfInQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSubqueryAsTheRightSideOfIn",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\r\nFROM [x_c910ac42252_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nWHERE [s].[ProductId] IN (\r\n    SELECT [s0].[ProductId]\r\n    FROM [x_c910ac42252_claude_haiku_5_5_api_1_n].[ShopProducts] AS [s0]\r\n    WHERE [s0].[UnitPrice] > 100.0\r\n)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

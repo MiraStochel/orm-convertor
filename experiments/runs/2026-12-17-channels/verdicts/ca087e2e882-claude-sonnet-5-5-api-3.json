@@ -1,0 +1,168 @@
+{
+  "attempt": "ca087e2e882-claude-sonnet-5-5-api-3",
+  "cell": "ca087e2e882",
+  "input": "adversarial-model/Dapper-NHibernate-M2",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersInCity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersInCity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderStatusLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderStatusLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPaymentsSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsSince.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindPayersAt.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPayersAt.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLargestOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestOrders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopSpenders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopSpenders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerOrderCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerOrderCounts.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select customer0_.CustomerId as col_0_0_, customer0_.Name as col_1_0_ from x_ca087e2e882_claude_sonnet_5_5_api_3.Customers customer0_ where customer0_.City=?",
+      "seconds": 0.01,
+      "notes": ["the method is FindCustomersInCity.Query"]
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId, CASE WHEN o.Status = 1 THEN N'Přijatá' WHEN o.Status = 2 THEN N'Vyřízená' ELSE N'Stornovaná' END AS StatusLabel FROM x_ca087e2e882_claude_sonnet_5_5_api_3.Orders AS o",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrderStatusLabels.FindOrderStatusLabelsQuery"]
+    },
+    {
+      "name": "FindPaymentsSince",
+      "status": "differs",
+      "expected": 5,
+      "actual": 4,
+      "missingRows": [
+        [101, 1200.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "select payment0_.PaymentId as col_0_0_, payment0_.Amount as col_1_0_ from x_ca087e2e882_claude_sonnet_5_5_api_3.Payments payment0_ where payment0_.ReceivedAt>=?",
+      "seconds": 0.01,
+      "notes": ["the method is FindPaymentsSince.FindPaymentsSinceQuery"]
+    },
+    {
+      "name": "FindPayersAt",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [1, "Alena Nováková", 990.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount FROM x_ca087e2e882_claude_sonnet_5_5_api_3.Payments AS p INNER JOIN x_ca087e2e882_claude_sonnet_5_5_api_3.Orders AS o ON o.OrderId = p.OrderId INNER JOIN x_ca087e2e882_claude_sonnet_5_5_api_3.Customers AS c ON c.CustomerId = o.CustomerId WHERE p.ReceivedAt = ?",
+      "seconds": 0.01,
+      "notes": ["the method is FindPayersAt.FindPayersAtQuery"]
+    },
+    {
+      "name": "FindLargestOrders",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total FROM x_ca087e2e882_claude_sonnet_5_5_api_3.Orders AS o ORDER BY o.Total DESC",
+      "seconds": 0.01,
+      "notes": ["the method is FindLargestOrders.FindLargestOrdersQuery"]
+    },
+    {
+      "name": "FindTopSpenders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent FROM x_ca087e2e882_claude_sonnet_5_5_api_3.Customers AS c INNER JOIN x_ca087e2e882_claude_sonnet_5_5_api_3.Orders AS o ON o.CustomerId = c.CustomerId GROUP BY c.CustomerId, c.Name ORDER BY SUM(o.Total) DESC",
+      "seconds": 0.02,
+      "notes": ["the method is FindTopSpenders.FindTopSpendersQuery"]
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount FROM x_ca087e2e882_claude_sonnet_5_5_api_3.Customers AS c LEFT JOIN x_ca087e2e882_claude_sonnet_5_5_api_3.Orders AS o ON o.CustomerId = c.CustomerId GROUP BY c.CustomerId",
+      "seconds": 0.01,
+      "notes": ["the method is FindCustomerOrderCounts.FindCustomerOrderCountsQuery"]
+    }
+  ]
+}

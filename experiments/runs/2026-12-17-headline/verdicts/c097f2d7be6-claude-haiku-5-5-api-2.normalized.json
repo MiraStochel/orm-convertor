@@ -1,0 +1,80 @@
+{
+  "attempt": "c097f2d7be6-claude-haiku-5-5-api-2",
+  "cell": "c097f2d7be6",
+  "input": "matrix/AverageInFloatingPoint-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInFloatingPoint",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, AVG(CAST(Quantity AS FLOAT)) AS AverageQuantity FROM x_c097f2d7be6_claude_haiku_5_5_api_2_n.ShopOrderLines GROUP BY ProductId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

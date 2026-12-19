@@ -1,0 +1,224 @@
+{
+  "attempt": "c745bec1e5f-orm-convertor-2-5-0-tool-1",
+  "cell": "c745bec1e5f",
+  "input": "adversarial-model/Dapper-EclipseLink-M1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "JavaQuery.java(1,48): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery",
+    "JavaQuery.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery",
+    "JavaQuery2.java(1,39): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery2",
+    "JavaQuery2.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery2",
+    "JavaQuery3.java(1,51): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery3",
+    "JavaQuery3.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery3",
+    "JavaQuery4.java(1,37): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery4",
+    "JavaQuery4.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery4",
+    "JavaQuery5.java(1,40): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery5",
+    "JavaQuery5.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery5",
+    "JavaQuery6.java(1,34): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery6",
+    "JavaQuery6.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery6",
+    "JavaQuery7.java(1,39): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery7",
+    "JavaQuery7.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery7",
+    "JavaQuery8.java(1,35): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery8",
+    "JavaQuery8.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery8",
+    "JavaQuery9.java(1,41): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery9",
+    "JavaQuery9.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery9",
+    "JavaQuery.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery2.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery3.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery4.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery5.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery6.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery7.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery8.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery9.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findPremiumOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findLineVolumes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCarriers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findTopOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findLineAllocations",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

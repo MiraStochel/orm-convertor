@@ -1,0 +1,36 @@
+{
+  "attempt": "ca0cebbbda2-claude-haiku-5-5-api-2",
+  "cell": "ca0cebbbda2",
+  "input": "matrix/CaseInAProjection-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCaseInAProjection.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber,\n       CASE WHEN ol.Quantity > 5 THEN N'bulk' ELSE N'single' END AS Volume\nFROM x_ca0cebbbda2_claude_haiku_5_5_api_2.ShopOrderLines AS ol",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

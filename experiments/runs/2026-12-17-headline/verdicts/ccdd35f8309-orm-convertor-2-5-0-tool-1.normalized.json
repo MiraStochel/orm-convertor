@@ -1,0 +1,288 @@
+{
+  "attempt": "ccdd35f8309-orm-convertor-2-5-0-tool-1",
+  "cell": "ccdd35f8309",
+  "input": "external/chinook-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetAll is wrapped in the public static class GetAllQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery2.cs: the bare method GetById is wrapped in the public static class GetByIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery3.cs: the bare method GetByArtistId is wrapped in the public static class GetByArtistIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery4.cs: the bare method GetAll02 is wrapped in the public static class GetAll02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery5.cs: the bare method GetById02 is wrapped in the public static class GetById02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery6.cs: the bare method GetAll03 is wrapped in the public static class GetAll03Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery7.cs: the bare method GetById03 is wrapped in the public static class GetById03Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery8.cs: the bare method GetBySupportRepId is wrapped in the public static class GetBySupportRepIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery9.cs: the bare method GetAll04 is wrapped in the public static class GetAll04Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery10.cs: the bare method GetById04 is wrapped in the public static class GetById04Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery11.cs: the bare method GetReportsTo is wrapped in the public static class GetReportsToQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery12.cs: the bare method GetDirectReports is wrapped in the public static class GetDirectReportsQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery13.cs: the bare method GetAll05 is wrapped in the public static class GetAll05Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery14.cs: the bare method GetById05 is wrapped in the public static class GetById05Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery15.cs: the bare method GetAll06 is wrapped in the public static class GetAll06Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery16.cs: the bare method GetById06 is wrapped in the public static class GetById06Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery17.cs: the bare method GetByInvoiceId is wrapped in the public static class GetByInvoiceIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery18.cs: the bare method GetByTrackId is wrapped in the public static class GetByTrackIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery19.cs: the bare method GetAll07 is wrapped in the public static class GetAll07Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery20.cs: the bare method GetById07 is wrapped in the public static class GetById07Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery21.cs: the bare method GetByCustomerId is wrapped in the public static class GetByCustomerIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery22.cs: the bare method GetAll08 is wrapped in the public static class GetAll08Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery23.cs: the bare method GetById08 is wrapped in the public static class GetById08Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery24.cs: the bare method GetAll09 is wrapped in the public static class GetAll09Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery25.cs: the bare method GetById09 is wrapped in the public static class GetById09Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery26.cs: the bare method GetTrackByPlaylistId is wrapped in the public static class GetTrackByPlaylistIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery27.cs: the bare method GetByTrackId02 is wrapped in the public static class GetByTrackId02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery28.cs: the bare method GetAll10 is wrapped in the public static class GetAll10Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery29.cs: the bare method GetByPlaylistId is wrapped in the public static class GetByPlaylistIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery30.cs: the bare method GetByTrackId03 is wrapped in the public static class GetByTrackId03Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery31.cs: the bare method GetAll11 is wrapped in the public static class GetAll11Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery32.cs: the bare method GetById10 is wrapped in the public static class GetById10Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery33.cs: the bare method GetByInvoiceId02 is wrapped in the public static class GetByInvoiceId02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery34.cs: the bare method GetByPlaylistId02 is wrapped in the public static class GetByPlaylistId02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery35.cs: the bare method GetByArtistId02 is wrapped in the public static class GetByArtistId02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery36.cs: the bare method GetByAlbumId is wrapped in the public static class GetByAlbumIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery37.cs: the bare method GetByGenreId is wrapped in the public static class GetByGenreIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery38.cs: the bare method GetByMediaTypeId is wrapped in the public static class GetByMediaTypeIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery2.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery3.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery4.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery5.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery6.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery7.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery8.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery9.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery10.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery11.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery12.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery13.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery14.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery15.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery16.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery17.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery18.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery19.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery20.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery21.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery22.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery23.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery24.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery25.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery26.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery27.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery28.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery29.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery30.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery31.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery32.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery33.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery34.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery35.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery36.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery37.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery38.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": []
+}

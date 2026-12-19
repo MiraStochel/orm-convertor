@@ -1,0 +1,39 @@
+{
+  "attempt": "c6d6b9792e2-orm-convertor-2-5-0-tool-1",
+  "cell": "c6d6b9792e2",
+  "input": "matrix/GroupingOverAGroupedResult-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindGroupingOverAGroupedResult",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH lc AS (\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n    FROM x_c6d6b9792e2_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\n    GROUP BY ol.CompanyId, ol.OrderId\n)\nSELECT lc.Lines AS Lines, COUNT(*) AS Orders\nFROM lc AS lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

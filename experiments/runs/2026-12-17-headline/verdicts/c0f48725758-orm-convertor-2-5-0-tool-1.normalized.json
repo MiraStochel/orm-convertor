@@ -1,0 +1,95 @@
+{
+  "attempt": "c0f48725758-orm-convertor-2-5-0-tool-1",
+  "cell": "c0f48725758",
+  "input": "matrix/RecursiveDescentOfAHierarchy-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindRecursiveDescentOfAHierarchy is wrapped in the public static class FindRecursiveDescentOfAHierarchyQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindRecursiveDescentOfAHierarchy",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH DepartmentTree AS (\r\n    SELECT d.DepartmentId AS DepartmentId, d.Name AS Name, 0 AS Depth\r\n    FROM x_c0f48725758_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS d\r\n    WHERE d.ParentDepartmentId IS NULL\r\n\r\n    UNION ALL\r\n\r\n    SELECT c.DepartmentId AS DepartmentId, c.Name AS Name, t.Depth + 1 AS Depth\r\n    FROM x_c0f48725758_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS c\r\n    INNER JOIN DepartmentTree t ON c.ParentDepartmentId = t.DepartmentId\r\n)\r\nSELECT t.DepartmentId AS DepartmentId, t.Name AS Name, t.Depth AS Depth\r\nFROM DepartmentTree AS t\r\nWHERE t.Depth >= 2",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

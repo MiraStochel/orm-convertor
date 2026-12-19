@@ -1,0 +1,201 @@
+{
+  "attempt": "c5d922c7e0f-orm-convertor-2-5-0-tool-1",
+  "cell": "c5d922c7e0f",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,44): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(8,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery.cs(9,35): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery.cs(10,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,37): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(8,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery2.cs(9,29): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,37): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery3.cs(10,27): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,38): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery4.cs(10,31): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery4.cs(11,29): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,39): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery5.cs(10,35): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,40): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery6.cs(10,36): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,48): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(8,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery7.cs(9,36): error CS0103: The name 'NHibernateUtil' does not exist in the current context"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

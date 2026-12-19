@@ -1,0 +1,27 @@
+{
+  "attempt": "c6ead8ab507-claude-haiku-5-5-api-2",
+  "cell": "c6ead8ab507",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the file Shop.ShopCustomer.java is not followed by a code block", "the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBestRowPerGroup",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

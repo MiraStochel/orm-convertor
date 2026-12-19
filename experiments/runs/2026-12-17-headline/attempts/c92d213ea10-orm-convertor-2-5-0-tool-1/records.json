@@ -1,0 +1,26 @@
+[
+  {
+    "kind": 4,
+    "framework": 20,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 7,
+    "framework": 20,
+    "artifact": 20,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 11,
+    "unit": "FindSetOperation.query.cs",
+    "query": "Query",
+    "reason": "The query is a set operation (Union), and the query language of NHibernate has none, so the whole query was written in the native SQL of SqlServer2022 and handed to ISession.CreateSQLQuery; the artifact is bound to that dialect."
+  }
+]

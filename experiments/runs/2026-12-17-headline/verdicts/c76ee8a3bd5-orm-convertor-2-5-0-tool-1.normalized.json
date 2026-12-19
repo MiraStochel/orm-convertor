@@ -1,0 +1,67 @@
+{
+  "attempt": "c76ee8a3bd5-orm-convertor-2-5-0-tool-1",
+  "cell": "c76ee8a3bd5",
+  "input": "matrix/Filtering-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [
+    "CSharpQuery.cs: the bare method Query is wrapped in the public static class QueryQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindFiltering",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\nFROM x_c76ee8a3bd5_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nWHERE (ol.Quantity > 5 OR ol.UnitPrice >= 100.5) AND ol.Description IS NOT NULL AND NOT (ol.ProductId = 3)",
+      "seconds": 0.03,
+      "notes": ["the method is QueryQuery.Query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

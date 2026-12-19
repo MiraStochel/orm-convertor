@@ -1,0 +1,196 @@
+{
+  "attempt": "c9fe5d246c2-claude-haiku-5-5-api-2",
+  "cell": "c9fe5d246c2",
+  "input": "adversarial-tool/EFCore-Dapper-T2",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAllocationCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNearTop.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLastCancelledOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HasCancelledOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargeLineCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderAllocations.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNameMarkers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAfternoonOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsBySku.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAllocationCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId,\n       (SELECT COUNT(*)\n        FROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrderLineAllocations a\n        WHERE a.CompanyId = o.CompanyId AND a.OrderId = o.OrderId) AS Allocations\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrders o",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNearTop",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DepartmentId, ParentDepartmentId, Name\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopDepartments\nWHERE COALESCE(ParentDepartmentId, 0) <= 1",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLastCancelledOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) CompanyId, OrderId, CustomerId, PlacedAt, IsCancelled\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrders\nORDER BY IsCancelled DESC, PlacedAt DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "HasCancelledOrders_1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CAST(CASE WHEN EXISTS (\n        SELECT 1\n        FROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrders o\n        WHERE o.CustomerId = @customerId AND o.IsCancelled = 1)\n    THEN 1 ELSE 0 END AS bit) AS HasCancelled",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "HasCancelledOrders_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CAST(CASE WHEN EXISTS (\n        SELECT 1\n        FROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrders o\n        WHERE o.CustomerId = @customerId AND o.IsCancelled = 1)\n    THEN 1 ELSE 0 END AS bit) AS HasCancelled",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLargeLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId,\n       COUNT(CASE WHEN ol.Quantity > 5 THEN 1 END) AS LargeLines\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrderLines ol\nGROUP BY ol.ProductId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderAllocations",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId, a.AllocationId, a.AllocatedQuantity\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrders o\nLEFT JOIN x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrderLineAllocations a\n    ON a.CompanyId = o.CompanyId AND a.OrderId = o.OrderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNameMarkers",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId, CHARINDEX('e', p.ProductName) - 1 AS FirstE\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopProducts p",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindAfternoonOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, CustomerId, PlacedAt, IsCancelled\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopOrders\nWHERE CAST(PlacedAt AS time) > '12:00:00'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsBySku",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_2.ShopProducts\nWHERE Sku = @sku",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

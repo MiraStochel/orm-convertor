@@ -1,0 +1,60 @@
+{
+  "attempt": "cfd490b7107-claude-haiku-5-5-api-2",
+  "cell": "cfd490b7107",
+  "input": "matrix/BestRowPerGroup-MyBatis",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindBestRowPerGroupQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBestRowPerGroup",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nWITH Ranked AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.Quantity AS Quantity,\n           ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber\n    FROM [x_cfd490b7107_claude_haiku_5_5_api_2].[ShopOrderLines] AS ol)\nSELECT r.ProductId AS ProductId, r.LineNumber AS LineNumber, r.Quantity AS Quantity\nFROM Ranked AS r\nWHERE r.RowNumber = 1",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

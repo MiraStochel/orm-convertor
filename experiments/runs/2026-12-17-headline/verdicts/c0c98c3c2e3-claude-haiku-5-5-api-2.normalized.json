@@ -1,0 +1,98 @@
+{
+  "attempt": "c0c98c3c2e3-claude-haiku-5-5-api-2",
+  "cell": "c0c98c3c2e3",
+  "input": "adversarial-tool/EFCore-Dapper-TF1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Address.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderBuyers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPaidBy.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersShippedTo.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId, b.Name AS BuyerName\nFROM [x_c0c98c3c2e3_claude_haiku_5_5_api_2_n].[Orders] AS o\nLEFT JOIN [x_c0c98c3c2e3_claude_haiku_5_5_api_2_n].[Customers] AS b ON b.CustomerId = o.BuyerCustomerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId, o.Total\nFROM [x_c0c98c3c2e3_claude_haiku_5_5_api_2_n].[Orders] AS o\nINNER JOIN [x_c0c98c3c2e3_claude_haiku_5_5_api_2_n].[Customers] AS p ON p.CustomerId = o.PayerCustomerId\nWHERE p.Name = @name",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId, o.ShipTo_Street AS Street\nFROM [x_c0c98c3c2e3_claude_haiku_5_5_api_2_n].[Orders] AS o\nWHERE (o.ShipTo_City = @city OR (o.ShipTo_City IS NULL AND @city IS NULL))",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [2, "Bob ()"],
+        [4, "Dana ()"]
+      ],
+      "extraRows": [
+        [2, null],
+        [4, null]
+      ],
+      "error": null,
+      "sql": "SELECT c.CustomerId, c.Name + N' (' + c.City + N')' AS Label\nFROM [x_c0c98c3c2e3_claude_haiku_5_5_api_2_n].[Customers] AS c",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

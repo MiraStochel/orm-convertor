@@ -1,0 +1,44 @@
+{
+  "attempt": "c183fa2a0b6-claude-haiku-5-5-api-2",
+  "cell": "c183fa2a0b6",
+  "input": "matrix/Ordering-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdering.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdering.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdering",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT * FROM x_c183fa2a0b6_claude_haiku_5_5_api_2.ShopOrderLines AS ol ORDER BY ol.ProductId ASC, ol.Quantity DESC",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "attempt": "c1e74e064ac-claude-haiku-5-5-api-2",
+  "cell": "c1e74e064ac",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) p.ProductName AS ProductName, COUNT(*) AS Lines\r\nFROM x_c1e74e064ac_claude_haiku_5_5_api_2.ShopOrderLines AS ol\r\nINNER JOIN x_c1e74e064ac_claude_haiku_5_5_api_2.ShopProducts AS p ON p.ProductId = ol.ProductId\r\nGROUP BY p.ProductId, p.ProductName\r\nORDER BY Lines DESC, p.ProductId ASC",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

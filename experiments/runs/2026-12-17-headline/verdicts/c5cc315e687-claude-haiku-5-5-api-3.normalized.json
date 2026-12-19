@@ -1,0 +1,154 @@
+{
+  "attempt": "c5cc315e687-claude-haiku-5-5-api-3",
+  "cell": "c5cc315e687",
+  "input": "untranslatable/EFCore-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShipmentStatus.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentsOfOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUnshippedShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecentOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFirstOpenOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopShipments]\nWHERE [CompanyId] = @companyId AND [OrderId] = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [1, 1, 1, 4, "2025-01-12T08:00:00.000"],
+        [4, 2, 1, 4, "2025-02-03T09:00:00.000"]
+      ],
+      "extraRows": [
+        [3, 1, 4, 2, null]
+      ],
+      "error": null,
+      "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopShipments]\nWHERE [Status] = @delivered",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [3, 1, 4, 2, null],
+        [5, 2, 2, 1, null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopShipments]\nWHERE [Status] < @shipped",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopOrders]\nWHERE [CustomerId] = @customerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindRecentOrders",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [2, 2, 4, "2025-05-15T11:20:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopOrders]\nWHERE [PlacedAt] >= @since",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter orders (IEnumerable`1) and the item gives no argument for it; it gives count",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId], [Name], [Notes]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopCustomers]\nWHERE [Notes] IS NOT NULL",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

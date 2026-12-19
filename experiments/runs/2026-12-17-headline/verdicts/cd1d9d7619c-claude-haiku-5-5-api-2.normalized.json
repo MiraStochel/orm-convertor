@@ -1,0 +1,44 @@
+{
+  "attempt": "cd1d9d7619c-claude-haiku-5-5-api-2",
+  "cell": "cd1d9d7619c",
+  "input": "matrix/DateArithmetic-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindDateArithmetic.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDateArithmetic.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDateArithmetic",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[CompanyId] AS [CompanyId],\r\n       o.[OrderId] AS [OrderId],\r\n       DATEADD(day, 30, o.[PlacedAt]) AS [DueAt],\r\n       DATEDIFF(hour, DATETIME2FROMPARTS(2025, 1, 1, 0, 0, 0, 0, 0), o.[PlacedAt]) AS [HoursFromNewYear]\r\nFROM [x_cd1d9d7619c_claude_haiku_5_5_api_2_n].[ShopOrders] AS o\r\nWHERE DATEDIFF(day, o.[PlacedAt], DATETIME2FROMPARTS(2025, 3, 1, 0, 0, 0, 0, 0)) > 0",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

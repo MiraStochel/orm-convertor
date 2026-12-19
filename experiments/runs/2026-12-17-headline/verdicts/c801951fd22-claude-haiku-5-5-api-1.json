@@ -1,0 +1,80 @@
+{
+  "attempt": "c801951fd22-claude-haiku-5-5-api-1",
+  "cell": "c801951fd22",
+  "input": "matrix/ListAggregationOverACorrelatedSubquery-MyBatis",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindListAggregationOverACorrelatedSubquery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindListAggregationOverACorrelatedSubquery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindListAggregationOverACorrelatedSubquery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindListAggregationOverACorrelatedSubquery",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId,\n       p.ProductName AS ProductName,\n       (SELECT STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC)\n          FROM [x_c801951fd22_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol\n         WHERE ol.ProductId = p.ProductId\n           AND ol.Quantity > 2) AS Descriptions\nFROM [x_c801951fd22_claude_haiku_5_5_api_1].[ShopProducts] AS p\nWHERE p.UnitPrice > 20",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

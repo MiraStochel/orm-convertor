@@ -1,0 +1,67 @@
+{
+  "attempt": "c85eb269e4f-orm-convertor-2-5-0-tool-1",
+  "cell": "c85eb269e4f",
+  "input": "matrix/SubqueryInAJoinCondition-EclipseLink",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindSubqueryInAJoinCondition is wrapped in the public static class FindSubqueryInAJoinConditionQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindSubqueryInAJoinCondition",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\nFROM x_c85eb269e4f_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nLEFT JOIN x_c85eb269e4f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ol ON ol.ProductId = p.ProductId AND p.ProductId IN (SELECT l.ProductId FROM x_c85eb269e4f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS l WHERE l.Quantity > 5)",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

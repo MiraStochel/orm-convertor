@@ -1,0 +1,64 @@
+{
+  "attempt": "c4e93c4551d-claude-haiku-5-5-api-2",
+  "cell": "c4e93c4551d",
+  "input": "matrix/WindowAggregate-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindWindowAggregate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindWindowAggregate.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindWindowAggregate",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT a.ProductId, a.LineNumber, a.UnitPrice, a.AveragePrice\r\nFROM (\r\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice,\r\n           CAST(AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS DECIMAL(38,6)) AS AveragePrice\r\n    FROM [x_c4e93c4551d_claude_haiku_5_5_api_2].[ShopOrderLines] AS ol\r\n) AS a\r\nWHERE a.UnitPrice > a.AveragePrice\r\n",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "attempt": "cb2bb7c8890-claude-haiku-5-5-api-1",
+  "cell": "cb2bb7c8890",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.ShopOrder+CustomerOrderId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLine+OrderLineId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLineAllocation+OrderLineAllocationId is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindRecursiveWalkOfACyclicGraph",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid column name 'Value'.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

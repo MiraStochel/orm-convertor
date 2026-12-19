@@ -1,0 +1,76 @@
+{
+  "attempt": "c496d37afd7-claude-haiku-5-5-api-1",
+  "cell": "c496d37afd7",
+  "input": "matrix/GroupingByAnExpression-NHibernate",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/FindGroupingByAnExpression.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindGroupingByAnExpression.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select datepart(year,so1_0.PlacedAt),so1_0.CompanyId,case when so1_0.CustomerId=1 then 1 else 0 end,count_big(*) from x_c496d37afd7_claude_haiku_5_5_api_1.ShopOrders so1_0 where so1_0.CustomerId>0 group by datepart(year,so1_0.PlacedAt),so1_0.CompanyId,case when so1_0.CustomerId=1 then 1 else 0 end",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

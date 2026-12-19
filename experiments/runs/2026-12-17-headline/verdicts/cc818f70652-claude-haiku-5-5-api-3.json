@@ -1,0 +1,70 @@
+{
+  "attempt": "cc818f70652-claude-haiku-5-5-api-3",
+  "cell": "cc818f70652",
+  "input": "matrix/AggregateOverTheWholeResult-EclipseLink",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResultRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.FindAggregateOverTheWholeResultRow is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT_BIG(*) AS [Lines], SUM(CAST([Quantity] AS bigint)) AS [Quantity] FROM [x_cc818f70652_claude_haiku_5_5_api_3].[ShopOrderLines] WHERE [Quantity] > 5\r\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

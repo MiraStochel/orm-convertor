@@ -1,0 +1,64 @@
+{
+  "attempt": "cc3b8f0ca10-claude-haiku-5-5-api-2",
+  "cell": "cc3b8f0ca10",
+  "input": "matrix/SubqueryAsTheRightSideOfIn-NHibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindSubqueryAsTheRightSideOfIn.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindSubqueryAsTheRightSideOfIn.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSubqueryAsTheRightSideOfIn",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\n    FROM x_cc3b8f0ca10_claude_haiku_5_5_api_2.ShopOrderLines ol\n    WHERE ol.ProductId IN (SELECT p.ProductId FROM x_cc3b8f0ca10_claude_haiku_5_5_api_2.ShopProducts p WHERE p.UnitPrice > 100)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

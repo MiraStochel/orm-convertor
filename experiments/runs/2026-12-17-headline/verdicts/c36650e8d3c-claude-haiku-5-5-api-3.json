@@ -1,0 +1,68 @@
+{
+  "attempt": "c36650e8d3c-claude-haiku-5-5-api-3",
+  "cell": "c36650e8d3c",
+  "input": "matrix/SubqueryInAJoinCondition-Hibernate",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindSubqueryInAJoinCondition.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindSubqueryInAJoinCondition.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindSubqueryInAJoinCondition.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSubqueryInAJoinCondition",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description FROM [x_c36650e8d3c_claude_haiku_5_5_api_3].[ShopProducts] p LEFT JOIN [x_c36650e8d3c_claude_haiku_5_5_api_3].[ShopOrderLines] ol ON ol.ProductId = p.ProductId AND p.ProductId IN (SELECT l.ProductId FROM [x_c36650e8d3c_claude_haiku_5_5_api_3].[ShopOrderLines] l WHERE l.Quantity > 5)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

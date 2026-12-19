@@ -1,0 +1,664 @@
+{
+  "attempt": "cfa90bda7fa-orm-convertor-2-5-0-tool-1",
+  "cell": "cfa90bda7fa",
+  "input": "external/chinook-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Album.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery2.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery3.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery4.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery5.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery6.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery7.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery8.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery8.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery9.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery9.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery10.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery10.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery11.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery11.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery12.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery12.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery13.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery13.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery14.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery14.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery15.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery15.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery16.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery16.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery17.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery17.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery18.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery18.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery19.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery19.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery20.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery20.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery21.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery21.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery22.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery22.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery23.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery23.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery24.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery24.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery25.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery25.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery26.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery26.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery27.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery27.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery28.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery28.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery29.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery29.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery30.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery30.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery31.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery31.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery32.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery32.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery33.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery33.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery34.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery34.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery35.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery35.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetAll is wrapped in the public static class GetAllQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery.cs: the bare method GetAll is wrapped in the public static class CSharpLinqQueryWrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery2.cs: the bare method GetById is wrapped in the public static class GetByIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery2.cs: the bare method GetById is wrapped in the public static class CSharpLinqQuery2Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery3.cs: the bare method GetByArtistId is wrapped in the public static class GetByArtistIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery3.cs: the bare method GetByArtistId is wrapped in the public static class CSharpLinqQuery3Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery4.cs: the bare method GetAll02 is wrapped in the public static class GetAll02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery4.cs: the bare method GetAll02 is wrapped in the public static class CSharpLinqQuery4Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery5.cs: the bare method GetById02 is wrapped in the public static class GetById02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery5.cs: the bare method GetById02 is wrapped in the public static class CSharpLinqQuery5Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery6.cs: the bare method GetAll03 is wrapped in the public static class GetAll03Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery6.cs: the bare method GetAll03 is wrapped in the public static class CSharpLinqQuery6Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery7.cs: the bare method GetById03 is wrapped in the public static class GetById03Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery7.cs: the bare method GetById03 is wrapped in the public static class CSharpLinqQuery7Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery8.cs: the bare method GetBySupportRepId is wrapped in the public static class GetBySupportRepIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery8.cs: the bare method GetBySupportRepId is wrapped in the public static class CSharpLinqQuery8Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery9.cs: the bare method GetAll04 is wrapped in the public static class GetAll04Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery9.cs: the bare method GetAll04 is wrapped in the public static class CSharpLinqQuery9Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery10.cs: the bare method GetById04 is wrapped in the public static class GetById04Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery10.cs: the bare method GetById04 is wrapped in the public static class CSharpLinqQuery10Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery11.cs: the bare method GetReportsTo is wrapped in the public static class GetReportsToQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery11.cs: the bare method GetReportsTo is wrapped in the public static class CSharpLinqQuery11Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery12.cs: the bare method GetDirectReports is wrapped in the public static class GetDirectReportsQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery12.cs: the bare method GetDirectReports is wrapped in the public static class CSharpLinqQuery12Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery13.cs: the bare method GetAll05 is wrapped in the public static class GetAll05Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery13.cs: the bare method GetAll05 is wrapped in the public static class CSharpLinqQuery13Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery14.cs: the bare method GetById05 is wrapped in the public static class GetById05Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery14.cs: the bare method GetById05 is wrapped in the public static class CSharpLinqQuery14Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery15.cs: the bare method GetAll06 is wrapped in the public static class GetAll06Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery15.cs: the bare method GetAll06 is wrapped in the public static class CSharpLinqQuery15Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery16.cs: the bare method GetById06 is wrapped in the public static class GetById06Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery16.cs: the bare method GetById06 is wrapped in the public static class CSharpLinqQuery16Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery17.cs: the bare method GetByInvoiceId is wrapped in the public static class GetByInvoiceIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery17.cs: the bare method GetByInvoiceId is wrapped in the public static class CSharpLinqQuery17Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery18.cs: the bare method GetByTrackId is wrapped in the public static class GetByTrackIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery18.cs: the bare method GetByTrackId is wrapped in the public static class CSharpLinqQuery18Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery19.cs: the bare method GetAll07 is wrapped in the public static class GetAll07Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery19.cs: the bare method GetAll07 is wrapped in the public static class CSharpLinqQuery19Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery20.cs: the bare method GetById07 is wrapped in the public static class GetById07Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery20.cs: the bare method GetById07 is wrapped in the public static class CSharpLinqQuery20Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery21.cs: the bare method GetByEmployeeId is wrapped in the public static class GetByEmployeeIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery21.cs: the bare method GetByEmployeeId is wrapped in the public static class CSharpLinqQuery21Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery22.cs: the bare method GetByCustomerId is wrapped in the public static class GetByCustomerIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery22.cs: the bare method GetByCustomerId is wrapped in the public static class CSharpLinqQuery22Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery23.cs: the bare method GetAll08 is wrapped in the public static class GetAll08Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery23.cs: the bare method GetAll08 is wrapped in the public static class CSharpLinqQuery23Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery24.cs: the bare method GetById08 is wrapped in the public static class GetById08Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery24.cs: the bare method GetById08 is wrapped in the public static class CSharpLinqQuery24Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery25.cs: the bare method GetAll09 is wrapped in the public static class GetAll09Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery25.cs: the bare method GetAll09 is wrapped in the public static class CSharpLinqQuery25Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery26.cs: the bare method GetById09 is wrapped in the public static class GetById09Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery26.cs: the bare method GetById09 is wrapped in the public static class CSharpLinqQuery26Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery27.cs: the bare method GetByTrackId02 is wrapped in the public static class GetByTrackId02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery27.cs: the bare method GetByTrackId02 is wrapped in the public static class CSharpLinqQuery27Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery28.cs: the bare method GetAll10 is wrapped in the public static class GetAll10Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery28.cs: the bare method GetAll10 is wrapped in the public static class CSharpLinqQuery28Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery29.cs: the bare method GetById10 is wrapped in the public static class GetById10Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery29.cs: the bare method GetById10 is wrapped in the public static class CSharpLinqQuery29Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery30.cs: the bare method GetByAlbumId is wrapped in the public static class GetByAlbumIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery30.cs: the bare method GetByAlbumId is wrapped in the public static class CSharpLinqQuery30Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery31.cs: the bare method GetByGenreId is wrapped in the public static class GetByGenreIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery31.cs: the bare method GetByGenreId is wrapped in the public static class CSharpLinqQuery31Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery32.cs: the bare method GetByMediaTypeId is wrapped in the public static class GetByMediaTypeIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery32.cs: the bare method GetByMediaTypeId is wrapped in the public static class CSharpLinqQuery32Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery33.cs: the bare method GetByPlaylistId is wrapped in the public static class GetByPlaylistIdQuery of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery33.cs: the bare method GetByPlaylistId is wrapped in the public static class CSharpLinqQuery33Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery34.cs: the bare method GetByArtistId02 is wrapped in the public static class GetByArtistId02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery34.cs: the bare method GetByArtistId02 is wrapped in the public static class CSharpLinqQuery34Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery35.cs: the bare method GetByInvoiceId02 is wrapped in the public static class GetByInvoiceId02Query of the namespace Chinook.Domain.Entities.",
+    "CSharpLinqQuery35.cs: the bare method GetByInvoiceId02 is wrapped in the public static class CSharpLinqQuery35Wrapper of the namespace Chinook.Domain.Entities.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery5.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery5.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery6.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery6.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery7.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery7.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery8.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery8.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery9.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery9.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery10.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery10.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery11.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery11.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery12.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery12.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery13.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery13.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery14.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery14.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery15.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery15.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery16.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery16.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery17.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery17.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery18.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery18.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery19.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery19.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery20.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery20.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery21.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery21.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery22.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery22.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery23.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery23.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery24.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery24.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery25.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery25.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery26.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery26.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery27.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery27.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery28.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery28.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery29.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery29.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery30.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery30.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery31.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery31.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery32.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery32.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery33.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery33.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery34.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery34.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery35.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery35.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": []
+}

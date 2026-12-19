@@ -1,0 +1,60 @@
+{
+  "attempt": "cd6fa78deee-claude-haiku-5-5-api-3",
+  "cell": "cd6fa78deee",
+  "input": "matrix/InOverAListOfValues-EclipseLink",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindInOverAListOfValues.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInOverAListOfValues",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, LineNumber, ProductId, Description, Quantity, UnitPrice\nFROM x_cd6fa78deee_claude_haiku_5_5_api_3_n.ShopOrderLines\nWHERE ProductId IN (1, 2, 3)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

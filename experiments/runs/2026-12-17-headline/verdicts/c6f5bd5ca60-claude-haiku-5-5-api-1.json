@@ -1,0 +1,76 @@
+{
+  "attempt": "c6f5bd5ca60-claude-haiku-5-5-api-1",
+  "cell": "c6f5bd5ca60",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductName, COUNT(t1.LineNumber) FROM x_c6f5bd5ca60_claude_haiku_5_5_api_1.ShopProducts t0, x_c6f5bd5ca60_claude_haiku_5_5_api_1.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId, t0.ProductName ORDER BY COUNT(t1.LineNumber) DESC, t0.ProductId ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [0, 3]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

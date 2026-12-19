@@ -1,0 +1,283 @@
+{
+  "attempt": "cdbe54f6eee-claude-haiku-5-5-api-2",
+  "cell": "cdbe54f6eee",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetUserForAuthentication.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllActiveLocales.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummaries.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummaries.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummaries.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummaries.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInheritedPageAccessRules.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInheritedPageDirectoryAccessRules.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionForDetails.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSpecificPageVersionForRender.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlocksByPageVersionId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRegionsByPageVersionId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlocksByPageVersionIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPages.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPageVersions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPageTemplates.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupAccessRules.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRange.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageTemplateById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRange.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRange.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockForRender.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrderedPageVersionBlockIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRange.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryTree.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleIdsByRoleCode.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserForCurrentUserUpdate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserForUpdateCommand.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserByUniqueUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserEmailById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionDraftForUpdate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockForUpdate.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

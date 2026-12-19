@@ -1,0 +1,60 @@
+{
+  "attempt": "c3a733a87c7-claude-haiku-5-5-api-2",
+  "cell": "c3a733a87c7",
+  "input": "matrix/ScalarSubqueryAgainstABoundValue-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @minLines int = 2;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c3a733a87c7_claude_haiku_5_5_api_2_n].[ShopOrders] AS [s]\r\nWHERE (\r\n    SELECT COUNT(*)\r\n    FROM [x_c3a733a87c7_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] = [s].[OrderId]) >= @minLines",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

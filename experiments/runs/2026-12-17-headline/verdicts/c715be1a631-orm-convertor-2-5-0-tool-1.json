@@ -1,0 +1,194 @@
+{
+  "attempt": "c715be1a631-orm-convertor-2-5-0-tool-1",
+  "cell": "c715be1a631",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery7.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "JavaQuery.java(1,42): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery",
+    "JavaQuery.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery",
+    "JavaQuery2.java(1,53): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery2",
+    "JavaQuery2.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery2",
+    "JavaQuery3.java(1,33): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery3",
+    "JavaQuery3.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery3",
+    "JavaQuery4.java(1,37): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery4",
+    "JavaQuery4.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery4",
+    "JavaQuery5.java(1,42): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery5",
+    "JavaQuery5.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery5",
+    "JavaQuery6.java(1,29): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery6",
+    "JavaQuery6.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery6",
+    "JavaQuery7.java(1,42): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery7",
+    "JavaQuery7.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery7",
+    "JavaQuery8.java(1,43): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery8",
+    "JavaQuery8.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery8",
+    "JavaQuery9.java(1,30): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery9",
+    "JavaQuery9.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery9",
+    "JavaQuery10.java(1,41): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery10",
+    "JavaQuery10.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery10",
+    "JavaQuery11.java(1,32): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery11",
+    "JavaQuery11.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery11",
+    "JavaQuery12.java(1,46): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery12",
+    "JavaQuery12.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery12",
+    "JavaQuery13.java(1,39): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery13",
+    "JavaQuery13.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery13",
+    "JavaQuery14.java(1,33): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery14",
+    "JavaQuery14.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery14",
+    "JavaQuery.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery2.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery3.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery4.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery5.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery6.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery7.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery8.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery9.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery10.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery11.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery12.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery13.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)",
+    "JavaQuery14.java(1,1): error: compact source file does not have main method in the form of void main() or void main(String[] args)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "c00b504612f-claude-haiku-5-5-api-2",
+  "cell": "c00b504612f",
+  "input": "matrix/CastInAConcatenation-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCastInAConcatenation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCastInAConcatenation.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCastInAConcatenation",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId,\n           CONCAT('#', CAST(p.ProductId AS NVARCHAR(255)), ' ', p.ProductName) AS Label\n    FROM x_c00b504612f_claude_haiku_5_5_api_2_n.ShopProducts AS p\n    WHERE CAST(p.UnitPrice AS INT) > 100",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

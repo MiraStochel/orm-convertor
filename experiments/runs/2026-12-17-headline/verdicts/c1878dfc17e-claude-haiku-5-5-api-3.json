@@ -1,0 +1,36 @@
+{
+  "attempt": "c1878dfc17e-claude-haiku-5-5-api-3",
+  "cell": "c1878dfc17e",
+  "input": "matrix/CountOverDistinctValues-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCountOverDistinctValues.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCountOverDistinctValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, COUNT(DISTINCT OrderId) AS Orders\nFROM x_c1878dfc17e_claude_haiku_5_5_api_3.ShopOrderLines\nGROUP BY ProductId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "attempt": "c6d1eb1b9ca-claude-sonnet-5-5-api-1",
+  "cell": "c6d1eb1b9ca",
+  "input": "adversarial-tool/Dapper-Hibernate-TF1",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopPriceHistory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopPriceHistoryId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCoupon.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCoupon.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCoupon.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: ShopCoupon, ShopPriceHistory"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCoupon",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sc1_0.Code,sc1_0.Discount from x_c6d1eb1b9ca_claude_sonnet_5_5_api_1.ShopCoupons sc1_0 where sc1_0.Code=?",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

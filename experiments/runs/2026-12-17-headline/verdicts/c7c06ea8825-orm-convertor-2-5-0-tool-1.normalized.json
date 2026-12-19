@@ -1,0 +1,199 @@
+{
+  "attempt": "c7c06ea8825-orm-convertor-2-5-0-tool-1",
+  "cell": "c7c06ea8825",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery5.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery6.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery7.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery8.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery9.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery10.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery11.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery12.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery13.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery14.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetAccountByUsername is wrapped in the public static class GetAccountByUsernameQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery2.cs: the bare method GetAccountByUsernameAndPassword is wrapped in the public static class GetAccountByUsernameAndPasswordQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery3.cs: the bare method GetCategory is wrapped in the public static class GetCategoryQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery4.cs: the bare method GetCategoryList is wrapped in the public static class GetCategoryListQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery5.cs: the bare method GetItemListByProduct is wrapped in the public static class GetItemListByProductQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery6.cs: the bare method GetItem is wrapped in the public static class GetItemQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery7.cs: the bare method GetInventoryQuantity is wrapped in the public static class GetInventoryQuantityQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery8.cs: the bare method GetLineItemsByOrderId is wrapped in the public static class GetLineItemsByOrderIdQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery9.cs: the bare method GetOrder is wrapped in the public static class GetOrderQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery10.cs: the bare method GetOrdersByUsername is wrapped in the public static class GetOrdersByUsernameQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery11.cs: the bare method GetProduct is wrapped in the public static class GetProductQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery12.cs: the bare method GetProductListByCategory is wrapped in the public static class GetProductListByCategoryQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery13.cs: the bare method SearchProductList is wrapped in the public static class SearchProductListQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery14.cs: the bare method GetSequence is wrapped in the public static class GetSequenceQuery of the namespace org.mybatis.jpetstore.domain.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery2.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery3.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery4.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery5.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery6.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery7.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery8.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery9.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery10.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery11.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery12.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery13.cs: added using System.Data;, using Dapper;.",
+    "CSharpQuery14.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": []
+}

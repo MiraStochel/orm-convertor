@@ -1,0 +1,355 @@
+{
+  "attempt": "ca49c90e46a-claude-haiku-5-5-api-2",
+  "cell": "ca49c90e46a",
+  "input": "external/ambari-EclipseLink",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertGroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertTargetEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Alert.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity.findAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByCluster.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByDefinitionId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByDefinitionId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByService.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByService.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByHostAndName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByHostAndName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByNameAndNoHost.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByNameAndNoHost.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByHostComponent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByHostComponent.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByHost.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByHost.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByServiceName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findByServiceName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findDisabled.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.findDisabled.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findAllInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findAllInCluster.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findAllEnabledInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findAllEnabledInCluster.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByService.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByService.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByServiceAndComponent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByServiceAndComponent.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findByIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findBySourceType.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.findBySourceType.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findAllInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findAllInCluster.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findByNameInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findByNameInCluster.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findServiceDefaultGroup.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findServiceDefaultGroup.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findByIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.findByIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInCluster.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterWithState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterWithState.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterBetweenDates.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterBetweenDates.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterBeforeDate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterBeforeDate.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllIdsInClusterBeforeDate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllIdsInClusterBeforeDate.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterAfterDate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findAllInClusterAfterDate.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findHistoryIdsByDefinitionId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.findHistoryIdsByDefinitionId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findByState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findByState.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findByUuid.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findByUuid.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findByHistoryIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.findByHistoryIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findAllGlobal.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findAllGlobal.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findByName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findByIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.findByIds.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

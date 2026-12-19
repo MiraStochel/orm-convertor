@@ -1,0 +1,76 @@
+{
+  "attempt": "ce9caff8a4d-claude-haiku-5-5-api-2",
+  "cell": "ce9caff8a4d",
+  "input": "matrix/GroupingOverAGroupedResult-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindGroupingOverAGroupedResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindGroupingOverAGroupedResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingOverAGroupedResult",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT lc.Lines AS Lines, COUNT(*) AS Orders\nFROM (SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n      FROM [x_ce9caff8a4d_claude_haiku_5_5_api_2].[ShopOrderLines] AS ol\n      GROUP BY ol.CompanyId, ol.OrderId) AS lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

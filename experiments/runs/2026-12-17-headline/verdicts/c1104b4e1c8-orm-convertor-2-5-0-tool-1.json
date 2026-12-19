@@ -1,0 +1,580 @@
+{
+  "attempt": "c1104b4e1c8-orm-convertor-2-5-0-tool-1",
+  "cell": "c1104b4e1c8",
+  "input": "external/keycloak-Hibernate",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CredentialEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery7.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery8.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery9.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery10.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery11.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery12.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery13.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery15.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery14.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery16.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery15.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery17.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery16.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery18.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery17.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery19.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery18.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery20.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery19.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery21.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery20.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery22.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery21.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery23.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery22.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery24.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery23.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery25.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery24.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery26.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery25.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery27.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery26.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery28.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery27.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery29.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery28.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery30.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery29.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery31.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery30.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery32.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery33.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery34.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "JavaQuery35.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery31.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery36.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery32.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery37.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery33.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery38.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery34.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery39.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery35.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery40.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery36.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery41.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery37.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery42.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery38.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery43.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery39.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery44.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery40.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery45.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery41.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery46.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery42.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery47.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery43.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "JavaQuery.java(1,54): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery",
+    "JavaQuery.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery",
+    "JavaQuery.java(1,26): error: cannot find symbol   symbol:   class ClientEntity   location: class JavaQuery",
+    "JavaQuery2.java(1,54): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery2",
+    "JavaQuery2.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery2",
+    "JavaQuery3.java(1,44): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery3",
+    "JavaQuery3.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery3",
+    "JavaQuery4.java(1,61): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery4",
+    "JavaQuery4.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery4",
+    "JavaQuery4.java(1,26): error: cannot find symbol   symbol:   class ClientEntity   location: class JavaQuery4",
+    "JavaQuery5.java(1,57): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery5",
+    "JavaQuery5.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery5",
+    "JavaQuery6.java(1,39): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery6",
+    "JavaQuery6.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery6",
+    "JavaQuery7.java(1,71): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery7",
+    "JavaQuery7.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery7",
+    "JavaQuery7.java(1,26): error: cannot find symbol   symbol:   class ClientScopeEntity   location: class JavaQuery7",
+    "JavaQuery8.java(1,38): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery8",
+    "JavaQuery8.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery8",
+    "JavaQuery9.java(1,79): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery9",
+    "JavaQuery9.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery9",
+    "JavaQuery9.java(1,26): error: cannot find symbol   symbol:   class FederatedIdentityEntity   location: class JavaQuery9",
+    "JavaQuery10.java(1,90): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery10",
+    "JavaQuery10.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery10",
+    "JavaQuery10.java(1,26): error: cannot find symbol   symbol:   class FederatedIdentityEntity   location: class JavaQuery10",
+    "JavaQuery11.java(1,74): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery11",
+    "JavaQuery11.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery11",
+    "JavaQuery11.java(1,26): error: cannot find symbol   symbol:   class UserEntity   location: class JavaQuery11",
+    "JavaQuery12.java(1,81): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery12",
+    "JavaQuery12.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery12",
+    "JavaQuery12.java(1,26): error: cannot find symbol   symbol:   class GroupAttributeEntity   location: class JavaQuery12",
+    "JavaQuery13.java(1,41): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery13",
+    "JavaQuery13.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery13",
+    "JavaQuery14.java(1,49): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery14",
+    "JavaQuery14.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery14",
+    "JavaQuery15.java(1,63): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery15",
+    "JavaQuery15.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery15",
+    "JavaQuery15.java(1,26): error: cannot find symbol   symbol:   class GroupRoleMappingEntity   location: class JavaQuery15",
+    "JavaQuery16.java(1,68): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery16",
+    "JavaQuery16.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery16",
+    "JavaQuery16.java(1,26): error: cannot find symbol   symbol:   class GroupRoleMappingEntity   location: class JavaQuery16",
+    "JavaQuery17.java(1,41): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery17",
+    "JavaQuery17.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery17",
+    "JavaQuery18.java(1,53): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery18",
+    "JavaQuery18.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery18",
+    "JavaQuery18.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery18",
+    "JavaQuery19.java(1,38): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery19",
+    "JavaQuery19.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery19",
+    "JavaQuery20.java(1,58): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery20",
+    "JavaQuery20.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery20",
+    "JavaQuery20.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery20",
+    "JavaQuery21.java(1,43): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery21",
+    "JavaQuery21.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery21",
+    "JavaQuery22.java(1,59): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery22",
+    "JavaQuery22.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery22",
+    "JavaQuery22.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery22",
+    "JavaQuery23.java(1,52): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery23",
+    "JavaQuery23.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery23",
+    "JavaQuery23.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery23",
+    "JavaQuery24.java(1,37): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery24",
+    "JavaQuery24.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery24",
+    "JavaQuery25.java(1,57): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery25",
+    "JavaQuery25.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery25",
+    "JavaQuery25.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery25",
+    "JavaQuery26.java(1,42): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery26",
+    "JavaQuery26.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery26",
+    "JavaQuery27.java(1,58): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery27",
+    "JavaQuery27.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery27",
+    "JavaQuery27.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery27",
+    "JavaQuery28.java(1,42): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery28",
+    "JavaQuery28.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery28",
+    "JavaQuery29.java(1,58): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery29",
+    "JavaQuery29.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery29",
+    "JavaQuery30.java(1,52): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery30",
+    "JavaQuery30.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery30",
+    "JavaQuery30.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery30",
+    "JavaQuery31.java(1,65): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery31",
+    "JavaQuery31.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery31",
+    "JavaQuery31.java(1,26): error: cannot find symbol   symbol:   class RoleEntity   location: class JavaQuery31",
+    "JavaQuery32.java(1,48): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery32",
+    "JavaQuery32.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery32",
+    "JavaQuery33.java(1,56): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery33",
+    "JavaQuery33.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery33",
+    "JavaQuery34.java(1,40): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery34",
+    "JavaQuery34.java(1,15): error: cannot find symbol   symbol:   class Query   location: class JavaQuery34",
+    "JavaQuery35.java(1,61): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery35",
+    "JavaQuery35.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery35",
+    "JavaQuery35.java(1,26): error: cannot find symbol   symbol:   class UserEntity   location: class JavaQuery35",
+    "JavaQuery36.java(1,58): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery36",
+    "JavaQuery36.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery36",
+    "JavaQuery36.java(1,26): error: cannot find symbol   symbol:   class UserEntity   location: class JavaQuery36",
+    "JavaQuery37.java(1,61): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery37",
+    "JavaQuery37.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery37",
+    "JavaQuery37.java(1,26): error: cannot find symbol   symbol:   class UserEntity   location: class JavaQuery37",
+    "JavaQuery38.java(1,66): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery38",
+    "JavaQuery38.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery38",
+    "JavaQuery38.java(1,26): error: cannot find symbol   symbol:   class UserEntity   location: class JavaQuery38",
+    "JavaQuery39.java(1,67): error: cannot find symbol   symbol:   class EntityManager   location: class JavaQuery39",
+    "JavaQuery39.java(1,15): error: cannot find symbol   symbol:   class TypedQuery   location: class JavaQuery39",
+    "JavaQuery39.java(1,26): error: cannot find symbol   symbol:   class UserEntity   location: class JavaQuery39"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

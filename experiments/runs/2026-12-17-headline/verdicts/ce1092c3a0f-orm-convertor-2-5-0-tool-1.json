@@ -1,0 +1,44 @@
+{
+  "attempt": "ce1092c3a0f-orm-convertor-2-5-0-tool-1",
+  "cell": "ce1092c3a0f",
+  "input": "matrix/IntermediateResultReadTwice-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,54): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(15,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery.cs(16,31): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery.cs(17,29): error CS0103: The name 'NHibernateUtil' does not exist in the current context"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindIntermediateResultReadTwice",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

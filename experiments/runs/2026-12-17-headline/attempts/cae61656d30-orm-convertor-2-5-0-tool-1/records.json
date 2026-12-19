@@ -1,0 +1,62 @@
+[
+  {
+    "kind": 4,
+    "framework": 20,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 3,
+    "framework": 20,
+    "artifact": 30,
+    "entity": "ShopProduct",
+    "property": "ProductId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; the generator 'assigned' is written, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 20,
+    "artifact": 30,
+    "entity": "ShopDepartment",
+    "property": "DepartmentId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; the generator 'assigned' is written, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 3,
+    "framework": 20,
+    "artifact": 30,
+    "entity": "ShopProductLink",
+    "property": "LinkId",
+    "category": 9,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No generation strategy was stated; the generator 'assigned' is written, which is a convention of the target, not a fact of the source."
+  },
+  {
+    "kind": 7,
+    "framework": 20,
+    "artifact": 20,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 11,
+    "unit": "FindSetOperationChain.jpql",
+    "query": "FindSetOperationChain",
+    "reason": "The query is a set operation (Except), and the query language of NHibernate has none, so the whole query was written in the native SQL of SqlServer2022 and handed to ISession.CreateSQLQuery; the artifact is bound to that dialect."
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "attempt": "c15ee307f5c-orm-convertor-2-5-0-tool-1",
+  "cell": "c15ee307f5c",
+  "input": "matrix/GroupingByAnExpression-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindGroupingByAnExpression is wrapped in the public static class FindGroupingByAnExpressionQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount], COUNT(*) AS [OrderCount]\r\nFROM (\r\n    SELECT [s].[CompanyId], DATEPART(year, [s].[PlacedAt]) AS [PlacedYear], CASE\r\n        WHEN [s].[CustomerId] = 1 THEN 1\r\n        ELSE 0\r\n    END AS [KeyAccount]\r\n    FROM [x_c15ee307f5c_orm_convertor_2_5_0_tool_1_n].[ShopOrders] AS [s]\r\n    WHERE [s].[CustomerId] > 0\r\n) AS [s0]\r\nGROUP BY [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount]",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

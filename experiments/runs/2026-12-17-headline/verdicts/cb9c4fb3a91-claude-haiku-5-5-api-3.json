@@ -1,0 +1,199 @@
+{
+  "attempt": "cb9c4fb3a91-claude-haiku-5-5-api-3",
+  "cell": "cb9c4fb3a91",
+  "input": "external/chinook-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlbumGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlbumGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlbumGetByArtistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ArtistGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ArtistGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerGetBySupportRepIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeGetReportsToQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeGetDirectReportsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GenreGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GenreGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceGetByEmployeeIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceGetByCustomerIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineGetByInvoiceIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineGetByTrackIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaTypeGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaTypeGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistGetByTrackIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetByAlbumIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetByGenreIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetByMediaTypeIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetByPlaylistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetByArtistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackGetByInvoiceIdQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

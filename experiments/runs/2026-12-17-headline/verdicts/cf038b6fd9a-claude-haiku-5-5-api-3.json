@@ -1,0 +1,40 @@
+{
+  "attempt": "cf038b6fd9a-claude-haiku-5-5-api-3",
+  "cell": "cf038b6fd9a",
+  "input": "matrix/PaginationWithBoundCounts-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindPaginationWithBoundCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaginationWithBoundCounts.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindPaginationWithBoundCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE skip int = 2;\r\nDECLARE take int = 3;\r\n\r\nSELECT * FROM [x_cf038b6fd9a_claude_haiku_5_5_api_3].[ShopOrderLines] AS ol ORDER BY ol.LineNumber ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY\r\n",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

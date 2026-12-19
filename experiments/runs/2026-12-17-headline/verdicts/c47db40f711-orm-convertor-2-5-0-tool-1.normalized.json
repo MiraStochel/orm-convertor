@@ -1,0 +1,698 @@
+{
+  "attempt": "c47db40f711-orm-convertor-2-5-0-tool-1",
+  "cell": "c47db40f711",
+  "input": "external/cofoundry-EFCore",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "EmailDomain.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.xml",
+      "role": "XML"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML2.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML3.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML4.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML5.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML6.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML7.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML8.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML9.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML10.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML11.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML12.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML13.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML14.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery15.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML15.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery16.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML16.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery17.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML17.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery18.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML18.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery19.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML19.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery20.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML20.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery21.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML21.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery22.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML22.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery23.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML23.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery24.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML24.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery25.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML25.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery26.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML26.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery27.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML27.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery28.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML28.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery29.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML29.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery30.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML30.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery31.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML31.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery32.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML32.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery33.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML33.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery34.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML34.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery35.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML35.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery36.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML36.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery37.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML37.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery38.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML38.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery39.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML39.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery40.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML40.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery41.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML41.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery42.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML42.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery43.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML43.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery44.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML44.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery45.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML45.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public interface GetUserAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetUserAsyncMapper.java.",
+    "JavaQuery2.java: the bare method is wrapped in the public interface GetAllLocalesMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetAllLocalesMapper.java.",
+    "JavaQuery3.java: the bare method is wrapped in the public interface QueryMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named QueryMapper.java.",
+    "JavaQuery4.java: the bare method is wrapped in the public interface ExecuteAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsyncMapper.java.",
+    "JavaQuery5.java: the bare method is wrapped in the public interface ExecuteAsync02Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync02Mapper.java.",
+    "JavaQuery6.java: the bare method is wrapped in the public interface ExecuteAsync03Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync03Mapper.java.",
+    "JavaQuery7.java: the bare method is wrapped in the public interface ExecuteAsync04Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync04Mapper.java.",
+    "JavaQuery8.java: the bare method is wrapped in the public interface ExecuteAsync05Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync05Mapper.java.",
+    "JavaQuery9.java: the bare method is wrapped in the public interface MapInheritedRulesMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named MapInheritedRulesMapper.java.",
+    "JavaQuery10.java: the bare method is wrapped in the public interface GetPageVersionByIdAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetPageVersionByIdAsyncMapper.java.",
+    "JavaQuery11.java: the bare method is wrapped in the public interface ExecuteAsync06Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync06Mapper.java.",
+    "JavaQuery12.java: the bare method is wrapped in the public interface MapInheritedRules02Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named MapInheritedRules02Mapper.java.",
+    "JavaQuery13.java: the bare method is wrapped in the public interface ExecuteAsync07Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync07Mapper.java.",
+    "JavaQuery14.java: the bare method is wrapped in the public interface ExecuteAsync08Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync08Mapper.java.",
+    "JavaQuery15.java: the bare method is wrapped in the public interface GetPageVersionBlocksAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetPageVersionBlocksAsyncMapper.java.",
+    "JavaQuery16.java: the bare method is wrapped in the public interface QueryPageAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named QueryPageAsyncMapper.java.",
+    "JavaQuery17.java: the bare method is wrapped in the public interface GetPageBlocksAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetPageBlocksAsyncMapper.java.",
+    "JavaQuery18.java: the bare method is wrapped in the public interface GetPageBlocksAsync02Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetPageBlocksAsync02Mapper.java.",
+    "JavaQuery19.java: the bare method is wrapped in the public interface QueryPageAsync02Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named QueryPageAsync02Mapper.java.",
+    "JavaQuery20.java: the bare method is wrapped in the public interface GetPagesAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetPagesAsyncMapper.java.",
+    "JavaQuery21.java: the bare method is wrapped in the public interface GetPageVersionsAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetPageVersionsAsyncMapper.java.",
+    "JavaQuery22.java: the bare method is wrapped in the public interface GetPageTemplatesAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetPageTemplatesAsyncMapper.java.",
+    "JavaQuery23.java: the bare method is wrapped in the public interface GetAccessRulesAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetAccessRulesAsyncMapper.java.",
+    "JavaQuery24.java: the bare method is wrapped in the public interface QueryPagesMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named QueryPagesMapper.java.",
+    "JavaQuery25.java: the bare method is wrapped in the public interface ExecuteAsync09Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync09Mapper.java.",
+    "JavaQuery26.java: the bare method is wrapped in the public interface ExecuteAsync10Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync10Mapper.java.",
+    "JavaQuery27.java: the bare method is wrapped in the public interface GetOrderedBlockIdsMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetOrderedBlockIdsMapper.java.",
+    "JavaQuery28.java: the bare method is wrapped in the public interface QueryBlockMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named QueryBlockMapper.java.",
+    "JavaQuery29.java: the bare method is wrapped in the public interface ExecuteAsync11Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync11Mapper.java.",
+    "JavaQuery30.java: the bare method is wrapped in the public interface Query02Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named Query02Mapper.java.",
+    "JavaQuery31.java: the bare method is wrapped in the public interface GetRoleCodesAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named GetRoleCodesAsyncMapper.java.",
+    "JavaQuery32.java: the bare method is wrapped in the public interface ExecuteAsync12Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync12Mapper.java.",
+    "JavaQuery33.java: the bare method is wrapped in the public interface ExecuteAsync13Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync13Mapper.java.",
+    "JavaQuery34.java: the bare method is wrapped in the public interface ExecuteAsync14Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync14Mapper.java.",
+    "JavaQuery35.java: the bare method is wrapped in the public interface ExecuteAsync15Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync15Mapper.java.",
+    "JavaQuery36.java: the bare method is wrapped in the public interface ExecuteAsync16Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync16Mapper.java.",
+    "JavaQuery37.java: the bare method is wrapped in the public interface ExecuteAsync17Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync17Mapper.java.",
+    "JavaQuery38.java: the bare method is wrapped in the public interface ExecuteAsync18Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync18Mapper.java.",
+    "JavaQuery39.java: the bare method is wrapped in the public interface ExecuteAsync19Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync19Mapper.java.",
+    "JavaQuery40.java: the bare method is wrapped in the public interface ExecuteAsync20Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync20Mapper.java.",
+    "JavaQuery41.java: the bare method is wrapped in the public interface ExecuteAsync21Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync21Mapper.java.",
+    "JavaQuery42.java: the bare method is wrapped in the public interface Query03Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named Query03Mapper.java.",
+    "JavaQuery43.java: the bare method is wrapped in the public interface ExecuteAsync22Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync22Mapper.java.",
+    "JavaQuery44.java: the bare method is wrapped in the public interface ExecuteAsync23Mapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named ExecuteAsync23Mapper.java.",
+    "JavaQuery45.java: the bare method is wrapped in the public interface RunAdditionalValidationAsyncMapper of the package Cofoundry.Domain.Data, which the mapper document of its statement names as its namespace; the file is named RunAdditionalValidationAsyncMapper.java.",
+    "GetUserAsyncMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAllLocalesMapper.java: added import java.util.List;.",
+    "QueryMapper.java: added import java.util.List;.",
+    "ExecuteAsyncMapper.java: added import java.util.List;.",
+    "ExecuteAsync02Mapper.java: added import java.util.List;.",
+    "ExecuteAsync03Mapper.java: added import java.util.List;.",
+    "ExecuteAsync04Mapper.java: added import java.util.List;.",
+    "ExecuteAsync05Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "MapInheritedRulesMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetPageVersionByIdAsyncMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync06Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "MapInheritedRules02Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync07Mapper.java: added import java.util.Collection;, import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync08Mapper.java: added import java.util.List;.",
+    "GetPageVersionBlocksAsyncMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "QueryPageAsyncMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetPageBlocksAsyncMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetPageBlocksAsync02Mapper.java: added import java.util.Collection;, import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "QueryPageAsync02Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetPagesAsyncMapper.java: added import java.util.List;.",
+    "GetPageVersionsAsyncMapper.java: added import java.util.List;.",
+    "GetPageTemplatesAsyncMapper.java: added import java.util.List;.",
+    "GetAccessRulesAsyncMapper.java: added import java.util.List;.",
+    "QueryPagesMapper.java: added import java.util.Collection;, import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync09Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync10Mapper.java: added import java.util.Collection;, import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetOrderedBlockIdsMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "QueryBlockMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync11Mapper.java: added import java.util.Collection;, import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "Query02Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRoleCodesAsyncMapper.java: added import java.util.List;.",
+    "ExecuteAsync12Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync13Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync14Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync15Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync16Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync17Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync18Mapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync19Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync20Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync21Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "Query03Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync22Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ExecuteAsync23Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "RunAdditionalValidationAsyncMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;."
+  ],
+  "items": []
+}

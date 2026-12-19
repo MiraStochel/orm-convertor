@@ -1,0 +1,164 @@
+{
+  "attempt": "cbd709a0ed1-orm-convertor-2-5-0-tool-1",
+  "cell": "cbd709a0ed1",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CardPayment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BankTransfer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,20): error CS0246: The type or namespace name 'Payment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,51): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(3,29): error CS0246: The type or namespace name 'Payment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,20): error CS0246: The type or namespace name 'Payment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,49): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(3,29): error CS0246: The type or namespace name 'Payment' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,20): error CS0246: The type or namespace name 'ShopOrder' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,52): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(3,29): error CS0246: The type or namespace name 'ShopOrder' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,49): error CS0246: The type or namespace name 'IDbConnection' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpQuery2.cs, CSharpQuery3.cs, CSharpQuery4.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

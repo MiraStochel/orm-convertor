@@ -1,0 +1,203 @@
+{
+  "attempt": "c66d1b3a549-claude-sonnet-5-5-api-2",
+  "cell": "c66d1b3a549",
+  "input": "external/chinook-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Chinook.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlbumRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlbumRepositoryGetByArtistId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ArtistRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ArtistRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CustomerRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CustomerRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CustomerRepositoryGetBySupportRepId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetReportsTo.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetDirectReports.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GenreRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GenreRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetByInvoiceId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetByTrackId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetByEmployeeId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetByCustomerId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "MediaTypeRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "MediaTypeRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "PlaylistRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "PlaylistRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "PlaylistRepositoryGetByTrackId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetAll.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByAlbumId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByGenreId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByMediaTypeId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByPlaylistId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByArtistId.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByInvoiceId.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

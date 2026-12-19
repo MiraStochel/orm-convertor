@@ -1,0 +1,64 @@
+{
+  "attempt": "c0ee2f4075e-claude-haiku-5-5-api-2",
+  "cell": "c0ee2f4075e",
+  "input": "matrix/ListAggregation-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindListAggregation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindListAggregation.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindListAggregation",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC) AS Descriptions\n    FROM x_c0ee2f4075e_claude_haiku_5_5_api_2_n.ShopOrderLines AS ol\n    WHERE ol.Quantity > 1\n    GROUP BY ol.ProductId",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

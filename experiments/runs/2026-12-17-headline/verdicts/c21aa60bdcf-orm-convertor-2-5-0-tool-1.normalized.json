@@ -1,0 +1,39 @@
+{
+  "attempt": "c21aa60bdcf-orm-convertor-2-5-0-tool-1",
+  "cell": "c21aa60bdcf",
+  "input": "matrix/AggregateOverTheWholeResult-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(*) AS Lines, SUM(ol.Quantity) AS Quantity\nFROM x_c21aa60bdcf_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nWHERE ol.Quantity > 5",
+      "seconds": 0.09,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "attempt": "c99d6af0ef5-orm-convertor-2-5-0-tool-1",
+  "cell": "c99d6af0ef5",
+  "input": "adversarial-model/Dapper-NHibernate-M2",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindCustomersInCity is wrapped in the public static class FindCustomersInCityQuery.",
+    "CSharpQuery2.cs: the bare method FindOrderStatusLabels is wrapped in the public static class FindOrderStatusLabelsQuery.",
+    "CSharpQuery3.cs: the bare method FindLargestOrders is wrapped in the public static class FindLargestOrdersQuery.",
+    "CSharpQuery4.cs: the bare method FindTopSpenders is wrapped in the public static class FindTopSpendersQuery.",
+    "CSharpQuery5.cs: the bare method FindCustomerOrderCounts is wrapped in the public static class FindCustomerOrderCountsQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery5.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name\r\nFROM x_c99d6af0ef5_orm_convertor_2_5_0_tool_1_n.Customers AS c\r\nWHERE c.City = N'Plzeň'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId, CASE WHEN o.Status = 1 THEN N'Přijatá' WHEN o.Status = 2 THEN N'Vyřízená' ELSE N'Stornovaná' END AS StatusLabel\r\nFROM x_c99d6af0ef5_orm_convertor_2_5_0_tool_1_n.Orders AS o",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsSince",
+      "status": "missing",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindCustomersInCityQuery.FindCustomersInCity, FindOrderStatusLabelsQuery.FindOrderStatusLabels, FindLargestOrdersQuery.FindLargestOrders, FindTopSpendersQuery.FindTopSpenders, FindCustomerOrderCountsQuery.FindCustomerOrderCounts"
+      ]
+    },
+    {
+      "name": "FindPayersAt",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindCustomersInCityQuery.FindCustomersInCity, FindOrderStatusLabelsQuery.FindOrderStatusLabels, FindLargestOrdersQuery.FindLargestOrders, FindTopSpendersQuery.FindTopSpenders, FindCustomerOrderCountsQuery.FindCustomerOrderCounts"
+      ]
+    },
+    {
+      "name": "FindLargestOrders",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\r\nFROM x_c99d6af0ef5_orm_convertor_2_5_0_tool_1_n.Orders AS o\r\nORDER BY o.Total DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopSpenders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\r\nFROM x_c99d6af0ef5_orm_convertor_2_5_0_tool_1_n.Customers AS c\r\nINNER JOIN x_c99d6af0ef5_orm_convertor_2_5_0_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\r\nGROUP BY c.CustomerId, c.Name\r\nORDER BY SUM(o.Total) DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\r\nFROM x_c99d6af0ef5_orm_convertor_2_5_0_tool_1_n.Customers AS c\r\nLEFT JOIN x_c99d6af0ef5_orm_convertor_2_5_0_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\r\nGROUP BY c.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

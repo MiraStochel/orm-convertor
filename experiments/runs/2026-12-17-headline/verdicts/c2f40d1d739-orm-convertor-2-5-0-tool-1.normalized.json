@@ -1,0 +1,63 @@
+{
+  "attempt": "c2f40d1d739-orm-convertor-2-5-0-tool-1",
+  "cell": "c2f40d1d739",
+  "input": "matrix/ListAggregation-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindListAggregation is wrapped in the public static class FindListAggregationQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindListAggregation",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], COALESCE(STRING_AGG([s].[Description], N'; ') WITHIN GROUP (ORDER BY [s].[LineNumber]), N'') AS [Descriptions]\r\nFROM [x_c2f40d1d739_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nWHERE [s].[Quantity] > 1\r\nGROUP BY [s].[ProductId]",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

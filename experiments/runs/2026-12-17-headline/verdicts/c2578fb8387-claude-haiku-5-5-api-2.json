@@ -1,0 +1,44 @@
+{
+  "attempt": "c2578fb8387-claude-haiku-5-5-api-2",
+  "cell": "c2578fb8387",
+  "input": "matrix/InOverASetOperation-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindInOverASetOperation.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInOverASetOperation.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInOverASetOperation",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductName as col_0_0_, shopproduc0_.UnitPrice as col_1_0_ from x_c2578fb8387_claude_haiku_5_5_api_2.ShopProducts shopproduc0_ where shopproduc0_.ProductId in (select shoporderl1_.ProductId from x_c2578fb8387_claude_haiku_5_5_api_2.ShopOrderLines shoporderl1_ where shoporderl1_.Quantity>5) or shopproduc0_.ProductId in (select shopproduc2_.ToProductId from x_c2578fb8387_claude_haiku_5_5_api_2.ShopProductLinks shopproduc2_ where shopproduc2_.FromProductId=4)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

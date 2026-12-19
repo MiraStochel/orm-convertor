@@ -1,0 +1,275 @@
+{
+  "attempt": "cb2f0f56aed-claude-haiku-5-5-api-3",
+  "cell": "cb2f0f56aed",
+  "input": "external/cofoundry-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Cofoundry.Domain.Data.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserForAuthentication.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllActiveLocales.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetActivePageBlockTypes.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllPageDirectoriesForRoutes.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllPageGroups.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllPageGroupsWithCreator.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetActivePageTemplates.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageWithAccessRulesById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetInheritedPageAccessRuleClosures.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetInheritedPageDirectoryAccessRuleClosures.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageDirectoryWithAccessRulesById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageDirectoriesByIds.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageDirectoryTree.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageVersionsForDetails.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageVersionForRender.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPagePublishStatusQueriesByPageIds.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetActivePageVersionBlocksByVersionIds.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetActivePageVersionBlocksByIds.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetActiveBlocksInRegionOrdered.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageRegionsForPageVersion.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageTemplateWithRegionsById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPagesUsingPageTemplate.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageVersionsByIds.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageVersionsForPage.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetActivePageVersions.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllPageAccessRulesOrdered.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllPagesWithAccessRules.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetRolesWithRoleCode.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetSignInableUserById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetNotDeletedNonSystemUserById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetUserWithCreatorAndRoleById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetUsersByEmail.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetUsersByUniqueUsername.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetUserById.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageWithTagsById.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

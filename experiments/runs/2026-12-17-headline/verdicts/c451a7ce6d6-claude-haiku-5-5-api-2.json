@@ -1,0 +1,99 @@
+{
+  "attempt": "c451a7ce6d6-claude-haiku-5-5-api-2",
+  "cell": "c451a7ce6d6",
+  "input": "adversarial-tool/EFCore-Hibernate-TF1",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CustomerProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "OrderState.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopContext.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindShippedOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindShippedOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindBuyerNames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindBuyerNames.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "OrderState.java(3,33): error: cannot find symbol   symbol:   class EnumeratedValue   location: package org.hibernate.annotations",
+    "OrderState.java(10,6): error: cannot find symbol   symbol:   class EnumeratedValue   location: class Shop.OrderState"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShippedOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindBuyerNames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

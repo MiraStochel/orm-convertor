@@ -1,0 +1,68 @@
+{
+  "attempt": "c68f7efdb82-claude-haiku-5-5-api-2",
+  "cell": "c68f7efdb82",
+  "input": "matrix/CoalesceInAFilter-EclipseLink",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCoalesceInAFilter.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCoalesceInAFilter.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCoalesceInAFilter",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.CustomerId as customerid1_0_, shopcustom0_.Name as name2_0_, shopcustom0_.Notes as notes3_0_ from x_c68f7efdb82_claude_haiku_5_5_api_2_n.ShopCustomers shopcustom0_ where coalesce(shopcustom0_.Notes, 'none')='none'",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

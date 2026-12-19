@@ -1,0 +1,72 @@
+{
+  "attempt": "c59ffe0787b-claude-sonnet-5-5-api-3",
+  "cell": "c59ffe0787b",
+  "input": "adversarial-tool/NHibernate-MyBatis-TF1",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindOrderCounts.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOrderCounts.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOpenOrderTotals.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenOrderTotals.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c.[Name] as [Name],\n           (select count(*) from [x_c59ffe0787b_claude_sonnet_5_5_api_3_n].[ShopOrders] o where o.[CustomerId] = c.[CustomerId]) as [OrderCount]\n    from [x_c59ffe0787b_claude_sonnet_5_5_api_3_n].[ShopCustomers] c",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderTotals",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c.[Name] as [Name], sum(o.[Amount]) as [Total]\n    from [x_c59ffe0787b_claude_sonnet_5_5_api_3_n].[ShopCustomers] c\n      inner join [x_c59ffe0787b_claude_sonnet_5_5_api_3_n].[ShopOrders] o on o.[CustomerId] = c.[CustomerId] and o.[IsCancelled] = 0\n    group by c.[Name]",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

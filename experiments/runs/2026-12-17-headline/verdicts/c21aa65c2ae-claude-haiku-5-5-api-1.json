@@ -1,0 +1,64 @@
+{
+  "attempt": "c21aa65c2ae-claude-haiku-5-5-api-1",
+  "cell": "c21aa65c2ae",
+  "input": "matrix/DateArithmetic-Hibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindDateArithmetic.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindDateArithmetic.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDateArithmetic",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId AS CompanyId,\n           o.OrderId AS OrderId,\n           DATEADD(day, 30, o.PlacedAt) AS DueAt,\n           DATEDIFF(hour, CAST('2025-01-01T00:00:00' AS datetime2), o.PlacedAt) AS HoursFromNewYear\n    FROM x_c21aa65c2ae_claude_haiku_5_5_api_1.ShopOrders o\n    WHERE DATEDIFF(day, o.PlacedAt, CAST('2025-03-01T00:00:00' AS datetime2)) > 0",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

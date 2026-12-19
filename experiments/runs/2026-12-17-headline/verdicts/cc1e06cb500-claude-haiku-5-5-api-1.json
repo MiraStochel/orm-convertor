@@ -1,0 +1,64 @@
+{
+  "attempt": "cc1e06cb500-claude-haiku-5-5-api-1",
+  "cell": "cc1e06cb500",
+  "input": "adversarial-tool/MyBatis-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindProductsByIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductsByIds_1",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @list1 int = 1;\r\nDECLARE @list2 int = 3;\r\n\r\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_cc1e06cb500_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductId] IN (@list1, @list2)",
+      "seconds": 0.08,
+      "notes": []
+    },
+    {
+      "name": "FindProductsByIds_2",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_cc1e06cb500_claude_haiku_5_5_api_1].[ShopProducts] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @pattern nvarchar(100) = N'%W_%';\r\n\r\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_cc1e06cb500_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] LIKE @pattern",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

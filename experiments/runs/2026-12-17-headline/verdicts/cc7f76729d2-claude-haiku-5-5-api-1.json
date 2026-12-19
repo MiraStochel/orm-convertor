@@ -1,0 +1,60 @@
+{
+  "attempt": "cc7f76729d2-claude-haiku-5-5-api-1",
+  "cell": "cc7f76729d2",
+  "input": "matrix/JoinOverTwoColumns-MyBatis",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindJoinOverTwoColumns.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindJoinOverTwoColumns",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[Description] AS [Text], o.[CustomerId] AS [CustomerId]\nFROM [x_cc7f76729d2_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol\nINNER JOIN [x_cc7f76729d2_claude_haiku_5_5_api_1].[ShopOrders] AS o\n    ON o.[CompanyId] = ol.[CompanyId] AND o.[OrderId] = ol.[OrderId]\nWHERE o.[CustomerId] > 0",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

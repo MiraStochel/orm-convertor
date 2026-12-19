@@ -1,0 +1,39 @@
+{
+  "attempt": "c19e84d6d93-orm-convertor-2-5-0-tool-1",
+  "cell": "c19e84d6d93",
+  "input": "matrix/JoinOverTwoColumns-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindJoinOverTwoColumns is wrapped in the public static class FindJoinOverTwoColumnsQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindJoinOverTwoColumns",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.Description AS Text, o.CustomerId AS CustomerId\r\nFROM x_c19e84d6d93_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\nINNER JOIN x_c19e84d6d93_orm_convertor_2_5_0_tool_1_n.ShopOrders o ON o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId\r\nWHERE o.CustomerId > 0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

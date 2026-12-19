@@ -1,0 +1,302 @@
+FILE: ShopCustomer.cs | CSharpEntity
+```csharp
+namespace Shop;
+
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("ShopCustomers", Schema = "{{schema}}")]
+public class ShopCustomer
+{
+    [Key]
+    [Column("CustomerId", TypeName="int")]
+    public required int CustomerId { get; set; }
+
+    [Column("Name", TypeName="nvarchar")]
+    public required string Name { get; set; }
+
+    [Column("Notes", TypeName="nvarchar")]
+    public string? Notes { get; set; }
+
+}
+```
+
+FILE: ShopOrder.cs | CSharpEntity
+```csharp
+namespace Shop;
+
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("ShopOrders", Schema = "{{schema}}")]
+[PrimaryKey(nameof(CompanyId), nameof(OrderId))]
+public class ShopOrder
+{
+    [Column("CompanyId", TypeName="int")]
+    public required int CompanyId { get; set; }
+
+    [Column("OrderId", TypeName="int")]
+    public required int OrderId { get; set; }
+
+    [Column("CustomerId", TypeName="int")]
+    public required int CustomerId { get; set; }
+
+    [Column("PlacedAt", TypeName="datetime2")]
+    public required DateTime PlacedAt { get; set; }
+
+    [Column("IsCancelled", TypeName="bit")]
+    public required bool IsCancelled { get; set; }
+
+}
+```
+
+FILE: ShopOrderLine.cs | CSharpEntity
+```csharp
+namespace Shop;
+
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("ShopOrderLines", Schema = "{{schema}}")]
+[PrimaryKey(nameof(CompanyId), nameof(OrderId), nameof(LineNumber))]
+public class ShopOrderLine
+{
+    [Column("CompanyId", TypeName="int")]
+    public required int CompanyId { get; set; }
+
+    [Column("OrderId", TypeName="int")]
+    public required int OrderId { get; set; }
+
+    [Column("LineNumber", TypeName="int")]
+    public required int LineNumber { get; set; }
+
+    [Column("ProductId", TypeName="int")]
+    public required int ProductId { get; set; }
+
+    [Column("Description", TypeName="nvarchar")]
+    public required string Description { get; set; }
+
+    [Column("Quantity", TypeName="int")]
+    public required int Quantity { get; set; }
+
+    [Column("UnitPrice", TypeName="decimal")]
+    [Precision(18, 4)]
+    public required decimal UnitPrice { get; set; }
+
+}
+```
+
+FILE: ShopOrderLineAllocation.cs | CSharpEntity
+```csharp
+namespace Shop;
+
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("ShopOrderLineAllocations", Schema = "{{schema}}")]
+[PrimaryKey(nameof(CompanyId), nameof(OrderId), nameof(LineNumber), nameof(AllocationId))]
+public class ShopOrderLineAllocation
+{
+    [Column("CompanyId", TypeName="int")]
+    public required int CompanyId { get; set; }
+
+    [Column("OrderId", TypeName="int")]
+    public required int OrderId { get; set; }
+
+    [Column("LineNumber", TypeName="int")]
+    public required int LineNumber { get; set; }
+
+    [Column("AllocationId", TypeName="int")]
+    public required int AllocationId { get; set; }
+
+    [Column("AllocatedQuantity", TypeName="int")]
+    public required int AllocatedQuantity { get; set; }
+
+    [Column("Notes", TypeName="nvarchar")]
+    public string? Notes { get; set; }
+
+}
+```
+
+FILE: ShopProduct.cs | CSharpEntity
+```csharp
+namespace Shop;
+
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("ShopProducts", Schema = "{{schema}}")]
+public class ShopProduct
+{
+    [Key]
+    [Column("ProductId", TypeName="int")]
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public required int ProductId { get; set; }
+
+    [Column("ProductName", TypeName="nvarchar")]
+    public required string ProductName { get; set; }
+
+    [Column("Sku", TypeName="varchar")]
+    public required string Sku { get; set; }
+
+    [Column("UnitPrice", TypeName="decimal")]
+    [Precision(18, 4)]
+    public required decimal UnitPrice { get; set; }
+
+    [Column("IsDiscontinued", TypeName="bit")]
+    public required bool IsDiscontinued { get; set; }
+
+}
+```
+
+FILE: ShopDepartment.cs | CSharpEntity
+```csharp
+namespace Shop;
+
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("ShopDepartments", Schema = "{{schema}}")]
+public class ShopDepartment
+{
+    [Key]
+    [Column("DepartmentId", TypeName="int")]
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public required int DepartmentId { get; set; }
+
+    [Column("ParentDepartmentId", TypeName="int")]
+    public int? ParentDepartmentId { get; set; }
+
+    [Column("Name", TypeName="nvarchar")]
+    public required string Name { get; set; }
+
+    [ForeignKey("ParentDepartmentId")]
+    public ShopDepartment? Parent { get; set; }
+
+}
+```
+
+FILE: ShopProductLink.cs | CSharpEntity
+```csharp
+namespace Shop;
+
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("ShopProductLinks", Schema = "{{schema}}")]
+public class ShopProductLink
+{
+    [Key]
+    [Column("LinkId", TypeName="int")]
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public required int LinkId { get; set; }
+
+    [Column("FromProductId", TypeName="int")]
+    public required int FromProductId { get; set; }
+
+    [Column("ToProductId", TypeName="int")]
+    public required int ToProductId { get; set; }
+
+}
+```
+
+FILE: CSharpQuery.cs | CSharpQuery
+```csharp
+public static IQueryable FindDepartmentParents(DbContext ctx)
+{
+    return ctx.Set<ShopDepartment>()
+        .Join(ctx.Set<ShopDepartment>(), d => d.ParentDepartmentId, d_Parent => d_Parent.DepartmentId, (d, d_Parent) => new { d, d_Parent })
+        .Select(t => new { DepartmentId = t.d.DepartmentId, ParentName = t.d_Parent.Name });
+}
+```
+
+FILE: CSharpQuery2.cs | CSharpQuery
+```csharp
+public static IQueryable FindAverageByProduct(DbContext ctx)
+{
+    return ctx.Set<ShopOrderLine>()
+        .GroupBy(ol => ol.ProductId)
+        .Select(g => new { ProductId = g.Key, AverageQuantity = (int)g.Average(ol => ol.Quantity) });
+}
+```
+
+FILE: CSharpQuery3.cs | CSharpQuery
+```csharp
+public static IQueryable FindBulkQuantities(DbContext ctx)
+{
+    return ctx.Set<ShopProduct>()
+        .Select(p => new { ProductId = p.ProductId, BulkQuantity = ctx.Set<ShopOrderLine>().Where(ol => ol.ProductId == p.ProductId && ol.Quantity > 10).GroupBy(ol => 1).Select(g => (int?)g.Sum(ol => ol.Quantity)).Max() });
+}
+```
+
+FILE: CSharpQuery4.cs | CSharpQuery
+```csharp
+public static IQueryable FindBusyProducts(DbContext ctx)
+{
+    return ctx.Set<ShopOrderLine>()
+        .GroupBy(ol => ol.ProductId)
+        .Where(g => (int)g.Average(ol => ol.Quantity) > 5)
+        .Select(g => new { ProductId = g.Key });
+}
+```
+
+FILE: CSharpQuery5.cs | CSharpQuery
+```csharp
+public static IQueryable FindCustomerLabels(DbContext ctx)
+{
+    return ctx.Set<ShopCustomer>()
+        .Select(c => new { CustomerId = c.CustomerId, Label = (c.Notes == null ? null : c.Name + " (" + c.Notes + ")") });
+}
+```
+
+FILE: CSharpQuery6.cs | CSharpQuery
+```csharp
+public static IQueryable FindDepartmentsNotUnderTools(DbContext ctx)
+{
+    return ctx.Set<ShopDepartment>()
+        .Join(ctx.Set<ShopDepartment>(), d => d.ParentDepartmentId, d_Parent => d_Parent.DepartmentId, (d, d_Parent) => new { d, d_Parent })
+        .Where(t => t.d_Parent.Name != "Tools")
+        .Select(t => new { DepartmentId = t.d.DepartmentId, Name = t.d.Name });
+}
+```
+
+FILE: CSharpQuery7.cs | CSharpQuery
+```csharp
+public static IQueryable FindLinesAtOrAboveAverage(DbContext ctx)
+{
+    return ctx.Set<ShopOrderLine>()
+        .Where(ol => ol.Quantity >= (int?)ctx.Set<ShopOrderLine>().Average(x => x.Quantity))
+        .Select(ol => new { LineNumber = ol.LineNumber, Quantity = ol.Quantity });
+}
+```
+
+FILE: CSharpQuery8.cs | CSharpQuery
+```csharp
+public static IQueryable FindParentSumByName(DbContext ctx)
+{
+    return ctx.Set<ShopDepartment>()
+        .GroupBy(d => d.Name)
+        .Select(g => new { Name = g.Key, ParentSum = (g.Count(d => d.ParentDepartmentId != null) > 0 ? (int?)g.Sum(d => d.ParentDepartmentId) : null) });
+}
+```
+
+REPORT:
+```json
+{
+  "model": "tool 2.5.0",
+  "toolsUsed": [],
+  "sourcesConsulted": [],
+  "contextUsed": [],
+  "assumptions": [
+    "Loss (ShopOrder, unit Shop.cs, artifact CSharp): The annotation [Serializable] on the class 'ShopOrder' is not read: the source framework carries no mapping in the class, so the reading takes its structure alone and what the annotation states is dropped.",
+    "Loss (ShopOrderLine, unit Shop.cs, artifact CSharp): The annotation [Serializable] on the class 'ShopOrderLine' is not read: the source framework carries no mapping in the class, so the reading takes its structure alone and what the annotation states is dropped.",
+    "Loss (ShopOrderLineAllocation, unit Shop.cs, artifact CSharp): The annotation [Serializable] on the class 'ShopOrderLineAllocation' is not read: the source framework carries no mapping in the class, so the reading takes its structure alone and what the annotation states is dropped.",
+    "Incompleteness: No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015).",
+    "Loss (ShopCustomer.CustomerId, artifact CSharpEntity): EF Core pins an IDENTITY column only through the fluent UseIdentityColumn, which the artifact does not use; the key is generated on add and the provider's default strategy makes the column IDENTITY, but a model-level UseHiLo() or UseKeySequences() would change that (decision 187)."
+  ]
+}
+```

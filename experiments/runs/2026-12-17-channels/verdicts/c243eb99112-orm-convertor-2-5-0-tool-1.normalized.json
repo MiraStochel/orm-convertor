@@ -1,0 +1,169 @@
+{
+  "attempt": "c243eb99112-orm-convertor-2-5-0-tool-1",
+  "cell": "c243eb99112",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Group.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Group.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Setting.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Setting.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery2.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery3.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery4.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindOrdersOfGroup is wrapped in the public static class FindOrdersOfGroupQuery of the namespace Shop.",
+    "CSharpLinqQuery.cs: the bare method FindOrdersOfGroup is wrapped in the public static class CSharpLinqQueryWrapper of the namespace Shop.",
+    "CSharpQuery2.cs: the bare method FindSettingValue is wrapped in the public static class FindSettingValueQuery of the namespace Shop.",
+    "CSharpLinqQuery2.cs: the bare method FindSettingValue is wrapped in the public static class CSharpLinqQuery2Wrapper of the namespace Shop.",
+    "CSharpQuery3.cs: the bare method FindLineAmounts is wrapped in the public static class FindLineAmountsQuery of the namespace Shop.",
+    "CSharpLinqQuery3.cs: the bare method FindLineAmounts is wrapped in the public static class CSharpLinqQuery3Wrapper of the namespace Shop.",
+    "CSharpQuery4.cs: the bare method FindProductVersions is wrapped in the public static class FindProductVersionsQuery of the namespace Shop.",
+    "CSharpLinqQuery4.cs: the bare method FindProductVersions is wrapped in the public static class CSharpLinqQuery4Wrapper of the namespace Shop.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpLinqQuery4.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.OrderId as col_0_0_, user1_.Login as col_1_0_ from x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[Order] order0_ inner join x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[User] user1_ on  (order0_.UserId=user1_.UserId) inner join x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[Group] group2_ on  (user1_.GroupId=group2_.GroupId) where group2_.Name=?",
+      "seconds": 0.02,
+      "notes": ["2 methods are named FindOrdersOfGroup; the one in a file of role CSharpQuery (FindOrdersOfGroupQuery) is run"]
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select setting0_.[Key] as col_0_0_, setting0_.Value as col_1_0_ from x_c243eb99112_orm_convertor_2_5_0_tool_1_n.Setting setting0_ where setting0_.[Key]=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindSettingValue; the one in a file of role CSharpQuery (FindSettingValueQuery) is run"]
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.OrderId as col_0_0_, cast(order0_.[Unit Price]*order0_.Quantity as DECIMAL(29, 10)) as col_1_0_ from x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[Order] order0_",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindLineAmounts; the one in a file of role CSharpQuery (FindLineAmountsQuery) is run"]
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.ProductId as col_0_0_, product0_.Version as col_1_0_ from x_c243eb99112_orm_convertor_2_5_0_tool_1_n.Products product0_",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindProductVersions; the one in a file of role CSharpQuery (FindProductVersionsQuery) is run"]
+    }
+  ]
+}

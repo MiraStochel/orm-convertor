@@ -1,0 +1,123 @@
+{
+  "attempt": "c281b5da252-claude-sonnet-5-5-api-2",
+  "cell": "c281b5da252",
+  "input": "untranslatable/NHibernate-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrdersSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClearanceProducts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersSince",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [2, 2, 1, "2025-05-15T11:20:00.000", false]
+      ],
+      "error": null,
+      "sql": "\nSELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_2_n].[ShopOrders] o\nWHERE o.[PlacedAt] >= @since",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderLines",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT l.[CompanyId], l.[OrderId], l.[LineNumber], l.[ProductId], l.[Quantity], l.[UnitPrice]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_2_n].[ShopOrderLines] l\nWHERE l.[CompanyId] = @companyId AND l.[OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerByEmail",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bob", "bob@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT c.[CustomerId], c.[Name], c.[Email]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_2_n].[ShopCustomers] c\nWHERE c.[Email] = @email",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerNames",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT c.[CustomerId] AS CustomerId, c.[Name] AS Name\nFROM [x_c281b5da252_claude_sonnet_5_5_api_2_n].[ShopCustomers] c",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_2_n].[ShopProducts] p\nWHERE p.[UnitPrice] > @minPrice",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindClearanceProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Clamp", "CL-3", 6.0000, true],
+        [5, "Easel", "EA-5", 9.0000, true]
+      ],
+      "error": null,
+      "sql": "\nSELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_2_n].[ShopProducts] p\nWHERE p.[UnitPrice] <= @maxPrice",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

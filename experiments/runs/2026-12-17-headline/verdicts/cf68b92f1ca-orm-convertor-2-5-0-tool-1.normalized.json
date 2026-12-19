@@ -1,0 +1,39 @@
+{
+  "attempt": "cf68b92f1ca-orm-convertor-2-5-0-tool-1",
+  "cell": "cf68b92f1ca",
+  "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindOuterJoinWithAFilterInOn",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\nFROM x_cf68b92f1ca_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nLEFT JOIN x_cf68b92f1ca_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ol ON ol.ProductId = p.ProductId AND ol.Quantity > 5",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "cf9f5101c71-claude-haiku-5-5-api-2",
+  "cell": "cf9f5101c71",
+  "input": "matrix/JoinBeyondEqualities-NHibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindJoinBeyondEqualities.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindJoinBeyondEqualities.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindJoinBeyondEqualities",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\n    FROM x_cf9f5101c71_claude_haiku_5_5_api_2_n.ShopProducts p\n    LEFT JOIN x_cf9f5101c71_claude_haiku_5_5_api_2_n.ShopOrderLines ol\n      ON ol.ProductId = p.ProductId AND ol.UnitPrice < p.UnitPrice",
+      "seconds": 0.02,
+      "notes": ["the key Description is absent from a map row and present in another; read as NULL (MyBatis leaves a NULL column out of a map)"]
+    }
+  ]
+}

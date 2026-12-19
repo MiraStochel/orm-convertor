@@ -1,0 +1,36 @@
+{
+  "attempt": "c324c0118da-claude-haiku-5-5-api-1",
+  "cell": "c324c0118da",
+  "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.Description AS [Text], o.CustomerId AS CustomerId\nFROM x_c324c0118da_claude_haiku_5_5_api_1.ShopOrderLines AS ol, x_c324c0118da_claude_haiku_5_5_api_1.ShopOrders AS o\nWHERE o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId AND o.CustomerId > 0",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

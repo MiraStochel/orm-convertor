@@ -1,0 +1,36 @@
+{
+  "attempt": "cd3a09ca7bf-claude-haiku-5-5-api-2",
+  "cell": "cd3a09ca7bf",
+  "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId], ol.[Description], ol.[Quantity], ol.[UnitPrice]\nFROM [x_cd3a09ca7bf_claude_haiku_5_5_api_2].[ShopOrderLines] ol\nWHERE ol.[Quantity] > 1\n  AND ol.[ProductId] IN (\n        SELECT l2.[ToProductId]\n        FROM [x_cd3a09ca7bf_claude_haiku_5_5_api_2].[ShopProductLinks] l2\n        WHERE l2.[FromProductId] = 3\n           OR l2.[FromProductId] IN (\n                SELECT l1.[ToProductId]\n                FROM [x_cd3a09ca7bf_claude_haiku_5_5_api_2].[ShopProductLinks] l1\n                WHERE l1.[FromProductId] = 3\n              )\n      );",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

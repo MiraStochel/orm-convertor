@@ -1,0 +1,67 @@
+{
+  "attempt": "cb4c67d7102-orm-convertor-2-5-0-tool-1",
+  "cell": "cb4c67d7102",
+  "input": "matrix/SubqueryInAJoinCondition-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package Shop.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindSubqueryInAJoinCondition",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductName, t1.Description FROM x_cb4c67d7102_orm_convertor_2_5_0_tool_1_n.ShopProducts t0 LEFT OUTER JOIN x_cb4c67d7102_orm_convertor_2_5_0_tool_1_n.ShopOrderLines t1 ON ((t1.ProductId = t0.ProductId) AND t0.ProductId IN (SELECT t2.ProductId FROM x_cb4c67d7102_orm_convertor_2_5_0_tool_1_n.ShopOrderLines t2 WHERE (t2.Quantity > ?)))\n\tbind => [5]",
+      "seconds": 0.24,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "attempt": "c0c98c3c2e3-claude-sonnet-5-5-api-3",
+  "cell": "c0c98c3c2e3",
+  "input": "adversarial-tool/EFCore-Dapper-TF1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Address.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderBuyers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPaidBy.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersShippedTo.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: Specified method is not supported.",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is FindOrderBuyers.FindOrderBuyers_"]
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: Specified method is not supported.",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is FindOrdersPaidBy.FindOrdersPaidBy_"]
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: Specified method is not supported.",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is FindOrdersShippedTo.FindOrdersShippedTo_"]
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: Specified method is not supported.",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is FindCustomerLabels.FindCustomerLabels_"]
+    }
+  ]
+}

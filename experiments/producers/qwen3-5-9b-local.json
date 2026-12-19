@@ -1,5 +1,5 @@
 {
-  "note": "Qwen3.5-9B, the quantization Q4_K_M of unsloth/Qwen3.5-9B-GGUF, on a llama.cpp server on the site's machine, CPU only. The version is the SHA-256 of the weight file. The server, its build and its flags are in producers/README.md and go into the run manifest (METHODOLOGY 5.3). Temperature 0 and seed 1. No maxTokens: the output runs to the end of the context of the server, which is the maximum the server allows. Reasoning runs at the default of the model, which its model card gives as on: no flag of the server and no field of the request turns it off, and the server sends it apart from the reply (METHODOLOGY 9). No trainingCutoff: the vendor states none for Qwen3.5. No maxPromptCharacters: the longest prompt follows from the context of the server, which is set at the freeze. No machine block yet: the cost needs the power draw of the site's machine and its price of electricity (producers/README.md, To fill at the freeze).",
+  "note": "Qwen3.5-9B, the quantization Q4_K_M of unsloth/Qwen3.5-9B-GGUF, on a llama.cpp server on the site's machine, CPU only. The version is the SHA-256 of the weight file. The server, its build and its flags are in producers/README.md and go into the run manifest (METHODOLOGY 5.3). Temperature 0 and seed 1. No maxTokens: the output runs to the end of the context of the server, which is the maximum the server allows. Reasoning runs at the default of the model, which its model card gives as on: no flag of the server and no field of the request turns it off, and the server sends it apart from the reply (METHODOLOGY 9). No trainingCutoff: the vendor states none for Qwen3.5. No maxPromptCharacters: the longest prompt follows from the context of the server, which is set at the freeze. The machine block is the site's: 30 W is an estimate of the power draw of the machine under load, not a measurement, and 0.2 USD per kWh is its price of electricity.",
   "key": "qwen3-5-9b-local",
   "kind": "model",
   "channel": "local",
@@ -9,6 +9,10 @@
   "version": "sha256:03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
   "temperature": 0,
   "seed": 1,
+  "machine": {
+    "watts": 30,
+    "usdPerKwh": 0.2
+  },
   "extra": {
     "cache_prompt": false,
     "timeoutSeconds": 7200,

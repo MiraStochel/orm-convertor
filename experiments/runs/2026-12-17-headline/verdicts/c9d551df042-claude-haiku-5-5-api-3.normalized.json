@@ -1,0 +1,40 @@
+{
+  "attempt": "c9d551df042-claude-haiku-5-5-api-3",
+  "cell": "c9d551df042",
+  "input": "matrix/ListAggregationOverACorrelatedSubquery-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindListAggregationOverACorrelatedSubquery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindListAggregationOverACorrelatedSubquery",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [4, "Anvil", null]
+      ],
+      "extraRows": [
+        [4, "Anvil", ""]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], [s1].[Description], [s1].[CompanyId], [s1].[OrderId], [s1].[LineNumber]\r\nFROM [x_c9d551df042_claude_haiku_5_5_api_3_n].[ShopProducts] AS [s]\r\nLEFT JOIN (\r\n    SELECT [s0].[Description], [s0].[CompanyId], [s0].[OrderId], [s0].[LineNumber], [s0].[ProductId]\r\n    FROM [x_c9d551df042_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[Quantity] > 2\r\n) AS [s1] ON [s].[ProductId] = [s1].[ProductId]\r\nWHERE [s].[UnitPrice] > 20.0\r\nORDER BY [s].[ProductId], [s1].[LineNumber], [s1].[CompanyId]",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

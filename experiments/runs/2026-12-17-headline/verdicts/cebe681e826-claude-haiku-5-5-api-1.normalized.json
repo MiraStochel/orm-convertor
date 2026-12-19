@@ -1,0 +1,76 @@
+{
+  "attempt": "cebe681e826-claude-haiku-5-5-api-1",
+  "cell": "cebe681e826",
+  "input": "matrix/CaseOverExistsInAProjection-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCaseOverExistsInAProjection.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCaseOverExistsInAProjection.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseOverExistsInAProjection",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.LineNumber,case when exists(select sola1_0.AllocationId from x_cebe681e826_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations sola1_0 where sola1_0.CompanyId=sol1_0.CompanyId and sola1_0.OrderId=sol1_0.OrderId and sola1_0.LineNumber=sol1_0.LineNumber) then 1 else 0 end from x_cebe681e826_claude_haiku_5_5_api_1_n.ShopOrderLines sol1_0 where sol1_0.Quantity>1",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

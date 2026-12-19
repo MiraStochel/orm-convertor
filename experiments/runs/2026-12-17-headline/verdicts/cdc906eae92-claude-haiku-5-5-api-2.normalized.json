@@ -1,0 +1,44 @@
+{
+  "attempt": "cdc906eae92-claude-haiku-5-5-api-2",
+  "cell": "cdc906eae92",
+  "input": "matrix/CollectionParameterOverAnIntermediateResult-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as col_0_0_, shoporderl0_.OrderId as col_1_0_, count(shoporderl0_.LineNumber) as col_2_0_ from x_cdc906eae92_claude_haiku_5_5_api_2_n.ShopOrderLines shoporderl0_, x_cdc906eae92_claude_haiku_5_5_api_2_n.ShopOrders shoporder1_ where shoporderl0_.CompanyId=shoporder1_.CompanyId and shoporderl0_.OrderId=shoporder1_.OrderId and (shoporderl0_.ProductId in (? , ?)) group by shoporderl0_.CompanyId , shoporderl0_.OrderId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

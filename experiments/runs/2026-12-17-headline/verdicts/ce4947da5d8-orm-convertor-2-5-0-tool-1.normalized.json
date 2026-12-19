@@ -1,0 +1,67 @@
+{
+  "attempt": "ce4947da5d8-orm-convertor-2-5-0-tool-1",
+  "cell": "ce4947da5d8",
+  "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindCrossJoinWithTheConditionInWhere is wrapped in the public static class FindCrossJoinWithTheConditionInWhereQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using System.Data;, using Dapper;."
+  ],
+  "items": [
+    {
+      "name": "FindCrossJoinWithTheConditionInWhere",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.Description AS Text, o.CustomerId AS CustomerId\nFROM x_ce4947da5d8_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nCROSS JOIN x_ce4947da5d8_orm_convertor_2_5_0_tool_1_n.ShopOrders o\nWHERE o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId AND o.CustomerId > 0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

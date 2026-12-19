@@ -1,0 +1,76 @@
+{
+  "attempt": "ca0d311fc7b-claude-haiku-5-5-api-1",
+  "cell": "ca0d311fc7b",
+  "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.CompanyId,sol1_0.LineNumber,sol1_0.OrderId,sol1_0.Description,sol1_0.ProductId,sol1_0.Quantity,sol1_0.UnitPrice from x_ca0d311fc7b_claude_haiku_5_5_api_1_n.ShopOrderLines sol1_0 where sol1_0.Quantity>1 and sol1_0.ProductId in (select spl1_0.ToProductId from x_ca0d311fc7b_claude_haiku_5_5_api_1_n.ShopProductLinks spl1_0 where spl1_0.FromProductId=3 or spl1_0.FromProductId in (select spl2_0.ToProductId from x_ca0d311fc7b_claude_haiku_5_5_api_1_n.ShopProductLinks spl2_0 where spl2_0.FromProductId=3))",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

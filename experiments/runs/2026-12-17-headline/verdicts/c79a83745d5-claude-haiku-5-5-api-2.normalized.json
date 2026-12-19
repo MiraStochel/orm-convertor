@@ -1,0 +1,64 @@
+{
+  "attempt": "c79a83745d5-claude-haiku-5-5-api-2",
+  "cell": "c79a83745d5",
+  "input": "matrix/AggregateOverTheWholeResult-EclipseLink",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAggregateOverTheWholeResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregateOverTheWholeResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CAST(COUNT(*) AS bigint) AS [Lines],\r\n       CAST(SUM(CAST([Quantity] AS bigint)) AS bigint) AS [Quantity]\r\nFROM [x_c79a83745d5_claude_haiku_5_5_api_2_n].[ShopOrderLines]\r\nWHERE [Quantity] > 5\r\n",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

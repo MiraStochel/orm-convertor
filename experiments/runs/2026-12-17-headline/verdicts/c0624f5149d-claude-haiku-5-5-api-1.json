@@ -1,0 +1,44 @@
+{
+  "attempt": "c0624f5149d-claude-haiku-5-5-api-1",
+  "cell": "c0624f5149d",
+  "input": "matrix/Ordering-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdering.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdering.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdering",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as companyid1_3_, shoporderl0_.OrderId as orderid2_3_, shoporderl0_.LineNumber as linenumber3_3_, shoporderl0_.ProductId as productid4_3_, shoporderl0_.Description as description5_3_, shoporderl0_.Quantity as quantity6_3_, shoporderl0_.UnitPrice as unitprice7_3_ from x_c0624f5149d_claude_haiku_5_5_api_1.ShopOrderLines shoporderl0_ order by shoporderl0_.ProductId asc, shoporderl0_.Quantity desc",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

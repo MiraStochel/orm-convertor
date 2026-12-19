@@ -1,0 +1,27 @@
+{
+  "attempt": "cb62a5bcc52-orm-convertor-2-5-0-tool-1",
+  "cell": "cb62a5bcc52",
+  "input": "matrix/ScalarSubqueryAgainstABoundValue-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

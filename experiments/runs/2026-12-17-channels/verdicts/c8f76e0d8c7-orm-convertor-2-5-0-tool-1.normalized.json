@@ -1,0 +1,105 @@
+{
+  "attempt": "c8f76e0d8c7-orm-convertor-2-5-0-tool-1",
+  "cell": "c8f76e0d8c7",
+  "input": "adversarial-model/Hibernate-EFCore-MF1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopClient.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCarrier.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopPurchase.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindShipmentCarriers is wrapped in the public static class FindShipmentCarriersQuery of the namespace Shop.",
+    "CSharpQuery2.cs: the bare method FindPurchasesInState is wrapped in the public static class FindPurchasesInStateQuery of the namespace Shop.",
+    "CSharpQuery3.cs: the bare method FindClients is wrapped in the public static class FindClientsQuery of the namespace Shop.",
+    "CSharpQuery4.cs: the bare method FindShipmentPurchases is wrapped in the public static class FindShipmentPurchasesQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery2.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery3.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;.",
+    "CSharpQuery4.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindShipmentCarriers",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ShipmentId], [s0].[Name] AS [CarrierName]\r\nFROM [x_c8f76e0d8c7_orm_convertor_2_5_0_tool_1_n].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_orm_convertor_2_5_0_tool_1_n].[ShopCarriers] AS [s0] ON [s].[Carrier_CarrierId] = [s0].[CarrierId]",
+      "seconds": 0.08,
+      "notes": []
+    },
+    {
+      "name": "FindPurchasesInState",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @state varchar(16) = 'SHIPPED';\r\n\r\nSELECT [s].[CompanyId], [s].[PurchaseId], [s].[Total]\r\nFROM [x_c8f76e0d8c7_orm_convertor_2_5_0_tool_1_n].[ShopPurchases] AS [s]\r\nWHERE [s].[State] = @state",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "FindClients",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[ClientId], [c].[Name]\r\nFROM [x_c8f76e0d8c7_orm_convertor_2_5_0_tool_1_n].[Client] AS [c]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentPurchases",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ShipmentId], [s0].[CompanyId], [s0].[PurchaseId], [s0].[Total]\r\nFROM [x_c8f76e0d8c7_orm_convertor_2_5_0_tool_1_n].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_orm_convertor_2_5_0_tool_1_n].[ShopPurchases] AS [s0] ON [s].[CompanyRef] = [s0].[CompanyId] AND [s].[PurchaseRef] = [s0].[PurchaseId]",
+      "seconds": 0.07,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "cc62746cbea-claude-haiku-5-5-api-1",
+  "cell": "cc62746cbea",
+  "input": "matrix/PaginationWithBoundCounts-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindPaginationWithBoundCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaginationWithBoundCounts.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindPaginationWithBoundCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @skip int = 2;\r\nDECLARE @take int = 3;\r\n\r\nSELECT * FROM x_cc62746cbea_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol ORDER BY ol.LineNumber ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY\r\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

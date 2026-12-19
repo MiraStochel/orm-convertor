@@ -1,0 +1,80 @@
+{
+  "attempt": "c1745f01e95-claude-haiku-5-5-api-1",
+  "cell": "c1745f01e95",
+  "input": "matrix/AverageInFloatingPoint-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs-ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop.cs-ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop.cs-ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop.cs-ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop.cs-ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop.cs-ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.query.cs.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAverageInFloatingPoint.query.cs.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Shop.cs-ShopOrder.java(13,8): error: class ShopOrder is public, should be declared in a file named ShopOrder.java",
+    "Shop.cs-ShopOrderLine.java(13,8): error: class ShopOrderLine is public, should be declared in a file named ShopOrderLine.java",
+    "Shop.cs-ShopOrderLineAllocation.java(12,8): error: class ShopOrderLineAllocation is public, should be declared in a file named ShopOrderLineAllocation.java",
+    "Shop.cs-ShopProduct.java(11,8): error: class ShopProduct is public, should be declared in a file named ShopProduct.java",
+    "Shop.cs-ShopDepartment.java(10,8): error: class ShopDepartment is public, should be declared in a file named ShopDepartment.java",
+    "Shop.cs-ShopProductLink.java(10,8): error: class ShopProductLink is public, should be declared in a file named ShopProductLink.java",
+    "FindAverageInFloatingPoint.query.cs.java(6,8): error: class FindAverageInFloatingPoint is public, should be declared in a file named FindAverageInFloatingPoint.java"
+  ],
+  "notes": ["the file Shop.cs-ShopCustomer.java is not followed by a code block"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAverageInFloatingPoint",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "attempt": "c3568fa73d8-claude-haiku-5-5-api-3",
+  "cell": "c3568fa73d8",
+  "input": "matrix/LikeWithAnAnchoredPattern-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindLikeWithAnAnchoredPattern.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLikeWithAnAnchoredPattern.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindLikeWithAnAnchoredPattern",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "attempt": "cb137a209d1-claude-haiku-5-5-api-3",
+  "cell": "cb137a209d1",
+  "input": "matrix/Filtering-EclipseLink",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopEntities.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindFiltering.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFiltering.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindFiltering",
+      "status": "differs",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [
+        [1, 1, 7, 1, "Widget, boxed", 3, 120.0000],
+        [1, 1, 8, 6, "Zither", 12, 1250.5000],
+        [1, 2, 1, 2, "W_Bolt, bag of ten", 20, 15.5000],
+        [1, 2, 2, 1, "Widget, loose", 8, 118.0000],
+        [2, 1, 4, 6, "Zither, left-handed", 1, 1300.0000],
+        [2, 3, 9, 2, "W_Bolt, single", 6, 15.5000],
+        [2, 3, 10, 4, "Anvil, heavy", 2, 300.0000]
+      ],
+      "extraRows": [
+        [0, 0, 0, 1, "Widget, boxed", 3, 120.0000],
+        [0, 0, 0, 6, "Zither", 12, 1250.5000],
+        [0, 0, 0, 2, "W_Bolt, bag of ten", 20, 15.5000],
+        [0, 0, 0, 1, "Widget, loose", 8, 118.0000],
+        [0, 0, 0, 6, "Zither, left-handed", 1, 1300.0000],
+        [0, 0, 0, 2, "W_Bolt, single", 6, 15.5000],
+        [0, 0, 0, 4, "Anvil, heavy", 2, 300.0000]
+      ],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_cb137a209d1_claude_haiku_5_5_api_3.ShopOrderLines shoporderl0_ where (shoporderl0_.Quantity>5 or shoporderl0_.UnitPrice>=100.5) and (shoporderl0_.Description is not null) and shoporderl0_.ProductId<>3",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

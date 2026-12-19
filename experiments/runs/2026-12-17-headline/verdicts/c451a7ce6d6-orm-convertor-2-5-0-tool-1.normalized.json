@@ -1,0 +1,95 @@
+{
+  "attempt": "c451a7ce6d6-orm-convertor-2-5-0-tool-1",
+  "cell": "c451a7ce6d6",
+  "input": "adversarial-tool/EFCore-Hibernate-TF1",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CustomerProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 3 classes: Customer, CustomerProfile, Order"],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery of the package Shop.",
+    "JavaQuery2.java: the bare method is wrapped in the public class JavaQuery2 of the package Shop.",
+    "JavaQuery3.java: the bare method is wrapped in the public class JavaQuery3 of the package Shop.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery2.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;.",
+    "JavaQuery3.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindShippedOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: IllegalArgumentException: the method takes the parameter OrderState_Shipped (int) and the item gives no argument for it; it gives",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindBuyerNames",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select o1_0.OrderId from x_c451a7ce6d6_orm_convertor_2_5_0_tool_1_n.Orders o1_0",
+      "seconds": 0.01,
+      "notes": ["a row is a single value of type Integer and the item states 2 fields"]
+    },
+    {
+      "name": "FindNicknames",
+      "status": "differs",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CustomerId from x_c451a7ce6d6_orm_convertor_2_5_0_tool_1_n.Customers c1_0",
+      "seconds": 0.01,
+      "notes": ["a row is a single value of type Integer and the item states 2 fields"]
+    }
+  ]
+}

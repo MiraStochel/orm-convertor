@@ -1,0 +1,39 @@
+{
+  "attempt": "c72f79fa1c8-orm-convertor-2-5-0-tool-1",
+  "cell": "c72f79fa1c8",
+  "input": "matrix/GroupingByAnExpression-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT YEAR(o.PlacedAt) AS PlacedYear, o.CompanyId AS CompanyId, CASE WHEN o.CustomerId = 1 THEN 1 ELSE 0 END AS KeyAccount, COUNT(*) AS OrderCount\nFROM x_c72f79fa1c8_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\nWHERE o.CustomerId > 0\nGROUP BY YEAR(o.PlacedAt), o.CompanyId, CASE WHEN o.CustomerId = 1 THEN 1 ELSE 0 END",
+      "seconds": 0.07,
+      "notes": []
+    }
+  ]
+}

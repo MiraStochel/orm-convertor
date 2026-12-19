@@ -1,0 +1,68 @@
+{
+  "attempt": "c635d13cfa1-claude-haiku-5-5-api-2",
+  "cell": "c635d13cfa1",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopMapping.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc1_.ProductName as col_0_0_, count(*) as col_1_0_ from x_c635d13cfa1_claude_haiku_5_5_api_2_n.ShopOrderLines shoporderl0_, x_c635d13cfa1_claude_haiku_5_5_api_2_n.ShopProducts shopproduc1_ where shopproduc1_.ProductId=shoporderl0_.ProductId group by shopproduc1_.ProductId , shopproduc1_.ProductName order by count(*) desc, shopproduc1_.ProductId asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

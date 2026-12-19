@@ -1,0 +1,40 @@
+{
+  "attempt": "c5268b09f6f-claude-haiku-5-5-api-2",
+  "cell": "c5268b09f6f",
+  "input": "matrix/InOverAListOfValues-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindInOverAListOfValues.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInOverAListOfValues",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.ShopCustomer, Shop not found ---> FileNotFoundException: Could not load file or assembly 'Shop, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

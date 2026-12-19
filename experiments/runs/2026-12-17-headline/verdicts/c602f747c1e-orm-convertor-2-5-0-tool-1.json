@@ -1,0 +1,27 @@
+{
+  "attempt": "c602f747c1e-orm-convertor-2-5-0-tool-1",
+  "cell": "c602f747c1e",
+  "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

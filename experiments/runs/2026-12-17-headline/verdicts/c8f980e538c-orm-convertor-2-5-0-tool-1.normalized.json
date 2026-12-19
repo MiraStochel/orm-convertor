@@ -1,0 +1,63 @@
+{
+  "attempt": "c8f980e538c-orm-convertor-2-5-0-tool-1",
+  "cell": "c8f980e538c",
+  "input": "matrix/CorrelatedExistsWithAJoin-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindCorrelatedExistsWithAJoin is wrapped in the public static class FindCorrelatedExistsWithAJoinQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindCorrelatedExistsWithAJoin",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\r\nFROM [x_c8f980e538c_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nWHERE EXISTS (\r\n    SELECT 1\r\n    FROM [x_c8f980e538c_orm_convertor_2_5_0_tool_1_n].[ShopOrderLineAllocations] AS [s0]\r\n    INNER JOIN [x_c8f980e538c_orm_convertor_2_5_0_tool_1_n].[ShopOrders] AS [s1] ON [s0].[CompanyId] = [s1].[CompanyId] AND [s0].[OrderId] = [s1].[OrderId]\r\n    WHERE [s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] = [s].[OrderId] AND [s0].[LineNumber] = [s].[LineNumber] AND [s1].[CustomerId] > 1)",
+      "seconds": 0.11,
+      "notes": []
+    }
+  ]
+}

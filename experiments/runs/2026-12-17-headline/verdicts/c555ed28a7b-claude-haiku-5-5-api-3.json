@@ -1,0 +1,76 @@
+{
+  "attempt": "c555ed28a7b-claude-haiku-5-5-api-3",
+  "cell": "c555ed28a7b",
+  "input": "matrix/CastInAConcatenation-NHibernate",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCastInAConcatenation.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCastInAConcatenation.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCastInAConcatenation",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sp1_0.ProductId,('#'+cast(sp1_0.ProductId as varchar(max))+' '+sp1_0.ProductName) from x_c555ed28a7b_claude_haiku_5_5_api_3.ShopProducts sp1_0 where cast(sp1_0.UnitPrice as int)>100",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

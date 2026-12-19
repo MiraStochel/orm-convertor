@@ -1,0 +1,156 @@
+{
+  "attempt": "cd170618167-orm-convertor-2-5-0-tool-1",
+  "cell": "cd170618167",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method GetAccountByUsername is wrapped in the public static class GetAccountByUsernameQuery.",
+    "CSharpQuery2.cs: the bare method GetAccountByUsernameAndPassword is wrapped in the public static class GetAccountByUsernameAndPasswordQuery.",
+    "CSharpQuery3.cs: the bare method GetCategory is wrapped in the public static class GetCategoryQuery.",
+    "CSharpQuery4.cs: the bare method GetCategoryList is wrapped in the public static class GetCategoryListQuery.",
+    "CSharpQuery5.cs: the bare method GetItemListByProduct is wrapped in the public static class GetItemListByProductQuery.",
+    "CSharpQuery6.cs: the bare method GetItem is wrapped in the public static class GetItemQuery.",
+    "CSharpQuery7.cs: the bare method GetInventoryQuantity is wrapped in the public static class GetInventoryQuantityQuery.",
+    "CSharpQuery8.cs: the bare method GetLineItemsByOrderId is wrapped in the public static class GetLineItemsByOrderIdQuery.",
+    "CSharpQuery9.cs: the bare method GetOrder is wrapped in the public static class GetOrderQuery.",
+    "CSharpQuery10.cs: the bare method GetOrdersByUsername is wrapped in the public static class GetOrdersByUsernameQuery.",
+    "CSharpQuery11.cs: the bare method GetProduct is wrapped in the public static class GetProductQuery.",
+    "CSharpQuery12.cs: the bare method GetProductListByCategory is wrapped in the public static class GetProductListByCategoryQuery.",
+    "CSharpQuery13.cs: the bare method SearchProductList is wrapped in the public static class SearchProductListQuery.",
+    "CSharpQuery14.cs: the bare method GetSequence is wrapped in the public static class GetSequenceQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery5.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery6.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery7.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery8.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery9.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery10.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery11.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery12.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery13.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery14.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": []
+}

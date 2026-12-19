@@ -1,0 +1,68 @@
+{
+  "attempt": "c68f7efdb82-claude-haiku-5-5-api-3",
+  "cell": "c68f7efdb82",
+  "input": "matrix/CoalesceInAFilter-EclipseLink",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCoalesceInAFilter.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCoalesceInAFilter.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCoalesceInAFilter",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: On UnitPrice property: specifying columns or formulas with both attributes and sub-elements is invalid. Please use only sub-elements, or only one of them as attribute",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

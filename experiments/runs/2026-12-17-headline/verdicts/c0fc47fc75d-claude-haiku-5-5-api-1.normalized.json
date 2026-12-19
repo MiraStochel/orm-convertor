@@ -1,0 +1,76 @@
+{
+  "attempt": "c0fc47fc75d-claude-haiku-5-5-api-1",
+  "cell": "c0fc47fc75d",
+  "input": "matrix/QuantifiedComparisonOverAny-NHibernate",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAny.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAny.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAny",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sd1_0.DepartmentId,sd1_0.Name,sd1_0.ParentDepartmentId from x_c0fc47fc75d_claude_haiku_5_5_api_1_n.ShopDepartments sd1_0 where sd1_0.ParentDepartmentId<any(select sd2_0.DepartmentId from x_c0fc47fc75d_claude_haiku_5_5_api_1_n.ShopDepartments sd2_0 where sd2_0.ParentDepartmentId=sd1_0.DepartmentId)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

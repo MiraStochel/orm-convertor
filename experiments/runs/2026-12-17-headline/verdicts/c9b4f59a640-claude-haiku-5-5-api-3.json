@@ -1,0 +1,36 @@
+{
+  "attempt": "c9b4f59a640-claude-haiku-5-5-api-3",
+  "cell": "c9b4f59a640",
+  "input": "matrix/CastInAConcatenation-NHibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopEntities.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCastInAConcatenation.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCastInAConcatenation",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], N'#' + CONVERT(varchar(11), [s].[ProductId]) + N' ' + [s].[ProductName] AS [Label]\r\nFROM [x_c9b4f59a640_claude_haiku_5_5_api_3].[ShopProducts] AS [s]\r\nWHERE CAST([s].[UnitPrice] AS int) > 100",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

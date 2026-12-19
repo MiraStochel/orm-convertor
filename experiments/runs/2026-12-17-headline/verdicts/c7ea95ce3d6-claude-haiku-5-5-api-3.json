@@ -1,0 +1,351 @@
+{
+  "attempt": "c7ea95ce3d6-claude-haiku-5-5-api-3",
+  "cell": "c7ea95ce3d6",
+  "input": "external/ambari-EclipseLink",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertGroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertTargetEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertCurrentEntity_findAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByDefinitionId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByDefinitionId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByService.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByService.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByHostAndName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByHostAndName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByNameAndNoHost.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByNameAndNoHost.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByHostComponent.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByHostComponent.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByHost.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByHost.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findByServiceName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findByServiceName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntity_findDisabled.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntity_findDisabled.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findAllInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findAllInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findAllEnabledInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findAllEnabledInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByService.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByService.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByServiceAndComponent.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByServiceAndComponent.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findByIds.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity_findBySourceType.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity_findBySourceType.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntity_findAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntity_findAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntity_findAllInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntity_findAllInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntity_findByNameInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntity_findByNameInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntity_findServiceDefaultGroup.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntity_findServiceDefaultGroup.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntity_findByIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntity_findByIds.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterWithState.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterWithState.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterBetweenDates.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterBetweenDates.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterBeforeDate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterBeforeDate.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllIdsInClusterBeforeDate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllIdsInClusterBeforeDate.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterAfterDate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findAllInClusterAfterDate.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntity_findHistoryIdsByDefinitionId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity_findHistoryIdsByDefinitionId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntity_findAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntity_findAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntity_findByState.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntity_findByState.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntity_findByUuid.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntity_findByUuid.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntity_findByHistoryIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntity_findByHistoryIds.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntity_findAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntity_findAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntity_findAllGlobal.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntity_findAllGlobal.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntity_findByName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntity_findByName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntity_findByIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntity_findByIds.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "ce8d502ab3f-claude-haiku-5-5-api-2",
+  "cell": "ce8d502ab3f",
+  "input": "matrix/CollectionParameterOverAnIntermediateResult-Hibernate",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCollectionParameterOverAnIntermediateResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.CompanyId, t0.OrderId, COUNT(t0.LineNumber) FROM x_ce8d502ab3f_claude_haiku_5_5_api_2.ShopOrderLines t0, x_ce8d502ab3f_claude_haiku_5_5_api_2.ShopOrders t1 WHERE (((t1.CompanyId = t0.CompanyId) AND (t1.OrderId = t0.OrderId)) AND (t0.ProductId IN (?,?))) GROUP BY t0.CompanyId, t0.OrderId\n\tbind => [2, 4]",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

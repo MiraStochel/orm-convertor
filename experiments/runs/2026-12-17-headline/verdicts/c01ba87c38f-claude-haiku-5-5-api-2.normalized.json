@@ -1,0 +1,64 @@
+{
+  "attempt": "c01ba87c38f-claude-haiku-5-5-api-2",
+  "cell": "c01ba87c38f",
+  "input": "matrix/DistinctProjection-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindDistinctProjection.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindDistinctProjection.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDistinctProjection",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT ol.[ProductId] AS [ProductId]\n    FROM [x_c01ba87c38f_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS ol",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "attempt": "c73f1316315-orm-convertor-2-5-0-tool-1",
+  "cell": "c73f1316315",
+  "input": "external/keycloak-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientAttributeEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ClientEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CompositeRoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CredentialEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CredentialEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FederatedIdentityEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GroupAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GroupRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ProtocolMapperEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "RoleAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "RoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserAttributeEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserConsentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserGroupMembershipEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserRequiredActionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML2.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML3.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML4.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML5.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML6.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML7.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML8.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML9.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML10.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML11.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML12.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML13.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML14.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery15.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML15.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery16.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML16.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery17.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML17.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery18.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML18.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery19.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML19.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery20.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML20.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery21.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML21.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery22.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML22.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery23.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML23.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery24.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML24.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery25.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML25.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery26.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML26.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery27.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML27.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery28.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML28.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery29.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML29.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery30.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML30.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery31.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML31.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery32.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML32.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery33.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML33.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery34.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML34.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery35.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML35.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery36.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML36.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery37.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML37.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery38.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML38.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery39.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML39.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery40.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML40.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery41.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML41.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery42.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML42.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery43.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML43.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery44.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML44.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery45.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML45.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery46.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML46.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery47.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML47.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public interface GetClientByIdMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetClientByIdMapper.java.",
+    "JavaQuery2.java: the bare method is wrapped in the public interface GetAlwaysDisplayInConsoleClientsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetAlwaysDisplayInConsoleClientsMapper.java.",
+    "JavaQuery3.java: the bare method is wrapped in the public interface FindClientIdByClientIdMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named FindClientIdByClientIdMapper.java.",
+    "JavaQuery4.java: the bare method is wrapped in the public interface FindClientByClientIdMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named FindClientByClientIdMapper.java.",
+    "JavaQuery5.java: the bare method is wrapped in the public interface ClientScopeClientMappingIdsByClientMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named ClientScopeClientMappingIdsByClientMapper.java.",
+    "JavaQuery6.java: the bare method is wrapped in the public interface GetClientScopeIdsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetClientScopeIdsMapper.java.",
+    "JavaQuery7.java: the bare method is wrapped in the public interface GetClientScopesByProtocolMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetClientScopesByProtocolMapper.java.",
+    "JavaQuery8.java: the bare method is wrapped in the public interface CredentialByUserMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named CredentialByUserMapper.java.",
+    "JavaQuery9.java: the bare method is wrapped in the public interface FindFederatedIdentityByUserMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named FindFederatedIdentityByUserMapper.java.",
+    "JavaQuery10.java: the bare method is wrapped in the public interface FindFederatedIdentityByUserAndProviderMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named FindFederatedIdentityByUserAndProviderMapper.java.",
+    "JavaQuery11.java: the bare method is wrapped in the public interface FindUserByFederatedIdentityAndRealmMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named FindUserByFederatedIdentityAndRealmMapper.java.",
+    "JavaQuery12.java: the bare method is wrapped in the public interface GetGroupAttributesByNameAndValueMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetGroupAttributesByNameAndValueMapper.java.",
+    "JavaQuery13.java: the bare method is wrapped in the public interface GetGroupIdsByParentMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetGroupIdsByParentMapper.java.",
+    "JavaQuery14.java: the bare method is wrapped in the public interface GetChildGroupIdsByParentIdsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetChildGroupIdsByParentIdsMapper.java.",
+    "JavaQuery15.java: the bare method is wrapped in the public interface GroupHasRoleMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GroupHasRoleMapper.java.",
+    "JavaQuery16.java: the bare method is wrapped in the public interface GroupRoleMappingsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GroupRoleMappingsMapper.java.",
+    "JavaQuery17.java: the bare method is wrapped in the public interface GroupRoleMappingIdsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GroupRoleMappingIdsMapper.java.",
+    "JavaQuery18.java: the bare method is wrapped in the public interface GetClientRolesMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetClientRolesMapper.java.",
+    "JavaQuery19.java: the bare method is wrapped in the public interface GetClientRoleIdsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetClientRoleIdsMapper.java.",
+    "JavaQuery20.java: the bare method is wrapped in the public interface GetClientRoleByNameMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetClientRoleByNameMapper.java.",
+    "JavaQuery21.java: the bare method is wrapped in the public interface GetClientRoleIdByNameMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetClientRoleIdByNameMapper.java.",
+    "JavaQuery22.java: the bare method is wrapped in the public interface SearchForClientRolesMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named SearchForClientRolesMapper.java.",
+    "JavaQuery23.java: the bare method is wrapped in the public interface GetRealmRolesMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmRolesMapper.java.",
+    "JavaQuery24.java: the bare method is wrapped in the public interface GetRealmRoleIdsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmRoleIdsMapper.java.",
+    "JavaQuery25.java: the bare method is wrapped in the public interface GetRealmRoleByNameMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmRoleByNameMapper.java.",
+    "JavaQuery26.java: the bare method is wrapped in the public interface GetRealmRoleIdByNameMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmRoleIdByNameMapper.java.",
+    "JavaQuery27.java: the bare method is wrapped in the public interface SearchForRealmRolesMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named SearchForRealmRolesMapper.java.",
+    "JavaQuery28.java: the bare method is wrapped in the public interface GetRoleIdsFromIdListMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRoleIdsFromIdListMapper.java.",
+    "JavaQuery29.java: the bare method is wrapped in the public interface GetRoleIdsByNameContainingFromIdListMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRoleIdsByNameContainingFromIdListMapper.java.",
+    "JavaQuery30.java: the bare method is wrapped in the public interface GetChildRolesMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetChildRolesMapper.java.",
+    "JavaQuery31.java: the bare method is wrapped in the public interface GetChildRolesFromParentIdsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetChildRolesFromParentIdsMapper.java.",
+    "JavaQuery32.java: the bare method is wrapped in the public interface UserConsentByUserAndClientMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserConsentByUserAndClientMapper.java.",
+    "JavaQuery33.java: the bare method is wrapped in the public interface UserConsentByUserAndExternalClientMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserConsentByUserAndExternalClientMapper.java.",
+    "JavaQuery34.java: the bare method is wrapped in the public interface UserConsentsByUserMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserConsentsByUserMapper.java.",
+    "JavaQuery35.java: the bare method is wrapped in the public interface GetRealmUserByUsernameMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmUserByUsernameMapper.java.",
+    "JavaQuery36.java: the bare method is wrapped in the public interface GetRealmUserByEmailMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmUserByEmailMapper.java.",
+    "JavaQuery37.java: the bare method is wrapped in the public interface GetRealmUserByLastNameMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmUserByLastNameMapper.java.",
+    "JavaQuery38.java: the bare method is wrapped in the public interface GetRealmUserByFirstLastNameMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmUserByFirstLastNameMapper.java.",
+    "JavaQuery39.java: the bare method is wrapped in the public interface GetRealmUserByServiceAccountMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmUserByServiceAccountMapper.java.",
+    "JavaQuery40.java: the bare method is wrapped in the public interface GetRealmUsersByAttributeNameAndValueMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmUsersByAttributeNameAndValueMapper.java.",
+    "JavaQuery41.java: the bare method is wrapped in the public interface GetRealmUsersByAttributeNameAndLongValueMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named GetRealmUsersByAttributeNameAndLongValueMapper.java.",
+    "JavaQuery42.java: the bare method is wrapped in the public interface UserMemberOfMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserMemberOfMapper.java.",
+    "JavaQuery43.java: the bare method is wrapped in the public interface UserGroupMembershipMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserGroupMembershipMapper.java.",
+    "JavaQuery44.java: the bare method is wrapped in the public interface UserCountInGroupsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserCountInGroupsMapper.java.",
+    "JavaQuery45.java: the bare method is wrapped in the public interface UserHasRoleMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserHasRoleMapper.java.",
+    "JavaQuery46.java: the bare method is wrapped in the public interface UserRoleMappingsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserRoleMappingsMapper.java.",
+    "JavaQuery47.java: the bare method is wrapped in the public interface UserRoleMappingIdsMapper of the package org.keycloak.models.jpa.entities, which the mapper document of its statement names as its namespace; the file is named UserRoleMappingIdsMapper.java.",
+    "GetClientByIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAlwaysDisplayInConsoleClientsMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "FindClientIdByClientIdMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "FindClientByClientIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "ClientScopeClientMappingIdsByClientMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetClientScopeIdsMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetClientScopesByProtocolMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "CredentialByUserMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "FindFederatedIdentityByUserMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "FindFederatedIdentityByUserAndProviderMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "FindUserByFederatedIdentityAndRealmMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetGroupAttributesByNameAndValueMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetGroupIdsByParentMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetChildGroupIdsByParentIdsMapper.java: added import java.util.Collection;, import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GroupHasRoleMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GroupRoleMappingsMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GroupRoleMappingIdsMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetClientRolesMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetClientRoleIdsMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetClientRoleByNameMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetClientRoleIdByNameMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "SearchForClientRolesMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmRolesMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmRoleIdsMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmRoleByNameMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmRoleIdByNameMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "SearchForRealmRolesMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRoleIdsFromIdListMapper.java: added import java.util.Collection;, import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetRoleIdsByNameContainingFromIdListMapper.java: added import java.util.Collection;, import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetChildRolesMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetChildRolesFromParentIdsMapper.java: added import java.util.Collection;, import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserConsentByUserAndClientMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserConsentByUserAndExternalClientMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserConsentsByUserMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmUserByUsernameMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmUserByEmailMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmUserByLastNameMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmUserByFirstLastNameMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmUserByServiceAccountMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmUsersByAttributeNameAndValueMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetRealmUsersByAttributeNameAndLongValueMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserMemberOfMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserGroupMembershipMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserCountInGroupsMapper.java: added import java.util.Collection;, import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "UserHasRoleMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserRoleMappingsMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "UserRoleMappingIdsMapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;."
+  ],
+  "items": []
+}

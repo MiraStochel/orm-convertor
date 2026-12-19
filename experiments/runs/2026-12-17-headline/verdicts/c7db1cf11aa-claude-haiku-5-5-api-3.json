@@ -1,0 +1,64 @@
+{
+  "attempt": "c7db1cf11aa-claude-haiku-5-5-api-3",
+  "cell": "c7db1cf11aa",
+  "input": "matrix/ScalarSubqueryAgainstABoundValue-Hibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarSubqueryAgainstABoundValue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\n    FROM [x_c7db1cf11aa_claude_haiku_5_5_api_3].[ShopOrders] AS o\n    WHERE (SELECT COUNT(*)\n           FROM [x_c7db1cf11aa_claude_haiku_5_5_api_3].[ShopOrderLines] AS ol\n           WHERE ol.[CompanyId] = o.[CompanyId] AND ol.[OrderId] = o.[OrderId]) >= ?",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

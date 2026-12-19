@@ -1,0 +1,64 @@
+{
+  "attempt": "c703c46564f-claude-haiku-5-5-api-2",
+  "cell": "c703c46564f",
+  "input": "adversarial-model/Dapper-Hibernate-MF1",
+  "target": "Hibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopPriceHistory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCoupon.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindPriceHistory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPriceHistory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindPricesOf.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPricesOf.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: ShopCoupon, ShopPriceHistory"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindPriceHistory",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sph1_0.ProductId,sph1_0.ValidFrom,sph1_0.Price from x_c703c46564f_claude_haiku_5_5_api_2.ShopPriceHistory sph1_0",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPricesOf",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sph1_0.ProductId,sph1_0.ValidFrom,sph1_0.Price from x_c703c46564f_claude_haiku_5_5_api_2.ShopPriceHistory sph1_0 where sph1_0.ProductId=?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

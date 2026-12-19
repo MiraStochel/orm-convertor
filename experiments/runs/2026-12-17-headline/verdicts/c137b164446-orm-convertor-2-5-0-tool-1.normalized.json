@@ -1,0 +1,39 @@
+{
+  "attempt": "c137b164446-orm-convertor-2-5-0-tool-1",
+  "cell": "c137b164446",
+  "input": "matrix/WindowAggregate-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindWindowAggregate",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Averaged AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice, AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS AveragePrice\n    FROM x_c137b164446_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\n)\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\nFROM Averaged AS a\nWHERE a.UnitPrice > a.AveragePrice",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

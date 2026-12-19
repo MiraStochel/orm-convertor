@@ -1,0 +1,36 @@
+{
+  "attempt": "c1d46d36435-claude-haiku-5-5-api-1",
+  "cell": "c1d46d36435",
+  "input": "matrix/LikeWithAnEscapedWildcard-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindLikeWithAnEscapedWildcard.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindLikeWithAnEscapedWildcard",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_c1d46d36435_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] LIKE N'W!_%' ESCAPE N'!'",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

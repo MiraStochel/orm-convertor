@@ -1,0 +1,68 @@
+{
+  "attempt": "cc92f6ae131-claude-haiku-5-5-api-1",
+  "cell": "cc92f6ae131",
+  "input": "matrix/CaseOverExistsInAProjection-EclipseLink",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCaseOverExistsInAProjection.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCaseOverExistsInAProjection.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseOverExistsInAProjection",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, CASE WHEN EXISTS (SELECT a.AllocationId FROM x_cc92f6ae131_claude_haiku_5_5_api_1.ShopOrderLineAllocations AS a WHERE a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber) THEN 1 ELSE 0 END AS IsAllocated FROM x_cc92f6ae131_claude_haiku_5_5_api_1.ShopOrderLines AS ol WHERE ol.Quantity > 1",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

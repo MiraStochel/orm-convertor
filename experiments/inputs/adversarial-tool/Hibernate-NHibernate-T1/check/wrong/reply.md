@@ -175,42 +175,6 @@ FILE: FindInvoicesWithCustomer.hql | HqlQuery
 select i.InvoiceId as InvoiceId, c.Name as Name from ShopInvoice i join i.Customer c
 ```
 
-FILE: FindActiveCustomerCount.cs | CSharpQuery
-```csharp
-using NHibernate;
-
-namespace Shop;
-
-public static class FindActiveCustomerCountQuery
-{
-    public static IQuery FindActiveCustomerCount(ISession session) =>
-        session.CreateQuery("select count(distinct c.CustomerId) from ShopCustomer c join c.Orders o where o.IsCancelled = false");
-}
-```
-
-FILE: FindActiveCustomerCount.hql | HqlQuery
-```sql
-select count(distinct c.CustomerId) from ShopCustomer c join c.Orders o where o.IsCancelled = false
-```
-
-FILE: FindCustomersWithFewOrders.cs | CSharpQuery
-```csharp
-using NHibernate;
-
-namespace Shop;
-
-public static class FindCustomersWithFewOrdersQuery
-{
-    public static IQuery FindCustomersWithFewOrders(ISession session) =>
-        session.CreateQuery("select c.CustomerId as CustomerId, c.Name as Name from ShopCustomer c where size(c.Orders) < 2");
-}
-```
-
-FILE: FindCustomersWithFewOrders.hql | HqlQuery
-```sql
-select c.CustomerId as CustomerId, c.Name as Name from ShopCustomer c where size(c.Orders) < 2
-```
-
 FILE: FindProductsTagged.cs | CSharpQuery
 ```csharp
 using NHibernate;
@@ -256,8 +220,6 @@ REPORT:
     "ShopBuyer is mapped as a class of its own over ShopParties.",
     "@Embedded ShopAddress becomes <component>; its columns are named after the properties.",
     "The column CustomerNumber of the invoice holds the reference to the customer.",
-    "count(distinct c) counts distinct customers, i.e. distinct values of the key.",
-    "size(c.Orders) counts the orders of the customer, zero included, over the inverse bag of @OneToMany(mappedBy).",
     "@ElementCollection Set<String> becomes <set><element>; the HQL joins the collection of values.",
     "@SQLRestriction is specific to Hibernate and has no counterpart in the mapping."
   ]

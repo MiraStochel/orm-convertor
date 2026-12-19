@@ -1,0 +1,68 @@
+{
+  "attempt": "ca84ff56075-claude-haiku-5-5-api-2",
+  "cell": "ca84ff56075",
+  "input": "matrix/FunctionInAFilter-Hibernate",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindFunctionInAFilter.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFunctionInAFilter.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindFunctionInAFilter",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as productid1_4_, shopproduc0_.ProductName as productname2_4_, shopproduc0_.Sku as sku3_4_, shopproduc0_.UnitPrice as unitprice4_4_, shopproduc0_.IsDiscontinued as isdiscontinued5_4_ from x_ca84ff56075_claude_haiku_5_5_api_2_n.ShopProducts shopproduc0_ where len(shopproduc0_.ProductName)=6",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

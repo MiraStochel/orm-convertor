@@ -1,0 +1,64 @@
+{
+  "attempt": "cc2891b66d0-claude-haiku-5-5-api-2",
+  "cell": "cc2891b66d0",
+  "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindSubqueryWithAJoinAsTheRightSideOfIn.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindSubqueryWithAJoinAsTheRightSideOfIn.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSubqueryWithAJoinAsTheRightSideOfIn",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\n    FROM [x_cc2891b66d0_claude_haiku_5_5_api_2].[ShopOrderLines] ol\n    WHERE ol.ProductId IN (\n      SELECT ol2.ProductId\n      FROM [x_cc2891b66d0_claude_haiku_5_5_api_2].[ShopOrderLines] ol2\n      INNER JOIN [x_cc2891b66d0_claude_haiku_5_5_api_2].[ShopOrders] o\n        ON o.CompanyId = ol2.CompanyId AND o.OrderId = ol2.OrderId\n      WHERE o.CustomerId > 1\n    )",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

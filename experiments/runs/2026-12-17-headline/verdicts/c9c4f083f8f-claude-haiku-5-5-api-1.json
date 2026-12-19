@@ -1,0 +1,64 @@
+{
+  "attempt": "c9c4f083f8f-claude-haiku-5-5-api-1",
+  "cell": "c9c4f083f8f",
+  "input": "matrix/ScalarParameter-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindScalarParameter.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindScalarParameter.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindScalarParameter",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice]\n    FROM [x_c9c4f083f8f_claude_haiku_5_5_api_1].[ShopOrderLines]\n    WHERE [Quantity] >= ?",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

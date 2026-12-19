@@ -1,0 +1,64 @@
+{
+  "attempt": "c02b4624970-claude-haiku-5-5-api-3",
+  "cell": "c02b4624970",
+  "input": "matrix/CaseInAProjection-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCaseInAProjectionQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.ShopOrder+CustomerOrderId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLine+OrderLineId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLineAllocation+OrderLineAllocationId is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCaseInAProjection",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[LineNumber], CASE\r\n    WHEN [s].[Quantity] > 5 THEN N'bulk'\r\n    ELSE N'single'\r\nEND AS [Volume]\r\nFROM [x_c02b4624970_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s]",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

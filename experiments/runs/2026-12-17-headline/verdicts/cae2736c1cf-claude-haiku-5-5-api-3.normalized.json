@@ -1,0 +1,60 @@
+{
+  "attempt": "cae2736c1cf-claude-haiku-5-5-api-3",
+  "cell": "cae2736c1cf",
+  "input": "matrix/DateArithmetic-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDateArithmetic.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDateArithmetic",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.CompanyId AS CompanyId,\n       o.OrderId AS OrderId,\n       DATEADD(day, 30, o.PlacedAt) AS DueAt,\n       DATEDIFF(hour, CAST('2025-01-01 00:00:00' AS datetime2), o.PlacedAt) AS HoursFromNewYear\nFROM x_cae2736c1cf_claude_haiku_5_5_api_3_n.ShopOrders AS o\nWHERE DATEDIFF(day, o.PlacedAt, CAST('2025-03-01 00:00:00' AS datetime2)) > 0",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

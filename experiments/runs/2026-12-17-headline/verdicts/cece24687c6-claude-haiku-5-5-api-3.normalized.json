@@ -1,0 +1,76 @@
+{
+  "attempt": "cece24687c6-claude-haiku-5-5-api-3",
+  "cell": "cece24687c6",
+  "input": "matrix/RecursiveDescentOfAHierarchy-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindRecursiveDescentOfAHierarchy.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindRecursiveDescentOfAHierarchy.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindRecursiveDescentOfAHierarchy",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH DepartmentTree AS (\n    SELECT d.DepartmentId AS DepartmentId, d.Name AS Name, 0 AS Depth\n    FROM x_cece24687c6_claude_haiku_5_5_api_3_n.ShopDepartments AS d\n    WHERE d.ParentDepartmentId IS NULL\n    UNION ALL\n    SELECT c.DepartmentId, c.Name, t.Depth + 1\n    FROM x_cece24687c6_claude_haiku_5_5_api_3_n.ShopDepartments AS c\n    JOIN DepartmentTree AS t ON c.ParentDepartmentId = t.DepartmentId)\nSELECT t.DepartmentId AS DepartmentId, t.Name AS Name, t.Depth AS Depth\nFROM DepartmentTree AS t\nWHERE t.Depth >= 2",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

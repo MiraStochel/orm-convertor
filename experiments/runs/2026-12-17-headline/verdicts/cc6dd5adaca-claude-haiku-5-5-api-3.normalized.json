@@ -1,0 +1,76 @@
+{
+  "attempt": "cc6dd5adaca-claude-haiku-5-5-api-3",
+  "cell": "cc6dd5adaca",
+  "input": "matrix/CorrelatedExistsOverThreeColumns-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/FindCorrelatedExistsOverThreeColumns.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "findCorrelatedExistsOverThreeColumns.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCorrelatedExistsOverThreeColumns",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.COMPANYID, t0.ORDERID, t0.LINENUMBER, t0.DESCRIPTION, t0.PRODUCTID, t0.QUANTITY, t0.UNITPRICE FROM x_cc6dd5adaca_claude_haiku_5_5_api_3_n.ShopOrderLines t0 WHERE EXISTS (SELECT ? FROM x_cc6dd5adaca_claude_haiku_5_5_api_3_n.ShopOrderLineAllocations t1 WHERE (((t1.COMPANYID = t0.COMPANYID) AND (t1.ORDERID = t0.ORDERID)) AND (t1.LINENUMBER = t0.LINENUMBER)))\n\tbind => [1]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

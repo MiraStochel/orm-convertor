@@ -1,0 +1,272 @@
+{
+  "attempt": "c97d2616a48-orm-convertor-2-5-0-tool-1",
+  "cell": "c97d2616a48",
+  "input": "adversarial-model/Hibernate-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery2.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery3.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery4.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery5.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(1,67): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(3,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(4,29): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery2.cs(1,26): error CS0246: The type or namespace name 'Product' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(1,59): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(3,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(4,29): error CS0246: The type or namespace name 'Product' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery3.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(1,67): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(3,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(4,29): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery4.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(1,63): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(3,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(4,40): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(5,29): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(6,29): error CS0246: The type or namespace name 'Product' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery5.cs(1,55): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery5.cs(3,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery5.cs(4,34): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,53): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,53): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,49): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,42): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery5.cs(10,29): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,41): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(9,33): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery6.cs(10,34): error CS0103: The name 'NHibernateUtil' does not exist in the current context",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,51): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpLinqQuery5.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpLinqQuery5.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpLinqQuery5.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpLinqQuery5.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLargestInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpLinqQuery5.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindWeeksToPayment",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpLinqQuery5.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: CSharpQuery.cs, CSharpLinqQuery.cs, CSharpQuery2.cs, CSharpLinqQuery2.cs, CSharpQuery3.cs, CSharpLinqQuery3.cs, CSharpQuery4.cs, CSharpLinqQuery4.cs, CSharpQuery5.cs, CSharpQuery6.cs, CSharpQuery7.cs, CSharpLinqQuery5.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

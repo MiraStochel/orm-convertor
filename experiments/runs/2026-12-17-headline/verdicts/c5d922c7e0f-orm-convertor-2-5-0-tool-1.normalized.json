@@ -1,0 +1,171 @@
+{
+  "attempt": "c5d922c7e0f-orm-convertor-2-5-0-tool-1",
+  "cell": "c5d922c7e0f",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindProductLineCounts is wrapped in the public static class FindProductLineCountsQuery.",
+    "CSharpQuery2.cs: the bare method FindLineTotals is wrapped in the public static class FindLineTotalsQuery.",
+    "CSharpQuery3.cs: the bare method FindActiveSkus is wrapped in the public static class FindActiveSkusQuery.",
+    "CSharpQuery4.cs: the bare method FindOrderTotals is wrapped in the public static class FindOrderTotalsQuery.",
+    "CSharpQuery5.cs: the bare method FindInstallments is wrapped in the public static class FindInstallmentsQuery.",
+    "CSharpQuery6.cs: the bare method FindTopLineValues is wrapped in the public static class FindTopLineValuesQuery.",
+    "CSharpQuery7.cs: the bare method FindPricesWithHandlingFee is wrapped in the public static class FindPricesWithHandlingFeeQuery.",
+    "CSharpQuery.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery2.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery3.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery4.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery5.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery6.cs: added using NHibernate;, using NHibernate.Linq;.",
+    "CSharpQuery7.cs: added using NHibernate;, using NHibernate.Linq;."
+  ],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName, (SELECT COUNT(*) FROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount\r\nFROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\r\nFROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\r\nFROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\r\nFROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\nGROUP BY ol.CompanyId, ol.OrderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment\r\nFROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\r\nFROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\nGROUP BY ol.ProductId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee\r\nFROM x_c5d922c7e0f_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

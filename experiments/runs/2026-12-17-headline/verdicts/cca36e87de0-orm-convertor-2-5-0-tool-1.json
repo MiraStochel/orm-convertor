@@ -1,0 +1,904 @@
+{
+  "attempt": "cca36e87de0-orm-convertor-2-5-0-tool-1",
+  "cell": "cca36e87de0",
+  "input": "external/chinook-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Album.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery2.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery3.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery4.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery4.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery5.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery5.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery6.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery7.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery8.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery8.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery9.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery9.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery10.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery10.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery11.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery11.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery12.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery12.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery12.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery13.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery13.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery14.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery14.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery15.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery15.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery15.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery16.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery16.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery16.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery17.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery17.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery17.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery18.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery18.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery19.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery19.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery19.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery20.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery20.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery20.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery21.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery21.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery21.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery22.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery22.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery22.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery23.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery23.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery23.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery24.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery24.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery24.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery25.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery25.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery25.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery26.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery26.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery26.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery27.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery27.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery27.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery28.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery28.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery28.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery29.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery29.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery29.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery30.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery30.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery30.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery31.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery31.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery31.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery32.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery32.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery32.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery33.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery33.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery33.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery34.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery34.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery34.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery35.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery35.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery35.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery36.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery36.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery36.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery37.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery37.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery37.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "CSharpQuery38.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery38.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CSharpLinqQuery38.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "CSharpQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery2.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery3.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery4.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery5.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery6.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery7.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery8.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery8.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery9.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery9.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery10.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery10.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery11.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery11.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery12.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery12.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery13.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery13.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery14.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery14.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery15.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery15.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery16.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery16.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery17.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery17.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery18.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery18.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery19.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery19.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery20.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery20.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery21.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery21.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery22.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery22.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery23.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery23.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery24.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery24.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery25.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery25.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery26.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery26.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery27.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery27.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery28.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery28.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery29.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery29.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery30.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery30.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery31.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery31.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery32.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery32.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery33.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery33.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery34.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery34.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery35.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery35.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery36.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery36.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery37.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery37.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpQuery38.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery38.cs(1,1): error CS0106: The modifier 'public' is not valid for this item",
+    "CSharpLinqQuery.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery.cs(1,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(1,40): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery.cs(3,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery10.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery10.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery10.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery10.cs(3,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery11.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery11.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery11.cs(1,49): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery11.cs(3,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery12.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery12.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery12.cs(1,53): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery12.cs(3,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery13.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery13.cs(1,26): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery13.cs(1,42): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery13.cs(3,26): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery14.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery14.cs(1,26): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery14.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery14.cs(3,26): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery15.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery15.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery15.cs(1,48): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery15.cs(3,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery16.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery16.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery16.cs(1,49): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery16.cs(3,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery17.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery17.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery17.cs(1,54): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery17.cs(3,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery18.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery18.cs(1,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery18.cs(1,52): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery18.cs(3,26): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery19.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery19.cs(1,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery19.cs(1,44): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery19.cs(3,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery2.cs(1,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(1,41): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery2.cs(3,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery20.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery20.cs(1,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery20.cs(1,45): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery20.cs(3,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery21.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery21.cs(1,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery21.cs(1,51): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery21.cs(3,26): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery22.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery22.cs(1,26): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery22.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery22.cs(3,26): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery23.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery23.cs(1,26): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery23.cs(1,47): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery23.cs(3,26): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery24.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery24.cs(1,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery24.cs(1,45): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery24.cs(3,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery25.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery25.cs(1,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery25.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery25.cs(3,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery26.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery26.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery26.cs(1,54): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery26.cs(3,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery26.cs(4,29): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery26.cs(5,29): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery27.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery27.cs(1,41): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery27.cs(3,26): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery27.cs(4,29): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery28.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery28.cs(1,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery28.cs(1,50): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery28.cs(3,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery29.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery29.cs(1,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery29.cs(1,57): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery29.cs(3,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery3.cs(1,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(1,47): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery3.cs(3,26): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery30.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery30.cs(1,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery30.cs(1,56): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery30.cs(3,26): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery31.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery31.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery31.cs(1,42): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery31.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery32.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery32.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery32.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery32.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery33.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery33.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery33.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery33.cs(4,29): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery34.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery34.cs(1,44): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery34.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery34.cs(4,29): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery35.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery35.cs(1,42): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery35.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery35.cs(4,29): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery36.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery36.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery36.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery36.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery37.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery37.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery37.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery37.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery38.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery38.cs(1,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery38.cs(1,50): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery38.cs(3,26): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery4.cs(1,26): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery4.cs(3,26): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery5.cs(1,26): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery5.cs(1,44): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery5.cs(3,26): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery6.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery6.cs(1,45): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery6.cs(3,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery7.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery7.cs(1,46): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery7.cs(3,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery8.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery8.cs(1,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery8.cs(1,54): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery8.cs(3,26): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery9.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpLinqQuery9.cs(1,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery9.cs(1,45): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpLinqQuery9.cs(3,26): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,1): error CS8805: Program using top-level statements must be an executable.",
+    "CSharpQuery.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery.cs(1,29): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery10.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery10.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery11.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery11.cs(1,35): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery12.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery12.cs(1,39): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery13.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery13.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery14.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery14.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery15.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery15.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery16.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery16.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery17.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery17.cs(1,37): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery18.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery18.cs(1,35): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery19.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery19.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery2.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery2.cs(1,30): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery20.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery20.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery21.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery21.cs(1,38): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery22.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery22.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery23.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery23.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery24.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery24.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery25.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery25.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery26.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery26.cs(1,43): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery27.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery27.cs(1,37): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery28.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery28.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery29.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery29.cs(1,38): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery3.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery3.cs(1,36): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery30.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery30.cs(1,37): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery31.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery31.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery32.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery32.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery33.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery33.cs(1,39): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery34.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery34.cs(1,40): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery35.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery35.cs(1,38): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery36.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery36.cs(1,35): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery37.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery37.cs(1,35): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery38.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery38.cs(1,39): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery4.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery4.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery5.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery5.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery6.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery6.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery7.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery7.cs(1,32): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery8.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery8.cs(1,40): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,1): error CS8802: Only one compilation unit can have top-level statements.",
+    "CSharpQuery9.cs(1,15): error CS0246: The type or namespace name 'IQuery' could not be found (are you missing a using directive or an assembly reference?)",
+    "CSharpQuery9.cs(1,31): error CS0246: The type or namespace name 'ISession' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

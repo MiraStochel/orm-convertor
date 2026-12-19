@@ -1,0 +1,60 @@
+{
+  "attempt": "c11b7f16b52-claude-haiku-5-5-api-2",
+  "cell": "c11b7f16b52",
+  "input": "matrix/WindowAggregate-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindWindowAggregate.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindWindowAggregate",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[LineNumber], [s].[UnitPrice], (\r\n    SELECT AVG([s1].[UnitPrice])\r\n    FROM [x_c11b7f16b52_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s1]\r\n    WHERE [s1].[ProductId] = [s].[ProductId]) AS [AveragePrice]\r\nFROM [x_c11b7f16b52_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s]\r\nWHERE [s].[UnitPrice] > (\r\n    SELECT AVG([s0].[UnitPrice])\r\n    FROM [x_c11b7f16b52_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[ProductId] = [s].[ProductId])",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

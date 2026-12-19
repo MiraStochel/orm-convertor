@@ -1,0 +1,100 @@
+{
+  "attempt": "c8f76e0d8c7-claude-sonnet-5-5-api-1",
+  "cell": "c8f76e0d8c7",
+  "input": "adversarial-model/Hibernate-EFCore-MF1",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "PurchaseState.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopClient.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCarrier.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopPurchase.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentCarriers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPurchasesInState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentPurchases.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentCarriers",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ShipmentId], [s0].[Name] AS [CarrierName]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1_n].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_claude_sonnet_5_5_api_1_n].[ShopCarriers] AS [s0] ON [s].[Carrier_CarrierId] = [s0].[CarrierId]",
+      "seconds": 0.03,
+      "notes": ["the method is FindShipmentCarriers.FindShipmentCarriersQuery"]
+    },
+    {
+      "name": "FindPurchasesInState",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @stateName varchar(16) = 'SHIPPED';\r\n\r\nSELECT [s].[CompanyId], [s].[PurchaseId], [s].[Total]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1_n].[ShopPurchases] AS [s]\r\nWHERE [s].[State] = @stateName",
+      "seconds": 0.03,
+      "notes": ["the method is FindPurchasesInState.FindPurchasesInStateQuery"]
+    },
+    {
+      "name": "FindClients",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[ClientId], [c].[Name]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1_n].[Client] AS [c]",
+      "seconds": 0.02,
+      "notes": ["the method is FindClients.FindClientsQuery"]
+    },
+    {
+      "name": "FindShipmentPurchases",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ShipmentId], [s0].[CompanyId], [s0].[PurchaseId], [s0].[Total]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1_n].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_claude_sonnet_5_5_api_1_n].[ShopPurchases] AS [s0] ON [s].[CompanyRef] = [s0].[CompanyId] AND [s].[PurchaseRef] = [s0].[PurchaseId]",
+      "seconds": 0.03,
+      "notes": ["the method is FindShipmentPurchases.FindShipmentPurchasesQuery"]
+    }
+  ]
+}

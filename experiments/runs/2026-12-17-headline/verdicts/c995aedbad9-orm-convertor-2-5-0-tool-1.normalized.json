@@ -1,0 +1,39 @@
+{
+  "attempt": "c995aedbad9-orm-convertor-2-5-0-tool-1",
+  "cell": "c995aedbad9",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public class JavaQuery.",
+    "JavaQuery.java: added import jakarta.persistence.EntityManager;, import jakarta.persistence.Query;."
+  ],
+  "items": [
+    {
+      "name": "FindOrderingByAnUnprojectedKeyUnderASlice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) p.ProductName AS ProductName, COUNT(*) AS Lines\nFROM x_c995aedbad9_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nINNER JOIN x_c995aedbad9_orm_convertor_2_5_0_tool_1_n.ShopProducts p ON p.ProductId = ol.ProductId\nGROUP BY p.ProductId, p.ProductName\nORDER BY Lines DESC, p.ProductId ASC",
+      "seconds": 0.14,
+      "notes": []
+    }
+  ]
+}

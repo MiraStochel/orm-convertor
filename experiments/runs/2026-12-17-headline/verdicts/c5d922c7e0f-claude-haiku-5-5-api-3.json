@@ -1,0 +1,164 @@
+{
+  "attempt": "c5d922c7e0f-claude-haiku-5-5-api-3",
+  "cell": "c5d922c7e0f",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProductLineCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineCounts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindActiveSkus.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindActiveSkus.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName,\r\n       (SELECT COUNT(*) FROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopProducts AS p",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopOrderLines AS ol",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopOrderLines AS ol\r\nGROUP BY ol.CompanyId, ol.OrderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopOrderLines AS ol\r\nGROUP BY ol.ProductId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3.ShopProducts AS p",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

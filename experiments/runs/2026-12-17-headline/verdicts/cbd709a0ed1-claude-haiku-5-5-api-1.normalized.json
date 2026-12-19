@@ -1,0 +1,146 @@
+{
+  "attempt": "cbd709a0ed1-claude-haiku-5-5-api-1",
+  "cell": "cbd709a0ed1",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CardPayment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BankTransfer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsForReview.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersInWeek.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOpenOrderCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 250.00, "4242"],
+        [3, 3, 45.00, "1111"],
+        [4, 4, 600.00, "0005"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PaymentId, OrderId, Amount, CardLast4 FROM [x_cbd709a0ed1_claude_haiku_5_5_api_1_n].[Payments] WHERE PaymentType = 'CardPayment' AND Amount >= @minAmount",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [2, 2, 1200.00],
+        [4, 4, 600.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PaymentId, OrderId, Amount FROM [x_cbd709a0ed1_claude_haiku_5_5_api_1_n].[Payments] WHERE PaymentType IN ('CardPayment', 'BankTransfer') AND Amount >= @limit",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, 2, 1200.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PaymentId, OrderId, Amount FROM [x_cbd709a0ed1_claude_haiku_5_5_api_1_n].[Payments] WHERE OrderId = @orderId AND PaymentType IN ('CardPayment', 'BankTransfer')",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "differs",
+      "expected": 3,
+      "actual": 2,
+      "missingRows": [
+        [1, 1, "2024-12-31T10:00:00.000", false],
+        [3, 1, "2025-01-05T18:30:00.000", false]
+      ],
+      "extraRows": [
+        [4, 3, "2023-01-01T11:00:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT OrderId, CustomerId, PlacedAt, IsCancelled FROM [x_cbd709a0ed1_claude_haiku_5_5_api_1_n].[ShopOrders] WHERE DATEPART(week, PlacedAt) = @week",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT OrderId, CustomerId, PlacedAt, IsCancelled FROM [x_cbd709a0ed1_claude_haiku_5_5_api_1_n].[ShopOrders] WHERE CustomerId = @customerId ORDER BY PlacedAt",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CustomerId, COUNT(OrderId) AS OpenOrders FROM [x_cbd709a0ed1_claude_haiku_5_5_api_1_n].[ShopOrders] WHERE IsCancelled = 0 GROUP BY CustomerId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

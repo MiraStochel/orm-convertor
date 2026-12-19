@@ -37,6 +37,14 @@ The model files of `api` take their values from the vendor's documentation of 20
 | `temperature` | left out | the API version `2026-10-21` rejects it on every model; the run records the default |
 | `prices` | Fable 5.2 8 / 40, Opus 5.5 4 / 20, Sonnet 5.5 2 / 10, Haiku 5.5 0.10 / 0.50 USD per million tokens in / out | Haiku 5.5 is priced by the length of the prompt: 0.50 / 2.50 for a prompt of more than 100 000 tokens, which the file holds as the tier `prices.above`. The longest prompt of a cell of 2026-12-17 has about 70 000 tokens by the estimate of four characters per token, but a request of the loop of `tools` carries the turns before it |
 
+### The machine rate
+
+`orm-convertor-2-5-0-tool` and `qwen3-5-9b-local` carry `machine`: 30 W and 0.2 USD per kWh. The cost of a conversion and of a local attempt is machine time × that rate ([`METHODOLOGY.md`](../METHODOLOGY.md), 8), about 0.0000017 USD a second.
+
+- 0.2 USD per kWh is the price of electricity at the site (5 CZK per kWh).
+- 30 W is an estimate of the draw of the measuring machine under load, a notebook with a processor of 15 W, not a measurement. The cost it gives is an order of magnitude.
+- The runs of 2026-12-17 were made before the block was set: their rows of the tool have no cost, and their `deviations` name it.
+
 ### The local server
 
 `qwen3-5-9b-local` needs a server the site starts before the first attempt. Its settings go into `environment` of the run manifest (METHODOLOGY 5.3), with the hardware and the processor state.
@@ -58,7 +66,6 @@ A value that could not be read from an official source or measured is not in a f
 |---|---|---|
 | `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest |
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
-| `machine` (`watts`, `usdPerKwh`) | `qwen3-5-9b-local`, `orm-convertor-2-5-0-tool` | no figure for the measuring machine is documented. Without it the cost of the tool and of the local model stays empty |
 | the flags of the server, `-c` among them, and `maxPromptCharacters` | run manifest, `qwen3-5-9b-local` | above. No value follows from a documented context: the context is the server's, set by its flag |
 | `trainingCutoff` | `qwen3-5-9b-local` | its vendor states none; the summary says "not stated" |
 | `extra.stopCommand`, `startCommand` and their `NoSchema` pair | `orm-convertor-2-5-0-tool` | commands of the site; without them `--cold` is refused |

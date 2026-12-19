@@ -1,0 +1,36 @@
+{
+  "attempt": "c502198f332-claude-haiku-5-5-api-2",
+  "cell": "c502198f332",
+  "input": "matrix/Filtering-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindFiltering.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindFiltering",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice]\nFROM [x_c502198f332_claude_haiku_5_5_api_2].[ShopOrderLines]\nWHERE (([Quantity] > 5) OR ([UnitPrice] >= 100.5))\n  AND ([Description] IS NOT NULL)\n  AND NOT ([ProductId] = 3)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

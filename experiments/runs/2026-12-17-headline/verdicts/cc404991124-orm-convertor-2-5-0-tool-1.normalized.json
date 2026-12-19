@@ -1,0 +1,63 @@
+{
+  "attempt": "cc404991124-orm-convertor-2-5-0-tool-1",
+  "cell": "cc404991124",
+  "input": "matrix/QuantifiedComparisonOverAll-NHibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CSharpQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "CSharpQuery.cs: the bare method FindQuantifiedComparisonOverAll is wrapped in the public static class FindQuantifiedComparisonOverAllQuery of the namespace Shop.",
+    "CSharpQuery.cs: added using Microsoft.EntityFrameworkCore;, using System.ComponentModel.DataAnnotations;, using System.ComponentModel.DataAnnotations.Schema;."
+  ],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAll",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name], [s].[ParentDepartmentId]\r\nFROM [x_cc404991124_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nWHERE NOT EXISTS (\r\n    SELECT 1\r\n    FROM [x_cc404991124_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0]\r\n    WHERE [s0].[DepartmentId] > [s].[DepartmentId] AND CASE\r\n        WHEN [s].[DepartmentId] < [s0].[ParentDepartmentId] THEN CAST(0 AS bit)\r\n        ELSE CAST(1 AS bit)\r\n    END = CAST(1 AS bit))",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

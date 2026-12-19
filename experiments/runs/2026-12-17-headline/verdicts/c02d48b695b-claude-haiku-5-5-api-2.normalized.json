@@ -1,0 +1,64 @@
+{
+  "attempt": "c02d48b695b-claude-haiku-5-5-api-2",
+  "cell": "c02d48b695b",
+  "input": "matrix/QuantifiedComparisonOverAny-EclipseLink",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAny.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAny.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAny",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId], d.[ParentDepartmentId], d.[Name]\n    FROM [x_c02d48b695b_claude_haiku_5_5_api_2_n].[ShopDepartments] d\n    WHERE d.[ParentDepartmentId] < ANY (\n      SELECT c.[DepartmentId]\n      FROM [x_c02d48b695b_claude_haiku_5_5_api_2_n].[ShopDepartments] c\n      WHERE c.[ParentDepartmentId] = d.[DepartmentId]\n    )",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

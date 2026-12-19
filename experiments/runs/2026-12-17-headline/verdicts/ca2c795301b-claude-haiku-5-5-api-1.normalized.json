@@ -1,0 +1,60 @@
+{
+  "attempt": "ca2c795301b-claude-haiku-5-5-api-1",
+  "cell": "ca2c795301b",
+  "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindNestedInUnderADisjunctionAsTheRightSideOfIn",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\nFROM x_ca2c795301b_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol\nWHERE ol.Quantity > 1\n  AND ol.ProductId IN (\n      SELECT l2.ToProductId\n      FROM x_ca2c795301b_claude_haiku_5_5_api_1_n.ShopProductLinks AS l2\n      WHERE l2.FromProductId = 3\n         OR l2.FromProductId IN (\n             SELECT l1.ToProductId\n             FROM x_ca2c795301b_claude_haiku_5_5_api_1_n.ShopProductLinks AS l1\n             WHERE l1.FromProductId = 3))",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

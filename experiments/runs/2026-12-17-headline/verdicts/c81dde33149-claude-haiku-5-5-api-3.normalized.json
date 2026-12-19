@@ -1,0 +1,44 @@
+{
+  "attempt": "c81dde33149-claude-haiku-5-5-api-3",
+  "cell": "c81dde33149",
+  "input": "matrix/SetOperation-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindSetOperation.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSetOperation.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindSetOperation",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ol].[Description] AS [Text]\r\nFROM [x_c81dde33149_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [ol]\r\nWHERE [ol].[Quantity] > 5\r\nUNION\r\nSELECT [p].[ProductName] AS [Text]\r\nFROM [x_c81dde33149_claude_haiku_5_5_api_3_n].[ShopProducts] AS [p]\r\nWHERE [p].[UnitPrice] > 100",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

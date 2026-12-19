@@ -1,0 +1,44 @@
+{
+  "attempt": "c2578fb8387-claude-haiku-5-5-api-1",
+  "cell": "c2578fb8387",
+  "input": "matrix/InOverASetOperation-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindInOverASetOperation.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInOverASetOperation.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindInOverASetOperation",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName, p.UnitPrice FROM x_c2578fb8387_claude_haiku_5_5_api_1.ShopProducts AS p\r\nWHERE p.ProductId IN (SELECT ol.ProductId FROM x_c2578fb8387_claude_haiku_5_5_api_1.ShopOrderLines AS ol WHERE ol.Quantity > 5\r\n                      UNION\r\n                      SELECT l.ToProductId FROM x_c2578fb8387_claude_haiku_5_5_api_1.ShopProductLinks AS l WHERE l.FromProductId = 4)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

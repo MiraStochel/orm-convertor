@@ -1,0 +1,60 @@
+{
+  "attempt": "c939eccfb76-claude-haiku-5-5-api-2",
+  "cell": "c939eccfb76",
+  "input": "matrix/CastInAConcatenation-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCastInAConcatenation.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCastInAConcatenation",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, CONCAT(N'#', CAST(p.ProductId AS NVARCHAR(MAX)), N' ', p.ProductName) AS Label FROM x_c939eccfb76_claude_haiku_5_5_api_2_n.ShopProducts AS p WHERE CAST(p.UnitPrice AS INT) > 100",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

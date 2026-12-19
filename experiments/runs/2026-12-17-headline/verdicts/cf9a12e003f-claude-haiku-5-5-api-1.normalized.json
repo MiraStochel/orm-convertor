@@ -1,0 +1,60 @@
+{
+  "attempt": "cf9a12e003f-claude-haiku-5-5-api-1",
+  "cell": "cf9a12e003f",
+  "input": "matrix/QuantifiedComparisonOverAll-EclipseLink",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindQuantifiedComparisonOverAll.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindQuantifiedComparisonOverAll",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT d.[DepartmentId], d.[ParentDepartmentId], d.[Name]\nFROM [x_cf9a12e003f_claude_haiku_5_5_api_1_n].[ShopDepartments] AS d\nWHERE d.[DepartmentId] < ALL (\n    SELECT c.[ParentDepartmentId]\n    FROM [x_cf9a12e003f_claude_haiku_5_5_api_1_n].[ShopDepartments] AS c\n    WHERE c.[DepartmentId] > d.[DepartmentId]\n)",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

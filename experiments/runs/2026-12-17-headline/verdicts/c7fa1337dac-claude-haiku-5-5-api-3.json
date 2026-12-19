@@ -1,0 +1,64 @@
+{
+  "attempt": "c7fa1337dac-claude-haiku-5-5-api-3",
+  "cell": "c7fa1337dac",
+  "input": "matrix/CountOverDistinctValues-NHibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCountOverDistinctValues.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCountOverDistinctValues.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCountOverDistinctValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[ProductId] AS [ProductId],\n           COUNT(DISTINCT ol.[OrderId]) AS [Orders]\n    FROM [x_c7fa1337dac_claude_haiku_5_5_api_3].[ShopOrderLines] ol\n    GROUP BY ol.[ProductId]",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

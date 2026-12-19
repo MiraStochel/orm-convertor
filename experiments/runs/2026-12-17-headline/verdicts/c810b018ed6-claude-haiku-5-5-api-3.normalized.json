@@ -1,0 +1,76 @@
+{
+  "attempt": "c810b018ed6-claude-haiku-5-5-api-3",
+  "cell": "c810b018ed6",
+  "input": "matrix/GroupingByAnExpression-NHibernate",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindGroupingByAnExpression.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindGroupingByAnExpression.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select datepart(year,so1_0.PlacedAt),so1_0.CompanyId,case when so1_0.CustomerId=1 then 1 else 0 end,count_big(*) from x_c810b018ed6_claude_haiku_5_5_api_3_n.ShopOrders so1_0 where so1_0.CustomerId>0 group by datepart(year,so1_0.PlacedAt),so1_0.CompanyId,case when so1_0.CustomerId=1 then 1 else 0 end",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

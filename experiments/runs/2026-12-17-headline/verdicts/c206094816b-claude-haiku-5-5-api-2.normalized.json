@@ -1,0 +1,146 @@
+{
+  "attempt": "c206094816b-claude-haiku-5-5-api-2",
+  "cell": "c206094816b",
+  "input": "untranslatable/EFCore-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentsOfOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUnshippedShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecentOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFirstOpenOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ShipmentId, CompanyId, OrderId, Status, ShippedAt FROM [x_c206094816b_claude_haiku_5_5_api_2_n].[ShopShipments] WHERE CompanyId = @companyId AND OrderId = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [1, 1, 1, 4, "2025-01-12T08:00:00.000"],
+        [4, 2, 1, 4, "2025-02-03T09:00:00.000"]
+      ],
+      "extraRows": [
+        [3, 1, 4, 2, null]
+      ],
+      "error": null,
+      "sql": "SELECT ShipmentId, CompanyId, OrderId, Status, ShippedAt FROM [x_c206094816b_claude_haiku_5_5_api_2_n].[ShopShipments] WHERE Status = @delivered",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [3, 1, 4, 2, null],
+        [5, 2, 2, 1, null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ShipmentId, CompanyId, OrderId, Status, ShippedAt FROM [x_c206094816b_claude_haiku_5_5_api_2_n].[ShopShipments] WHERE Status < @shipped",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, CustomerId, PlacedAt, IsCancelled FROM [x_c206094816b_claude_haiku_5_5_api_2_n].[ShopOrders] WHERE CustomerId = @customerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindRecentOrders",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [2, 2, 4, "2025-05-15T11:20:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, CustomerId, PlacedAt, IsCancelled FROM [x_c206094816b_claude_haiku_5_5_api_2_n].[ShopOrders] WHERE PlacedAt >= @since",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [
+        [1, 2, 2, "2025-03-05T14:30:00.000", false]
+      ],
+      "extraRows": [
+        [2, 1, 1, "2025-02-01T10:00:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT TOP (@count) CompanyId, OrderId, CustomerId, PlacedAt, IsCancelled FROM [x_c206094816b_claude_haiku_5_5_api_2_n].[ShopOrders] WHERE IsCancelled = 0 ORDER BY PlacedAt",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CustomerId, Name, Notes FROM [x_c206094816b_claude_haiku_5_5_api_2_n].[ShopCustomers] WHERE Notes IS NOT NULL",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

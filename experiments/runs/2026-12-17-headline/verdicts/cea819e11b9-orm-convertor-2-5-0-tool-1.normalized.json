@@ -1,0 +1,484 @@
+{
+  "attempt": "cea819e11b9-orm-convertor-2-5-0-tool-1",
+  "cell": "cea819e11b9",
+  "input": "external/chinook-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Album.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML2.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML3.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery4.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML4.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML5.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML6.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML7.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery8.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML8.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML9.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML10.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML11.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery12.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML12.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML13.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery14.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML14.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery15.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML15.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery16.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML16.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery17.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML17.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery18.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML18.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery19.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML19.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery20.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML20.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery21.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML21.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery22.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML22.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery23.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML23.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery24.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML24.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery25.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML25.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery26.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML26.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery27.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML27.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery28.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML28.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery29.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML29.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery30.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML30.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery31.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML31.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery32.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML32.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery33.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML33.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery34.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML34.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery35.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML35.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery36.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML36.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery37.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML37.xml",
+      "role": "XML"
+    },
+    {
+      "name": "JavaQuery38.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML38.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "JavaQuery.java: the bare method is wrapped in the public interface GetAllMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAllMapper.java.",
+    "JavaQuery2.java: the bare method is wrapped in the public interface GetByIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByIdMapper.java.",
+    "JavaQuery3.java: the bare method is wrapped in the public interface GetByArtistIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByArtistIdMapper.java.",
+    "JavaQuery4.java: the bare method is wrapped in the public interface GetAll02Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll02Mapper.java.",
+    "JavaQuery5.java: the bare method is wrapped in the public interface GetById02Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById02Mapper.java.",
+    "JavaQuery6.java: the bare method is wrapped in the public interface GetAll03Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll03Mapper.java.",
+    "JavaQuery7.java: the bare method is wrapped in the public interface GetById03Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById03Mapper.java.",
+    "JavaQuery8.java: the bare method is wrapped in the public interface GetBySupportRepIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetBySupportRepIdMapper.java.",
+    "JavaQuery9.java: the bare method is wrapped in the public interface GetAll04Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll04Mapper.java.",
+    "JavaQuery10.java: the bare method is wrapped in the public interface GetById04Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById04Mapper.java.",
+    "JavaQuery11.java: the bare method is wrapped in the public interface GetReportsToMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetReportsToMapper.java.",
+    "JavaQuery12.java: the bare method is wrapped in the public interface GetDirectReportsMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetDirectReportsMapper.java.",
+    "JavaQuery13.java: the bare method is wrapped in the public interface GetAll05Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll05Mapper.java.",
+    "JavaQuery14.java: the bare method is wrapped in the public interface GetById05Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById05Mapper.java.",
+    "JavaQuery15.java: the bare method is wrapped in the public interface GetAll06Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll06Mapper.java.",
+    "JavaQuery16.java: the bare method is wrapped in the public interface GetById06Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById06Mapper.java.",
+    "JavaQuery17.java: the bare method is wrapped in the public interface GetByInvoiceIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByInvoiceIdMapper.java.",
+    "JavaQuery18.java: the bare method is wrapped in the public interface GetByTrackIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByTrackIdMapper.java.",
+    "JavaQuery19.java: the bare method is wrapped in the public interface GetAll07Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll07Mapper.java.",
+    "JavaQuery20.java: the bare method is wrapped in the public interface GetById07Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById07Mapper.java.",
+    "JavaQuery21.java: the bare method is wrapped in the public interface GetByCustomerIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByCustomerIdMapper.java.",
+    "JavaQuery22.java: the bare method is wrapped in the public interface GetAll08Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll08Mapper.java.",
+    "JavaQuery23.java: the bare method is wrapped in the public interface GetById08Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById08Mapper.java.",
+    "JavaQuery24.java: the bare method is wrapped in the public interface GetAll09Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll09Mapper.java.",
+    "JavaQuery25.java: the bare method is wrapped in the public interface GetById09Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById09Mapper.java.",
+    "JavaQuery26.java: the bare method is wrapped in the public interface GetTrackByPlaylistIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetTrackByPlaylistIdMapper.java.",
+    "JavaQuery27.java: the bare method is wrapped in the public interface GetByTrackId02Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByTrackId02Mapper.java.",
+    "JavaQuery28.java: the bare method is wrapped in the public interface GetAll10Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll10Mapper.java.",
+    "JavaQuery29.java: the bare method is wrapped in the public interface GetByPlaylistIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByPlaylistIdMapper.java.",
+    "JavaQuery30.java: the bare method is wrapped in the public interface GetByTrackId03Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByTrackId03Mapper.java.",
+    "JavaQuery31.java: the bare method is wrapped in the public interface GetAll11Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetAll11Mapper.java.",
+    "JavaQuery32.java: the bare method is wrapped in the public interface GetById10Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetById10Mapper.java.",
+    "JavaQuery33.java: the bare method is wrapped in the public interface GetByInvoiceId02Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByInvoiceId02Mapper.java.",
+    "JavaQuery34.java: the bare method is wrapped in the public interface GetByPlaylistId02Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByPlaylistId02Mapper.java.",
+    "JavaQuery35.java: the bare method is wrapped in the public interface GetByArtistId02Mapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByArtistId02Mapper.java.",
+    "JavaQuery36.java: the bare method is wrapped in the public interface GetByAlbumIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByAlbumIdMapper.java.",
+    "JavaQuery37.java: the bare method is wrapped in the public interface GetByGenreIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByGenreIdMapper.java.",
+    "JavaQuery38.java: the bare method is wrapped in the public interface GetByMediaTypeIdMapper of the package Chinook.Domain.Entities, which the mapper document of its statement names as its namespace; the file is named GetByMediaTypeIdMapper.java.",
+    "GetAllMapper.java: added import java.util.List;.",
+    "GetByIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByArtistIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll02Mapper.java: added import java.util.List;.",
+    "GetById02Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll03Mapper.java: added import java.util.List;.",
+    "GetById03Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetBySupportRepIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll04Mapper.java: added import java.util.List;.",
+    "GetById04Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetReportsToMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetDirectReportsMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll05Mapper.java: added import java.util.List;.",
+    "GetById05Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll06Mapper.java: added import java.util.List;.",
+    "GetById06Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByInvoiceIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByTrackIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll07Mapper.java: added import java.util.List;.",
+    "GetById07Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByCustomerIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll08Mapper.java: added import java.util.List;.",
+    "GetById08Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll09Mapper.java: added import java.util.List;.",
+    "GetById09Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetTrackByPlaylistIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByTrackId02Mapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll10Mapper.java: added import java.util.List;.",
+    "GetByPlaylistIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByTrackId03Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetAll11Mapper.java: added import java.util.List;.",
+    "GetById10Mapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByInvoiceId02Mapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetByPlaylistId02Mapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetByArtistId02Mapper.java: added import java.util.List;, import java.util.Map;, import org.apache.ibatis.annotations.Param;.",
+    "GetByAlbumIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByGenreIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;.",
+    "GetByMediaTypeIdMapper.java: added import java.util.List;, import org.apache.ibatis.annotations.Param;."
+  ],
+  "items": []
+}

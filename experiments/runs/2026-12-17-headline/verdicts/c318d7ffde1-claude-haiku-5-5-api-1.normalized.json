@@ -1,0 +1,60 @@
+{
+  "attempt": "c318d7ffde1-claude-haiku-5-5-api-1",
+  "cell": "c318d7ffde1",
+  "input": "matrix/GroupingByAnExpression-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindGroupingByAnExpression.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindGroupingByAnExpression",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount], COUNT(*) AS [OrderCount]\r\nFROM (\r\n    SELECT [s].[CompanyId], DATEPART(year, [s].[PlacedAt]) AS [PlacedYear], CASE\r\n        WHEN [s].[CustomerId] = 1 THEN 1\r\n        ELSE 0\r\n    END AS [KeyAccount]\r\n    FROM [x_c318d7ffde1_claude_haiku_5_5_api_1_n].[ShopOrders] AS [s]\r\n    WHERE [s].[CustomerId] > 0\r\n) AS [s0]\r\nGROUP BY [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,11 +1,15 @@
 {
-  "note": "The tool at the release 2.5.0, through its HTTP interface: two instances published from a checkout of the tag 2.5.0 (producers/README.md, The build of the instances), the first with its catalog connection on the database the variable below names, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns. No commands for --cold and no machine block yet (producers/README.md, To fill at the freeze).",
+  "note": "The tool at the release 2.5.0, through its HTTP interface: two instances published from a checkout of the tag 2.5.0 (producers/README.md, The build of the instances), the first with its catalog connection on the database the variable below names, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns. The machine block is the site's: 30 W is an estimate of the power draw of the machine under load, not a measurement, and 0.2 USD per kWh is its price of electricity. No commands for --cold yet (producers/README.md, To fill at the freeze).",
   "key": "orm-convertor-2-5-0-tool",
   "kind": "tool",
   "channel": "tool",
   "protocol": "orm-convertor-http",
   "url": "http://localhost:5072/orm",
   "version": "2.5.0",
+  "machine": {
+    "watts": 30,
+    "usdPerKwh": 0.2
+  },
   "extra": {
     "urlNoSchema": "http://localhost:5073/orm",
     "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",

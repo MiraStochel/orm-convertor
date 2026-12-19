@@ -1,0 +1,64 @@
+{
+  "attempt": "c509b01d0c6-claude-haiku-5-5-api-1",
+  "cell": "c509b01d0c6",
+  "input": "matrix/ConcatenationOverANullableColumn-EFCore",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindConcatenationOverANullableColumn.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindConcatenationOverANullableColumn",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId,\n               CASE WHEN c.Notes IS NULL THEN NULL\n                    ELSE c.Name + N' (' + c.Notes + N')'\n               END AS Label\n        FROM x_c509b01d0c6_claude_haiku_5_5_api_1_n.ShopCustomers AS c",
+      "seconds": 0.04,
+      "notes": ["the key Label is absent from a map row and present in another; read as NULL (MyBatis leaves a NULL column out of a map)"]
+    }
+  ]
+}

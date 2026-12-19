@@ -1,0 +1,44 @@
+{
+  "attempt": "cfdb0a24190-claude-haiku-5-5-api-1",
+  "cell": "cfdb0a24190",
+  "input": "matrix/AggregationGroupingAndHaving-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindAggregationGroupingAndHaving.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAggregationGroupingAndHaving.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAggregationGroupingAndHaving",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.ProductId as col_0_0_, sum(shoporderl0_.Quantity) as col_1_0_, count(*) as col_2_0_ from x_cfdb0a24190_claude_haiku_5_5_api_1_n.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId having sum(shoporderl0_.Quantity)>10",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "attempt": "cd05a51a664-claude-haiku-5-5-api-3",
+  "cell": "cd05a51a664",
+  "input": "matrix/ConstantOfAMoment-NHibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindConstantOfAMoment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindConstantOfAMoment.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindConstantOfAMoment",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\n    FROM [x_cd05a51a664_claude_haiku_5_5_api_3_n].[ShopOrders]\n    WHERE [PlacedAt] > '2025-01-01'",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

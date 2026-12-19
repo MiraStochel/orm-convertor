@@ -1,0 +1,46 @@
+{
+  "attempt": "cc804f30149-claude-haiku-5-5-api-2",
+  "cell": "cc804f30149",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindBestRowPerGroupRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindBestRowPerGroupQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBestRowPerGroup.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.FindBestRowPerGroupRow is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBestRowPerGroup",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT r.ProductId AS ProductId, r.LineNumber AS LineNumber, r.Quantity AS Quantity\r\nFROM (\r\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.Quantity AS Quantity,\r\n           ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber\r\n    FROM x_cc804f30149_claude_haiku_5_5_api_2.ShopOrderLines AS ol) AS r\r\nWHERE r.RowNumber = 1\r\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}
