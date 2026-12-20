@@ -1,0 +1,164 @@
+{
+  "attempt": "c6d8d6b2f96-claude-opus-5-5-subscription-1",
+  "cell": "c6d8d6b2f96",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProductLineCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineCounts.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindActiveSkus.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindActiveSkus.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_, (select cast(count(*) as INT) from x_c6d8d6b2f96_claude_opus_5_5_subscription_1_n.ShopOrderLines shoporderl1_ where shoporderl1_.ProductId=shopproduc0_.ProductId) as col_2_0_ from x_c6d8d6b2f96_claude_opus_5_5_subscription_1_n.ShopProducts shopproduc0_",
+      "seconds": 0.23,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total FROM x_c6d8d6b2f96_claude_opus_5_5_subscription_1_n.ShopOrderLines AS ol",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: No data type for node: MethodNode ( ( rtrim ( exprList ( shopproduc0_.Sku shopproduc0_.ProductId Sku ) ) ) [select p.ProductId, rtrim(p.Sku) from ShopProduct p where p.IsDiscontinued = false]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total FROM x_c6d8d6b2f96_claude_opus_5_5_subscription_1_n.ShopOrderLines AS ol GROUP BY ol.CompanyId, ol.OrderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment FROM x_c6d8d6b2f96_claude_opus_5_5_subscription_1_n.ShopProducts AS p WHERE p.IsDiscontinued = 0",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue FROM x_c6d8d6b2f96_claude_opus_5_5_subscription_1_n.ShopOrderLines AS ol GROUP BY ol.ProductId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee FROM x_c6d8d6b2f96_claude_opus_5_5_subscription_1_n.ShopProducts AS p",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

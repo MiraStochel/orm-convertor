@@ -1,0 +1,124 @@
+{
+  "attempt": "c1d438ba7aa-claude-opus-5-5-subscription-3",
+  "cell": "c1d438ba7aa",
+  "input": "adversarial-model/Hibernate-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCard.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProfile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderNote.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCardNumbers.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindNicknames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNicknames.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderNotes.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindShipmentOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentOrders.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.Name as col_0_0_, shopcard1_.CardNumber as col_1_0_ from x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopCards shopcard1_ on shopcustom0_.CustomerId=shopcard1_.CustomerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.Name as col_0_0_, shopprofil1_.Nickname as col_1_0_ from x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopProfiles shopprofil1_ on shopcustom0_.CustomerId=shopprofil1_.CustomerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderNotes",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporder0_.CompanyId as col_0_0_, shoporder0_.OrderId as col_1_0_, shopordern1_.Text as col_2_0_ from x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopOrders shoporder0_ inner join x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopOrderNotes shopordern1_ on shoporder0_.CompanyId=shopordern1_.CompanyId and shoporder0_.OrderId=shopordern1_.OrderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentOrders",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopshipme0_.ShipmentId as col_0_0_, shoporder1_.CompanyId as col_1_0_, shoporder1_.OrderId as col_2_0_, shoporder1_.PlacedBy as col_3_0_ from x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopShipments shopshipme0_ inner join x_c1d438ba7aa_claude_opus_5_5_subscription_3.ShopOrders shoporder1_ on shopshipme0_.CompanyRef=shoporder1_.CompanyId and shopshipme0_.OrderRef=shoporder1_.OrderId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

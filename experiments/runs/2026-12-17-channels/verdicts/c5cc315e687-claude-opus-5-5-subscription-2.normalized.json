@@ -1,0 +1,142 @@
+{
+  "attempt": "c5cc315e687-claude-opus-5-5-subscription-2",
+  "cell": "c5cc315e687",
+  "input": "untranslatable/EFCore-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentsOfOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUnshippedShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecentOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFirstOpenOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [s].[ShipmentId], [s].[CompanyId], [s].[OrderId], [s].[Status], [s].[ShippedAt]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_2_n].[ShopShipments] AS [s]\nWHERE [s].[CompanyId] = @companyId AND [s].[OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [1, 1, 1, 4, "2025-01-12T08:00:00.000"],
+        [4, 2, 1, 4, "2025-02-03T09:00:00.000"]
+      ],
+      "extraRows": [
+        [3, 1, 4, 2, null]
+      ],
+      "error": null,
+      "sql": "\nSELECT [s].[ShipmentId], [s].[CompanyId], [s].[OrderId], [s].[Status], [s].[ShippedAt]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_2_n].[ShopShipments] AS [s]\nWHERE [s].[Status] = @status",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [3, 1, 4, 2, null],
+        [5, 2, 2, 1, null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [s].[ShipmentId], [s].[CompanyId], [s].[OrderId], [s].[Status], [s].[ShippedAt]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_2_n].[ShopShipments] AS [s]\nWHERE [s].[Status] < @status",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [o].[CompanyId], [o].[OrderId], [o].[CustomerId], [o].[PlacedAt], [o].[IsCancelled]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_2_n].[ShopOrders] AS [o]\nWHERE [o].[CustomerId] = @customerId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindRecentOrders",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [2, 2, 4, "2025-05-15T11:20:00.000", false]
+      ],
+      "error": null,
+      "sql": "\nSELECT [o].[CompanyId], [o].[OrderId], [o].[CustomerId], [o].[PlacedAt], [o].[IsCancelled]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_2_n].[ShopOrders] AS [o]\nWHERE [o].[PlacedAt] >= @since",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter orders (IQueryable`1) and the item gives no argument for it; it gives count",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [c].[CustomerId], [c].[Name], [c].[Notes]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_2_n].[ShopCustomers] AS [c]\nWHERE [c].[Notes] IS NOT NULL",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

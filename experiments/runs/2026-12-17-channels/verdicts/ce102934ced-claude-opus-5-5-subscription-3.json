@@ -1,0 +1,158 @@
+{
+  "attempt": "ce102934ced-claude-opus-5-5-subscription-3",
+  "cell": "ce102934ced",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByName.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductPage.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPremiumProducts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerIdsByEmail.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDiscontinuedProducts.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 120.00, "2025-01-10T09:00:00.000", "4242"],
+        [4, 3, 560.00, "2025-02-20T08:15:00.000", "0005"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt], [p].[CardLast4]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[Payments] AS [p]\nWHERE [p].[Discriminator] = N'CardPayment' AND [p].[Amount] >= @minAmount",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [1, "Novak", "orders@novak-trading.example.org"]
+      ],
+      "extraRows": [
+        [4, "Novak", "petra.novak@example.com"]
+      ],
+      "error": null,
+      "sql": "SELECT [c].[CustomerId], [c].[Name], [c].[Email]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[ShopCustomers] AS [c]\nWHERE [c].[Name] = @name OR ([c].[Name] IS NULL AND @name IS NULL)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bauer", "jan.bauer@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[CustomerId], [c].[Name], [c].[Email]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[ShopCustomers] AS [c]\nWHERE [c].[Name] = @name OR ([c].[Name] IS NULL AND @name IS NULL)",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[ShopProducts] AS [p]\nORDER BY [p].[ProductName], [p].[ProductId]\nOFFSET (@page - 1) * @size ROWS FETCH NEXT @size ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Widget", "SKU-W1", 120.0000, false]
+      ],
+      "error": null,
+      "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[ShopProducts] AS [p]\nWHERE [p].[IsDiscontinued] = CAST(0 AS bit) AND [p].[UnitPrice] >= @premiumThreshold",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [3, 2, 35.50, "2025-02-03T16:45:00.000"],
+        [6, 2, 1500.00, "2025-03-15T14:20:00.000"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[Payments] AS [p]\nWHERE [p].[Discriminator] IN (N'BankTransfer', N'CardPayment')\n  AND [p].[CustomerId] = @customerId\nORDER BY [p].[PaidAt], [p].[PaymentId]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[CustomerId]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[ShopCustomers] AS [c]\nWHERE [c].[Email] LIKE @domain ESCAPE N'\\'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[ShopProducts] AS [p]\nWHERE [p].[IsDiscontinued] = CAST(1 AS bit)",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

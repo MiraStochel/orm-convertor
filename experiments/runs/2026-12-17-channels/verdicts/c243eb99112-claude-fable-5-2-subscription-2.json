@@ -1,0 +1,104 @@
+{
+  "attempt": "c243eb99112-claude-fable-5-2-subscription-2",
+  "cell": "c243eb99112",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroup.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindSettingValue.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineAmounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductVersions.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.[OrderId] as col_0_0_, user1_.[Login] as col_1_0_ from [x_c243eb99112_claude_fable_5_2_subscription_2].[Order] order0_ inner join [x_c243eb99112_claude_fable_5_2_subscription_2].[User] user1_ on order0_.[UserId]=user1_.[UserId] inner join [x_c243eb99112_claude_fable_5_2_subscription_2].[Group] group2_ on user1_.[GroupId]=group2_.[GroupId] where group2_.[Name]=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select setting0_.[Key] as col_0_0_, setting0_.[Value] as col_1_0_ from [x_c243eb99112_claude_fable_5_2_subscription_2].[Setting] setting0_ where setting0_.[Key]=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.[OrderId] as col_0_0_, order0_.[Unit Price]*order0_.[Quantity] as col_1_0_ from [x_c243eb99112_claude_fable_5_2_subscription_2].[Order] order0_",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.[ProductId] as col_0_0_, product0_.[Version] as col_1_0_ from [x_c243eb99112_claude_fable_5_2_subscription_2].[Products] product0_",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

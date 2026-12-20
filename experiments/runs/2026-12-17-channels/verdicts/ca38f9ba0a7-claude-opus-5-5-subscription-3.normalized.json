@@ -1,0 +1,175 @@
+{
+  "attempt": "ca38f9ba0a7-claude-opus-5-5-subscription-3",
+  "cell": "ca38f9ba0a7",
+  "input": "adversarial-model/Dapper-Hibernate-M2",
+  "target": "Hibernate",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindTicketsSoldAtQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketsSoldAt.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMembersFromPilsenQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMembersFromPilsen.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLargestBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLargestBookings.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindMayEventsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMayEvents.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenue.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindFirstSalePerEventQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFirstSalePerEvent.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Event, Member, Ticket, Venue"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findTicketsSoldAt",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.TicketId, t.Seats\nFROM x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets AS t\nWHERE t.SoldAt = CAST(? AS DATETIME)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findMembersFromPilsen",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select m1_0.MemberId,m1_0.FullName from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Members m1_0 where m1_0.City=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "differs",
+      "expected": 5,
+      "actual": 3,
+      "missingRows": [
+        [2, "Rock Legends", "2025-05-03T19:30:00.000", 1200],
+        [2, "Rock Legends", "2025-05-03T19:30:00.000", 1200]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.EventId,e1_0.Capacity,e1_0.IsCancelled,e1_0.StartsAt,e1_0.Title,e1_0.VenueId from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 join x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t1_0 on t1_0.EventId=e1_0.EventId where t1_0.Seats>=4",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findLargestBookings",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select t1_0.TicketId,t1_0.Seats from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t1_0 where (select count_big(t2_0.TicketId) from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t2_0 where t2_0.Seats>t1_0.Seats)<3 order by t1_0.Seats desc",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findMayEvents",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.EventId,e1_0.Title from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 where e1_0.StartsAt>=? and e1_0.StartsAt<?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "countOpenEventsByVenue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.VenueId,cast(count_big(*) as int) from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 where e1_0.IsCancelled=0 group by e1_0.VenueId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findFirstSalePerEvent",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.EventId,t1_0.TicketId from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 join x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t1_0 on t1_0.EventId=e1_0.EventId where not exists(select t2_0.TicketId from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t2_0 where t2_0.EventId=e1_0.EventId and (t2_0.SoldAt<t1_0.SoldAt or (t2_0.SoldAt=t1_0.SoldAt and t2_0.TicketId<t1_0.TicketId)))",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

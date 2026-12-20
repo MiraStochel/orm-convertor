@@ -1,0 +1,244 @@
+{
+  "attempt": "cb9d41029a4-claude-opus-5-5-subscription-3",
+  "cell": "cb9d41029a4",
+  "input": "adversarial-model/Hibernate-EclipseLink-M1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCarrier.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductsWithCheapLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithCheapLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindPremiumOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPremiumOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineVolumes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineVolumes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLabels.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCarrierCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCarrierCodes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCarriers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCarriers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindProductLabels.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductLabels.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineAllocations.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineAllocations.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "ShopCarrier.java(9,38): error: cannot find symbol   symbol:   class DescriptorCustomizer   location: package org.eclipse.persistence.config",
+    "ShopCarrier.java(60,51): error: cannot find symbol   symbol:   class DescriptorCustomizer   location: class Shop.ShopCarrier",
+    "ShopCarrier.java(64,9): error: method does not override or implement a method from a supertype"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findPremiumOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findLineVolumes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCarrierCodes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCarriers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findProductLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findLineAllocations",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

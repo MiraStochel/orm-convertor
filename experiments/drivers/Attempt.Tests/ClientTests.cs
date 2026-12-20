@@ -173,6 +173,56 @@ public sealed class ClientTests : IDisposable
     }
 
     [Fact]
+    public async Task A_window_the_call_did_not_draw_on_does_not_stop_it()
+    {
+        var settings = Settings(null);
+        settings["extra"]!["environment"]!["STUB_UTILIZATION"] = "0.12";
+        settings["extra"]!["environment"]!["STUB_OTHER_UTILIZATION"] = "0.93";
+        settings["extra"]!["stopAtUtilization"] = 0.9;
+        run.Producer("sub", settings);
+        var attempts = run.Cell("c0000000204", "sub", Prompt, attempts: 2);
+
+        var (exit, output, _) = await run.MakeAsync("sub", "--order", "ledger");
+
+        // The window above the bound is one of another scope: both attempts are made, and the row names it.
+        Assert.Equal(0, exit);
+        Assert.DoesNotContain("usage window", output);
+        Assert.Contains("window stubscope (not of this call): 93 % used", run.Row(attempts[0])["note"]);
+        Assert.Contains("window five_hour: 12 % used", run.Row(attempts[0])["note"]);
+        Assert.NotEqual(string.Empty, run.Row(attempts[1])["status"]);
+    }
+
+    [Theory]
+    [InlineData("five_hour", 3)]
+    [InlineData("seven_day", 0)]
+    public async Task A_window_named_in_the_file_has_its_own_bound(string window, int expectedExit)
+    {
+        var settings = Settings(null);
+        settings["extra"]!["environment"]!["STUB_UTILIZATION"] = "0.92";
+        settings["extra"]!["environment"]!["STUB_WINDOW"] = window;
+        settings["extra"]!["stopAtUtilization"] = 0.95;
+        settings["extra"]!["stopAtUtilizationOf"] = new JsonObject { ["five_hour"] = 0.9 };
+        run.Producer("sub", settings);
+        var attempts = run.Cell("c0000000205", "sub", Prompt, attempts: 2);
+
+        var (exit, output, _) = await run.MakeAsync("sub", "--order", "ledger");
+
+        // 92 % is above the bound of the five-hour window and below the bound of every other window.
+        Assert.Equal(expectedExit, exit);
+        Assert.Contains($"window {window}: 92 % used", run.Row(attempts[0])["note"]);
+        Assert.DoesNotContain("rate_limit_info", run.Row(attempts[0])["note"]);
+        if (expectedExit == 3)
+        {
+            Assert.Contains("usage window five_hour is at 92 %, the bound is 90 %", output);
+            Assert.Equal(string.Empty, run.Row(attempts[1])["status"]);
+        }
+        else
+        {
+            Assert.NotEqual(string.Empty, run.Row(attempts[1])["status"]);
+        }
+    }
+
+    [Fact]
     public async Task Without_the_capture_the_row_says_that_the_context_is_unverified()
     {
         var settings = Settings(null, "truncated");

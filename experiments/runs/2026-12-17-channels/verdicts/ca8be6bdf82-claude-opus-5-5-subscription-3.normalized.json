@@ -1,0 +1,176 @@
+{
+  "attempt": "ca8be6bdf82-claude-opus-5-5-subscription-3",
+  "cell": "ca8be6bdf82",
+  "input": "adversarial-tool/EFCore-Dapper-T2",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAllocationCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNearTop.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLastCancelledOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HasCancelledOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargeLineCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderAllocations.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNameMarkers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAfternoonOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsBySku.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAllocationCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [o].[CompanyId], [o].[OrderId],\n       (SELECT COUNT(*)\n        FROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrderLineAllocations] AS [a]\n        WHERE [a].[CompanyId] = [o].[CompanyId] AND [a].[OrderId] = [o].[OrderId]) AS [Allocations]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNearTop",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [d].[DepartmentId], [d].[ParentDepartmentId], [d].[Name]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS [d]\nWHERE COALESCE([d].[ParentDepartmentId], 0) <= 1",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLastCancelledOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP(1) [o].[CompanyId], [o].[OrderId], [o].[CustomerId], [o].[PlacedAt], [o].[IsCancelled]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\nORDER BY [o].[IsCancelled] DESC, [o].[PlacedAt] DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "HasCancelledOrders_1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CASE\n           WHEN EXISTS (\n               SELECT 1\n               FROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\n               WHERE [o].[CustomerId] = @customerId AND [o].[IsCancelled] = CAST(1 AS bit))\n           THEN CAST(1 AS bit)\n           ELSE CAST(0 AS bit)\n       END AS [HasCancelled]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "HasCancelledOrders_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CASE\n           WHEN EXISTS (\n               SELECT 1\n               FROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\n               WHERE [o].[CustomerId] = @customerId AND [o].[IsCancelled] = CAST(1 AS bit))\n           THEN CAST(1 AS bit)\n           ELSE CAST(0 AS bit)\n       END AS [HasCancelled]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLargeLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ol].[ProductId] AS [ProductId],\n       COUNT(CASE WHEN [ol].[Quantity] > 5 THEN 1 END) AS [LargeLines]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrderLines] AS [ol]\nGROUP BY [ol].[ProductId]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderAllocations",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [o].[CompanyId], [o].[OrderId],\n       [a].[AllocationId] AS [AllocationId],\n       [a].[AllocatedQuantity] AS [AllocatedQuantity]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\nLEFT JOIN [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrderLineAllocations] AS [a]\n    ON [o].[CompanyId] = [a].[CompanyId] AND [o].[OrderId] = [a].[OrderId]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNameMarkers",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[ProductId],\n       CAST(CHARINDEX(N'e', [p].[ProductName]) AS int) - 1 AS [FirstE]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopProducts] AS [p]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindAfternoonOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [o].[CompanyId], [o].[OrderId], [o].[CustomerId], [o].[PlacedAt], [o].[IsCancelled]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\nWHERE CONVERT(time, [o].[PlacedAt]) > CAST('12:00:00' AS time)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsBySku",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopProducts] AS [p]\nWHERE [p].[Sku] = @sku",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

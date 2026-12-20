@@ -1,0 +1,367 @@
+{
+  "attempt": "c638dd2f89d-claude-fable-5-2-subscription-2",
+  "cell": "c638dd2f89d",
+  "input": "external/chinook-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrackId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlbumRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlbumRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlbumRepository_GetByArtistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumRepository_GetByArtistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ArtistRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ArtistRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CustomerRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CustomerRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CustomerRepository_GetBySupportRepId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerRepository_GetBySupportRepId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetReportsTo.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetReportsTo.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetDirectReports.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetDirectReports.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GenreRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GenreRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByInvoiceId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByInvoiceId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByTrackId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByTrackId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetByCustomerId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetByCustomerId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetTrackByPlaylistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetTrackByPlaylistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetByTrackId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetByTrackId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByPlaylistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByPlaylistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByTrackId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByTrackId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByInvoiceId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetByInvoiceId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByPlaylistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetByPlaylistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByArtistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetByArtistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByAlbumId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetByAlbumId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByGenreId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetByGenreId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByMediaTypeId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository_GetByMediaTypeId.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 11 classes: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track"],
+  "repairs": [],
+  "items": []
+}

@@ -54,39 +54,45 @@ internal sealed class ClientOutput
         }
     }
 
-    /// <summary>Every utilization of a usage window the output states, as the name of the window and a share.</summary>
-    public List<(string Window, decimal Share)> Utilizations()
+    /// <summary>
+    /// Every utilization of a usage window the output states, as the name of the window and a share.
+    /// <c>Other</c> marks a window the client lists under <c>others</c>: a scope the request of this
+    /// call did not draw on, such as the weekly window of another model.
+    /// </summary>
+    public List<(string Window, decimal Share, bool Other)> Utilizations()
     {
-        var found = new List<(string, decimal)>();
+        var found = new List<(string, decimal, bool)>();
         foreach (var item in Events)
         {
-            Walk(item, string.Empty, found);
+            Walk(item, string.Empty, false, found);
         }
 
         return found;
     }
 
-    private static void Walk(JsonNode? node, string name, List<(string, decimal)> found)
+    private static void Walk(JsonNode? node, string name, bool other, List<(string, decimal, bool)> found)
     {
         switch (node)
         {
             case JsonObject item:
                 if (Json.Decimal(item, "utilization") is { } share)
                 {
-                    found.RemoveAll(entry => entry.Item1 == name);
-                    found.Add((name, share));
+                    // An event states the share of the window it is about beside the name of that window.
+                    var window = Json.Str(item, "rateLimitType") ?? name;
+                    found.RemoveAll(entry => entry.Item1 == window);
+                    found.Add((window, share, other));
                 }
 
                 foreach (var (key, value) in item)
                 {
-                    Walk(value, key, found);
+                    Walk(value, key, other || key == "others", found);
                 }
 
                 break;
             case JsonArray array:
                 foreach (var child in array)
                 {
-                    Walk(child, name, found);
+                    Walk(child, name, other, found);
                 }
 
                 break;
@@ -324,11 +330,13 @@ internal sealed class ClientChannel(Producer producer) : IChannel
             }
         }
 
-        var stopAt = producer.ExtraDecimal("stopAtUtilization");
-        foreach (var (window, share) in parsed.Utilizations())
+        foreach (var (window, share, other) in parsed.Utilizations())
         {
-            outcome.Notes.Add($"window {window}: {(share * 100).ToString("0.##", CultureInfo.InvariantCulture)} % used");
-            if (stopAt is { } bound && share >= bound)
+            outcome.Notes.Add($"window {window}{(other ? " (not of this call)" : string.Empty)}: {(share * 100).ToString("0.##", CultureInfo.InvariantCulture)} % used");
+
+            // The bound of the window by its name, where the file states one, else the bound of every window.
+            var stopAt = Json.Decimal(producer.Extra["stopAtUtilizationOf"], window) ?? producer.ExtraDecimal("stopAtUtilization");
+            if (!other && stopAt is { } bound && share >= bound)
             {
                 outcome.StopRun = $"the usage window {window} is at {(share * 100).ToString("0.##", CultureInfo.InvariantCulture)} %, the bound is {(bound * 100).ToString("0.##", CultureInfo.InvariantCulture)} %";
             }

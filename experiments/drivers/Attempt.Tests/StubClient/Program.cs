@@ -129,10 +129,25 @@ var result = new JsonObject
 };
 if (Environment.GetEnvironmentVariable("STUB_UTILIZATION") is { Length: > 0 } utilization)
 {
+    // STUB_WINDOW names the window the share is of; the event states the same share for it by "rateLimitType".
+    var window = Environment.GetEnvironmentVariable("STUB_WINDOW") is { Length: > 0 } named ? named : "five_hour";
     result["rate_limit_info"] = new JsonObject
     {
-        ["unifiedWindows"] = new JsonObject { ["five_hour"] = new JsonObject { ["utilization"] = double.Parse(utilization, System.Globalization.CultureInfo.InvariantCulture) } },
+        ["rateLimitType"] = window,
+        ["utilization"] = double.Parse(utilization, System.Globalization.CultureInfo.InvariantCulture),
+        ["unifiedWindows"] = new JsonObject { [window] = new JsonObject { ["utilization"] = double.Parse(utilization, System.Globalization.CultureInfo.InvariantCulture) } },
     };
+}
+
+if (Environment.GetEnvironmentVariable("STUB_OTHER_UTILIZATION") is { Length: > 0 } otherUtilization)
+{
+    // The window of a scope the request did not draw on, as the client lists it under "others".
+    var info = result["rate_limit_info"] as JsonObject ?? new JsonObject();
+    info["usageScopes"] = new JsonObject
+    {
+        ["others"] = new JsonObject { ["stubscope"] = new JsonObject { ["utilization"] = double.Parse(otherUtilization, System.Globalization.CultureInfo.InvariantCulture) } },
+    };
+    result["rate_limit_info"] = info;
 }
 
 Console.OutputEncoding = utf8;

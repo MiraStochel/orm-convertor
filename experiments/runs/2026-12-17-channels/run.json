@@ -314,7 +314,9 @@
   },
   "producers": [
     "orm-convertor-2-5-0-tool",
-    "claude-sonnet-5-5-api"
+    "claude-sonnet-5-5-api",
+    "claude-fable-5-2-subscription",
+    "claude-opus-5-5-subscription"
   ],
   "assistance": [
     "The tool, the judges and the drivers of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure."
@@ -340,6 +342,27 @@
       "judges": {
         "dotnet": "Judge built in Release from the commit of the run, on the host, over SQL Server LocalDB",
         "java": "image experiments-judge-java built from the commit of the run, over the service sqlserver of judge/compose.yml"
+      },
+      "addedModels": [
+        {
+          "producer": "claude-fable-5-2-subscription",
+          "driver": "attempt 1.0.0, protocol client, one call of the client at a time in the random order of the seed of the run, every request captured and checked against the measured context (4 blocks, 1 934 characters)",
+          "client": "claude 2.1.353 (Claude Code)",
+          "attempts": "2026-12-19T21:56Z to 2026-12-20T00:33Z",
+          "made": "20 of 126, over 17 of the 42 cells; 106 wait"
+        },
+        {
+          "producer": "claude-opus-5-5-subscription",
+          "driver": "attempt 1.0.0, protocol client, one call of the client at a time in the random order of the seed of the run, every request captured and checked against the measured context (4 blocks, 1 932 characters)",
+          "client": "claude 2.1.353 (Claude Code)",
+          "attempts": "2026-12-20T00:50Z to 2026-12-20T13:09Z",
+          "made": "126 of 126"
+        }
+      ],
+      "judgesOfAddedProducers": {
+        "date": "2026-12-20",
+        "dotnet": "the Judge of the first judging: built in Release on the host, over SQL Server LocalDB; its sources are those of the commit of the run",
+        "java": "the image experiments-judge-java of the first judging (built 2026-12-17), over the service sqlserver of judge/compose.yml"
       }
     }
   ],
@@ -351,6 +374,14 @@
       "processorMaxState": "100 %",
       "processorMinState": "5 %",
       "note": "the power plan of the machine as it stood during the run: turbo on"
+    },
+    {
+      "site": "site-a",
+      "reading": "during the attempts of the added producers",
+      "date": "2026-12-20",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "not read; the power plan was not changed since the reading of 2026-12-19: turbo on. The machine was in other use during the attempts (an assistant session, builds and tests of the drivers on 2026-12-20 between 07:45Z and 08:00Z)."
     }
   ],
   "deviations": [
@@ -358,10 +389,33 @@
     "The tool was timed without --cold: the producer file names no commands to restart an instance, so timings.tsv has no coldMs.",
     "The producer file of the tool has no machine block, so the tool has no cost (METHODOLOGY 8).",
     "The billed amount of the API key is not recorded in the run; the cost of the model is tokens at the list price of the producer file.",
-    "The run has the cells of the channels list of METHODOLOGY 12 and one producer of the channel api, Claude Sonnet 5.5, in place of the producers of subscription and web, which join by exp run add-producer."
+    "The run has the cells of the channels list of METHODOLOGY 12 and one producer of the channel api, Claude Sonnet 5.5, in place of the producers of subscription and web, which join by exp run add-producer.",
+    "claude-fable-5-2-subscription has 20 of its 126 attempts, over 17 cells (14 with one attempt, 3 with two): its weekly usage window reached the bound of the producer file on 2026-12-20. The other 106 rows wait, and its numbers in summary.md stand over the cells it has.",
+    "The first 21 attempts of the subscription producers (20 of Fable 5.2, 1 of Opus 5.5) were made by the driver built from commit dbdc23c, the other 125 of Opus 5.5 by a build of the working tree after commit abaacd7 that does not stop a call for a usage window the client lists under others (CHANGELOG 2026-12-20). The request to the model is the same in both.",
+    "The bound of a usage window was 0.9 for every window up to the first call of Opus 5.5 of 2026-12-20T07:41Z and 0.95 for every window in its later calls: the producer file changed during the run, and the build that made them does not read the bound of a single window. No window of Opus 5.5 reached either bound.",
+    "The usage windows of the account were shared with other use during the attempts of the subscription producers (METHODOLOGY 5.1), and the times of the channel were measured on a machine in other use, with turbo on.",
+    "The attempts of the added producers were judged on 2026-12-20 with the working tree at commit abaacd7, not at the commit of the run: the sources of both judges are unchanged between the two, and the Java judge ran from the image of the first judging."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-0-tool": null,
-    "claude-sonnet-5-5-api": "2026-06"
-  }
+    "claude-sonnet-5-5-api": "2026-06",
+    "claude-fable-5-2-subscription": "2026-06",
+    "claude-opus-5-5-subscription": "2026-06"
+  },
+  "addedProducers": [
+    {
+      "producer": "claude-fable-5-2-subscription",
+      "date": "2026-12-19",
+      "commit": "abaacd7cadfebb351205d83940caa77eef1cd6d9",
+      "treeClean": false,
+      "attempts": 3
+    },
+    {
+      "producer": "claude-opus-5-5-subscription",
+      "date": "2026-12-19",
+      "commit": "abaacd7cadfebb351205d83940caa77eef1cd6d9",
+      "treeClean": false,
+      "attempts": 3
+    }
+  ]
 }

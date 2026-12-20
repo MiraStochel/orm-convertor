@@ -1,0 +1,135 @@
+{
+  "attempt": "c281b5da252-claude-opus-5-5-subscription-2",
+  "cell": "c281b5da252",
+  "input": "untranslatable/NHibernate-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrdersSinceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderLinesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerByEmailQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerNamesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePriceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClearanceProductsQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersSince",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [2, 2, 1, "2025-05-15T11:20:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_2_n].[ShopOrders] o\nWHERE o.[PlacedAt] >= @since",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderLines",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT l.[CompanyId], l.[OrderId], l.[LineNumber], l.[ProductId], l.[Quantity], l.[UnitPrice]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_2_n].[ShopOrderLines] l\nWHERE l.[CompanyId] = @companyId AND l.[OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerByEmail",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bob", "bob@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId], c.[Name], c.[Email]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_2_n].[ShopCustomers] c\nWHERE c.[Email] = @email",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerNames",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId], c.[Name]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_2_n].[ShopCustomers] c",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_2_n].[ShopProducts] p\nWHERE p.[UnitPrice] > @minPrice",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindClearanceProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Clamp", "CL-3", 6.0000, true],
+        [5, "Easel", "EA-5", 9.0000, true]
+      ],
+      "error": null,
+      "sql": "SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_2_n].[ShopProducts] p\nWHERE p.[IsDiscontinued] = 1 AND p.[UnitPrice] <= @maxPrice",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

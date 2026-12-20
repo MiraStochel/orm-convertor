@@ -1,0 +1,240 @@
+{
+  "attempt": "c27ac0948e8-claude-opus-5-5-subscription-2",
+  "cell": "c27ac0948e8",
+  "input": "adversarial-model/Dapper-EclipseLink-M1",
+  "target": "EclipseLink",
+  "normalized": true,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCarrier.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductsWithCheapLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithCheapLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindPremiumOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPremiumOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineVolumes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineVolumes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLabels.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCarriers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCarriers.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindTopOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTopOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineAllocations.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineAllocations.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 6 classes: ShopCarrier, ShopCustomer, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "status": "differs",
+      "expected": 4,
+      "actual": 3,
+      "missingRows": [
+        [4, 2]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductId, COUNT(t1.LineNumber) FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopProducts t0, x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId HAVING (MIN(t0.UnitPrice) < ?)\n\tbind => [100]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findPremiumOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [2, 1, 2]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.CompanyId, t0.OrderId, COUNT(t0.LineNumber) FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopOrderLines t0, x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.CompanyId, t0.OrderId HAVING (MIN(t0.UnitPrice) >= ?)\n\tbind => [100]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, "Widget"],
+        [4, "Anvil"],
+        [6, "Zither"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductId, t0.ProductName FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopProducts t0, x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId, t0.ProductName HAVING (COUNT(DISTINCT(t0.UnitPrice)) > ?)\n\tbind => [1]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findLineVolumes",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLabels",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopCustomers\n\tbind => [ (, 10, see notes, )]\nQuery: ReportQuery(referenceClass=ShopCustomer sql=\"SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopCustomers\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopCustomers\n\tbind => [ (, 10, see notes, )]\nQuery: ReportQuery(referenceClass=ShopCustomer sql=\"SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopCustomers\") ---> SQLServerException: Incorrect syntax near the keyword 'ELSE'. ---> next SQLServerException: Incorrect syntax near 'Name'.",
+      "sql": "SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopCustomers\n\tbind => [ (, 10, see notes, )]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findCarriers",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CarrierId AS CarrierId, CAST(c.Code AS VARCHAR(5)) AS Code, c.Name AS Name\nFROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopCarriers AS c",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLines",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: An exception occurred while creating a query in EntityManager: \nException Description: Syntax error parsing [SELECT c.name, ol.description FROM ShopOrder o JOIN ShopOrderLine ol ON ol.companyId = o.companyId AND ol.orderId = o.orderId JOIN ShopCustomer c ON c.customerId = o.customerId WHERE ol.quantity > 8]. \n[103, 176] The right expression is not a valid expression. (SELECT c.name, ol.description FROM ShopOrder o JOIN ShopOrderLine ol ON ol.companyId = o.companyId AND  [ ol.companyId = o.companyId AND ol.orderId = o.orderId JOIN ShopCustomer c ON c.customerId = o.customerId ] ... ---> JPQLException: Exception Description: Syntax error parsing [SELECT c.name, ol.description FROM ShopOrder o JOIN ShopOrderLine ol ON ol.companyId = o.companyId AND ol.orderId = o.orderId JOIN ShopCustomer c ON c.customerId = o.customerId WHERE ol.quantity > 8]. \n[103, 176] The right expression is not a valid expression. (SELECT c.name, ol.description FROM ShopOrder o JOIN ShopOrderLine ol ON ol.companyId = o.companyId AND  [ ol.companyId = o.companyId AND ol.orderId = o.orderId JOIN ShopCustomer c ON c.customerId = o.customerId ] ...",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findTopOrders",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, SUM((Quantity * UnitPrice)) FROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopOrderLines GROUP BY CompanyId, OrderId ORDER BY SUM((Quantity * UnitPrice)) DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findLineAllocations",
+      "status": "agrees",
+      "expected": 11,
+      "actual": 11,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, p.ProductName AS ProductName, a.AllocationId AS AllocationId\nFROM x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopOrderLines AS ol\nINNER JOIN x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopProducts AS p ON p.ProductId = ol.ProductId\nLEFT JOIN x_c27ac0948e8_claude_opus_5_5_subscription_2_n.ShopOrderLineAllocations AS a\n    ON a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber AND p.IsDiscontinued = 0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "attempt": "c7b360e3ebb-claude-opus-5-5-subscription-2",
+  "cell": "c7b360e3ebb",
+  "input": "adversarial-tool/Dapper-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderCountsWithSubtotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsWithSubtotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindRunningQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRunningQuantities.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindMonthEnds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindMonthEnds.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId, YEAR(o.PlacedAt) AS PlacedYear, COUNT(*) AS Orders\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopOrders] AS o\r\nGROUP BY ROLLUP (o.CompanyId, YEAR(o.PlacedAt))\r\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @pattern nvarchar(100) = N'%a%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @pattern nvarchar(100) = N'w%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (50) PERCENT p.ProductId, p.ProductName, p.UnitPrice\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopProducts] AS p\r\nWHERE p.IsDiscontinued = 0\r\nORDER BY p.UnitPrice DESC\r\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindRunningQuantities",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.Quantity,\r\n       SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId\r\n                              ORDER BY ol.LineNumber\r\n                              ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningQuantity\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopOrderLines] AS ol\r\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId, o.CustomerId, o.PlacedAt,\r\n       LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt) AS PreviousPlacedAt\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopOrders] AS o\r\n",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId, p.UnitPrice,\r\n       NTILE(4) OVER (ORDER BY p.UnitPrice, p.ProductId) AS Quartile\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopProducts] AS p\r\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN [s].[Name]\r\n    ELSE [s].[Name] + N' - ' + COALESCE([s].[Notes], N'')\r\nEND AS [Label]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], MAX(CASE\r\n    WHEN [s].[CompanyId] = 1 THEN [s].[PlacedAt]\r\nEND) AS [LatestInCompany1], MAX(CASE\r\n    WHEN [s].[CompanyId] = 2 THEN [s].[PlacedAt]\r\nEND) AS [LatestInCompany2]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopOrders] AS [s]\r\nGROUP BY [s].[CustomerId]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindMonthEnds",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId, EOMONTH(o.PlacedAt) AS MonthEnd\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopOrders] AS o\r\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @customerId int = 1;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2].[ShopOrders] AS [s]\r\nWHERE [s].[CustomerId] = @customerId",
+      "seconds": 0.09,
+      "notes": []
+    }
+  ]
+}

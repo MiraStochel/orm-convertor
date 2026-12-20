@@ -54,7 +54,7 @@ Exit code: `0` every waiting attempt was made and counts. `3` an attempt failed,
 2. **Order.** Random by default: a Fisher-Yates shuffle of the waiting rows by xoshiro256**, seeded through SplitMix64. The generator is part of the program, so a seed gives the same order on every runtime. The seed is printed and written to `work/logs/`.
 3. **Prompt check.** Before the first request, the SHA-256 of every waiting prompt is compared with `promptSha256`. A mismatch stops the call with exit code 2 and nothing sent. The bytes sent are the bytes the hash names. Where a checkout turned the line ends of the file into CRLF and the LF form has the recorded hash, the LF form is sent.
 4. **One attempt at a time.** Before the request, the row gets its `startedUtc` and an empty status. After the request, the row is filled. Every write locks `attempts.tsv.lock`, reads the ledger again, changes one row, writes a temporary file and renames it. Two calls for different producers can run on one run.
-5. **Stop.** After `--limit`, after `extra.stopAfterAttempts`, after the given number of failed requests in a row, or when a usage window reaches `extra.stopAtUtilization`. The next call continues.
+5. **Stop.** After `--limit`, after `extra.stopAfterAttempts`, after the given number of failed requests in a row, or when a usage window reaches `extra.stopAtUtilization` or its own bound in `extra.stopAtUtilizationOf`. The next call continues.
 
 The ledger is read by its header. A column the driver does not know is kept. A column of FORMATS 6.1 the file lacks is added at the end. CRLF is tolerated and kept.
 
@@ -177,12 +177,13 @@ Channel `subscription`. One call of a command-line client per attempt, described
 | `stopAfterAttempts` | the most attempts of one call |
 | `pauseSecondsBetweenAttempts` | pause between two attempts |
 | `stopAtUtilization` | share of a usage window (0 to 1) at which the call stops |
+| `stopAtUtilizationOf` | the same share for a window by its name, which takes precedence: `{ "five_hour": 0.9 }` |
 
 - **Working directory.** Checked before the client is asked for its version and before every attempt: it exists, it is empty, and neither it nor any folder above it holds `.git`, `AGENTS.md`, a Markdown file whose name begins with the name of the command in capitals (the instruction file a client reads on its own), or a name of `instructionFiles`. Otherwise the call stops with exit code 2 and the client does not run.
 - **The call.** The prompt bytes go to the standard input. The clock runs around the process. A client that does not finish within `timeoutSeconds` is stopped with its process tree, and the attempt is `failed`.
 - **The result.** The standard output is read as one JSON object, a JSON array of events, or one JSON event per line. The result is the event of the type `result`: `result` (the reply), `is_error` (`failed`), `num_turns` (other than 1: `refused`), `stop_reason` (`max_tokens`: `truncated`), `usage` (`input_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`, `output_tokens`, `output_tokens_details.thinking_tokens`), `total_cost_usd`, `modelUsage`.
 - **Cost.** `costUsd` is `total_cost_usd`, the list-price equivalent the client reports. `costBasis` is `list price`. It is never `billed`. Where the client reports no cost and the producer file has `prices`, the cost is computed from them and `note` says so.
-- **Usage windows.** Every `utilization` the output states is written to `note` with the name of its window. With `stopAtUtilization` the call stops once a window is at the bound.
+- **Usage windows.** Every `utilization` the output states is written to `note` with the name of its window. The share an event states for the window it is about goes under the name of that window (`rateLimitType`). With `stopAtUtilization` the call stops once a window is at the bound, with `stopAtUtilizationOf` at the bound of that window. A window the client lists under `others`, a scope the request did not draw on (the weekly window of another model), is written with `(not of this call)` and stops nothing.
 - **Frontend.** The client is asked for its version once per call. `frontend` is the name of the command and the first line of the answer.
 
 #### The capture check
