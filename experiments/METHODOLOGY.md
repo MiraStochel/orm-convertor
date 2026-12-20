@@ -1,6 +1,6 @@
 # Methodology
 
-Protocol version: draft. The first frozen version is 1. A run names the version it follows.
+Protocol version: 1. A run names the version it follows. The population `benchmark` (3.1, 3.2) was added to this version on 2026-12-19: it changes no cell, prompt or rule of a run made before it, and no such run reads it.
 
 ## 1. Questions
 
@@ -291,11 +291,11 @@ A producer may join a run after its freeze, after its judging or after its summa
 
 ## 12. Questions answered before the freeze
 
-The questions this draft left open, answered. The commands are in `drivers/README.md`, the producers in `producers/README.md`, the counts and the estimate of the cost behind the answers in `CHANGELOG.md` (2026-12-17). The freeze may still change an answer, and says why.
+The questions the draft of this protocol left open, as they were answered before version 1 was frozen. The commands are in `drivers/README.md`, the producers in `producers/README.md`, the counts and the estimate of the cost behind the answers in `CHANGELOG.md` (2026-12-17). Where a run departs from an answer, `deviations` of its `run.json` says so.
 
 | Question | Answer | Reason |
 |---|---|---|
 | Which models are measured. | **Headline run:** the tool, and over `api` Claude Fable 5.2, Claude Sonnet 5.5 and Claude Haiku 5.5, with Claude Opus 5.5 where the budget allows; Qwen3.5-9B on `local` over the cells its context admits (5.3). **Channels run:** the tool, Claude Code with Fable 5.2 and with Opus 5.5 (`subscription`), OpenAI Codex (`subscription`, through a package) and ChatGPT in its frontend (`web`). The set stays open: a producer is added by 9 and 10.1. | The strongest, a middle and the cheapest model of the vendor whose API the drivers serve, so a result is not one model's. A model with open weights lets a reviewer repeat the run without an account. The channels a user has without an API key are measured too, for correctness, apart from the headline numbers. |
 | Size of the sample and attempts per cell. | **Headline list:** `matrix` by stratum with the quota 1, `external`, the adversarial populations and `untranslatable` whole, the variants `schema` and `no-schema`. **Channels list:** a part of it: `external` with the quota 1 and the adversarial populations and `untranslatable` whole, the variant `schema` alone. **Further variants** (`repair`, `docs`, `tools`): a run of their own over the channels list, for the producers of `api` and the tool, after the headline run. Attempts: three per cell for every model over `api` and `subscription`; one for the tool, for `local` (3.3) and for `web`. | `external` is the population of the headline numbers (3.1) and small enough to be taken whole. `matrix` is the development set of the tool: one pair per stratum covers every direction and category. A person makes the attempts of `web` and of Codex by hand, so their list is short, and it is part of the headline list, so their cells are compared paired with the headline producers (3.3). The further variants cost several times what `schema` costs per cell. |
 | Which channel carries the headline numbers of time and cost. | `api`. `local` stands beside it, with the cost of machine time. `subscription` gives a list-price equivalent, labelled, and times within its channel. `web` gives neither (7, 8). | `api` gives a billed cost and a time with no client around the request; `local` gives both on hardware a reviewer can name. |
-| Content of the adversarial populations and of `untranslatable`. | The content of `inputs/`. The membership of `adversarial-tool` was checked on 2026-12-17 against the tree that carries `2.5.0`, before the tag, and is confirmed at the freeze against instances built from the tag (`inputs/README.md`). | An item goes to `adversarial-tool` by what the measured release does with it. |
+| Content of the adversarial populations and of `untranslatable`. | The content of `inputs/`. The membership of `adversarial-tool` was checked on 2026-12-17 against the tree that carries `2.5.0`, before the tag, and confirmed against instances built from the tag by `runs/2026-12-17-headline` (`inputs/README.md`). | An item goes to `adversarial-tool` by what the measured release does with it. |
