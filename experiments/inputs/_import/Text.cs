@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 namespace Experiments.Inputs.Import;
 
 /// <summary>A reason the import or the check stops, or a finding of the check.</summary>
-internal sealed class ImportException(string message) : Exception(message);
+internal class ImportException(string message) : Exception(message);
 
 /// <summary>Reading and writing of text files. Every file is written as UTF-8 with CRLF, so a second import writes the same bytes.</summary>
 internal static class Text

@@ -7,8 +7,8 @@
 // every item of the input through the target framework against the schema of the attempt in the
 // database Experiments, compares the rows with the rows of the reference SQL and writes the
 // verdict. A batch file holds one judging per line (Batch.cs). Exit code 0 when every verdict
-// was written, 1 when an input, the database or the judge itself failed, 2 when the command line
-// is wrong. See ../README.md.
+// was written (a reply the judge ends on gets one at level 0), 1 when an input, the database or
+// the judge's own infrastructure failed, 2 when the command line is wrong. See ../README.md.
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.Encodings.Web;
@@ -24,6 +24,11 @@ Console.OutputEncoding = new System.Text.UTF8Encoding(encoderShouldEmitUTF8Ident
 if (args is [Batch.WorkerFlag])
 {
     return Batch.Work();
+}
+
+if (args is ["--check-values", var parityFile])
+{
+    return ValuesParity.Check(parityFile);
 }
 
 if (args.Length > 0 && args[0] == "--batch")
@@ -49,13 +54,8 @@ catch (ArgumentException exception)
     return 2;
 }
 
-var code = Judging.Judge(job, Console.Out, Console.Error, "no verdict: ");
-Console.Out.Flush();
-Console.Error.Flush();
-
-// An item past its time limit may still hold a thread; the process ends here regardless.
-Environment.Exit(code);
-return code;
+// One judging runs in a worker too, so that a reply that ends the process still gets its verdict.
+return Batch.SuperviseOne(job);
 
 /// <summary>The judging of one attempt for one target, as received or normalized.</summary>
 internal sealed class Judging
@@ -66,9 +66,10 @@ internal sealed class Judging
     /// </summary>
     public static int Judge(Job job, TextWriter output, TextWriter error, string noVerdict)
     {
+        Judging? judging = null;
         try
         {
-            var judging = new Judging(Input.Load(job.Input), Path.TrimEndingDirectorySeparator(Path.GetFullPath(job.Attempt)), job.Target, job.Normalize, Path.GetFullPath(job.Out), job.Work, error);
+            judging = new Judging(Input.Load(job.Input), Path.TrimEndingDirectorySeparator(Path.GetFullPath(job.Attempt)), job.Target, job.Normalize, Path.GetFullPath(job.Out), job.Work, error);
             if (job.Target == "Dapper")
             {
                 DapperState.Restore();
@@ -88,12 +89,63 @@ internal sealed class Judging
         }
         catch (JudgeException exception)
         {
+            // The judge's own infrastructure or a defective input: no verdict.
             error.WriteLine(noVerdict + exception.Message);
+            return 1;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            error.WriteLine(noVerdict + "the judge cannot read or write a file: " + Describe(exception));
             return 1;
         }
         catch (Exception exception)
         {
-            error.WriteLine(noVerdict + "the judge failed: " + Describe(exception));
+            // An exception outside an item that the judge does not expect, such as the
+            // ReflectionTypeLoadException of a reply whose types do not load: the reply gets a
+            // verdict at level 0, unless the database stopped answering.
+            if (Db.Unreachable() is { } down)
+            {
+                error.WriteLine(noVerdict + "the judge failed (" + Describe(exception) + ") and the database does not answer: " + down);
+                return 1;
+            }
+
+            error.WriteLine($"{job.Attempt}: the judge ended on this reply, which gets a verdict at level 0: {Describe(exception)}");
+            return Crashed(job, "the judge ended on this reply: " + Describe(exception), judging?.server, output, error, noVerdict);
+        }
+    }
+
+    /// <summary>
+    /// The verdict of a reply the judge ended on - an exception outside every item, or a process
+    /// that ended while judging it alone: level 0, verdict unreadable, every item failed with the
+    /// reason. 0 when it was written, 1 when not even it can be (a defective input).
+    /// </summary>
+    public static int Crashed(Job job, string reason, string? server, TextWriter output, TextWriter error, string noVerdict)
+    {
+        try
+        {
+            var judging = new Judging(Input.Load(job.Input), Path.TrimEndingDirectorySeparator(Path.GetFullPath(job.Attempt)), job.Target, job.Normalize, Path.GetFullPath(job.Out), job.Work, error)
+            {
+                server = server,
+            };
+            try
+            {
+                var replyPath = Path.Combine(judging.attemptFolder, "reply.md");
+                judging.files = [.. judging.Artifact(Reply.Parse(File.ReadAllText(replyPath))).Select(file => (JsonNode)new JsonObject { ["name"] = file.Name, ["role"] = file.Role })];
+            }
+            catch (Exception)
+            {
+                // The files are listed where the reply can be read; the verdict does not depend on it.
+            }
+
+            judging.errors.Add(reason);
+            judging.notes.Add("the judge ended on this reply; the verdict is set to level 0 and every item to failed");
+            judging.AllItems("failed", reason);
+            judging.Finish(output);
+            return 0;
+        }
+        catch (Exception exception)
+        {
+            error.WriteLine(noVerdict + (exception is JudgeException ? exception.Message : "the verdict of a reply the judge ended on cannot be written: " + Describe(exception)));
             return 1;
         }
     }
@@ -124,6 +176,9 @@ internal sealed class Judging
     private string verdict = "unreadable";
     private bool schemaCreated;
     private readonly TextWriter error;
+
+    /// <summary>The product version of the SQL Server the judging ran its items on, null where it touched no database.</summary>
+    private string? server;
 
     /// <summary>The names of the assemblies this process has loaded, so that a batch that judges one attempt twice loads two names.</summary>
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> AssemblyNames = new(StringComparer.Ordinal);
@@ -298,10 +353,12 @@ internal sealed class Judging
         var assembly = Assembly.Load(compiled.Image!);
 
         // ---- the database --------------------------------------------------------------------
-        if (input.Items.Count > 0)
+        var fixture = input.Items.Count > 0 ? File.ReadAllText(input.FixturePath) : null;
+        if (fixture is not null)
         {
-            Db.ResetSchema(schema, File.ReadAllText(input.FixturePath));
+            Db.ResetSchema(schema, fixture);
             schemaCreated = true;
+            server = Db.ServerVersion();
         }
 
         // ---- level 3: the target framework accepts the mapping ------------------------------
@@ -348,11 +405,37 @@ internal sealed class Judging
             .ToList();
         var declaredInLeftOut = leftOut.ToDictionary(file => file.Name, file => Compiler.DeclaredNames(file.Name, file.Content));
 
+        // The fingerprint of the tables of the schema: an item that changes them (DML in a reply,
+        // a SaveChanges, a flush) is noted, and the fixture is loaded again before the next item.
+        var baseline = schemaCreated ? Db.Fingerprint(schema) : new Dictionary<string, string>();
         using (host)
         {
             for (var index = 0; index < input.Items.Count; index++)
             {
-                items.Add(Judge(input.Items[index], expected[index], host, methods, compiled, declaredInLeftOut));
+                var result = Judge(input.Items[index], expected[index], host, methods, compiled, declaredInLeftOut);
+                items.Add(result);
+                var after = Db.Fingerprint(schema);
+                if (Db.Changes(baseline, after) is not { } changed)
+                {
+                    continue;
+                }
+
+                var itemNotes = (JsonArray)result["notes"]!;
+                if (index + 1 == input.Items.Count)
+                {
+                    itemNotes.Add($"the fixture changed during this item ({changed})");
+                    continue;
+                }
+
+                try
+                {
+                    Db.ResetSchema(schema, fixture!, lockTimeoutSeconds: 10);
+                    itemNotes.Add($"the fixture changed during this item ({changed}); it was loaded again before the next item");
+                }
+                catch (JudgeException exception)
+                {
+                    itemNotes.Add($"the fixture changed during this item ({changed}) and could not be loaded again, so the later items read it as this item left it: {exception.Message}");
+                }
             }
         }
     }
@@ -367,6 +450,7 @@ internal sealed class Judging
             ["input"] = input.Id,
             ["target"] = target,
             ["normalized"] = normalize,
+            ["server"] = server,
             ["files"] = files,
             ["reached"] = reached,
             ["verdict"] = verdict,
@@ -815,7 +899,7 @@ internal sealed class Judging
 
             return rows;
         }
-        catch (Exception exception) when (exception is SqlException or IOException or InvalidOperationException)
+        catch (Exception exception) when (exception is not JudgeException)
         {
             throw new JudgeException($"the reference of the item {item.Name} ({item.Reference}) failed: {exception.Message}", exception);
         }

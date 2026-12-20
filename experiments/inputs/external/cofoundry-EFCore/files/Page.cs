@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/Page.cs.
-// Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
 namespace Cofoundry.Domain.Data;
 
 /// <summary>
@@ -60,7 +58,6 @@ public class Page : IEntityAccessRestrictable<PageAccessRule>, ICreateAuditable,
     /// </summary>
     public string? CustomEntityDefinitionCode { get; set; }
 
-    // Excerpt note: the navigation CustomEntityDefinition is left out: it leads to an entity outside the excerpt, and CustomEntityDefinitionCode above keeps its column.
 
     /// <inheritdoc/>
     public string PublishStatusCode { get; set; } = string.Empty;

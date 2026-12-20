@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindAggregateOverTheWholeResult.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindAggregateOverTheWholeResult",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Lines", "Quantity" ],
       "returns": "projection",
-      "reference": "reference/FindAggregateOverTheWholeResult.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

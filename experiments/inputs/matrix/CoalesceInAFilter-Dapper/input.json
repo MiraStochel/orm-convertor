@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindCoalesceInAFilter.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindCoalesceInAFilter",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CustomerId", "Name", "Notes" ],
       "returns": "entity",
-      "reference": "reference/FindCoalesceInAFilter.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -1,6 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetAllPageGroupSummariesQueryHandler.cs.
-// Unchanged apart from this note.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 using Cofoundry.Domain.QueryModels;
 
 namespace Cofoundry.Domain.Internal;

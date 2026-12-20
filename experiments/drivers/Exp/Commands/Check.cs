@@ -20,11 +20,19 @@ internal static partial class Check
     [GeneratedRegex(@"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})")]
     private static partial Regex Email();
 
-    [GeneratedRegex(@"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}|\bBearer\s+[A-Za-z0-9._~+/=-]{20,}|\b(?:gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})\b|(?i:key|token|secret|password)[""']?\s*[:=]\s*[""']?[A-Za-z0-9+/_-]{32,}={0,2}")]
+    [GeneratedRegex(@"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}|\bBearer\s+[A-Za-z0-9._~+/=-]{20,}|\b(?:gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})\b|(?<!-)(?i:key|token|secret|password)[""']?\s*[:=]\s*[""']?[A-Za-z0-9+/_-]{32,}={0,2}")]
     private static partial Regex Key();
 
-    [GeneratedRegex(@"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s""'<>|]+|(?<![A-Za-z0-9_.~-])/(?:home|Users)/[A-Za-z0-9._-]+")]
+    /// <summary>
+    /// A path of a user profile: the folder Users of a Windows drive, with back or forward slashes; the same
+    /// as Git Bash and WSL write it (a drive letter, or mnt and a drive letter, then Users); the folder home of
+    /// Unix and Users of macOS; each followed by the name of a user. A name may hold letters of any script.
+    /// </summary>
+    [GeneratedRegex(@"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s""'<>|]+|(?<![\p{L}\p{N}_.~-])/(?:mnt/)?(?:[A-Za-z]/)?(?:home|Users)/[^\\/\s""'<>|:]+")]
     private static partial Regex ProfilePath();
+
+    /// <summary>The environment variable with further private names, comma separated: the names of another machine and its user. It is never written into git.</summary>
+    public const string PrivateNamesVariable = "EXPERIMENTS_PRIVATE_NAMES";
 
     private static readonly string[] SkippedFolders = [".git", "bin", "obj", "node_modules"];
 
@@ -161,7 +169,10 @@ internal static partial class Check
         return (anywhere, here);
     }
 
-    /// <summary>The names of this machine and of its user, as they would stand in a file: at least three characters each.</summary>
+    /// <summary>
+    /// The names of this machine and of its user, and the private names of <see cref="PrivateNamesVariable"/>
+    /// (those of the other machine), as they would stand in a file: at least three characters each.
+    /// </summary>
     internal static List<(string Kind, Regex Pattern)> HostNames()
     {
         var names = new List<(string, string)>
@@ -170,6 +181,10 @@ internal static partial class Check
             ("user name", Environment.UserName),
             ("user name", Path.GetFileName(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile))),
         };
+        foreach (var name in (Environment.GetEnvironmentVariable(PrivateNamesVariable) ?? string.Empty).Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            names.Add(("private name", name));
+        }
         return [.. names
             .Where(name => name.Item2.Length >= 3)
             .DistinctBy(name => name.Item2.ToLowerInvariant())

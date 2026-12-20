@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageBlockType.cs.
-// Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
 namespace Cofoundry.Domain.Data;
 
 /// <summary>
@@ -71,5 +69,4 @@ public class PageBlockType
     /// </summary>
     public ICollection<PageVersionBlock> PageVersionBlocks { get; set; } = new List<PageVersionBlock>();
 
-    // Excerpt note: the collection CustomEntityVersionPageBlocks is left out: its elements are an entity outside the excerpt.
 }

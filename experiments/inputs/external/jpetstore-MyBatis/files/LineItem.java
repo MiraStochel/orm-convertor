@@ -14,10 +14,6 @@
  *    limitations under the License.
  */
 
-/*
- * Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/LineItem.java.
- * Unchanged apart from this note.
- */
 package org.mybatis.jpetstore.domain;
 
 import java.io.Serializable;

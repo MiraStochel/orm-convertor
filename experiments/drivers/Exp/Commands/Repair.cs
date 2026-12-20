@@ -55,7 +55,7 @@ internal static class Repair
             throw new ExpException($"The run has no cell of the variant {from}.");
         }
 
-        var inputsRoot = PromptsRender.InputsRoot(layout, manifest, arguments.Option("inputs"));
+        var inputsRoot = PromptsRender.RunInputsRoot(layout, run, manifest, arguments.Option("inputs"), context.Error);
         var renderer = new Renderer(Frameworks.Load(layout), layout.Forbidden());
         var itemsOf = Items.FromInputs(layout, inputsRoot);
         var producers = arguments.List("producers");

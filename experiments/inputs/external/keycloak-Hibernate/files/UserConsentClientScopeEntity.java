@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserConsentClientScopeEntity.java.
- * Changed: of its 7 named queries, 7 that write are left out, each with a note above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.io.Serializable;
@@ -39,13 +35,6 @@ import jakarta.persistence.Table;
 /**
  * @author <a href="mailto:mposolda@redhat.com">Marek Posolda</a>
  */
-// Excerpt note: "deleteUserConsentClientScopesByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-// Excerpt note: "deleteUserConsentClientScopesByRealmAndLink" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-// Excerpt note: "deleteUserConsentClientScopesByUser" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-// Excerpt note: "deleteUserConsentClientScopesByClientScope" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-// Excerpt note: "deleteUserConsentClientScopesByClient" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-// Excerpt note: "deleteUserConsentClientScopesByExternalClient" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-// Excerpt note: "deleteUserConsentClientScopesByClientStorageProvider" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 @Entity
 @Table(name="USER_CONSENT_CLIENT_SCOPE")
 @IdClass(UserConsentClientScopeEntity.Key.class)

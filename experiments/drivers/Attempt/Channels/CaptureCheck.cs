@@ -20,15 +20,34 @@ internal sealed class CaptureFinding
 
     public int OtherRequests { get; set; }
 
+    /// <summary>The requests that did not go to the model, as method and path without the query.</summary>
+    public List<string> Others { get; } = [];
+
     public string? Model { get; set; }
 
     public bool PromptSeen { get; set; }
 }
 
 /// <summary>
+/// What the producer file says the request to the model carries: the model, the output cap, the
+/// effort and the kind of thinking. Null where the file does not set it, and then not compared.
+/// </summary>
+internal sealed record CaptureExpectation(string? Model, long? MaxTokens, string? Effort, string? Thinking)
+{
+    /// <summary>
+    /// From the settings of a producer. The thinking is the type of <c>extra.thinking</c> where the
+    /// file names one; where it names none and sets an effort, thinking must not be off.
+    /// </summary>
+    public static CaptureExpectation Of(Producer producer) =>
+        new(producer.Model, producer.MaxTokens, producer.Effort, Json.Str(Json.Obj(producer.Extra, "thinking"), "type"));
+}
+
+/// <summary>
 /// The check of what a client sent (protocol <c>client</c>). An attempt counts only when exactly one
 /// request went to the model, a user message of it holds the prompt unchanged, it carries no tool,
-/// and every other text block is one of the blocks measured beforehand.
+/// every other text block is one of the blocks measured beforehand, and the request asks for the
+/// model, the output cap, the effort and the thinking of the producer file: a client that falls back
+/// to another model or another setting does not stand for the producer.
 /// </summary>
 internal sealed partial class CaptureCheck(string workingDirectory, IEnumerable<string> measured, IEnumerable<string> volatilePatterns)
 {
@@ -75,12 +94,23 @@ internal sealed partial class CaptureCheck(string workingDirectory, IEnumerable<
         return result.Trim();
     }
 
-    public CaptureFinding Evaluate(IReadOnlyList<CapturedRequest> requests, string prompt, bool judgeContext)
+    public CaptureFinding Evaluate(IReadOnlyList<CapturedRequest> requests, string prompt, bool judgeContext, CaptureExpectation? settings = null)
     {
         var finding = new CaptureFinding();
         var model = requests.Where(request => request.IsModelRequest).ToList();
         finding.ModelRequests = model.Count;
         finding.OtherRequests = requests.Count - model.Count;
+        foreach (var other in requests.Where(request => !request.IsModelRequest))
+        {
+            finding.Others.Add($"{other.Method} {other.Path}{(other.Body.Trim().Length == 0 ? ", no body" : string.Empty)}");
+
+            // Another request that asks for a completion has tokens the usage of the reply may not hold.
+            if (Json.TryParse(other.Body) is JsonObject otherBody && otherBody["messages"] is not null && !other.Path.TrimEnd('/').EndsWith("/count_tokens", StringComparison.Ordinal))
+            {
+                finding.Problems.Add($"the client sent another request with messages ({other.Method} {other.Path}{(Json.Str(otherBody, "model") is { } otherModel ? $", model {otherModel}" : string.Empty)})");
+            }
+        }
+
         if (model.Count != 1)
         {
             finding.Problems.Add($"the capture saw {model.Count} requests to the model, not one");
@@ -97,6 +127,11 @@ internal sealed partial class CaptureCheck(string workingDirectory, IEnumerable<
         }
 
         finding.Model = Json.Str(body, "model");
+        if (settings is not null)
+        {
+            Compare(finding, body, settings);
+        }
+
         if (body["tools"] is JsonArray { Count: > 0 } tools)
         {
             finding.Problems.Add($"the request carries {tools.Count} tools");
@@ -140,6 +175,40 @@ internal sealed partial class CaptureCheck(string workingDirectory, IEnumerable<
         }
 
         return finding;
+    }
+
+    /// <summary>The settings of the captured request against those of the producer file.</summary>
+    private static void Compare(CaptureFinding finding, JsonObject body, CaptureExpectation expected)
+    {
+        if (expected.Model is { } model && finding.Model != model)
+        {
+            finding.Problems.Add($"the request asks for the model {finding.Model ?? "(none)"}, the producer file for {model}");
+        }
+
+        var cap = Json.Long(body, "max_tokens");
+        if (expected.MaxTokens is { } maxTokens && cap != maxTokens)
+        {
+            finding.Problems.Add($"the request has max_tokens {cap?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "(none)"}, the producer file {maxTokens}");
+        }
+
+        var effort = Json.Str(Json.Obj(body, "output_config"), "effort");
+        if (expected.Effort is { } wanted && effort != wanted)
+        {
+            finding.Problems.Add($"the request has the effort {effort ?? "(none)"}, the producer file {wanted}");
+        }
+
+        var thinking = Json.Str(Json.Obj(body, "thinking"), "type");
+        if (expected.Thinking is { } kind)
+        {
+            if (thinking != kind)
+            {
+                finding.Problems.Add($"the request has the thinking {thinking ?? "(none)"}, the producer file {kind}");
+            }
+        }
+        else if (expected.Effort is not null && thinking is null or "disabled")
+        {
+            finding.Problems.Add($"the request has the thinking {thinking ?? "(none)"} while the producer file sets the effort {expected.Effort}");
+        }
     }
 
     private void Add(CaptureFinding finding, string where, string text, bool judge)

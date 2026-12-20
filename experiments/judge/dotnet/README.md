@@ -52,7 +52,7 @@ dotnet Judge/bin/Release/net10.0/Judge.dll --batch <file>
 
 | Environment variable | Meaning | Default |
 |---|---|---|
-| `EXPERIMENTS_SQLSERVER` | ADO.NET connection string without a database | `Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true` |
+| `EXPERIMENTS_SQLSERVER` | ADO.NET connection string without a database. Set it only to judge on another server than the pinned one; a verdict names the server it ran on (`server`). | the service `sqlserver` of `../compose.yml`, the pinned SQL Server 2022 the Java judge uses too: `Server=localhost,<port>;User ID=sa;Password=<password>;TrustServerCertificate=true`, the port from `EXPERIMENTS_SQL_PORT` (default 1450) and the password from `EXPERIMENTS_SA_PASSWORD` (default `Experiments_123`), as `../compose.yml` takes them |
 | `EXPERIMENTS_QUERY_TIMEOUT` | seconds per item, also the command timeout of the framework | 120 |
 | `EXPERIMENTS_KEEP_SCHEMA` | `1` keeps the schema of the attempt after the run | not set |
 | `EXPERIMENTS_JUDGE_PARALLEL` | judgings of a batch that run at once, 1 to 16 | 2 |
@@ -60,7 +60,7 @@ dotnet Judge/bin/Release/net10.0/Judge.dll --batch <file>
 | Exit code | Meaning |
 |---|---|
 | 0 | every verdict was written, whatever it says |
-| 1 | a verdict is missing: the input is defective (no `input.json`, no fixture, a reference that is missing, fails or returns another number of columns than the item has fields), the attempt folder holds no `reply.md`, the database does not answer, or the judge failed. The reason is on standard error. |
+| 1 | a verdict is missing: the input is defective (no `input.json`, no fixture, a reference that is missing, fails, times out or returns another number of columns than the item has fields), the attempt folder holds no `reply.md`, the database does not answer (also when it stops answering between two items), a file cannot be read or written, or the worker of the judge ended before it began a judging. The reason is on standard error. A reply the judge ends on is no such case: it gets a verdict (*The verdict*). |
 | 2 | wrong command line, or a line of the batch that is one |
 
 Standard output: one line `verdict`, attempt, target, `as received` or `normalized`, level reached, verdict, number of repairs, and one line `item`, name, status, detail for every item. Tab-separated. In a batch the lines of one judging stand together, the judgings in the order they end.
@@ -69,10 +69,10 @@ Standard output: one line `verdict`, attempt, target, `as received` or `normaliz
 
 `--batch` judges many replies with one start of the runtime, the compiler and the frameworks: a judging takes well under a second once they are warm, against several seconds for a process of its own. The verdicts are those the judge writes for one line at a time.
 
-- The process that reads the file starts a worker, a second process of the same program, hands it the lines and prints what it reports. A file of one line is judged without a worker.
+- The process that reads the file starts a worker, a second process of the same program, hands it the lines and prints what it reports. A file of one line, and the single judging of the command line, run in a worker too.
 - The worker judges up to `EXPERIMENTS_JUDGE_PARALLEL` lines at once. Two lines whose attempt folders have one name, with one kind of verdict, never run at once, because they share a schema and a work folder (the `check/` replies of the inputs are such folders), and neither do two lines of the target `Dapper`, whose settings are static: before every Dapper judging its type maps, type handlers and `SqlMapper.Settings` are set back to their state at the start of the process and its query cache is emptied.
 - What one judging needs of its own, it has: its schema and work folder, its compiled assembly (a second judging of one attempt gets an assembly name of its own), its EF Core model (the judge's own context caches its model per judging, not per class), its NHibernate session factory, the SQL its items send.
-- A reply that ends the worker (a stack overflow, a call of `Environment.Exit`) ends the judgings it was running. Each of them is judged again alone in a new worker. The one that ends that worker too gets no verdict, with the reason on standard error, and the batch goes on with a new worker.
+- A reply that ends the worker (a stack overflow, a call of `Environment.Exit`) ends the judgings it was running. Each of them is judged again alone in a new worker. The one that ends that worker too gets a verdict at level 0 (*The verdict*), with the reason on standard error, and the batch goes on with a new worker. A judging that is alone in its worker from the start (a file of one line, the last line left) gets it at the first end.
 - What a reply writes to the console goes to standard error.
 
 ## Database
@@ -82,6 +82,7 @@ Standard output: one line `verdict`, attempt, target, `as received` or `normaliz
 - The schema is dropped with everything in it (foreign keys pointing into it first) and created again from the fixture of the input before the items run, and dropped at the end. The fixture is the file `input.json` names as `fixture`, by default `fixture.sql` of the input. It has to lie in the input folder or in `_shared` of its set. No other file is read in its place.
 - The fixture is split into batches at lines that hold `GO` alone. CRLF and LF are both read.
 - `{{schema}}` is replaced by the schema name in the fixture, in every reference and in every file of the reply.
+- After every item the judge reads a fingerprint of the tables of the schema: per table its row count and `CHECKSUM_AGG(BINARY_CHECKSUM(*))`, read uncommitted. Where it differs from the fingerprint after the fixture was loaded (DML in a reply, an EF Core `SaveChanges`, an NHibernate flush), the item's `notes` say which tables changed, and the schema is dropped and loaded again from the fixture before the next item (waiting at most ten seconds for a lock). The status of that item stays what its rows gave. A synonym of a benchmark fixture is no table and is not read: the data sets are read-only databases. A reload that fails is noted, and the later items read the schema as the item left it.
 - The database is not touched when the reply does not compile far enough to run an item, or when the input has no items.
 - Judges of different attempts can run at the same time, and so can the two judgings of one attempt. The judge touches nothing on the server but the database `Experiments` and its own schema.
 
@@ -200,20 +201,23 @@ A row that cannot be read so is the status `differs`, with the reason in `notes`
 
 Reference rows and rows of the item compare as a multiset: every reference row takes the first equal row not yet taken. Where the item is `ordered` and the multisets are equal, the rows also compare position by position, and another order is `differs`.
 
+Values compare by the rule both judges share, written in [`../README.md`](../README.md#comparing-values) and checked against [`../values-parity.tsv`](../values-parity.tsv) by the self-test. The CLR types:
+
 | Value | Compared as |
 |---|---|
-| NULL | equal to NULL alone |
-| boolean | itself |
-| integer types, enumerations | exactly, as whole numbers |
-| a number against a number where one is `decimal`, `double` or `float` | numerically: 5 equals 5.0, 5 differs from 5.5. Tolerance 1e-9 relative to the larger value, at least 1e-9 absolute. |
-| string, `char` | exactly. Letter case and trailing spaces count. |
-| `DateTime`, `DateOnly` | ISO text with milliseconds, without a zone |
-| `DateTimeOffset` | ISO text with milliseconds and offset |
+| NULL (`null`, `DBNull`) | equal to NULL alone |
+| `bool` | equal to a `bool` of the same value alone, never to a number or a text |
+| integer types, `decimal` | exactly, by value: 5 equals 5.0, 3000000001 differs from 3000000000 |
+| `double`, and `float` taken as its shortest round-trip decimal (`ToString("R")`: 0.1, not 0.100000001490116) | numerically against any number, with a tolerance of 1e-9 relative to the larger value, at least 1e-9 absolute |
+| an enumeration | against a text by its name (`ToString()`), against a number by its underlying number, against another enumeration by its name |
+| `string`, `char` | exactly. Letter case and trailing spaces count. |
+| `DateTime`, `DateOnly` | ISO text cut to milliseconds, without a zone. A `DateOnly` is its midnight. |
+| `DateTimeOffset` | ISO text cut to milliseconds, with the offset |
 | `TimeSpan`, `TimeOnly` | `hh:mm:ss.fff`, with days in front where there are any |
 | `Guid` | lower-case text |
-| `byte[]` | hexadecimal text |
+| `byte[]` | lower-case hexadecimal text |
 
-A boolean never equals a number, and a string never equals a number or a moment. A field whose type family (integer, floating, decimal, …) differs between the reference and the item is named in the item's `notes`, whether the values are equal or not.
+A flag never equals a number, and a text never equals a number or a moment. A field whose type family (integer, floating, decimal, …) differs between the reference and the item is named in the item's `notes`, whether the values are equal or not.
 
 Status of an item: `agrees`, `differs` (other rows, another order, or a row that cannot be read by the fields), `failed` (an exception, the time limit, arguments that cannot be bound, a file that does not compile, a level not reached), `missing` (no method of that name). `missingRows` and `extraRows` hold at most ten rows each. The full counts are in `notes` when there are more.
 
@@ -230,19 +234,21 @@ Status of an item: `agrees`, `differs` (other rows, another order, or a row that
 - `files` lists the files of the reply with the name and the role the reply states, before any repair.
 - `errors`: parse and compiler diagnostics, or why the reply holds no file. `notes`: every tolerance used and every file left out. `repairs`: see below.
 - Every item carries every field. A field that has no value is `null`. `expected` and `actual` are row counts.
+- `server` is `SERVERPROPERTY('ProductVersion')` of the server the items ran on (`16.0.…` for the pinned SQL Server 2022), `null` where the judging touched no database.
 - An input without `items` is judged to level 3, and `items` is empty.
+- **A reply the judge ends on gets a verdict at level 0**: an exception outside every item that the judge does not expect (a `ReflectionTypeLoadException` of a reply whose types do not load), or a reply that ends the worker alone (*Batch*). `reached` is 0, `verdict` `unreadable`, `errors` holds the sentence `the judge ended on this reply: …` with the reason, `notes` says that the verdict is set so, and every item is `failed` with the same sentence. Such a reply scores no better than one that does not parse. Before it is written the judge asks the database for `SELECT 1`; where that fails, the failure is the database's, and no verdict is written.
 
 ## Normalization
 
-Without `--normalize` the artifact is judged as received: nothing is changed in any file but `{{schema}}`. The tolerances of an as-received judging are the reader of step 1, the fallback of step 2 for a file without a role of the target, the replaced `assembly` attribute and the registration rule of step 5, and the rules of step 7 for finding the method and binding its arguments. Each use of one is in `notes`.
+Without `--normalize` the artifact is judged as received. Two changes are made in both verdicts, because the caller of an artifact makes them: `{{schema}}` is replaced by the schema of the attempt in every file, and the attribute `assembly` of every NHibernate mapping root is set to the name of the compiled assembly (step 5, noted). The tolerances of an as-received judging are the reader of step 1, the fallback of step 2 for a file without a role of the target, the registration rule of step 5, the rules of step 7 for finding the method and binding its arguments, and the reading rules of step 8. Each use of one is in `notes`.
 
 With `--normalize` the judge applies the closed list below, in this order, before the result is compiled. Each repair made is one sentence in `repairs`, naming the file.
 
 | | Repair | Applied to |
 |---|---|---|
 | 1 | **Extension.** The file gets the extension its role implies: `.cs` for `CSharpEntity`, `CSharpQuery`, `CSharpLinqQuery`. `.hbm.xml` for `XML`. `.hql` for `HqlQuery`. `.sql` for `SqlQuery`. An extension of another kind is replaced. | a file with a role of the target whose name does not end in the extension of the role (for `XML`: in `.xml`) |
-| 2 | **Wrapper class.** The methods are wrapped in `public static class <FirstMethod>Query`. Where an earlier file of the reply already got that name (an HQL form and a LINQ form of one query), the class is named `<File>Wrapper` after the file. A method without an access modifier gets `public`, a method without `static` gets `static`. A file without a namespace gets the namespace of the entity files, when the files of role `CSharpEntity` declare exactly one. | a compiled file that holds nothing but using directives and bare methods, at the top level or directly in one namespace, and beside the methods perhaps type declarations (a class of the rows a method returns), which stay as written, after the class |
-| 3 | **Using directives.** The file gets every directive of the target's list it lacks, before its first using directive. The repair is kept only when the file compiles without an error afterwards. | a compiled file in which the compiler reports an error |
+| 2 | **Wrapper class.** The methods are wrapped in `public static class <FirstMethod>Query`, named after the first method of the file. Where an earlier file of the reply already got that name (an HQL form and a LINQ form of one query), the class is named `<File>Wrapper` after the file name (its letters, digits and `_`; `File` in front where it would start with a digit; a number appended while the name is taken). A method without an access modifier (`public`, `internal`, `private`, `protected`) gets `public`; one that has another keeps it. A method without `static` gets `static`. A file without a namespace gets the file-scoped namespace of the entity files, `namespace <N>;`, when the files of role `CSharpEntity` declare exactly one namespace; otherwise the class stays in the global namespace. A method inside a namespace declaration stays in it. | a compiled file that holds nothing but using directives and bare methods (methods, or local functions at the top level), at the top level or directly in one namespace, and beside the methods perhaps type declarations (a class of the rows a method returns), which stay as written, after the class. A file with an `extern` alias or an assembly attribute is left as it is. |
+| 3 | **Using directives.** After repairs 1 and 2 the files are compiled. Every compiled file in which the compiler reports an error gets every directive of the target's list it lacks, not only one the error needs, before its first using directive that is not global (otherwise after its global directives and extern aliases, otherwise before its first declaration). All files are compiled again: the directives stay in a file that then has no error and are taken out again of a file that still has one. | a compiled file in which the compiler reports an error of any kind |
 
 The lists of repair 3:
 
@@ -254,6 +260,12 @@ The lists of repair 3:
 
 No repair reads or changes a mapping attribute, a mapping document, a type, a name the reply chose for a class or a member, or a query text. A using directive of a namespace of the reply itself is not added.
 
+What a repair can change beyond the envelope, so that a reader of the normalized verdict knows it:
+
+- Repair 2 adds `public` and `static`, which decide whether the judge finds the method at all (step 7 takes public static methods only). A producer whose bare method lacks them is given them; one whose method says `private` is not.
+- Repair 2 can move the methods into the namespace of the entity files, which can change which types their names bind to where the reply declares a type of one name in two namespaces.
+- Repair 3 adds the whole list to a file with an error of any kind. A directive that the error did not need stays when the file then compiles, and it can change which overload or extension method a call binds to (`NHibernate.Linq` and `Microsoft.EntityFrameworkCore` bring extension methods of `IQueryable`). A directive that makes a call ambiguous leaves an error, and the repair of that file is taken out again.
+
 ## Self-test
 
 `selftest/` holds two inputs over the tables of a small shop, the hand-made attempts and `expected.tsv`, and under `batch/` the attempts of the batch alone: a copy of an attempt under the same name, and one that only a batch can survive. It reads nothing outside its folder.
@@ -262,7 +274,7 @@ No repair reads or changes a mapping attribute, a mapping document, a type, a na
 bash selftest/selftest.sh
 ```
 
-The script builds the judge, runs every row of `expected.tsv` and fails when the level reached, the verdict, the number of repairs or the status of an item differs. Then it judges every row again in one batch of four judgings at a time, with four lines more, and fails when a verdict of the batch differs from the verdict of the single run (the seconds of the items aside), or when the extra lines do not end as stated: the row of `nhibernate-right` repeated and a copy of `efcore-right` in `batch/` (each one schema with the row it repeats, judged one after the other) get the verdicts of their rows, `batch/dapper-stack-overflow` (a query method that recurses until the stack overflows, which ends the worker) gets no verdict while every other line gets its own, and an attempt folder that does not exist gets no verdict; the exit code is 1. A last batch of a line that is no command line and a good line ends with the exit code 2 and the verdict of the good line. Verdicts and extracted files go to `selftest/out/`, which git ignores.
+The script builds the judge and first checks the comparison of values against `../values-parity.tsv` (`dotnet Judge/bin/Release/net10.0/Judge.dll --check-values ../values-parity.tsv`: every row of the table made as the CLR types, normalized and compared as rows are). Then it runs every row of `expected.tsv` and fails when the level reached, the verdict, the number of repairs or the status of an item differs. Then it judges every row again in one batch of four judgings at a time, with four lines more, and fails when a verdict of the batch differs from the verdict of the single run (the seconds of the items aside), or when the extra lines do not end as stated: the row of `nhibernate-right` repeated and a copy of `efcore-right` in `batch/` (each one schema with the row it repeats, judged one after the other) get the verdicts of their rows, `batch/dapper-stack-overflow` (a query method that recurses until the stack overflows, which ends the worker) gets a verdict at level 0 that names the end of the process once it ends a worker alone, while every other line gets its own, and an attempt folder that does not exist gets no verdict; the exit code is 1. It also fails when the verdict of `dapper-type-load` does not say that the judge ended on the reply, when the verdict of `dapper-mutates` does not note the changed fixture on exactly one item, or when a verdict that ran its items names no server and one that touched no database names one. A last batch of a line that is no command line and a good line ends with the exit code 2 and the verdict of the good line. Verdicts and extracted files go to `selftest/out/`, which git ignores.
 
 | Input | Source | Fixture | Items |
 |---|---|---|---|
@@ -288,6 +300,8 @@ The script builds the judge, runs every row of `expected.tsv` and fails when the
 | `nhibernate-envelope`: a mapping document named `.hbm`, a query file that is a bare method without modifiers and without using directives | `NHibernate` | 1, that item failed, the other agrees | 3, both items agree, three repairs |
 | `dapper-right` | `Dapper` | 3, both items agree | the same |
 | `dapper-unreadable`: no `FILE:` line | `Dapper` | 0, both items failed | the same |
+| `dapper-mutates`: the first query reads its rows and then moves every order fifty years back, which the second query would read | `Dapper` | 3, both items agree, the first noting the changed fixture | |
+| `dapper-type-load`: an entity file declares a struct the runtime refuses to load (an object field overlapped by an integer), so listing the types of the reply throws | `Dapper` | 0, both items failed: the judge ended on this reply | |
 
 ## Limits
 
@@ -301,7 +315,8 @@ The script builds the judge, runs every row of `expected.tsv` and fails when the
 - The SQL of a Dapper item is recorded only where the driver emits its diagnostic events.
 - The compiled reply runs inside the process of the judge, without isolation. An item past its time limit keeps its thread and its connection until the verdict is written. The process then ends. In a batch that is the end of the worker, so the thread runs on beside the judgings after it.
 - A batch shares one process. What a reply changes for the whole process stays for the judgings after it, except the static settings of Dapper, which the judge sets back: an `AppContext` switch, the default culture of the process, a static registry of NHibernate (`TypeFactory`, `Cfg.Environment`). A reply that ends the process ends only the judgings it was running, which are judged again (*Batch*).
-- Items of one attempt run one after another over one loaded fixture. An item that writes rows changes what the later items read. The reference rows are all read before the first item.
+- Items of one attempt run one after another over one loaded fixture. An item that writes rows into the tables of its schema is noted and the fixture is loaded again behind it (*Database*); a write into another schema or database, or one that a timed-out item makes after its fingerprint was read, is not seen. The reference rows are all read before the first item.
 - Rows compare as the frameworks hand them over. A `float` column read as `double` and a `decimal` compare within the tolerance of step 9, not digit by digit.
 - The array form of a reference (`IN @name`) is rewritten by text. A parameter name inside a string literal or a comment of the reference is rewritten too.
-- The judge was run against SQL Server LocalDB 17 on Windows. Another edition and another operating system are not tried.
+- The judge runs against the pinned SQL Server 2022 of `../compose.yml` by default. Until 2026-12-20 its default was SQL Server LocalDB on Windows, a 2025 engine, and the runs of 2026-12-17 were judged there; the effect of the engine on them is measured in `../../CHANGELOG.md`.
+- A reply that hangs the worker outside an item (an endless loop in a static constructor while the model is built) is not limited by the time limit of an item.

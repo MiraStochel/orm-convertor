@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindJoinBeyondEqualities.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindJoinBeyondEqualities",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductName", "Description" ],
       "returns": "projection",
-      "reference": "reference/FindJoinBeyondEqualities.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

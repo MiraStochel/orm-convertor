@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java.
- * Changed: of its 7 named queries, 4 that write are left out and 3 are rewritten, each with a note and, where rewritten, the original text above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.io.Serializable;
@@ -40,19 +36,9 @@ import jakarta.persistence.Table;
  * @version $Revision: 1 $
  */
 @NamedQueries({
-        // Excerpt note: rewritten - compares the key column, and takes the key as the parameter, instead of the whole entity.
-        //   was: select link from FederatedIdentityEntity link where link.user = :user
         @NamedQuery(name = "findFederatedIdentityByUser", query = "select link from FederatedIdentityEntity link where link.USER_ID = :userId"),
-        // Excerpt note: rewritten - compares the key column, and takes the key as the parameter, instead of the whole entity.
-        //   was: select link from FederatedIdentityEntity link where link.user = :user and link.identityProvider = :identityProvider
         @NamedQuery(name = "findFederatedIdentityByUserAndProvider", query = "select link from FederatedIdentityEntity link where link.USER_ID = :userId and link.identityProvider = :identityProvider"),
-        // Excerpt note: rewritten - selects the user and asks for the link through a correlated exists, instead of projecting the association of the link.
-        //   was: select link.user from FederatedIdentityEntity link where link.realmId = :realmId and link.identityProvider = :identityProvider and link.userId = :userId
         @NamedQuery(name = "findUserByFederatedIdentityAndRealm", query = "select u from UserEntity u where exists ( select link from FederatedIdentityEntity link where link.USER_ID = u.id and link.realmId = :realmId and link.identityProvider = :identityProvider and link.userId = :userId)")
-        // Excerpt note: "deleteFederatedIdentityByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteFederatedIdentityByProvider" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteFederatedIdentityByRealmAndLink" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteFederatedIdentityByUser" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 @Table(name="FEDERATED_IDENTITY")
 @Entity

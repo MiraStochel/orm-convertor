@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindCastInAConcatenation.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindCastInAConcatenation",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "Label" ],
       "returns": "projection",
-      "reference": "reference/FindCastInAConcatenation.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindSubqueryAsTheRightSideOfIn.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindSubqueryAsTheRightSideOfIn",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
       "returns": "entity",
-      "reference": "reference/FindSubqueryAsTheRightSideOfIn.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

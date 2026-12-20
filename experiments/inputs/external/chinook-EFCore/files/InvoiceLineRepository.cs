@@ -1,7 +1,4 @@
-﻿// Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataEF/Repositories/InvoiceLineRepository.cs.
-// Changed: the read-only methods are kept and InvoiceLineExists, Add, Update, Delete are left
-// out, because they write or only serve writing. See README.md in the folder above.
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Chinook.DataEF;

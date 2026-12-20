@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindListAggregationOverACorrelatedSubquery.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindListAggregationOverACorrelatedSubquery",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "ProductName", "Descriptions" ],
       "returns": "projection",
-      "reference": "reference/FindListAggregationOverACorrelatedSubquery.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

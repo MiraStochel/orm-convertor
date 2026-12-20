@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindLikeWithAnAnchoredPattern.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindLikeWithAnAnchoredPattern",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "ProductName", "Sku", "UnitPrice", "IsDiscontinued" ],
       "returns": "entity",
-      "reference": "reference/FindLikeWithAnAnchoredPattern.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

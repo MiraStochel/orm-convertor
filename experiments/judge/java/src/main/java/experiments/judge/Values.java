@@ -700,6 +700,14 @@ final class Values {
 
     private static final BigDecimal EPSILON = new BigDecimal("1e-9");
 
+    /**
+     * Whether two values are equal by the rule both judges share (../values-parity.tsv): NULL
+     * equals NULL alone; an enumeration equals a text by its name and a number by its ordinal
+     * (the number JPA stores by default), another enumeration by its name; integers and decimals
+     * compare exactly; a tolerance of 1e-9 relative (at least 1e-9 absolute) applies only where a
+     * side is floating point, a Float taken as its shortest decimal text; a flag equals a flag
+     * alone; text, moments, UUIDs and bytes compare by their text.
+     */
     static boolean same(Norm left, Norm right) {
         if (left.kind() == Kind.ENUM || right.kind() == Kind.ENUM) {
             Norm e = left.kind() == Kind.ENUM ? left : right;
@@ -720,7 +728,8 @@ final class Values {
             return java.util.Objects.equals(left.text(), right.text());
         }
 
-        if (left.family().equals("integer") && right.family().equals("integer")) {
+        if (!left.family().equals("floating") && !right.family().equals("floating")) {
+            // Integers and decimals: exactly, 5 equals 5.0 and 3000000001 differs from 3000000000.
             return left.decimal().compareTo(right.decimal()) == 0;
         }
 

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUserMicroSummaryByUsernameQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -47,7 +43,7 @@ public class GetUserMicroSummaryByUsernameQueryHandler
         var dbResult = await _dbContext
             .Users
             .AsNoTracking()
-            .Where(u => u.UserAreaCode == query.UserAreaCode) // Excerpt note: was .FilterByUserArea(query.UserAreaCode)
+            .Where(u => u.UserAreaCode == query.UserAreaCode)
             .Where(u => u.UniqueUsername == uniqueUsername)
             .SingleOrDefaultAsync();
 

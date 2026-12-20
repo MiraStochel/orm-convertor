@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindAggregationGroupingAndHaving.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindAggregationGroupingAndHaving",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "Total", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindAggregationGroupingAndHaving.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

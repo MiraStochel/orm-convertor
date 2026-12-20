@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindOrdering.query.cs", "lang": "csharp" }
+    { "file": "FindResult.query.cs", "lang": "csharp" }
   ],
   "items": [
     {
-      "name": "FindOrdering",
+      "name": "FindResult",
       "args": {},
       "ordered": true,
       "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
       "returns": "entity",
-      "reference": "reference/FindOrdering.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -2,7 +2,7 @@
 
 The files under `files/` are an excerpt of a third-party project. They are not the whole project and not an unchanged copy of it. `LICENSE.txt` is the licence of the project.
 
-- Every file opens, after the project's own licence header where it has one, with a note that names the project, the commit and the path of the file, and says whether the file was changed. A changed place inside a file has a note of its own. A note begins with `Excerpt note:`.
+- The notes that name the project, the commit and the path of every file, say whether it was changed, and mark each changed place are in *Changes in the files* at the end of this document; the files hold none of them, so a prompt shows the code alone. A changed file of a project under the Apache License 2.0 keeps one line saying that it was modified from its original.
 - `schema.sql` and `fixture.sql` are not files of the project. Their opening note says what they were made from. They hold tables and no rows.
 - The description below was kept with the excerpt where this input was taken from. It covers the whole excerpt. This input holds the code files of `Data/` and `Queries/`, without their folders.
 - Where the description or a note says `README.md`, it means this document. "The tool" in them is the program the excerpt was first prepared for.
@@ -100,3 +100,690 @@ Named projections (`new PageGroupMicroSummary { … }`), `Include`, `ThenInclude
 `ToDictionaryAsync` stay as the project wrote them: the tool materializes the entity instead of a
 named projection and leaves the other three out, each with a `Loss`, and none of it changes the
 rows a query returns.
+
+---
+
+## Changes in the files
+
+The notes below stood as comments in the files until 2026-12-20 and were moved here, so that a prompt holds the code without them. Each note is kept as it was written; "the tool" in them is the program the excerpt was first prepared for.
+
+### `AuthenticateUserCredentialsQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/AuthenticateUserCredentialsQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: left out - the call rehashes the password and saves the user, a write. The project's text:
+    await RehashPasswordIfNeededAsync(query, passwordVerificationResult, dbUser);
+    Excerpt note: was .FilterByUserArea(userAreaCode)
+    Excerpt note: was .FilterCanSignIn()
+    Excerpt note: RehashPasswordIfNeededAsync is left out - it updates the password hash and saves the user,
+    a write, and the helper that hashes it goes with it (field, constructor parameter and assignment).
+
+### `CofoundryDbContext.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/CofoundryDbContext.cs.
+    Changed: the DbSet properties of the entities outside the excerpt are left out, marked where they
+    stood. See README.md in the folder.
+    Excerpt note: the DbSet properties of the entities outside the excerpt are left out - authorized tasks,
+    asset file cleanup, custom entities and their definitions, entity definitions, document assets, IP
+    addresses, rewrite rules, settings, user authentication logs and unstructured data dependencies -,
+    because the tool takes a DbSet for an entity of the conversion and none of their classes is here.
+
+### `EmailDomain.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Users/EmailDomain.cs.
+    Unchanged apart from this note.
+
+### `EmailDomainMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Users/EmailDomainMap.cs.
+    Unchanged apart from this note.
+
+### `GetAllActiveLocalesQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Locales/Queries/GetAllActiveLocalesQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetAllPageBlockTypeSummariesQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageBlockTypes/Queries/GetAllPageBlockTypeSummariesQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterActive()
+
+### `GetAllPageDirectoryRoutesQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageDirectories/Queries/GetAllPageDirectoryRoutesQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+
+### `GetAllPageGroupMicroSummariesQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetAllPageGroupMicroSummariesQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetAllPageGroupSummariesQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetAllPageGroupSummariesQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetAllPageTemplateMicroSummariesQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageTemplates/Queries/GetAllPageTemplateMicroSummariesQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterActive()
+
+### `GetPageAccessRuleSetDetailsByPageIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/AccessRules/GetPageAccessRuleSetDetailsByPageIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: .FilterActive() is left out - the FilterActive of Page returns the pages unchanged (PageQueryExtensions)
+    Excerpt note: was .FilterById(query.PageId)
+    Excerpt note: rewritten - FilterByDescendantId as the Where it wraps (PageDirectoryClosureQueryExtensions),
+    and the count of the ancestor's access rules through the collection AccessRules, a path the tool does not
+    read, as a correlated Any over the access rules of the same directory. The project's text:
+    var dbInheritedRules = await _dbContext
+
+### `GetPageDetailsByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageDetailsByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterActive()
+    Excerpt note: was .FilterByPageId(id)
+
+### `GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageDirectories/Queries/AccessRules/GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterById(query.PageDirectoryId)
+    Excerpt note: rewritten - FilterByDescendantId and FilterNotSelfReferencing as the Where each wraps
+    (PageDirectoryClosureQueryExtensions), and the count of the ancestor's access rules through the collection
+    AccessRules, a path the tool does not read, as a correlated Any over the access rules of the same
+    directory. The project's text:
+    var dbInheritedRules = await _dbContext
+
+### `GetPageDirectoryEntityMicroSummariesByIdRangeQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageDirectories/Queries/GetPageDirectoryEntityMicroSummariesByIdRangeQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+
+### `GetPageDirectoryTreeQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageDirectories/Queries/GetPageDirectoryTreeQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+
+### `GetPageRegionDetailsByPageVersionIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRegionDetailsByPageVersionIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterActive()
+    Excerpt note: left out - the query joins along v.PageTemplate.PageTemplateRegions, a path across two
+    associations, which the tool does not read. The project's text:
+    var dbRegions = await _dbContext
+
+### `GetPageRenderDetailsByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRenderDetailsByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: rewritten - FilterActive, FilterByPageId and FilterByPageVersionId as the Where each wraps
+    (PageVersionQueryExtensions), the argument of FilterByPageVersionId evaluated before the query, as the
+    call evaluates it. The project's text:
+    result = await _dbContext
+    Excerpt note: left out - FilterByStatus picks its filter by the status the caller passes - with the publish date for Published, without
+    it otherwise -, so the query is chosen at run time, which the tool does not read. The project's text:
+    var queryResult = await _dbContext
+    Excerpt note: was .FilterActive()
+
+### `GetPageRenderDetailsByIdRangeQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRenderDetailsByIdRangeQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: left out - FilterByStatus picks its filter by the status the caller passes - with the publish date for Published, without
+    it otherwise -, so the query is chosen at run time, which the tool does not read. The project's text:
+    var dbResults = await _dbContext
+    Excerpt note: was .FilterActive()
+
+### `GetPageRenderSummaryByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRenderSummaryByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: rewritten - FilterActive, FilterByPageId and FilterByPageVersionId as the Where each wraps
+    (PageVersionQueryExtensions), the argument of FilterByPageVersionId evaluated before the query, as the
+    call evaluates it. The project's text:
+    result = await _dbContext
+    Excerpt note: left out - FilterByStatus picks its filter by the status the caller passes - with the publish date for Published, without
+    it otherwise -, so the query is chosen at run time, which the tool does not read. The project's text:
+    result = await _dbContext
+
+### `GetPageRouteLookupQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRouteLookupQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: .FilterActive() is left out - the FilterActive of Page returns the pages unchanged (PageQueryExtensions)
+    Excerpt note: was .FilterActive()
+    Excerpt note: was .FilterActive()
+    Excerpt note: was .OrderByDefault()
+    Excerpt note: left out - LINQ over the versions already in memory, which the tool takes for a query
+    because PageRoute, whose member Versions is, is not part of the excerpt. The project's text:
+    pageRoute.HasDraftVersion = pageRoute.Versions.Any(v => v.WorkFlowStatus == WorkFlowStatus.Draft);
+    pageRoute.HasPublishedVersion = pageRoute.Versions.Any(v => v.WorkFlowStatus == WorkFlowStatus.Published);
+    Excerpt note: the private classes PageQueryResult, PageVersionQueryResult and PageTemplateQueryResult
+    are left out - they only carry what the projections of this handler return, and the tool reads every
+    class of a unit that is not a query as an entity, which these are not.
+
+### `GetPageSummariesByIdRangeQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageSummariesByIdRangeQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: rewritten - FilterByStatus with the constant Latest as the Where of its branch for every
+    status but Published, the status evaluated before the query, as the call evaluates it; FilterActive as
+    its Where (PagePublishStatusQueryExtensions). The project's text:
+    var results = await _dbContext
+
+### `GetPageTemplateDetailsByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageTemplates/Queries/GetPageTemplateDetailsByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: left out - the query ends in CountAsync, a scalar the tool does not translate. The project's text:
+    queryModel.NumPages = await _dbContext
+
+### `GetPageVersionBlockEntityMicroSummariesByIdRangeQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageVersionBlockEntityMicroSummariesByIdRangeQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterActive()
+
+### `GetPageVersionBlockRenderDetailsByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageVersionBlockRenderDetailsByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterActive()
+    Excerpt note: was .FilterActive()
+    Excerpt note: left out - LINQ over the templates of a block type summary already in memory, which the tool
+    takes for a query because PageBlockTypeSummary, whose member it reads, is not part of the excerpt
+    ; a query over a table Templates would come out of it. The project's text:
+    var template = blockType
+
+### `GetPageVersionEntityMicroSummariesByIdRangeQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageVersionEntityMicroSummariesByIdRangeQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetPageVersionSummariesByPageIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageVersionSummariesByPageIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterActive()
+    Excerpt note: was .FilterByPageId(id)
+    Excerpt note: was .OrderByLatest();
+
+### `GetRoleDetailsByRoleCodeQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Roles/Queries/GetRoleDetailsByRoleCodeQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetUpdateCurrentUserCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUpdateCurrentUserCommandByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: rewritten - FilterCanSignIn and FilterById as the Where each wraps (UserQueryExtensions),
+    !HasValue of a nullable date as its comparison with null, and the argument of FilterById evaluated before
+    the query, as the call evaluates it. The project's text, up to the projection:
+    var user = await _dbContext
+
+### `GetUpdatePageAccessRuleSetCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/AccessRules/GetUpdatePageAccessRuleSetCommandByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterById(query.Id)
+
+### `GetUpdatePageCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetUpdatePageCommandByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: .FilterActive() is left out - the FilterActive of Page returns the pages unchanged (PageQueryExtensions)
+    Excerpt note: was .FilterById(query.Id)
+
+### `GetUpdatePageDirectoryAccessRuleSetCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageDirectories/Queries/AccessRules/GetUpdatePageDirectoryAccessRuleSetCommandByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterById(query.Id)
+
+### `GetUpdatePageDirectoryCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageDirectories/Queries/GetUpdatePageDirectoryCommandByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterById(query.Id)
+
+### `GetUpdatePageDraftVersionCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetUpdatePageDraftVersionCommandByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: evaluated into a local before the query (README, change 5)
+    Excerpt note: was .FilterActive()
+    Excerpt note: was .FilterByPageId(query.Id)
+    Excerpt note: was == (int)WorkFlowStatus.Draft
+
+### `GetUpdatePageVersionBlockCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetUpdatePageVersionBlockCommandByIdQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetUpdateUserCommandByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUpdateUserCommandByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterNotDeleted()
+    Excerpt note: was .FilterNotSystemAccount()
+    Excerpt note: was .FilterById(query.Id)
+
+### `GetUserDetailsByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUserDetailsByIdQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetUserMicroSummaryByEmailQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUserMicroSummaryByEmailQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterByUserArea(query.UserAreaCode)
+
+### `GetUserMicroSummaryByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUserMicroSummaryByIdQueryHandler.cs.
+    Unchanged apart from this note.
+
+### `GetUserMicroSummaryByUsernameQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUserMicroSummaryByUsernameQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .FilterByUserArea(query.UserAreaCode)
+
+### `GetUserSummaryByIdQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUserSummaryByIdQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: was .IncludeForSummary()
+    Excerpt note: was .FilterById(query.UserId)
+
+### `ImageAsset.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAsset.cs.
+    Changed: the property typed with an enum outside the excerpt is written with the type of its column,
+    marked where it stands. See README.md in the folder.
+    Excerpt note: the project types this property with its enum ImageAnchorLocation, which is not part of
+    the excerpt; it is written as int?, the type of its column ImageCropAnchorLocationId.
+    Original: public ImageAnchorLocation? DefaultAnchorLocation { get; set; }
+
+### `ImageAssetGroup.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAssetGroup.cs.
+    Unchanged apart from this note.
+
+### `ImageAssetGroupItem.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAssetGroupItem.cs.
+    Unchanged apart from this note.
+
+### `ImageAssetGroupItemMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAssetGroupItemMap.cs.
+    Unchanged apart from this note.
+
+### `ImageAssetGroupMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAssetGroupMap.cs.
+    Unchanged apart from this note.
+
+### `ImageAssetMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAssetMap.cs.
+    Unchanged apart from this note.
+
+### `ImageAssetTag.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAssetTag.cs.
+    Unchanged apart from this note.
+
+### `ImageAssetTagMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAssetTagMap.cs.
+    Unchanged apart from this note.
+
+### `Locale.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Locales/Locale.cs.
+    Unchanged apart from this note.
+
+### `LocaleMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Locales/LocaleMap.cs.
+    Unchanged apart from this note.
+
+### `Page.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/Page.cs.
+    Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
+    Excerpt note: the navigation CustomEntityDefinition is left out: it leads to an entity outside the excerpt, and CustomEntityDefinitionCode above keeps its column.
+
+### `PageAccessRule.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageAccessRule.cs.
+    Unchanged apart from this note.
+
+### `PageAccessRuleMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageAccessRuleMap.cs.
+    Unchanged apart from this note.
+
+### `PageBlockType.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageBlockType.cs.
+    Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
+    Excerpt note: the collection CustomEntityVersionPageBlocks is left out: its elements are an entity outside the excerpt.
+
+### `PageBlockTypeMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageBlockTypeMap.cs.
+    Unchanged apart from this note.
+
+### `PageBlockTypeTemplate.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageBlockTypeTemplate.cs.
+    Unchanged apart from this note.
+
+### `PageBlockTypeTemplateMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageBlockTypeTemplateMap.cs.
+    Unchanged apart from this note.
+
+### `PageDirectory.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectory.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryAccessRule.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryAccessRule.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryAccessRuleMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryAccessRuleMap.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryClosure.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryClosure.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryClosureMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryClosureMap.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryLocale.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryLocale.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryLocaleMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryLocaleMap.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryMap.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryPath.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryPath.cs.
+    Unchanged apart from this note.
+
+### `PageDirectoryPathMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageDirectoryPathMap.cs.
+    Unchanged apart from this note.
+
+### `PageGroup.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageGroup.cs.
+    Unchanged apart from this note.
+
+### `PageGroupItem.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageGroupItem.cs.
+    Unchanged apart from this note.
+
+### `PageGroupItemMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageGroupItemMap.cs.
+    Unchanged apart from this note.
+
+### `PageGroupMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageGroupMap.cs.
+    Changed: the column of ParentGroupId is named, an upstream mistake corrected where it stands.
+    See README.md in the folder.
+    Excerpt note: added - the project maps ParentGroupId by convention to a column ParentGroupId, but its
+    installation script creates the column ParentPageGroupId (00001.sql), so no query over page groups
+    runs against the project's own schema; the column is named here.
+
+### `PageMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageMap.cs.
+    Changed: the relation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
+    Excerpt note: the relation to CustomEntityDefinition is left out with its navigation (see Page.cs).
+
+### `PagePublishStatusQuery.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PagePublishStatusQuery.cs.
+    Unchanged apart from this note.
+
+### `PagePublishStatusQueryMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PagePublishStatusQueryMap.cs.
+    Unchanged apart from this note.
+
+### `PageTag.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageTag.cs.
+    Unchanged apart from this note.
+
+### `PageTagMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageTagMap.cs.
+    Unchanged apart from this note.
+
+### `PageTemplate.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/PageTemplates/PageTemplate.cs.
+    Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
+    Excerpt note: the navigation CustomEntityDefinition is left out: it leads to an entity outside the excerpt, and CustomEntityDefinitionCode above keeps its column.
+
+### `PageTemplateMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/PageTemplates/PageTemplateMap.cs.
+    Changed: the relation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
+    Excerpt note: the relation to CustomEntityDefinition is left out with its navigation (see PageTemplate.cs).
+
+### `PageTemplateRegion.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/PageTemplates/PageTemplateRegion.cs.
+    Unchanged apart from this note.
+
+### `PageTemplateRegionMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/PageTemplates/PageTemplateRegionMap.cs.
+    Unchanged apart from this note.
+
+### `PageVersion.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageVersion.cs.
+    Unchanged apart from this note.
+
+### `PageVersionBlock.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageVersionBlock.cs.
+    Unchanged apart from this note.
+
+### `PageVersionBlockMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageVersionBlockMap.cs.
+    Unchanged apart from this note.
+
+### `PageVersionMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageVersionMap.cs.
+    Unchanged apart from this note.
+
+### `Permission.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/Permission.cs.
+    Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
+    Excerpt note: the navigation EntityDefinition is left out: it leads to an entity outside the excerpt, and EntityDefinitionCode above keeps its column.
+
+### `PermissionMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/PermissionMap.cs.
+    Changed: the relation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
+    Excerpt note: the relation to EntityDefinition is left out with its navigation (see Permission.cs).
+
+### `Role.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/Role.cs.
+    Unchanged apart from this note.
+
+### `RoleMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/RoleMap.cs.
+    Unchanged apart from this note.
+
+### `RolePermission.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/RolePermission.cs.
+    Unchanged apart from this note.
+
+### `RolePermissionMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/RolePermissionMap.cs.
+    Unchanged apart from this note.
+
+### `Tag.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Tags/Tag.cs.
+    Unchanged apart from this note.
+
+### `TagMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Tags/TagMap.cs.
+    Unchanged apart from this note.
+
+### `User.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Users/User.cs.
+    Unchanged apart from this note.
+
+### `UserArea.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Users/UserArea.cs.
+    Unchanged apart from this note.
+
+### `UserAreaMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Users/UserAreaMap.cs.
+    Unchanged apart from this note.
+
+### `UserMap.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Users/UserMap.cs.
+    Unchanged apart from this note.
+
+### `ValidateUserAccountVerificationByEmailQueryHandler.cs`
+
+    Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/ValidateUserAccountVerificationByEmailQueryHandler.cs.
+    Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
+    and what the tool does not read is rewritten or left out, each change marked where it stands.
+    See README.md in the folder.
+    Excerpt note: rewritten - FilterById as the Where it wraps (UserQueryExtensions), its argument evaluated
+    before the query, as the call evaluates it. The project's text:
+    var email = await _dbContext
+
+### `schema.sql` and `fixture.sql`
+
+The note that opened both scripts until 2026-12-20, when it was moved here because the DDL of `schema.sql` is the database section of a prompt of the variant `schema`:
+
+    Excerpt note: this file is not part of cofoundry-cms/cofoundry; it is the schema of the excerpt's
+    29 tables, scripted from a database built by the project's own installation scripts at d3b30b1
+    (src/Cofoundry.Domain/Install/Db/Schema/00001.sql to 00010.sql, run in order on SQL Server):
+    columns with their types, nullability, identity and defaults, primary keys and unique
+    constraints as that database holds them, and the foreign keys between these tables. Cofoundry
+    publishes no single DDL script; its scripts create the schema and then alter, rename and drop
+    along the versions, which is why the tables are taken from the database they build.
+    
+    Left out: the nine foreign keys that lead out of the excerpt - to ImageCropAnchorLocation,
+    CustomEntityDefinition, PageType (two), PublishStatus, PublishStatusQuery, WorkFlowStatus and
+    EntityDefinition, the code tables and entities the excerpt does not take -, the check
+    constraints, the triggers and the indexes, none of which the catalog reads, and the schema
+    Cofoundry, which {{schema}} replaces.
+    
+    {{schema}} is the schema the caller creates; the test suites put these tables, empty, into a
+    schema of their own as the catalog of the excerpt.

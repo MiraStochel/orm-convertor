@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageVersionBlockRenderDetailsByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 using Microsoft.Extensions.Logging;
 
 namespace Cofoundry.Domain.Internal;
@@ -83,7 +79,7 @@ public class GetPageVersionBlockRenderDetailsByIdQueryHandler
         return _dbContext
             .PageVersionBlocks
             .AsNoTracking()
-            .Where(p => !p.PageBlockType.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.PageBlockType.IsArchived)
             .Where(m => m.PageVersionId == pageVersionBlock.PageVersionId && m.PageTemplateRegionId == pageVersionBlock.PageTemplateRegionId)
             .OrderBy(m => m.Ordering)
             .Select(m => m.PageVersionBlockId);
@@ -129,7 +125,7 @@ public class GetPageVersionBlockRenderDetailsByIdQueryHandler
         return _dbContext
             .PageVersionBlocks
             .AsNoTracking()
-            .Where(p => !p.PageBlockType.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.PageBlockType.IsArchived)
             .Where(m => m.PageVersionBlockId == pageVersionBlockId);
     }
 
@@ -140,10 +136,6 @@ public class GetPageVersionBlockRenderDetailsByIdQueryHandler
             return null;
         }
 
-        // Excerpt note: left out - LINQ over the templates of a block type summary already in memory, which the tool
-        // takes for a query because PageBlockTypeSummary, whose member it reads, is not part of the excerpt
-        //; a query over a table Templates would come out of it. The project's text:
-        // var template = blockType
             // .Templates
             // .FirstOrDefault(t => t.PageBlockTypeTemplateId == versionBlock.PageBlockTypeTemplateId);
         PageBlockTypeTemplateSummary? template = null;

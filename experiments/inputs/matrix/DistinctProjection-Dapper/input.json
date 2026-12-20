@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindDistinctProjection.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindDistinctProjection",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId" ],
       "returns": "projection",
-      "reference": "reference/FindDistinctProjection.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

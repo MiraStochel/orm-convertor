@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindArithmeticInAProjection.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindArithmeticInAProjection",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "LineNumber", "Total" ],
       "returns": "projection",
-      "reference": "reference/FindArithmeticInAProjection.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

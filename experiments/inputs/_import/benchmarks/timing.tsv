@@ -1,0 +1,1995 @@
+# Measured from 2026-12-20 21:13 UTC on Microsoft SQL Server 2022 (RTM-CU27-GDR) (KB5126934) - 16.0.4305.5 (X64).
+# Each query once with its arguments, after CHECKPOINT and DBCC DROPCLEANBUFFERS, time limit 120 s.
+# set	query	seconds, timeout, fails or not timed	rows
+fiben	q1	0.02	2
+fiben	q10	0.03	2
+fiben	q100	0.05	3221
+fiben	q101	0.06	0
+fiben	q102	0.11	5995
+fiben	q103	0.04	504
+fiben	q104	0.02	2
+fiben	q105	0.10	0
+fiben	q106	0.13	17
+fiben	q107	0.33	97270
+fiben	q108	0.06	1937
+fiben	q109	0.23	97270
+fiben	q11	0.02	1
+fiben	q110	0.22	97270
+fiben	q111	0.13	0
+fiben	q112	0.04	0
+fiben	q113	0.03	2021
+fiben	q114	0.18	6557
+fiben	q115	0.17	1010
+fiben	q116	0.17	184
+fiben	q117	0.17	51
+fiben	q118	0.17	42
+fiben	q119	0.16	0
+fiben	q12	0.02	1
+fiben	q120	0.24	16
+fiben	q121	0.19	16
+fiben	q122	0.29	0
+fiben	q123	0.28	0
+fiben	q124	1.12	97044
+fiben	q125	0.07	0
+fiben	q126	0.22	97270
+fiben	q127	0.25	189
+fiben	q128	0.15	1036
+fiben	q129	0.18	1753
+fiben	q13	0.06	0
+fiben	q130	0.32	49320
+fiben	q131	0.19	213
+fiben	q132	0.34	49787
+fiben	q133	0.23	180
+fiben	q134	0.04	1
+fiben	q135	0.31	1
+fiben	q136	0.23	1
+fiben	q137	0.31	1
+fiben	q138	0.67	1
+fiben	q139	0.60	1
+fiben	q14	0.04	0
+fiben	q140	0.38	1
+fiben	q141	0.15	0
+fiben	q142	0.12	0
+fiben	q143	0.11	0
+fiben	q144	0.12	0
+fiben	q145	0.11	0
+fiben	q146	0.11	0
+fiben	q147	0.03	2
+fiben	q148	0.04	1
+fiben	q149	0.03	1
+fiben	q15	0.09	1
+fiben	q150	0.16	0
+fiben	q151	0.10	0
+fiben	q152	0.10	0
+fiben	q153	0.08	0
+fiben	q154	0.11	0
+fiben	q155	0.17	0
+fiben	q156	0.26	1452
+fiben	q157	0.19	0
+fiben	q158	0.19	1489
+fiben	q159	0.11	1
+fiben	q16	0.27	1
+fiben	q160	1.05	1
+fiben	q161	0.98	1
+fiben	q162	0.93	1
+fiben	q163	0.45	1
+fiben	q164	0.46	16
+fiben	q165	0.45	332
+fiben	q166	0.33	332
+fiben	q167	0.46	1327
+fiben	q168	0.74	1581
+fiben	q169	0.69	1435
+fiben	q17	0.05	0
+fiben	q170	0.62	0
+fiben	q171	0.13	0
+fiben	q172	0.09	0
+fiben	q173	0.11	0
+fiben	q174	0.17	84
+fiben	q175	0.11	0
+fiben	q176	0.12	1
+fiben	q177	0.71	24
+fiben	q178	0.17	0
+fiben	q179	0.17	6
+fiben	q18	0.03	1
+fiben	q180	0.14	0
+fiben	q181	0.30	639
+fiben	q182	2.92	159997
+fiben	q183	0.12	0
+fiben	q184	0.21	97
+fiben	q185	0.16	97
+fiben	q186	0.21	42
+fiben	q187	0.10	0
+fiben	q188	0.10	0
+fiben	q189	0.93	0
+fiben	q19	0.09	1
+fiben	q190	0.23	0
+fiben	q191	0.20	0
+fiben	q192	0.10	0
+fiben	q193	0.10	0
+fiben	q194	0.75	0
+fiben	q195	0.91	0
+fiben	q196	0.75	0
+fiben	q197	0.92	0
+fiben	q198	0.13	0
+fiben	q199	0.20	49825
+fiben	q2	0.58	3
+fiben	q20	0.07	1
+fiben	q200	0.24	13
+fiben	q201	1.35	534460
+fiben	q202	0.24	5
+fiben	q203	1.19	13
+fiben	q204	1.25	14
+fiben	q205	77.95	31
+fiben	q206	0.10	0
+fiben	q207	0.26	1
+fiben	q208	0.12	0
+fiben	q209	0.14	0
+fiben	q21	0.22	0
+fiben	q210	0.14	0
+fiben	q211	0.20	36
+fiben	q212	0.14	0
+fiben	q213	0.28	0
+fiben	q214	0.99	0
+fiben	q215	0.24	1
+fiben	q216	0.26	1
+fiben	q217	0.13	0
+fiben	q218	0.29	0
+fiben	q219	0.13	0
+fiben	q22	0.10	1
+fiben	q220	0.21	0
+fiben	q221	0.13	0
+fiben	q222	0.12	0
+fiben	q223	1.17	0
+fiben	q224	1.24	1
+fiben	q225	0.24	0
+fiben	q226	0.13	0
+fiben	q227	0.14	0
+fiben	q228	0.01	0
+fiben	q229	0.01	0
+fiben	q23	0.02	0
+fiben	q230	0.12	0
+fiben	q231	0.12	0
+fiben	q232	0.87	6
+fiben	q233	0.77	739
+fiben	q234	0.51	0
+fiben	q235	0.99	93
+fiben	q236	0.90	36
+fiben	q237	0.08	316
+fiben	q24	0.03	2363
+fiben	q25	0.02	1
+fiben	q26	0.05	2
+fiben	q27	0.09	1
+fiben	q28	0.15	2324
+fiben	q29	0.09	0
+fiben	q3	0.02	1
+fiben	q30	0.09	1
+fiben	q31	0.16	3
+fiben	q32	2.20	610907
+fiben	q33	0.02	1
+fiben	q34	0.11	1
+fiben	q35	0.09	1
+fiben	q36	0.03	2363
+fiben	q37	0.09	0
+fiben	q38	0.03	818
+fiben	q39	0.05	0
+fiben	q4	0.15	0
+fiben	q40	0.12	0
+fiben	q41	0.52	1
+fiben	q42	0.04	0
+fiben	q43	0.04	0
+fiben	q44	0.03	0
+fiben	q45	0.04	0
+fiben	q46	0.03	1548
+fiben	q47	0.12	1
+fiben	q48	0.18	0
+fiben	q49	0.02	1
+fiben	q5	0.02	387
+fiben	q50	0.03	0
+fiben	q51	0.12	1
+fiben	q52	0.09	1
+fiben	q53	0.13	0
+fiben	q54	0.04	0
+fiben	q55	0.05	1
+fiben	q56	0.02	1
+fiben	q57	0.03	0
+fiben	q58	0.05	1
+fiben	q59	0.13	1548
+fiben	q6	0.02	0
+fiben	q60	0.02	0
+fiben	q61	0.19	0
+fiben	q62	0.03	2
+fiben	q63	0.05	2
+fiben	q64	0.09	1
+fiben	q65	0.10	1
+fiben	q66	0.01	0
+fiben	q67	0.02	0
+fiben	q68	0.02	1
+fiben	q69	0.03	0
+fiben	q7	0.03	1
+fiben	q70	0.05	30
+fiben	q71	0.02	1
+fiben	q72	0.09	0
+fiben	q73	0.15	0
+fiben	q74	0.13	1
+fiben	q75	0.27	5984
+fiben	q76	0.02	2
+fiben	q77	0.06	1
+fiben	q78	0.13	0
+fiben	q79	0.02	1
+fiben	q8	0.07	0
+fiben	q80	0.17	0
+fiben	q81	0.06	1548
+fiben	q82	0.05	1
+fiben	q83	0.02	0
+fiben	q84	0.03	2737
+fiben	q85	0.04	1
+fiben	q86	0.03	1
+fiben	q87	0.05	1
+fiben	q88	0.04	0
+fiben	q89	0.19	0
+fiben	q9	0.02	1
+fiben	q90	0.20	0
+fiben	q91	0.27	4
+fiben	q92	0.15	2324
+fiben	q93	0.03	1
+fiben	q94	0.02	1
+fiben	q95	0.02	1
+fiben	q96	0.05	1
+fiben	q97	0.54	4
+fiben	q98	0.11	1
+fiben	q99	1.14	32655
+ldbc	bi1	0.81	18
+ldbc	bi10	1.77	100
+ldbc	bi11	1.84	1
+ldbc	bi12	0.70	186
+ldbc	bi13	0.54	100
+ldbc	bi14	78.01	100
+ldbc	bi15	7.72	1
+ldbc	bi16	0.97	6
+ldbc	bi17	1.92	10
+ldbc	bi18	14.40	20
+ldbc	bi19	timeout	
+ldbc	bi2	0.58	100
+ldbc	bi20	0.33	8
+ldbc	bi3	0.76	20
+ldbc	bi4	0.86	100
+ldbc	bi5	4.92	100
+ldbc	bi6	27.22	100
+ldbc	bi7	0.49	100
+ldbc	bi8	0.89	47
+ldbc	bi9	0.58	100
+ldbc	ic1	0.20	20
+ldbc	ic10	0.47	10
+ldbc	ic11	0.08	10
+ldbc	ic12	3.43	20
+ldbc	ic13	0.21	1
+ldbc	ic14	4.02	39
+ldbc	ic2	2.08	20
+ldbc	ic3	2.00	14
+ldbc	ic4	0.84	10
+ldbc	ic5	0.76	20
+ldbc	ic6	1.26	10
+ldbc	ic7	0.21	20
+ldbc	ic8	0.09	20
+ldbc	ic9	1.08	20
+ldbc	is1	0.01	1
+ldbc	is2	0.03	10
+ldbc	is3	0.02	80
+ldbc	is4	0.02	1
+ldbc	is5	0.02	1
+ldbc	is6	0.05	1
+ldbc	is7	0.04	20
+sede	s1000167	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1001432	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'Post Link', 'User Link'	
+sede	s1003115	0.91	186
+sede	s1004945	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1009509	not timed: arguments and text disagree: the reference names @downvoter, which is no argument of the item	
+sede	s101200	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1012915	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1013289	0.17	2
+sede	s1013482	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1014350	not timed: a column of the result has no name a caller can read as a field: '%age'	
+sede	s1014591	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s1015264	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1015754	0.89	187
+sede	s1015937	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1016261	0.03	0
+sede	s1017992	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1019831	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1020812	not timed: a column of the result has no name a caller can read as a field: 'Post Id'	
+sede	s1020914	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Q:A ratio'	
+sede	s1021495	not timed: a column of the result has no name a caller can read as a field: 'Post Link', '', ''	
+sede	s1021498	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s102206	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1022641	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1023411	1.55	729
+sede	s1024265	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1024504	1.09	21
+sede	s1025720	not timed: a column of the result has no name a caller can read as a field: 'closed as duplicate'	
+sede	s1025903	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1026020	3.58	20000
+sede	s1028307	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1029127	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Entering the list on'	
+sede	s1030700	not timed: a column of the result has no name a caller can read as a field: '', '', ''	
+sede	s1031124	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1032203	0.09	100
+sede	s1032512	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1032536	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1033605	0.88	184
+sede	s1036156	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s103675	1.27	248141
+sede	s1037035	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select	
+sede	s1037485	not timed: two columns of the result share a name	
+sede	s1037600	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1038677	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1038904	not timed: not one SELECT: DeclareVariable, Execute	
+sede	s104035	0.94	1
+sede	s1040565	not timed: a column of the result has no name a caller can read as a field: '', 'Post Link'	
+sede	s1040580	not timed: a column of the result has no name a caller can read as a field: 'Total Bounties', 'Bounties Count', 'Post Link'	
+sede	s1040585	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1040614	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1040618	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1041065	not timed: a column of the result has no name a caller can read as a field: 'Post ID', 'SO Link', 'Question Title'	
+sede	s104121	1.07	2
+sede	s1041428	2.56	16
+sede	s1042843	not timed: a column of the result has no name a caller can read as a field: 'Badge Name', 'Badge Count', 'User Link'	
+sede	s1042980	1.06	8
+sede	s1042996	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s104435	fails: Invalid column name 'Age'.	
+sede	s1045791	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s104765	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1047919	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1048579	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s105006	not timed: a column of the result has no name a caller can read as a field: 'Tag Name', 'Deletion Percentage', 'Post Link'	
+sede	s1050819	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1051624	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1051997	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1052242	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1053212	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s105322	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1053699	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1054209	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1060212	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1061632	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s106229	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1065552	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1066284	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Revisions Link', 'User Link'	
+sede	s1066746	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s106695	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1067077	1.71	53
+sede	s1067120	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1068407	not timed: a column of the result has no name a caller can read as a field: 'Badge #', 'User Link', 'Badge for', 'Badge earned'	
+sede	s1069449	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1070774	not timed: a column of the result has no name a caller can read as a field: '2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019'	
+sede	s1073345	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1074636	not timed: a column of the result has no name a caller can read as a field: '#all', '#questions', '#answers'	
+sede	s1075252	not timed: a column of the result has no name a caller can read as a field: '#'	
+sede	s1075294	2.24	162
+sede	s1075311	2.20	207
+sede	s1076651	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1076765	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1076883	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Number of links/images'	
+sede	s1077142	not timed: a column of the result has no name a caller can read as a field: 'Accepted Answers', 'Scored Answers', 'Unscored Answers', 'Percentage Unscored'	
+sede	s1077335	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1077511	0.88	31
+sede	s1078135	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1079713	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', ''	
+sede	s1081271	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s108188	not timed: a column of the result has no name a caller can read as a field: '', 'Post Link', 'User Link'	
+sede	s1082169	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1083024	0.17	523
+sede	s1083126	1.93	9816
+sede	s1084142	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s1084168	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1084211	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s1084214	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s1084376	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1084525	0.97	2
+sede	s108463	not timed: a column of the result has no name a caller can read as a field: 'Avg Score', '# Questions', ''	
+sede	s1085471	0.03	0
+sede	s1085709	not timed: a column of the result has no name a caller can read as a field: 'User ID', 'User Name', 'Post Link'	
+sede	s108575	not timed: a column of the result has no name a caller can read as a field: '', '', ''	
+sede	s1086385	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s1086386	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s1086998	2.03	181
+sede	s1087081	4.22	16657
+sede	s108813	5.39	2
+sede	s1088555	7.29	50240
+sede	s1089892	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1090624	0.12	14
+sede	s1090745	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s109089	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1090943	0.88	24
+sede	s1091707	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1093251	0.93	64237
+sede	s1094695	not timed: not one SELECT: DeclareVariable, If	
+sede	s1094697	not timed: a column of the result has no name a caller can read as a field: 'Q-Score', 'A-Score'	
+sede	s1094698	not timed: not one SELECT: DeclareVariable, DeclareVariable, If	
+sede	s1094704	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1095972	0.88	0
+sede	s1097140	0.02	0
+sede	s1098597	not timed: a column of the result has no name a caller can read as a field: '', 'User Link'	
+sede	s110013	1.44	5917
+sede	s1100682	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'User Link'	
+sede	s110166	0.05	53
+sede	s1102232	0.03	0
+sede	s1102871	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1104368	0.59	146
+sede	s1106653	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s111126	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Answer Score', 'Answer Length', 'Answer Body'	
+sede	s111181	not timed: a column of the result has no name a caller can read as a field: 'Question Title', 'Number of Answers'	
+sede	s1112645	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s1113065	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1113079	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1113107	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1113942	0.01	1
+sede	s111447	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s1115525	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1115877	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1117714	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s1117790	0.97	0
+sede	s1118527	not timed: a column of the result has no name a caller can read as a field: 'Closed and edited', 'Closed, edited and reopened', '%'	
+sede	s1119328	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1120813	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1121195	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s112219	not timed: arguments and text disagree: the reference names @UserId, which is no argument of the item	
+sede	s1122254	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1122552	1.02	6218
+sede	s1122854	0.41	211507
+sede	s1123289	1.72	10
+sede	s1123888	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Favorited on'	
+sede	s112437	1.18	1
+sede	s112457	1.19	10
+sede	s1125068	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link', 'Link type'	
+sede	s1125135	0.89	17
+sede	s1125353	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1125373	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1126489	not timed: a column of the result has no name a caller can read as a field: 'Vote count', 'Post Link'	
+sede	s112755	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1128256	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1131594	0.15	189
+sede	s113234	not timed: a column of the result has no name a caller can read as a field: '%'	
+sede	s1134826	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s113603	not timed: a column of the result has no name a caller can read as a field: 'Edit Date', 'Post Link'	
+sede	s1137076	not timed: a column of the result has no name a caller can read as a field: 'Average Score', 'Std. Dev'	
+sede	s1137469	0.02	2
+sede	s1138308	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1139362	not timed: not one SELECT: DeclareVariable, Select, Select	
+sede	s113960	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s114416	1.10	1739
+sede	s114521	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s114578	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1145990	0.20	1
+sede	s1146040	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1148206	0.31	23
+sede	s1148217	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total Upvotes On Questions', 'Estimated Rep Gain'	
+sede	s1148451	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1148581	1.05	0
+sede	s1148839	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1156404	1.03	181
+sede	s1157669	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1158204	not timed: calls a function whose value changes between two calls: CURRENT_TIMESTAMP	
+sede	s1158570	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1159016	0.16	100
+sede	s1159238	not timed: not one SELECT: Select, Select	
+sede	s1159374	0.98	63
+sede	s1159501	not timed: a column of the result has no name a caller can read as a field: 'Number of upvotes'	
+sede	s1159686	0.88	0
+sede	s1159859	0.04	0
+sede	s1159967	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1160377	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1162360	1.61	824
+sede	s1162837	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1162854	not timed: a column of the result has no name a caller can read as a field: 'Total Downvotes', 'Total Comments', ''	
+sede	s116329	2.17	112887
+sede	s1163637	not timed: a column of the result has no name a caller can read as a field: '#'	
+sede	s1163670	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1165483	not timed: two columns of the result share a name	
+sede	s1166054	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Working link'	
+sede	s1166505	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1166779	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select	
+sede	s116702	1.03	723
+sede	s1168002	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1168041	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1168562	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1168819	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Question Count', 'Total Score'	
+sede	s1172409	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1173323	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'User Link'	
+sede	s1173606	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1174277	not timed: calls a function whose value changes between two calls: CURRENT_TIMESTAMP	
+sede	s1175759	0.02	0
+sede	s1177074	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1178204	0.09	14
+sede	s117890	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1180120	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1180130	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', ''	
+sede	s1182894	not timed: a column of the result has no name a caller can read as a field: 'Average score', 'N questions'	
+sede	s1183135	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1183455	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', ''	
+sede	s1183586	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1185959	not timed: reads no table of the data set: sys.databases	
+sede	s1186350	6.05	67417
+sede	s1186390	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s1187123	not timed: does not parse: Unexpected end of file occurred.	
+sede	s11917	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1193355	8.40	66200
+sede	s1194098	3.11	50
+sede	s1194155	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1195304	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1196119	0.14	0
+sede	s1196694	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1197252	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s119749	0.07	110
+sede	s1197527	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1197855	not timed: a column of the result has no name a caller can read as a field: 'Display name', 'Profile page', 'Number of accepted answers'	
+sede	s1198009	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1199148	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1199300	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s119943	0.10	1
+sede	s1199995	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Its tag...', '...is a synonym of'	
+sede	s120018	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1200781	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1200793	not timed: does not parse: Incorrect syntax near ')'.	
+sede	s1200820	not timed: a column of the result has no name a caller can read as a field: 'Post Type', 'Post Year', 'Vote Year', 'Total Count'	
+sede	s1201603	not timed: not one SELECT: DeclareVariable, Select, Select	
+sede	s1201700	not timed: two columns of the result share a name	
+sede	s1203595	2.94	103026
+sede	s1204843	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1205329	not timed: arguments and text disagree: the reference names @MaxRep, which is no argument of the item	
+sede	s120562	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s120564	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1206756	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1208266	0.91	0
+sede	s120934	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1209476	1.19	5226
+sede	s1211040	not timed: not one SELECT: DeclareVariable, Select, Select	
+sede	s121221	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1213618	0.89	3
+sede	s1215993	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1217041	fails: Conversion failed when converting date and/or time from character string.	
+sede	s1217087	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1217621	0.88	3
+sede	s1217720	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s121893	0.10	3707
+sede	s1222162	1.16	48
+sede	s1222539	0.88	72
+sede	s1222725	0.06	2
+sede	s1223755	not timed: a column of the result has no name a caller can read as a field: 'Total Views', 'Total Answers'	
+sede	s1223759	not timed: a column of the result has no name a caller can read as a field: '', 'Average sum of answer-scores'	
+sede	s122414	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1224173	0.05	10
+sede	s1224755	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1225028	not timed: a column of the result has no name a caller can read as a field: 'Total Posts', 'Total Questions', 'Total Answers'	
+sede	s1225062	not timed: a column of the result has no name a caller can read as a field: '', 'Total Upvotes', 'Question Upvotes', 'Answer Upvotes'	
+sede	s1225566	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1228053	1.19	366
+sede	s1228096	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s122940	0.07	2
+sede	s1229412	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1232894	not timed: arguments and text disagree: the reference names @StartDate, which is no argument of the item	
+sede	s123298	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1233	not timed: does not parse: Incorrect syntax near 'ORDER'.	
+sede	s1233457	not timed: two columns of the result share a name	
+sede	s1234442	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s123493	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1236736	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1236797	0.97	4671
+sede	s1236801	0.99	4671
+sede	s1236806	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1236853	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1236864	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s1237032	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1237844	0.05	54
+sede	s1238071	1.58	444
+sede	s1238881	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s123944	not timed: a column of the result has no name a caller can read as a field: 'Questions Tagged', 'Ratio, %'	
+sede	s1239553	1.19	500
+sede	s1239858	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1240746	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Initial Title', 'Revisions Link', 'User Link'	
+sede	s1240763	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1241265	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1241380	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1242376	not timed: a column of the result has no name a caller can read as a field: '', '', '# Answers'	
+sede	s1243888	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s124534	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1247208	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s124882	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s1250266	0.01	0
+sede	s1250681	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1250705	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1251944	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1252003	not timed: a column of the result has no name a caller can read as a field: '', 'User Link'	
+sede	s1252021	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1252270	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1252482	not timed: a column of the result has no name a caller can read as a field: 'All edits', 'Edits before CW', 'Edits after CW', 'Post Link'	
+sede	s1253112	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'User Link', 'Suggested Edit Link'	
+sede	s1253323	not timed: a column of the result has no name a caller can read as a field: '', '', 'User Link'	
+sede	s1255205	not timed: two columns of the result share a name	
+sede	s1256324	not timed: two columns of the result share a name	
+sede	s1256326	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1257269	fails: Conversion failed when converting date and/or time from character string.	
+sede	s1258220	0.91	256
+sede	s1258473	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1259149	not timed: not one SELECT: Select, Select, Select, Select	
+sede	s1259424	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Average Score', 'Total Score', 'Num Answers'	
+sede	s1259600	1.01	22
+sede	s1259738	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'User Link'	
+sede	s1260806	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1260950	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1260991	not timed: a column of the result has no name a caller can read as a field: 'Number of bounties', 'Total amount', 'Post Link', 'User Link'	
+sede	s1261570	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1261627	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1261831	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Initial Title', 'Revisions Link', 'User Link'	
+sede	s1261861	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1261938	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1262279	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Unprotected At'	
+sede	s1262581	not timed: a column of the result has no name a caller can read as a field: 'number of users'	
+sede	s1263093	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select	
+sede	s1264264	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', '# of Qs in 30 days'	
+sede	s126439	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1266063	1.09	2
+sede	s1266413	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1266778	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1266858	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s1267286	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1267821	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s1268684	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s127167	not timed: does not parse: Incorrect syntax near '/'.	
+sede	s1273464	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1273820	not timed: a column of the result has no name a caller can read as a field: '', 'Post Count'	
+sede	s1274670	not timed: arguments and text disagree: the reference names @tagToSearch, which is no argument of the item	
+sede	s1274714	not timed: a column of the result has no name a caller can read as a field: 'Total questions', 'Score > Bookmarks', 'Score = Bookmarks', 'Score < Bookmarks'	
+sede	s127561	0.11	1
+sede	s1275759	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Closed on', 'Accepted on'	
+sede	s127651	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1279722	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total Score'	
+sede	s128440	not timed: a column of the result has no name a caller can read as a field: 'Suggested edit', 'Post Link', 'Creation date', 'Rejection date'	
+sede	s1287006	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1287791	not timed: a column of the result has no name a caller can read as a field: 'Number of Answers', 'Number of Posts'	
+sede	s12878	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', 'Views to Rep'	
+sede	s1287922	0.89	31
+sede	s1288424	not timed: a column of the result has no name a caller can read as a field: 'self answer', '# answers', 'only OP answered', 'large answers', 'OP more then one answer'	
+sede	s1289247	0.07	18
+sede	s1291750	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Revision History'	
+sede	s1293945	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment Link'	
+sede	s1295307	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment Link', 'User Link'	
+sede	s1297289	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s129799	not timed: does not parse: The ORDER BY clause is not valid in views, inline functions, derived tables, sub-queries, and common table expressions, unless TOP or FOR XML or OFFSET is also specified.	
+sede	s13033	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1304813	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Average Score', 'Total Score', 'Total Count', 'Link to comments'	
+sede	s130540	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1307455	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Revision History', 'User Link'	
+sede	s1307881	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1307996	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1308	1.68	31
+sede	s1308442	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1308513	0.05	53
+sede	s1309162	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1310900	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s1311362	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1311738	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s1312484	0.88	184
+sede	s1313321	not timed: a column of the result has no name a caller can read as a field: 'Total Users', 'Total Can DV', '% Can DV'	
+sede	s1313326	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1314234	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1315590	not timed: a column of the result has no name a caller can read as a field: 'Total Question Score', 'Post Count', 'Total Score', 'Post Count', 'Average Score'	
+sede	s1316407	2.69	1
+sede	s1319897	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s1329907	not timed: a column of the result has no name a caller can read as a field: 'Post Link', ''	
+sede	s133094	0.16	100
+sede	s133278	not timed: not one SELECT: DeclareVariable, Select	
+sede	s1336717	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1337082	0.24	664
+sede	s1337178	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s1337687	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1339590	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Suggested edit', 'Review time (days)'	
+sede	s1339618	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s1340757	not timed: a column of the result has no name a caller can read as a field: '', 'Number of questions answered within x minutes'	
+sede	s134163	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s1344248	0.78	1242
+sede	s1344640	not timed: a column of the result has no name a caller can read as a field: 'Average Score', 'Total Score'	
+sede	s1344742	not timed: a column of the result has no name a caller can read as a field: 'Suggested Edit Link', 'Tag Link', 'User Link'	
+sede	s1344748	not timed: a column of the result has no name a caller can read as a field: 'Suggested Edit Link', 'Tag Link', 'User Link'	
+sede	s134491	not timed: not one SELECT: DeclareVariable, Select	
+sede	s136377	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s13710	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s137129	1.09	50779
+sede	s137542	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s138270	0.88	1338
+sede	s139267	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s139329	1.87	23180
+sede	s141761	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s143257	fails: Column "import_3.posts.Score" is invalid in the ORDER BY clause because it is not contained in either an aggregate function or the GROUP BY clause.	
+sede	s144564	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s144580	not timed: two columns of the result share a name	
+sede	s144638	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s144706	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s144725	0.94	0
+sede	s146671	not timed: not one SELECT: DeclareVariable, Select	
+sede	s147065	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s148091	not timed: arguments and text disagree: the reference names @score_cap, which is no argument of the item	
+sede	s148238	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s149968	0.17	14
+sede	s150892	not timed: not one SELECT: DeclareVariable, Select	
+sede	s151573	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s151943	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Answers Count'	
+sede	s152453	0.87	17
+sede	s152555	0.08	0
+sede	s152569	not timed: not one SELECT: DeclareVariable, Select	
+sede	s152697	fails: Invalid column name 'Age'.	
+sede	s153001	not timed: two columns of the result share a name	
+sede	s153568	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s153635	3.38	0
+sede	s153870	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s153874	not timed: a column of the result has no name a caller can read as a field: '# by Rep', 'User Link', '# by Up Votes', 'Up Votes', 'Down Votes', 'Net Votes', 'Up Votes PCT'	
+sede	s153876	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s154136	0.01	0
+sede	s154622	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s154799	1.44	786
+sede	s154995	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s155428	0.88	235
+sede	s155639	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s155679	1.57	49822
+sede	s156014	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s15605	not timed: not one SELECT: DeclareVariable, Select	
+sede	s15691	0.87	0
+sede	s157085	0.87	132
+sede	s157208	1.61	5
+sede	s157405	not timed: reads what is no table: TABLESAMPLE	
+sede	s157427	0.09	0
+sede	s15758	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s15762	not timed: does not parse: Incorrect syntax near 'more'.	
+sede	s157678	fails: Column 'import_3.Posts.Id' is invalid in the select list because it is not contained in either an aggregate function or the GROUP BY clause.	
+sede	s157834	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s158240	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Up Votes', 'Down Votes', 'Net Votes', 'DownVotes Percent'	
+sede	s158544	not timed: a column of the result has no name a caller can read as a field: 'Post Link', '# Answers'	
+sede	s158758	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Your Score', 'Accepted Answer Score'	
+sede	s158759	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Your Score', 'Highest Score'	
+sede	s159055	not timed: a column of the result has no name a caller can read as a field: 'Post Link', ''	
+sede	s159260	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s159325	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s159336	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Answer count'	
+sede	s159366	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s160064	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total Posts', 'Total Rank', 'Average Score'	
+sede	s160221	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s160592	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Date Asked'	
+sede	s160757	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s161624	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'Hater ETA'	
+sede	s162190	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s162722	not timed: not one SELECT: DeclareVariable, Select	
+sede	s162872	not timed: not one SELECT: DeclareVariable, Select	
+sede	s163527	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s163670	not timed: not one SELECT: DeclareVariable, Select	
+sede	s16529	not timed: a column of the result has no name a caller can read as a field: 'Avg-StDev'	
+sede	s166950	not timed: a column of the result has no name a caller can read as a field: 'Post Type', 'Sum Score', 'Post Count'	
+sede	s167217	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s167634	not timed: a column of the result has no name a caller can read as a field: '', 'Post Link'	
+sede	s167731	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s168352	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s168412	not timed: not one SELECT: DeclareVariable, Select	
+sede	s168925	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s169693	fails: Column 'import_3.users.Reputation' is invalid in the select list because it is not contained in either an aggregate function or the GROUP BY clause.	
+sede	s169694	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Duplicate Count'	
+sede	s169981	0.96	106
+sede	s1704	1.50	24
+sede	s170479	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s170823	not timed: a column of the result has no name a caller can read as a field: 'Suggested Edit Link', 'User Link'	
+sede	s172450	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s172492	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s172705	not timed: not one SELECT: DeclareVariable, Select	
+sede	s173136	not timed: calls a function whose value changes between two calls: GETUTCDATE	
+sede	s173146	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s173779	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s173862	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s173935	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s174125	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s174143	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s174334	1.29	8227
+sede	s174344	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s174671	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s174851	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s178626	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s179026	0.31	61571
+sede	s179779	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s180163	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s180327	not timed: a column of the result has no name a caller can read as a field: 'Edited Posts'	
+sede	s181546	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment to Score Ratio'	
+sede	s181921	0.91	98
+sede	s182270	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s183621	1.00	137
+sede	s183790	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s184008	not timed: a column of the result has no name a caller can read as a field: 'Number of Users'	
+sede	s184010	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s184405	1.43	49808
+sede	s184521	1.41	1
+sede	s184820	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s185027	not timed: a column of the result has no name a caller can read as a field: 'Total Questions', 'Answered Questions', 'Percentage Unanaswered'	
+sede	s185070	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', 'Creation Date'	
+sede	s185132	0.88	20
+sede	s185843	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s187146	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s189571	not timed: not one SELECT: DeclareVariable, Select	
+sede	s189839	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s190360	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s190364	not timed: arguments and text disagree: the reference names @UserId, which is no argument of the item	
+sede	s190611	0.89	255
+sede	s190620	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s190636	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s191966	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Number of Links'	
+sede	s193428	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s193928	0.12	50
+sede	s194561	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s194663	0.94	1
+sede	s194924	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s195056	0.88	1
+sede	s195487	not timed: a column of the result has no name a caller can read as a field: 'Number of users'	
+sede	s196033	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s197113	0.01	0
+sede	s198335	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s198545	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s198581	1.30	64319
+sede	s198637	not timed: arguments and text disagree: the reference names @MyUserID, which is no argument of the item	
+sede	s199800	not timed: a column of the result has no name a caller can read as a field: 'ReviewTaskId Link'	
+sede	s199825	not timed: not one SELECT: DeclareVariable, Select	
+sede	s200150	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s200761	not timed: not one SELECT: DeclareVariable, Select	
+sede	s201463	not timed: a column of the result has no name a caller can read as a field: 'Post ID', 'Post Link'	
+sede	s202499	0.00	30
+sede	s202553	0.93	933
+sede	s203016	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s203461	1.50	1166
+sede	s203713	0.12	159
+sede	s203743	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s203911	2.36	159
+sede	s204368	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s204585	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s204641	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s205253	not timed: reads no table of the data set: sys.columns	
+sede	s206242	fails: Invalid column name 'age'.	
+sede	s206289	not timed: not one SELECT: Select, Select	
+sede	s206384	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s206553	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s206983	not timed: not one SELECT: DeclareVariable, Select	
+sede	s207274	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Net reputation'	
+sede	s207858	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s208548	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s209922	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s210058	2.47	21
+sede	s210069	1.24	39
+sede	s210255	fails: Invalid column name 'Age'.	
+sede	s210595	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s210813	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s211122	1.76	250
+sede	s211179	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s211467	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select, Print	
+sede	s211745	0.27	244
+sede	s213154	not timed: not one SELECT: DeclareVariable, Select	
+sede	s213738	not timed: a column of the result has no name a caller can read as a field: 'Upvotes/Month'	
+sede	s214024	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s215057	0.96	10
+sede	s215152	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s215843	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s215919	0.03	1
+sede	s216269	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s216672	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s217611	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s218216	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s218381	1.60	1338
+sede	s218561	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s218583	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s219008	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s219404	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s219734	not timed: two columns of the result share a name	
+sede	s219972	not timed: a column of the result has no name a caller can read as a field: ' ', 'User Link'	
+sede	s220047	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s220464	not timed: a column of the result has no name a caller can read as a field: 'Total Users', 'Users Rep > X', 'RepU of TotU in %'	
+sede	s220703	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'other max score', 'look here'	
+sede	s220746	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s220758	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s221243	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s221665	0.03	17971
+sede	s222041	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s223240	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s225097	not timed: a column of the result has no name a caller can read as a field: '', '', ''	
+sede	s227165	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s227343	not timed: does not parse: Incorrect syntax near 'user'.	
+sede	s227439	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s227753	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s228334	not timed: a column of the result has no name a caller can read as a field: '', '', ''	
+sede	s228346	0.05	0
+sede	s228359	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s228375	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s228509	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s229345	fails: Invalid column name 'Age'.	
+sede	s230091	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s230107	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s2304	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s234713	0.02	0
+sede	s235221	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s235353	not timed: does not parse: Incorrect syntax near 'TagName'.	
+sede	s235493	not timed: a column of the result has no name a caller can read as a field: 'Total answers', 'Accepted answers', 'Accept rate'	
+sede	s235958	fails: Invalid column name 'Age'.	
+sede	s235960	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s236747	not timed: a column of the result has no name a caller can read as a field: '', 'wo/fiddle', 'w/fiddle'	
+sede	s237700	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Creation Date'	
+sede	s238529	0.19	3917
+sede	s238846	1.15	1
+sede	s238863	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s239739	0.93	255
+sede	s239843	not timed: not one SELECT: DeclareVariable, Select	
+sede	s241239	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s242021	1.65	13020
+sede	s242505	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s242834	0.01	0
+sede	s244019	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s244431	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s244507	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select, Select	
+sede	s244672	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s245093	0.83	248141
+sede	s246695	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s247293	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s248102	not timed: not one SELECT: DeclareVariable, Select	
+sede	s249753	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s249839	not timed: a column of the result has no name a caller can read as a field: '', 'Post Link'	
+sede	s250020	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s250494	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'Post Link'	
+sede	s25089	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'V Type'	
+sede	s251052	0.11	13
+sede	s251228	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s252030	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total score'	
+sede	s252759	not timed: a column of the result has no name a caller can read as a field: 'Voted On', 'Post Link'	
+sede	s252834	0.05	0
+sede	s254071	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s254127	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s25441	not timed: not one SELECT: DeclareVariable, Select	
+sede	s255568	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s255746	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total Answers', 'Accepted Answers'	
+sede	s255901	0.91	31
+sede	s256118	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s257711	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s257908	0.96	4943
+sede	s258627	0.95	187
+sede	s259466	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s259614	fails: Conversion failed when converting the nvarchar value 'mysql' to data type int.	
+sede	s259619	1.53	550
+sede	s259651	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s259881	not timed: not one SELECT: DeclareVariable, Select	
+sede	s259951	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s259958	not timed: a column of the result has no name a caller can read as a field: 'Number of voters'	
+sede	s261059	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s26209	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s262132	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Initial Length', 'Current Length', 'User Link'	
+sede	s262417	not timed: two columns of the result share a name	
+sede	s263123	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Bounty Date', 'Bounty Amount', 'Bounty Giver', 'Question Date'	
+sede	s263848	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s26416	not timed: does not parse: Incorrect syntax near 'a'.	
+sede	s264335	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s264337	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s26447	not timed: calls a function whose value changes between two calls: GETUTCDATE	
+sede	s264528	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s264590	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s264652	not timed: not one SELECT: DeclareVariable, Select	
+sede	s264731	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'Post Link'	
+sede	s267129	1.52	700
+sede	s269009	7.00	5
+sede	s269029	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s270120	0.91	1318
+sede	s270397	not timed: not one SELECT: DeclareVariable, Select	
+sede	s271223	not timed: not one SELECT: DeclareVariable, Select	
+sede	s271666	7.15	33934
+sede	s272459	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select, Select	
+sede	s273689	4.35	1180
+sede	s27372	not timed: two columns of the result share a name	
+sede	s27379	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s273807	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s273814	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s274946	0.05	0
+sede	s27668	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s277206	fails: Invalid column name 'age'.	
+sede	s28012	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s280187	3.41	2087
+sede	s280873	not timed: does not parse: Incorrect syntax near 'comments'.	
+sede	s281370	not timed: not one SELECT: DeclareVariable, Select	
+sede	s281772	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s281877	not timed: a column of the result has no name a caller can read as a field: 'Answers/Month', 'Answers/Day', 'Score/Month', 'Score/Answer'	
+sede	s282074	not timed: a column of the result has no name a caller can read as a field: '%'	
+sede	s282998	not timed: not one SELECT: DeclareVariable, Select	
+sede	s283714	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s284807	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s285305	2.42	92
+sede	s285564	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s286813	0.32	120835
+sede	s286911	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s287068	0.90	1
+sede	s290041	0.15	154
+sede	s290061	0.14	149
+sede	s290080	0.88	187
+sede	s290225	0.89	159
+sede	s290344	0.09	81
+sede	s290585	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s290690	1.43	9724
+sede	s290786	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Answer 1', 'Answer 2', 'User Link'	
+sede	s291105	not timed: arguments and text disagree: the reference names @UserId, which is no argument of the item	
+sede	s293054	not timed: arguments and text disagree: the reference names @TagId, which is no argument of the item	
+sede	s295467	not timed: arguments and text disagree: the reference names @Pattern, which is no argument of the item	
+sede	s29548	fails: Invalid column name 'Age'.	
+sede	s295957	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s295994	not timed: arguments and text disagree: the reference names @TagId, which is no argument of the item	
+sede	s296069	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s29657	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Number of Questions', 'Average Score'	
+sede	s296671	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s297131	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s298621	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s298954	0.16	200
+sede	s300923	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s301169	not timed: not one SELECT: DeclareVariable, Select	
+sede	s301316	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s301674	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s301745	0.24	100
+sede	s301819	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s302827	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s303000	0.10	3
+sede	s303622	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s303988	not timed: not one SELECT: DeclareVariable, Select	
+sede	s304326	2.95	3
+sede	s305228	not timed: not one SELECT: DeclareVariable, Select	
+sede	s305369	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s3055	0.11	0
+sede	s306020	1.09	0
+sede	s306050	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'Post Link', 'User Link'	
+sede	s306852	not timed: not one SELECT: DeclareVariable, Select	
+sede	s307607	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select, Select, Select	
+sede	s308783	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s309334	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s309513	0.04	27
+sede	s309530	0.06	458
+sede	s309531	0.03	27
+sede	s309553	not timed: not one SELECT: DeclareVariable, Select	
+sede	s309836	not timed: calls a function whose value changes between two calls: NEWID	
+sede	s309888	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s310405	not timed: a column of the result has no name a caller can read as a field: 'Questions with an accepted answer'	
+sede	s31062	2.75	751687
+sede	s311692	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Last Edited'	
+sede	s312833	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s313045	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'Post Date'	
+sede	s313454	0.10	93
+sede	s31346	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s313842	0.94	5692
+sede	s314318	not timed: a column of the result has no name a caller can read as a field: 'questions closed'	
+sede	s31506	not timed: does not parse: Incorrect syntax near 'Low'.	
+sede	s318036	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s319030	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select, Select	
+sede	s319214	3.46	1242
+sede	s31930	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s319512	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s319588	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s320870	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s320902	not timed: two columns of the result share a name	
+sede	s321842	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s322983	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s323330	not timed: a column of the result has no name a caller can read as a field: 'Accepted Score'	
+sede	s324268	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s324777	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s326075	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s326616	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Number of Questions Asked'	
+sede	s326618	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Number of Accepted Answers'	
+sede	s327455	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s327931	not timed: a column of the result has no name a caller can read as a field: 'Range start', 'Number of users in this range'	
+sede	s32821	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s328212	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s328481	not timed: a column of the result has no name a caller can read as a field: 'Post Link', ''	
+sede	s328843	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Comment Link', 'Post Link'	
+sede	s330047	0.98	783
+sede	s330704	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s333171	0.22	3
+sede	s334495	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment Link', 'User Link', 'User Link'	
+sede	s334859	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s336069	0.09	36
+sede	s336155	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s336223	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s336366	not timed: not one SELECT: DeclareVariable, Select	
+sede	s337184	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s337355	2.77	1
+sede	s337478	3.23	1
+sede	s337575	4.21	0
+sede	s337869	not timed: a column of the result has no name a caller can read as a field: 'Community closed', 'Mod or Dupehammer closed'	
+sede	s338198	not timed: not one SELECT: DeclareVariable, Select	
+sede	s338993	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s339452	not timed: not one SELECT: DeclareVariable, Select	
+sede	s339883	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s340525	fails: Invalid column name 'Age'.	
+sede	s340545	not timed: a column of the result has no name a caller can read as a field: 'Number of Questions'	
+sede	s34064	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s341451	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s342981	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s345127	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s345818	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link', 'Post Type', 'User Link'	
+sede	s34723	not timed: a column of the result has no name a caller can read as a field: '#Questions', '% score<0', '% score=0', '% score=1', '% score=2', '% score=3', '% score>3'	
+sede	s348258	1.55	2
+sede	s349529	0.87	6
+sede	s351538	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s3525	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s352554	not timed: a column of the result has no name a caller can read as a field: 'Account creation', 'Last access _ hours later', 'User Link', 'Post Link', 'Post score'	
+sede	s352681	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s353449	1.32	0
+sede	s353480	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'Q or A', 'Last Activity Date'	
+sede	s354339	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'Post Link'	
+sede	s354849	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s355197	1.06	3554
+sede	s35545	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s355460	11.66	103026
+sede	s3557	1.04	1
+sede	s355983	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s356012	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s358005	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s358074	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s358297	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s358421	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s359691	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s359702	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s360093	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Upvotes earned', 'Answers written', 'Average answer score'	
+sede	s360094	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Ave. score', 'Highest score', 'Fraction votes from highest scoring answer'	
+sede	s360291	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s360792	not timed: does not parse: Incorrect syntax near 'and'.	
+sede	s360821	0.08	0
+sede	s361436	not timed: a column of the result has no name a caller can read as a field: 'Post Link', ''	
+sede	s361476	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s361606	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s361640	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s36166	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s362953	0.11	89
+sede	s363107	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s363132	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s363499	0.05	0
+sede	s364337	0.89	72
+sede	s364600	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s364926	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s36495	1.94	0
+sede	s36539	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s365393	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Favorite questions'	
+sede	s365785	0.22	150
+sede	s366317	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s367000	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s367001	not timed: two columns of the result share a name	
+sede	s367275	fails: Invalid column name 'location'.	
+sede	s367956	25.64	5563
+sede	s368751	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Q Score', 'A Score'	
+sede	s369327	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s36939	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User name', 'User Link'	
+sede	s369939	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s370456	not timed: a column of the result has no name a caller can read as a field: 'Edited posts', 'All posts', 'Percent edited'	
+sede	s370521	0.90	3651
+sede	s370549	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s370807	not timed: not one SELECT: DeclareVariable, Select	
+sede	s371182	fails: The SELECT item identified by the ORDER BY number 1 contains a variable as part of the expression identifying a column position. Variables are only allowed when ordering by an expression referencing a column name.	
+sede	s371187	0.80	50
+sede	s372209	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s372594	1.64	1118
+sede	s373167	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s373702	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s373965	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s374628	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Average Score'	
+sede	s374926	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s375279	0.02	0
+sede	s375986	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s376049	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s376556	1.09	44488
+sede	s377110	not timed: not one SELECT: DeclareVariable, Select	
+sede	s377635	0.16	756
+sede	s377982	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, DeclareVariable, DeclareVariable, Select	
+sede	s378497	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s379840	0.03	0
+sede	s379876	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s380054	0.95	100
+sede	s380071	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s381900	not timed: a column of the result has no name a caller can read as a field: 'Post type', 'Average post score'	
+sede	s38284	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Last Activity Date'	
+sede	s382983	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s386147	not timed: a column of the result has no name a caller can read as a field: 'aggregate number of votes received on questions'	
+sede	s386363	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s387083	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s388828	not timed: a column of the result has no name a caller can read as a field: 'User Link', '', 'Post Link'	
+sede	s391288	not timed: does not parse: Incorrect syntax near 'Top'.	
+sede	s391638	0.09	1
+sede	s392180	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s392331	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s3930	2.21	40
+sede	s393997	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s394235	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s395360	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s396306	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s396820	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s396842	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s397261	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s397276	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s398004	1.06	1
+sede	s398023	not timed: a column of the result has no name a caller can read as a field: 'Answer Score'	
+sede	s399512	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s400278	0.09	12
+sede	s400279	not timed: a column of the result has no name a caller can read as a field: 'Nice Answer'	
+sede	s400755	0.88	3105
+sede	s401887	3.78	47629
+sede	s406026	not timed: a column of the result has no name a caller can read as a field: 'Anonymous?', 'Votes Type', 'Total Votes'	
+sede	s406369	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s407161	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s407633	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select	
+sede	s410452	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select	
+sede	s413714	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s414233	0.15	150
+sede	s41506	4.13	9
+sede	s415372	not timed: a column of the result has no name a caller can read as a field: 'Rank#', 'User Link'	
+sede	s417055	5.65	0
+sede	s417253	not timed: not one SELECT: DeclareVariable, Select	
+sede	s418401	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s421501	not timed: does not parse: Incorrect syntax near ')'.	
+sede	s42260	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Question Body', 'Total Score'	
+sede	s424037	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s42433	1.20	24
+sede	s424985	0.11	0
+sede	s425098	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s428305	0.21	221
+sede	s428712	0.05	1
+sede	s429144	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s429233	not timed: does not parse: Expected but did not find a closing quotation mark after the character string 's total downvote count ), DownVoteWeight AS (   SELECT DisplayName, UpVotes, DownVoteWeight = ROUND(             DownVotes / (SELECT DownVoteCount from DownVoteCount) * 100, 4           ),           DownVoteLikelihood = ROUND(             DownVotes / CAST((DownVotes + UpVotes) AS float) * 100, 4           )   FROM Users   WHERE Users.DownVotes > 0 ) SELECT DisplayName, DownVoteWeight, DownVoteLikelihood FROM DownVoteWeight ORDER BY DownVoteWeight DESC, UpVotes.	
+sede	s429324	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s429686	0.16	3917
+sede	s431143	not timed: a column of the result has no name a caller can read as a field: 'Suggested Edit Link'	
+sede	s432081	0.01	480
+sede	s432201	not timed: a column of the result has no name a caller can read as a field: '', '# distinct Authors'	
+sede	s432322	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s432482	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Accepted?', 'Asked On', 'Answered On'	
+sede	s433214	not timed: not one SELECT: DeclareVariable, Select	
+sede	s433391	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Accepted?', 'Asked On', 'Answered On'	
+sede	s433509	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select, Select, Select	
+sede	s434740	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s435037	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s435141	not timed: not one SELECT: DeclareVariable, Select	
+sede	s435670	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s435764	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s436641	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s437452	0.01	0
+sede	s437469	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s438985	0.99	22
+sede	s439545	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s441142	not timed: arguments and text disagree: the reference names @TagName, which is no argument of the item	
+sede	s44233	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s442690	0.02	0
+sede	s444205	0.01	1
+sede	s444207	not timed: two columns of the result share a name	
+sede	s446441	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s446466	not timed: does not parse: Incorrect syntax near 'no'.	
+sede	s446467	not timed: not one SELECT: DeclareVariable, Select	
+sede	s447261	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s44811	not timed: not one SELECT: DeclareVariable, Select	
+sede	s449112	not timed: not one SELECT: DeclareVariable, Select	
+sede	s44963	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s450070	not timed: not one SELECT: DeclareVariable, Select	
+sede	s450520	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'Comment Score', 'Post Score'	
+sede	s450771	not timed: a column of the result has no name a caller can read as a field: '', 'Comment Link'	
+sede	s451377	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment Link', 'Answer creation date'	
+sede	s451727	0.87	34
+sede	s45319	not timed: a column of the result has no name a caller can read as a field: 'average answer score', 'median answer score'	
+sede	s454020	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Number of Links'	
+sede	s454749	2.95	4471
+sede	s45578	not timed: not one SELECT: DeclareVariable, Select	
+sede	s45713	not timed: a column of the result has no name a caller can read as a field: 'std dev'	
+sede	s459737	not timed: not one SELECT: DeclareVariable, Select	
+sede	s461132	not timed: not one SELECT: DeclareVariable, Select	
+sede	s4617	1.62	353
+sede	s46342	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s46351	not timed: not one SELECT: DeclareVariable, Select	
+sede	s463580	1.29	81
+sede	s466162	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s467693	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Average Answer Score'	
+sede	s469392	1.51	4943
+sede	s469791	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s469941	not timed: a column of the result has no name a caller can read as a field: '%Even', '%Odd', 'Even/Odd'	
+sede	s470501	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s471472	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s47154	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s475655	fails: Invalid column name 'age'.	
+sede	s476040	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s476292	not timed: a column of the result has no name a caller can read as a field: 'Vote count', 'Post Link'	
+sede	s476659	1.31	10
+sede	s477627	0.22	1000
+sede	s477837	2.24	1000
+sede	s477871	0.16	378
+sede	s478426	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s478515	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Question Score', 'Question Closed Date'	
+sede	s482447	fails: Invalid column name 'Age'.	
+sede	s482743	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s483475	not timed: arguments and text disagree: the reference names @pStartDate, which is no argument of the item	
+sede	s483997	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s484396	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s484858	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s484865	1.26	20
+sede	s485156	1.67	10
+sede	s485239	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Closed as'	
+sede	s485297	not timed: reads no table of the data set: Posts 	
+sede	s485430	0.16	6
+sede	s486094	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s488747	0.87	1
+sede	s488861	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s489021	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s489051	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total comment score'	
+sede	s49042	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s490982	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s491677	0.93	10
+sede	s492143	1.47	1
+sede	s492298	not timed: two columns of the result share a name	
+sede	s492729	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s494321	0.90	187
+sede	s495700	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s497536	not timed: a column of the result has no name a caller can read as a field: '', '', ''	
+sede	s498554	not timed: a column of the result has no name a caller can read as a field: 'Tag Name', 'Number of associated posts'	
+sede	s499932	not timed: a column of the result has no name a caller can read as a field: 'Up Votes / Down Votes'	
+sede	s50151	2.57	241472
+sede	s501571	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s50166	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s501829	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s50381	0.13	2
+sede	s505123	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s50588	not timed: a column of the result has no name a caller can read as a field: 'Minimum # of Answers', 'Average # of Answers', 'Maximum # of Answers'	
+sede	s506465	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Timeline link', 'Number of bounties', 'Total bounty amount'	
+sede	s506979	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s507450	not timed: a column of the result has no name a caller can read as a field: 'Question title', 'Question id', 'Answer id'	
+sede	s507938	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s509675	not timed: a column of the result has no name a caller can read as a field: 'total users', 'total upvotes', 'total downvotes'	
+sede	s509676	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s509895	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s510674	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s51239	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s513068	not timed: arguments and text disagree: the reference names @FavoriteType, which is no argument of the item	
+sede	s514638	0.97	103025
+sede	s514933	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s51680	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Number Answers'	
+sede	s519390	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s519591	0.16	100
+sede	s520253	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s520970	fails: Invalid column name 'Age'.	
+sede	s521232	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Avg Score', '# Questions', ''	
+sede	s522366	not timed: not one SELECT: DeclareVariable, Select	
+sede	s522719	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s522726	5.17	155
+sede	s522812	not timed: a column of the result has no name a caller can read as a field: 'Post Link', ''	
+sede	s526225	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s529756	0.12	1
+sede	s529759	1.09	1
+sede	s529763	1.33	1
+sede	s529764	1.47	1
+sede	s529767	1.54	1
+sede	s529873	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s530259	not timed: a column of the result has no name a caller can read as a field: '', '', ''	
+sede	s534139	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s538490	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s539033	not timed: not one SELECT: DeclareVariable, Select	
+sede	s539106	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s539469	not timed: a column of the result has no name a caller can read as a field: '4625829', '5637321'	
+sede	s539672	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s542195	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s542258	not timed: not one SELECT: DeclareVariable, Select	
+sede	s542264	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s54259	not timed: a column of the result has no name a caller can read as a field: 'Post Length', 'Amount of Posts'	
+sede	s542974	not timed: a column of the result has no name a caller can read as a field: '#', 'http://stackoverflow.com/users/1844392/piyush'	
+sede	s544775	13.17	75635
+sede	s54489	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s544929	1.02	41
+sede	s544953	0.88	1
+sede	s545292	1.44	54
+sede	s545296	1.58	54
+sede	s54574	not timed: a column of the result has no name a caller can read as a field: 'Edit summary', 'Post Link'	
+sede	s547136	1.42	52
+sede	s548171	0.03	0
+sede	s54951	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Close Reason'	
+sede	s550292	not timed: not one SELECT: DeclareVariable, Select	
+sede	s551084	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'Score per Thousand Views'	
+sede	s551108	fails: Conversion failed when converting the varchar value '-01-01' to data type int.	
+sede	s551415	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s551848	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', ''	
+sede	s551939	0.20	10
+sede	s552121	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s552130	not timed: arguments and text disagree: the reference names @PostMigratedAway, which is no argument of the item	
+sede	s552236	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s552386	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s552916	not timed: not one SELECT: DeclareVariable, Select, DeclareVariable, Select, DeclareVariable, Select, Select	
+sede	s55367	0.02	331
+sede	s554337	1.16	2
+sede	s55509	not timed: not one SELECT: DeclareVariable, Select	
+sede	s559288	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total Gold, Silver, and Bronze Badges Awarded for this Tag'	
+sede	s560207	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s56156	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Tagged WITH'	
+sede	s56243	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Type', 'Tagged With'	
+sede	s564905	15.85	6
+sede	s565309	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment Link'	
+sede	s56683	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s567274	1.10	35
+sede	s571818	fails: Invalid column name 'Age'.	
+sede	s574212	not timed: a column of the result has no name a caller can read as a field: 'Vote count', 'Post Link'	
+sede	s575753	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s575842	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s576802	0.01	0
+sede	s576944	0.87	0
+sede	s579261	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s579431	0.93	1242
+sede	s579868	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s57999	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s580560	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Tagged With'	
+sede	s580681	not timed: not one SELECT: DeclareVariable, Select	
+sede	s580682	not timed: does not parse: The ORDER BY clause is not valid in views, inline functions, derived tables, sub-queries, and common table expressions, unless TOP or FOR XML or OFFSET is also specified.	
+sede	s580684	not timed: not one SELECT: DeclareVariable, Select	
+sede	s581360	fails: Invalid column name 'Age'.	
+sede	s581745	not timed: not one SELECT: Select, Select	
+sede	s582502	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s583315	not timed: does not parse: Incorrect syntax near 'that'.	
+sede	s583553	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s583703	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s586301	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s586332	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s586650	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s592404	not timed: a column of the result has no name a caller can read as a field: '', 'Post Link'	
+sede	s59300	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s59366	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s594367	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s594894	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s59521	not timed: not one SELECT: DeclareVariable, Select	
+sede	s59548	not timed: a column of the result has no name a caller can read as a field: 'Late Votes'	
+sede	s59589	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s596013	not timed: does not parse: Incorrect syntax near 'Top'.	
+sede	s596263	1.24	55876
+sede	s596423	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s59918	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Edited Tags', 'User Link', 'Post Date', 'User Link', 'Edit Date'	
+sede	s59959	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s599669	not timed: a column of the result has no name a caller can read as a field: 'User ID', 'User Name', 'User Bio'	
+sede	s600611	not timed: a column of the result has no name a caller can read as a field: '', 'Post Link', ''	
+sede	s6029	not timed: a column of the result has no name a caller can read as a field: 'Aggregate Total Views', 'Post Link'	
+sede	s604145	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s607101	1.13	34099
+sede	s607410	not timed: a column of the result has no name a caller can read as a field: '', 'Q upmod', 'Q downmod', 'A upmod', 'A downmod'	
+sede	s607686	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s607693	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s608156	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s60949	not timed: not one SELECT: DeclareVariable, Select	
+sede	s60951	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s609937	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s610056	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s610212	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s610369	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s610400	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s610822	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s611026	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s611173	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Comment Link'	
+sede	s611591	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s61164	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s611696	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Lowest answer score'	
+sede	s61182	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s612830	0.00	1
+sede	s612905	1.40	52
+sede	s61295	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s61335	1.13	41
+sede	s614190	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s61442	not timed: a column of the result has no name a caller can read as a field: 'Tags per question', 'Number of questions'	
+sede	s614659	fails: Invalid column name 'AGE'.	
+sede	s615851	not timed: not one SELECT: DeclareVariable, Select	
+sede	s616003	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s616934	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s616935	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s617031	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s617064	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s617436	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s61848	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s618637	not timed: does not parse: Incorrect syntax near 'GROUP'.	
+sede	s619023	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s620685	0.03	1000
+sede	s62086	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s621141	not timed: not one SELECT: DeclareVariable, Select	
+sede	s62118	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s621414	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s622977	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s622987	fails: Invalid column name 'Text'.	
+sede	s623165	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s625404	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s62567	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s626108	0.91	0
+sede	s62734	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Favorites per view (%)'	
+sede	s627911	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s628571	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s62881	not timed: not one SELECT: DeclareVariable, Select	
+sede	s62883	not timed: not one SELECT: DeclareVariable, Select	
+sede	s62886	not timed: a column of the result has no name a caller can read as a field: 'Average Views', 'Question Count'	
+sede	s62919	not timed: a column of the result has no name a caller can read as a field: 'Average Views', 'Question Count'	
+sede	s63007	fails: Invalid column name 'Age'.	
+sede	s630197	0.78	0
+sede	s631732	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s632041	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Edit Comment', 'Edit Date', 'Rollback Comment', 'Rollback Date'	
+sede	s634518	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s634701	not timed: not one SELECT: DeclareVariable, Select	
+sede	s637386	0.88	184
+sede	s638492	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s639070	fails: Column 'import_3.Posts.OwnerUserId' is invalid in the select list because it is not contained in either an aggregate function or the GROUP BY clause.	
+sede	s640928	0.01	0
+sede	s641954	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s642206	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s64594	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s646250	0.90	0
+sede	s64663	0.94	1
+sede	s64723	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s647529	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s64855	2.39	2
+sede	s649059	0.09	100
+sede	s650798	not timed: not one SELECT: DeclareVariable, Select	
+sede	s651546	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s652044	0.16	899
+sede	s652079	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s652084	fails: Invalid column name 'age'.	
+sede	s652418	not timed: does not parse: Incorrect syntax near ')'.	
+sede	s652474	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s652476	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s652818	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s65334	1.46	0
+sede	s65344	0.92	0
+sede	s65345	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s65350	1.15	130
+sede	s65354	1.14	14
+sede	s65355	0.90	0
+sede	s65541	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s656447	2.42	46
+sede	s657180	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s658416	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s659516	not timed: does not parse: Incorrect syntax near 'FROM'.	
+sede	s660374	1.49	1
+sede	s66091	1.11	159
+sede	s661084	not timed: a column of the result has no name a caller can read as a field: '# Users Added', '# Users Added (current rep >= 50)'	
+sede	s661156	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s662125	1.40	1616
+sede	s662610	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s66267	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s66424	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s664978	0.10	1
+sede	s66505	not timed: a column of the result has no name a caller can read as a field: 'Accepted answers', 'Total Questions'	
+sede	s665494	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s667195	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', 'Total Reputation', 'Tag Upvote', 'Tag Reputation', 'Accepted Answers', 'Answers per Tag'	
+sede	s66766	0.13	1
+sede	s66843	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s670788	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s670871	0.89	7
+sede	s670935	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s671087	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Answer Count'	
+sede	s671268	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s671524	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s671527	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s671546	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'User Link'	
+sede	s672441	not timed: reads what is no table: OPENJSON	
+sede	s672460	not timed: reads what is no table: OPENJSON	
+sede	s673316	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s674291	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s674462	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s67514	0.03	0
+sede	s675877	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s677339	fails: Invalid column name 'age'.	
+sede	s677412	not timed: a column of the result has no name a caller can read as a field: 'Answer Count'	
+sede	s67945	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'Answered On'	
+sede	s679452	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', ''	
+sede	s680410	not timed: a column of the result has no name a caller can read as a field: 'Average Reputation', 'Total Users'	
+sede	s680412	not timed: a column of the result has no name a caller can read as a field: 'Average Reputation', 'Total Users'	
+sede	s681797	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s681814	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s682052	not timed: arguments and text disagree: the reference names @UserId, which is no argument of the item	
+sede	s682614	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s682658	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s682739	0.01	0
+sede	s682824	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s682873	fails: Invalid column name 'Age'.	
+sede	s683029	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s683078	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s685056	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s685459	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s685478	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s686675	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'tag score'	
+sede	s686676	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'View Count'	
+sede	s690447	not timed: not one SELECT: DeclareVariable, Select	
+sede	s691445	1.01	692
+sede	s691518	1.00	1000
+sede	s692473	0.90	0
+sede	s695599	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Average Answer Score'	
+sede	s698506	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s698988	not timed: not one SELECT: Select, Select	
+sede	s700579	0.87	0
+sede	s701190	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s701531	35.76	2466
+sede	s701560	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s702843	not timed: arguments and text disagree: the reference names @StartDate, which is no argument of the item	
+sede	s703485	0.52	13080
+sede	s703932	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s70603	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s70682	not timed: not one SELECT: DeclareVariable, Select	
+sede	s708190	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s708518	not timed: a column of the result has no name a caller can read as a field: 'Number of posts'	
+sede	s708918	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Date of Occurence', 'Votes per Post', 'Posts Upvoted'	
+sede	s709805	0.10	23
+sede	s710026	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s71040	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Migration Date', 'Original Post Date', 'Source Site'	
+sede	s712200	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s712228	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s713171	fails: Invalid column name 'age'.	
+sede	s714362	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s714532	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s717087	fails: Invalid column name 'age'.	
+sede	s71854	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s718964	2.23	804
+sede	s719970	0.94	1
+sede	s721229	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s722669	not timed: a column of the result has no name a caller can read as a field: 'Number of Answers', 'Number of Posts', 'Average Score', 'Max Score', 'Views of Answers'	
+sede	s72370	0.97	89
+sede	s724512	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s726135	0.95	1443
+sede	s726230	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Markdown Length'	
+sede	s726915	0.88	4
+sede	s727283	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s72826	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment Link'	
+sede	s72893	not timed: arguments and text disagree: the reference names @UserId, which is no argument of the item	
+sede	s729711	0.02	0
+sede	s733570	not timed: a column of the result has no name a caller can read as a field: 'Total Posts', 'Unanswered Posts', '% Unanswered'	
+sede	s736158	1.81	1216
+sede	s73658	not timed: does not parse: Incorrect syntax near 'FROM'.	
+sede	s737145	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Q/A'	
+sede	s737727	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s738559	not timed: not one SELECT: DeclareVariable, Select	
+sede	s738568	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s73868	1.05	23180
+sede	s738993	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s739207	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', ''	
+sede	s742309	fails: Invalid column name 'age'.	
+sede	s744219	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s744376	0.01	0
+sede	s744548	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s745146	0.92	1000
+sede	s745178	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s745248	not timed: a column of the result has no name a caller can read as a field: 'Tag Link', 'Tag Link', 'Post Count'	
+sede	s74669	1.14	0
+sede	s750867	32.64	0
+sede	s75098	not timed: not one SELECT: DeclareVariable, Select	
+sede	s75142	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s75276	1.43	287
+sede	s75337	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s756921	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s75972	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s759913	not timed: not one SELECT: DeclareVariable, Select	
+sede	s76024	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s761575	0.88	1
+sede	s76240	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s764509	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s765415	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s76692	1.04	1
+sede	s768048	fails: Column 'import_3.ReviewTaskResults.CreationDate' is invalid in the select list because it is not contained in either an aggregate function or the GROUP BY clause.	
+sede	s768050	not timed: a column of the result has no name a caller can read as a field: 'Reviews Completed'	
+sede	s768426	0.03	0
+sede	s76847	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s768548	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s770705	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s771169	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s771214	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s771229	0.09	135
+sede	s772672	not timed: a column of the result has no name a caller can read as a field: '', 'Question Count', 'Answer Count'	
+sede	s772701	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s773677	0.89	4
+sede	s77444	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s774958	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s775289	0.18	1894
+sede	s7753	not timed: not one SELECT: Select, Select	
+sede	s775750	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s776347	not timed: not one SELECT: DeclareVariable, Select	
+sede	s776924	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s776987	1.72	394
+sede	s778537	1.39	261
+sede	s778802	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Average Question Score'	
+sede	s780208	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s780209	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s780210	0.05	500
+sede	s78134	not timed: not one SELECT: DeclareVariable, Select, Select	
+sede	s78172	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s782706	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s782722	fails: Invalid column name 'age'.	
+sede	s782725	fails: Invalid column name 'age'.	
+sede	s785622	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'User Link', 'When Asked', 'When Answered', 'Last Active', 'Total Answers', 'Q Comments', 'A Comments', 'Q Score', 'A Score'	
+sede	s792107	0.15	20428
+sede	s792681	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s79356	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s793943	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s793944	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s794213	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s795271	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Comment ID', 'Comment Link'	
+sede	s795496	not timed: a column of the result has no name a caller can read as a field: 'Profile Link'	
+sede	s795612	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Poster name'	
+sede	s795641	0.08	1242
+sede	s795961	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s797981	not timed: a column of the result has no name a caller can read as a field: 'post link'	
+sede	s800979	not timed: a column of the result has no name a caller can read as a field: '', '', '% of downvotes', '% of Posts Downvoted'	
+sede	s801382	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s802724	not timed: not one SELECT: Execute	
+sede	s803444	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s805394	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s805504	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s805507	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s806441	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s807646	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s80869	0.90	1
+sede	s809977	not timed: not one SELECT: DeclareVariable, Select	
+sede	s810459	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s81340	1.91	138650
+sede	s815013	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s817856	not timed: not one SELECT: DeclareVariable, Select	
+sede	s818198	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s818597	0.95	1
+sede	s819124	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s820352	1.39	102986
+sede	s821366	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s82268	not timed: arguments and text disagree: the reference names @UserId, which is no argument of the item	
+sede	s822730	fails: Invalid column name 'Age'.	
+sede	s82274	1.01	9
+sede	s822859	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s823334	1.23	56
+sede	s824951	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s825243	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s828175	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s828585	not timed: a column of the result has no name a caller can read as a field: '# of questions', '% downvoted'	
+sede	s828990	not timed: not one SELECT: DeclareVariable, Select	
+sede	s830022	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s830174	0.92	0
+sede	s831178	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s83178	0.89	187
+sede	s832400	not timed: a column of the result has no name a caller can read as a field: 'Edit by Owner', '% Owner Edit'	
+sede	s832862	not timed: arguments and text disagree: the reference names @startDate, which is no argument of the item	
+sede	s83392	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s834260	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s83443	not timed: a column of the result has no name a caller can read as a field: 'Link To Question'	
+sede	s834607	1.69	53
+sede	s834852	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s834972	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'comment body', 'total comments'	
+sede	s835058	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Protected Date', 'User Link'	
+sede	s835239	not timed: a column of the result has no name a caller can read as a field: 'Questions per Day', 'Answers per Day'	
+sede	s835349	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s836070	2.81	3
+sede	s837620	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s8383	not timed: a column of the result has no name a caller can read as a field: 'Post Type', 'Vote Type'	
+sede	s838858	1.58	10634
+sede	s838867	3.39	390635
+sede	s83956	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s839711	0.18	100
+sede	s840905	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s841218	0.88	1
+sede	s841253	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s84131	0.02	0
+sede	s841945	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s84270	not timed: not one SELECT: DeclareVariable, Select	
+sede	s842966	not timed: reads what is no table: OPENJSON	
+sede	s843316	not timed: arguments and text disagree: the reference names @userid, which is no argument of the item	
+sede	s843547	not timed: a column of the result has no name a caller can read as a field: 'Profile Link', 'About Me'	
+sede	s843672	not timed: not one SELECT: DeclareVariable, Select	
+sede	s84423	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s844513	1.05	0
+sede	s844721	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s844766	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s84593	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s845981	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s84692	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Type', 'User Link'	
+sede	s847017	12.97	0
+sede	s847310	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s84740	not timed: not one SELECT: DeclareVariable, Select	
+sede	s849365	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s849399	1.27	1
+sede	s850068	not timed: reads a table of another database: Users	
+sede	s851077	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Badge name'	
+sede	s851611	1.63	2
+sede	s853182	0.92	0
+sede	s853427	0.90	0
+sede	s854657	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s854978	1.66	53
+sede	s855744	not timed: not one SELECT: DeclareVariable, Select	
+sede	s855969	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s855984	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s856687	not timed: a column of the result has no name a caller can read as a field: 'Total Number of Posts'	
+sede	s856724	not timed: a column of the result has no name a caller can read as a field: 'Total Number of Posts'	
+sede	s856824	1.09	175
+sede	s856896	not timed: not one SELECT: Select, Select, Select	
+sede	s857048	fails: Invalid column name 'age'.	
+sede	s857723	not timed: a column of the result has no name a caller can read as a field: '% of users with < 1000 rep.'	
+sede	s857792	not timed: not one SELECT: DeclareVariable, Select	
+sede	s858107	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s85869	not timed: a column of the result has no name a caller can read as a field: 'Comments/Post'	
+sede	s859541	0.01	0
+sede	s861093	32.80	33203
+sede	s861606	not timed: a column of the result has no name a caller can read as a field: '# answered questions closed between 2^(n-1) and 2^n minutes'	
+sede	s861631	not timed: a column of the result has no name a caller can read as a field: '', 'Percent of closed answered questions over time'	
+sede	s86177	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s862123	0.90	0
+sede	s862268	not timed: a column of the result has no name a caller can read as a field: 'post link'	
+sede	s862485	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'Question Date', 'Q. Score', '# of Answers', 'Answer Date', 'A. Score'	
+sede	s863479	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s864434	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s864760	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total Number of Posts'	
+sede	s865478	not timed: does not parse: Incorrect syntax near 'Top'.	
+sede	s867566	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s868495	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s869988	0.90	182
+sede	s87006	0.88	1
+sede	s870354	not timed: not one SELECT: Select, Select	
+sede	s871939	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s875403	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s877035	not timed: arguments and text disagree: the reference names @tag, which is no argument of the item	
+sede	s878141	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s87931	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s87944	0.15	2482
+sede	s87969	timeout	
+sede	s880233	not timed: a column of the result has no name a caller can read as a field: 'Log Time (m)', ''	
+sede	s880245	not timed: a column of the result has no name a caller can read as a field: '#'	
+sede	s880418	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s881111	not timed: a column of the result has no name a caller can read as a field: 'Linked post'	
+sede	s881743	1.87	10634
+sede	s881918	1.57	97
+sede	s882080	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Edited After Close?'	
+sede	s882085	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Edited After Close'	
+sede	s882192	not timed: not one SELECT: DeclareVariable, Select	
+sede	s883191	0.88	0
+sede	s884132	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s88670	not timed: not one SELECT: Select, Select	
+sede	s88687	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s887338	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'User Link', 'Post Link'	
+sede	s887355	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s887468	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s888075	not timed: a column of the result has no name a caller can read as a field: 'A Id', 'B Id', 'A Type', 'B Type', 'A Tags', 'B Tags', 'A Title', 'B Title'	
+sede	s888417	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s888598	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s889151	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s889445	0.94	100
+sede	s889471	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s889473	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s889697	1.13	1193
+sede	s890152	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Comment Link'	
+sede	s890535	not timed: a column of the result has no name a caller can read as a field: 'User Link', ''	
+sede	s89069	not timed: not one SELECT: DeclareVariable, Select	
+sede	s891096	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s891746	0.88	53
+sede	s891987	0.76	1155
+sede	s892082	not timed: a column of the result has no name a caller can read as a field: 'Post ID'	
+sede	s892104	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s893579	0.89	53
+sede	s893581	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s894415	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s894618	not timed: a column of the result has no name a caller can read as a field: 'Migration date', 'Comment Link', 'Post Link'	
+sede	s894931	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s895215	not timed: does not parse: The ORDER BY clause is not valid in views, inline functions, derived tables, sub-queries, and common table expressions, unless TOP or FOR XML or OFFSET is also specified.	
+sede	s895333	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s895386	not timed: arguments and text disagree: the reference names @name2, which is no argument of the item	
+sede	s897887	1.87	100
+sede	s898779	not timed: not one SELECT: DeclareVariable, Select	
+sede	s899223	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s90001	not timed: arguments and text disagree: the reference names @MinQuestioncount, which is no argument of the item	
+sede	s900184	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s900322	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s900480	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s900754	10.65	67991
+sede	s900948	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s901357	not timed: a column of the result has no name a caller can read as a field: 'Registered Users Count'	
+sede	s901785	not timed: not one SELECT: DeclareVariable, Select	
+sede	s902247	fails: The multi-part identifier "AllAnswers.PostTypeId" could not be bound.	
+sede	s903296	not timed: not one SELECT: DeclareVariable, DeclareVariable, DeclareVariable, Select	
+sede	s903998	not timed: calls a function whose value changes between two calls: CURRENT_TIMESTAMP	
+sede	s904169	not timed: a column of the result has no name a caller can read as a field: '%', '%'	
+sede	s905204	not timed: not one SELECT: Select, Select, Select	
+sede	s905245	not timed: a column of the result has no name a caller can read as a field: 'Comment Link'	
+sede	s90598	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s908575	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s908576	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s908632	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s908634	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s909092	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s909251	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s909727	not timed: a column of the result has no name a caller can read as a field: '#Questions', 'Avg#Answers'	
+sede	s910439	not timed: a column of the result has no name a caller can read as a field: 'Question Score', 'Post Link'	
+sede	s910828	1.30	0
+sede	s911065	not timed: a column of the result has no name a caller can read as a field: 'Date Asked'	
+sede	s912527	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s912558	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s91294	not timed: not one SELECT: DeclareVariable, Select	
+sede	s913361	0.93	153
+sede	s913437	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s914598	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s915293	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s916428	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s916503	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s917324	1.03	100
+sede	s917475	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s918265	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s919933	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link', ''	
+sede	s920202	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s920677	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s92171	1.10	100
+sede	s924185	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s924192	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s925600	not timed: not one SELECT: DeclareVariable, Select	
+sede	s927857	not timed: two columns of the result share a name	
+sede	s92788	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s928171	2.95	1
+sede	s928427	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s929919	0.95	0
+sede	s930117	not timed: arguments and text disagree: the reference names @beg, which is no argument of the item	
+sede	s931088	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s93526	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s935283	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s936715	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Post Link'	
+sede	s93738	2.31	135
+sede	s93817	not timed: arguments and text disagree: the reference names @TagName, which is no argument of the item	
+sede	s939849	2.62	0
+sede	s940632	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s941969	not timed: a column of the result has no name a caller can read as a field: '#Questions'	
+sede	s942028	not timed: not one SELECT: DeclareVariable, Select	
+sede	s942371	not timed: a column of the result has no name a caller can read as a field: '# answers', '# views', '# score'	
+sede	s942396	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s942475	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s942742	not timed: a column of the result has no name a caller can read as a field: '# answers', '# accepted answers', 'fraction accepted'	
+sede	s943053	not timed: a column of the result has no name a caller can read as a field: '# answers', '# accepted answers', 'fraction accepted'	
+sede	s943466	1.64	200
+sede	s94348	not timed: two columns of the result share a name	
+sede	s945115	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'Post Link'	
+sede	s946327	1.80	26
+sede	s947115	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Comment Link', 'Post Link'	
+sede	s947297	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s949713	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s951634	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s95176	not timed: not one SELECT: DeclareVariable, Select	
+sede	s952283	not timed: calls a function whose value changes between two calls: GETDATE	
+sede	s952654	0.88	0
+sede	s95333	1.68	1
+sede	s95335	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s95383	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s954166	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s954184	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s954228	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s954468	not timed: not one SELECT: DeclareVariable, Select	
+sede	s954586	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s954670	0.87	22
+sede	s957159	0.88	53
+sede	s957160	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s959004	not timed: a column of the result has no name a caller can read as a field: '#'	
+sede	s960343	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s960344	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s960985	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s962170	not timed: a column of the result has no name a caller can read as a field: 'Question Date', 'Accepted Answer', 'Question ID', 'Question Title'	
+sede	s965561	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s96700	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link', 'Post Length', 'Weighted Score'	
+sede	s967824	1.11	9
+sede	s968125	not timed: a column of the result has no name a caller can read as a field: '', ''	
+sede	s968190	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s969110	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s969131	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Total Answers', 'MA Accepted', 'OA Accepted', 'MA Total Score', 'OA Total Score'	
+sede	s969187	0.14	1
+sede	s96927	0.24	243
+sede	s969301	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s969930	not timed: a column of the result has no name a caller can read as a field: 'User Link', 'Comment Link', 'Post Link'	
+sede	s970242	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s970822	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s973905	not timed: a column of the result has no name a caller can read as a field: 'Post Link', 'User Link'	
+sede	s97471	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s975031	1.62	1188
+sede	s975438	not timed: a column of the result has no name a caller can read as a field: '#', 'User Link'	
+sede	s976183	not timed: does not parse: Incorrect syntax near 'Time'.	
+sede	s97651	not timed: not one SELECT: DeclareVariable, DeclareVariable, Select	
+sede	s977630	0.03	0
+sede	s97777	not timed: a column of the result has no name a caller can read as a field: 'Tag Link'	
+sede	s977856	not timed: a column of the result has no name a caller can read as a field: 'Num Answers', 'User Link'	
+sede	s978207	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s98005	1.66	60
+sede	s980053	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s980157	0.10	55
+sede	s980512	5.70	134258
+sede	s985575	not timed: not one SELECT: DeclareVariable, Select	
+sede	s98827	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s988294	not timed: a column of the result has no name a caller can read as a field: 'Question ID', 'Answer ID', 'Question Date', 'Answer Date', 'Question Closed Date', 'Questioner ID', 'Questioner Name', 'Question Title'	
+sede	s988306	not timed: a column of the result has no name a caller can read as a field: 'Answer ID', 'Questioner ID', 'Questioner Name', 'Question ID'	
+sede	s989072	1.00	0
+sede	s990313	not timed: a column of the result has no name a caller can read as a field: 'Comment Link', 'User Link'	
+sede	s991617	not timed: a column of the result has no name a caller can read as a field: 'User Link'	
+sede	s992744	not timed: a column of the result has no name a caller can read as a field: ''	
+sede	s99348	not timed: a column of the result has no name a caller can read as a field: 'Post Link'	
+sede	s994440	not timed: not one SELECT: DeclareVariable, Select	
+sede	s995148	not timed: two columns of the result share a name	

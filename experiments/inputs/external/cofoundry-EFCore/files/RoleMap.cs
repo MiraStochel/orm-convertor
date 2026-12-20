@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/RoleMap.cs.
-// Unchanged apart from this note.
 using Cofoundry.Core.EntityFramework;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

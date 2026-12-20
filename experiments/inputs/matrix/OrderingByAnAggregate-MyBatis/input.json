@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindOrderingByAnAggregateMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindOrderingByAnAggregate",
+      "name": "FindResult",
       "args": {},
       "ordered": true,
       "fields": [ "ProductId", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindOrderingByAnAggregate.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

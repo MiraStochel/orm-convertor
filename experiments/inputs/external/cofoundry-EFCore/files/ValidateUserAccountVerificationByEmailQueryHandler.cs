@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/ValidateUserAccountVerificationByEmailQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -63,9 +59,6 @@ public class ValidateUserAccountVerificationByEmailQueryHandler
             throw new InvalidUserAccountVerificationRequestException(query, "Request received through an invalid route (incorrect user area)");
         }
 
-        // Excerpt note: rewritten - FilterById as the Where it wraps (UserQueryExtensions), its argument evaluated
-        // before the query, as the call evaluates it. The project's text:
-        // var email = await _dbContext
             // .Users
             // .AsNoTracking()
             // .FilterById(tokenResult.Data.UserId)

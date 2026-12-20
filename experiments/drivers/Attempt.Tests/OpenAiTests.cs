@@ -151,7 +151,7 @@ public sealed class OpenAiTests : IDisposable
         Assert.Equal(3, exit);
         var row = run.Row(attempt);
         Assert.Equal("failed", row["status"]);
-        Assert.Contains("HTTP 503", row["note"]);
+        Assert.Contains("cause: HTTP error before any output; HTTP 503", row["note"]);
         Assert.Contains("overloaded", row["note"]);
         Assert.NotEqual(string.Empty, row["startedUtc"]);
         Assert.NotEqual(string.Empty, row["seconds"]);
@@ -174,6 +174,119 @@ public sealed class OpenAiTests : IDisposable
         Assert.Equal("fine", run.Reply(attempt));
     }
 
+    /// <summary>The time bound cuts a request whose output began: truncated with the text received. Before any output it is a failed request.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task The_time_bound_after_the_output_began_truncates_and_before_it_fails(bool began)
+    {
+        await using var server = await StubServer.StartAsync(async (_, response) =>
+        {
+            response.ContentType = "text/event-stream";
+            if (began)
+            {
+                await response.WriteAsync($"data: {Chunk("FILE: A.cs | CSharpEntity\n")}\n\n");
+            }
+
+            await response.Body.FlushAsync();
+            try
+            {
+                await Task.Delay(TimeSpan.FromSeconds(30), response.HttpContext.RequestAborted);
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        });
+        var settings = Settings(server.Url);
+        settings["extra"]!["timeoutSeconds"] = 2;
+        run.Producer("m1", settings);
+        var attempt = run.Cell("c0000000010", "m1", "prompt\n")[0];
+
+        var (exit, output, error) = await run.MakeAsync("m1");
+
+        var row = run.Row(attempt);
+        if (began)
+        {
+            Assert.True(exit == 0, output + error);
+            Assert.Equal("truncated", row["status"]);
+            Assert.Contains("cut by the time bound of 2 s after the output began", row["note"]);
+            Assert.Equal("FILE: A.cs | CSharpEntity\n", run.Reply(attempt));
+        }
+        else
+        {
+            Assert.Equal(3, exit);
+            Assert.Equal("failed", row["status"]);
+            Assert.Contains("cause: no output within the time bound", row["note"]);
+            Assert.False(run.HasReply(attempt));
+        }
+    }
+
+    /// <summary>A reply that holds a name of prompts/forbidden.txt is refused, with the reason in the note and the reply kept beside it.</summary>
+    [Fact]
+    public async Task A_reply_that_holds_a_forbidden_name_is_refused()
+    {
+        await using var server = await StubServer.StartAsync(async (_, response) =>
+            await StubServer.EventsAsync(response, Chunk("As the orm-CONVERTOR would write it: class A {}"), Chunk(finish: "stop"), UsageChunk, "[DONE]"));
+        Directory.CreateDirectory(Path.Combine(run.Root, "prompts"));
+        File.WriteAllText(Path.Combine(run.Root, "prompts", "forbidden.txt"), "# names\nORMConvertor\norm-convertor\n");
+        run.Producer("m1", Settings(server.Url));
+        var attempt = run.Cell("c0000000011", "m1", "prompt\n")[0];
+
+        var (exit, _, _) = await run.MakeAsync("m1");
+
+        Assert.Equal(3, exit);
+        var row = run.Row(attempt);
+        Assert.Equal("refused", row["status"]);
+        Assert.Contains("the reply holds the forbidden name 'orm-convertor'", row["note"]);
+        Assert.False(run.HasReply(attempt));
+        Assert.Contains("orm-CONVERTOR", File.ReadAllText(run.AttemptFile(attempt, "refused-1.md")));
+        Assert.Equal("1000", row["tokensIn"]);
+    }
+
+    /// <summary>
+    /// The run's copy of the producer settings prices the attempt, and a producer file that defines
+    /// another request than that copy stops the call before anything is sent.
+    /// </summary>
+    [Fact]
+    public async Task The_settings_the_run_recorded_price_the_attempt_and_a_changed_request_sends_nothing()
+    {
+        await using var server = await StubServer.StartAsync(async (_, response) =>
+            await StubServer.EventsAsync(response, Chunk("fine"), Chunk(finish: "stop"), UsageChunk, "[DONE]"));
+        var recorded = Settings(server.Url);
+        recorded["key"] = "m1";
+        recorded["prices"]!["usdPerMillionIn"] = 4;
+        File.WriteAllText(Path.Combine(run.Folder, "run.json"), new JsonObject
+        {
+            ["protocol"] = "draft",
+            ["seed"] = 20261208,
+            ["producers"] = new JsonArray("m1"),
+            ["producerSettings"] = new JsonObject { ["m1"] = recorded.DeepClone() },
+        }.ToJsonString());
+
+        // The file has the prices of a later day and an operational field more: the request is the same.
+        var file = Settings(server.Url);
+        file["extra"]!["timeoutSeconds"] = 120;
+        run.Producer("m1", file);
+        var attempt = run.Cell("c0000000012", "m1", "prompt\n")[0];
+
+        var (exit, output, error) = await run.MakeAsync("m1");
+
+        Assert.True(exit == 0, output + error);
+
+        // 1000 input tokens at the recorded 4 USD and 500 output tokens at 10 USD per million.
+        Assert.Equal("0.009", run.Row(attempt)["costUsd"]);
+
+        // Another output cap in the file: nothing is sent.
+        file["maxTokens"] = 8192;
+        run.Producer("m1", file);
+        var second = run.Cell("c0000000013", "m1", "prompt\n")[0];
+        (exit, _, error) = await run.MakeAsync("m1");
+        Assert.Equal(2, exit);
+        Assert.Contains("maxTokens", error);
+        Assert.Single(server.Requests);
+        Assert.Equal(string.Empty, run.Row(second)["status"]);
+    }
+
     [Fact]
     public async Task A_stream_that_breaks_is_a_failed_request_with_the_tokens_it_reported()
     {
@@ -187,6 +300,7 @@ public sealed class OpenAiTests : IDisposable
         Assert.Equal(3, exit);
         var row = run.Row(attempt);
         Assert.Equal("failed", row["status"]);
+        Assert.Contains("cause: the stream ended before the reply was complete, after the output began", row["note"]);
         Assert.Equal("1000", row["tokensIn"]);
         Assert.Equal("0.007", row["costUsd"]);
         Assert.False(run.HasReply(attempt));
@@ -283,6 +397,54 @@ public sealed class OpenAiTests : IDisposable
         // Without --seed the seed of the manifest is used, and it is printed.
         Assert.Contains("seed 20261208", (await run.MakeAsync("m1", "--dry-run")).Output);
         Assert.False(Directory.Exists(Path.Combine(run.Folder, "attempts")));
+    }
+
+    [Fact]
+    public async Task The_local_model_of_the_folder_sends_every_setting_of_its_file_as_the_server_reads_it()
+    {
+        var folder = new DirectoryInfo(AppContext.BaseDirectory);
+        while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "producers", "qwen3-5-9b-local.json")))
+        {
+            folder = folder.Parent;
+        }
+
+        if (folder is null)
+        {
+            Assert.Skip("producers/qwen3-5-9b-local.json was not found above the test program.");
+        }
+
+        await using var server = await StubServer.StartAsync(async (_, response) =>
+            await StubServer.EventsAsync(response, Chunk("reply"), Chunk(finish: "stop"), UsageChunk, "[DONE]"));
+        var settings = JsonNode.Parse(File.ReadAllText(Path.Combine(folder.FullName, "producers", "qwen3-5-9b-local.json")))!.AsObject();
+        settings["url"] = server.Url + "/v1";
+        settings.Remove("maxPromptCharacters");
+        run.Producer("qwen3-5-9b-local", settings);
+        run.Cell("c0000000014", "qwen3-5-9b-local", "prompt\n");
+
+        var (exit, output, error) = await run.MakeAsync("qwen3-5-9b-local");
+
+        Assert.True(exit == 0, output + error);
+        var body = Assert.Single(server.Requests).Json;
+        if (Environment.GetEnvironmentVariable("ATTEMPT_TESTS_BODY_OUT") is { Length: > 0 } dump)
+        {
+            File.WriteAllText(dump, body.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+        }
+
+        // The fields of the file, in the names of the request body: maxTokens as max_tokens, the fields of extra as they stand, the driver's own settings left out.
+        Assert.Equal(settings["model"]!.GetValue<string>(), body["model"]!.GetValue<string>());
+        Assert.Equal(settings["temperature"]!.GetValue<double>(), body["temperature"]!.GetValue<double>());
+        Assert.Equal(settings["seed"]!.GetValue<long>(), body["seed"]!.GetValue<long>());
+        Assert.Equal(settings["maxTokens"]!.GetValue<int>(), body["max_tokens"]!.GetValue<int>());
+        Assert.Null(body["maxTokens"]);
+        foreach (var (name, value) in settings["extra"]!.AsObject().Where(pair => pair.Key is not ("timeoutSeconds" or "maxToolCalls" or "reasoningTokensInOutput" or "headers")))
+        {
+            Assert.True(JsonNode.DeepEquals(value, body[name]), name);
+        }
+
+        Assert.Null(body["timeoutSeconds"]);
+        Assert.Null(body["maxToolCalls"]);
+        Assert.Null(body["tools"]);
+        Assert.True(body["stream"]!.GetValue<bool>());
     }
 
     [Fact]

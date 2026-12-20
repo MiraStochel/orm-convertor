@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRenderDetailsByIdRangeQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -71,9 +67,6 @@ public class GetPageRenderDetailsByIdRangeQueryHandler
             throw new InvalidOperationException($"{nameof(PublishStatusQuery)}.{nameof(PublishStatusQuery.SpecificVersion)} not supported in {nameof(GetPageRenderDetailsByIdRangeQuery)}");
         }
 
-        // Excerpt note: left out - FilterByStatus picks its filter by the status the caller passes - with the publish date for Published, without
-        // it otherwise -, so the query is chosen at run time, which the tool does not read. The project's text:
-        // var dbResults = await _dbContext
             // .PagePublishStatusQueries
             // .AsNoTracking()
             // .Include(v => v.PageVersion)
@@ -99,7 +92,7 @@ public class GetPageRenderDetailsByIdRangeQueryHandler
         return await _dbContext
             .PageVersionBlocks
             .AsNoTracking()
-            .Where(p => !p.PageBlockType.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.PageBlockType.IsArchived)
             .Where(m => versionIds.Contains(m.PageVersionId))
             .ToArrayAsync();
     }

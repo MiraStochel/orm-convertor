@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindRoundingAndSquareRoot.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindRoundingAndSquareRoot",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "RoundedPrice", "PriceRoot" ],
       "returns": "projection",
-      "reference": "reference/FindRoundingAndSquareRoot.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

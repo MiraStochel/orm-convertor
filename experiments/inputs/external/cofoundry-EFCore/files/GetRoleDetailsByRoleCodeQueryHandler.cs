@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Roles/Queries/GetRoleDetailsByRoleCodeQueryHandler.cs.
-// Unchanged apart from this note.
 using System.Collections.ObjectModel;
 using Cofoundry.Domain.Data;
 

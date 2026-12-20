@@ -1,0 +1,56 @@
+leftType	leftValue	rightType	rightValue	expected	rule
+null		null		same	NULL equals NULL alone
+null		int	0	differs	NULL equals NULL alone
+null		string	null	differs	NULL equals NULL alone
+int	5	decimal	5.0	same	integers and decimals compare exactly, by value
+int	5	decimal	5.5	differs	integers and decimals compare exactly
+long	3000000001	decimal	3000000000	differs	integers and decimals compare exactly, no tolerance
+long	3000000001	long	3000000000	differs	integers compare exactly
+decimal	0.1	decimal	0.10	same	decimals compare by value, the scale does not count
+decimal	1.0000000001	decimal	1	differs	decimals compare exactly, no tolerance
+decimal	0.0000000001	int	0	differs	decimals and integers compare exactly, no tolerance
+short	7	long	7	same	integer types compare as whole numbers
+byte	127	int	127	same	integer types compare as whole numbers
+double	0.1	decimal	0.1	same	a floating side: tolerance 1e-9 relative, at least 1e-9 absolute
+double	1.0000000000001	decimal	1	same	a floating side: within the tolerance
+double	1.001	decimal	1	differs	a floating side: outside the tolerance
+double	0.0000000001	int	0	same	a floating side: within the absolute tolerance of 1e-9
+double	3000000001	long	3000000000	same	a floating side: the tolerance is relative to the larger value
+double	2.5	double	2.5000000001	same	a floating side: within the tolerance
+float	0.1	decimal	0.1	same	a single-precision value is its shortest round-trip decimal, 0.1 and not 0.100000001490116
+float	0.1	double	0.1	same	a single-precision value is its shortest round-trip decimal
+float	1.1	decimal	1.1	same	a single-precision value is its shortest round-trip decimal
+float	16777216	int	16777216	same	a single-precision value is its shortest round-trip decimal
+float	0.1	decimal	0.2	differs	a floating side: outside the tolerance
+enum	Green	string	Green	same	an enumeration against a text compares by its name
+enum	Green	string	green	differs	an enumeration against a text compares by its name, letter case counts
+enum	Green	int	1	same	an enumeration against a number compares by its underlying number (Java: its ordinal)
+enum	Green	int	2	differs	an enumeration against a number compares by its underlying number (Java: its ordinal)
+enum	Green	decimal	1	same	an enumeration against a number compares by its underlying number (Java: its ordinal)
+enum	Green	enum	Green	same	two enumerations compare by name
+enum	Green	enum	Blue	differs	two enumerations compare by name
+enum	Green	bool	true	differs	an enumeration never equals a flag
+bool	true	bool	true	same	a flag equals a flag of the same value
+bool	true	bool	false	differs	a flag equals a flag of the same value
+bool	true	int	1	differs	a flag never equals a number
+bool	false	int	0	differs	a flag never equals a number
+bool	true	string	true	differs	a flag never equals a text
+string	5	int	5	differs	a text never equals a number
+string	abc	string	ABC	differs	text compares exactly, letter case counts
+string	abc	string	abc 	differs	text compares exactly, trailing spaces count
+char	a	string	a	same	a character is the text of one character
+datetime	2024-01-31T10:20:30.1234	datetime	2024-01-31T10:20:30.1239	same	moments compare as ISO text with milliseconds: a difference below a millisecond is cut away
+datetime	2024-01-31T10:20:30.123	datetime	2024-01-31T10:20:30.124	differs	moments compare as ISO text with milliseconds
+date	2024-01-31	datetime	2024-01-31T00:00:00	same	a date is the moment of its midnight
+date	2024-01-31	datetime	2024-01-31T00:00:01	differs	a date is the moment of its midnight
+datetime	2024-01-31T00:00:00	string	2024-01-31T00:00:00.000	differs	a text never equals a moment
+datetimeoffset	2024-01-31T10:20:30+01:00	datetimeoffset	2024-01-31T10:20:30+01:00	same	a moment with an offset compares as ISO text with milliseconds and the offset
+datetimeoffset	2024-01-31T10:20:30+01:00	datetimeoffset	2024-01-31T09:20:30+00:00	differs	a moment with an offset compares as text: the same instant under another offset differs
+datetimeoffset	2024-01-31T10:20:30+00:00	datetime	2024-01-31T10:20:30	differs	a moment with an offset never equals one without
+time	13:45:30.1234567	time	13:45:30.1239	same	times compare as hh:mm:ss.fff: a difference below a millisecond is cut away
+time	13:45:30.123	time	13:45:30.124	differs	times compare as hh:mm:ss.fff
+guid	6F9619FF-8B86-D011-B42D-00C04FC964FF	guid	6f9619ff-8b86-d011-b42d-00c04fc964ff	same	a GUID compares as its lower-case text
+guid	6F9619FF-8B86-D011-B42D-00C04FC964FF	string	6f9619ff-8b86-d011-b42d-00c04fc964ff	same	a GUID compares as its lower-case text, also against a text
+guid	6F9619FF-8B86-D011-B42D-00C04FC964FF	string	6F9619FF-8B86-D011-B42D-00C04FC964FF	differs	a GUID compares as its lower-case text, also against a text
+bytes	0x0102ff	bytes	0x0102FF	same	bytes compare as lower-case hexadecimal text
+bytes	0x0102	bytes	0x010203	differs	bytes compare as lower-case hexadecimal text

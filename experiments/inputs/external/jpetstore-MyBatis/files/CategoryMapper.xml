@@ -16,10 +16,7 @@
        limitations under the License.
 
 -->
-<!--
-  Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/CategoryMapper.xml.
-  Unchanged apart from this note.
--->
+<!-- This file was modified from its original. -->
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -32,7 +29,7 @@
       CATID AS categoryId,
       NAME,
       DESCN AS description
-    FROM CATEGORY
+    FROM {{schema}}.CATEGORY
     WHERE CATID = #{categoryId}
   </select>
 
@@ -41,7 +38,7 @@
       CATID AS categoryId,
       NAME,
       DESCN AS description
-    FROM CATEGORY
+    FROM {{schema}}.CATEGORY
   </select>
 
 </mapper>

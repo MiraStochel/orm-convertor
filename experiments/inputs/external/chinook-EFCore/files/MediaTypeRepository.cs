@@ -1,7 +1,4 @@
-﻿// Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataEF/Repositories/MediaTypeRepository.cs.
-// Changed: the read-only methods are kept and MediaTypeExists, Add, Update, Delete are left
-// out, because they write or only serve writing. See README.md in the folder above.
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Chinook.DataEF;
 using Chinook.Domain.Repositories;

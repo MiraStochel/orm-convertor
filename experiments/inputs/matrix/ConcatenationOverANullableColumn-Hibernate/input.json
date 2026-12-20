@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindConcatenationOverANullableColumn.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindConcatenationOverANullableColumn",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CustomerId", "Label" ],
       "returns": "projection",
-      "reference": "reference/FindConcatenationOverANullableColumn.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

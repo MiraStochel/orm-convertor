@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindRoundingAndSquareRootMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindRoundingAndSquareRoot",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "RoundedPrice", "PriceRoot" ],
       "returns": "projection",
-      "reference": "reference/FindRoundingAndSquareRoot.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

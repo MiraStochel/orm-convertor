@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindAverageInFloatingPointMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindAverageInFloatingPoint",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "AverageQuantity" ],
       "returns": "projection",
-      "reference": "reference/FindAverageInFloatingPoint.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -16,10 +16,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from apache/ambari at a01b674, ambari-server/src/main/java/org/apache/ambari/server/orm/entities/AlertGroupEntity.java.
- * Changed: of its 6 named queries, 1 the tool reads in no form is left out, each with a note above it; the rest stand as the project wrote them. See README.md.
- */
+// This file was modified from its original.
 package org.apache.ambari.server.orm.entities;
 
 import java.util.Collections;
@@ -69,7 +66,6 @@ import jakarta.persistence.UniqueConstraint;
     @NamedQuery(
         name = "AlertGroupEntity.findByNameInCluster",
         query = "SELECT alertGroup FROM AlertGroupEntity alertGroup WHERE alertGroup.groupName = :groupName AND alertGroup.clusterId = :clusterId"),
-    // Excerpt note: "AlertGroupEntity.findByAssociatedDefinition" is left out: it asks MEMBER OF a many-to-many with the whole entity as the parameter, which the tool reads in no form.
     @NamedQuery(
         name = "AlertGroupEntity.findServiceDefaultGroup",
         query = "SELECT alertGroup FROM AlertGroupEntity alertGroup WHERE alertGroup.clusterId = :clusterId AND alertGroup.serviceName = :serviceName AND alertGroup.isDefault = 1"),

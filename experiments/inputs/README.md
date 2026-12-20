@@ -7,10 +7,10 @@ The frozen inputs of the experiment. An input is the code of one source framewor
 | Set | Inputs | Items | Content |
 |---|---|---|---|
 | `matrix/` | 312 | 312 | 58 query categories, each in every source framework that can state it. One query per input. |
-| `external/` | 6 | 0 | excerpts of five open-source projects. No items: judged to level 3. |
-| `benchmark/` | 457 | 457 | the queries of three public benchmark query sets, in Dapper, each over the data set of its benchmark, which is not in git. One query per input. |
-| `adversarial-model/` | 18 | 109 | inputs chosen because a model is expected to err. Each is made for one target. |
-| `adversarial-tool/` | 9 | 44 | inputs chosen because the tool refuses or loses them. Each is made for one target. |
+| `external/` | 6 | 13 | excerpts of five open-source projects, cut to what the tool reads. `jpetstore-MyBatis` has 13 items and is judged to level 4; the other five have none and are judged to level 3. |
+| `benchmark/` | 452 | 452 | the queries of three public benchmark query sets, in Dapper, each over the data set of its benchmark, which is not in git. One query per input. |
+| `adversarial-model/` | 19 | 111 | inputs chosen because a model is expected to err. Each is made for one target. |
+| `adversarial-tool/` | 9 | 42 | inputs chosen because the tool refuses or loses them. Each is made for one target. |
 | `untranslatable/` | 4 | 27 | inputs whose translation needs information the input does not hold, with control items that are translatable. |
 
 | Source | `matrix` | `external` |
@@ -22,7 +22,7 @@ The frozen inputs of the experiment. An input is the code of one source framewor
 | `EclipseLink` | 44 | 1 |
 | `MyBatis` | 57 | 1 |
 
-Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 0.84 MB. `benchmark/` 3 873 files, 17 MB.
+Size on disk, with CRLF: `matrix/` 2 310 files, 2.06 MB. `external/` 235 files, 0.94 MB. `benchmark/` 3 836 files, 7.77 MB.
 
 ## `matrix/<Category>-<Source>/`
 
@@ -30,11 +30,12 @@ Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 
 |---|---|
 | `files/` | the entity files of the source framework over one domain of seven tables, then the query files of the category. The entity files are the same in every input of a framework. |
 | `schema`, `fixture` | `_shared/shop-schema.sql` and `_shared/shop-fixture.sql`: the seven `Shop…` tables, without and with their rows. Neither creates the schema. |
-| item | one, named `Find<Category>`. `args` are in the order the caller binds them. |
-| `reference/Find<Category>.sql` | the T-SQL text of the category as its Dapper source writes it. The same text in every input of a category. |
+| item | one, named `FindResult` in every input. `args` are in the order the caller binds them. |
+| `reference/FindResult.sql` | the T-SQL text of the category as its Dapper source writes it. The same text in every input of a category. |
 | `stratum` | `{ "kind": "query category", "category": "<Category>" }` |
 
 - A source file carries no comment. The comment each file opened with at its origin was removed.
+- No name tells the category: the item, the query file (`FindResult.sql`, `.jpql`, `.hql`, `.query.cs`, `.query.java`, `FindResultMapper.xml`), a MyBatis namespace and statement `id` are `FindResult` (`findResult` in Java) in every input, and the category is only in the folder name and `stratum`, which no prompt holds. Until 2026-12-20 they were named `Find<Category>`, which a prompt showed (`../CHANGELOG.md`).
 - The category `NativeSqlInCode` has no Dapper source. Its reference is the SQL its sources hand over in code, with the parameter written as `@minPrice`.
 - Eight categories take arguments. Two of them bind an array, which the reference writes as `IN @ids`.
 - Five categories are `ordered`. In each, the ordering fixes the order of every row the reference returns.
@@ -52,27 +53,29 @@ Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 
 | `keycloak-Hibernate` | keycloak/keycloak | `5cbbdeb` | Apache-2.0 | 22 |
 
 - `files/` holds the code files of the excerpt in one folder, in the order entities first, queries after.
-- `schema.sql` is the schema of the excerpt's tables. `fixture.sql` is the same script: the tables have no rows.
+- `schema.sql` is the schema of the excerpt's tables. In five inputs `fixture.sql` is the same script and the tables have no rows. In `jpetstore-MyBatis` it adds the project's sample data and four orders with their statuses and line items written for the input (its `NOTICE.md`). Neither script opens with a note: the note of each is in `NOTICE.md`, because the DDL of `schema.sql` is the database section of a prompt of the variant `schema`.
 - `LICENSE.txt` is the licence of the project. `NOTICE.md` names the project, its commit and what was taken, lists every change made to the excerpt, and reproduces the project's NOTICE file where it has one.
-- A file is the project's text with the changes its notes mark. A note begins with `Excerpt note:`.
+- A file is the project's text with the changes `NOTICE.md` lists under *Changes in the files*. The files hold no note: until 2026-12-20 each change was marked by a comment beginning `Excerpt note:`, some naming "the tool" and some quoting the project's original text, and a prompt showed them (`../CHANGELOG.md`). A changed file of a project under the Apache License 2.0 keeps one line saying that it was modified from its original.
+- The excerpts were cut to what the tool reads: statements that write are left out, and constructs the tool does not read (query extensions, element collections, navigations to entities outside the excerpt, queries chosen at run time) are rewritten or left out, each listed in `NOTICE.md`. The code is the projects' own, but its subset was chosen by the tool, so `external` measures the producers over the part of real code the tool takes, not over real code as it stands (`../METHODOLOGY.md` 3.1, 11).
 - 81 files of the three .NET inputs begin with a byte order mark, as the excerpt has them. A renderer of prompts has to drop it.
-- The code names the schema of its project or none. The scripts write `{{schema}}`.
+- The code names the schema of its project or none; the mapper documents of `jpetstore-MyBatis` write `{{schema}}`, so that the SQL they hold reads the schema of an attempt. The scripts write `{{schema}}`.
+- `jpetstore-MyBatis` has one item per `<select>` of its mapper documents but `getSequence`, whose parameter is an object no argument of an item can give: 13 items, named after the mapper method with an upper-case first letter. Their references were written by hand and are `source-run`: `check/source`, the input's own files as a MyBatis reply, agrees on every item. Its `NOTICE.md`, *The items of this input*, says how the arguments, fields and order were chosen. The other five inputs have no items.
 - `stratum` is `{ "kind": "case study", "category": "<project>" }`.
 
 ## `benchmark/<set>-<query>-Dapper/`
 
 | Set | Queries of the catalog | Inputs | Categories (inputs) | Data set (`../datasets/README.md`) | `firstPublic` |
 |---|---|---|---|---|---|
-| `ldbc` | 41 | 39 | LDBC SNB interactive short (7), interactive complex (14), business intelligence (18) | LDBC SNB Interactive v1, scale factor 1 | 2026-09-30, the day the T-SQL texts were first committed; the specification of the queries is older |
-| `fiben` | 237 | 137 | FIBEN non-nested (70), nested of type N (22), A (24), J (11), JA (10) | FIBEN, `data.zip` of the benchmark | 2020-12-06, the commit of the benchmark |
-| `sede` | 1 714 | 281 | SEDE (281) | the data dump of dba.stackexchange.com of 2024-04-06 | the day the author created the query, 2010 to 2020 |
+| `ldbc` | 41 | 38 | LDBC SNB interactive short (7), interactive complex (13), business intelligence (18) | LDBC SNB Interactive v1, scale factor 1 | 2026-09-30, the day the T-SQL texts were first committed; the specification of the queries is older |
+| `fiben` | 237 | 139 | FIBEN non-nested (70), nested of type N (22), A (26), J (11), JA (10) | FIBEN, `data.zip` of the benchmark | 2020-12-06, the commit of the benchmark |
+| `sede` | 1 714 | 275 | SEDE (275) | the data dump of dba.stackexchange.com of 2024-04-06 | the day the author created the query, 2010 to 2020 |
 
 | Part | Content |
 |---|---|
 | `files/` | the Dapper entity class of every table the query reads, one file each, and the query as `<Item>.sql` |
 | `schema.sql` | those tables with their keys, and the foreign keys among them, as the loaded data set has them |
 | `fixture` | `_shared/<set>-fixture.sql`: no rows. It stops where the data set is not loaded into the server and makes a synonym for each of its tables in the schema of the attempt |
-| item | one: `LdbcIc1`, `Fiben17`, `Sede1308`. `args` are the example values of the catalog. `ordered` is `false`: the ordering key of a benchmark query need not fix the order of its rows |
+| item | one: `LdbcIc2`, `Fiben11`, `Sede1308`. `args` are the example values of the catalog. `ordered` is `false`: the ordering key of a benchmark query need not fix the order of its rows |
 | `reference/<Item>.sql` | the text of the query itself, `unverified` |
 | `stratum` | `{ "kind": "benchmark query", "category": "<category>" }` |
 | `NOTICE.md`, `LICENSE.txt` | the benchmark, its publication and licence; for `sede` the title, the licence version and the address of the query, which names its author. `ldbc` has no `LICENSE.txt`: its texts are this repository's |
@@ -88,13 +91,14 @@ Size on disk, with CRLF: `matrix/` 2 310 files, 2.07 MB. `external/` 220 files, 
 | it calls a function whose value changes between two calls (`GETDATE`) | | | 94 |
 | it returns no row over the data: a reference without a row tells no translation from another | | 97 | 71 |
 | it fails over the data with its arguments, or its arguments and its text disagree | | | 66 |
-| a second run returns other rows | | 2 | 37 |
+| a second run returns other rows, compared as the judges compare rows | | | 35 |
+| its rows depend on an order the text leaves open: a `TOP` that keeps some of the rows its ordering leaves tied, or has no ordering; a `STRING_AGG` without `WITHIN GROUP`; a window function such as `ROW_NUMBER` or `NTILE` over tied rows | 1 | | 8 |
 | two columns of the result share a name | | | 18 |
 | it reads something that is no table of the data set | | | 8 |
-| no result within 30 seconds | 2 | 1 | 4 |
+| takes more than 30 seconds with a cold cache (`_import/benchmarks/slow.tsv`) | 2 | 1 | 4 |
 
-- The time limit depends on the load of the server during the import: `bi6` and `bi18` of LDBC passed it in one import and not in another. The inputs are those of the import of 2026-12-19.
-- A query whose rows are cut by `TOP` under an ordering that does not fix them may return other rows from another plan. The second run catches the texts where that showed, not every one.
+- The time rule is measured once, not at every import (`_import/README.md`, *The time rule*): every query the earlier rules admit was run once after the buffer pool was emptied (`DBCC DROPCLEANBUFFERS`), on a server that ran nothing else, with a limit of 120 seconds, the judges' limit of an item; the queries over 30 seconds are listed in `_import/benchmarks/slow.tsv` (`fiben` q205, `ldbc` bi14 and bi19, `sede` s701531, s750867, s861093 and s87969), beside the times of all of them in `timing.tsv`, and the import leaves out what the list names. Measured on 2026-12-20 in 21 minutes on the measuring machine, turbo on; the inputs are those of the import that followed it the same evening. Before, the rule timed every import anew, and `bi6` and `bi18` of LDBC passed it in one import and not in another: with a cold cache on an idle server they take less than 30 seconds.
+- The rule of an open order runs variants of the text that return its rows where the text fixes them: every `TOP` keeping all tied rows (`WITH TIES`, or no `TOP` where it has no ordering), every `STRING_AGG` ordered by its value both ways, every order-dependent window function with its ordering broken both ways (`_import/README.md`). It depends on the data alone, not on the plan; the second run stays as a net for what the variants do not cover. The import of 2026-12-20 applies it with the others.
 - `sede` loses more than half of its queries to the first rule: the authors name their columns for the Data Explorer, with spaces. What stays is a part of the set chosen by a property of the result, not of the query.
 
 **What a number over this population can say.**
@@ -156,21 +160,26 @@ Written by hand for this experiment, each over a small domain of its own or over
 - `referenceVerified` is `source-run` for the items of an input that has a `source` reply, and `unverified` for the others. Where the source is a T-SQL text and the input has no `source` reply, the reference is that text.
 - A reference whose source binds a moment as `datetime` states the conversion itself (`CAST(@p AS datetime)`), because a judge binds a moment argument of a reference as `datetime2`.
 - An input of `adversarial-tool` holds what the tool refused or lost in at least one variant when it was last checked: on 2026-12-17, in the tree that carries the version `2.5.0`, before the tag (instances published from the working tree, not from a tag), by both judges after normalization over every cell of the three sets in both variants. That check moved `FindPriceHistory` and `FindPricesOf` of `Dapper-Hibernate-TF1` into a new input `adversarial-model/Dapper-Hibernate-MF1` over the same domain, and left `FindCoupon` in `Dapper-Hibernate-TF1` as a trap of the tool without a catalog. The check before it was made on 2026-12-16, in the working tree that follows commit `9e10655` with the fixes of that day. The choice was confirmed against instances built from the tag `2.5.0` by `runs/2026-12-17-headline`, which took the tool over every cell of the set in both variants through both judges: after normalization the tool translates one item in both variants, the control `FindProductsBySku` of `EFCore-Dapper-T2`, which stays. Each input of mapping facts names in its `README.md` what the tool did with each item in both variants. The tool changes. Before a run, the choice is checked against the version the run measures, and an item the tool then translates in both variants is taken out: into the input of mapping facts of `adversarial-model` over the same domain where there is one and no run has used it, otherwise as a new input. An item its `README.md` marks as a control (a construct every producer is expected to translate, there to show that the other items of the input are judged) is not taken out on its own: where the items it stands beside stay, it stays, because a new input of a control alone would trap no producer and could show no wrong translation (`../METHODOLOGY.md` 3.2). The choice was checked again on 2026-12-16 after the source methods named `Query` were renamed after their items (*Names of the queries*): of the inputs renamed, only the control `FindProductsBySku` of `EFCore-Dapper-T2` was translated in both variants, and it stays.
-- An input of `adversarial-model` was chosen after trial attempts of models. Those attempts have no record in git and are no result of this experiment (`../PRELIMINARY.md`). The inputs of mapping facts (`…-MF1`) were chosen by the fact a wrong translation rests on, without trial attempts.
+- An input of `adversarial-model` was chosen after trial attempts of models: attempts of Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 through Claude Code, models the runs measure, over designs written with the help of agents running Claude models. Those attempts have no record in git and are no result of this experiment (`../PRELIMINARY.md`). The inputs of mapping facts (`…-MF1`) were chosen by the fact a wrong translation rests on, without trial attempts.
+
+**What a number over these populations can say.**
+
+- Both adversarial populations are defined by what the tool does. An item goes to `adversarial-tool` because the tool refuses or loses it, and to `adversarial-model` among other reasons because the tool translates it: the items the tool translated in both variants were moved there from `adversarial-tool`, and the tool was changed during the weeks these inputs were written. The tool's share over `adversarial-tool` is close to none and over `adversarial-model` close to all by construction. A number over either population shows what the producers do with these constructs, never which producer is better in general; the two are not pooled or set against each other as such evidence.
+- `adversarial-model` was chosen against the very models of Anthropic the runs measure (Opus 5.5, Sonnet 5.5, Haiku 5.5), after trial attempts of them. and designed with the help of its models. Its traps may favour or disfavour Claude models in particular, and models of other vendors, trained on similar public code, may fall into the same traps. A difference between vendors over this population is not read as a difference of the models.
 - `origin.firstPublic` of an input of the three sets is the date of the commit that first added its `input.json` to this repository (`git log --diff-filter=A --format=%ad --date=short -- <input.json>`), a commit that is on `origin/main`: 2026-12-16 for the inputs of commit `9e10655`, 2026-12-17 for the inputs of mapping facts of commit `46ace7b`. No input was public before it. An input made later from the items of another (`Dapper-Hibernate-MF1`) carries the date its items were first public.
 
 ### Names of the queries
 
 - In an input whose items call more than one query, every query has its name in the source: a method of that name in code (`public void FindProductsBySku()` in `FindProductsBySku.query.cs`), the `id` of a mapper statement, the name of a named query, or the name of a bare SQL, HQL or JPQL file. A producer that keeps the names of the source writes the names the judges look for, and the tool names a generated query after the source method, or after the file where the source names no method.
 - The items of `Dapper-Hibernate-M2` are written in lower case (`findTicketsSoldAt`) and its source methods in upper case (`FindTicketsSoldAt`): both judges find a method in another letter case, and a Java target writes the first letter in lower case.
-- An input of `matrix` has one query. Its source keeps the name of its origin: a LINQ source and a query in code declare a method `Query` (`query` in Java). The judges take the one query method of a reply as the query of an input whose items call one query (`../FORMATS.md` 8).
+- An input of `matrix` has one query, named `FindResult` by its item and its file. A LINQ source and a query in code declare a method `Query` (`query` in Java), as at its origin. The judges take the one query method of a reply as the query of an input whose items call one query (`../FORMATS.md` 8).
 
 ## Provenance
 
 - Both sets were written once, on 2026-12-08, by the program in [`_import/`](_import/README.md) from the test data of the translation tool in this repository at commit `a2d23c02006a9274973b5dc833ac61c88e920a1d`. After the import the inputs are plain files. Nothing in a run reads the tool's sources.
 - `origin.from` of every input names the paths it was taken from. It is the one field that names paths of the tool.
 - `origin.firstPublic` of a `matrix` input is the date of the commit that first added its query files. The dates run from 2026-09-29 to 2026-11-01. A query may have stood in the tool's test code in another form a few days earlier.
-- `origin.firstPublic` of an `external` input is the date the excerpt was first committed to this repository (2026-10-13, Cofoundry 2026-10-25). The upstream source is older and has been public longer.
+- `origin.firstPublic` of an input is the earliest date its content is known to be public anywhere. For an `external` input it is the day the upstream repository was created on GitHub (Ambari 2011-09-23, JPetStore 2013-02-10, Keycloak 2013-07-02, Cofoundry 2016-09-05, Chinook 2021-06-22), a lower bound: a file of the excerpt may be younger. `origin.excerptFirstPublic` is the date the excerpt was first committed to this repository (2026-10-13, Cofoundry 2026-10-25). Until 2026-12-20 `firstPublic` held the latter, which put long-public code after the training cutoff of every model (`../CHANGELOG.md`).
 - `matrix` was written during the development of the tool. It is its development set.
 
 ## References
@@ -183,11 +192,13 @@ Every item has a reference. Each was run by the import over the shared fixture i
 | `source-run` | 0 |
 | `unverified` | 0 |
 
+The 13 items of `external/jpetstore-MyBatis` (2026-12-20) are not in the table: their references were written by hand and are `source-run` by `check/source`.
+
 - The comparison used the precision the stored results are written at: a decimal at four or six places, an approximate number at twelve significant digits, a moment at milliseconds.
 - No reference differed from its stored result.
 - `source-run` holds for no item. The source files of the three .NET frameworks are a bare SQL or HQL text, or a method that is not static and does not take the handle, so the .NET judge finds no method to call in them. Five inputs were tried with their source as the target and none ran an item. The files were not rewritten for it.
 
-The check of the folder against `../FORMATS.md` is a command of the import: `dotnet run --project experiments/inputs/_import -- check experiments/inputs --verify "<connection string>"`.
+The check of the folder against `../FORMATS.md` is `exp inputs check` (`../drivers/README.md`). The import has a check of its own, which also runs the references over the fixture: `dotnet run --project experiments/inputs/_import -- check experiments/inputs --verify "<connection string>"`.. It knows the format of the inputs it writes (`matrix`, `external`, `benchmark`), and over the hand-written populations it reports what `FORMATS.md` added for them later (the folder `check/`, a reference named after the query an item calls) as findings that are none.
 
 ## Not in the folder
 

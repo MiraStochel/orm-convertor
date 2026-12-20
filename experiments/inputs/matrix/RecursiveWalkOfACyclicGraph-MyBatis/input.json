@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindRecursiveWalkOfACyclicGraphMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindRecursiveWalkOfACyclicGraph",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId" ],
       "returns": "projection",
-      "reference": "reference/FindRecursiveWalkOfACyclicGraph.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

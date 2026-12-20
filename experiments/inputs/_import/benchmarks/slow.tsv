@@ -1,0 +1,10 @@
+# Measured from 2026-12-20 21:13 UTC on Microsoft SQL Server 2022 (RTM-CU27-GDR) (KB5126934) - 16.0.4305.5 (X64).
+# The queries of timing.tsv over 30 s or past the limit, which the import leaves out.
+# set	query	seconds or timeout
+fiben	q205	77.95
+ldbc	bi14	78.01
+ldbc	bi19	timeout
+sede	s701531	35.76
+sede	s750867	32.64
+sede	s861093	32.80
+sede	s87969	timeout

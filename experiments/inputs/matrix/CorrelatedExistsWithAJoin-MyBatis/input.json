@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindCorrelatedExistsWithAJoinMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindCorrelatedExistsWithAJoin",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
       "returns": "entity",
-      "reference": "reference/FindCorrelatedExistsWithAJoin.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

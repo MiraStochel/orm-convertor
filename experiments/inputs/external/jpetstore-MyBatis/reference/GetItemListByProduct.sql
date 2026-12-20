@@ -1,0 +1,14 @@
+SELECT
+    I.ITEMID,
+    I.LISTPRICE,
+    I.UNITCOST,
+    I.SUPPLIER,
+    I.STATUS,
+    I.ATTR1,
+    I.ATTR2,
+    I.ATTR3,
+    I.ATTR4,
+    I.ATTR5
+FROM {{schema}}.ITEM I
+INNER JOIN {{schema}}.PRODUCT P ON P.PRODUCTID = I.PRODUCTID
+WHERE I.PRODUCTID = @productId

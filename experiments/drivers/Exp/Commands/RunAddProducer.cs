@@ -95,6 +95,9 @@ internal static class RunAddProducer
             manifest["addedProducers"] = added = [];
         }
 
+        // The settings of the added producers are copied whole, as they stand at the addition.
+        manifest["producerSettings"] = RunInit.Snapshot(layout, producers, manifest["producerSettings"] as JsonObject);
+
         foreach (var producer in producers)
         {
             producerList.Add(producer);

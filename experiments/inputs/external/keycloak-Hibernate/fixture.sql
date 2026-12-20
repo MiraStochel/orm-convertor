@@ -1,24 +1,3 @@
--- Excerpt note: this file is not part of keycloak/keycloak; it is the schema of the excerpt's
--- 22 entities and 3 collection tables, transcribed into T-SQL from the project's Liquibase
--- changelogs at 5cbbdeb (model/jpa/src/main/resources/META-INF/jpa-changelog-*.xml), replayed
--- in the order of jpa-changelog-master.xml for the target "mssql": every createTable,
--- addColumn, dropColumn, renameColumn, modifyDataType, add/dropNotNullConstraint,
--- add/dropDefaultValue, add/dropPrimaryKey, add/dropUniqueConstraint and
--- add/dropForeignKeyConstraint that touches these tables, with the changeSets other databases
--- run skipped by their dbms attribute or precondition. Keycloak publishes no DDL script, and
--- its customChange classes carry data, not structure.
---
--- Types as Liquibase renders them for SQL Server: VARCHAR(n) -> varchar(n), NVARCHAR(n) ->
--- nvarchar(n), BOOLEAN -> bit, INT -> int, BIGINT -> bigint, CLOB/TEXT -> varchar(MAX), NCLOB ->
--- nvarchar(MAX), BINARY(n) -> binary(n), TINYBLOB(n) -> varbinary(n). Constraint names are the
--- changelogs' own. Two foreign keys lead out of the excerpt and are left out: KEYCLOAK_ROLE.REALM
--- -> REALM.ID (FK_6VYQFE4CN4WLQ8R6KT5VDSJ5C) and KEYCLOAK_GROUP.ORG_ID -> ORG.ID
--- (FK_GROUP_ORGANIZATION); indexes are left out, the catalog reads none. The default
--- 'sybase-needs-something-here' on two key columns is the project's (changelog 1.4.0).
---
--- {{schema}} is the schema the caller creates; the test suites put these tables, empty, into a
--- schema of their own as the catalog of the excerpt.
-
 CREATE TABLE [{{schema}}].[USER_ENTITY]
 (
     [ID] varchar(36) NOT NULL,

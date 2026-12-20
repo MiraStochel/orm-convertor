@@ -1,6 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Users/EmailDomain.cs.
-// Unchanged apart from this note.
-namespace Cofoundry.Domain.Data;
+﻿namespace Cofoundry.Domain.Data;
 
 /// <summary>
 /// A domain used as part of an email address i.e. the part after

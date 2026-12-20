@@ -16,13 +16,7 @@
        limitations under the License.
 
 -->
-<!--
-  Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/OrderMapper.xml.
-  Changed: the statements that write (insertOrder, insertOrderStatus) are left out; in the
-  selects, the comma-separated tables are written as INNER JOIN ... ON with the same
-  conditions; #{value} becomes #{orderId}; #{value} becomes #{username}. The columns the
-  original leaves bare stay as they are. See README.md in the folder above.
--->
+<!-- This file was modified from its original. -->
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -58,8 +52,8 @@
       TOTALPRICE,
       USERID AS username,
       STATUS
-    FROM ORDERS
-    INNER JOIN ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID
+    FROM {{schema}}.ORDERS
+    INNER JOIN {{schema}}.ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID
     WHERE ORDERS.ORDERID = #{orderId}
   </select>
 
@@ -91,8 +85,8 @@
       TOTALPRICE,
       USERID AS username,
       STATUS
-    FROM ORDERS
-    INNER JOIN ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID
+    FROM {{schema}}.ORDERS
+    INNER JOIN {{schema}}.ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID
     WHERE ORDERS.USERID = #{username}
     ORDER BY ORDERDATE
   </select>

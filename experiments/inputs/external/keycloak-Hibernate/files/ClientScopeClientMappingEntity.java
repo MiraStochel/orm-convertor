@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientScopeClientMappingEntity.java.
- * Changed: of its 5 named queries, 4 that write are left out, each with a note above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.io.Serializable;
@@ -39,10 +35,6 @@ import jakarta.persistence.Table;
  */
 @NamedQueries({
         @NamedQuery(name="clientScopeClientMappingIdsByClient", query="select m.clientScopeId from ClientScopeClientMappingEntity m where m.clientId = :clientId and m.defaultScope = :defaultScope")
-        // Excerpt note: "deleteClientScopeClientMapping" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteClientScopeClientMappingByClient" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteClientScopeClientMappingByClientScope" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "addClientScopeToAllClients" is left out: it is a bulk insert statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 @Entity
 @Table(name="CLIENT_SCOPE_CLIENT")

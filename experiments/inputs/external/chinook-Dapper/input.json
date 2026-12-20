@@ -4,8 +4,9 @@
   "source": "Dapper",
   "stratum": { "kind": "case study", "category": "chinook" },
   "origin": {
-    "from": "Repository path ORMConvertor/SampleData/ThirdParty/chinook at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of Entities/, DataDapper/, schema.sql, README.md and the licence. An excerpt of cwoodruff/ChinookASPNETWebAPI (https://github.com/cwoodruff/ChinookASPNETWebAPI) at its commit 82c89e0e5f6d650b6d6ec30e3499bf895ab4dad8 of 2026-07-06. The upstream source is older than firstPublic, which is the date the excerpt was first committed to this repository.",
-    "firstPublic": "2026-10-13"
+    "from": "Repository path ORMConvertor/SampleData/ThirdParty/chinook at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of Entities/, DataDapper/, schema.sql, README.md and the licence. An excerpt of cwoodruff/ChinookASPNETWebAPI (https://github.com/cwoodruff/ChinookASPNETWebAPI) at its commit 82c89e0e5f6d650b6d6ec30e3499bf895ab4dad8 of 2026-07-06. firstPublic is the day the upstream repository was created on GitHub, the earliest date its code is known to be public; the excerpt was first committed to this repository on excerptFirstPublic.",
+    "firstPublic": "2021-06-22",
+    "excerptFirstPublic": "2026-10-13"
   },
   "files": [
     { "file": "Album.cs", "lang": "csharp" },

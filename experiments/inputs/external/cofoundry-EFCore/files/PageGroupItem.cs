@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageGroupItem.cs.
-// Unchanged apart from this note.
 namespace Cofoundry.Domain.Data;
 
 [Obsolete("The page grouping system will be revised in an upcomming release.")]

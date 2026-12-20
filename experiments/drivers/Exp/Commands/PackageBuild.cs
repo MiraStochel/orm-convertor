@@ -119,7 +119,7 @@ internal static partial class PackageBuild
 
         // Notices travel with the prompts that quote third-party code. Their folder is named
         // after the first cell of the input in the package, never after the input.
-        var inputsRoot = PromptsRender.InputsRoot(layout, manifest, arguments.Option("inputs"));
+        var inputsRoot = PromptsRender.RunInputsRoot(layout, run, manifest, arguments.Option("inputs"), context.Error);
         var frameworks = Frameworks.Load(layout);
         var notices = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var group in prompts.GroupBy(prompt => cells[prompt.Value.Cell].Input, StringComparer.Ordinal))

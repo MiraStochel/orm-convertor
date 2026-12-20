@@ -147,6 +147,7 @@ internal static class RunInit
         }
 
         manifest["producers"] = new JsonArray([.. producers.Select(producer => (JsonNode)producer)]);
+        manifest["producerSettings"] = Snapshot(layout, producers);
         manifest["assistance"] = new JsonArray(Assistance);
         manifest["sites"] = new JsonArray();
         manifest["environment"] = new JsonArray();
@@ -182,7 +183,27 @@ internal static class RunInit
     /// What the manifest of every run says of the help of a model in the tool and the judges
     /// (METHODOLOGY 10): Anthropic is a measured vendor. A run that knows more adds it by hand.
     /// </summary>
-    internal const string Assistance = "The tool, the judges and the drivers of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure.";
+    internal const string Assistance = "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5.";
+
+    /// <summary>
+    /// `producerSettings`: every producer file copied whole, as it stands at the freeze or at the
+    /// addition of the producer. The summary and the driver read the settings of a run from it, not
+    /// from `producers/`, whose files may change after the run (a machine block, a measured context,
+    /// the bounds of a usage window). A producer without a file (`--skip-producer-check`) has none.
+    /// </summary>
+    internal static JsonObject Snapshot(Layout layout, IEnumerable<string> producers, JsonObject? into = null)
+    {
+        var settings = into ?? [];
+        foreach (var producer in producers)
+        {
+            if (ProducerFile.Read(layout, producer) is { } file)
+            {
+                settings[producer] = file;
+            }
+        }
+
+        return settings;
+    }
 
     /// <summary>
     /// The rows one producer gets: its number of attempts per cell, whether its protocol serves the
@@ -309,47 +330,48 @@ internal static class RunInit
     /// <summary>The commit of the working copy and whether its tree is clean. Null where git or a repository is missing.</summary>
     internal static (string? Commit, bool? Clean) Git(string folder)
     {
-        var commit = Read("rev-parse", "HEAD");
+        var commit = GitOutput(folder, "rev-parse", "HEAD");
         if (commit is null || commit.Length == 0)
         {
             return (null, null);
         }
 
-        var status = Read("status", "--porcelain");
+        var status = GitOutput(folder, "status", "--porcelain");
         return (commit, status is null ? null : status.Length == 0);
+    }
 
-        string? Read(params string[] arguments)
+    /// <summary>What a git command prints in a folder, trimmed. Null where git fails or is missing.</summary>
+    internal static string? GitOutput(string folder, params string[] arguments)
+    {
+        try
         {
-            try
+            var start = new ProcessStartInfo("git")
             {
-                var start = new ProcessStartInfo("git")
-                {
-                    WorkingDirectory = folder,
-                    UseShellExecute = false,
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                };
-                foreach (var argument in arguments)
-                {
-                    start.ArgumentList.Add(argument);
-                }
-
-                using var process = Process.Start(start);
-                if (process is null)
-                {
-                    return null;
-                }
-
-                process.ErrorDataReceived += (_, _) => { };
-                process.BeginErrorReadLine();
-                var output = process.StandardOutput.ReadToEnd();
-                process.WaitForExit();
-                return process.ExitCode == 0 ? output.Trim() : null;
+                WorkingDirectory = folder,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
+            foreach (var argument in arguments)
+            {
+                start.ArgumentList.Add(argument);
             }
-            catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
+
+            using var process = Process.Start(start);
+            if (process is null)
             {
                 return null;
             }
+
+            process.ErrorDataReceived += (_, _) => { };
+            process.BeginErrorReadLine();
+            var output = process.StandardOutput.ReadToEnd();
+            process.WaitForExit();
+            return process.ExitCode == 0 ? output.Trim() : null;
+        }
+        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
+        {
+            return null;
         }
     }
 }

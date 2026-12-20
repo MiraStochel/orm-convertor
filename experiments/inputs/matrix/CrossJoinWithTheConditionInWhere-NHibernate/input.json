@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindCrossJoinWithTheConditionInWhere.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindCrossJoinWithTheConditionInWhere",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Text", "CustomerId" ],
       "returns": "projection",
-      "reference": "reference/FindCrossJoinWithTheConditionInWhere.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

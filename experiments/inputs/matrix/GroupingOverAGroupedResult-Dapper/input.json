@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindGroupingOverAGroupedResult.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindGroupingOverAGroupedResult",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Lines", "Orders" ],
       "returns": "projection",
-      "reference": "reference/FindGroupingOverAGroupedResult.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

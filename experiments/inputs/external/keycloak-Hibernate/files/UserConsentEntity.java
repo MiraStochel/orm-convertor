@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserConsentEntity.java.
- * Changed: of its 9 named queries, 6 that write are left out, each with a note above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.util.Collection;
@@ -51,12 +47,6 @@ import jakarta.persistence.UniqueConstraint;
         @NamedQuery(name = "userConsentByUserAndClient", query = "select consent from UserConsentEntity consent where consent.user.id = :userId and consent.clientId = :clientId"),
         @NamedQuery(name = "userConsentByUserAndExternalClient", query = "select consent from UserConsentEntity consent where consent.user.id = :userId and consent.clientStorageProvider = :clientStorageProvider and consent.externalClientId = :externalClientId"),
         @NamedQuery(name = "userConsentsByUser", query = "select consent from UserConsentEntity consent where consent.user.id = :userId")
-        // Excerpt note: "deleteUserConsentsByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserConsentsByRealmAndLink" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserConsentsByUser" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserConsentsByClient" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserConsentsByExternalClient" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserConsentsByClientStorageProvider" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 public class UserConsentEntity {
 

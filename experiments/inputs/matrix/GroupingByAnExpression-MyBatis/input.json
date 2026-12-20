@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindGroupingByAnExpressionMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindGroupingByAnExpression",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "PlacedYear", "CompanyId", "KeyAccount", "OrderCount" ],
       "returns": "projection",
-      "reference": "reference/FindGroupingByAnExpression.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -43,16 +43,35 @@ internal sealed class ClientOutput
         return output;
     }
 
-    public long? Usage(string name) => Json.Long(Json.Obj(Result, "usage"), name);
+    /// <summary>The usage of the call: that of the closing result, or of the last assistant message where the client was stopped before its result.</summary>
+    private JsonObject? UsageObject => Json.Obj(Result, "usage")
+        ?? Events.Where(item => Json.Str(item, "type") == "assistant").Select(item => Json.Obj(Json.Obj(item, "message"), "usage")).LastOrDefault(usage => usage is not null);
+
+    public long? Usage(string name) => Json.Long(UsageObject, name);
 
     public long? ThinkingTokens
     {
         get
         {
-            var split = Json.Obj(Json.Obj(Result, "usage"), "output_tokens_details");
+            var split = Json.Obj(UsageObject, "output_tokens_details");
             return Json.Long(split, "thinking_tokens") ?? Json.Long(split, "reasoning_tokens");
         }
     }
+
+    /// <summary>
+    /// Whether the model had begun its output: the client printed a message of the assistant, a
+    /// streamed event or a count of thinking tokens. A call stopped at the time bound after that is
+    /// a reply cut short, not a failure of the infrastructure.
+    /// </summary>
+    public bool OutputBegan => Events.Any(item => Json.Str(item, "type") is "assistant" or "stream_event"
+        || (Json.Str(item, "type") == "system" && Json.Str(item, "subtype") == "thinking_tokens"));
+
+    /// <summary>The text of the messages of the assistant the client printed before it was stopped.</summary>
+    public string PartialText => string.Concat(Events
+        .Where(item => Json.Str(item, "type") == "assistant")
+        .SelectMany(item => Json.Arr(Json.Obj(item, "message"), "content") ?? [])
+        .Where(block => Json.Str(block, "type") == "text")
+        .Select(block => Json.Str(block, "text")));
 
     /// <summary>
     /// Every utilization of a usage window the output states, as the name of the window and a share.
@@ -267,25 +286,42 @@ internal sealed class ClientChannel(Producer producer) : IChannel
         var parsed = ClientOutput.Parse(stdout);
         Usage(parsed, outcome);
 
+        // Failed: no reply, for a cause of the infrastructure. A call the time bound stopped after
+        // the output began is a reply cut short: truncated, with the text received.
+        var cut = false;
         if (exit is null)
         {
-            return outcome.Fail($"the client did not finish within {Limit.TotalSeconds:0} s and was stopped");
+            if (!parsed.OutputBegan)
+            {
+                return outcome.Fail($"cause: no output within the time bound; the client printed nothing of a reply within {Limit.TotalSeconds:0} s and was stopped");
+            }
+
+            cut = true;
+        }
+        else if (exit != 0)
+        {
+            return outcome.Fail($"cause: the client process; it ended with exit code {exit}: {Text.OneLine(Tail(stderr.Length > 0 ? stderr : stdout), 300)}");
+        }
+        else if (parsed.Result is null)
+        {
+            return outcome.Fail($"cause: the client process; it printed no result: {Text.OneLine(Tail(stdout.Length > 0 ? stdout : stderr), 300)}");
         }
 
-        if (exit != 0)
+        string? text;
+        if (cut)
         {
-            return outcome.Fail($"the client ended with exit code {exit}: {Text.OneLine(Tail(stderr.Length > 0 ? stderr : stdout), 300)}");
+            text = parsed.PartialText;
+            outcome.Status = AttemptOutcome.Truncated;
+            outcome.Notes.Add($"cut by the time bound of {Limit.TotalSeconds:0} s after the output began: the reply is the text received");
         }
-
-        if (parsed.Result is null)
+        else
         {
-            return outcome.Fail($"the client printed no result: {Text.OneLine(Tail(stdout.Length > 0 ? stdout : stderr), 300)}");
-        }
-
-        var text = Json.Str(parsed.Result, "result");
-        if (Json.Bool(parsed.Result, "is_error") == true)
-        {
-            return outcome.Fail($"the client reported an error ({Json.Str(parsed.Result, "subtype") ?? "?"}): {Text.OneLine(text, 300)}");
+            text = Json.Str(parsed.Result, "result");
+            if (Json.Bool(parsed.Result, "is_error") == true)
+            {
+                var status = Json.Str(parsed.Result, "api_error_status") is { Length: > 0 } code ? $", API status {code}" : string.Empty;
+                return outcome.Fail($"cause: the client reported an error ({Json.Str(parsed.Result, "subtype") ?? "?"}{status}): {Text.OneLine(text, 300)}");
+            }
         }
 
         outcome.Reply = text ?? string.Empty;
@@ -303,7 +339,7 @@ internal sealed class ClientChannel(Producer producer) : IChannel
         else
         {
             var check = new CaptureCheck(workingDirectory, Measured(), Json.Strings(producer.Extra, "volatilePatterns"));
-            var finding = check.Evaluate(requests, promptText, judgeContext: !measureContext);
+            var finding = check.Evaluate(requests, promptText, judgeContext: !measureContext, CaptureExpectation.Of(producer));
             outcome.Model = finding.Model ?? outcome.Model;
             problems.AddRange(finding.Problems);
             var size = $"{finding.Context.Count} context blocks, {finding.Context.Sum(block => block.Characters)} characters";
@@ -314,11 +350,11 @@ internal sealed class ClientChannel(Producer producer) : IChannel
             }
             else if (finding.Problems.Count == 0)
             {
-                outcome.Notes.Add($"capture accepted: 1 request, {size}" + (finding.OtherRequests > 0 ? $", {finding.OtherRequests} other requests" : string.Empty));
+                outcome.Notes.Add($"capture accepted: 1 request, {size}" + (finding.OtherRequests > 0 ? $", {finding.OtherRequests} other requests ({string.Join(", ", finding.Others)}; none to the model)" : string.Empty));
             }
         }
 
-        if (Json.Str(parsed.Result, "stop_reason") is { } stop)
+        if (!cut && Json.Str(parsed.Result, "stop_reason") is { } stop)
         {
             if (stop == "max_tokens")
             {
@@ -345,10 +381,16 @@ internal sealed class ClientChannel(Producer producer) : IChannel
         return problems.Count > 0 ? outcome.Refuse(string.Join("; ", problems)) : outcome;
     }
 
-    /// <summary>Tokens and cost as the client reported them. The cost is the list-price equivalent: a subscription bills none.</summary>
+    /// <summary>
+    /// Tokens as the client reported them, and the cost computed from them by the price list of the
+    /// producer as for the channel <c>api</c>: every input token, those read from and written to a
+    /// cache included, at the plain input price, without cache pricing. A subscription bills none, so
+    /// this is the list-price equivalent. The figure the client reports itself (with its cache pricing)
+    /// stands in the note as <c>client cost</c>.
+    /// </summary>
     private void Usage(ClientOutput parsed, AttemptOutcome outcome)
     {
-        if (parsed.Result is null)
+        if (parsed.Result is null && !parsed.OutputBegan)
         {
             return;
         }
@@ -369,16 +411,15 @@ internal sealed class ClientChannel(Producer producer) : IChannel
             outcome.Notes.Add($"the call used the models {string.Join(", ", models)}");
         }
 
-        if (Json.Decimal(parsed.Result, "total_cost_usd") is { } cost)
-        {
-            outcome.CostUsd = cost;
-            outcome.CostBasis = Cost.ListPrice;
-        }
-        else if (Cost.FromPrices(producer.Prices, outcome.TokensIn, outcome.TokensOut, outcome.TokensReasoning, reasoningInsideOutput: true) is { } computed)
+        if (Cost.FromPrices(producer.Prices, outcome.TokensIn, outcome.TokensOut, outcome.TokensReasoning, reasoningInsideOutput: true) is { } computed)
         {
             outcome.CostUsd = computed;
             outcome.CostBasis = Cost.ListPrice;
-            outcome.Notes.Add("the client reported no cost: computed from the price list of the producer file");
+        }
+
+        if (Json.Decimal(parsed.Result, "total_cost_usd") is { } reported)
+        {
+            outcome.Notes.Add($"client cost {Text.Money(reported)}");
         }
     }
 
@@ -490,9 +531,23 @@ internal sealed class ClientChannel(Producer producer) : IChannel
         }
 
         watch.Stop();
-        var printed = exit is null ? string.Empty : await stdout;
-        var errors = exit is null ? string.Empty : await stderr;
+
+        // What a client printed before it was stopped is read too: it tells a reply cut short from no reply.
+        var printed = await Drain(stdout);
+        var errors = await Drain(stderr);
         return (exit, printed, errors, watch.Elapsed);
+
+        static async Task<string> Drain(Task<string> reading)
+        {
+            try
+            {
+                return await reading.WaitAsync(TimeSpan.FromSeconds(30));
+            }
+            catch (Exception e) when (e is TimeoutException or OperationCanceledException or IOException)
+            {
+                return string.Empty;
+            }
+        }
     }
 
     /// <summary>The environment of the client: the driver's, without the names <c>unsetEnvironment</c> matches, with the variables of <c>environment</c>, and with the capture as the base address.</summary>

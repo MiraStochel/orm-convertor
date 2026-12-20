@@ -97,12 +97,29 @@ public sealed class CoreTests
         // The driver was stopped while the next request was out: the row has the history, a start and no status.
         var interrupted = new TsvRow { ["status"] = string.Empty, ["startedUtc"] = "2026-01-01T00:00:00.000Z", ["note"] = first.ToString() };
         var second = MakeCommand.History.Of(interrupted);
-        Assert.Equal("earlier requests: 1 failed, 0 refused, 1 interrupted, tokensIn 100, tokensOut 7, costUsd 0.002", second.ToString());
+        Assert.Equal("earlier requests: 1 failed, 0 refused, 1 interrupted, tokensIn 100, tokensOut 7, costUsd 0.002, unknown 1", second.ToString());
 
         var refused = new TsvRow { ["status"] = "refused", ["tokensIn"] = "50", ["tokensOut"] = "3", ["costUsd"] = "0.0015", ["note"] = second + "; the request carries 2 tools" };
-        Assert.Equal("earlier requests: 1 failed, 1 refused, 1 interrupted, tokensIn 150, tokensOut 10, costUsd 0.0035", MakeCommand.History.Of(refused).ToString());
+        Assert.Equal("earlier requests: 1 failed, 1 refused, 1 interrupted, tokensIn 150, tokensOut 10, costUsd 0.0035, unknown 1", MakeCommand.History.Of(refused).ToString());
 
         Assert.False(MakeCommand.History.Of(new TsvRow()).Any);
+    }
+
+    /// <summary>An interrupted request, or a failed one that reported no usage, has its tokens and cost unknown, never zero.</summary>
+    [Fact]
+    public void A_request_without_tokens_is_unknown_and_not_zero()
+    {
+        var interrupted = new TsvRow { ["status"] = string.Empty, ["startedUtc"] = "2026-01-01T00:00:00.000Z" };
+        var history = MakeCommand.History.Of(interrupted);
+        Assert.Equal("earlier requests: 0 failed, 0 refused, 1 interrupted, tokensIn , tokensOut , costUsd , unknown 1", history.ToString());
+
+        // Read back, and a failed request without usage added: still nothing known.
+        var failed = new TsvRow { ["status"] = "failed", ["note"] = history + "; cause: HTTP error before any output; HTTP 529" };
+        Assert.Equal("earlier requests: 1 failed, 0 refused, 1 interrupted, tokensIn , tokensOut , costUsd , unknown 2", MakeCommand.History.Of(failed).ToString());
+
+        // A note of the form written before the count: its interrupted requests are the unknown ones.
+        var old = new TsvRow { ["status"] = "ok", ["note"] = "earlier requests: 0 failed, 0 refused, 1 interrupted, tokensIn 0, tokensOut 0, costUsd 0; capture accepted" };
+        Assert.Equal(1, MakeCommand.History.Of(old).Unknown);
     }
 
     [Fact]
@@ -213,5 +230,51 @@ public sealed class CoreTests
         Assert.Equal(expected, ToolApi.ContentType(lang, source, null));
         Assert.Equal(40, ToolApi.ContentType(lang, source, "SqlQuery"));
         Assert.Throws<DriverException>(() => ToolApi.ContentType("text", source, null));
+    }
+    /// <summary>The attempts of a run are made against the inputs of its commit: the tool gets the files of that commit, not those of the working tree.</summary>
+    [Fact]
+    public void The_inputs_of_a_run_are_those_of_its_commit()
+    {
+        using var run = new TestRun();
+        var file = Path.Combine(run.Root, "inputs", "set", "In", "input.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        File.WriteAllText(file, "{ \"items\": [ { \"name\": \"FindOld\" } ] }");
+        string Git(params string[] arguments)
+        {
+            var start = new System.Diagnostics.ProcessStartInfo("git") { WorkingDirectory = run.Root, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
+            foreach (var argument in new[] { "-c", "user.name=test", "-c", "user.email=test@example.org", "-c", "commit.gpgsign=false" }.Concat(arguments))
+            {
+                start.ArgumentList.Add(argument);
+            }
+
+            using var process = System.Diagnostics.Process.Start(start)!;
+            var printed = process.StandardOutput.ReadToEnd();
+            process.StandardError.ReadToEnd();
+            process.WaitForExit();
+            return printed.Trim();
+        }
+
+        Git("init", "-q");
+        Git("add", "-A");
+        Git("commit", "-q", "-m", "run");
+        var commit = Git("rev-parse", "HEAD");
+        File.WriteAllText(Path.Combine(run.Folder, "run.json"), $"{{ \"protocol\": \"draft\", \"commit\": \"{commit}\", \"producers\": [] }}");
+        File.WriteAllText(file, "{ \"items\": [ { \"name\": \"FindResult\" } ] }");
+
+        var log = new StringWriter();
+        var folder = RunFolder.Open(run.Folder, null, null);
+        folder.Log = log;
+        Assert.Equal(Path.Combine(run.Folder, "work", "inputs-" + commit[..12]), folder.InputsDirectory);
+        Assert.Contains("FindOld", File.ReadAllText(Path.Combine(folder.InputsDirectory, "set", "In", "input.json")));
+        Assert.Contains("were taken out of git", log.ToString());
+
+        // --inputs overrides.
+        Assert.Equal(Path.Combine(run.Root, "inputs"), RunFolder.Open(run.Folder, null, Path.Combine(run.Root, "inputs")).InputsDirectory);
+
+        // git keeps its objects read-only, which the removal of the test folder does not expect.
+        foreach (var path in Directory.EnumerateFiles(Path.Combine(run.Root, ".git"), "*", SearchOption.AllDirectories))
+        {
+            File.SetAttributes(path, FileAttributes.Normal);
+        }
     }
 }

@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindAverageInAProjection.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindAverageInAProjection",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "AverageQuantity", "AveragePrice" ],
       "returns": "projection",
-      "reference": "reference/FindAverageInAProjection.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

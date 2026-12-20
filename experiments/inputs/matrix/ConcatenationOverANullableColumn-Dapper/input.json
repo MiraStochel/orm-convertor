@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindConcatenationOverANullableColumn.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindConcatenationOverANullableColumn",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CustomerId", "Label" ],
       "returns": "projection",
-      "reference": "reference/FindConcatenationOverANullableColumn.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

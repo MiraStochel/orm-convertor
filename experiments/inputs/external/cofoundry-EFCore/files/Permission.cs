@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/Permission.cs.
-// Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
 namespace Cofoundry.Domain.Data;
 
 /// <summary>
@@ -22,7 +20,6 @@ public class Permission
     /// </summary>
     public string? EntityDefinitionCode { get; set; }
 
-    // Excerpt note: the navigation EntityDefinition is left out: it leads to an entity outside the excerpt, and EntityDefinitionCode above keeps its column.
 
     /// <summary>
     /// A three letter code representing the action that is being permitted. The 

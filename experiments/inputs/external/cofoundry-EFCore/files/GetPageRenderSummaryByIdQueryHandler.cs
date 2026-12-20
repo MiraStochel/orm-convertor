@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRenderSummaryByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -63,10 +59,6 @@ public class GetPageRenderSummaryByIdQueryHandler
                 throw new Exception("A PageVersionId must be included in the query to use PublishStatusQuery.SpecificVersion");
             }
 
-            // Excerpt note: rewritten - FilterActive, FilterByPageId and FilterByPageVersionId as the Where each wraps
-            // (PageVersionQueryExtensions), the argument of FilterByPageVersionId evaluated before the query, as the
-            // call evaluates it. The project's text:
-            // result = await _dbContext
                 // .PageVersions
                 // .AsNoTracking()
                 // .Include(v => v.OpenGraphImageAsset)
@@ -86,9 +78,6 @@ public class GetPageRenderSummaryByIdQueryHandler
         }
         else
         {
-            // Excerpt note: left out - FilterByStatus picks its filter by the status the caller passes - with the publish date for Published, without
-            // it otherwise -, so the query is chosen at run time, which the tool does not read. The project's text:
-            // result = await _dbContext
                 // .PagePublishStatusQueries
                 // .AsNoTracking()
                 // .Include(v => v.PageVersion)

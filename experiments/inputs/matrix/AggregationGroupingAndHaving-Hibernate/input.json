@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindAggregationGroupingAndHaving.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindAggregationGroupingAndHaving",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "Total", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindAggregationGroupingAndHaving.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindAverageInFloatingPoint.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindAverageInFloatingPoint",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "AverageQuantity" ],
       "returns": "projection",
-      "reference": "reference/FindAverageInFloatingPoint.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

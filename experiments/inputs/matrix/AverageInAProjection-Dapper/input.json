@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindAverageInAProjection.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindAverageInAProjection",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "AverageQuantity", "AveragePrice" ],
       "returns": "projection",
-      "reference": "reference/FindAverageInAProjection.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

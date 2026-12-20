@@ -18,6 +18,7 @@ internal static class InputsCheck
         var root = named ?? layout.Inputs;
         var problems = new List<string>();
         var inputs = Inputs.LoadAll(root, Frameworks.Load(layout), problems);
+        problems.AddRange(Inputs.Keys(root).SelectMany(key => Inputs.SourceNotes(root, key)));
 
         // An identifier names one input. Two folders with one identifier are two problems.
         foreach (var group in inputs.Where(input => input.Id.Length > 0).GroupBy(input => input.Key.Split('/')[0] + "/" + input.Id).Where(group => group.Count() > 1))

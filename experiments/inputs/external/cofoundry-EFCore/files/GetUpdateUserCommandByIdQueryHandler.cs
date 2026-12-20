@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUpdateUserCommandByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -30,9 +26,9 @@ public class GetUpdateUserCommandByIdQueryHandler
         var dbUser = await _dbContext
             .Users
             .AsNoTracking()
-            .Where(u => u.DeletedDate == null) // Excerpt note: was .FilterNotDeleted()
-            .Where(u => !u.IsSystemAccount) // Excerpt note: was .FilterNotSystemAccount()
-            .Where(u => u.UserId == query.Id) // Excerpt note: was .FilterById(query.Id)
+            .Where(u => u.DeletedDate == null)
+            .Where(u => !u.IsSystemAccount)
+            .Where(u => u.UserId == query.Id)
             .SingleOrDefaultAsync();
 
         if (dbUser == null)

@@ -13,39 +13,60 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
     public const int Done = 0;
     public const int Incomplete = 3;
 
-    [GeneratedRegex(@"^earlier requests: (\d+) failed, (\d+) refused, (\d+) interrupted, tokensIn (\d+), tokensOut (\d+), costUsd ([0-9.]+)(?:; )?")]
+    [GeneratedRegex(@"^earlier requests: (\d+) failed, (\d+) refused, (\d+) interrupted, tokensIn (\d*), tokensOut (\d*), costUsd ([0-9.]*)(?:, unknown (\d+))?(?:; )?")]
     private static partial Regex Earlier();
 
-    /// <summary>The requests a row has already cost: what a repeated attempt must not lose from the sum.</summary>
-    internal sealed record History(int Failed, int Refused, int Interrupted, long TokensIn, long TokensOut, decimal CostUsd)
+    /// <summary>
+    /// The requests a row has already cost: what a repeated attempt must not lose from the sum.
+    /// <see cref="Unknown"/> of them have no tokens and no cost on record (an interrupted request,
+    /// a failed one that reported no usage): the sums leave them out, and they are empty where no
+    /// earlier request has a value.
+    /// </summary>
+    internal sealed record History(int Failed, int Refused, int Interrupted, long TokensIn, long TokensOut, decimal CostUsd, int Unknown = 0)
     {
         public bool Any => Failed + Refused + Interrupted > 0;
 
+        /// <summary>Whether any earlier request has tokens on record.</summary>
+        public bool Known => Failed + Refused + Interrupted > Unknown;
+
         public override string ToString()
-            => $"earlier requests: {Failed} failed, {Refused} refused, {Interrupted} interrupted, tokensIn {TokensIn}, tokensOut {TokensOut}, costUsd {Text.Money(CostUsd)}";
+            => $"earlier requests: {Failed} failed, {Refused} refused, {Interrupted} interrupted, "
+               + (Known ? $"tokensIn {TokensIn}, tokensOut {TokensOut}, costUsd {Text.Money(CostUsd)}" : "tokensIn , tokensOut , costUsd ")
+               + (Unknown > 0 ? $", unknown {Unknown}" : string.Empty);
 
         /// <summary>The history of a row as it stands, with the request the row itself records added to it.</summary>
         public static History Of(TsvRow row)
         {
             var match = Earlier().Match(row["note"]);
-            var history = match.Success
-                ? new History(
+            var history = new History(0, 0, 0, 0, 0, 0m);
+            if (match.Success)
+            {
+                var interrupted = int.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture);
+                history = new History(
                     int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture),
                     int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture),
-                    int.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture),
-                    long.Parse(match.Groups[4].Value, CultureInfo.InvariantCulture),
-                    long.Parse(match.Groups[5].Value, CultureInfo.InvariantCulture),
-                    decimal.Parse(match.Groups[6].Value, CultureInfo.InvariantCulture))
-                : new History(0, 0, 0, 0, 0, 0m);
+                    interrupted,
+                    match.Groups[4].Value.Length > 0 ? long.Parse(match.Groups[4].Value, CultureInfo.InvariantCulture) : 0,
+                    match.Groups[5].Value.Length > 0 ? long.Parse(match.Groups[5].Value, CultureInfo.InvariantCulture) : 0,
+                    match.Groups[6].Value.Length > 0 ? decimal.Parse(match.Groups[6].Value, CultureInfo.InvariantCulture) : 0m,
+                    // A note written before the count was kept: an interrupted request never has tokens.
+                    match.Groups[7].Success ? int.Parse(match.Groups[7].Value, CultureInfo.InvariantCulture) : interrupted);
+            }
 
             long Tokens(string column) => long.TryParse(row[column], NumberStyles.Integer, CultureInfo.InvariantCulture, out var count) ? count : 0;
             var cost = decimal.TryParse(row["costUsd"], NumberStyles.Float, CultureInfo.InvariantCulture, out var paid) ? paid : 0m;
+
+            // A request whose row records no tokens is counted as unknown, not as zero.
+            var known = row["tokensIn"].Trim().Length > 0;
+            History Sent(History counted) => known
+                ? counted with { TokensIn = counted.TokensIn + Tokens("tokensIn"), TokensOut = counted.TokensOut + Tokens("tokensOut"), CostUsd = counted.CostUsd + cost }
+                : counted with { Unknown = counted.Unknown + 1 };
             return row["status"] switch
             {
-                AttemptOutcome.Failed => history with { Failed = history.Failed + 1, TokensIn = history.TokensIn + Tokens("tokensIn"), TokensOut = history.TokensOut + Tokens("tokensOut"), CostUsd = history.CostUsd + cost },
-                AttemptOutcome.Refused => history with { Refused = history.Refused + 1, TokensIn = history.TokensIn + Tokens("tokensIn"), TokensOut = history.TokensOut + Tokens("tokensOut"), CostUsd = history.CostUsd + cost },
-                // A start without a status: the driver was stopped while the request was out.
-                "" when row["startedUtc"].Length > 0 => history with { Interrupted = history.Interrupted + 1 },
+                AttemptOutcome.Failed => Sent(history with { Failed = history.Failed + 1 }),
+                AttemptOutcome.Refused => Sent(history with { Refused = history.Refused + 1 }),
+                // A start without a status: the driver was stopped while the request was out. Its tokens are unknown.
+                "" when row["startedUtc"].Length > 0 => history with { Interrupted = history.Interrupted + 1, Unknown = history.Unknown + 1 },
                 _ => history,
             };
         }
@@ -54,11 +75,26 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
     public async Task<int> RunAsync(CancellationToken cancellation)
     {
         var run = RunFolder.Open(options.RunFolder, options.ProducersDirectory, options.InputsDirectory);
+        run.Log = output;
         var producer = Producer.Load(Path.Combine(run.ProducersDirectory, options.Producer + ".json"), options.Producer);
         if (run.ManifestProducers() is { Count: > 0 } listed && !listed.Contains(producer.Key, StringComparer.Ordinal))
         {
             error.WriteLine($"warning: run.json does not list the producer {producer.Key} ({string.Join(", ", listed)}).");
         }
+
+        // The settings the run copied at its freeze or at the addition of the producer: the request
+        // they define must be the one the file still defines, and the cost is priced by their list.
+        if (run.ProducerSnapshot(producer.Key) is { } snapshot)
+        {
+            if (Producer.RequestDifferences(snapshot, Producer.ReadObject(producer.File)) is { Count: > 0 } changed)
+            {
+                throw new DriverException($"{producer.File} defines another request than the settings run.json recorded for {producer.Key} (producerSettings): {string.Join(", ", changed)}. A changed request is a new producer key. Nothing was sent.");
+            }
+
+            producer.UseCostOf(Producer.Parse(snapshot, $"run.json producerSettings.{producer.Key}", producer.Key));
+        }
+
+        var forbidden = Shared.CorpusLibrary.Forbidden(Path.GetFullPath(Path.Combine(run.Root, "..", "..")));
 
         var ledger = new Ledger(run.LedgerPath);
         var table = ledger.Read();
@@ -209,6 +245,13 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
                 throw;
             }
 
+            // A reply that holds a name a prompt must not hold shows a trace of the tool or of a search: refused.
+            if (outcome.Status is AttemptOutcome.Ok or AttemptOutcome.Truncated
+                && ForbiddenIn(outcome.Reply ?? string.Empty, forbidden) is { Count: > 0 } names)
+            {
+                outcome.Refuse(string.Join("; ", names.Select(name => $"the reply holds the forbidden name '{name}' (prompts/forbidden.txt)")));
+            }
+
             Store(run, attempt, outcome);
             ledger.Update(attempt, Cells(producer, outcome, history));
             made++;
@@ -253,6 +296,15 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
     /// <summary>The head of the note of a row that <c>exp repair</c> carried over from a first attempt. Such a row was no request and never waits.</summary>
     public const string CarriedPrefix = "carried from ";
 
+    /// <summary>The names of <c>prompts/forbidden.txt</c> the text holds, compared without regard to case.</summary>
+    internal static List<string> ForbiddenIn(string text, IReadOnlyList<string> forbidden)
+        => [.. forbidden.Where(name => text.Contains(name, StringComparison.OrdinalIgnoreCase))];
+
+    /// <summary>
+    /// Whether a row is made in this call: one not made yet, a failed one with <c>--retry-failed</c>
+    /// (a failed row is one without a reply for a cause of the infrastructure: a reply cut by a time
+    /// bound is truncated and stays), a refused one with <c>--retry-refused</c>.
+    /// </summary>
     private bool Waits(TsvRow row) => row["note"].StartsWith(CarriedPrefix, StringComparison.Ordinal) ? false : row["status"] switch
     {
         "" => true,

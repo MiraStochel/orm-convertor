@@ -1,6 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/CofoundryDbContext.cs.
-// Changed: the DbSet properties of the entities outside the excerpt are left out, marked where they
-// stood. See README.md in the folder.
 using Cofoundry.Core.EntityFramework;
 
 namespace Cofoundry.Domain.Data;
@@ -13,10 +10,6 @@ namespace Cofoundry.Domain.Data;
 /// </summary>
 public partial class CofoundryDbContext : DbContext
 {
-    // Excerpt note: the DbSet properties of the entities outside the excerpt are left out - authorized tasks,
-    // asset file cleanup, custom entities and their definitions, entity definitions, document assets, IP
-    // addresses, rewrite rules, settings, user authentication logs and unstructured data dependencies -,
-    // because the tool takes a DbSet for an entity of the conversion and none of their classes is here.
 
     private readonly ICofoundryDbContextInitializer _cofoundryDbContextInitializer;
 

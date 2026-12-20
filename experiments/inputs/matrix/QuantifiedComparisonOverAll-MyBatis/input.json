@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindQuantifiedComparisonOverAllMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindQuantifiedComparisonOverAll",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "DepartmentId", "ParentDepartmentId", "Name" ],
       "returns": "entity",
-      "reference": "reference/FindQuantifiedComparisonOverAll.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageTemplates/Queries/GetPageTemplateDetailsByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 using Cofoundry.Domain.QueryModels;
 
 namespace Cofoundry.Domain.Internal;
@@ -51,8 +47,6 @@ public class GetPageTemplateDetailsByIdQueryHandler
             queryModel.CustomEntityDefinition = await _queryExecutor.ExecuteAsync(definitionQuery, executionContext);
         }
 
-        // Excerpt note: left out - the query ends in CountAsync, a scalar the tool does not translate. The project's text:
-        // queryModel.NumPages = await _dbContext
             // .PageVersions
             // .AsNoTracking()
             // .Where(v => v.PageTemplateId == query.PageTemplateId)

@@ -81,6 +81,23 @@ internal sealed class Database
         return schema;
     }
 
+    /// <summary>Writes the dirty pages and empties the buffer pool, so the next run reads its data from disk. Needs sysadmin.</summary>
+    public void Cold()
+    {
+        using var connection = Open();
+        Execute(connection, "CHECKPOINT;");
+        Execute(connection, "DBCC DROPCLEANBUFFERS WITH NO_INFOMSGS;");
+    }
+
+    /// <summary>The first line of the version of the server.</summary>
+    public string Version()
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT @@VERSION;";
+        return ((string)command.ExecuteScalar()!).Split('\n')[0].Trim();
+    }
+
     public void Drop(string schema)
     {
         using var connection = Open();
@@ -113,9 +130,10 @@ internal sealed class Database
 
     /// <summary>
     /// Runs a reference in the schema and returns the names of its columns and its rows. A parameter bound to an array is
-    /// written as a parenthesized list of scalar parameters, so <c>IN @ids</c> runs as <c>IN (@ids_0, @ids_1)</c>.
+    /// written as a parenthesized list of scalar parameters, so <c>IN @ids</c> runs as <c>IN (@ids_0, @ids_1)</c>. With a limit
+    /// it reads at most one row more than the limit and cancels the rest.
     /// </summary>
-    public (List<string> Columns, List<object?[]> Rows) Run(string schema, string reference, JsonObject? arguments, int timeout = 120, bool columnsOnly = false)
+    public (List<string> Columns, List<object?[]> Rows) Run(string schema, string reference, JsonObject? arguments, int timeout = 120, bool columnsOnly = false, int? limit = null)
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
@@ -177,6 +195,11 @@ internal sealed class Database
             }
 
             rows.Add(row);
+            if (rows.Count > limit)
+            {
+                command.Cancel();
+                break;
+            }
         }
 
         return (columns, rows);

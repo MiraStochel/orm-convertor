@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindSubqueryInAJoinCondition.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindSubqueryInAJoinCondition",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductName", "Description" ],
       "returns": "projection",
-      "reference": "reference/FindSubqueryInAJoinCondition.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRegionDetailsByPageVersionIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 using Microsoft.Extensions.Logging;
 
 namespace Cofoundry.Domain.Internal;
@@ -69,7 +65,7 @@ public class GetPageRegionDetailsByPageVersionIdQueryHandler
         var dbPageVersionBlocks = await _dbContext
             .PageVersionBlocks
             .AsNoTracking()
-            .Where(p => !p.PageBlockType.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.PageBlockType.IsArchived)
             .Where(m => m.PageVersionId == query.PageVersionId)
             .ToArrayAsync();
 
@@ -92,9 +88,6 @@ public class GetPageRegionDetailsByPageVersionIdQueryHandler
 
     private async Task<IReadOnlyCollection<PageRegionDetails>> GetRegionsAsync(GetPageRegionDetailsByPageVersionIdQuery query)
     {
-        // Excerpt note: left out - the query joins along v.PageTemplate.PageTemplateRegions, a path across two
-        // associations, which the tool does not read. The project's text:
-        // var dbRegions = await _dbContext
             // .PageVersions
             // .AsNoTracking()
             // .FilterActive()

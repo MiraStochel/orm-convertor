@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindDateArithmeticMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindDateArithmetic",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "DueAt", "HoursFromNewYear" ],
       "returns": "projection",
-      "reference": "reference/FindDateArithmetic.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

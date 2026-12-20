@@ -45,22 +45,29 @@ internal sealed class Producer
 
     public string? ApiKeyVariable { get; init; }
 
-    public Prices? Prices { get; init; }
+    public Prices? Prices { get; private set; }
 
-    public Machine? Machine { get; init; }
+    public Machine? Machine { get; private set; }
 
     public JsonObject Extra { get; init; } = [];
 
-    public static Producer Load(string file, string key)
+    public static Producer Load(string file, string key) => Parse(ReadObject(file), file, key);
+
+    /// <summary>The producer file as a JSON object.</summary>
+    public static JsonObject ReadObject(string file)
     {
         if (!System.IO.File.Exists(file))
         {
             throw new DriverException($"{file} does not exist: a producer is a file of the folder producers.");
         }
 
-        var root = Json.TryParse(System.IO.File.ReadAllText(file)) as JsonObject
+        return Json.TryParse(System.IO.File.ReadAllText(file)) as JsonObject
             ?? throw new DriverException($"{file} is not a JSON object.");
+    }
 
+    /// <summary>The settings of a producer from its JSON object: a producer file, or the copy a run keeps of it (<c>producerSettings</c>). <paramref name="file"/> names where it was read in messages.</summary>
+    public static Producer Parse(JsonObject root, string file, string key)
+    {
         if (FindSecret(root) is { } secret)
         {
             throw new DriverException($"{file} holds {secret}: a key is never in a producer file. Name the environment variable in \"apiKeyVariable\".");
@@ -117,6 +124,54 @@ internal sealed class Producer
             Json.Long(above, "inputTokens") is > 0 and var threshold ? threshold : throw new DriverException($"{file}: \"prices.above\" has no \"inputTokens\" above 0."),
             Json.Decimal(above, "usdPerMillionIn") ?? throw new DriverException($"{file}: \"prices.above\" has no \"usdPerMillionIn\"."),
             Json.Decimal(above, "usdPerMillionOut") ?? throw new DriverException($"{file}: \"prices.above\" has no \"usdPerMillionOut\"."));
+
+    /// <summary>
+    /// The fields of <c>extra</c> that steer the driver around the request and do not change what is
+    /// sent: the measured context of a client, the bounds of a usage window, pauses, the time bound,
+    /// where the client runs. A producer file may change them after the run copied it.
+    /// </summary>
+    public static readonly string[] OperationalExtra =
+    [
+        "measuredContext", "volatilePatterns", "stopAfterAttempts", "pauseSecondsBetweenAttempts", "stopAtUtilization",
+        "stopAtUtilizationOf", "timeoutSeconds", "workingDirectory", "workingDirectoryVariable", "keepEnvironment", "instructionFiles",
+    ];
+
+    /// <summary>
+    /// The fields in which two settings of one producer define another request: every field but
+    /// <c>note</c>, <c>prices</c> and <c>machine</c> (the cost, read from the run's copy) and the
+    /// operational fields of <c>extra</c>.
+    /// </summary>
+    public static List<string> RequestDifferences(JsonObject recorded, JsonObject current)
+    {
+        var skipped = new HashSet<string>(["note", "prices", "machine", "extra"], StringComparer.Ordinal);
+        var differences = new List<string>();
+        foreach (var name in recorded.Select(pair => pair.Key).Union(current.Select(pair => pair.Key)).Where(name => !skipped.Contains(name)).Order(StringComparer.Ordinal))
+        {
+            if (!JsonNode.DeepEquals(recorded[name], current[name]))
+            {
+                differences.Add(name);
+            }
+        }
+
+        var recordedExtra = recorded["extra"] as JsonObject ?? [];
+        var currentExtra = current["extra"] as JsonObject ?? [];
+        foreach (var name in recordedExtra.Select(pair => pair.Key).Union(currentExtra.Select(pair => pair.Key)).Where(name => !OperationalExtra.Contains(name)).Order(StringComparer.Ordinal))
+        {
+            if (!JsonNode.DeepEquals(recordedExtra[name], currentExtra[name]))
+            {
+                differences.Add("extra." + name);
+            }
+        }
+
+        return differences;
+    }
+
+    /// <summary>Prices the attempts by the price list and the machine rate of another copy of the settings: the one the run recorded.</summary>
+    public void UseCostOf(Producer recorded)
+    {
+        Prices = recorded.Prices;
+        Machine = recorded.Machine;
+    }
 
     public string? ExtraString(string name) => Json.Str(Extra, name) is { Length: > 0 } text ? text : null;
 

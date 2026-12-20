@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindConstantOfAMomentMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindConstantOfAMoment",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "CustomerId", "PlacedAt", "IsCancelled" ],
       "returns": "entity",
-      "reference": "reference/FindConstantOfAMoment.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

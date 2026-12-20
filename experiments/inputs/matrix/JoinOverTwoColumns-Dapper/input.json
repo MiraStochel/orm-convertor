@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindJoinOverTwoColumns.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindJoinOverTwoColumns",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Text", "CustomerId" ],
       "returns": "projection",
-      "reference": "reference/FindJoinOverTwoColumns.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageBlockTypes/Queries/GetAllPageBlockTypeSummariesQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -44,7 +40,7 @@ public class GetAllPageBlockTypeSummariesQueryHandler
             .PageBlockTypes
             .AsNoTracking()
             .Include(t => t.PageBlockTemplates)
-            .Where(p => !p.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.IsArchived)
             .OrderBy(m => m.Name);
 
         return results;

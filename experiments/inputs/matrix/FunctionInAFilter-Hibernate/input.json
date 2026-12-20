@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindFunctionInAFilter.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindFunctionInAFilter",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "ProductName", "Sku", "UnitPrice", "IsDiscontinued" ],
       "returns": "entity",
-      "reference": "reference/FindFunctionInAFilter.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

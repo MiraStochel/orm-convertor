@@ -59,6 +59,10 @@ internal sealed class Input
 /// <summary>Reads the inputs and checks them against the format of an input.</summary>
 internal static partial class Inputs
 {
+    /// <summary>What a source file of an input must not hold: a note of the excerpt, or the words "the tool" (case-insensitive).</summary>
+    [GeneratedRegex(@"Excerpt note|\bthe\s+tool\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex SourceNote();
+
     public static readonly string[] Populations = ["matrix", "external", "benchmark", "adversarial-model", "adversarial-tool", "untranslatable"];
 
     public static readonly string[] Languages = ["csharp", "java", "xml", "sql", "hql", "jpql"];
@@ -102,6 +106,36 @@ internal static partial class Inputs
     /// <summary>Every input under the root. Problems are added to the list, one line each.</summary>
     public static List<Input> LoadAll(string root, Frameworks frameworks, List<string> problems) =>
         [.. Keys(root).Select(key => Read(root, key, frameworks, problems))];
+
+    /// <summary>
+    /// The source files of an input that hold a note of the excerpt or the words "the tool" (case
+    /// ignored): such a comment reaches the prompt (METHODOLOGY 3.2). A problem `exp inputs check`
+    /// reports; it does not keep an input from being read, so an input frozen with one is still judged.
+    /// </summary>
+    public static IEnumerable<string> SourceNotes(string root, string key)
+    {
+        var folder = Path.Combine(root, key.Replace('/', Path.DirectorySeparatorChar));
+        // The DDL of schema.sql is the database section of a prompt of the variant schema.
+        var schema = Path.Combine(folder, "schema.sql");
+        if (File.Exists(schema) && SourceNote().Match(File.ReadAllText(schema)) is { Success: true } inSchema)
+        {
+            yield return $"{key}: schema.sql holds the text '{inSchema.Value}': the DDL reaches the prompt, so it carries no note of the excerpt and no word of the tool.";
+        }
+
+        var files = Path.Combine(folder, "files");
+        if (!Directory.Exists(files))
+        {
+            yield break;
+        }
+
+        foreach (var source in Directory.EnumerateFiles(files, "*", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+        {
+            if (SourceNote().Match(File.ReadAllText(source)) is { Success: true } note)
+            {
+                yield return $"{key}: files/{Path.GetRelativePath(files, source).Replace('\\', '/')} holds the text '{note.Value}': a source file carries no note of the excerpt and no word of the tool.";
+            }
+        }
+    }
 
     /// <summary>One input, which must be free of problems.</summary>
     public static Input Load(string root, string key, Frameworks frameworks)

@@ -17,8 +17,11 @@ internal static class BenchmarkImport
 {
     public const string Population = "benchmark";
 
-    /// <summary>The longest a query may run over the data to become an input, in seconds.</summary>
+    /// <summary>The longest a query may run over the data to become an input, in seconds, measured once with a cold cache (slow.tsv).</summary>
     private const int TimeLimit = 30;
+
+    /// <summary>The time limit of every run of the import and of the timing pass, in seconds: the judges' limit of an item.</summary>
+    private const int RunLimit = 120;
 
     private static readonly Regex Identifier = new("^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.CultureInvariant);
 
@@ -110,6 +113,7 @@ internal static class BenchmarkImport
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("experiments-import");
         var database = new Database(server);
+        var timing = Timing.Read(output);
 
         foreach (var set in Sets.Where(set => sets.Count == 0 || sets.Contains(set.Key)))
         {
@@ -131,13 +135,8 @@ internal static class BenchmarkImport
             var fixture = Fixture(set, databaseName, datasetName, tables.Values);
             Text.Write(Path.Combine(root, "_shared", fixtureName), fixture);
 
-            var catalog = JsonNode.Parse(await http.GetStringAsync($"{toolUrl.TrimEnd('/')}/{set.Key}"))!.AsObject();
-            var entities = catalog["entities"]!.AsArray()
-                .Select(node => node!.AsObject())
-                .ToDictionary(
-                    entity => Path.GetFileNameWithoutExtension(entity["name"]!.GetValue<string>()),
-                    entity => (File: entity["name"]!.GetValue<string>(), Content: entity["content"]!.GetValue<string>()),
-                    StringComparer.OrdinalIgnoreCase);
+            var catalog = await Catalog(http, toolUrl, set.Key);
+            var entities = Entities(catalog);
 
             var schema = database.Load(fixture);
             try
@@ -145,7 +144,7 @@ internal static class BenchmarkImport
                 foreach (var query in catalog["queries"]!.AsArray().Select(node => node!.AsObject()))
                 {
                     var key = query["key"]!.GetValue<string>();
-                    var reason = Input(set, query, key, root, fixtureName, tables, entities, database, schema, release, datasetName);
+                    var reason = Input(set, query, key, root, fixtureName, tables, entities, database, schema, release, datasetName, timing);
                     Console.WriteLine(reason is null ? $"{set.Key} {key}: input" : $"{set.Key} {key}: left out, {reason}");
                     if (reason is null)
                     {
@@ -169,18 +168,164 @@ internal static class BenchmarkImport
         return 0;
     }
 
+    /// <summary>
+    /// The timing pass: every query of the catalogs that the rules before the first run admit and whose columns are readable
+    /// is run once with its arguments, after <c>CHECKPOINT</c> and <c>DBCC DROPCLEANBUFFERS</c>, under the judges' time limit.
+    /// Writes <c>_import/benchmarks/timing.tsv</c> (every query of the catalogs, with its time or why it was not timed) and
+    /// <c>slow.tsv</c> (the queries over <see cref="TimeLimit"/> seconds or past the limit), which the import reads in place of
+    /// timing again. Rows go to <c>timing.partial.tsv</c> first, so a pass that stops resumes where it stopped.
+    /// </summary>
+    public static async Task<int> Time(string output, string toolUrl, string server, IReadOnlyCollection<string> sets)
+    {
+        var datasets = Path.GetFullPath(Path.Combine(output, "..", "datasets"));
+        var folder = Path.Combine(output, "_import", Timing.Folder);
+        var partial = Path.Combine(folder, "timing.partial.tsv");
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("experiments-import");
+        var database = new Database(server);
+
+        var done = File.Exists(partial)
+            ? File.ReadAllLines(partial).Where(line => !line.StartsWith('#') && line.Length > 0).Select(line => string.Join('\t', line.Split('\t').Take(2))).ToHashSet(StringComparer.Ordinal)
+            : [];
+        var fresh = !File.Exists(partial);
+        await using (var writer = new StreamWriter(partial, append: true, new UTF8Encoding(false)) { NewLine = "\n", AutoFlush = true })
+        {
+            if (fresh)
+            {
+                writer.WriteLine($"# Measured from {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC on {database.Version()}.");
+                writer.WriteLine($"# Each query once with its arguments, after CHECKPOINT and DBCC DROPCLEANBUFFERS, time limit {RunLimit} s.");
+                writer.WriteLine("# set\tquery\tseconds, timeout, fails or not timed\trows");
+            }
+
+            foreach (var set in Sets.Where(set => sets.Count == 0 || sets.Contains(set.Key)))
+            {
+                var dataset = JsonNode.Parse(Text.Read(Path.Combine(datasets, set.Key, "dataset.json")))!.AsObject();
+                var tables = Tables(server, dataset["database"]!.GetValue<string>(), dataset["name"]!.GetValue<string>());
+                var catalog = await Catalog(http, toolUrl, set.Key);
+                var entities = Entities(catalog);
+                var schema = database.Load(Fixture(set, dataset["database"]!.GetValue<string>(), dataset["name"]!.GetValue<string>(), tables.Values));
+                try
+                {
+                    foreach (var query in catalog["queries"]!.AsArray().Select(node => node!.AsObject()))
+                    {
+                        var key = query["key"]!.GetValue<string>();
+                        if (done.Contains($"{set.Key}\t{key}"))
+                        {
+                            continue;
+                        }
+
+                        var (result, rows) = TimeOne(query, tables, entities, database, schema);
+                        writer.WriteLine($"{set.Key}\t{key}\t{OneLine(result)}\t{rows}");
+                        Console.WriteLine($"{set.Key} {key}: {result}");
+                    }
+                }
+                finally
+                {
+                    database.Drop(schema);
+                }
+            }
+        }
+
+        // The two files are written once every set is timed.
+        var lines = File.ReadAllLines(partial);
+        var header = lines.Where(line => line.StartsWith('#')).ToList();
+        var measured = lines.Where(line => !line.StartsWith('#') && line.Length > 0).Select(line => line.Split('\t')).ToList();
+        if (Sets.Any(set => !measured.Any(row => row[0] == set.Key)))
+        {
+            Console.WriteLine($"timing incomplete: {partial} holds {measured.Count} queries; time the other sets to write timing.tsv and slow.tsv");
+            return 0;
+        }
+
+        var ordered = measured.OrderBy(row => row[0], StringComparer.Ordinal).ThenBy(row => row[1], StringComparer.Ordinal).ToList();
+        var slow = ordered.Where(row => Timing.IsSlow(row[2], TimeLimit)).ToList();
+        Text.Write(Path.Combine(folder, Timing.AllFile), string.Join("\n", [.. header, .. ordered.Select(row => string.Join('\t', row))]) + "\n");
+        Text.Write(Path.Combine(folder, Timing.SlowFile), string.Join("\n", [
+            header[0], $"# The queries of {Timing.AllFile} over {TimeLimit} s or past the limit, which the import leaves out.", "# set\tquery\tseconds or timeout",
+            .. slow.Select(row => $"{row[0]}\t{row[1]}\t{row[2]}")]) + "\n");
+        File.Delete(partial);
+
+        foreach (var set in Sets)
+        {
+            var of = ordered.Where(row => row[0] == set.Key).ToList();
+            bool Seconds(string[] row) => double.TryParse(row[2], NumberStyles.Float, CultureInfo.InvariantCulture, out _);
+            Console.WriteLine($"{set.Key}: {of.Count} queries, timed {of.Count(Seconds)}, over {TimeLimit} s {of.Count(row => Seconds(row) && Timing.IsSlow(row[2], TimeLimit))}, "
+                + $"timeout {of.Count(row => row[2] == "timeout")}, fails {of.Count(row => row[2].StartsWith("fails", StringComparison.Ordinal))}, "
+                + $"not timed {of.Count(row => row[2].StartsWith("not timed", StringComparison.Ordinal))}");
+        }
+
+        Console.WriteLine($"slow.tsv: {slow.Count} queries");
+        return 0;
+    }
+
+    /// <summary>One query of the timing pass: its time in seconds, <c>timeout</c>, <c>fails: …</c> or <c>not timed: …</c>, and its row count.</summary>
+    private static (string Result, string Rows) TimeOne(JsonObject query, Dictionary<string, Table> tables, Dictionary<string, (string File, string Content)> entities, Database database, string schema)
+    {
+        var (prepared, reason) = Prepare(query, tables, entities);
+        if (prepared is null)
+        {
+            return ($"not timed: {reason}", string.Empty);
+        }
+
+        try
+        {
+            var (columns, _) = database.Run(schema, prepared.Text, prepared.Arguments, RunLimit, columnsOnly: true);
+            if (Columns(columns) is { } unreadable)
+            {
+                return ($"not timed: {unreadable}", string.Empty);
+            }
+
+            database.Cold();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var (_, rows) = database.Run(schema, prepared.Text, prepared.Arguments, RunLimit);
+            return (clock.Elapsed.TotalSeconds.ToString("F2", CultureInfo.InvariantCulture), rows.Count.ToString(CultureInfo.InvariantCulture));
+        }
+        catch (SqlException exception) when (exception.Number == -2)
+        {
+            return ("timeout", string.Empty);
+        }
+        catch (SqlException exception)
+        {
+            return ($"fails: {exception.Message.Split('\n')[0].Trim()}", string.Empty);
+        }
+        catch (ImportException exception)
+        {
+            return ($"not timed: arguments and text disagree: {exception.Message}", string.Empty);
+        }
+    }
+
+    private static string OneLine(string text) => Regex.Replace(text, @"[\t\r\n]+", " ");
+
+    /// <summary>The catalog of a set: from the tool over HTTP, or <c>&lt;set&gt;.json</c> of a folder that holds what the tool served.</summary>
+    private static async Task<JsonObject> Catalog(HttpClient http, string tool, string set)
+        => JsonNode.Parse(Directory.Exists(tool)
+            ? await File.ReadAllTextAsync(Path.Combine(tool, $"{set}.json"))
+            : await http.GetStringAsync($"{tool.TrimEnd('/')}/{set}"))!.AsObject();
+
+    private static Dictionary<string, (string File, string Content)> Entities(JsonObject catalog)
+        => catalog["entities"]!.AsArray()
+            .Select(node => node!.AsObject())
+            .ToDictionary(
+                entity => Path.GetFileNameWithoutExtension(entity["name"]!.GetValue<string>()),
+                entity => (File: entity["name"]!.GetValue<string>(), Content: entity["content"]!.GetValue<string>()),
+                StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The reason without what is particular to one query: the part before the first colon.</summary>
     private static string Kind(string reason) => reason.Split(':')[0];
 
-    /// <summary>Writes the input of one query, or returns why the query is no input.</summary>
-    private static string? Input(
-        Set set, JsonObject query, string key, string root, string fixtureName, Dictionary<string, Table> tables,
-        Dictionary<string, (string File, string Content)> entities, Database database, string schema, string release, string datasetName)
+    /// <summary>A query of a catalog as the rules before the first run leave it, or why they leave it out.</summary>
+    private sealed record Prepared(string Sql, string Text, List<string> Read, List<string> Lists, JsonObject Arguments);
+
+    /// <summary>
+    /// The text with its tables written with the schema, the tables it reads and its arguments; or why the query is no input
+    /// before it is run: no text, a text <see cref="Qualify"/> refuses, a table without an entity class, an argument that is no
+    /// value of its type.
+    /// </summary>
+    private static (Prepared? Query, string? Reason) Prepare(JsonObject query, Dictionary<string, Table> tables, Dictionary<string, (string File, string Content)> entities)
     {
         var sql = query["sql"]?.GetValue<string>();
         if (string.IsNullOrWhiteSpace(sql))
         {
-            return "no text";
+            return (null, "no text");
         }
 
         sql = sql.Replace("\r\n", "\n", StringComparison.Ordinal).Trim();
@@ -199,7 +344,7 @@ internal static class BenchmarkImport
         var (text, read, rejected) = Qualify(sql, tables);
         if (rejected is not null)
         {
-            return rejected;
+            return (null, rejected);
         }
 
         foreach (var list in lists)
@@ -210,7 +355,7 @@ internal static class BenchmarkImport
         var missing = read.Where(table => !entities.ContainsKey(table)).ToList();
         if (missing.Count > 0)
         {
-            return $"no entity class: {string.Join(", ", missing)}";
+            return (null, $"no entity class: {string.Join(", ", missing)}");
         }
 
         var arguments = new JsonObject();
@@ -227,32 +372,54 @@ internal static class BenchmarkImport
             }
             catch (FormatException)
             {
-                return $"an argument is no value of its type: {type} '{value}'";
+                return (null, $"an argument is no value of its type: {type} '{value}'");
             }
         }
 
+        return (new Prepared(sql, text, read, lists, arguments), null);
+    }
+
+    /// <summary>Writes the input of one query, or returns why the query is no input.</summary>
+    private static string? Input(
+        Set set, JsonObject query, string key, string root, string fixtureName, Dictionary<string, Table> tables,
+        Dictionary<string, (string File, string Content)> entities, Database database, string schema, string release, string datasetName,
+        Timing timing)
+    {
+        var (prepared, reason) = Prepare(query, tables, entities);
+        if (prepared is null)
+        {
+            return reason;
+        }
+
+        var (sql, text, read, lists, arguments) = prepared;
         List<string> columns;
         List<object?[]> rows;
         try
         {
             // The columns first, without a row read: most texts that are no input fail here, and at once.
-            (columns, _) = database.Run(schema, text, arguments, TimeLimit, columnsOnly: true);
+            (columns, _) = database.Run(schema, text, arguments, RunLimit, columnsOnly: true);
             if (Columns(columns) is { } unreadable)
             {
                 return unreadable;
             }
 
-            (columns, rows) = database.Run(schema, text, arguments, TimeLimit);
+            // The time rule reads the one measurement of slow.tsv and times nothing, so the load of the server decides nothing.
+            if (timing.Slow(set.Key, key) is { } measured)
+            {
+                return $"no result within {TimeLimit} seconds, measured once with a cold cache: {measured}";
+            }
+
+            (columns, rows) = database.Run(schema, text, arguments, RunLimit);
         }
         catch (SqlException exception) when (exception.Number == -2)
         {
-            return $"no result within the time limit: {TimeLimit} s";
+            return $"no result within the judges' time limit during the import: {RunLimit} s";
         }
         catch (SqlException exception)
         {
             return $"fails over the data: {exception.Message.Split('\n')[0].Trim()}";
         }
-        catch (ImportException exception)
+        catch (ImportException exception) when (exception is not TimingException)
         {
             return $"arguments and text disagree: {exception.Message}";
         }
@@ -267,10 +434,51 @@ internal static class BenchmarkImport
             return "no row over the data: a reference without a row tells no translation from another";
         }
 
-        var (_, again) = database.Run(schema, text, arguments, TimeLimit * 2);
-        if (!Rendered(rows).SequenceEqual(Rendered(again), StringComparer.Ordinal))
+        try
         {
-            return "two runs return other rows: the text does not determine its result";
+            var (_, again) = database.Run(schema, text, arguments, RunLimit);
+            if (!Rendered(rows).SequenceEqual(Rendered(again), StringComparer.Ordinal))
+            {
+                return "two runs return other rows: the text does not determine its result";
+            }
+        }
+        catch (SqlException exception)
+        {
+            return $"two runs return other rows: the second run fails: {exception.Message.Split('\n')[0].Trim()}";
+        }
+
+        var (variants, offset) = Variants(sql);
+        if (offset)
+        {
+            return "the rows depend on an order the text leaves open: a cut by OFFSET and FETCH, which the import does not check";
+        }
+
+        // Each variant returns the rows of the text where the text fixes them. Where one returns other rows, which rows the
+        // text returns is chosen by the plan among rows its ordering leaves tied.
+        foreach (var (variant, checks) in variants)
+        {
+            var checkedText = Qualify(variant, tables).Text;
+            foreach (var list in lists)
+            {
+                checkedText = checkedText.Replace($"IN (@{list})", $"IN @{list}", StringComparison.Ordinal);
+            }
+
+            // A TOP removed may take the only use of an argument with it.
+            var bound = new JsonObject(arguments
+                .Where(argument => Regex.IsMatch(checkedText, $@"@{Regex.Escape(argument.Key)}\b", RegexOptions.CultureInvariant))
+                .Select(argument => KeyValuePair.Create(argument.Key, argument.Value?.DeepClone())));
+            try
+            {
+                var (_, other) = database.Run(schema, checkedText, bound, RunLimit, limit: rows.Count);
+                if (!Rendered(rows).SequenceEqual(Rendered(other), StringComparer.Ordinal))
+                {
+                    return $"the rows depend on an order the text leaves open: {checks}";
+                }
+            }
+            catch (SqlException exception)
+            {
+                return $"the rows depend on an order the text leaves open: {checks}, and the variant that checks it fails: {exception.Message.Split('\n')[0].Trim()}";
+            }
         }
 
         var item = set.Prefix + char.ToUpperInvariant(key[0]) + key[1..];
@@ -360,13 +568,25 @@ internal static class BenchmarkImport
         return columns.Distinct(StringComparer.OrdinalIgnoreCase).Count() != columns.Count ? "two columns of the result share a name" : null;
     }
 
-    /// <summary>The rows as lines in an order of their own, so two runs compare whatever order each returned them in.</summary>
+    /// <summary>
+    /// The rows as lines in an order of their own, so two runs compare whatever order each returned them in, with every value
+    /// as the judges compare it: integers and decimals exactly (5 is 5.0), approximate numbers at nine significant digits (the
+    /// judges allow 1e-9 relative), moments at milliseconds, GUIDs and bytes by their text.
+    /// </summary>
     private static List<string> Rendered(List<object?[]> rows)
         => [.. rows.Select(row => string.Join("\u001f", row.Select(value => value switch
         {
-            null => "\u0000",
+            null or DBNull => "\u0000",
+            bool flag => flag ? "true" : "false",
+            sbyte or byte or short or ushort or int or uint or long or ulong or decimal
+                => Convert.ToDecimal(value, CultureInfo.InvariantCulture).ToString("0.############################", CultureInfo.InvariantCulture),
+            float single => ((double)single).ToString("G9", CultureInfo.InvariantCulture),
+            double number => number.ToString("G9", CultureInfo.InvariantCulture),
+            DateTime moment => moment.ToString("yyyy-MM-dd'T'HH:mm:ss.fff", CultureInfo.InvariantCulture),
+            DateTimeOffset moment => moment.ToString("yyyy-MM-dd'T'HH:mm:ss.fffzzz", CultureInfo.InvariantCulture),
+            TimeSpan span => span.ToString(@"d\.hh\:mm\:ss\.fff", CultureInfo.InvariantCulture),
+            Guid guid => guid.ToString("D"),
             byte[] bytes => Convert.ToHexString(bytes),
-            IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
             _ => value.ToString(),
         }))).Order(StringComparer.Ordinal)];
 
@@ -475,6 +695,164 @@ internal static class BenchmarkImport
         }
 
         return (text.ToString(), read, null);
+    }
+
+    /// <summary>
+    /// Texts that must return the rows of the text if the text fixes them, each with what it checks. The text has no other
+    /// rows to return under another plan only where every variant returns its rows:
+    /// <list type="bullet">
+    /// <item>every <c>TOP</c> keeping all the rows another plan could keep: <c>WITH TIES</c> where its query specification
+    /// has an ordering, no TOP where it has none;</item>
+    /// <item>every <c>STRING_AGG</c> without <c>WITHIN GROUP</c> joining its values in ascending order of the value, and
+    /// once in descending order;</item>
+    /// <item>every window function whose value depends on which of two tied rows comes first (<c>ROW_NUMBER</c>,
+    /// <c>NTILE</c>, <c>LAG</c>, <c>LEAD</c>, <c>FIRST_VALUE</c>, <c>LAST_VALUE</c>, an aggregate over a <c>ROWS</c> frame)
+    /// with its ordering broken by the grouping of its query, or by <c>CHECKSUM(*)</c> where it has none, ascending and
+    /// once descending.</item>
+    /// </list>
+    /// Offset says the text cuts by <c>OFFSET … FETCH</c>, which has no such variant.
+    /// </summary>
+    internal static (List<(string Text, string Checks)> Variants, bool Offset) Variants(string sql)
+    {
+        var parser = new TSql160Parser(initialQuotedIdentifiers: true);
+        TSqlFragment fragment;
+        using (var reader = new StringReader(sql))
+        {
+            fragment = parser.Parse(reader, out var errors);
+            if (errors.Count > 0)
+            {
+                return ([], false);
+            }
+        }
+
+        var open = new OpenOrders();
+        fragment.Accept(open);
+        if (open.Offset)
+        {
+            return ([], true);
+        }
+
+        var variants = new List<(string Text, string Checks)>();
+
+        var tops = open.Tops
+            .Where(top => !top.Filter.WithTies)
+            .Select(top => top.Ordered
+                ? (Offset: top.Filter.StartOffset + top.Filter.FragmentLength, Length: 0, Text: " WITH TIES")
+                : (Offset: top.Filter.StartOffset, Length: top.Filter.FragmentLength, Text: string.Empty))
+            .ToList();
+
+        // A TOP inside the count of another TOP that is removed goes with it.
+        tops.RemoveAll(edit => tops.Any(other => other.Length > 0 && edit != other && edit.Offset >= other.Offset && edit.Offset < other.Offset + other.Length));
+        if (tops.Count > 0)
+        {
+            variants.Add((Edited(sql, tops), "a TOP keeps some of the rows its ordering leaves tied, or has no ordering"));
+        }
+
+        foreach (var direction in new[] { "ASC", "DESC" })
+        {
+            if (open.Aggregates.Count > 0)
+            {
+                variants.Add((Edited(sql, open.Aggregates.Select(call => (
+                    Offset: call.StartOffset + call.FragmentLength,
+                    Length: 0,
+                    Text: $" WITHIN GROUP (ORDER BY {Fragment(sql, call.Parameters[0])} {direction})")).ToList()), "STRING_AGG joins its values in no stated order"));
+            }
+
+            if (open.Windows.Count > 0)
+            {
+                variants.Add((Edited(sql, open.Windows.Select(window => (
+                    Offset: window.Order.StartOffset + window.Order.FragmentLength,
+                    Length: 0,
+                    Text: string.Concat((window.Grouping.Count > 0 ? window.Grouping.Select(expression => Fragment(sql, expression)) : ["CHECKSUM(*)"])
+                        .Select(expression => $", {expression} {direction}")))).ToList()), "a window function takes the order of rows its ordering leaves tied"));
+            }
+        }
+
+        return (variants, false);
+    }
+
+    private static string Fragment(string sql, TSqlFragment fragment) => sql.Substring(fragment.StartOffset, fragment.FragmentLength);
+
+    private static string Edited(string sql, List<(int Offset, int Length, string Text)> edits)
+    {
+        var text = new StringBuilder(sql);
+        foreach (var (offset, length, replacement) in edits.OrderByDescending(edit => edit.Offset))
+        {
+            text.Remove(offset, length).Insert(offset, replacement);
+        }
+
+        return text.ToString();
+    }
+
+    /// <summary>The places where a text leaves an order open that its rows may depend on.</summary>
+    private sealed class OpenOrders : TSqlFragmentVisitor
+    {
+        private static readonly HashSet<string> Positional = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "ROW_NUMBER", "NTILE", "LAG", "LEAD", "FIRST_VALUE", "LAST_VALUE",
+        };
+
+        private readonly Stack<QuerySpecification> specifications = new();
+
+        public List<(TopRowFilter Filter, bool Ordered)> Tops { get; } = [];
+
+        public List<FunctionCall> Aggregates { get; } = [];
+
+        public List<(OrderByClause Order, List<ScalarExpression> Grouping)> Windows { get; } = [];
+
+        public bool Offset { get; private set; }
+
+        public override void ExplicitVisit(QuerySpecification node)
+        {
+            specifications.Push(node);
+            base.ExplicitVisit(node);
+            specifications.Pop();
+        }
+
+        public override void Visit(QuerySpecification node)
+        {
+            if (node.TopRowFilter is not { } top)
+            {
+                return;
+            }
+
+            // A TOP that returns nothing but its ordering key returns the same values whichever of the tied rows it keeps.
+            var key = node.OrderByClause?.OrderByElements.Select(element => Tokens(element.Expression)).ToHashSet(StringComparer.Ordinal);
+            if (key is not null && node.SelectElements.All(element => element is SelectScalarExpression scalar && key.Contains(Tokens(scalar.Expression))))
+            {
+                return;
+            }
+
+            Tops.Add((top, node.OrderByClause is not null));
+        }
+
+        public override void Visit(FunctionCall node)
+        {
+            var name = node.FunctionName.Value;
+            if (name.Equals("STRING_AGG", StringComparison.OrdinalIgnoreCase) && node.WithinGroupClause is null && node.OverClause is null && node.Parameters.Count > 0)
+            {
+                Aggregates.Add(node);
+            }
+
+            if (node.OverClause is { OrderByClause: { } order } over
+                && (Positional.Contains(name) || over.WindowFrameClause is { WindowFrameType: WindowFrameType.Rows }))
+            {
+                var grouping = specifications.TryPeek(out var specification) && specification.GroupByClause is { } groupBy
+                    ? groupBy.GroupingSpecifications.OfType<ExpressionGroupingSpecification>().Select(grouped => grouped.Expression).ToList()
+                    : [];
+                Windows.Add((order, grouping));
+            }
+        }
+
+        public override void Visit(OffsetClause node) => Offset = true;
+
+        /// <summary>The tokens of a fragment without white space and comments, in upper case: two spellings of one expression agree.</summary>
+        private static string Tokens(TSqlFragment fragment)
+            => string.Concat(fragment.ScriptTokenStream
+                .Skip(fragment.FirstTokenIndex)
+                .Take(fragment.LastTokenIndex - fragment.FirstTokenIndex + 1)
+                .Where(token => token.TokenType is not (TSqlTokenType.WhiteSpace or TSqlTokenType.SingleLineComment or TSqlTokenType.MultilineComment))
+                .Select(token => token.Text.ToUpperInvariant()));
     }
 
     private sealed class References : TSqlFragmentVisitor
@@ -696,4 +1074,69 @@ internal static class BenchmarkImport
             row(values);
         }
     }
+}
+
+/// <summary>A query that reaches the time rule and has no measurement: the catalog differs from the one the timing pass read.</summary>
+internal sealed class TimingException(string message) : ImportException(message);
+
+/// <summary>
+/// The one measurement of the time rule (<c>_import/benchmarks/</c>): <c>timing.tsv</c> holds every query of the catalogs with
+/// its time with a cold cache, or why it was not timed; <c>slow.tsv</c> the queries over the limit, which the import leaves out.
+/// </summary>
+internal sealed class Timing
+{
+    public const string Folder = "benchmarks";
+
+    public const string AllFile = "timing.tsv";
+
+    public const string SlowFile = "slow.tsv";
+
+    private readonly Dictionary<string, string> all;
+
+    private readonly Dictionary<string, string> slow;
+
+    private Timing(Dictionary<string, string> all, Dictionary<string, string> slow)
+    {
+        this.all = all;
+        this.slow = slow;
+    }
+
+    public static Timing Read(string output)
+    {
+        var folder = Path.Combine(output, "_import", Folder);
+        var allPath = Path.Combine(folder, AllFile);
+        var slowPath = Path.Combine(folder, SlowFile);
+        if (!File.Exists(allPath) || !File.Exists(slowPath))
+        {
+            throw new ImportException($"No measurement of the time rule: {allPath} and {slowPath} are written by the command benchmarks-timing (_import/README.md).");
+        }
+
+        return new Timing(Rows(allPath), Rows(slowPath));
+    }
+
+    /// <summary>A time in seconds over the limit, or <c>timeout</c>.</summary>
+    public static bool IsSlow(string result, int limit)
+        => result == "timeout" || (double.TryParse(result, NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds) && seconds > limit);
+
+    /// <summary>The measurement of a query that slow.tsv names, or null; a query timing.tsv does not hold as timed stops the import.</summary>
+    public string? Slow(string set, string key)
+    {
+        if (slow.TryGetValue($"{set}\t{key}", out var measured))
+        {
+            return measured == "timeout" ? "timeout" : $"{measured} s";
+        }
+
+        if (!all.TryGetValue($"{set}\t{key}", out var result) || result.StartsWith("not timed", StringComparison.Ordinal))
+        {
+            throw new TimingException($"{set} {key} reaches the time rule, and {AllFile} holds no time for it: the catalog differs from the one timed. Run benchmarks-timing again (_import/README.md).");
+        }
+
+        return null;
+    }
+
+    private static Dictionary<string, string> Rows(string path)
+        => File.ReadAllLines(path)
+            .Where(line => line.Length > 0 && !line.StartsWith('#'))
+            .Select(line => line.TrimEnd('\r').Split('\t'))
+            .ToDictionary(row => $"{row[0]}\t{row[1]}", row => row[2], StringComparer.Ordinal);
 }

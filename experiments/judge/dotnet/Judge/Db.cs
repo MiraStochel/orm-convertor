@@ -14,12 +14,69 @@ internal static class Db
 {
     public const string Database = "Experiments";
 
-    private const string DefaultServer = @"Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true";
+    /// <summary>
+    /// The server of ../../compose.yml, the pinned SQL Server 2022 the Java judge uses too: the
+    /// published port and the sa password of that file, taken from EXPERIMENTS_SQL_PORT and
+    /// EXPERIMENTS_SA_PASSWORD as the file takes them.
+    /// </summary>
+    private static string DefaultServer
+    {
+        get
+        {
+            var port = Environment.GetEnvironmentVariable("EXPERIMENTS_SQL_PORT") is { Length: > 0 } stated ? stated : "1450";
+            var password = Environment.GetEnvironmentVariable("EXPERIMENTS_SA_PASSWORD") is { Length: > 0 } given ? given : "Experiments_123";
+            return new SqlConnectionStringBuilder { DataSource = "localhost," + port, UserID = "sa", Password = password, TrustServerCertificate = true }.ConnectionString;
+        }
+    }
 
     private static readonly Regex Go = new(@"^[ \t]*GO[ \t]*(?:--.*)?$", RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
     /// <summary>The connection string of the database Experiments.</summary>
     public static string ConnectionString { get; } = For(Database);
+
+    private static string? serverVersion;
+
+    /// <summary>SERVERPROPERTY('ProductVersion') of the server, read once per process.</summary>
+    public static string ServerVersion()
+    {
+        if (serverVersion is not null)
+        {
+            return serverVersion;
+        }
+
+        try
+        {
+            using var connection = new SqlConnection(ConnectionString);
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "SELECT CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(128));";
+            return serverVersion = command.ExecuteScalar() as string ?? "unknown";
+        }
+        catch (SqlException exception)
+        {
+            throw new JudgeException($"the server of EXPERIMENTS_SQLSERVER does not answer: {exception.Message}", exception);
+        }
+    }
+
+    /// <summary>Null where the server answers a trivial query within 15 seconds, otherwise why not.</summary>
+    public static string? Unreachable()
+    {
+        try
+        {
+            var builder = new SqlConnectionStringBuilder(For("master")) { ConnectTimeout = 15 };
+            using var connection = new SqlConnection(builder.ConnectionString);
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "SELECT 1;";
+            command.CommandTimeout = 15;
+            command.ExecuteScalar();
+            return null;
+        }
+        catch (Exception exception) when (exception is SqlException or InvalidOperationException or JudgeException or TypeInitializationException)
+        {
+            return exception.Message;
+        }
+    }
 
     private static string For(string database)
     {
@@ -90,15 +147,30 @@ internal static class Db
         }
     }
 
-    /// <summary>Drops the schema with everything in it and creates it again from the fixture.</summary>
-    public static void ResetSchema(string schema, string fixtureScript)
+    /// <summary>
+    /// Drops the schema with everything in it and creates it again from the fixture. With a lock
+    /// timeout (the reload after an item that changed the fixture) it waits that long for a lock.
+    /// A failure is the judge's: a <see cref="JudgeException"/>.
+    /// </summary>
+    public static void ResetSchema(string schema, string fixtureScript, int? lockTimeoutSeconds = null)
     {
         EnsureDatabase();
         using var connection = new SqlConnection(ConnectionString);
-        connection.Open();
+        try
+        {
+            connection.Open();
+            if (lockTimeoutSeconds is { } seconds)
+            {
+                Execute(connection, $"SET LOCK_TIMEOUT {seconds * 1000};", null);
+            }
 
-        Execute(connection, DropScript, schema);
-        Execute(connection, $"CREATE SCHEMA [{schema}];", null);
+            Execute(connection, DropScript, schema);
+            Execute(connection, $"CREATE SCHEMA [{schema}];", null);
+        }
+        catch (SqlException exception)
+        {
+            throw new JudgeException($"the schema {schema} cannot be recreated: {exception.Message}", exception);
+        }
 
         var batches = Batches(fixtureScript.Replace("{{schema}}", schema, StringComparison.Ordinal)).ToList();
         for (var index = 0; index < batches.Count; index++)
@@ -124,6 +196,70 @@ internal static class Db
         connection.Open();
         Execute(connection, "SET LOCK_TIMEOUT 10000;", null);
         Execute(connection, DropScript, schema);
+    }
+
+    /// <summary>
+    /// The fingerprint of the tables of a schema: per table its row count and the sum and the
+    /// CHECKSUM_AGG of BINARY_CHECKSUM(*), read uncommitted so that a lock of an item past its time
+    /// limit does not block it. CHECKSUM_AGG alone is blind to a change made to an even number of
+    /// rows alike (it combines by exclusive or), the sum is not. A synonym (the fixture of a
+    /// benchmark input) is no table: the data sets it names are read-only. A failure is the
+    /// judge's: a <see cref="JudgeException"/>.
+    /// </summary>
+    public static Dictionary<string, string> Fingerprint(string schema)
+    {
+        try
+        {
+            using var connection = new SqlConnection(ConnectionString);
+            connection.Open();
+            Execute(connection, "SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;", null);
+            var names = new List<string>();
+            using (var list = connection.CreateCommand())
+            {
+                list.CommandText = "SELECT t.name FROM sys.tables AS t WHERE t.schema_id = SCHEMA_ID(@schema);";
+                list.Parameters.AddWithValue("@schema", schema);
+                using var reader = list.ExecuteReader();
+                while (reader.Read())
+                {
+                    names.Add(reader.GetString(0));
+                }
+            }
+
+            var tables = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var name in names)
+            {
+                using var command = connection.CreateCommand();
+                command.CommandTimeout = 300;
+                command.CommandText = $"SELECT COUNT_BIG(*), SUM(CAST(BINARY_CHECKSUM(*) AS bigint)), CHECKSUM_AGG(BINARY_CHECKSUM(*)) FROM [{schema}].[{name.Replace("]", "]]", StringComparison.Ordinal)}];";
+                using var reader = command.ExecuteReader();
+                reader.Read();
+                string Text(int index) => reader.IsDBNull(index) ? "null" : Convert.ToString(reader.GetValue(index), System.Globalization.CultureInfo.InvariantCulture)!;
+                tables[name] = $"{reader.GetInt64(0)} rows, checksums {Text(1)} {Text(2)}";
+            }
+
+            return tables;
+        }
+        catch (SqlException exception)
+        {
+            throw new JudgeException($"the tables of the schema {schema} cannot be read after an item: {exception.Message}", exception);
+        }
+    }
+
+    /// <summary>Null where two fingerprints are equal, otherwise the tables that differ, said briefly.</summary>
+    public static string? Changes(IReadOnlyDictionary<string, string> before, IReadOnlyDictionary<string, string> after)
+    {
+        var changes = new List<string>();
+        foreach (var name in before.Keys.Union(after.Keys).OrderBy(name => name, StringComparer.Ordinal))
+        {
+            var was = before.GetValueOrDefault(name);
+            var now = after.GetValueOrDefault(name);
+            if (was != now)
+            {
+                changes.Add($"{name}: {was ?? "no table"} before, {now ?? "no table"} after");
+            }
+        }
+
+        return changes.Count == 0 ? null : string.Join("; ", changes);
     }
 
     /// <summary>The batches of a script: split at the lines that hold GO alone, CRLF or LF.</summary>

@@ -16,11 +16,7 @@
        limitations under the License.
 
 -->
-<!--
-  Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/LineItemMapper.xml.
-  Changed: the statements that write (insertLineItem) are left out. See README.md in the
-  folder above.
--->
+<!-- This file was modified from its original. -->
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -35,7 +31,7 @@
       ITEMID,
       QUANTITY,
       UNITPRICE
-    FROM LINEITEM
+    FROM {{schema}}.LINEITEM
     WHERE ORDERID = #{orderId}
   </select>
 

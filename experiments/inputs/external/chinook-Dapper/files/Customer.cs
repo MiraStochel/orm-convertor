@@ -1,6 +1,4 @@
-﻿// Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Customer.cs.
-// Unchanged apart from this note.
-using Chinook.Domain.Converters;
+﻿using Chinook.Domain.Converters;
 using Chinook.Domain.ApiModels;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;

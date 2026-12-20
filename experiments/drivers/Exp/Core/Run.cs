@@ -207,16 +207,24 @@ internal sealed class RunFolder
 /// <summary>
 /// The requests an attempt cost before the one its row records. A row that is made again keeps
 /// them at the head of `note`, in one fixed form, so that a sum of tokens and cost loses none.
+/// <see cref="Unknown"/> of them have no tokens and no cost on record (an interrupted request, a
+/// failed one that reported no usage): the sums leave them out and are written empty where no
+/// earlier request has a value, never as zero.
 /// </summary>
-internal sealed partial record Earlier(int Failed, int Refused, int Interrupted, long TokensIn, long TokensOut, decimal CostUsd)
+internal sealed partial record Earlier(int Failed, int Refused, int Interrupted, long TokensIn, long TokensOut, decimal CostUsd, int Unknown = 0)
 {
-    [System.Text.RegularExpressions.GeneratedRegex(@"^earlier requests: (\d+) failed, (\d+) refused, (\d+) interrupted, tokensIn (\d+), tokensOut (\d+), costUsd ([0-9.]+)(?:; )?")]
+    [System.Text.RegularExpressions.GeneratedRegex(@"^earlier requests: (\d+) failed, (\d+) refused, (\d+) interrupted, tokensIn (\d*), tokensOut (\d*), costUsd ([0-9.]*)(?:, unknown (\d+))?(?:; )?")]
     private static partial System.Text.RegularExpressions.Regex Form();
 
     public int Requests => Failed + Refused + Interrupted;
 
+    /// <summary>Whether any earlier request has tokens on record.</summary>
+    public bool Known => Requests > Unknown;
+
     public override string ToString() =>
-        $"earlier requests: {Failed} failed, {Refused} refused, {Interrupted} interrupted, tokensIn {TokensIn}, tokensOut {TokensOut}, costUsd {CostUsd.ToString("0.############", System.Globalization.CultureInfo.InvariantCulture)}";
+        $"earlier requests: {Failed} failed, {Refused} refused, {Interrupted} interrupted, "
+        + (Known ? $"tokensIn {TokensIn}, tokensOut {TokensOut}, costUsd {CostUsd.ToString("0.############", System.Globalization.CultureInfo.InvariantCulture)}" : "tokensIn , tokensOut , costUsd ")
+        + (Unknown > 0 ? $", unknown {Unknown}" : string.Empty);
 
     /// <summary>What the head of a note records, and the rest of the note.</summary>
     public static (Earlier Earlier, string Remainder) Read(string note)
@@ -228,22 +236,28 @@ internal sealed partial record Earlier(int Failed, int Refused, int Interrupted,
         }
 
         var invariant = System.Globalization.CultureInfo.InvariantCulture;
+        var interrupted = int.Parse(match.Groups[3].Value, invariant);
         return (new Earlier(
-            int.Parse(match.Groups[1].Value, invariant), int.Parse(match.Groups[2].Value, invariant), int.Parse(match.Groups[3].Value, invariant),
-            long.Parse(match.Groups[4].Value, invariant), long.Parse(match.Groups[5].Value, invariant), decimal.Parse(match.Groups[6].Value, invariant)),
+            int.Parse(match.Groups[1].Value, invariant), int.Parse(match.Groups[2].Value, invariant), interrupted,
+            match.Groups[4].Value.Length > 0 ? long.Parse(match.Groups[4].Value, invariant) : 0,
+            match.Groups[5].Value.Length > 0 ? long.Parse(match.Groups[5].Value, invariant) : 0,
+            match.Groups[6].Value.Length > 0 ? decimal.Parse(match.Groups[6].Value, invariant) : 0m,
+            // A note written before the count was kept: an interrupted request never has tokens.
+            match.Groups[7].Success ? int.Parse(match.Groups[7].Value, invariant) : interrupted),
             note[match.Length..]);
     }
 
     /// <summary>The earlier requests of a row with the refused request the row itself records added to them.</summary>
     public static Earlier WithRefused(Tsv.Row row)
     {
-        var earlier = Read(row["note"]).Earlier;
-        return earlier with
-        {
-            Refused = earlier.Refused + 1,
-            TokensIn = earlier.TokensIn + (long)(Text.Number(row["tokensIn"]) ?? 0),
-            TokensOut = earlier.TokensOut + (long)(Text.Number(row["tokensOut"]) ?? 0),
-            CostUsd = earlier.CostUsd + (decimal)(Text.Number(row["costUsd"]) ?? 0),
-        };
+        var earlier = Read(row["note"]).Earlier with { Refused = Read(row["note"]).Earlier.Refused + 1 };
+        return row["tokensIn"].Trim().Length == 0
+            ? earlier with { Unknown = earlier.Unknown + 1 }
+            : earlier with
+            {
+                TokensIn = earlier.TokensIn + (long)(Text.Number(row["tokensIn"]) ?? 0),
+                TokensOut = earlier.TokensOut + (long)(Text.Number(row["tokensOut"]) ?? 0),
+                CostUsd = earlier.CostUsd + (decimal)(Text.Number(row["costUsd"]) ?? 0),
+            };
     }
 }

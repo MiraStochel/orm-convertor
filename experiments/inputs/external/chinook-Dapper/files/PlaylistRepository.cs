@@ -1,9 +1,4 @@
-﻿// Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/PlaylistRepository.cs.
-// Changed: the read-only methods are kept and PlaylistExists, Add, Update, Delete are left
-// out, because they write through Dapper.Contrib or only serve writing; the using of
-// Dapper.Contrib goes with them; in GetTrackByPlaylistId the column Playlist.PlaylistId, which
-// the schema and the class call Id, is corrected. See README.md in the folder above.
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -46,9 +41,6 @@ namespace Chinook.DataDapper.Repositories
             return cn.QueryFirstOrDefault<Playlist>("Select * From Playlist WHERE Id = @Id", new { id });
         }
 
-        // Excerpt note: corrected - the query named the column Playlist.PlaylistId, which the
-        // schema of this project calls Id (the class Playlist has no PlaylistId either).
-        //   was: "SELECT Track.* FROM Playlist INNER JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId INNER JOIN Track ON PlaylistTrack.TrackId = Track.Id WHERE Playlist.PlaylistId = @Id"
         public async Task<List<Track>> GetTrackByPlaylistId(int id)
         {
             using var cn = Connection;

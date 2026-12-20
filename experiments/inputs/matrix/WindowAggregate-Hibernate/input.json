@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindWindowAggregate.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindWindowAggregate",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "LineNumber", "UnitPrice", "AveragePrice" ],
       "returns": "projection",
-      "reference": "reference/FindWindowAggregate.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

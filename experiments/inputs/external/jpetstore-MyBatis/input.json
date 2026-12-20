@@ -4,8 +4,9 @@
   "source": "MyBatis",
   "stratum": { "kind": "case study", "category": "jpetstore" },
   "origin": {
-    "from": "Repository path ORMConvertor/SampleData/ThirdParty/jpetstore at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of domain/, mapper/, schema.sql, README.md and the licence. An excerpt of mybatis/jpetstore-6 (https://github.com/mybatis/jpetstore-6) at its commit 344ef63ddf05dd83cd5bfc325a9e8ef7b143f860 of 2026-10-11. The upstream source is older than firstPublic, which is the date the excerpt was first committed to this repository.",
-    "firstPublic": "2026-10-13"
+    "from": "Repository path ORMConvertor/SampleData/ThirdParty/jpetstore at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of domain/, mapper/, schema.sql, README.md and the licence. An excerpt of mybatis/jpetstore-6 (https://github.com/mybatis/jpetstore-6) at its commit 344ef63ddf05dd83cd5bfc325a9e8ef7b143f860 of 2026-10-11. firstPublic is the day the upstream repository was created on GitHub, the earliest date its code is known to be public; the excerpt was first committed to this repository on excerptFirstPublic. The rows of fixture.sql are src/main/resources/database/jpetstore-hsqldb-dataload.sql of mybatis/jpetstore-6 at the same commit, with orders, order statuses and line items written for this input on 2026-12-20, when its items and their references were written too.",
+    "firstPublic": "2013-02-10",
+    "excerptFirstPublic": "2026-10-13"
   },
   "files": [
     { "file": "Account.java", "lang": "java" },
@@ -29,5 +30,124 @@
     { "file": "ProductMapper.xml", "lang": "xml" },
     { "file": "SequenceMapper.java", "lang": "java" },
     { "file": "SequenceMapper.xml", "lang": "xml" }
+  ],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "args": { "username": "j2ee" },
+      "ordered": false,
+      "fields": [ "username", "email", "firstName", "lastName", "status", "address1", "address2", "city", "state", "zip", "country", "phone", "languagePreference", "favouriteCategoryId", "listOption", "bannerOption", "bannerName" ],
+      "returns": "entity",
+      "reference": "reference/GetAccountByUsername.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "args": { "username": "ACID", "password": "ACID" },
+      "ordered": false,
+      "fields": [ "username", "email", "firstName", "lastName", "status", "address1", "address2", "city", "state", "zip", "country", "phone", "languagePreference", "favouriteCategoryId", "listOption", "bannerOption", "bannerName" ],
+      "returns": "entity",
+      "reference": "reference/GetAccountByUsernameAndPassword.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetCategory",
+      "args": { "categoryId": "REPTILES" },
+      "ordered": false,
+      "fields": [ "categoryId", "name", "description" ],
+      "returns": "entity",
+      "reference": "reference/GetCategory.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetCategoryList",
+      "args": {},
+      "ordered": false,
+      "fields": [ "categoryId", "name", "description" ],
+      "returns": "entity",
+      "reference": "reference/GetCategoryList.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetItemListByProduct",
+      "args": { "productId": "K9-RT-02" },
+      "ordered": false,
+      "fields": [ "itemId", "listPrice", "unitCost", "supplierId", "status", "attribute1", "attribute2", "attribute3", "attribute4", "attribute5" ],
+      "returns": "entity",
+      "reference": "reference/GetItemListByProduct.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetItem",
+      "args": { "itemId": "EST-14" },
+      "ordered": false,
+      "fields": [ "itemId", "listPrice", "unitCost", "supplierId", "status", "attribute1", "attribute2", "attribute3", "attribute4", "attribute5", "quantity" ],
+      "returns": "entity",
+      "reference": "reference/GetItem.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "args": { "itemId": "EST-14" },
+      "ordered": false,
+      "fields": [ "value" ],
+      "returns": "projection",
+      "reference": "reference/GetInventoryQuantity.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "args": { "orderId": 1000 },
+      "ordered": false,
+      "fields": [ "orderId", "lineNumber", "itemId", "quantity", "unitPrice" ],
+      "returns": "entity",
+      "reference": "reference/GetLineItemsByOrderId.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetOrder",
+      "args": { "orderId": 1001 },
+      "ordered": false,
+      "fields": [ "billAddress1", "billAddress2", "billCity", "billCountry", "billState", "billToFirstName", "billToLastName", "billZip", "shipAddress1", "shipAddress2", "shipCity", "shipCountry", "shipState", "shipToFirstName", "shipToLastName", "shipZip", "cardType", "courier", "creditCard", "expiryDate", "locale", "orderDate", "orderId", "totalPrice", "username", "status" ],
+      "returns": "entity",
+      "reference": "reference/GetOrder.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "args": { "username": "j2ee" },
+      "ordered": true,
+      "fields": [ "billAddress1", "billAddress2", "billCity", "billCountry", "billState", "billToFirstName", "billToLastName", "billZip", "shipAddress1", "shipAddress2", "shipCity", "shipCountry", "shipState", "shipToFirstName", "shipToLastName", "shipZip", "cardType", "courier", "creditCard", "expiryDate", "locale", "orderDate", "orderId", "totalPrice", "username", "status" ],
+      "returns": "entity",
+      "reference": "reference/GetOrdersByUsername.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetProduct",
+      "args": { "productId": "AV-CB-01" },
+      "ordered": false,
+      "fields": [ "productId", "name", "description", "categoryId" ],
+      "returns": "entity",
+      "reference": "reference/GetProduct.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "GetProductListByCategory",
+      "args": { "categoryId": "DOGS" },
+      "ordered": false,
+      "fields": [ "productId", "name", "description", "categoryId" ],
+      "returns": "entity",
+      "reference": "reference/GetProductListByCategory.sql",
+      "referenceVerified": "source-run"
+    },
+    {
+      "name": "SearchProductList",
+      "args": { "keywords": "%fish%" },
+      "ordered": false,
+      "fields": [ "productId", "name", "description", "categoryId" ],
+      "returns": "entity",
+      "reference": "reference/SearchProductList.sql",
+      "referenceVerified": "source-run"
+    }
   ]
 }

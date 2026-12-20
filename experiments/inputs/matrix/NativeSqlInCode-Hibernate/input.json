@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindNativeSqlInCode.query.java", "lang": "java" }
+    { "file": "FindResult.query.java", "lang": "java" }
   ],
   "items": [
     {
-      "name": "FindNativeSqlInCode",
+      "name": "FindResult",
       "args": { "minPrice": 100 },
       "ordered": true,
       "fields": [ "ProductId", "ProductName" ],
       "returns": "projection",
-      "reference": "reference/FindNativeSqlInCode.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

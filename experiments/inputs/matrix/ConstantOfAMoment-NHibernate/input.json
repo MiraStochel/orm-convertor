@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindConstantOfAMoment.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindConstantOfAMoment",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "CustomerId", "PlacedAt", "IsCancelled" ],
       "returns": "entity",
-      "reference": "reference/FindConstantOfAMoment.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

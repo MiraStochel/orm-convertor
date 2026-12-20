@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageMap.cs.
-// Changed: the relation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
 using Cofoundry.Core.EntityFramework;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -30,7 +28,6 @@ public class PageMap : IEntityTypeConfiguration<Page>
             .WithMany()
             .HasForeignKey(d => d.LocaleId);
 
-        // Excerpt note: the relation to CustomEntityDefinition is left out with its navigation (see Page.cs).
 
         builder.HasOne(s => s.PageDirectory)
             .WithMany(s => s.Pages)

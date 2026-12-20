@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindCrossJoinWithTheConditionInWhereMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindCrossJoinWithTheConditionInWhere",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Text", "CustomerId" ],
       "returns": "projection",
-      "reference": "reference/FindCrossJoinWithTheConditionInWhere.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -16,14 +16,7 @@
        limitations under the License.
 
 -->
-<!--
-  Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/ItemMapper.xml.
-  Changed: the statements that write (updateInventoryQuantity) are left out; in the selects,
-  the comma-separated tables are written as INNER JOIN ... ON with the same conditions;
-  #{value} becomes #{productId}; #{value} becomes #{itemId}. The columns the original leaves
-  bare and its dotted aliases ("product.productId") stay as they are. See README.md in the
-  folder above.
--->
+<!-- This file was modified from its original. -->
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -47,8 +40,8 @@
       ATTR3 AS attribute3,
       ATTR4 AS attribute4,
       ATTR5 AS attribute5
-    FROM ITEM I
-    INNER JOIN PRODUCT P ON P.PRODUCTID = I.PRODUCTID
+    FROM {{schema}}.ITEM I
+    INNER JOIN {{schema}}.PRODUCT P ON P.PRODUCTID = I.PRODUCTID
     WHERE I.PRODUCTID = #{productId}
   </select>
 
@@ -69,15 +62,15 @@
       ATTR4 AS attribute4,
       ATTR5 AS attribute5,
       QTY AS quantity
-    from ITEM I
-    inner join INVENTORY V on I.ITEMID = V.ITEMID
-    inner join PRODUCT P on P.PRODUCTID = I.PRODUCTID
+    from {{schema}}.ITEM I
+    inner join {{schema}}.INVENTORY V on I.ITEMID = V.ITEMID
+    inner join {{schema}}.PRODUCT P on P.PRODUCTID = I.PRODUCTID
     where I.ITEMID = #{itemId}
   </select>
 
   <select id="getInventoryQuantity" resultType="int">
     SELECT QTY AS value
-    FROM INVENTORY
+    FROM {{schema}}.INVENTORY
     WHERE ITEMID = #{itemId}
   </select>
 

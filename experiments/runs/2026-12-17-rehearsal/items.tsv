@@ -1,44 +1,44 @@
 attempt	cell	producer	input	target	variant	population	item	reached	status	reachedNormalized	statusNormalized	outcome
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLines	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findTopOrders	1	failed	3	agrees	
-c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineAllocations	1	failed	3	agrees	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	3	differs	3	differs	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	3	failed	3	failed	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	3	failed	3	failed	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	3	differs	3	differs	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLines	3	failed	3	failed	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findTopOrders	3	agrees	3	agrees	
-c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineAllocations	3	failed	3	failed	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithCheapLines	1	failed	3	agrees	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findPremiumOrders	1	failed	3	agrees	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithVaryingPrices	1	failed	3	agrees	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineVolumes	1	failed	3	agrees	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLabels	1	failed	3	agrees	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCarriers	1	failed	3	differs	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLines	1	failed	3	agrees	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findTopOrders	1	failed	3	agrees	
-c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineAllocations	1	failed	3	agrees	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findPremiumOrders	3	differs	3	differs	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineVolumes	3	agrees	3	agrees	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLabels	3	agrees	3	agrees	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCarriers	3	differs	3	differs	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLines	3	agrees	3	agrees	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findTopOrders	3	agrees	3	agrees	
-c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineAllocations	3	failed	3	failed	
-c46c660a71c-orm-convertor-2-5-0-tool-1	c46c660a71c	orm-convertor-2-5-0-tool	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	FindCustomersInCity	0	failed	3	agrees	
-c46c660a71c-claude-haiku-5-5-api-1	c46c660a71c	claude-haiku-5-5-api	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	
-c1faae64351-orm-convertor-2-5-0-tool-1	c1faae64351	orm-convertor-2-5-0-tool	adversarial-model/EFCore-Dapper-MF1	Dapper	no-schema	adversarial-model	FindCustomersInCity	0	failed	3	agrees	
-c1faae64351-claude-haiku-5-5-api-1	c1faae64351	claude-haiku-5-5-api	adversarial-model/EFCore-Dapper-MF1	Dapper	no-schema	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLines	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findTopOrders	1	failed	3	agrees	correct
+c27ac0948e8-orm-convertor-2-5-0-tool-1	c27ac0948e8	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineAllocations	1	failed	3	agrees	correct
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	3	failed	3	failed	loud failure
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	3	failed	3	failed	loud failure
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	3	differs	3	differs	silent error
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLines	3	failed	3	failed	loud failure
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
+c27ac0948e8-claude-haiku-5-5-api-1	c27ac0948e8	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineAllocations	3	failed	3	failed	loud failure
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithCheapLines	1	failed	3	agrees	correct
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findPremiumOrders	1	failed	3	agrees	correct
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithVaryingPrices	1	failed	3	agrees	correct
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineVolumes	1	failed	3	agrees	correct
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLabels	1	failed	3	agrees	correct
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCarriers	1	failed	3	differs	silent error
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLines	1	failed	3	agrees	correct
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findTopOrders	1	failed	3	agrees	correct
+c745bec1e5f-orm-convertor-2-5-0-tool-1	c745bec1e5f	orm-convertor-2-5-0-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineAllocations	1	failed	3	agrees	correct
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCarriers	3	differs	3	differs	silent error
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
+c745bec1e5f-claude-haiku-5-5-api-1	c745bec1e5f	claude-haiku-5-5-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	no-schema	adversarial-model	findLineAllocations	3	failed	3	failed	loud failure
+c46c660a71c-orm-convertor-2-5-0-tool-1	c46c660a71c	orm-convertor-2-5-0-tool	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	FindCustomersInCity	0	failed	3	agrees	correct
+c46c660a71c-claude-haiku-5-5-api-1	c46c660a71c	claude-haiku-5-5-api	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c1faae64351-orm-convertor-2-5-0-tool-1	c1faae64351	orm-convertor-2-5-0-tool	adversarial-model/EFCore-Dapper-MF1	Dapper	no-schema	adversarial-model	FindCustomersInCity	0	failed	3	agrees	correct
+c1faae64351-claude-haiku-5-5-api-1	c1faae64351	claude-haiku-5-5-api	adversarial-model/EFCore-Dapper-MF1	Dapper	no-schema	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
 c65fe417841-orm-convertor-2-5-0-tool-1	c65fe417841	orm-convertor-2-5-0-tool	external/ambari-EclipseLink	Dapper	schema	external		0		3		
 c65fe417841-claude-haiku-5-5-api-1	c65fe417841	claude-haiku-5-5-api	external/ambari-EclipseLink	Dapper	schema	external		3		3		
 cc7df714763-orm-convertor-2-5-0-tool-1	cc7df714763	orm-convertor-2-5-0-tool	external/ambari-EclipseLink	Dapper	no-schema	external		0		3		
@@ -47,7 +47,7 @@ cf08d97c986-orm-convertor-2-5-0-tool-1	cf08d97c986	orm-convertor-2-5-0-tool	exte
 cf08d97c986-claude-haiku-5-5-api-1	cf08d97c986	claude-haiku-5-5-api	external/ambari-EclipseLink	Hibernate	schema	external		3		3		
 c19fcfd9910-orm-convertor-2-5-0-tool-1	c19fcfd9910	orm-convertor-2-5-0-tool	external/ambari-EclipseLink	Hibernate	no-schema	external		1		3		
 c19fcfd9910-claude-haiku-5-5-api-1	c19fcfd9910	claude-haiku-5-5-api	external/ambari-EclipseLink	Hibernate	no-schema	external		3		3		
-c3a9c4ce6d8-orm-convertor-2-5-0-tool-1	c3a9c4ce6d8	orm-convertor-2-5-0-tool	matrix/AggregateOverTheWholeResult-Dapper	EFCore	schema	matrix	FindAggregateOverTheWholeResult	0	failed	3	agrees	
-c3a9c4ce6d8-claude-haiku-5-5-api-1	c3a9c4ce6d8	claude-haiku-5-5-api	matrix/AggregateOverTheWholeResult-Dapper	EFCore	schema	matrix	FindAggregateOverTheWholeResult	3	agrees	3	agrees	
-c167dfc9294-orm-convertor-2-5-0-tool-1	c167dfc9294	orm-convertor-2-5-0-tool	matrix/AggregateOverTheWholeResult-Dapper	EFCore	no-schema	matrix	FindAggregateOverTheWholeResult	0	failed	3	failed	
-c167dfc9294-claude-haiku-5-5-api-1	c167dfc9294	claude-haiku-5-5-api	matrix/AggregateOverTheWholeResult-Dapper	EFCore	no-schema	matrix	FindAggregateOverTheWholeResult	3	agrees	3	agrees	
+c3a9c4ce6d8-orm-convertor-2-5-0-tool-1	c3a9c4ce6d8	orm-convertor-2-5-0-tool	matrix/AggregateOverTheWholeResult-Dapper	EFCore	schema	matrix	FindAggregateOverTheWholeResult	0	failed	3	agrees	correct
+c3a9c4ce6d8-claude-haiku-5-5-api-1	c3a9c4ce6d8	claude-haiku-5-5-api	matrix/AggregateOverTheWholeResult-Dapper	EFCore	schema	matrix	FindAggregateOverTheWholeResult	3	agrees	3	agrees	correct
+c167dfc9294-orm-convertor-2-5-0-tool-1	c167dfc9294	orm-convertor-2-5-0-tool	matrix/AggregateOverTheWholeResult-Dapper	EFCore	no-schema	matrix	FindAggregateOverTheWholeResult	0	failed	3	failed	loud failure
+c167dfc9294-claude-haiku-5-5-api-1	c167dfc9294	claude-haiku-5-5-api	matrix/AggregateOverTheWholeResult-Dapper	EFCore	no-schema	matrix	FindAggregateOverTheWholeResult	3	agrees	3	agrees	correct

@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindSubqueryWithAJoinAsTheRightSideOfIn.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindSubqueryWithAJoinAsTheRightSideOfIn",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "LineNumber", "ProductId", "Description", "Quantity", "UnitPrice" ],
       "returns": "entity",
-      "reference": "reference/FindSubqueryWithAJoinAsTheRightSideOfIn.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

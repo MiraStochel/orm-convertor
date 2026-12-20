@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindRecursiveDescentOfAHierarchy.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindRecursiveDescentOfAHierarchy",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "DepartmentId", "Name", "Depth" ],
       "returns": "projection",
-      "reference": "reference/FindRecursiveDescentOfAHierarchy.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

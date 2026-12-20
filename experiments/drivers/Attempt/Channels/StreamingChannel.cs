@@ -142,8 +142,15 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         return body;
     }
 
-    /// <summary>One request and its stream.</summary>
-    private sealed record Exchange(StreamState State, string? Failure, double Seconds, string Raw, DateTime StartedUtc);
+    /// <summary>
+    /// One request and its stream. <see cref="Failure"/> is set where the request gave no complete
+    /// reply, with its cause; <see cref="CutAfterOutput"/> where the cause is the time bound and the
+    /// output had begun: a reply cut short, which the attempt keeps as <c>truncated</c>.
+    /// </summary>
+    private sealed record Exchange(StreamState State, string? Failure, double Seconds, string Raw, DateTime StartedUtc, bool CutAfterOutput = false);
+
+    /// <summary>Whether the model had begun its output: a first token, text or reasoning.</summary>
+    private static bool OutputBegan(StreamState state) => state.FirstTokenSeconds is not null || state.Reply.Length > 0 || state.Reasoning.Length > 0;
 
     private async Task<Exchange> SendAsync(JsonObject body, CancellationToken cancellation)
     {
@@ -171,6 +178,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         var started = DateTime.UtcNow;
         var watch = Stopwatch.StartNew();
         string? failure = null;
+        var cut = false;
         try
         {
             using var response = await http.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, limit.Token);
@@ -178,7 +186,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
             {
                 var text = await response.Content.ReadAsStringAsync(limit.Token);
                 raw.Append(text);
-                failure = $"HTTP {(int)response.StatusCode}: {Text.OneLine(text, 300)}";
+                failure = $"cause: HTTP error before any output; HTTP {(int)response.StatusCode}: {Text.OneLine(text, 300)}";
             }
             else
             {
@@ -200,23 +208,29 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
                     Handle(name, item, state, () => watch.Elapsed.TotalSeconds);
                 }
 
-                failure = state.Error ?? (state.Ended ? null : "the stream ended before the reply was complete");
+                failure = state.Error is { } error
+                    ? $"cause: an error event of the stream {(OutputBegan(state) ? "after the output began" : "before any output")}; {error}"
+                    : state.Ended ? null : $"cause: the stream ended before the reply was complete{(OutputBegan(state) ? ", after the output began" : ", before any output")}";
             }
         }
         catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
         {
-            failure = $"no complete reply within {timeout.TotalSeconds:0} s";
+            // The time bound: after the output began the reply is cut short, before it nothing came.
+            cut = OutputBegan(state);
+            failure = cut
+                ? $"cut by the time bound of {timeout.TotalSeconds:0} s after the output began: the reply is the text received"
+                : $"cause: no output within the time bound; nothing within {timeout.TotalSeconds:0} s";
         }
         catch (Exception e) when (e is HttpRequestException or IOException)
         {
-            failure = $"{e.GetType().Name}: {Text.OneLine(e.Message, 300)}";
+            failure = $"cause: the connection{(OutputBegan(state) ? ", after the output began" : string.Empty)}; {e.GetType().Name}: {Text.OneLine(e.Message, 300)}";
         }
         finally
         {
             watch.Stop();
         }
 
-        return new Exchange(state, failure, watch.Elapsed.TotalSeconds, raw.ToString(), started);
+        return new Exchange(state, failure, watch.Elapsed.TotalSeconds, raw.ToString(), started, cut);
     }
 
     public async Task<AttemptOutcome> MakeAsync(AttemptRequest request, CancellationToken cancellation)
@@ -248,6 +262,14 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         if (state.Reasoning.Length > 0)
         {
             request.Transcript("reasoning.md", state.Reasoning.ToString());
+        }
+
+        if (exchange.CutAfterOutput)
+        {
+            outcome.Reply = state.Reply.ToString();
+            outcome.Status = AttemptOutcome.Truncated;
+            outcome.Notes.Add(exchange.Failure!);
+            return outcome;
         }
 
         if (exchange.Failure is not null)
@@ -344,6 +366,14 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
                 ["toolCalls"] = new JsonArray([.. turnCalls.Select(call => (JsonNode)new JsonObject { ["id"] = call.Id, ["name"] = call.Name, ["arguments"] = call.Arguments })]),
             };
             turns.Add(turn);
+
+            if (exchange.CutAfterOutput)
+            {
+                // The time bound cut this request after its output began: the attempt ends with the text received.
+                (status, reply) = (AttemptOutcome.Truncated, text.Trim().Length > 0 ? text : lastText ?? string.Empty);
+                notes.Add($"request {requests}: {exchange.Failure}");
+                break;
+            }
 
             if (exchange.Failure is not null)
             {

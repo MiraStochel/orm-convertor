@@ -13,15 +13,12 @@
 --    See the License for the specific language governing permissions and
 --    limitations under the License.
 --
--- Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/database/jpetstore-hsqldb-schema.sql.
--- Changed: the thirteen tables and their constraints are kept as the HSQLDB script writes them -
--- the types int, varchar(n), decimal(10,2) and date are T-SQL as they stand -, every table is
--- qualified with {{schema}}, the schema the caller creates, and the column timestamp of
--- orderstatus is bracketed, because unbracketed T-SQL reads a column named timestamp as the
--- rowversion shorthand. The four indexes are left out; the catalog reads none.
---
--- The test suites put these tables, empty, into a schema of their own as the catalog of the
--- excerpt.
+-- Tables: src/main/resources/database/jpetstore-hsqldb-schema.sql of mybatis/jpetstore-6 at
+-- 344ef63, as schema.sql of this input has them (NOTICE.md lists the changes).
+-- Rows: src/main/resources/database/jpetstore-hsqldb-dataload.sql of mybatis/jpetstore-6 at
+-- 344ef63, every statement kept, every table qualified with {{schema}}.
+-- The orders, order statuses and line items at the end are not the project's: the sample data
+-- has none, and they were written for this input. Order 1003 has no order status.
 
 create table [{{schema}}].supplier (
     suppid int not null,
@@ -167,3 +164,126 @@ CREATE TABLE [{{schema}}].sequence
     nextid             int          not null,
     constraint pk_sequence primary key (name)
 );
+GO
+
+INSERT INTO [{{schema}}].sequence VALUES('ordernum', 1000);
+
+INSERT INTO [{{schema}}].signon VALUES('j2ee','j2ee');
+INSERT INTO [{{schema}}].signon VALUES('ACID','ACID');
+
+INSERT INTO [{{schema}}].account VALUES('j2ee','yourname@yourdomain.com','ABC', 'XYX', 'OK', '901 San Antonio Road', 'MS UCUP02-206', 'Palo Alto', 'CA', '94303', 'USA',  '555-555-5555');
+INSERT INTO [{{schema}}].account VALUES('ACID','acid@yourdomain.com','ABC', 'XYX', 'OK', '901 San Antonio Road', 'MS UCUP02-206', 'Palo Alto', 'CA', '94303', 'USA',  '555-555-5555');
+
+INSERT INTO [{{schema}}].profile VALUES('j2ee','english','DOGS',1,1);
+INSERT INTO [{{schema}}].profile VALUES('ACID','english','CATS',1,1);
+
+INSERT INTO [{{schema}}].bannerdata VALUES ('FISH','<image src="/jpetstore/images/banner_fish.gif">');
+INSERT INTO [{{schema}}].bannerdata VALUES ('CATS','<image src="/jpetstore/images/banner_cats.gif">');
+INSERT INTO [{{schema}}].bannerdata VALUES ('DOGS','<image src="/jpetstore/images/banner_dogs.gif">');
+INSERT INTO [{{schema}}].bannerdata VALUES ('REPTILES','<image src="/jpetstore/images/banner_reptiles.gif">');
+INSERT INTO [{{schema}}].bannerdata VALUES ('BIRDS','<image src="/jpetstore/images/banner_birds.gif">');
+
+INSERT INTO [{{schema}}].category VALUES ('FISH','Fish','<image src="/jpetstore/images/fish_icon.gif"><font size="5" color="blue"> Fish</font>');
+INSERT INTO [{{schema}}].category VALUES ('DOGS','Dogs','<image src="/jpetstore/images/dogs_icon.gif"><font size="5" color="blue"> Dogs</font>');
+INSERT INTO [{{schema}}].category VALUES ('REPTILES','Reptiles','<image src="/jpetstore/images/reptiles_icon.gif"><font size="5" color="blue"> Reptiles</font>');
+INSERT INTO [{{schema}}].category VALUES ('CATS','Cats','<image src="/jpetstore/images/cats_icon.gif"><font size="5" color="blue"> Cats</font>');
+INSERT INTO [{{schema}}].category VALUES ('BIRDS','Birds','<image src="/jpetstore/images/birds_icon.gif"><font size="5" color="blue"> Birds</font>');
+
+INSERT INTO [{{schema}}].product VALUES ('FI-SW-01','FISH','Angelfish','<image src="/jpetstore/images/fish1.gif">Salt Water fish from Australia');
+INSERT INTO [{{schema}}].product VALUES ('FI-SW-02','FISH','Tiger Shark','<image src="/jpetstore/images/fish4.gif">Salt Water fish from Australia');
+INSERT INTO [{{schema}}].product VALUES ('FI-FW-01','FISH', 'Koi','<image src="/jpetstore/images/fish3.gif">Fresh Water fish from Japan');
+INSERT INTO [{{schema}}].product VALUES ('FI-FW-02','FISH', 'Goldfish','<image src="/jpetstore/images/fish2.gif">Fresh Water fish from China');
+INSERT INTO [{{schema}}].product VALUES ('K9-BD-01','DOGS','Bulldog','<image src="/jpetstore/images/dog2.gif">Friendly dog from England');
+INSERT INTO [{{schema}}].product VALUES ('K9-PO-02','DOGS','Poodle','<image src="/jpetstore/images/dog6.gif">Cute dog from France');
+INSERT INTO [{{schema}}].product VALUES ('K9-DL-01','DOGS', 'Dalmation','<image src="/jpetstore/images/dog5.gif">Great dog for a Fire Station');
+INSERT INTO [{{schema}}].product VALUES ('K9-RT-01','DOGS', 'Golden Retriever','<image src="/jpetstore/images/dog1.gif">Great family dog');
+INSERT INTO [{{schema}}].product VALUES ('K9-RT-02','DOGS', 'Labrador Retriever','<image src="/jpetstore/images/dog5.gif">Great hunting dog');
+INSERT INTO [{{schema}}].product VALUES ('K9-CW-01','DOGS', 'Chihuahua','<image src="/jpetstore/images/dog4.gif">Great companion dog');
+INSERT INTO [{{schema}}].product VALUES ('RP-SN-01','REPTILES','Rattlesnake','<image src="/jpetstore/images/snake1.gif">Doubles as a watch dog');
+INSERT INTO [{{schema}}].product VALUES ('RP-LI-02','REPTILES','Iguana','<image src="/jpetstore/images/lizard1.gif">Friendly green friend');
+INSERT INTO [{{schema}}].product VALUES ('FL-DSH-01','CATS','Manx','<image src="/jpetstore/images/cat2.gif">Great for reducing mouse populations');
+INSERT INTO [{{schema}}].product VALUES ('FL-DLH-02','CATS','Persian','<image src="/jpetstore/images/cat1.gif">Friendly house cat, doubles as a princess');
+INSERT INTO [{{schema}}].product VALUES ('AV-CB-01','BIRDS','Amazon Parrot','<image src="/jpetstore/images/bird2.gif">Great companion for up to 75 years');
+INSERT INTO [{{schema}}].product VALUES ('AV-SB-02','BIRDS','Finch','<image src="/jpetstore/images/bird1.gif">Great stress reliever');
+
+INSERT INTO [{{schema}}].supplier VALUES (1,'XYZ Pets','AC','600 Avon Way','','Los Angeles','CA','94024','212-947-0797');
+INSERT INTO [{{schema}}].supplier VALUES (2,'ABC Pets','AC','700 Abalone Way','','San Francisco ','CA','94024','415-947-0797');
+
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-1','FI-SW-01',16.50,10.00,1,'P','Large');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-2','FI-SW-01',16.50,10.00,1,'P','Small');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-3','FI-SW-02',18.50,12.00,1,'P','Toothless');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-4','FI-FW-01',18.50,12.00,1,'P','Spotted');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-5','FI-FW-01',18.50,12.00,1,'P','Spotless');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-6','K9-BD-01',18.50,12.00,1,'P','Male Adult');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-7','K9-BD-01',18.50,12.00,1,'P','Female Puppy');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-8','K9-PO-02',18.50,12.00,1,'P','Male Puppy');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-9','K9-DL-01',18.50,12.00,1,'P','Spotless Male Puppy');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-10','K9-DL-01',18.50,12.00,1,'P','Spotted Adult Female');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-11','RP-SN-01',18.50,12.00,1,'P','Venomless');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-12','RP-SN-01',18.50,12.00,1,'P','Rattleless');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-13','RP-LI-02',18.50,12.00,1,'P','Green Adult');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-14','FL-DSH-01',58.50,12.00,1,'P','Tailless');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-15','FL-DSH-01',23.50,12.00,1,'P','With tail');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-16','FL-DLH-02',93.50,12.00,1,'P','Adult Female');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-17','FL-DLH-02',93.50,12.00,1,'P','Adult Male');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-18','AV-CB-01',193.50,92.00,1,'P','Adult Male');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-19','AV-SB-02',15.50, 2.00,1,'P','Adult Male');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-20','FI-FW-02',5.50, 2.00,1,'P','Adult Male');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-21','FI-FW-02',5.29, 1.00,1,'P','Adult Female');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-22','K9-RT-02',135.50, 100.00,1,'P','Adult Male');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-23','K9-RT-02',145.49, 100.00,1,'P','Adult Female');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-24','K9-RT-02',255.50, 92.00,1,'P','Adult Male');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-25','K9-RT-02',325.29, 90.00,1,'P','Adult Female');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-26','K9-CW-01',125.50, 92.00,1,'P','Adult Male');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-27','K9-CW-01',155.29, 90.00,1,'P','Adult Female');
+INSERT INTO [{{schema}}].item (itemid, productid, listprice, unitcost, supplier, status, attr1) VALUES('EST-28','K9-RT-01',155.29, 90.00,1,'P','Adult Female');
+
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-1',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-2',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-3',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-4',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-5',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-6',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-7',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-8',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-9',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-10',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-11',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-12',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-13',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-14',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-15',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-16',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-17',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-18',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-19',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-20',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-21',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-22',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-23',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-24',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-25',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-26',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-27',10000);
+INSERT INTO [{{schema}}].inventory (itemid, qty ) VALUES ('EST-28',10000);
+GO
+
+-- Written for this input, not the project's sample data: four orders of the two sample
+-- accounts, their order statuses and line items. Order 1003 has no order status.
+
+INSERT INTO [{{schema}}].orders (orderid, userid, orderdate, shipaddr1, shipaddr2, shipcity, shipstate, shipzip, shipcountry, billaddr1, billaddr2, billcity, billstate, billzip, billcountry, courier, totalprice, billtofirstname, billtolastname, shiptofirstname, shiptolastname, creditcard, exprdate, cardtype, locale) VALUES (1000, 'j2ee', '2026-02-03', '901 San Antonio Road', 'MS UCUP02-206', 'Palo Alto', 'CA', '94303', 'USA', '901 San Antonio Road', 'MS UCUP02-206', 'Palo Alto', 'CA', '94303', 'USA', 'UPS', 53.50, 'ABC', 'XYX', 'ABC', 'XYX', '999 9999 9999 9999', '12/03', 'Visa', 'CA');
+INSERT INTO [{{schema}}].orders (orderid, userid, orderdate, shipaddr1, shipaddr2, shipcity, shipstate, shipzip, shipcountry, billaddr1, billaddr2, billcity, billstate, billzip, billcountry, courier, totalprice, billtofirstname, billtolastname, shiptofirstname, shiptolastname, creditcard, exprdate, cardtype, locale) VALUES (1001, 'ACID', '2026-01-20', '12 Harbour Street', NULL, 'San Diego', 'CA', '92101', 'USA', '901 San Antonio Road', 'MS UCUP02-206', 'Palo Alto', 'CA', '94303', 'USA', 'FedEx', 252.00, 'ABC', 'XYX', 'Ann', 'Lee', '888 8888 8888 8888', '05/29', 'MasterCard', 'US');
+INSERT INTO [{{schema}}].orders (orderid, userid, orderdate, shipaddr1, shipaddr2, shipcity, shipstate, shipzip, shipcountry, billaddr1, billaddr2, billcity, billstate, billzip, billcountry, courier, totalprice, billtofirstname, billtolastname, shiptofirstname, shiptolastname, creditcard, exprdate, cardtype, locale) VALUES (1002, 'j2ee', '2026-01-15', '45 Elm Avenue', NULL, 'Sacramento', 'CA', '95814', 'USA', '901 San Antonio Road', NULL, 'Palo Alto', 'CA', '94303', 'USA', 'UPS', 16.50, 'ABC', 'XYX', 'Joe', 'Park', '999 9999 9999 9999', '12/03', 'Visa', 'CA');
+INSERT INTO [{{schema}}].orders (orderid, userid, orderdate, shipaddr1, shipaddr2, shipcity, shipstate, shipzip, shipcountry, billaddr1, billaddr2, billcity, billstate, billzip, billcountry, courier, totalprice, billtofirstname, billtolastname, shiptofirstname, shiptolastname, creditcard, exprdate, cardtype, locale) VALUES (1003, 'j2ee', '2026-03-10', '901 San Antonio Road', 'MS UCUP02-206', 'Palo Alto', 'CA', '94303', 'USA', '901 San Antonio Road', 'MS UCUP02-206', 'Palo Alto', 'CA', '94303', 'USA', 'UPS', 135.50, 'ABC', 'XYX', 'ABC', 'XYX', '999 9999 9999 9999', '12/03', 'Visa', 'CA');
+
+INSERT INTO [{{schema}}].orderstatus (orderid, linenum, [timestamp], status) VALUES (1000, 1000, '2026-02-03', 'P');
+INSERT INTO [{{schema}}].orderstatus (orderid, linenum, [timestamp], status) VALUES (1001, 1001, '2026-01-20', 'P');
+INSERT INTO [{{schema}}].orderstatus (orderid, linenum, [timestamp], status) VALUES (1002, 1002, '2026-01-15', 'S');
+
+INSERT INTO [{{schema}}].lineitem (orderid, linenum, itemid, quantity, unitprice) VALUES (1000, 1, 'EST-1', 1, 16.50);
+INSERT INTO [{{schema}}].lineitem (orderid, linenum, itemid, quantity, unitprice) VALUES (1000, 2, 'EST-6', 2, 18.50);
+INSERT INTO [{{schema}}].lineitem (orderid, linenum, itemid, quantity, unitprice) VALUES (1001, 1, 'EST-14', 1, 58.50);
+INSERT INTO [{{schema}}].lineitem (orderid, linenum, itemid, quantity, unitprice) VALUES (1001, 2, 'EST-18', 1, 193.50);
+INSERT INTO [{{schema}}].lineitem (orderid, linenum, itemid, quantity, unitprice) VALUES (1002, 1, 'EST-20', 3, 5.50);
+INSERT INTO [{{schema}}].lineitem (orderid, linenum, itemid, quantity, unitprice) VALUES (1003, 1, 'EST-22', 1, 135.50);
+GO

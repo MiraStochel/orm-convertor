@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindJoinBeyondEqualities.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindJoinBeyondEqualities",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductName", "Description" ],
       "returns": "projection",
-      "reference": "reference/FindJoinBeyondEqualities.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

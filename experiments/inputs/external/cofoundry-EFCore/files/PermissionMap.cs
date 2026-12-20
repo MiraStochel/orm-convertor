@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Roles/PermissionMap.cs.
-// Changed: the relation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
 using Cofoundry.Core.EntityFramework;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -21,6 +19,5 @@ public class PermissionMap : IEntityTypeConfiguration<Permission>
         builder.Property(s => s.EntityDefinitionCode)
             .IsCharType(6);
 
-        // Excerpt note: the relation to EntityDefinition is left out with its navigation (see Permission.cs).
     }
 }

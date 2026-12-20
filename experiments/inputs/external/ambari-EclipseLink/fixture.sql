@@ -1,15 +1,4 @@
--- Excerpt note: taken from apache/ambari at a01b674, ambari-server/src/main/resources/Ambari-DDL-SQLServer-CREATE.sql.
--- Changed: only the tables the excerpt maps are kept - the six alert tables, the two join tables
--- alert_grouping and alert_group_target, and ambari_sequences, which the @TableGenerator of every
--- entity names; the rest of the script (the other tables, the indexes, the inserted data) is left
--- out. Every table is qualified with {{schema}}, the schema the caller creates, where the script
--- creates in the default schema. The two foreign keys to clusters (alert_definition.cluster_id,
--- alert_history.cluster_id) are left out, because clusters is outside the excerpt; the table
--- alert_target_states of the element collection the excerpt leaves out stays, as the project has
--- it. Column types, defaults, constraint names and the unnamed constraints are the script's own.
---
--- The test suites put these tables, empty, into a schema of their own as the catalog of the
--- excerpt.
+-- This file was modified from its original.
 
 CREATE TABLE [{{schema}}].ambari_sequences (
   sequence_name VARCHAR(255) NOT NULL,

@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindConcatenationOverANullableColumn.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindConcatenationOverANullableColumn",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CustomerId", "Label" ],
       "returns": "projection",
-      "reference": "reference/FindConcatenationOverANullableColumn.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

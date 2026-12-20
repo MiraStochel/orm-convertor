@@ -16,11 +16,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from apache/ambari at a01b674, ambari-server/src/main/java/org/apache/ambari/server/orm/entities/AlertCurrentEntity.java.
- * Changed: of its 13 named queries, 3 that write are left out, each with a note above it; the rest stand as the project wrote them.
- * The two enum-typed columns (maintenanceState, firmness) are rewritten as String with their accessors, each with the original text above it. See README.md.
- */
+// This file was modified from its original.
 package org.apache.ambari.server.orm.entities;
 
 import java.util.Objects;
@@ -68,12 +64,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
   @NamedQuery(name = "AlertCurrentEntity.findByHost", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.hostName = :hostName"),
   @NamedQuery(name = "AlertCurrentEntity.findByServiceName", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.serviceName = :serviceName"),
   @NamedQuery(name = "AlertCurrentEntity.findDisabled", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertDefinition.enabled = 0")
-  // Excerpt note: "AlertCurrentEntity.removeByHistoryId" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-  // The remove queries can be handled by a simpler JPQL query,
-  // however, MySQL gtid enforce policy gets violated due to creation and
-  // deletion of TEMP table in the same transaction
-  // Excerpt note: "AlertCurrentEntity.removeByHistoryIds" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-  // Excerpt note: "AlertCurrentEntity.removeByDefinitionId" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 public class AlertCurrentEntity {
 
@@ -91,10 +81,6 @@ public class AlertCurrentEntity {
   @Column(name = "latest_timestamp", nullable = false)
   private Long latestTimestamp;
 
-  // Excerpt note: rewritten. The enum MaintenanceState is not part of the excerpt and the tool reads no enum; the column holds the constant's name (EnumType.STRING), so a String reads the same rows; the project wrote:
-  //   @Column(name = "maintenance_state", length = 255)
-  //   @Enumerated(value = EnumType.STRING)
-  //   private MaintenanceState maintenanceState = MaintenanceState.OFF;
   @Column(name = "maintenance_state", length = 255)
   private String maintenanceState = "OFF";
 
@@ -116,10 +102,6 @@ public class AlertCurrentEntity {
   @Column(name="occurrences", nullable=false)
   private Long occurrences = Long.valueOf(1);
 
-  // Excerpt note: rewritten. The enum AlertFirmness is not part of the excerpt and the tool reads no enum; the column holds the constant's name (EnumType.STRING), so a String reads the same rows; the project wrote:
-  //   @Column(name = "firmness", nullable = false)
-  //   @Enumerated(value = EnumType.STRING)
-  //   private AlertFirmness firmness = AlertFirmness.HARD;
   @Column(name = "firmness", nullable = false)
   private String firmness = "HARD";
 
@@ -222,7 +204,6 @@ public class AlertCurrentEntity {
    *
    * @return the current maintenance state (never {@code null}).
    */
-  // Excerpt note: rewritten with the column; the project typed the accessors MaintenanceState.
   public String getMaintenanceState() {
     return maintenanceState;
   }
@@ -305,7 +286,6 @@ public class AlertCurrentEntity {
    *
    * @return the alert firmness.
    */
-  // Excerpt note: rewritten with the column; the project typed the accessors AlertFirmness.
   public String getFirmness() {
     return firmness;
   }

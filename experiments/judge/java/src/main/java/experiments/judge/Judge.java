@@ -70,6 +70,9 @@ final class Judge {
     private String verdict = "unreadable";
     private boolean schemaCreated;
 
+    /** The product version of the SQL Server the judging ran its items on, null where it touched no database. */
+    private String server;
+
     private Judge(Input input, Main.Job job) throws IOException {
         this.input = input;
         this.attemptFolder = job.attempt().toAbsolutePath().normalize();
@@ -112,14 +115,51 @@ final class Judge {
         });
     }
 
-    /** Judges one attempt and writes its verdict. Throws where no verdict can be written. */
-    static void judge(Main.Job job) throws Exception {
+    /** The product version of the server of the last judging of this JVM that touched the database. */
+    static volatile String lastServer;
+
+    /**
+     * Judges one attempt, writes its verdict and prints its lines to {@code console}. Throws
+     * where no verdict can be written.
+     */
+    static void judge(Main.Job job, java.io.PrintStream console) throws Exception {
+        lastServer = null;
         Judge judge = new Judge(Input.load(job.input()), job);
         try {
             judge.run();
-            judge.writeVerdict();
+            judge.writeVerdict(console);
         } finally {
             judge.cleanUp();
+        }
+    }
+
+    /**
+     * The verdict of a reply the judge ended on - an exception outside every item, or a JVM that
+     * ended while judging it alone: level 0, verdict unreadable, every item failed with the
+     * reason. Throws where not even it can be written (a defective input).
+     */
+    static void crashed(Main.Job job, String reason, String server, java.io.PrintStream console) throws Exception {
+        Judge judge = new Judge(Input.load(job.input()), job);
+        try {
+            judge.server = server;
+            try {
+                Path replyPath = judge.attemptFolder.resolve("reply.md");
+                for (ArtifactFile file : judge.artifact(Reply.parse(Input.read(replyPath)))) {
+                    Map<String, Object> entry = new LinkedHashMap<>();
+                    entry.put("name", file.name());
+                    entry.put("role", file.role());
+                    judge.files.add(entry);
+                }
+            } catch (Exception e) {
+                // The files are listed where the reply can be read; the verdict does not depend on it.
+                judge.files.clear();
+            }
+            judge.errors.add(reason);
+            judge.notes.add("the judge ended on this reply; the verdict is set to level 0 and every item to failed");
+            judge.allItems("failed", reason);
+            judge.writeVerdict(console);
+        } finally {
+            deleteQuietly(judge.classesRoot);
         }
     }
 
@@ -263,11 +303,14 @@ final class Judge {
         }
 
         // ---- the database -------------------------------------------------------------------
-        if (input.items.isEmpty()) {
+        String fixture = input.items.isEmpty() ? null : Input.read(input.fixture);
+        if (fixture == null) {
             Db.ensureDatabase();
         } else {
-            Db.resetSchema(schema, Input.read(input.fixture));
+            Db.resetSchema(schema, fixture, 0);
             schemaCreated = true;
+            server = Db.serverVersion();
+            lastServer = server;
         }
 
         // ---- level 3: the target framework accepts the mapping ------------------------------
@@ -313,8 +356,29 @@ final class Judge {
             for (Input.Item item : input.items) {
                 expected.add(reference(item));
             }
+            // The fingerprint of the tables of the schema: an item that changes them (DML in a
+            // reply, a flush) is noted, and the fixture is loaded again before the next item.
+            Map<String, String> baseline = schemaCreated ? Db.fingerprint(schema) : Map.of();
             for (int index = 0; index < input.items.size(); index++) {
-                items.add(judge(input.items.get(index), expected.get(index), handle, compiled, artifact, declaredInLeftOut));
+                Map<String, Object> result = judge(input.items.get(index), expected.get(index), handle, compiled, artifact, declaredInLeftOut);
+                items.add(result);
+                String changed = Db.changes(baseline, Db.fingerprint(schema));
+                if (changed == null) {
+                    continue;
+                }
+                @SuppressWarnings("unchecked")
+                List<Object> itemNotes = (List<Object>) result.get("notes");
+                if (index + 1 == input.items.size()) {
+                    itemNotes.add("the fixture changed during this item (" + changed + ")");
+                    continue;
+                }
+                try {
+                    Db.resetSchema(schema, fixture, 10);
+                    itemNotes.add("the fixture changed during this item (" + changed + "); it was loaded again before the next item");
+                } catch (JudgeException e) {
+                    itemNotes.add("the fixture changed during this item (" + changed + ") and could not be loaded again, so the later items read it as this item left it: "
+                            + e.getMessage());
+                }
             }
         }
     }
@@ -800,7 +864,7 @@ final class Judge {
     }
 
     /** Writes the verdict and prints its summary: one line for the verdict and one per item, tab-separated. */
-    private void writeVerdict() throws IOException {
+    private void writeVerdict(java.io.PrintStream console) throws IOException {
         Matcher cell = CELL.matcher(attempt);
         Map<String, Object> document = new LinkedHashMap<>();
         document.put("attempt", attempt);
@@ -808,6 +872,7 @@ final class Judge {
         document.put("input", input.id);
         document.put("target", target);
         document.put("normalized", normalize);
+        document.put("server", server);
         document.put("files", files);
         document.put("reached", reached);
         document.put("verdict", verdict);
@@ -821,7 +886,7 @@ final class Judge {
         }
         Files.writeString(output, Json.write(document) + "\n", StandardCharsets.UTF_8);
 
-        System.out.println("verdict\t" + attempt + "\t" + target + "\t" + (normalize ? "normalized" : "as received") + "\t" + reached + "\t" + verdict
+        console.println("verdict\t" + attempt + "\t" + target + "\t" + (normalize ? "normalized" : "as received") + "\t" + reached + "\t" + verdict
                 + "\t" + repairs.size());
         for (Object entry : items) {
             Map<?, ?> item = (Map<?, ?>) entry;
@@ -831,9 +896,9 @@ final class Judge {
             String missing = item.get("missingRows") instanceof List<?> missingRows && !missingRows.isEmpty() ? ", " + missingRows.size() + " missing" : "";
             String extra = item.get("extraRows") instanceof List<?> extraRows && !extraRows.isEmpty() ? ", " + extraRows.size() + " extra" : "";
             String error = item.get("error") != null ? (counts.isEmpty() ? "" : " - ") + shorten(String.valueOf(item.get("error"))) : "";
-            System.out.println("item\t" + item.get("name") + "\t" + item.get("status") + "\t" + counts + missing + extra + error);
+            console.println("item\t" + item.get("name") + "\t" + item.get("status") + "\t" + counts + missing + extra + error);
         }
-        System.out.flush();
+        console.flush();
     }
 
     private static String shorten(String text) {

@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserRequiredActionEntity.java.
- * Changed: of its 2 named queries, 2 that write are left out, each with a note above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.io.Serializable;
@@ -39,8 +35,6 @@ import jakarta.persistence.Table;
  * @author <a href="mailto:bill@burkecentral.com">Bill Burke</a>
  * @version $Revision: 1 $
  */
-// Excerpt note: "deleteUserRequiredActionsByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-// Excerpt note: "deleteUserRequiredActionsByRealmAndLink" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 @Entity
 @Table(name="USER_REQUIRED_ACTION")
 @IdClass(UserRequiredActionEntity.Key.class)

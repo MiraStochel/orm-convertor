@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUpdateCurrentUserCommandByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -26,10 +22,6 @@ public class GetUpdateCurrentUserCommandByIdQueryHandler
             return null;
         }
 
-        // Excerpt note: rewritten - FilterCanSignIn and FilterById as the Where each wraps (UserQueryExtensions),
-        // !HasValue of a nullable date as its comparison with null, and the argument of FilterById evaluated before
-        // the query, as the call evaluates it. The project's text, up to the projection:
-        // var user = await _dbContext
             // .Users
             // .AsNoTracking()
             // .FilterCanSignIn()

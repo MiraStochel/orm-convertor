@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageVersionBlock.cs.
-// Unchanged apart from this note.
 namespace Cofoundry.Domain.Data;
 
 /// <summary>

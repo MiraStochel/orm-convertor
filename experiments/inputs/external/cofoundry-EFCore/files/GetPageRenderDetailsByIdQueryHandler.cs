@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRenderDetailsByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -74,10 +70,6 @@ public class GetPageRenderDetailsByIdQueryHandler
                 throw new Exception("A PageVersionId must be included in the query to use PublishStatusQuery.SpecificVersion");
             }
 
-            // Excerpt note: rewritten - FilterActive, FilterByPageId and FilterByPageVersionId as the Where each wraps
-            // (PageVersionQueryExtensions), the argument of FilterByPageVersionId evaluated before the query, as the
-            // call evaluates it. The project's text:
-            // result = await _dbContext
                 // .PageVersions
                 // .AsNoTracking()
                 // .Include(v => v.Page)
@@ -103,9 +95,6 @@ public class GetPageRenderDetailsByIdQueryHandler
         }
         else
         {
-            // Excerpt note: left out - FilterByStatus picks its filter by the status the caller passes - with the publish date for Published, without
-            // it otherwise -, so the query is chosen at run time, which the tool does not read. The project's text:
-            // var queryResult = await _dbContext
                 // .PagePublishStatusQueries
                 // .AsNoTracking()
                 // .Include(q => q.PageVersion)
@@ -130,7 +119,7 @@ public class GetPageRenderDetailsByIdQueryHandler
     {
         var dbBlocks = await _dbContext
             .PageVersionBlocks
-            .Where(p => !p.PageBlockType.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.PageBlockType.IsArchived)
             .AsNoTracking()
             .Where(m => m.PageVersionId == page.PageVersionId)
             .ToArrayAsync();

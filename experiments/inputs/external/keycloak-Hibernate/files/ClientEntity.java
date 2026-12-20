@@ -15,12 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java.
- * Changed: of its 5 named queries, 1 the tool reads in no form is left out, each with a note above it; the rest stand as the project wrote them.
- * The two element collections of maps (authFlowBindings, registeredNodes) are left out with their accessors, each with a note in its place. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.util.Collection;
@@ -63,7 +58,6 @@ import org.hibernate.annotations.Nationalized;
         @NamedQuery(name="getAlwaysDisplayInConsoleClients", query="select client.id from ClientEntity client where client.alwaysDisplayInConsole = true and client.realmId = :realm order by client.clientId"),
         @NamedQuery(name="findClientIdByClientId", query="select client.id from ClientEntity client where client.clientId = :clientId and client.realmId = :realm"),
         @NamedQuery(name="findClientByClientId", query="select client from ClientEntity client where client.clientId = :clientId and client.realmId = :realm")
-        // Excerpt note: "getAllRedirectUrisOfEnabledClients" is left out: it joins the element collection client.redirectUris and builds a map, neither of which the tool reads.
 })
 public class ClientEntity {
 
@@ -124,7 +118,6 @@ public class ClientEntity {
     @OneToMany(cascade ={CascadeType.REMOVE}, orphanRemoval = true, mappedBy = "client")
     protected Collection<ClientAttributeEntity> attributes = new LinkedList<>();
 
-    // Excerpt note: the element collection "authFlowBindings" (@ElementCollection Map<String, String> over CLIENT_AUTH_FLOW_BINDINGS) is left out: a collection table is not a column of this entity's table and the tool does not translate it; its Java type has no counterpart in the targets.
 
     @OneToMany(cascade ={CascadeType.REMOVE}, orphanRemoval = true, mappedBy = "client")
     Collection<ProtocolMapperEntity> protocolMappers = new LinkedList<>();
@@ -167,7 +160,6 @@ public class ClientEntity {
     @CollectionTable(name="SCOPE_MAPPING", joinColumns = { @JoinColumn(name="CLIENT_ID")})
     private Set<String> scopeMappingIds;
 
-    // Excerpt note: the element collection "registeredNodes" (@ElementCollection Map<String, Integer> over CLIENT_NODE_REGISTRATIONS) is left out: a collection table is not a column of this entity's table and the tool does not translate it; its Java type has no counterpart in the targets.
 
     public String getRealmId() {
         return realmId;
@@ -330,7 +322,6 @@ public class ClientEntity {
         this.attributes = attributes;
     }
 
-    // Excerpt note: getAuthFlowBindings and setAuthFlowBindings are left out with the element collection they access.
 
     public String getProtocol() {
         return protocol;
@@ -447,7 +438,6 @@ public class ClientEntity {
         this.nodeReRegistrationTimeout = nodeReRegistrationTimeout;
     }
 
-    // Excerpt note: getRegisteredNodes and setRegisteredNodes are left out with the element collection they access.
 
     public Set<String> getScopeMappingIds() {
         if (scopeMappingIds == null) {

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetUpdatePageCommandByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -26,8 +22,7 @@ public class GetUpdatePageCommandByIdQueryHandler
             .AsNoTracking()
             .Include(p => p.PageTags)
             .ThenInclude(t => t.Tag)
-            // Excerpt note: .FilterActive() is left out - the FilterActive of Page returns the pages unchanged (PageQueryExtensions)
-            .Where(i => i.PageId == query.Id) // Excerpt note: was .FilterById(query.Id)
+            .Where(i => i.PageId == query.Id)
             .SingleOrDefaultAsync();
 
         if (dbResult == null)

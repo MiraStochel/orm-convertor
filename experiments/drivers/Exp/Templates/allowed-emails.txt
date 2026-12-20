@@ -17,3 +17,5 @@
 @burkecentral.com
 @bosch-si.com
 @descolada.com
+# The placeholder domain of the sample data of mybatis/jpetstore-6, in external/jpetstore-MyBatis/fixture.sql.
+@yourdomain.com

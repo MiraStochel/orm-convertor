@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindOrderingByAnAggregate.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindOrderingByAnAggregate",
+      "name": "FindResult",
       "args": {},
       "ordered": true,
       "fields": [ "ProductId", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindOrderingByAnAggregate.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

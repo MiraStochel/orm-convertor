@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserGroupMembershipEntity.java.
- * Changed: of its 7 named queries, 4 that write are left out and 3 are rewritten, each with a note and, where rewritten, the original text above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.io.Serializable;
@@ -42,18 +38,8 @@ import org.keycloak.representations.idm.MembershipType;
  * @version $Revision: 1 $
  */
 @NamedQueries({
-        // Excerpt note: rewritten - compares the key column, and takes the key as the parameter, instead of the whole entity.
-        //   was: select m from UserGroupMembershipEntity m where m.user = :user and m.groupId = :groupId
         @NamedQuery(name = "userMemberOf", query = "select m from UserGroupMembershipEntity m where m.USER_ID = :userId and m.groupId = :groupId"),
-        // Excerpt note: rewritten - compares the key column, and takes the key as the parameter, instead of the whole entity.
-        //   was: select m from UserGroupMembershipEntity m where m.user = :user
         @NamedQuery(name = "userGroupMembership", query = "select m from UserGroupMembershipEntity m where m.USER_ID = :userId"),
-        // Excerpt note: "deleteUserGroupMembershipByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserGroupMembershipsByRealmAndLink" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserGroupMembershipsByGroup" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserGroupMembershipsByUser" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: rewritten - counts the key column USER_ID instead of the association the project counts; the tool does not read an association as the argument of an aggregate. The path through the association in the condition stands as the project wrote it.
-        //   was: select count(m.user) from UserGroupMembershipEntity m where m.user.realmId = :realmId and m.groupId in :groupIds
         @NamedQuery(name = "userCountInGroups", query = "select count(m.USER_ID) from UserGroupMembershipEntity m where m.user.realmId = :realmId and m.groupId in :groupIds")
 })
 @Table(name="USER_GROUP_MEMBERSHIP")

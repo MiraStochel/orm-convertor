@@ -50,6 +50,13 @@ public class AddProducerTests
         Assert.True(entry.ContainsKey("commit") && entry.ContainsKey("treeClean"));
         Assert.Equal(2, manifest["attemptsPerCell"]!.GetValue<int>());
 
+        // The settings of both producers are copied whole into the run: model-a at the freeze, model-b at its addition.
+        var layout = workspace.PathOf("producers");
+        foreach (var key in new[] { "model-a", "model-b" })
+        {
+            Assert.True(JsonNode.DeepEquals(JsonNode.Parse(File.ReadAllText(Path.Combine(layout, key + ".json"))), manifest["producerSettings"]![key]), key);
+        }
+
         // Once only.
         Assert.Equal(2, workspace.Exp("run", "add-producer", run.Folder, "--producers", "model-b"));
 
@@ -63,7 +70,7 @@ public class AddProducerTests
 
         // The manifest says that the tool and the judges were written with the help of a measured vendor's models (METHODOLOGY 10).
         Assert.Equal(RunInit.Assistance, manifest["assistance"]!.AsArray().Single()!.ToString());
-        Assert.Contains("| Help of a model in the tool and the judges | The tool, the judges and the drivers of this folder were written with the help of models of Anthropic", summary);
+        Assert.Contains("## Help of a model in what measures the run\n\nAs `assistance` of `run.json` states it (METHODOLOGY 10).\n\n- The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic", summary);
     }
 
     [Fact]

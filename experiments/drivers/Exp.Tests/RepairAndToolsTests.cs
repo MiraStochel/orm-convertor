@@ -224,15 +224,21 @@ public class RepairAndToolsTests
         Judged($"{repairCell}-model-a-1", 3, ("FindCheapProducts", "agrees", null), ("CountProducts", "agrees", null));
         Judged($"{repairCell}-model-a-2", 3, ("FindCheapProducts", "agrees", null), ("CountProducts", "agrees", null));
         Items.Rewrite(run, _ => null);
-        Assert.Equal(0, workspace.Exp("summary", run.Folder));
+
+        // The attempt of the tool and the row carried from it have a reply and no verdict: no summary without --allow-unjudged.
+        Assert.Equal(1, workspace.Exp("summary", run.Folder));
+        Assert.Contains($"  {t1}: both verdicts", workspace.Out.ToString());
+        Assert.False(File.Exists(run.SummaryFile));
+        Assert.Equal(0, workspace.Exp("summary", run.Folder, "--allow-unjudged"));
         var summary = File.ReadAllText(run.SummaryFile);
+        Assert.Contains("| Attempts with a reply and no verdict | 2 (2 without the verdict as received, 2 without the verdict after normalization), written with `--allow-unjudged`", summary);
         var section = summary[summary.IndexOf("## Population `matrix`, variant `repair`", StringComparison.Ordinal)..];
         section = section[..section.IndexOf("\n## ", 5, StringComparison.Ordinal)];
         Assert.Contains("A repair attempt is a second request, made after the attempt of the same input, target and number under the variant `schema`", section);
         Assert.Contains("The first round's stand in the sections of the variant `schema`.", section);
         Assert.Contains("- `model-a`: 2 rows, 1 second requests, 1 carried (1 nothing to repair, every item agrees at level 3 after normalization).", section);
         Assert.Contains("- `tool`: 2 rows, 0 second requests, 2 carried (1 the first attempt has no reply (status failed); 1 the tool has no second round).", section);
-        Assert.Contains("| `model-a` | web | list price | 1 | 100 (of 1) | 50 (of 1) |", section);
+        Assert.Contains("| `model-a` | web | list price | 1 | 0 | 100 (of 1) | 50 (of 1) |", section);
         Assert.Contains("| `model-a` | web | all | 1 | 1 |", section);
         Assert.Contains("| `model-a` | attempts whose every item agrees | 2/2 (100.0 %) |", section);
         Assert.Contains("| `model-a`, `schema` minus `repair` | normalized | attempts whose every item agrees | 1 | 1/2 (50.0 %) | 2/2 (100.0 %) | -50.0 pp |", summary);

@@ -47,6 +47,22 @@ switch (mode)
     case "hang":
         Thread.Sleep(TimeSpan.FromSeconds(60));
         return 0;
+    case "hang-after-output":
+        // The model has begun: a message of the assistant is printed, then the client hangs until it is stopped.
+        Console.OutputEncoding = utf8;
+        Console.WriteLine(new JsonObject
+        {
+            ["type"] = "assistant",
+            ["message"] = new JsonObject
+            {
+                ["model"] = "stub-model-1",
+                ["content"] = new JsonArray { new JsonObject { ["type"] = "text", ["text"] = "FILE: A.cs | CSharpEntity\n```csharp\nclass A" } },
+                ["usage"] = new JsonObject { ["input_tokens"] = 10, ["output_tokens"] = 4 },
+            },
+        }.ToJsonString());
+        Console.Out.Flush();
+        Thread.Sleep(TimeSpan.FromSeconds(60));
+        return 0;
     case "exit":
         Console.Error.WriteLine("stub client: the usage window is used up");
         return 7;
@@ -71,10 +87,14 @@ if (!string.IsNullOrEmpty(address))
         content.Add(new JsonObject { ["type"] = "text", ["text"] = "Remember the notes of the project." });
     }
 
+    // The settings the arguments and the environment ask for, as a real client sends them: STUB_MODE other-model falls back to another model.
+    var effortIndex = Array.IndexOf(args, "--effort");
+    var maxOutput = int.TryParse(Environment.GetEnvironmentVariable("STUB_MAX_OUTPUT"), out var cap) ? cap : 1000;
     var body = new JsonObject
     {
-        ["model"] = "stub-model-1",
-        ["max_tokens"] = 1000,
+        ["model"] = mode == "other-model" ? "stub-model-fallback" : "stub-model-1",
+        ["max_tokens"] = maxOutput,
+        ["thinking"] = new JsonObject { ["type"] = "adaptive" },
         ["stream"] = false,
         ["system"] = new JsonArray
         {
@@ -88,12 +108,25 @@ if (!string.IsNullOrEmpty(address))
         ["messages"] = new JsonArray { new JsonObject { ["role"] = "user", ["content"] = content } },
         ["metadata"] = new JsonObject { ["user_id"] = "account-of-the-stub" },
     };
+    if (effortIndex >= 0 && effortIndex + 1 < args.Length)
+    {
+        body["output_config"] = new JsonObject { ["effort"] = args[effortIndex + 1] };
+    }
+
     if (mode == "tools")
     {
         body["tools"] = new JsonArray { new JsonObject { ["name"] = "bash", ["description"] = "runs a command" } };
     }
 
     using var http = new HttpClient();
+
+    // The client checks that the address answers before it sends the request, as the vendor's client does: no body, no model.
+    using (var hello = new HttpRequestMessage(HttpMethod.Head, address.TrimEnd('/') + "/api/hello"))
+    {
+        hello.Headers.TryAddWithoutValidation("authorization", "Bearer stub-credential");
+        http.Send(hello).Dispose();
+    }
+
     for (var i = 0; i < (mode == "two-requests" ? 2 : 1); i++)
     {
         using var message = new HttpRequestMessage(HttpMethod.Post, address.TrimEnd('/') + "/v1/messages")

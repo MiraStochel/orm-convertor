@@ -1,0 +1,3 @@
+SELECT QTY
+FROM {{schema}}.INVENTORY
+WHERE ITEMID = @itemId

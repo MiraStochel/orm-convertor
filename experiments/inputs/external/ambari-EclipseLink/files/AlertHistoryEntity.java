@@ -16,11 +16,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from apache/ambari at a01b674, ambari-server/src/main/java/org/apache/ambari/server/orm/entities/AlertHistoryEntity.java.
- * Changed: of its 10 named queries, 2 that write are left out, each with a note above it; the rest stand as the project wrote them.
- * The enum-typed column alertState is rewritten as String with its accessors, with the original text above it. See README.md.
- */
+// This file was modified from its original.
 package org.apache.ambari.server.orm.entities;
 
 import java.util.Objects;
@@ -60,8 +56,6 @@ import org.apache.ambari.server.state.AlertState;
   @NamedQuery(name = "AlertHistoryEntity.findAllInClusterBeforeDate", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertTimestamp <= :beforeDate"),
   @NamedQuery(name = "AlertHistoryEntity.findAllIdsInClusterBeforeDate", query = "SELECT alertHistory.alertId FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertTimestamp <= :beforeDate"),
   @NamedQuery(name = "AlertHistoryEntity.findAllInClusterAfterDate", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertTimestamp >= :afterDate"),
-  // Excerpt note: "AlertHistoryEntity.removeByDefinitionId" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-  // Excerpt note: "AlertHistoryEntity.removeInClusterBeforeDate" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
   @NamedQuery(name = "AlertHistoryEntity.findHistoryIdsByDefinitionId", query = "SELECT alertHistory.alertId FROM AlertHistoryEntity alertHistory WHERE alertHistory.alertDefinitionId = :definitionId ORDER BY alertHistory.alertId")
 })
 public class AlertHistoryEntity {
@@ -77,10 +71,6 @@ public class AlertHistoryEntity {
   @Column(name = "alert_label", length = 1024)
   private String alertLabel;
 
-  // Excerpt note: rewritten. The enum AlertState is not part of the excerpt and the tool reads no enum; the column holds the constant's name (EnumType.STRING), so a String reads the same rows; the project wrote:
-  //   @Enumerated(value = EnumType.STRING)
-  //   @Column(name = "alert_state", nullable = false, length = 255)
-  //   private AlertState alertState;
   @Column(name = "alert_state", nullable = false, length = 255)
   private String alertState;
 
@@ -183,7 +173,6 @@ public class AlertHistoryEntity {
    *
    * @return the alert state (never {@code null}).
    */
-  // Excerpt note: rewritten with the column; the project typed the accessors AlertState.
   public String getAlertState() {
     return alertState;
   }

@@ -81,8 +81,9 @@ internal sealed record Job(string Input, string Attempt, string Target, string O
 /// compiler. The process that reads the file supervises a worker process, which judges the lines,
 /// several at once, and reports each judging that begins and ends. A reply that ends the worker
 /// (a stack overflow, a call of <c>Environment.Exit</c>) costs the judgings it was running: each
-/// of them is judged again alone in a new worker, the one that ends that worker as well gets no
-/// verdict, and the others go on. A line that cannot be judged does not stop the batch.
+/// of them is judged again alone in a new worker, the one that ends that worker as well gets a
+/// verdict at level 0, and the others go on. The single judging of the command line runs in a
+/// worker too. A line that cannot be judged does not stop the batch.
 /// </summary>
 internal static class Batch
 {
@@ -208,16 +209,9 @@ internal static class Batch
             }
         }
 
-        var failed = 0;
-        if (jobs.Count == 1)
-        {
-            // One judging needs no second process: a reply that ends this one ends no other judging.
-            failed = Judging.Judge(jobs[0].Job, Console.Out, Console.Error, $"no verdict for {jobs[0].Job.Attempt}: ");
-        }
-        else if (jobs.Count > 1)
-        {
-            failed = SuperviseWorkers(jobs);
-        }
+        // Even a batch of one judging runs in a worker, so that a reply that ends the process still
+        // gets its verdict.
+        var failed = jobs.Count > 0 ? SuperviseWorkers(jobs) : 0;
 
         Console.Out.Flush();
         Console.Error.Flush();
@@ -226,6 +220,34 @@ internal static class Batch
         var code = wrong ? 2 : failed > 0 ? 1 : 0;
         Environment.Exit(code);
         return code;
+    }
+
+    /// <summary>One judging of the command line, in a worker: 0 when its verdict was written, 1 when not.</summary>
+    public static int SuperviseOne(Job job)
+    {
+        var failed = SuperviseWorkers([(1, Arguments(job), job)]);
+        Console.Out.Flush();
+        Console.Error.Flush();
+        var code = failed > 0 ? 1 : 0;
+        Environment.Exit(code);
+        return code;
+    }
+
+    /// <summary>The command line of a job, as a worker reads it.</summary>
+    private static string[] Arguments(Job job)
+    {
+        var args = new List<string> { job.Input, job.Attempt, "--target", job.Target, "--out", job.Out };
+        if (job.Normalize)
+        {
+            args.Add("--normalize");
+        }
+
+        if (job.Work is not null)
+        {
+            args.AddRange(["--work", job.Work]);
+        }
+
+        return [.. args];
     }
 
     /// <summary>Runs the jobs in workers and returns how many got no verdict.</summary>
@@ -238,13 +260,16 @@ internal static class Batch
         while (waiting.Count > 0 || suspects.Count > 0)
         {
             // A job that was running when a worker ended is judged alone, so that only the job
-            // that ends a worker goes without a verdict.
-            var alone = suspects.Count > 0;
-            var batch = alone ? [suspects.Dequeue()] : waiting.ToList();
-            if (!alone)
+            // that ends a worker alone is blamed for it: it gets a verdict at level 0.
+            var suspect = suspects.Count > 0;
+            var batch = suspect ? [suspects.Dequeue()] : waiting.ToList();
+            if (!suspect)
             {
                 waiting.Clear();
             }
+
+            // A worker of one judging judges it alone already, a suspect or the last line.
+            var alone = batch.Count == 1;
 
             var (begun, ended, exitCode) = RunWorker([.. batch.Select(id => byId[id])], alone ? 1 : Parallel());
             failed += ended.Count(pair => pair.Value != 0);
@@ -253,9 +278,30 @@ internal static class Batch
 
             if (alone)
             {
-                foreach (var id in running.Concat(notBegun))
+                foreach (var id in running)
                 {
-                    Console.Error.WriteLine($"no verdict for {byId[id].Job.Attempt}: the judge ended while judging it alone (exit code {exitCode})");
+                    var job = byId[id].Job;
+                    var reason = $"the judge ended on this reply: its process ended (exit code {exitCode}) while judging it alone";
+                    Console.Error.WriteLine($"{job.Attempt}: {reason}; it gets a verdict at level 0");
+                    failed += Judging.Crashed(job, reason, null, Console.Out, Console.Error, $"no verdict for {job.Attempt}: ");
+                }
+
+                // A worker that ended before it began its one judging says nothing of the reply.
+                foreach (var id in notBegun)
+                {
+                    Console.Error.WriteLine($"no verdict for {byId[id].Job.Attempt}: the worker of the judge ended (exit code {exitCode}) before it began the judging");
+                    failed++;
+                }
+
+                continue;
+            }
+
+            if (begun.Count == 0)
+            {
+                // A worker that began nothing ends for a reason of its own; trying again would not end.
+                foreach (var id in notBegun)
+                {
+                    Console.Error.WriteLine($"no verdict for {byId[id].Job.Attempt}: the worker of the judge ended (exit code {exitCode}) before it began any judging");
                     failed++;
                 }
 

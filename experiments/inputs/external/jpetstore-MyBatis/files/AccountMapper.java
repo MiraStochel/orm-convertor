@@ -14,11 +14,7 @@
  *    limitations under the License.
  */
 
-/*
- * Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/AccountMapper.java.
- * Changed: the two parameters of getAccountByUsernameAndPassword are named by @Param, so the
- * mapper document can bind them by name. See README.md in the folder above.
- */
+// This file was modified from its original.
 package org.mybatis.jpetstore.mapper;
 
 import org.apache.ibatis.annotations.Param;

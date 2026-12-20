@@ -11,7 +11,18 @@ internal sealed class RunFolder
 
     public required string ProducersDirectory { get; init; }
 
-    public required string InputsDirectory { get; init; }
+    private Lazy<string>? inputs;
+
+    /// <summary>
+    /// The inputs the attempts of the run are made against: the folder <c>--inputs</c> names, or those
+    /// of the commit of the run, taken out of git into its work folder on first use
+    /// (<c>Shared/RunInputs.cs</c>), or those of the working tree where the run names no commit or
+    /// git cannot give it. A line goes to <see cref="Log"/> where the folder was taken out or is not the run's own.
+    /// </summary>
+    public string InputsDirectory => inputs?.Value ?? throw new InvalidOperationException("The run folder has no inputs.");
+
+    /// <summary>Where the line about the inputs goes.</summary>
+    public TextWriter Log { get; set; } = TextWriter.Null;
 
     public JsonObject Manifest { get; init; } = [];
 
@@ -46,13 +57,28 @@ internal sealed class RunFolder
 
         // runs/<run>/ stands two levels under the folder that holds producers/ and inputs/.
         var experiments = Path.GetFullPath(Path.Combine(root, "..", ".."));
-        return new RunFolder
+        var folder = new RunFolder
         {
             Root = root,
             Manifest = manifest,
             ProducersDirectory = Path.GetFullPath(producers ?? Path.Combine(experiments, "producers")),
-            InputsDirectory = Path.GetFullPath(inputs ?? Path.Combine(experiments, "inputs")),
         };
+        folder.inputs = new Lazy<string>(() =>
+        {
+            if (inputs is not null)
+            {
+                return Path.GetFullPath(inputs);
+            }
+
+            var resolved = Shared.RunInputs.Of(experiments, root, Json.Str(manifest, "commit"), Json.Str(manifest, "inputs"));
+            if (resolved.Note is { } note)
+            {
+                folder.Log.WriteLine(note);
+            }
+
+            return resolved.Folder;
+        });
+        return folder;
     }
 
     /// <summary>The producers the manifest lists, or null where it lists none in a form this program reads.</summary>
@@ -79,6 +105,12 @@ internal sealed class RunFolder
 
         return keys;
     }
+
+    /// <summary>
+    /// The settings of a producer as the run copied them (<c>producerSettings</c> of <c>run.json</c>,
+    /// written by <c>exp run init</c> and <c>exp run add-producer</c>), or null for a run without them.
+    /// </summary>
+    public JsonObject? ProducerSnapshot(string key) => Json.Obj(Json.Obj(Manifest, "producerSettings"), key);
 
     public Dictionary<string, Cell> ReadCells()
     {

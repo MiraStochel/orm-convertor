@@ -15,11 +15,6 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientScopeEntity.java.
- * Unchanged apart from this note.
- */
-
 package org.keycloak.models.jpa.entities;
 
 import java.util.Collection;

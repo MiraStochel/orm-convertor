@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindListAggregationOverACorrelatedSubqueryMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindListAggregationOverACorrelatedSubquery",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "ProductName", "Descriptions" ],
       "returns": "projection",
-      "reference": "reference/FindListAggregationOverACorrelatedSubquery.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

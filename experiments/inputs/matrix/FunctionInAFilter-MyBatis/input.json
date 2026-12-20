@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindFunctionInAFilterMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindFunctionInAFilter",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "ProductName", "Sku", "UnitPrice", "IsDiscontinued" ],
       "returns": "entity",
-      "reference": "reference/FindFunctionInAFilter.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

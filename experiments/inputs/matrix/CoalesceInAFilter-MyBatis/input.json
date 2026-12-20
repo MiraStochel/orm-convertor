@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindCoalesceInAFilterMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindCoalesceInAFilter",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "CustomerId", "Name", "Notes" ],
       "returns": "entity",
-      "reference": "reference/FindCoalesceInAFilter.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

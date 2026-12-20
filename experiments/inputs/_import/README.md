@@ -36,16 +36,33 @@ dotnet run --project experiments/inputs/_import -c Release -- benchmarks <output
 
 | Read | From | Used for |
 |---|---|---|
-| the catalog of a set: its queries with their arguments and its entity classes | an instance of the tool at `--tool`, over HTTP (`/ldbc`, `/fiben`, `/sede`); `--release` is the release the instance was published from, written into `origin.from` | the query file, the entity files, `args`, the stratum, the notice |
+| the catalog of a set: its queries with their arguments and its entity classes | an instance of the tool at `--tool`, over HTTP (`/ldbc`, `/fiben`, `/sede`), or a folder at `--tool` holding `<set>.json` as such an instance served it; `--release` is the release the instance was published from, written into `origin.from` | the query file, the entity files, `args`, the stratum, the notice |
 | the tables of a set with their columns, keys and foreign keys | the database of the data set on the server of `--verify` (`datasets/<set>/dataset.json` names it; `datasets/README.md` loads it) | `schema.sql` of an input, `_shared/<set>-fixture.sql` |
 | the columns and the rows of every query | the query run over that database | `fields`, and whether the query is an input at all |
 | the licence texts | `benchmarks/` beside the program | `LICENSE.txt` |
+| the one measurement of the time rule | `benchmarks/timing.tsv` and `benchmarks/slow.tsv` of this folder, written by `benchmarks-timing` (below) | whether a query is left out for its time |
 
 - A text names its tables without a schema. The import parses it (ScriptDom) and writes every table as `{{schema}}.Table`; a name of a common table expression is left alone.
 - One query is one input with one item. Its reference is the text of the query, and its files are the text and the entity classes of the tables it reads.
-- A query is left out, with the reason printed, where it does not parse, is not one `SELECT`, reads something that is no table of the data set, calls a function whose value changes between two calls, fails or passes 30 seconds over the data with its arguments, returns a column without a name that is an identifier or two columns of one name, returns no row, or returns other rows in a second run. None of the rules looks at what a producer does with the query.
+- A query is left out, with the reason printed, where it does not parse, is not one `SELECT`, reads something that is no table of the data set, calls a function whose value changes between two calls, fails over the data with its arguments, is named in `benchmarks/slow.tsv` (over 30 seconds with a cold cache), returns a column without a name that is an identifier or two columns of one name, returns no row, returns other rows in a second run, or returns rows that depend on an order the text leaves open. None of the rules looks at what a producer does with the query.
+- The last rule runs variants of the text, each of which returns the rows of the text where the text fixes them: every `TOP` widened (`WITH TIES` under an ordering, no `TOP` without one; a `TOP` that returns nothing but its ordering key is left as it is), every `STRING_AGG` without `WITHIN GROUP` ordered by its value ascending and once descending, every `ROW_NUMBER`, `NTILE`, `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE` or aggregate over a `ROWS` frame with its ordering broken by the grouping of its query (or `CHECKSUM(*)`) ascending and once descending. A variant that returns other rows, or fails, leaves the query out. A text with `OFFSET … FETCH` is left out unchecked; no catalog has one. The data are read-only, so the outcome depends on the data and not on the plan; A run of the import stops at 120 seconds, the judges' limit of an item; nothing else in it is timed.
 - The inputs of a set are deleted and written again. The import ends with nothing checked: `check` above does that, and with `--verify` it runs every reference over the data sets.
+- A second run is compared with the first as the judges compare rows: integers and decimals exactly, approximate numbers at nine significant digits (the judges allow 1e-9 relative), moments at milliseconds. So a parallel plan that adds floating-point values in another order does not leave a query out.
 - Two imports must not run over one server at once: each drops the schemas of the other.
+
+### The time rule
+
+A query is left out where it takes more than 30 seconds over its data set. That is measured once, not at every import, because a time depends on the load of the server and on what it holds in memory: the SQL Server of the judges has 2 GB for data sets of 6.3 GB.
+
+```sh
+dotnet experiments/inputs/_import/bin/Release/net10.0/Import.dll benchmarks-timing experiments/inputs --tool <address or folder> \
+  --verify "<connection string>" [--sets <ldbc,fiben,sede>]
+```
+
+- Every query of the catalogs that the rules before the first run admit (text, schema, entity classes, arguments) and whose columns are readable is run once with its arguments, after `CHECKPOINT` and `DBCC DROPCLEANBUFFERS`, so that it reads its data from disk, with a limit of 120 seconds.
+- `benchmarks/timing.tsv` holds every query of the catalogs with its time, `timeout`, `fails: …` or `not timed: …`, and its row count; `benchmarks/slow.tsv` the queries over 30 seconds or past the limit. Both begin with the date and the version of the server.
+- `benchmarks` leaves out what `slow.tsv` names and times nothing. A query that reaches the rule without a time in `timing.tsv` stops the import: the catalog is not the one that was timed.
+- Run it on a server that runs nothing else: no system stack of the tool, no judge, no other import. It needs `sysadmin` (`DBCC DROPCLEANBUFFERS`). Rows go to `benchmarks/timing.partial.tsv` first, so a pass that stops resumes where it stopped; the two files are written once all three sets are timed.
 
 ## What it reads
 

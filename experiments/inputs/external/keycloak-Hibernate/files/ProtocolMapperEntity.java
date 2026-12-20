@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/ProtocolMapperEntity.java.
- * Changed: the element collection of a map (config) is left out with its accessors, each with a note in its place; it has no named queries. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.util.Map;
@@ -58,7 +54,6 @@ public class ProtocolMapperEntity {
     @Column(name = "PROTOCOL_MAPPER_NAME")
     protected String protocolMapper;
 
-    // Excerpt note: the element collection "config" (@ElementCollection Map<String, String> over PROTOCOL_MAPPER_CONFIG) is left out: a collection table is not a column of this entity's table and the tool does not translate it; its Java type has no counterpart in the targets.
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CLIENT_ID")
@@ -100,7 +95,6 @@ public class ProtocolMapperEntity {
         this.protocolMapper = protocolMapper;
     }
 
-    // Excerpt note: getConfig and setConfig are left out with the element collection they access.
 
     public ClientEntity getClient() {
         return client;

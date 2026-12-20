@@ -13,15 +13,7 @@
 --    See the License for the specific language governing permissions and
 --    limitations under the License.
 --
--- Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/database/jpetstore-hsqldb-schema.sql.
--- Changed: the thirteen tables and their constraints are kept as the HSQLDB script writes them -
--- the types int, varchar(n), decimal(10,2) and date are T-SQL as they stand -, every table is
--- qualified with {{schema}}, the schema the caller creates, and the column timestamp of
--- orderstatus is bracketed, because unbracketed T-SQL reads a column named timestamp as the
--- rowversion shorthand. The four indexes are left out; the catalog reads none.
---
--- The test suites put these tables, empty, into a schema of their own as the catalog of the
--- excerpt.
+-- This file was modified from its original.
 
 create table [{{schema}}].supplier (
     suppid int not null,

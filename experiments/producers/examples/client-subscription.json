@@ -1,5 +1,5 @@
 {
-  "note": "Example, not a producer of a run. One non-interactive call of a command-line client per attempt, under a flat-rate subscription. The model, the effort, the output cap and the working directory are placeholders. measuredContext is empty: it is filled from the output of `attempt make <run> --producer <key> --measure-context`, for the version of the client the run pins. The cost is the list-price equivalent the client reports.",
+  "note": "Example, not a producer of a run. One non-interactive call of a command-line client per attempt, under a flat-rate subscription. The model, the effort, the output cap and the working directory are placeholders. measuredContext is empty: it is filled from the output of `attempt make <run> --producer <key> --measure-context`, for the version of the client the run pins. The cost is the list-price equivalent: the tokens the client reports times the prices of the file, without cache discounts; the figure the client reports stands in the note as client cost.",
   "key": "client-subscription",
   "kind": "model",
   "channel": "subscription",

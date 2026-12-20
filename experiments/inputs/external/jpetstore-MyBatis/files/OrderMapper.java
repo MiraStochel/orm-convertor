@@ -14,10 +14,6 @@
  *    limitations under the License.
  */
 
-/*
- * Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/OrderMapper.java.
- * Unchanged apart from this note.
- */
 package org.mybatis.jpetstore.mapper;
 
 import java.util.List;

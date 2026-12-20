@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindAverageInFloatingPoint.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindAverageInFloatingPoint",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "AverageQuantity" ],
       "returns": "projection",
-      "reference": "reference/FindAverageInFloatingPoint.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

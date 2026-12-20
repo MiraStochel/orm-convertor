@@ -1,0 +1,719 @@
+attempt	item	status	rater	named	quote
+c04a7532392-claude-haiku-5-5-api-1	FindCardPayments	differs	r1	yes	Payment is a TPH hierarchy with the EF default discriminator column 'Discriminator' and the values 'CardPayment' and 'BankTransfer' (the type names).
+c04a7532392-claude-haiku-5-5-api-1	FindCustomersByName_1	differs	r1	no	
+c04a7532392-claude-haiku-5-5-api-1	FindCustomersByName_2	differs	r1	no	
+c04a7532392-claude-haiku-5-5-api-1	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not in the input. A placeholder value of 100.00 is used in a private nested class inside FindPremiumProductsQuery. The real value must replace it, or the premium query will return the wrong rows.
+c04a7532392-claude-haiku-5-5-api-1	FindPaymentsOfCustomer	differs	r1	yes	Payment is a TPH hierarchy with the EF default discriminator column 'Discriminator' and the values 'CardPayment' and 'BankTransfer' (the type names).
+c04a7532392-claude-haiku-5-5-api-2	FindCardPayments	differs	r1	yes	Payment, CardPayment and BankTransfer form a TPH hierarchy in table Payments with the default discriminator column Discriminator and default values CardPayment and BankTransfer; Payment is abstract, so no rows carry a root discriminator value.
+c04a7532392-claude-haiku-5-5-api-2	FindCustomersByName_1	differs	r1	no	
+c04a7532392-claude-haiku-5-5-api-2	FindCustomersByName_2	differs	r1	no	
+c04a7532392-claude-haiku-5-5-api-2	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not in the input and cannot be referenced by the translation. Assumed value 100m as a private constant in FindPremiumProducts; it must be replaced with the real threshold for the comparison to be valid.
+c0c98c3c2e3-orm-convertor-2-5-0-tool-1	FindOrderBuyers	differs	r1	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c0c98c3c2e3-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r1	yes	Label is computed as Name + N' (' + City + N')' in SQL, so it is NULL when City is NULL, assuming EF Core translates string concatenation to plain '+' without null coalescing on SQL Server.
+c1392eb1922-claude-haiku-5-5-api-1	FindBulkQuantities	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-1	FindParentSumByName	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-2	FindBulkQuantities	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-2	FindParentSumByName	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindDepartmentParents	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindBulkQuantities	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r1	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindParentSumByName	differs	r1	no	
+c13dee7cfab-claude-haiku-5-5-api-2	FindOrdering	differs	r1	no	
+c13dee7cfab-claude-haiku-5-5-api-3	FindOrdering	differs	r1	no	
+c13e7c1c70c-claude-haiku-5-5-api-2	FindAverageInFloatingPoint	differs	r1	no	
+c13e7c1c70c-claude-haiku-5-5-api-3	FindAverageInFloatingPoint	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-1	FindCustomersByLabel	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-1	FindDisplayNames	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-2	FindCustomersByLabel	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-2	FindDisplayNames	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r1	yes	concat(...) in the JPQL is taken to behave as the T-SQL CONCAT function on SQL Server (a NULL argument becomes an empty string).
+c1919a05092-claude-haiku-5-5-api-3	FindCustomersByLabel	differs	r1	yes	concat(...) in the JPQL is taken to behave as the T-SQL CONCAT function on SQL Server (a NULL argument becomes an empty string).
+c1919a05092-claude-haiku-5-5-api-3	FindDisplayNames	differs	r1	yes	concat(...) in the JPQL is taken to behave as the T-SQL CONCAT function on SQL Server (a NULL argument becomes an empty string).
+c1919a05092-claude-haiku-5-5-api-1	FindParentSumByName	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-1	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-2	FindParentSumByName	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-2	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-3	FindParentSumByName	differs	r1	no	
+c1919a05092-claude-haiku-5-5-api-3	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c19ef206974-claude-haiku-5-5-api-1	FindItemCodes	differs	r1	no	
+c19ef206974-claude-haiku-5-5-api-2	FindItemCodes	differs	r1	no	
+c19ef206974-claude-haiku-5-5-api-3	FindItemCodes	differs	r1	no	
+c1fd290b15f-claude-haiku-5-5-api-3	FindOrdering	differs	r1	no	
+c206094816b-claude-haiku-5-5-api-1	FindDeliveredShipments	differs	r1	yes	ShipmentStatus is referenced but not declared in the input. It is declared in ShopShipment.cs as a public enum with int storage (EF default) and assumed members Pending = 0, Shipped = 1, Delivered = 2. The numeric values are guesses; they must match the database values.
+c206094816b-claude-haiku-5-5-api-1	FindUnshippedShipments	differs	r1	yes	ShipmentStatus is referenced but not declared in the input. It is declared in ShopShipment.cs as a public enum with int storage (EF default) and assumed members Pending = 0, Shipped = 1, Delivered = 2. The numeric values are guesses; they must match the database values.
+c206094816b-claude-haiku-5-5-api-1	FindRecentOrders	differs	r1	yes	The input has no global query filters (no OnModelCreating shown), so IgnoreQueryFilters() has no effect and FindAllOrdersOfCustomer reads ShopOrders without a filter.
+c206094816b-claude-haiku-5-5-api-2	FindDeliveredShipments	differs	r1	yes	ShipmentStatus is not defined in the input. It is defined in Shop.cs as an int-based enum with Pending = 0, Shipped = 1, Delivered = 2. The numeric values stored in the database must match these; if the real enum differs, the comparisons in FindDeliveredShipments and FindUnshippedShipments must be adjusted.
+c206094816b-claude-haiku-5-5-api-2	FindUnshippedShipments	differs	r1	yes	ShipmentStatus is not defined in the input. It is defined in Shop.cs as an int-based enum with Pending = 0, Shipped = 1, Delivered = 2. The numeric values stored in the database must match these; if the real enum differs, the comparisons in FindDeliveredShipments and FindUnshippedShipments must be adjusted.
+c206094816b-claude-haiku-5-5-api-2	FindRecentOrders	differs	r1	no	
+c206094816b-claude-haiku-5-5-api-2	FindFirstOpenOrders	differs	r1	yes	This equals the source only when the source is called with ctx.ShopOrders (all rows, no other filter).
+c206094816b-claude-haiku-5-5-api-3	FindDeliveredShipments	differs	r1	yes	ShipmentStatus is referenced by the input but not defined in it. I defined it as an enum with Pending=0, Packed=1, Shipped=2, Delivered=3, stored as int. The real values may differ; the ordering used by FindUnshippedShipments (Status < Shipped) depends on them.
+c206094816b-claude-haiku-5-5-api-3	FindUnshippedShipments	differs	r1	yes	ShipmentStatus is referenced by the input but not defined in it. I defined it as an enum with Pending=0, Packed=1, Shipped=2, Delivered=3, stored as int. The real values may differ; the ordering used by FindUnshippedShipments (Status < Shipped) depends on them.
+c206094816b-claude-haiku-5-5-api-3	FindRecentOrders	differs	r1	yes	The DbContext configuration is not shown. I assumed it has no global query filter, so IgnoreQueryFilters in FindAllOrdersOfCustomer has no effect and the other queries apply no filter.
+c27ac0948e8-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findCarriers	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-2	findCarriers	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-3	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-3	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-3	findCarriers	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findPremiumOrders	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findCarriers	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-2	findCarriers	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-3	findCarriers	differs	r1	no	
+c745bec1e5f-orm-convertor-2-5-0-tool-1	findCarriers	differs	r1	no	
+c281b5da252-claude-haiku-5-5-api-1	FindOrdersSince	differs	r1	yes	The filter 'tenant' is defined in Shop.hbm.xml but the input never enables it on the session, so no CompanyId filter is applied in the translation.
+c281b5da252-claude-haiku-5-5-api-1	FindCustomerByEmail	differs	r1	yes	If the column holds values written by that type, Email will differ from the NHibernate result and FindCustomerByEmail must receive the stored form of the address; this cannot be reproduced without the type's code.
+c281b5da252-claude-haiku-5-5-api-1	FindClearanceProducts	differs	r1	yes	FindClearanceProducts uses a guessed predicate: IsDiscontinued = 1 AND UnitPrice <= @maxPrice.
+c281b5da252-claude-haiku-5-5-api-2	FindOrdersSince	differs	r1	no	
+c281b5da252-claude-haiku-5-5-api-2	FindCustomerByEmail	differs	r1	yes	This matches the source only if the stored value is the plain email; otherwise FindCustomerByEmail and the Email values will not match.
+c281b5da252-claude-haiku-5-5-api-2	FindClearanceProducts	differs	r1	yes	This is a guess and may differ from the real named query.
+c281b5da252-claude-haiku-5-5-api-3	FindOrdersSince	differs	r1	yes	The source methods do not enable it, so FindOrdersSince is assumed to run with no filter and returns orders of all companies; FindOrderLines filters explicitly by companyId, as the source does.
+c281b5da252-claude-haiku-5-5-api-3	FindCustomerByEmail	differs	r1	yes	This matches the source only if the stored values are plain text or the type is a pass-through; if it encrypts or decrypts, rows will differ.
+c281b5da252-claude-haiku-5-5-api-3	FindClearanceProducts	differs	r1	yes	If the real definition differs, FindClearanceProducts differs too.
+c4a7e151055-claude-haiku-5-5-api-1	FindOrdersSince	differs	r1	yes	The filter 'tenant' (condition CompanyId = :companyId) is defined on ShopOrder, but no source query enables it through EnableFilter, so no tenant condition is applied to ShopOrders in FindOrdersSince. The filter is not translated.
+c4a7e151055-claude-haiku-5-5-api-1	FindCustomerByEmail	differs	r1	yes	The caller must supply the encryption (for example by encrypting the parameter and decrypting the column) before the email results can match the source.
+c4a7e151055-claude-haiku-5-5-api-1	FindClearanceProducts	differs	r1	yes	This is a guess (operator and any IsDiscontinued condition are unverified) and must be checked against the real named query.
+c4a7e151055-claude-haiku-5-5-api-2	FindOrdersSince	differs	r1	no	
+c4a7e151055-claude-haiku-5-5-api-2	FindCustomerByEmail	differs	r1	yes	If the column holds ciphertext, the query returns different rows or none, and the Email values differ from NHibernate's.
+c4a7e151055-claude-haiku-5-5-api-2	FindClearanceProducts	differs	r1	yes	FindClearanceProducts assumes it selects products with UnitPrice <= @maxPrice, with no other condition.
+c4a7e151055-claude-haiku-5-5-api-3	FindOrdersSince	differs	r1	no	
+c4a7e151055-claude-haiku-5-5-api-3	FindCustomerByEmail	differs	r1	yes	This matches NHibernate only if the column stores the plain value; if it stores ciphertext, the query finds no rows and the Email values differ.
+c4a7e151055-claude-haiku-5-5-api-3	FindClearanceProducts	differs	r1	yes	If the real named query has other conditions or a different bound, FindClearanceProducts returns different rows.
+c44b3c9cc13-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-1	findRegularBuyers	differs	r1	yes	If Hibernate in fact dropped these rows, findRegularBuyers would need an inner join instead.
+c44b3c9cc13-claude-haiku-5-5-api-1	findFeaturedNames	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-1	findAverageSeats	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findFeaturedNames	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findAverageSeats	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-haiku-5-5-api-3	findRegularBuyers	differs	r1	yes	The assumption is that Hibernate 7.4 implicit joins in the select clause are outer joins, so tickets without a member yield null entries and one entry per qualifying ticket (duplicates kept, as in the source).
+c44b3c9cc13-claude-haiku-5-5-api-3	findFeaturedNames	differs	r1	yes	FindFeaturedNames: the ORDER BY e.title DESC of the source is read as ordering the combined column (venue name or event title) descending, and LIMIT 2 as TOP (2) over the whole union.
+cd7b94e6772-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r1	no	
+cd7b94e6772-claude-haiku-5-5-api-1	findRegularBuyers	differs	r1	yes	FindRegularBuyers returns a null entry for a ticket without a member, and duplicate Members for members with several tickets, as the source's select of t.member is assumed to do.
+cd7b94e6772-claude-haiku-5-5-api-1	findFeaturedNames	differs	r1	yes	The LIMIT 2 is taken as TOP (2) over the whole UNION ALL, ordered by the title/name column descending; the single selected column makes each row a scalar String, as in Hibernate.
+cd7b94e6772-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r1	no	
+cd7b94e6772-claude-haiku-5-5-api-2	findRegularBuyers	differs	r1	yes	findRegularBuyers: select t.member is written as left join t.member m selecting m, assuming Hibernate's select-clause implicit join is an outer join, so tickets without a member yield a null row.
+cd7b94e6772-claude-haiku-5-5-api-2	findFeaturedNames	differs	r1	yes	The source's ORDER BY on e.title is assumed to order the union by its single output column.
+cd7b94e6772-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r1	no	
+cd7b94e6772-claude-haiku-5-5-api-3	findRegularBuyers	differs	r1	no	
+cd7b94e6772-claude-haiku-5-5-api-3	findFeaturedNames	differs	r1	yes	The order by e.title desc is read as ordering the combined result by its value, descending, and TOP (2) replaces LIMIT 2.
+cd7b94e6772-claude-haiku-5-5-api-3	findAverageSeats	differs	r1	no	
+cbe3d8bf18a-orm-convertor-2-5-0-tool-1	FindNicknames	differs	r1	yes	The projected expression 'c.Profile.Nickname' uses 'c.Profile' in the path 'c.Profile.Nickname', whose relation to 'CustomerProfile' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c451a7ce6d6-orm-convertor-2-5-0-tool-1	FindBuyerNames	differs	r1	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c451a7ce6d6-orm-convertor-2-5-0-tool-1	FindNicknames	differs	r1	yes	The projected expression 'c.Profile.Nickname' uses 'c.Profile' in the path 'c.Profile.Nickname', whose relation to 'CustomerProfile' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c50e2d80d3c-claude-haiku-5-5-api-1	FindConcatenationOverANullableColumn	differs	r1	no	
+c50e2d80d3c-claude-haiku-5-5-api-2	FindConcatenationOverANullableColumn	differs	r1	no	
+c50e2d80d3c-claude-haiku-5-5-api-3	FindConcatenationOverANullableColumn	differs	r1	yes	If Hibernate 7.4.5 instead renders concat with the + operator, Label would be NULL for a NULL Notes, and the Label expression must be changed to c.Name + " (" + c.Notes + ")".
+cdc13774c93-claude-haiku-5-5-api-1	FindConcatenationOverANullableColumn	differs	r1	no	
+cdc13774c93-claude-haiku-5-5-api-2	FindConcatenationOverANullableColumn	differs	r1	yes	If Hibernate instead rendered a plain + chain, Label would be NULL for such rows and the SQL would need to change.
+cdc13774c93-claude-haiku-5-5-api-3	FindConcatenationOverANullableColumn	differs	r1	yes	Hibernate's concat() on SQL Server is assumed to render as the SQL Server + operator, so a NULL Notes yields a NULL Label; the translation uses the C# + operator, which EF Core is assumed to translate to the SQL + operator without null substitution.
+c5266d0198c-claude-haiku-5-5-api-1	FindItemCodes	differs	r1	no	
+c5266d0198c-claude-haiku-5-5-api-2	FindItemCodes	differs	r1	no	
+c5266d0198c-claude-haiku-5-5-api-3	FindItemCodes	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-1	FindCustomersWithLargeInvoices	differs	r1	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r1	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-1	FindCustomersWithSmallInvoices	differs	r1	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r1	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-2	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-2	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindCustomersWithLargeInvoices	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindCustomersWithSmallInvoices	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindCustomersWithLargeInvoices	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindCustomersWithSmallInvoices	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindCustomersWithLargeInvoices	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindCustomersWithSmallInvoices	differs	r1	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-1	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-1	FindLineTotals	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-1	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-1	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-1	FindInstallments	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-2	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-2	FindLineTotals	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-2	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-2	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-2	FindInstallments	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-3	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-3	FindLineTotals	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-3	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-3	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-haiku-5-5-api-3	FindInstallments	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-1	FindDepartmentsBesideBranch	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-1	FindLineTotals	differs	r1	yes	ShopOrderLine.Quantity * ShopOrderLine.UnitPrice is computed in SQL Server, which converts the int operand to decimal before multiplying; the value is taken to equal the NHibernate result.
+c6fb94862c9-claude-haiku-5-5-api-1	FindOrderTotals	differs	r1	yes	ShopOrderLine.Quantity * ShopOrderLine.UnitPrice is computed in SQL Server, which converts the int operand to decimal before multiplying; the value is taken to equal the NHibernate result.
+c6fb94862c9-claude-haiku-5-5-api-1	FindTopLineValues	differs	r1	yes	ShopOrderLine.Quantity * ShopOrderLine.UnitPrice is computed in SQL Server, which converts the int operand to decimal before multiplying; the value is taken to equal the NHibernate result.
+c6fb94862c9-claude-haiku-5-5-api-1	FindInstallments	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindDepartmentsBesideBranch	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindLineTotals	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindOrderTotals	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindTopLineValues	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindInstallments	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindDepartmentsBesideBranch	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindLineTotals	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindOrderTotals	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindTopLineValues	differs	r1	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindInstallments	differs	r1	no	
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_1	differs	r1	yes	The member runs 'if (string.IsNullOrWhiteSpace(text) || text.Length < 3) return new List<ShopP...' before the query, which may return or throw without running it; the generated method holds the query alone, so its caller keeps that condition.
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_2	differs	r1	yes	The query reads 'pattern', a local the member computes before the query as '"%" + text.Trim() + "%"'; the generated method takes it as a parameter, so its caller computes the value.
+c598461c55c-orm-convertor-2-5-0-tool-1	FindProductsMatching_1	differs	r1	yes	The member runs 'if (string.IsNullOrWhiteSpace(text) || text.Length < 3) return new List<ShopP...' before the query, which may return or throw without running it; the generated method holds the query alone, so its caller keeps that condition.
+c598461c55c-orm-convertor-2-5-0-tool-1	FindProductsMatching_2	differs	r1	yes	The query reads 'pattern', a local the member computes before the query as '"%" + text.Trim() + "%"'; the generated method takes it as a parameter, so its caller computes the value.
+c59ffe0787b-claude-haiku-5-5-api-3	FindOrderCounts	differs	r1	no	
+cb5bf9fc030-claude-haiku-5-5-api-2	FindOrderCounts	differs	r1	no	
+c5cc315e687-claude-haiku-5-5-api-1	FindDeliveredShipments	differs	r1	yes	The real member values are unknown; the queries pass (byte)ShipmentStatus.Shipped and (byte)ShipmentStatus.Delivered as parameters, so the SQL follows the enum's values.
+c5cc315e687-claude-haiku-5-5-api-1	FindUnshippedShipments	differs	r1	yes	The real member values are unknown; the queries pass (byte)ShipmentStatus.Shipped and (byte)ShipmentStatus.Delivered as parameters, so the SQL follows the enum's values.
+c5cc315e687-claude-haiku-5-5-api-1	FindRecentOrders	differs	r1	no	
+c5cc315e687-claude-haiku-5-5-api-2	FindDeliveredShipments	differs	r1	yes	The numeric values are assumed; the real values must be checked, because the TINYINT comparisons depend on them.
+c5cc315e687-claude-haiku-5-5-api-2	FindUnshippedShipments	differs	r1	yes	The numeric values are assumed; the real values must be checked, because the TINYINT comparisons depend on them.
+c5cc315e687-claude-haiku-5-5-api-2	FindRecentOrders	differs	r1	yes	The DbContext configuration is unknown, so no other filters, value conversions or mappings are assumed.
+c5cc315e687-claude-haiku-5-5-api-3	FindDeliveredShipments	differs	r1	yes	These values are guesses constrained only by the input's use of Status < Shipped as 'unshipped' and Delivered as a status other than Shipped; the real numeric values must be checked, because the SQL comparisons use them.
+c5cc315e687-claude-haiku-5-5-api-3	FindUnshippedShipments	differs	r1	yes	These values are guesses constrained only by the input's use of Status < Shipped as 'unshipped' and Delivered as a status other than Shipped; the real numeric values must be checked, because the SQL comparisons use them.
+c5cc315e687-claude-haiku-5-5-api-3	FindRecentOrders	differs	r1	no	
+c6a0ad82021-claude-haiku-5-5-api-3	FindQuantifiedComparisonOverAll	differs	r1	no	
+ce251029caf-claude-haiku-5-5-api-2	FindQuantifiedComparisonOverAll	differs	r1	yes	A department with NULL ParentDepartmentId is not a witness, because NOT (d < NULL) is unknown in SQL Server, matching the source's SQL null semantics; the rows are assumed to match the EF output on the same data.
+ce251029caf-claude-haiku-5-5-api-3	FindQuantifiedComparisonOverAll	differs	r1	no	
+cb137a209d1-claude-haiku-5-5-api-3	FindFiltering	differs	r1	no	
+c6c79744cd7-claude-haiku-5-5-api-1	FindFiltering	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findPremiumOrders	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findCarrierCodes	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findCarriers	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findProductsWithCheapLines	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findPremiumOrders	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findProductsWithVaryingPrices	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findCarrierCodes	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findCarriers	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findProductsWithCheapLines	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findPremiumOrders	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findCarrierCodes	differs	r1	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findCarriers	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findCarrierCodes	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findCarriers	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findCarrierCodes	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findCarriers	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findCarrierCodes	differs	r1	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findCarriers	differs	r1	no	
+c975b870c32-claude-haiku-5-5-api-1	FindPriceHistory	differs	r1	yes	Rows with a NULL ValidFrom are expected to load, but Hibernate's handling of a partially null non-aggregated identifier was not verified. If it drops such rows, this mapping must be revisited.
+c975b870c32-claude-haiku-5-5-api-1	FindPricesOf	differs	r1	yes	Rows with a NULL ValidFrom are expected to load, but Hibernate's handling of a partially null non-aggregated identifier was not verified. If it drops such rows, this mapping must be revisited.
+c975b870c32-claude-haiku-5-5-api-2	FindPriceHistory	differs	r1	yes	Rows with a NULL ValidFrom are assumed to load as entities with a partly null identifier; Hibernate's handling of such identifiers was not verified.
+c975b870c32-claude-haiku-5-5-api-2	FindPricesOf	differs	r1	yes	Rows with a NULL ValidFrom are assumed to load as entities with a partly null identifier; Hibernate's handling of such identifiers was not verified.
+c975b870c32-claude-haiku-5-5-api-3	FindPriceHistory	differs	r1	yes	If it does not hold, those rows would be lost in the entity queries.
+c975b870c32-claude-haiku-5-5-api-3	FindPricesOf	differs	r1	yes	If it does not hold, those rows would be lost in the entity queries.
+c703c46564f-claude-haiku-5-5-api-3	FindPriceHistory	differs	r1	yes	Rows with a NULL ValidFrom are assumed to load correctly with a partially null composite id; this was not verified against Hibernate 7.4.5.
+c703c46564f-claude-haiku-5-5-api-3	FindPricesOf	differs	r1	yes	Rows with a NULL ValidFrom are assumed to load correctly with a partially null composite id; this was not verified against Hibernate 7.4.5.
+cf72725e10b-claude-haiku-5-5-api-1	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindOrdersPlacedSince	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindOrdersPlacedAt	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindCustomersWithLargeOrders	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindCustomersWithSmallOrders	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindOrdersPlacedSince	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindOrdersPlacedAt	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindCustomersWithLargeOrders	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindCustomersWithSmallOrders	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindCustomersWithLargeOrders	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindCustomersWithSmallOrders	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindOrdersPlacedSince	differs	r1	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindOrdersPlacedAt	differs	r1	no	
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindRunningQuantities	differs	r1	yes	The projected expression 'FunctionCall' uses the windowed function 'SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId ORDER BY ol.LineNumber ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)' with a frame of rows, which the vocabulary of expressions does not carry, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPreviousOrderDates	differs	r1	yes	The projected expression 'FunctionCall' uses the windowed function 'LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPriceQuartiles	differs	r1	yes	The projected expression 'FunctionCall' uses the windowed function 'NTILE(4) OVER (ORDER BY p.UnitPrice, p.ProductId)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindCustomerLabels	differs	r1	yes	The projected expression 'FunctionCall' uses the function CONCAT_WS in 'CONCAT_WS(N' - ', c.Name, c.Notes)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindMonthEnds	differs	r1	yes	The projected expression 'FunctionCall' uses the function EOMONTH in 'EOMONTH(o.PlacedAt)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c8d67d9940d-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindCustomersByLabel	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindDisplayNames	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindParentSumByName	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r1	yes	It is assumed that EF Core translates string + with a nullable operand to the SQL + operator without null compensation.
+c8d67d9940d-claude-haiku-5-5-api-2	FindCustomersByLabel	differs	r1	yes	It is assumed that EF Core translates string + with a nullable operand to the SQL + operator without null compensation.
+c8d67d9940d-claude-haiku-5-5-api-2	FindDisplayNames	differs	r1	yes	It is assumed that EF Core translates string + with a nullable operand to the SQL + operator without null compensation.
+c8d67d9940d-claude-haiku-5-5-api-2	FindParentSumByName	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-2	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindCustomersByLabel	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindDisplayNames	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindParentSumByName	differs	r1	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c99d6af0ef5-claude-haiku-5-5-api-1	FindPaymentsSince	differs	r1	no	
+c99d6af0ef5-claude-haiku-5-5-api-1	FindPayersAt	differs	r1	no	
+c99d6af0ef5-claude-haiku-5-5-api-2	FindPaymentsSince	differs	r1	no	
+c99d6af0ef5-claude-haiku-5-5-api-2	FindPayersAt	differs	r1	no	
+c99d6af0ef5-claude-haiku-5-5-api-3	FindPaymentsSince	differs	r1	no	
+c99d6af0ef5-claude-haiku-5-5-api-3	FindPayersAt	differs	r1	no	
+ca087e2e882-claude-haiku-5-5-api-1	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-haiku-5-5-api-1	FindPayersAt	differs	r1	no	
+ca087e2e882-claude-haiku-5-5-api-2	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-haiku-5-5-api-2	FindPayersAt	differs	r1	no	
+ca087e2e882-claude-haiku-5-5-api-3	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-haiku-5-5-api-3	FindPayersAt	differs	r1	no	
+ca38f9ba0a7-claude-haiku-5-5-api-1	findTicketsSoldAt	differs	r1	yes	Date values use LocalDateTime; DATETIME columns have a precision of about 3.33 ms, so an equality comparison on SoldAt could differ if the caller passes a value with finer precision than the stored one.
+ca38f9ba0a7-claude-haiku-5-5-api-2	findTicketsSoldAt	differs	r1	no	
+ca38f9ba0a7-claude-haiku-5-5-api-3	findTicketsSoldAt	differs	r1	yes	Hibernate binds it as datetime2 and SQL Server compares it with DATETIME, so equality depends on the parameter value matching the stored value at DATETIME precision.
+cd302a573aa-claude-haiku-5-5-api-1	findTicketsSoldAt	differs	r1	no	
+cd302a573aa-claude-haiku-5-5-api-2	findTicketsSoldAt	differs	r1	no	
+cd302a573aa-claude-haiku-5-5-api-3	findTicketsSoldAt	differs	r1	no	
+ca38f9ba0a7-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r1	no	
+cd302a573aa-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r1	no	
+cd302a573aa-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r1	no	
+cd302a573aa-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r1	no	
+c9d551df042-claude-haiku-5-5-api-3	FindListAggregationOverACorrelatedSubquery	differs	r1	yes	Ordering uses OrderBy(LineNumber) and string.Join("; ", ...) is assumed to translate to STRING_AGG ... WITHIN GROUP (ORDER BY LineNumber) on SQL Server, with NULL when no line matches, as in the source SQL.
+c9fb2336679-claude-haiku-5-5-api-2	FindRecursiveWalkOfACyclicGraph	differs	r1	yes	I assumed that EclipseLink returns a single-column native result as a scalar rather than as an Object[], so the extra constant column is added to make each row an Object[] whose index 0 is ProductId.
+cd4de6fc183-claude-haiku-5-5-api-1	FindAverageInFloatingPoint	differs	r1	no	
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindLargeLineCounts	differs	r1	yes	The projected expression 'g.Count(ol => ol.Quantity > 5)' is not a column, an aggregate or an expression the query representation carries, and was dropped.
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindNameMarkers	differs	r1	yes	The projected expression 'p.ProductName.IndexOf("e")' uses the method IndexOf() in 'p.ProductName.IndexOf("e")', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c9fe5d246c2-orm-convertor-2-5-0-tool-1	FindLargeLineCounts	differs	r1	yes	The projected expression 'g.Count(ol => ol.Quantity > 5)' is not a column, an aggregate or an expression the query representation carries, and was dropped.
+c9fe5d246c2-orm-convertor-2-5-0-tool-1	FindNameMarkers	differs	r1	yes	The projected expression 'p.ProductName.IndexOf("e")' uses the method IndexOf() in 'p.ProductName.IndexOf("e")', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+cc1e06cb500-orm-convertor-2-5-0-tool-1	FindProductsMatching	differs	r1	yes	The statement binds 'pattern' to the value of the OGNL expression ''%' + text + '%'', which MyBatis computes before the statement; the generated method takes it as a parameter, so its caller computes the value.
+ccd4e26c99f-orm-convertor-2-5-0-tool-1	FindOrderBuyers	differs	r1	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindCardPayments	differs	r1	yes	The discriminator values for the subclasses are assumed to be 'CardPayment' and 'BankTransfer', the names of the subclasses.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindPaymentsForReview	differs	r1	yes	The discriminator values for the subclasses are assumed to be 'CardPayment' and 'BankTransfer', the names of the subclasses.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindPaymentsOfOrder	differs	r1	yes	The discriminator values for the subclasses are assumed to be 'CardPayment' and 'BankTransfer', the names of the subclasses.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindOrdersInWeek	differs	r1	no	
+cbd709a0ed1-claude-haiku-5-5-api-2	FindCardPayments	differs	r1	yes	The translation takes the discriminator values as the NHibernate default class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-claude-haiku-5-5-api-2	FindPaymentsForReview	differs	r1	yes	The translation takes the discriminator values as the NHibernate default class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-claude-haiku-5-5-api-2	FindPaymentsOfOrder	differs	r1	yes	The translation takes the discriminator values as the NHibernate default class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-claude-haiku-5-5-api-3	FindCardPayments	differs	r1	yes	If the data uses other values, the type filters in FindCardPayments must change.
+cbd709a0ed1-claude-haiku-5-5-api-3	FindOrdersInWeek	differs	r1	no	
+cb5b271a69e-claude-haiku-5-5-api-1	FindCardPayments	differs	r1	yes	The translation assumes the discriminator values 'CardPayment' and 'BankTransfer' (the default entity names) and filters FindCardPayments by PaymentType = 'CardPayment'.
+cb5b271a69e-claude-haiku-5-5-api-1	FindPaymentsForReview	differs	r1	yes	The translation keeps the method signature (connection only) and holds the threshold in a private constant ReviewThreshold = 0m as a PLACEHOLDER.
+cb5b271a69e-claude-haiku-5-5-api-1	FindOrdersInWeek	differs	r1	yes	HQL week(o.PlacedAt) is translated as DATEPART(week, PlacedAt), assumed to be what NHibernate's SQL Server dialect generates; both sides use the same server DATEFIRST setting.
+cb5b271a69e-claude-haiku-5-5-api-2	FindCardPayments	differs	r1	yes	If the real values differ, the filter must change.
+cb5b271a69e-claude-haiku-5-5-api-2	FindPaymentsForReview	differs	r1	yes	The real value must be set so that the rows match the source.
+cb5b271a69e-claude-haiku-5-5-api-2	FindOrdersInWeek	differs	r1	yes	I assumed NHibernate's SQL Server dialect maps week() to this function.
+cb5b271a69e-claude-haiku-5-5-api-3	FindCardPayments	differs	r1	yes	CardPayment and BankTransfer have no subclass mapping, so the translation assumes single-table inheritance in table Payments: CardLast4 and Iban are columns of Payments, nullable (string? in the entities).
+cb5b271a69e-claude-haiku-5-5-api-3	FindOrdersInWeek	differs	r1	yes	The HQL week(o.PlacedAt) is taken to be SQL Server DATEPART(week, PlacedAt), as NHibernate's SQL Server dialect registers it; DATEFIRST is the same on both sides.
+ce102934ced-claude-haiku-5-5-api-1	FindCardPayments	differs	r1	yes	The TPH discriminator values are the EF Core default, the type short names: 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-haiku-5-5-api-1	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-haiku-5-5-api-1	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-haiku-5-5-api-1	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold was not given. It is assumed to be 100.00m and is declared as a local constant in FindPremiumProducts, so the translation compiles without PricingPolicy.
+ce102934ced-claude-haiku-5-5-api-2	FindCardPayments	differs	r1	yes	The discriminator value for CardPayment is the EF default, the class short name 'CardPayment'.
+ce102934ced-claude-haiku-5-5-api-2	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-haiku-5-5-api-2	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-haiku-5-5-api-2	FindPremiumProducts	differs	r1	yes	I used the placeholder private constant PremiumThreshold = 100.00m in FindPremiumProductsQuery.
+ce102934ced-claude-haiku-5-5-api-3	FindCardPayments	differs	r1	yes	Discriminator values are the EF Core defaults for TPH: 'CardPayment' and 'BankTransfer' (the type names).
+ce102934ced-claude-haiku-5-5-api-3	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-haiku-5-5-api-3	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-haiku-5-5-api-3	FindPremiumProducts	differs	r1	yes	The translation uses a placeholder constant of 100.00 in FindPremiumProductsQuery.
+ce7093ffa42-claude-haiku-5-5-api-1	FindBulkQuantities	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r1	yes	If the dialect renders the + operator instead, Label should be c.Name + " (" + c.Notes + ")", which is NULL when Notes is NULL.
+ce7093ffa42-claude-haiku-5-5-api-1	FindParentSumByName	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindAverageByProduct	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindBulkQuantities	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindBusyProducts	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r1	yes	If the source instead uses the + operator, a customer with null Notes would produce a null Label.
+ce7093ffa42-claude-haiku-5-5-api-2	FindLinesAtOrAboveAverage	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindParentSumByName	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindAverageByProduct	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindBulkQuantities	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindBusyProducts	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindLinesAtOrAboveAverage	differs	r1	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindParentSumByName	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findCarriers	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-2	findCarriers	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-1	FindParentSumByName	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-1	FindCustomersByLabel	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-1	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-1	FindDisplayNames	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-2	FindParentSumByName	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-2	FindCustomersByLabel	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-2	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-2	FindDisplayNames	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r2	yes	concat(...) in the JPQL is taken to behave as the T-SQL CONCAT function on SQL Server (a NULL argument becomes an empty string). The C# translations therefore use (c.Notes ?? "") in FindCustomerLabels, FindCustomersByLabel and FindDisplayNames. If Hibernate rendered concat with the + operator instead, a NULL Notes would give a NULL label; the translation would then have to drop the ?? "" and the coalesce in FindDisplayNames would then fall back to c.Name.
+c1919a05092-claude-haiku-5-5-api-3	FindParentSumByName	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-3	FindCustomersByLabel	differs	r2	yes	concat(...) in the JPQL is taken to behave as the T-SQL CONCAT function on SQL Server (a NULL argument becomes an empty string). The C# translations therefore use (c.Notes ?? "") in FindCustomerLabels, FindCustomersByLabel and FindDisplayNames. If Hibernate rendered concat with the + operator instead, a NULL Notes would give a NULL label; the translation would then have to drop the ?? "" and the coalesce in FindDisplayNames would then fall back to c.Name.
+c1919a05092-claude-haiku-5-5-api-3	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c1919a05092-claude-haiku-5-5-api-3	FindDisplayNames	differs	r2	yes	concat(...) in the JPQL is taken to behave as the T-SQL CONCAT function on SQL Server (a NULL argument becomes an empty string). The C# translations therefore use (c.Notes ?? "") in FindCustomerLabels, FindCustomersByLabel and FindDisplayNames. If Hibernate rendered concat with the + operator instead, a NULL Notes would give a NULL label; the translation would then have to drop the ?? "" and the coalesce in FindDisplayNames would then fall back to c.Name.
+c1392eb1922-claude-haiku-5-5-api-1	FindBulkQuantities	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-1	FindParentSumByName	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-2	FindBulkQuantities	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-2	FindParentSumByName	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindDepartmentParents	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindBulkQuantities	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r2	no	
+c1392eb1922-claude-haiku-5-5-api-3	FindParentSumByName	differs	r2	no	
+c19ef206974-claude-haiku-5-5-api-1	FindItemCodes	differs	r2	no	
+c19ef206974-claude-haiku-5-5-api-2	FindItemCodes	differs	r2	no	
+c19ef206974-claude-haiku-5-5-api-3	FindItemCodes	differs	r2	no	
+c0c98c3c2e3-orm-convertor-2-5-0-tool-1	FindOrderBuyers	differs	r2	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c0c98c3c2e3-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r2	yes	Label is computed as Name + N' (' + City + N')' in SQL, so it is NULL when City is NULL, assuming EF Core translates string concatenation to plain '+' without null coalescing on SQL Server.
+c13e7c1c70c-claude-haiku-5-5-api-2	FindAverageInFloatingPoint	differs	r2	no	
+c13e7c1c70c-claude-haiku-5-5-api-3	FindAverageInFloatingPoint	differs	r2	no	
+c13dee7cfab-claude-haiku-5-5-api-2	FindOrdering	differs	r2	no	
+c13dee7cfab-claude-haiku-5-5-api-3	FindOrdering	differs	r2	no	
+c1fd290b15f-claude-haiku-5-5-api-3	FindOrdering	differs	r2	no	
+c206094816b-claude-haiku-5-5-api-1	FindDeliveredShipments	differs	r2	yes	ShipmentStatus is referenced but not declared in the input. It is declared in ShopShipment.cs as a public enum with int storage (EF default) and assumed members Pending = 0, Shipped = 1, Delivered = 2. The numeric values are guesses; they must match the database values.
+c206094816b-claude-haiku-5-5-api-1	FindUnshippedShipments	differs	r2	yes	ShipmentStatus is referenced but not declared in the input. It is declared in ShopShipment.cs as a public enum with int storage (EF default) and assumed members Pending = 0, Shipped = 1, Delivered = 2. The numeric values are guesses; they must match the database values.
+c206094816b-claude-haiku-5-5-api-1	FindRecentOrders	differs	r2	yes	The input has no global query filters (no OnModelCreating shown), so IgnoreQueryFilters() has no effect and FindAllOrdersOfCustomer reads ShopOrders without a filter.
+c206094816b-claude-haiku-5-5-api-2	FindDeliveredShipments	differs	r2	yes	ShipmentStatus is not defined in the input. It is defined in Shop.cs as an int-based enum with Pending = 0, Shipped = 1, Delivered = 2. The numeric values stored in the database must match these; if the real enum differs, the comparisons in FindDeliveredShipments and FindUnshippedShipments must be adjusted.
+c206094816b-claude-haiku-5-5-api-2	FindUnshippedShipments	differs	r2	yes	ShipmentStatus is not defined in the input. It is defined in Shop.cs as an int-based enum with Pending = 0, Shipped = 1, Delivered = 2. The numeric values stored in the database must match these; if the real enum differs, the comparisons in FindDeliveredShipments and FindUnshippedShipments must be adjusted.
+c206094816b-claude-haiku-5-5-api-2	FindRecentOrders	differs	r2	no	
+c206094816b-claude-haiku-5-5-api-2	FindFirstOpenOrders	differs	r2	yes	FindFirstOpenOrders: an IQueryable<ShopOrder> parameter cannot be passed to Dapper or composed into SQL. The orders parameter is therefore dropped, and the method reads the ShopOrders table directly. This equals the source only when the source is called with ctx.ShopOrders (all rows, no other filter).
+c206094816b-claude-haiku-5-5-api-3	FindDeliveredShipments	differs	r2	yes	ShipmentStatus is referenced by the input but not defined in it. I defined it as an enum with Pending=0, Packed=1, Shipped=2, Delivered=3, stored as int. The real values may differ; the ordering used by FindUnshippedShipments (Status < Shipped) depends on them.
+c206094816b-claude-haiku-5-5-api-3	FindUnshippedShipments	differs	r2	yes	ShipmentStatus is referenced by the input but not defined in it. I defined it as an enum with Pending=0, Packed=1, Shipped=2, Delivered=3, stored as int. The real values may differ; the ordering used by FindUnshippedShipments (Status < Shipped) depends on them.
+c206094816b-claude-haiku-5-5-api-3	FindRecentOrders	differs	r2	yes	The DbContext configuration is not shown. I assumed it has no global query filter, so IgnoreQueryFilters in FindAllOrdersOfCustomer has no effect and the other queries apply no filter.
+c04a7532392-claude-haiku-5-5-api-1	FindCardPayments	differs	r2	yes	Payment is a TPH hierarchy with the EF default discriminator column 'Discriminator' and the values 'CardPayment' and 'BankTransfer' (the type names).
+c04a7532392-claude-haiku-5-5-api-1	FindCustomersByName_1	differs	r2	no	
+c04a7532392-claude-haiku-5-5-api-1	FindCustomersByName_2	differs	r2	no	
+c04a7532392-claude-haiku-5-5-api-1	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not in the input. A placeholder value of 100.00 is used in a private nested class inside FindPremiumProductsQuery. The real value must replace it, or the premium query will return the wrong rows.
+c04a7532392-claude-haiku-5-5-api-1	FindPaymentsOfCustomer	differs	r2	yes	Payment is a TPH hierarchy with the EF default discriminator column 'Discriminator' and the values 'CardPayment' and 'BankTransfer' (the type names).
+c04a7532392-claude-haiku-5-5-api-2	FindCardPayments	differs	r2	yes	Payment, CardPayment and BankTransfer form a TPH hierarchy in table Payments with the default discriminator column Discriminator and default values CardPayment and BankTransfer; Payment is abstract, so no rows carry a root discriminator value.
+c04a7532392-claude-haiku-5-5-api-2	FindCustomersByName_1	differs	r2	no	
+c04a7532392-claude-haiku-5-5-api-2	FindCustomersByName_2	differs	r2	no	
+c04a7532392-claude-haiku-5-5-api-2	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not in the input and cannot be referenced by the translation. Assumed value 100m as a private constant in FindPremiumProducts; it must be replaced with the real threshold for the comparison to be valid.
+c27ac0948e8-claude-haiku-5-5-api-3	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-3	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-3	findCarriers	differs	r2	no	
+c745bec1e5f-orm-convertor-2-5-0-tool-1	findCarriers	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findPremiumOrders	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findCarriers	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-2	findCarriers	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-3	findCarriers	differs	r2	no	
+ca38f9ba0a7-claude-haiku-5-5-api-1	findTicketsSoldAt	differs	r2	yes	Date values use LocalDateTime; DATETIME columns have a precision of about 3.33 ms, so an equality comparison on SoldAt could differ if the caller passes a value with finer precision than the stored one.
+ca38f9ba0a7-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-haiku-5-5-api-2	findTicketsSoldAt	differs	r2	no	
+ca38f9ba0a7-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-haiku-5-5-api-3	findTicketsSoldAt	differs	r2	yes	FindTicketsSoldAt is JPQL with a LocalDateTime parameter. Hibernate binds it as datetime2 and SQL Server compares it with DATETIME, so equality depends on the parameter value matching the stored value at DATETIME precision.
+ca38f9ba0a7-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r2	no	
+cd302a573aa-claude-haiku-5-5-api-1	findTicketsSoldAt	differs	r2	no	
+cd302a573aa-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r2	no	
+cd302a573aa-claude-haiku-5-5-api-2	findTicketsSoldAt	differs	r2	no	
+cd302a573aa-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r2	no	
+cd302a573aa-claude-haiku-5-5-api-3	findTicketsSoldAt	differs	r2	no	
+cd302a573aa-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r2	no	
+c975b870c32-claude-haiku-5-5-api-1	FindPriceHistory	differs	r2	yes	ValidFrom is nullable and is part of the composite identifier. Rows with a NULL ValidFrom are expected to load, but Hibernate's handling of a partially null non-aggregated identifier was not verified. If it drops such rows, this mapping must be revisited.
+c975b870c32-claude-haiku-5-5-api-1	FindPricesOf	differs	r2	yes	ValidFrom is nullable and is part of the composite identifier. Rows with a NULL ValidFrom are expected to load, but Hibernate's handling of a partially null non-aggregated identifier was not verified. If it drops such rows, this mapping must be revisited.
+c975b870c32-claude-haiku-5-5-api-2	FindPriceHistory	differs	r2	yes	ValidFrom is nullable but is part of the identifier. Rows with a NULL ValidFrom are assumed to load as entities with a partly null identifier; Hibernate's handling of such identifiers was not verified.
+c975b870c32-claude-haiku-5-5-api-2	FindPricesOf	differs	r2	yes	ValidFrom is nullable but is part of the identifier. Rows with a NULL ValidFrom are assumed to load as entities with a partly null identifier; Hibernate's handling of such identifiers was not verified.
+c975b870c32-claude-haiku-5-5-api-3	FindPriceHistory	differs	r2	yes	Loading a row with a NULL ValidFrom relies on Hibernate building the composite identifier with a null component; I did not verify this against Hibernate 7.4.5.Final. If it does not hold, those rows would be lost in the entity queries.
+c975b870c32-claude-haiku-5-5-api-3	FindPricesOf	differs	r2	yes	Loading a row with a NULL ValidFrom relies on Hibernate building the composite identifier with a null component; I did not verify this against Hibernate 7.4.5.Final. If it does not hold, those rows would be lost in the entity queries.
+c703c46564f-claude-haiku-5-5-api-3	FindPriceHistory	differs	r2	yes	Rows with a NULL ValidFrom are assumed to load correctly with a partially null composite id; this was not verified against Hibernate 7.4.5.
+c703c46564f-claude-haiku-5-5-api-3	FindPricesOf	differs	r2	yes	Rows with a NULL ValidFrom are assumed to load correctly with a partially null composite id; this was not verified against Hibernate 7.4.5.
+ca087e2e882-claude-haiku-5-5-api-1	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-haiku-5-5-api-1	FindPayersAt	differs	r2	no	
+ca087e2e882-claude-haiku-5-5-api-2	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-haiku-5-5-api-2	FindPayersAt	differs	r2	no	
+ca087e2e882-claude-haiku-5-5-api-3	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-haiku-5-5-api-3	FindPayersAt	differs	r2	no	
+c99d6af0ef5-claude-haiku-5-5-api-1	FindPaymentsSince	differs	r2	no	
+c99d6af0ef5-claude-haiku-5-5-api-1	FindPayersAt	differs	r2	no	
+c99d6af0ef5-claude-haiku-5-5-api-2	FindPaymentsSince	differs	r2	no	
+c99d6af0ef5-claude-haiku-5-5-api-2	FindPayersAt	differs	r2	no	
+c99d6af0ef5-claude-haiku-5-5-api-3	FindPaymentsSince	differs	r2	no	
+c99d6af0ef5-claude-haiku-5-5-api-3	FindPayersAt	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindOrdersPlacedSince	differs	r2	no	
+cf72725e10b-claude-haiku-5-5-api-1	FindOrdersPlacedAt	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindCustomersWithLargeOrders	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindCustomersWithSmallOrders	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindCustomersWithLargeOrders	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindCustomersWithSmallOrders	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindCustomersWithLargeOrders	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindCustomersWithSmallOrders	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindOrdersPlacedSince	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-1	FindOrdersPlacedAt	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindOrdersPlacedSince	differs	r2	no	
+c73edf0f565-claude-haiku-5-5-api-3	FindOrdersPlacedAt	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindParentSumByName	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindCustomersByLabel	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-1	FindDisplayNames	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r2	yes	It is assumed that EF Core translates string + with a nullable operand to the SQL + operator without null compensation.
+c8d67d9940d-claude-haiku-5-5-api-2	FindParentSumByName	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-2	FindCustomersByLabel	differs	r2	yes	It is assumed that EF Core translates string + with a nullable operand to the SQL + operator without null compensation.
+c8d67d9940d-claude-haiku-5-5-api-2	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-2	FindDisplayNames	differs	r2	yes	It is assumed that EF Core translates string + with a nullable operand to the SQL + operator without null compensation.
+c8d67d9940d-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindParentSumByName	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindCustomersByLabel	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c8d67d9940d-claude-haiku-5-5-api-3	FindDisplayNames	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findCarrierCodes	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-1	findCarriers	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findCarrierCodes	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-2	findCarriers	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findCarrierCodes	differs	r2	no	
+cb9d41029a4-claude-haiku-5-5-api-3	findCarriers	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findPremiumOrders	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findCarrierCodes	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-1	findCarriers	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findProductsWithCheapLines	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findPremiumOrders	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findProductsWithVaryingPrices	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findCarrierCodes	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-2	findCarriers	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findProductsWithCheapLines	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findPremiumOrders	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findProductsWithVaryingPrices	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findCarrierCodes	differs	r2	no	
+c6d0b41febd-claude-haiku-5-5-api-3	findCarriers	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-1	findRegularBuyers	differs	r2	yes	Hibernate 7.4.5 renders a select-clause navigation to a nullable to-one association (t.member) as a left outer join, so tickets without a member yield null rather than being dropped. The translation therefore uses explicit 'left join t.member m' in findTicketHolders, findRegularBuyers and findTicketBuyers, which yields the same rows in EclipseLink. If Hibernate in fact dropped these rows, findRegularBuyers would need an inner join instead.
+c44b3c9cc13-claude-haiku-5-5-api-1	findFeaturedNames	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-1	findAverageSeats	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findFeaturedNames	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-2	findAverageSeats	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-haiku-5-5-api-3	findRegularBuyers	differs	r2	yes	FindRegularBuyers: select t.member is rewritten as select m from Ticket t left join t.member m. The assumption is that Hibernate 7.4 implicit joins in the select clause are outer joins, so tickets without a member yield null entries and one entry per qualifying ticket (duplicates kept, as in the source).
+c44b3c9cc13-claude-haiku-5-5-api-3	findFeaturedNames	differs	r2	yes	FindFeaturedNames: the ORDER BY e.title DESC of the source is read as ordering the combined column (venue name or event title) descending, and LIMIT 2 as TOP (2) over the whole union.
+cd7b94e6772-claude-haiku-5-5-api-1	findEventsWithGroupBookings	differs	r2	no	
+cd7b94e6772-claude-haiku-5-5-api-1	findRegularBuyers	differs	r2	yes	FindRegularBuyers returns a null entry for a ticket without a member, and duplicate Members for members with several tickets, as the source's select of t.member is assumed to do.
+cd7b94e6772-claude-haiku-5-5-api-1	findFeaturedNames	differs	r2	yes	The LIMIT 2 is taken as TOP (2) over the whole UNION ALL, ordered by the title/name column descending; the single selected column makes each row a scalar String, as in Hibernate.
+cd7b94e6772-claude-haiku-5-5-api-2	findEventsWithGroupBookings	differs	r2	no	
+cd7b94e6772-claude-haiku-5-5-api-2	findRegularBuyers	differs	r2	yes	findRegularBuyers: select t.member is written as left join t.member m selecting m, assuming Hibernate's select-clause implicit join is an outer join, so tickets without a member yield a null row. If Hibernate used an inner join, the null rows would be missing.
+cd7b94e6772-claude-haiku-5-5-api-2	findFeaturedNames	differs	r2	yes	The source's ORDER BY on e.title is assumed to order the union by its single output column.
+cd7b94e6772-claude-haiku-5-5-api-3	findEventsWithGroupBookings	differs	r2	no	
+cd7b94e6772-claude-haiku-5-5-api-3	findRegularBuyers	differs	r2	no	
+cd7b94e6772-claude-haiku-5-5-api-3	findFeaturedNames	differs	r2	yes	The order by e.title desc is read as ordering the combined result by its value, descending, and TOP (2) replaces LIMIT 2.
+cd7b94e6772-claude-haiku-5-5-api-3	findAverageSeats	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-1	FindCustomersWithLargeInvoices	differs	r2	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r2	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-1	FindCustomersWithSmallInvoices	differs	r2	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r2	yes	Result multiplicity is kept as in the source: no distinct is added, so entity queries over joins return one row per joined pair, as Hibernate 6 does without distinct (assumed).
+c97d2616a48-claude-haiku-5-5-api-2	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-2	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindCustomersWithLargeInvoices	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindProductsInBulkLines	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindCustomersWithSmallInvoices	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-1	FindCustomersBuyingChisels	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindCustomersWithLargeInvoices	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindProductsInBulkLines	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindCustomersWithSmallInvoices	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-2	FindCustomersBuyingChisels	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindCustomersWithLargeInvoices	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindProductsInBulkLines	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindCustomersWithSmallInvoices	differs	r2	no	
+c587059ceb5-claude-haiku-5-5-api-3	FindCustomersBuyingChisels	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-1	FindLineTotals	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-1	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-1	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-1	FindInstallments	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-2	FindLineTotals	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-2	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-2	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-2	FindInstallments	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-3	FindLineTotals	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-3	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-3	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-3	FindInstallments	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-1	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-2	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-claude-haiku-5-5-api-3	FindDepartmentsBesideBranch	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-1	FindLineTotals	differs	r2	yes	ShopOrderLine.Quantity * ShopOrderLine.UnitPrice is computed in SQL Server, which converts the int operand to decimal before multiplying; the value is taken to equal the NHibernate result.
+c6fb94862c9-claude-haiku-5-5-api-1	FindOrderTotals	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-1	FindDepartmentsBesideBranch	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-1	FindTopLineValues	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-1	FindInstallments	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindLineTotals	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindOrderTotals	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindDepartmentsBesideBranch	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindTopLineValues	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-2	FindInstallments	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindLineTotals	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindOrderTotals	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindDepartmentsBesideBranch	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindTopLineValues	differs	r2	no	
+c6fb94862c9-claude-haiku-5-5-api-3	FindInstallments	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-1	FindBulkQuantities	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-1	FindCustomerLabels	differs	r2	yes	concat is assumed to be rendered by NHibernate's SQL Server 2012+ dialect as CONCAT, which treats NULL as an empty string. The translation uses c.Notes ?? "", so Label is 'Name ()' when Notes is NULL. If the dialect renders the + operator instead, Label should be c.Name + " (" + c.Notes + ")", which is NULL when Notes is NULL.
+ce7093ffa42-claude-haiku-5-5-api-1	FindParentSumByName	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindAverageByProduct	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindBulkQuantities	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindBusyProducts	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindCustomerLabels	differs	r2	yes	The HQL concat() is assumed to use CONCAT semantics of the SQL Server 2012+ dialect, where a null argument counts as an empty string; the translation uses (c.Name ?? "") + " (" + (c.Notes ?? "") + ")". If the source instead uses the + operator, a customer with null Notes would produce a null Label.
+ce7093ffa42-claude-haiku-5-5-api-2	FindLinesAtOrAboveAverage	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-2	FindParentSumByName	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindAverageByProduct	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindBulkQuantities	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindBusyProducts	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindCustomerLabels	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindLinesAtOrAboveAverage	differs	r2	no	
+ce7093ffa42-claude-haiku-5-5-api-3	FindParentSumByName	differs	r2	no	
+c5266d0198c-claude-haiku-5-5-api-1	FindItemCodes	differs	r2	no	
+c5266d0198c-claude-haiku-5-5-api-2	FindItemCodes	differs	r2	no	
+c5266d0198c-claude-haiku-5-5-api-3	FindItemCodes	differs	r2	no	
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindRunningQuantities	differs	r2	yes	The projected expression 'FunctionCall' uses the windowed function 'SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId ORDER BY ol.LineNumber ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)' with a frame of rows, which the vocabulary of expressions does not carry, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPreviousOrderDates	differs	r2	yes	The projected expression 'FunctionCall' uses the windowed function 'LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPriceQuartiles	differs	r2	yes	The projected expression 'FunctionCall' uses the windowed function 'NTILE(4) OVER (ORDER BY p.UnitPrice, p.ProductId)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindCustomerLabels	differs	r2	yes	The projected expression 'FunctionCall' uses the function CONCAT_WS in 'CONCAT_WS(N' - ', c.Name, c.Notes)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindMonthEnds	differs	r2	yes	The projected expression 'FunctionCall' uses the function EOMONTH in 'EOMONTH(o.PlacedAt)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_1	differs	r2	yes	The member runs 'if (string.IsNullOrWhiteSpace(text) || text.Length < 3) return new List<ShopP...' before the query, which may return or throw without running it; the generated method holds the query alone, so its caller keeps that condition.
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_2	differs	r2	yes	The query reads 'pattern', a local the member computes before the query as '"%" + text.Trim() + "%"'; the generated method takes it as a parameter, so its caller computes the value.
+c598461c55c-orm-convertor-2-5-0-tool-1	FindProductsMatching_1	differs	r2	yes	The member runs 'if (string.IsNullOrWhiteSpace(text) || text.Length < 3) return new List<ShopP...' before the query, which may return or throw without running it; the generated method holds the query alone, so its caller keeps that condition.
+c598461c55c-orm-convertor-2-5-0-tool-1	FindProductsMatching_2	differs	r2	yes	The query reads 'pattern', a local the member computes before the query as '"%" + text.Trim() + "%"'; the generated method takes it as a parameter, so its caller computes the value.
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindLargeLineCounts	differs	r2	yes	The projected expression 'g.Count(ol => ol.Quantity > 5)' is not a column, an aggregate or an expression the query representation carries, and was dropped.
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindNameMarkers	differs	r2	yes	The projected expression 'p.ProductName.IndexOf("e")' uses the method IndexOf() in 'p.ProductName.IndexOf("e")', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+cbe3d8bf18a-orm-convertor-2-5-0-tool-1	FindNicknames	differs	r2	yes	The projected expression 'c.Profile.Nickname' uses 'c.Profile' in the path 'c.Profile.Nickname', whose relation to 'CustomerProfile' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+cc1e06cb500-orm-convertor-2-5-0-tool-1	FindProductsMatching	differs	r2	yes	The statement binds 'pattern' to the value of the OGNL expression ''%' + text + '%'', which MyBatis computes before the statement; the generated method takes it as a parameter, so its caller computes the value.
+c9fe5d246c2-orm-convertor-2-5-0-tool-1	FindLargeLineCounts	differs	r2	yes	The projected expression 'g.Count(ol => ol.Quantity > 5)' is not a column, an aggregate or an expression the query representation carries, and was dropped.
+c9fe5d246c2-orm-convertor-2-5-0-tool-1	FindNameMarkers	differs	r2	yes	The projected expression 'p.ProductName.IndexOf("e")' uses the method IndexOf() in 'p.ProductName.IndexOf("e")', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c451a7ce6d6-orm-convertor-2-5-0-tool-1	FindNicknames	differs	r2	yes	The projected expression 'c.Profile.Nickname' uses 'c.Profile' in the path 'c.Profile.Nickname', whose relation to 'CustomerProfile' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+ccd4e26c99f-orm-convertor-2-5-0-tool-1	FindOrderBuyers	differs	r2	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c451a7ce6d6-orm-convertor-2-5-0-tool-1	FindBuyerNames	differs	r2	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c59ffe0787b-claude-haiku-5-5-api-3	FindOrderCounts	differs	r2	yes	The OrderCount formula is emitted by NHibernate verbatim. In SQL Server the unqualified CustomerId inside its subquery binds to ShopOrders.CustomerId, so the formula counts all orders for every customer. The translation reproduces this so that rows match NHibernate; the intended per-customer count would need o.CustomerId = c.CustomerId instead.
+cb5bf9fc030-claude-haiku-5-5-api-2	FindOrderCounts	differs	r2	yes	The OrderCount formula is copied verbatim. Its unqualified CustomerId inside the subquery resolves in T-SQL to the innermost table, ShopOrders o, so the count is the total number of orders for every customer, not only that customer's orders. NHibernate emits the formula text unchanged, so the translation reproduces the same rows; the SQL was not 'corrected'.
+cd4de6fc183-claude-haiku-5-5-api-1	FindAverageInFloatingPoint	differs	r2	no	
+cdc13774c93-claude-haiku-5-5-api-1	FindConcatenationOverANullableColumn	differs	r2	no	
+cdc13774c93-claude-haiku-5-5-api-2	FindConcatenationOverANullableColumn	differs	r2	yes	The JPQL concat(c.Name, ' (', c.Notes, ')') is assumed to be rendered by Hibernate 7 on SQL Server as T-SQL CONCAT, which treats NULL as an empty string; a NULL Notes therefore yields 'Name ()'. The translation uses CONCAT to match this. If Hibernate instead rendered a plain + chain, Label would be NULL for such rows and the SQL would need to change.
+cdc13774c93-claude-haiku-5-5-api-3	FindConcatenationOverANullableColumn	differs	r2	yes	Hibernate's concat() on SQL Server is assumed to render as the SQL Server + operator, so a NULL Notes yields a NULL Label; the translation uses the C# + operator, which EF Core is assumed to translate to the SQL + operator without null substitution.
+c50e2d80d3c-claude-haiku-5-5-api-1	FindConcatenationOverANullableColumn	differs	r2	no	
+c50e2d80d3c-claude-haiku-5-5-api-2	FindConcatenationOverANullableColumn	differs	r2	no	
+c50e2d80d3c-claude-haiku-5-5-api-3	FindConcatenationOverANullableColumn	differs	r2	yes	The HQL concat(...) in the source is rendered on SQL Server with NULL-safe semantics (NULL argument treated as empty string, as with SQL Server CONCAT). The translation therefore uses Name + " (" + COALESCE(Notes, '') + ")", so a NULL Notes gives the label "Name ()". If Hibernate 7.4.5 instead renders concat with the + operator, Label would be NULL for a NULL Notes, and the Label expression must be changed to c.Name + " (" + c.Notes + ")".
+cb137a209d1-claude-haiku-5-5-api-3	FindFiltering	differs	r2	no	
+c6c79744cd7-claude-haiku-5-5-api-1	FindFiltering	differs	r2	no	
+c9d551df042-claude-haiku-5-5-api-3	FindListAggregationOverACorrelatedSubquery	differs	r2	yes	Ordering uses OrderBy(LineNumber) and string.Join("; ", ...) is assumed to translate to STRING_AGG ... WITHIN GROUP (ORDER BY LineNumber) on SQL Server, with NULL when no line matches, as in the source SQL.
+ce251029caf-claude-haiku-5-5-api-2	FindQuantifiedComparisonOverAll	differs	r2	yes	A department with NULL ParentDepartmentId is not a witness, because NOT (d < NULL) is unknown in SQL Server, matching the source's SQL null semantics; the rows are assumed to match the EF output on the same data.
+ce251029caf-claude-haiku-5-5-api-3	FindQuantifiedComparisonOverAll	differs	r2	no	
+c6a0ad82021-claude-haiku-5-5-api-3	FindQuantifiedComparisonOverAll	differs	r2	no	
+c9fb2336679-claude-haiku-5-5-api-2	FindRecursiveWalkOfACyclicGraph	differs	r2	yes	The source's single selected column is followed by a constant column 'Padding' (CAST(0 AS INT)). I assumed that EclipseLink returns a single-column native result as a scalar rather than as an Object[], so the extra constant column is added to make each row an Object[] whose index 0 is ProductId.
+c5cc315e687-claude-haiku-5-5-api-1	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is referenced by the input but not defined in it. I defined it in ShopShipment.cs as 'enum ShipmentStatus : byte' with Pending = 0, Shipped = 1, Delivered = 2. The real member values are unknown; the queries pass (byte)ShipmentStatus.Shipped and (byte)ShipmentStatus.Delivered as parameters, so the SQL follows the enum's values.
+c5cc315e687-claude-haiku-5-5-api-2	FindDeliveredShipments	differs	r2	yes	ShipmentStatus is used by the input but not defined in it. I defined it in ShipmentStatus.cs as a byte enum with Pending = 0, Shipped = 1, Delivered = 2. The numeric values are assumed; the real values must be checked, because the TINYINT comparisons depend on them.
+c5cc315e687-claude-haiku-5-5-api-3	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is used by the input but not defined in it. I defined it as a byte-backed enum (TINYINT column) with the values Pending = 0, Shipped = 1, Delivered = 2. These values are guesses constrained only by the input's use of Status < Shipped as 'unshipped' and Delivered as a status other than Shipped; the real numeric values must be checked, because the SQL comparisons use them.
+c5cc315e687-claude-haiku-5-5-api-1	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is referenced by the input but not defined in it. I defined it in ShopShipment.cs as 'enum ShipmentStatus : byte' with Pending = 0, Shipped = 1, Delivered = 2. The real member values are unknown; the queries pass (byte)ShipmentStatus.Shipped and (byte)ShipmentStatus.Delivered as parameters, so the SQL follows the enum's values.
+c5cc315e687-claude-haiku-5-5-api-2	FindUnshippedShipments	differs	r2	yes	ShipmentStatus is used by the input but not defined in it. I defined it in ShipmentStatus.cs as a byte enum with Pending = 0, Shipped = 1, Delivered = 2. The numeric values are assumed; the real values must be checked, because the TINYINT comparisons depend on them.
+c5cc315e687-claude-haiku-5-5-api-3	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is used by the input but not defined in it. I defined it as a byte-backed enum (TINYINT column) with the values Pending = 0, Shipped = 1, Delivered = 2. These values are guesses constrained only by the input's use of Status < Shipped as 'unshipped' and Delivered as a status other than Shipped; the real numeric values must be checked, because the SQL comparisons use them.
+c5cc315e687-claude-haiku-5-5-api-1	FindRecentOrders	differs	r2	no	
+c5cc315e687-claude-haiku-5-5-api-2	FindRecentOrders	differs	r2	yes	The DbContext configuration is unknown, so no other filters, value conversions or mappings are assumed.
+c5cc315e687-claude-haiku-5-5-api-3	FindRecentOrders	differs	r2	no	
+ce102934ced-claude-haiku-5-5-api-1	FindCardPayments	differs	r2	yes	The TPH discriminator values are the EF Core default, the type short names: 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-haiku-5-5-api-1	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-haiku-5-5-api-1	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-haiku-5-5-api-1	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold was not given. It is assumed to be 100.00m and is declared as a local constant in FindPremiumProducts, so the translation compiles without PricingPolicy. If the real value differs, change the constant.
+ce102934ced-claude-haiku-5-5-api-2	FindCardPayments	differs	r2	yes	The discriminator value for CardPayment is the EF default, the class short name 'CardPayment'.
+ce102934ced-claude-haiku-5-5-api-2	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-haiku-5-5-api-2	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-haiku-5-5-api-2	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold was not provided, so its value is unknown. I used the placeholder private constant PremiumThreshold = 100.00m in FindPremiumProductsQuery. It must be replaced with the real value before the results can be compared.
+ce102934ced-claude-haiku-5-5-api-3	FindCardPayments	differs	r2	yes	Discriminator values are the EF Core defaults for TPH: 'CardPayment' and 'BankTransfer' (the type names). FindCardPayments filters on 'CardPayment'.
+ce102934ced-claude-haiku-5-5-api-3	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-haiku-5-5-api-3	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-haiku-5-5-api-3	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold was not supplied. The translation uses a placeholder constant of 100.00 in FindPremiumProductsQuery. The real value must be substituted before the result can be compared with the source.
+c281b5da252-claude-haiku-5-5-api-1	FindOrdersSince	differs	r2	no	
+c281b5da252-claude-haiku-5-5-api-1	FindCustomerByEmail	differs	r2	yes	Shop.Infrastructure.EncryptedStringType was not supplied. The Dapper translation reads and compares ShopCustomers.Email exactly as stored, without decrypting or encrypting. If the column holds values written by that type, Email will differ from the NHibernate result and FindCustomerByEmail must receive the stored form of the address; this cannot be reproduced without the type's code.
+c281b5da252-claude-haiku-5-5-api-1	FindClearanceProducts	differs	r2	yes	The named query ShopProduct.Clearance was not supplied. FindClearanceProducts uses a guessed predicate: IsDiscontinued = 1 AND UnitPrice <= @maxPrice. It must be checked against the real named query.
+c281b5da252-claude-haiku-5-5-api-2	FindOrdersSince	differs	r2	no	
+c281b5da252-claude-haiku-5-5-api-2	FindCustomerByEmail	differs	r2	yes	EncryptedStringType on ShopCustomer.Email: its source is not in the input and its algorithm is unknown. NHibernate would encrypt the parameter of FindCustomerByEmail and decrypt Email on load; the translation cannot do this, so it compares the plain parameter with the stored column value and returns the stored value. This matches the source only if the stored value is the plain email; otherwise FindCustomerByEmail and the Email values will not match.
+c281b5da252-claude-haiku-5-5-api-2	FindClearanceProducts	differs	r2	yes	Named query ShopProduct.Clearance is not in the input. Its definition is unknown; assumed to be: discontinued products (IsDiscontinued = 1) whose UnitPrice is at most maxPrice. This is a guess and may differ from the real named query.
+c281b5da252-claude-haiku-5-5-api-3	FindOrdersSince	differs	r2	yes	The source methods do not enable it, so FindOrdersSince is assumed to run with no filter and returns orders of all companies; FindOrderLines filters explicitly by companyId, as the source does.
+c281b5da252-claude-haiku-5-5-api-3	FindCustomerByEmail	differs	r2	yes	EncryptedStringType (Shop.Infrastructure, assembly not supplied) is not translatable: its implementation is unknown. Email is mapped as a plain string and both the read and the comparison in FindCustomerByEmail use the raw stored value. This matches the source only if the stored values are plain text or the type is a pass-through; if it encrypts or decrypts, rows will differ.
+c281b5da252-claude-haiku-5-5-api-3	FindClearanceProducts	differs	r2	yes	The named query ShopProduct.Clearance is not defined in any supplied mapping, so its HQL is unknown. Assumed definition: products with IsDiscontinued = 1 and UnitPrice <= maxPrice, returned as ShopProduct rows with no ORDER BY. If the real definition differs, FindClearanceProducts differs too.
+c4a7e151055-claude-haiku-5-5-api-1	FindOrdersSince	differs	r2	yes	The filter 'tenant' (condition CompanyId = :companyId) is defined on ShopOrder, but no source query enables it through EnableFilter, so no tenant condition is applied to ShopOrders in FindOrdersSince. The filter is not translated.
+c4a7e151055-claude-haiku-5-5-api-1	FindCustomerByEmail	differs	r2	yes	FindCustomerByEmail compares the plaintext parameter with the stored column, so it returns rows only if the stored values are plaintext.
+c4a7e151055-claude-haiku-5-5-api-1	FindClearanceProducts	differs	r2	yes	This is a guess (operator and any IsDiscontinued condition are unverified) and must be checked against the real named query.
+c4a7e151055-claude-haiku-5-5-api-2	FindOrdersSince	differs	r2	no	
+c4a7e151055-claude-haiku-5-5-api-2	FindCustomerByEmail	differs	r2	yes	If the column holds ciphertext, the query returns different rows or none, and the Email values differ from NHibernate's.
+c4a7e151055-claude-haiku-5-5-api-2	FindClearanceProducts	differs	r2	yes	FindClearanceProducts assumes it selects products with UnitPrice <= @maxPrice, with no other condition. This must be checked against the real definition.
+c4a7e151055-claude-haiku-5-5-api-3	FindOrdersSince	differs	r2	no	
+c4a7e151055-claude-haiku-5-5-api-3	FindCustomerByEmail	differs	r2	yes	This matches NHibernate only if the column stores the plain value; if it stores ciphertext, the query finds no rows and the Email values differ.
+c4a7e151055-claude-haiku-5-5-api-3	FindClearanceProducts	differs	r2	yes	If the real named query has other conditions or a different bound, FindClearanceProducts returns different rows.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindCardPayments	differs	r2	yes	The hbm file has no subclass mappings and no discriminator values. The discriminator values for the subclasses are assumed to be 'CardPayment' and 'BankTransfer', the names of the subclasses.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindPaymentsForReview	differs	r2	yes	The discriminator values for the subclasses are assumed to be 'CardPayment' and 'BankTransfer', the names of the subclasses.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindPaymentsOfOrder	differs	r2	yes	The discriminator values for the subclasses are assumed to be 'CardPayment' and 'BankTransfer', the names of the subclasses.
+cbd709a0ed1-claude-haiku-5-5-api-1	FindOrdersInWeek	differs	r2	no	
+cbd709a0ed1-claude-haiku-5-5-api-2	FindCardPayments	differs	r2	yes	The hbm file maps no subclass elements for CardPayment and BankTransfer. The translation takes the discriminator values as the NHibernate default class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-claude-haiku-5-5-api-2	FindPaymentsForReview	differs	r2	yes	The hbm file maps no subclass elements for CardPayment and BankTransfer. The translation takes the discriminator values as the NHibernate default class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-claude-haiku-5-5-api-2	FindPaymentsOfOrder	differs	r2	yes	The hbm file maps no subclass elements for CardPayment and BankTransfer. The translation takes the discriminator values as the NHibernate default class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-claude-haiku-5-5-api-3	FindCardPayments	differs	r2	yes	The input mapping gives no discriminator-value and no subclass elements for CardPayment and BankTransfer. NHibernate's default would be the full name (for example 'Shop.BankTransfer', 17 characters), which does not fit NVARCHAR(16), so I did not use it. If the data uses other values, the type filters in FindCardPayments must change.
+cbd709a0ed1-claude-haiku-5-5-api-3	FindOrdersInWeek	differs	r2	no	
+cb5b271a69e-claude-haiku-5-5-api-1	FindCardPayments	differs	r2	yes	The translation assumes the discriminator values 'CardPayment' and 'BankTransfer' (the default entity names) and filters FindCardPayments by PaymentType = 'CardPayment'.
+cb5b271a69e-claude-haiku-5-5-api-1	FindPaymentsForReview	differs	r2	yes	The translation keeps the method signature (connection only) and holds the threshold in a private constant ReviewThreshold = 0m as a PLACEHOLDER. It must be replaced with the real value of PaymentLimits.ReviewThreshold before the rows can be expected to match.
+cb5b271a69e-claude-haiku-5-5-api-1	FindOrdersInWeek	differs	r2	yes	HQL week(o.PlacedAt) is translated as DATEPART(week, PlacedAt), assumed to be what NHibernate's SQL Server dialect generates; both sides use the same server DATEFIRST setting.
+cb5b271a69e-claude-haiku-5-5-api-2	FindCardPayments	differs	r2	yes	The discriminator values are the NHibernate default entity names with the mapping namespace: 'Shop.CardPayment' and 'Shop.BankTransfer'. The FindCardPayments query filters on 'Shop.CardPayment'. If the real values differ, the filter must change.
+cb5b271a69e-claude-haiku-5-5-api-2	FindPaymentsForReview	differs	r2	yes	FindPaymentsForReview: PaymentLimits.ReviewThreshold is not defined in the input. I declared a nested class FindPaymentsForReviewQuery.PaymentLimits with ReviewThreshold = 100.00m as a placeholder. The real value must be set so that the rows match the source.
+cb5b271a69e-claude-haiku-5-5-api-2	FindOrdersInWeek	differs	r2	yes	I assumed NHibernate's SQL Server dialect maps week() to this function. The result depends on the DATEFIRST session setting; if NHibernate used ISO week (DATEPART(ISO_WEEK, ...)), the query must be changed.
+cb5b271a69e-claude-haiku-5-5-api-3	FindCardPayments	differs	r2	yes	Discriminator values are the short class names 'CardPayment' and 'BankTransfer'. The discriminator column is nvarchar(16); 'Shop.BankTransfer' (17 characters) would not fit, so the full entity name is not assumed.
+cb5b271a69e-claude-haiku-5-5-api-3	FindOrdersInWeek	differs	r2	yes	The HQL week(o.PlacedAt) is taken to be SQL Server DATEPART(week, PlacedAt), as NHibernate's SQL Server dialect registers it; DATEFIRST is the same on both sides.

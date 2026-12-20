@@ -16,10 +16,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from apache/ambari at a01b674, ambari-server/src/main/java/org/apache/ambari/server/orm/entities/AlertTargetEntity.java.
- * Changed: the element collection of enums (alertStates) is left out with its accessors, each with a note in its place; its named queries stand as the project wrote them. See README.md.
- */
+// This file was modified from its original.
 package org.apache.ambari.server.orm.entities;
 
 import java.util.ArrayList;
@@ -126,7 +123,6 @@ public class AlertTargetEntity {
    * of interest to the target. A target without an alert states does not make
    * sense which is why the absence of states implies all states.
    */
-  // Excerpt note: the element collection "alertStates" (@ElementCollection Set<AlertState> over alert_target_states) is left out: a collection table is not a column of this entity's table and the tool does not translate it, and its element is an enum outside the excerpt.
 
   /**
    * Bi-directional one-to-many association to {@link AlertNoticeEntity}.
@@ -259,7 +255,6 @@ public class AlertTargetEntity {
    *
    * @return the set of alert states or {@code null} or empty to imply all.
    */
-  // Excerpt note: getAlertStates is left out with the element collection it accesses.
 
   /**
    * Sets the alert states that will cause a triggered alert to be sent to this
@@ -270,7 +265,6 @@ public class AlertTargetEntity {
    * @param alertStates
    *          the set of alert states or {@code null} or empty to imply all.
    */
-  // Excerpt note: setAlertStates is left out with the element collection it accesses.
 
   /**
    * Sets the name of this alert target.

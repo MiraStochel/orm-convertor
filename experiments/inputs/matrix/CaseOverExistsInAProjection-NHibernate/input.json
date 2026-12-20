@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindCaseOverExistsInAProjection.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindCaseOverExistsInAProjection",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "LineNumber", "IsAllocated" ],
       "returns": "projection",
-      "reference": "reference/FindCaseOverExistsInAProjection.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

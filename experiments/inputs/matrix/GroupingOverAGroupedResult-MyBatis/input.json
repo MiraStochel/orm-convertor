@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindGroupingOverAGroupedResultMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindGroupingOverAGroupedResult",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Lines", "Orders" ],
       "returns": "projection",
-      "reference": "reference/FindGroupingOverAGroupedResult.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

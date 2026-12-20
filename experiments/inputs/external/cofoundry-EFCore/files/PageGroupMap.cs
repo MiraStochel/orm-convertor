@@ -1,6 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Pages/PageGroupMap.cs.
-// Changed: the column of ParentGroupId is named, an upstream mistake corrected where it stands.
-// See README.md in the folder.
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Cofoundry.Domain.Data;
@@ -16,9 +13,6 @@ public class PageGroupMap : IEntityTypeConfiguration<PageGroup>
             .IsRequired()
             .HasMaxLength(64);
 
-        // Excerpt note: added - the project maps ParentGroupId by convention to a column ParentGroupId, but its
-        // installation script creates the column ParentPageGroupId (00001.sql), so no query over page groups
-        // runs against the project's own schema; the column is named here.
         builder.Property(s => s.ParentGroupId).HasColumnName("ParentPageGroupId");
 
         builder.HasOne(s => s.ParentPageGroup)

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageDetailsByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -104,8 +100,8 @@ public class GetPageDetailsByIdQueryHandler
             .Include(v => v.OpenGraphImageAsset)
             .ThenInclude(v => v!.Creator)
             .AsNoTracking()
-            .Where(v => !v.PageTemplate.IsArchived) // Excerpt note: was .FilterActive()
-            .Where(v => v.PageId == id) // Excerpt note: was .FilterByPageId(id)
+            .Where(v => !v.PageTemplate.IsArchived)
+            .Where(v => v.PageId == id)
             .OrderByDescending(g => g.WorkFlowStatusId == (int)WorkFlowStatus.Draft)
             .ThenByDescending(g => g.WorkFlowStatusId == (int)WorkFlowStatus.Published)
             .ThenByDescending(g => g.CreateDate)

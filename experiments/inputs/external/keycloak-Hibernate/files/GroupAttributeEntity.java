@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupAttributeEntity.java.
- * Changed: of its 2 named queries, 1 that write is left out, each with a note above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import jakarta.persistence.Access;
@@ -42,7 +38,6 @@ import org.hibernate.annotations.Nationalized;
  */
 @NamedQueries({
         @NamedQuery(name="getGroupAttributesByNameAndValue", query="select attr from GroupAttributeEntity attr where attr.name = :name and attr.value = :value")
-        // Excerpt note: "deleteGroupAttributesByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 @Table(name="GROUP_ATTRIBUTE")
 @Entity

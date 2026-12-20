@@ -11,18 +11,18 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindCollectionParameterOverAnIntermediateResult.query.cs", "lang": "csharp" }
+    { "file": "FindResult.query.cs", "lang": "csharp" }
   ],
   "items": [
     {
-      "name": "FindCollectionParameterOverAnIntermediateResult",
+      "name": "FindResult",
       "args": {
         "ids": [ 2, 4 ]
       },
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindCollectionParameterOverAnIntermediateResult.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

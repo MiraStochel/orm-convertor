@@ -1,20 +1,3 @@
--- Excerpt note: this file is not part of cofoundry-cms/cofoundry; it is the schema of the excerpt's
--- 29 tables, scripted from a database built by the project's own installation scripts at d3b30b1
--- (src/Cofoundry.Domain/Install/Db/Schema/00001.sql to 00010.sql, run in order on SQL Server):
--- columns with their types, nullability, identity and defaults, primary keys and unique
--- constraints as that database holds them, and the foreign keys between these tables. Cofoundry
--- publishes no single DDL script; its scripts create the schema and then alter, rename and drop
--- along the versions, which is why the tables are taken from the database they build.
---
--- Left out: the nine foreign keys that lead out of the excerpt - to ImageCropAnchorLocation,
--- CustomEntityDefinition, PageType (two), PublishStatus, PublishStatusQuery, WorkFlowStatus and
--- EntityDefinition, the code tables and entities the excerpt does not take -, the check
--- constraints, the triggers and the indexes, none of which the catalog reads, and the schema
--- Cofoundry, which {{schema}} replaces.
---
--- {{schema}} is the schema the caller creates; the test suites put these tables, empty, into a
--- schema of their own as the catalog of the excerpt.
-
 CREATE TABLE [{{schema}}].[User]
 (
     [UserId] int IDENTITY(1, 1) NOT NULL,

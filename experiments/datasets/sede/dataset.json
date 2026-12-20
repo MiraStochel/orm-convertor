@@ -7,6 +7,7 @@
   "archive": "dba.stackexchange.com-2024-04-06.7z",
   "urls": [ "https://archive.org/download/stackexchange/dba.stackexchange.com.7z" ],
   "sha256": "4db21874f8bad5e6cfc4dcba9c6489bd27a571cbec62f402f0a7b7ebb702bc0e",
+  "published": { "where": "https://archive.org/metadata/stackexchange/files, the entry dba.stackexchange.com.7z", "modified": "2024-04-06T22:23:48Z", "size": 319345462, "md5": "d0f417b3c3c9210ed32623a071651411", "sha1": "1534244d87f57f22e2d2a38a03de907a7c86e217", "read": "2026-12-20" },
   "unpack": "7z-xml",
   "scripts": [ "schema.sql", "load.sql", "constraints.sql" ]
 }

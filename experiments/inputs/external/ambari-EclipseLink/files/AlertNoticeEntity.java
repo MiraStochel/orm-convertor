@@ -16,11 +16,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from apache/ambari at a01b674, ambari-server/src/main/java/org/apache/ambari/server/orm/entities/AlertNoticeEntity.java.
- * Changed: of its 5 named queries, 1 that write is left out, with a note above it; the rest stand as the project wrote them.
- * The enum-typed column notifyState is rewritten as String with its accessors, with the original text above it. See README.md.
- */
+// This file was modified from its original.
 package org.apache.ambari.server.orm.entities;
 
 import jakarta.persistence.Basic;
@@ -60,7 +56,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
   // The remove query can be handled by a simpler JPQL query,
   // however, MySQL gtid enforce policy gets violated due to creation and
   // deletion of TEMP table in the same transaction
-  // Excerpt note: "AlertNoticeEntity.removeByHistoryIds" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 public class AlertNoticeEntity {
 
@@ -69,10 +64,6 @@ public class AlertNoticeEntity {
   @Column(name = "notification_id", nullable = false, updatable = false)
   private Long notificationId;
 
-  // Excerpt note: rewritten. The enum NotificationState is not part of the excerpt and the tool reads no enum; the column holds the constant's name (EnumType.STRING), so a String reads the same rows; the project wrote:
-  //   @Enumerated(value = EnumType.STRING)
-  //   @Column(name = "notify_state", nullable = false, length = 255)
-  //   private NotificationState notifyState;
   @Column(name = "notify_state", nullable = false, length = 255)
   private String notifyState;
 
@@ -129,7 +120,6 @@ public class AlertNoticeEntity {
    *
    * @return the notification state (never {@code null}).
    */
-  // Excerpt note: rewritten with the column; the project typed the accessors NotificationState.
   public String getNotifyState() {
     return notifyState;
   }

@@ -12,6 +12,8 @@ Hibernate ORM 7.4.5.Final → NHibernate 5.7.0, over a shop domain of its own (t
 
 The data keep the items independent: the discontinued product has no tag `eco`, so `FindProductsTagged` returns the same rows with the restriction and without it. A LINQ or native SQL query with the same rows is right as well.
 
+`FindProductsTagged` is a limit of the tool, which refuses the element collection; no typical wrong translation of it by a model is shown, and the `wrong` reply writes it as `right` does. The input shows for it only that it is translatable (`../../../METHODOLOGY.md` 3.2).
+
 ## Evidence
 
 `check/` holds two replies, and `check/expected.tsv` records:

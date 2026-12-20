@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindScalarSubqueryAgainstABoundValue.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindScalarSubqueryAgainstABoundValue",
+      "name": "FindResult",
       "args": { "minLines": 2 },
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "CustomerId", "PlacedAt", "IsCancelled" ],
       "returns": "entity",
-      "reference": "reference/FindScalarSubqueryAgainstABoundValue.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

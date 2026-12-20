@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindCountOverDistinctValues.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindCountOverDistinctValues",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "Orders" ],
       "returns": "projection",
-      "reference": "reference/FindCountOverDistinctValues.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

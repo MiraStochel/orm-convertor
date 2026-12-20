@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/PageDirectories/Queries/GetUpdatePageDirectoryCommandByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -24,7 +20,7 @@ public class GetUpdatePageDirectoryCommandByIdQueryHandler
         var dbResult = await _dbContext
             .PageDirectories
             .AsNoTracking()
-            .Where(i => i.PageDirectoryId == query.Id) // Excerpt note: was .FilterById(query.Id)
+            .Where(i => i.PageDirectoryId == query.Id)
             .SingleOrDefaultAsync();
 
         EntityNotFoundException.ThrowIfNull(dbResult, query.Id);

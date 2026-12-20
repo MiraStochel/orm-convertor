@@ -11,16 +11,16 @@
   "fixture": "../_shared/shop-fixture.sql",
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
-    { "file": "FindOrderingByAnAggregate.sql", "lang": "sql" }
+    { "file": "FindResult.sql", "lang": "sql" }
   ],
   "items": [
     {
-      "name": "FindOrderingByAnAggregate",
+      "name": "FindResult",
       "args": {},
       "ordered": true,
       "fields": [ "ProductId", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindOrderingByAnAggregate.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

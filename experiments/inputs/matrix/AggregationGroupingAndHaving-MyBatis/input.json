@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindAggregationGroupingAndHavingMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindAggregationGroupingAndHaving",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "Total", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindAggregationGroupingAndHaving.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

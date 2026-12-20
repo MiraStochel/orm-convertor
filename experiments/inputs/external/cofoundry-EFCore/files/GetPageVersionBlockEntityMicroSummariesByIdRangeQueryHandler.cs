@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageVersionBlockEntityMicroSummariesByIdRangeQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -28,7 +24,7 @@ public class GetPageVersionBlockEntityMicroSummariesByIdRangeQueryHandler
         var results = await _dbContext
             .PageVersionBlocks
             .AsNoTracking()
-            .Where(p => !p.PageBlockType.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.PageBlockType.IsArchived)
             .Where(m => query.PageVersionBlockIds.Contains(m.PageVersionBlockId))
             .Select(m => new ChildEntityMicroSummary()
             {

@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindWindowAggregateMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindWindowAggregate",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "LineNumber", "UnitPrice", "AveragePrice" ],
       "returns": "projection",
-      "reference": "reference/FindWindowAggregate.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

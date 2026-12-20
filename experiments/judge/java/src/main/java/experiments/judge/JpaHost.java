@@ -240,7 +240,9 @@ abstract class JpaHost extends Host {
 
         @Override
         public SharedCacheMode getSharedCacheMode() {
-            return SharedCacheMode.UNSPECIFIED;
+            // No shared (second-level) cache: an item reads what the database holds, also after
+            // the fixture is loaded again behind an item that changed it.
+            return SharedCacheMode.NONE;
         }
 
         @Override

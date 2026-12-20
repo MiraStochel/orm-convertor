@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageSummariesByIdRangeQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -39,10 +35,6 @@ public class GetPageSummariesByIdRangeQueryHandler
 
     private async Task<IReadOnlyCollection<Page>> QueryPages(GetPageSummariesByIdRangeQuery query, IExecutionContext executionContext)
     {
-        // Excerpt note: rewritten - FilterByStatus with the constant Latest as the Where of its branch for every
-        // status but Published, the status evaluated before the query, as the call evaluates it; FilterActive as
-        // its Where (PagePublishStatusQueryExtensions). The project's text:
-        // var results = await _dbContext
             // .PagePublishStatusQueries
             // .AsNoTracking()
             // .Include(p => p.Page)

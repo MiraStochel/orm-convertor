@@ -1,7 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetPageRouteLookupQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
 using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
@@ -70,7 +66,6 @@ public class GetPageRouteLookupQueryHandler
         return await _dbContext
             .Pages
             .AsNoTracking()
-            // Excerpt note: .FilterActive() is left out - the FilterActive of Page returns the pages unchanged (PageQueryExtensions)
             .Include(p => p.AccessRules)
             .ToArrayAsync();
     }
@@ -80,7 +75,7 @@ public class GetPageRouteLookupQueryHandler
         var result = await _dbContext
             .PageVersions
             .AsNoTracking()
-            .Where(v => !v.PageTemplate.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(v => !v.PageTemplate.IsArchived)
             .Select(v => new PageVersionQueryResult()
             {
                 PageId = v.PageId,
@@ -103,7 +98,7 @@ public class GetPageRouteLookupQueryHandler
         return _dbContext
             .PageTemplates
             .AsNoTracking()
-            .Where(p => !p.IsArchived) // Excerpt note: was .FilterActive()
+            .Where(p => !p.IsArchived)
             .Select(t => new PageTemplateQueryResult()
             {
                 PageTemplateId = t.PageTemplateId,
@@ -118,7 +113,7 @@ public class GetPageRouteLookupQueryHandler
         var result = await _dbContext
             .PageAccessRules
             .AsNoTracking()
-            .OrderBy(r => r.UserAreaCode).ThenBy(r => r.RoleId) // Excerpt note: was .OrderByDefault()
+            .OrderBy(r => r.UserAreaCode).ThenBy(r => r.RoleId)
             .ToArrayAsync();
 
         return result
@@ -230,10 +225,6 @@ public class GetPageRouteLookupQueryHandler
             pageRoute.Versions = Array.Empty<PageVersionRoute>();
         }
 
-        // Excerpt note: left out - LINQ over the versions already in memory, which the tool takes for a query
-        // because PageRoute, whose member Versions is, is not part of the excerpt. The project's text:
-        // pageRoute.HasDraftVersion = pageRoute.Versions.Any(v => v.WorkFlowStatus == WorkFlowStatus.Draft);
-        // pageRoute.HasPublishedVersion = pageRoute.Versions.Any(v => v.WorkFlowStatus == WorkFlowStatus.Published);
     }
 
     private static PageVersionRoute MapVersion(
@@ -298,7 +289,4 @@ public class GetPageRouteLookupQueryHandler
         yield return new PageReadPermission();
     }
 
-    // Excerpt note: the private classes PageQueryResult, PageVersionQueryResult and PageTemplateQueryResult
-    // are left out - they only carry what the projections of this handler return, and the tool reads every
-    // class of a unit that is not a query as an entity, which these are not.
 }

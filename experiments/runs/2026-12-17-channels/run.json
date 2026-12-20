@@ -319,7 +319,7 @@
     "claude-opus-5-5-subscription"
   ],
   "assistance": [
-    "The tool, the judges and the drivers of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure."
+    "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5."
   ],
   "sites": [
     {
@@ -386,15 +386,20 @@
   ],
   "deviations": [
     "The processor state of the site was read after the run only, not before it (METHODOLOGY 7).",
-    "The tool was timed without --cold: the producer file names no commands to restart an instance, so timings.tsv has no coldMs.",
+    "The tool was timed without --cold: the producer file names no commands to restart an instance, so timings.tsv has no coldMs. METHODOLOGY 7 measures the cold time only where the driver can restart the instance (2026-12-20).",
     "The producer file of the tool has no machine block, so the tool has no cost (METHODOLOGY 8).",
-    "The billed amount of the API key is not recorded in the run; the cost of the model is tokens at the list price of the producer file.",
+    "The billed amount was read from the Console for the API key as a whole, not per run: 47.63 USD over 2026-12-17 to 2026-12-19, against 47.62 USD computed from the tokens at the list price for the three runs that used the key (rehearsal 0.1801, headline 23.9903, channels 23.4506 USD). The difference, about 0.01 USD, is the size of the one request of the headline run whose tokens are unknown (a request of Claude Haiku 5.5 costs about 0.013 USD on average), or a rounding.",
     "The run has the cells of the channels list of METHODOLOGY 12 and one producer of the channel api, Claude Sonnet 5.5, in place of the producers of subscription and web, which join by exp run add-producer.",
-    "claude-fable-5-2-subscription has 20 of its 126 attempts, over 17 cells (14 with one attempt, 3 with two): its weekly usage window reached the bound of the producer file on 2026-12-20. The other 106 rows wait, and its numbers in summary.md stand over the cells it has.",
+    "claude-fable-5-2-subscription has 20 of its 126 attempts, over 17 cells (14 with one attempt, 3 with two): its weekly usage window reached the bound of the producer file on 2026-12-20. The other 106 rows wait. Its figures per attempt in summary.md stand over its 20 attempts, and its figures best of n over the cells where it has every attempt, which is none.",
     "The first 21 attempts of the subscription producers (20 of Fable 5.2, 1 of Opus 5.5) were made by the driver built from commit dbdc23c, the other 125 of Opus 5.5 by a build of the working tree after commit abaacd7 that does not stop a call for a usage window the client lists under others (CHANGELOG 2026-12-20). The request to the model is the same in both.",
     "The bound of a usage window was 0.9 for every window up to the first call of Opus 5.5 of 2026-12-20T07:41Z and 0.95 for every window in its later calls: the producer file changed during the run, and the build that made them does not read the bound of a single window. No window of Opus 5.5 reached either bound.",
     "The usage windows of the account were shared with other use during the attempts of the subscription producers (METHODOLOGY 5.1), and the times of the channel were measured on a machine in other use, with turbo on.",
-    "The attempts of the added producers were judged on 2026-12-20 with the working tree at commit abaacd7, not at the commit of the run: the sources of both judges are unchanged between the two, and the Java judge ran from the image of the first judging."
+    "The attempts of the added producers were judged on 2026-12-20 with the working tree at commit abaacd7, not at the commit of the run: the sources of both judges are unchanged between the two, and the Java judge ran from the image of the first judging.",
+    "The prompts of the cells of external held comments that marked the changes of the excerpts, some naming the tool and some quoting the original text of a rewritten query, and the prompts of matrix named the item after its query category (Find<Category>). Both are against METHODOLOGY 4 and were removed from the inputs on 2026-12-20 (CHANGELOG); the prompts and the numbers of this run are those with them.",
+    "The verdicts were made by the judges before their correction of 2026-12-20, the .NET judge on SQL Server LocalDB. Rejudged on 2026-12-20 with the corrected judges on the pinned SQL Server 2022 (a copy of the run), every verdict of the run came back with the same level, verdict, repairs and item statuses (CHANGELOG 2026-12-20).",
+    "The items were rated on 2026-12-20, after the run, by two raters reading apart against the rubric of METHODOLOGY 6.3 (aliases r1 and r2 in ratings.tsv). Both raters were agents running Claude Opus 5.5, a model of the measured vendor and itself a producer of runs/2026-12-17-channels, so it read, among others, reports of its own. Over the 650 items of the three runs that differ they agree on 645; the 5 others are unresolved. For the first half of the items the scratch files of one rater could be seen by the other, and the two agree on all of that half; in the second half, where each kept its own, they disagree on 5 of 311.",
+    "The rehearsal was not a gate: its attempts ended on 2026-12-17 at 16:48Z, and this run began minutes later, so nothing the rehearsal could have shown was changed before it (METHODOLOGY 10, step 2).",
+    "The attempts of Claude Haiku 5.5 (runs/2026-12-17-headline) and of Claude Sonnet 5.5 (runs/2026-12-17-channels) ran at the same time on 2026-12-17 for about three hours, from one driver host, each as requests to the vendor's API."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-0-tool": null,
@@ -416,6 +421,207 @@
       "commit": "abaacd7cadfebb351205d83940caa77eef1cd6d9",
       "treeClean": false,
       "attempts": 3
+    }
+  ],
+  "producerSettings": {
+    "orm-convertor-2-5-0-tool": {
+      "note": "The tool at the release 2.5.0, through its HTTP interface: two instances published from a checkout of the tag 2.5.0 (producers/README.md, The build of the instances), the first with its catalog connection on the database the variable below names, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns. No commands for --cold and no machine block yet (producers/README.md, To fill at the freeze).",
+      "key": "orm-convertor-2-5-0-tool",
+      "kind": "tool",
+      "channel": "tool",
+      "protocol": "orm-convertor-http",
+      "url": "http://localhost:5072/orm",
+      "version": "2.5.0",
+      "extra": {
+        "urlNoSchema": "http://localhost:5073/orm",
+        "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",
+        "catalogSchema": "exp",
+        "readyUrl": "http://localhost:5072/orm/required-content",
+        "readyUrlNoSchema": "http://localhost:5073/orm/required-content",
+        "timeoutSeconds": 600
+      }
+    },
+    "claude-sonnet-5-5-api": {
+      "note": "Claude Sonnet 5.5 over the Messages API under an API key. Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model, effort high, adaptive thinking. No temperature: the API version below rejects the field on every model, and the run records the temperature as the default. The model id is a pinned snapshot. The training cutoff is the training data cutoff the vendor states (month). Prices: list prices of the Claude API per million tokens, read on the date below. A refusal by the model's classifier is a reply; no fallback model is named.",
+      "key": "claude-sonnet-5-5-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "anthropic",
+      "url": "https://api.anthropic.com",
+      "model": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "apiKeyVariable": "ANTHROPIC_API_KEY",
+      "prices": {
+        "date": "2026-12-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 2,
+        "usdPerMillionOut": 10
+      },
+      "extra": {
+        "anthropicVersion": "2026-10-21",
+        "thinking": {
+          "type": "adaptive"
+        },
+        "timeoutSeconds": 3600,
+        "maxToolCalls": 10
+      }
+    },
+    "claude-fable-5-2-subscription": {
+      "note": "Claude Fable 5.2 through Claude Code, one non-interactive call (claude -p) per attempt under a flat-rate subscription, no tools, no MCP servers, an empty system prompt, every request captured and checked. The working directory is named by the environment variable below: an empty folder outside any repository. measuredContext is empty until it is measured for the version of the client the run pins (attempt make <run> --producer <key> --measure-context). The training cutoff is the training data cutoff the vendor states (month). The cost is the list-price equivalent the client reports; the prices below are used only where it reports none.",
+      "key": "claude-fable-5-2-subscription",
+      "kind": "model",
+      "channel": "subscription",
+      "protocol": "client",
+      "model": "claude-fable-5-2",
+      "version": "claude-fable-5-2",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "prices": {
+        "date": "2026-12-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 8,
+        "usdPerMillionOut": 40
+      },
+      "extra": {
+        "command": "claude",
+        "args": [
+          "-p",
+          "--output-format",
+          "stream-json",
+          "--verbose",
+          "--model",
+          "{model}",
+          "--effort",
+          "{effort}",
+          "--tools",
+          "",
+          "--safe-mode",
+          "--strict-mcp-config",
+          "--disable-slash-commands",
+          "--no-session-persistence",
+          "--system-prompt",
+          ""
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "workingDirectoryVariable": "EXPERIMENTS_CLIENT_FOLDER",
+        "environment": {
+          "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "{maxTokens}",
+          "DISABLE_AUTOUPDATER": "1"
+        },
+        "unsetEnvironment": [
+          "ANTHROPIC_*",
+          "CLAUDE_CODE_*",
+          "CLAUDECODE"
+        ],
+        "keepEnvironment": [
+          "CLAUDE_CODE_GIT_BASH_PATH"
+        ],
+        "timeoutSeconds": 7200,
+        "capture": true,
+        "upstream": "https://api.anthropic.com",
+        "baseUrlVariable": "ANTHROPIC_BASE_URL",
+        "measuredContext": [
+          "2c7f859c4da74490628fdd99325d1d750fb7a3b4d0a37a48d690962e9994a096",
+          "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
+          "aac93fdf3b5602a98d4ec9dfa7442c315a984ca92bcc9ed5acd6885f1ff5dad8",
+          "1189265166c9bd5e96bf9119d43d19301e5430e695ddeb53d59f441967b33deb"
+        ],
+        "volatilePatterns": [],
+        "stopAfterAttempts": 20,
+        "pauseSecondsBetweenAttempts": 5,
+        "stopAtUtilization": 0.9
+      }
+    },
+    "claude-opus-5-5-subscription": {
+      "note": "Claude Opus 5.5 through Claude Code, one non-interactive call (claude -p) per attempt under a flat-rate subscription, no tools, no MCP servers, an empty system prompt, every request captured and checked. The working directory is named by the environment variable below: an empty folder outside any repository. measuredContext is empty until it is measured for the version of the client the run pins (attempt make <run> --producer <key> --measure-context). The training cutoff is the training data cutoff the vendor states (month). The cost is the list-price equivalent the client reports; the prices below are used only where it reports none.",
+      "key": "claude-opus-5-5-subscription",
+      "kind": "model",
+      "channel": "subscription",
+      "protocol": "client",
+      "model": "claude-opus-5-5",
+      "version": "claude-opus-5-5",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "prices": {
+        "date": "2026-12-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 4,
+        "usdPerMillionOut": 20
+      },
+      "extra": {
+        "command": "claude",
+        "args": [
+          "-p",
+          "--output-format",
+          "stream-json",
+          "--verbose",
+          "--model",
+          "{model}",
+          "--effort",
+          "{effort}",
+          "--tools",
+          "",
+          "--safe-mode",
+          "--strict-mcp-config",
+          "--disable-slash-commands",
+          "--no-session-persistence",
+          "--system-prompt",
+          ""
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "workingDirectoryVariable": "EXPERIMENTS_CLIENT_FOLDER",
+        "environment": {
+          "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "{maxTokens}",
+          "DISABLE_AUTOUPDATER": "1"
+        },
+        "unsetEnvironment": [
+          "ANTHROPIC_*",
+          "CLAUDE_CODE_*",
+          "CLAUDECODE"
+        ],
+        "keepEnvironment": [
+          "CLAUDE_CODE_GIT_BASH_PATH"
+        ],
+        "timeoutSeconds": 7200,
+        "capture": true,
+        "upstream": "https://api.anthropic.com",
+        "baseUrlVariable": "ANTHROPIC_BASE_URL",
+        "measuredContext": [
+          "2c7f859c4da74490628fdd99325d1d750fb7a3b4d0a37a48d690962e9994a096",
+          "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
+          "aac93fdf3b5602a98d4ec9dfa7442c315a984ca92bcc9ed5acd6885f1ff5dad8",
+          "0923d4fb2e2736949a2b41ced65a013c649af2b9ca7635fa0e1065776222c969"
+        ],
+        "volatilePatterns": [],
+        "stopAfterAttempts": 20,
+        "pauseSecondsBetweenAttempts": 5,
+        "stopAtUtilization": 0.9
+      }
+    }
+  },
+  "judgings": [
+    {
+      "date": "2026-12-17",
+      "judgeTree": "c6e374a62b334424e4e654dd13d9563d52c3eb49",
+      "judgeUncommitted": false,
+      "verdicts": 336,
+      "note": "the attempts of orm-convertor-2-5-0-tool and claude-sonnet-5-5-api, by the Judge and the image of the Java judge built from the commit of the run; backfilled on 2026-12-20 from git history, the dates of the verdict files and the deviations of the run"
+    },
+    {
+      "date": "2026-12-20",
+      "judgeTree": "a406250c3f9613abdb7a59d125b77f57be82c53a",
+      "judgeUncommitted": false,
+      "verdicts": 292,
+      "note": "the attempts of the added producers, by the Judge built from the working tree at commit abaacd7 and the image of the Java judge of the first judging; the sources of both judges equal those of commit dbdc23c, the tree differs in judge/README.md and judge/compose.yml only; backfilled on 2026-12-20 from git history, the dates of the verdict files and the deviations of the run"
     }
   ]
 }

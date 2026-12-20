@@ -15,12 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupEntity.java.
- * Changed: of its 3 named queries, 1 that write is left out, each with a note above it; the rest stand as the project wrote them.
- * The association "organization" to OrganizationEntity, which is outside the excerpt, is rewritten as the column it stands on, with the original text above it. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.util.Collection;
@@ -50,7 +45,6 @@ import org.hibernate.annotations.Nationalized;
 @NamedQueries({
         @NamedQuery(name="getGroupIdsByParent", query="select u.id from GroupEntity u where u.realm = :realm and u.type = 0 and u.parentId = :parent order by u.name ASC"),
         @NamedQuery(name="getChildGroupIdsByParentIds", query="select g.id from GroupEntity g where g.realm = :realm and g.type = 0 and g.parentId in :parentIds")
-        // Excerpt note: "deleteGroupsByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 @Entity
 @Table(name="KEYCLOAK_GROUP",
@@ -95,10 +89,6 @@ public class GroupEntity {
      * In case of {@link org.keycloak.models.GroupModel.Type#ORGANIZATION},
      * this points to the Organization that owns this group
      */
-    // Excerpt note: rewritten. OrganizationEntity is not part of the excerpt, so the association is read as the column it stands on; the project wrote:
-    //     @ManyToOne(fetch = FetchType.LAZY)
-    //     @JoinColumn(name = "ORG_ID")
-    //     private OrganizationEntity organization;
     @Column(name = "ORG_ID")
     private String organizationId;
 
@@ -166,7 +156,6 @@ public class GroupEntity {
         this.type = type;
     }
 
-    // Excerpt note: rewritten with the association above; the project wrote getOrganization and setOrganization over OrganizationEntity.
     public String getOrganizationId() {
         return organizationId;
     }

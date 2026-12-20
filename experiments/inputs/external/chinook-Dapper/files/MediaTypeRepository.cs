@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/MediaTypeRepository.cs.
-// Changed: the read-only methods are kept and MediaTypeExists, Add, Update, Delete are left
-// out, because they write through Dapper.Contrib or only serve writing; the using of
-// Dapper.Contrib goes with them. See README.md in the folder above.
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;

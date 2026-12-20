@@ -7,6 +7,7 @@
   "archive": "fiben-benchmark-96eaffc.zip",
   "urls": [ "https://github.com/MiraStochel/orm-convertor/releases/download/data_sets/fiben-benchmark-96eaffc-data.zip" ],
   "sha256": "17b4ef1ad5051f73ce01a2237a22bbedd8179de7ac4b6c345b14c8e98e9f7a9e",
+  "published": { "where": "https://api.github.com/repos/MiraStochel/orm-convertor/releases/tags/data_sets, the asset fiben-benchmark-96eaffc-data.zip", "modified": "2026-11-11T22:31:00Z", "size": 80216305, "sha256": "17b4ef1ad5051f73ce01a2237a22bbedd8179de7ac4b6c345b14c8e98e9f7a9e", "read": "2026-12-20" },
   "unpack": "zip-data",
   "scripts": [ "schema.sql", "load.sql", "constraints.sql" ]
 }

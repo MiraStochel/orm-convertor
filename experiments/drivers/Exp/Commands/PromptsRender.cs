@@ -17,8 +17,30 @@ internal static class PromptsRender
         Run);
 
     /// <summary>The folder of the inputs of a run: named on the command line, named in the manifest, or `inputs/`.</summary>
+    /// <summary>The inputs of the working tree, as the manifest names their folder: what a fact read now about an input comes from (its `origin.firstPublic`), never the task of a run.</summary>
     public static string InputsRoot(Layout layout, JsonObject manifest, string? named) =>
         named ?? (manifest["inputs"]?.GetValue<string>() is { Length: > 0 } recorded ? Path.Combine(layout.Root, recorded) : layout.Inputs);
+
+    /// <summary>
+    /// The inputs that define the task of a run: those of its commit, taken out of git into the work
+    /// folder of the run (`Shared/RunInputs.cs`), or the folder `--inputs` names. A line on the
+    /// console says where they were taken out, or that the working tree's serve.
+    /// </summary>
+    public static string RunInputsRoot(Layout layout, RunFolder run, JsonObject manifest, string? named, TextWriter notes)
+    {
+        if (named is not null)
+        {
+            return named;
+        }
+
+        var resolved = Experiments.Drivers.Shared.RunInputs.Of(layout.Root, run.Folder, manifest["commit"]?.ToString(), manifest["inputs"]?.ToString());
+        if (resolved.Note is { } note)
+        {
+            notes.WriteLine(note);
+        }
+
+        return resolved.Folder;
+    }
 
     /// <summary>The variants that use the corpus: `docs` in its prompt, `tools` in the tool `search_documentation`.</summary>
     public static bool UsesCorpus(string variant) => variant is Renderer.Docs or Renderer.Tools;
@@ -85,7 +107,7 @@ internal static class PromptsRender
         var manifest = run.ReadManifest();
         var cells = run.Cells();
         CheckCorpus(layout, manifest);
-        var (prompts, _) = RenderAll(layout, InputsRoot(layout, manifest, arguments.Option("inputs")), run.Templates(manifest), cells);
+        var (prompts, _) = RenderAll(layout, RunInputsRoot(layout, run, manifest, arguments.Option("inputs"), context.Error), run.Templates(manifest), cells);
         var ledger = run.ReadLedger();
 
         var changed = new List<string>();

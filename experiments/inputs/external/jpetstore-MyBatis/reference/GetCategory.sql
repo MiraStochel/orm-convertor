@@ -1,0 +1,3 @@
+SELECT CATID, NAME, DESCN
+FROM {{schema}}.CATEGORY
+WHERE CATID = @categoryId

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/AuthenticateUserCredentialsQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Core.ExecutionDurationRandomizer;
+﻿using Cofoundry.Core.ExecutionDurationRandomizer;
 using Cofoundry.Domain.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
@@ -83,8 +79,6 @@ public class AuthenticateUserCredentialsQueryHandler
         }
 
         var passwordVerificationResult = VerifyPassword(query, dbUser);
-        // Excerpt note: left out - the call rehashes the password and saves the user, a write. The project's text:
-        // await RehashPasswordIfNeededAsync(query, passwordVerificationResult, dbUser);
 
         var user = MapUser(passwordVerificationResult, dbUser);
         var result = MapResult(user, query);
@@ -133,8 +127,8 @@ public class AuthenticateUserCredentialsQueryHandler
     {
         var user = await _dbContext
             .Users
-            .Where(u => u.UserAreaCode == userAreaCode) // Excerpt note: was .FilterByUserArea(userAreaCode)
-            .Where(u => !u.IsSystemAccount && u.DeletedDate == null && u.DeactivatedDate == null) // Excerpt note: was .FilterCanSignIn()
+            .Where(u => u.UserAreaCode == userAreaCode)
+            .Where(u => !u.IsSystemAccount && u.DeletedDate == null && u.DeactivatedDate == null)
             .Where(u => u.UniqueUsername == uniqueUsername)
             .FirstOrDefaultAsync();
 
@@ -184,8 +178,6 @@ public class AuthenticateUserCredentialsQueryHandler
         return verificationResult;
     }
 
-    // Excerpt note: RehashPasswordIfNeededAsync is left out - it updates the password hash and saves the user,
-    // a write, and the helper that hashes it goes with it (field, constructor parameter and assignment).
 
     /// <summary>
     /// The user has been mapped, so complete the mapping of the outer result.

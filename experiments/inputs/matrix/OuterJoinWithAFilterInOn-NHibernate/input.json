@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindOuterJoinWithAFilterInOn.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindOuterJoinWithAFilterInOn",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductName", "Description" ],
       "returns": "projection",
-      "reference": "reference/FindOuterJoinWithAFilterInOn.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

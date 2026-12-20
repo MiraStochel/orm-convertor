@@ -72,7 +72,7 @@ The lists go to `work/`, which git does not hold: `exp run init` copies the cell
 
 **`exp corpus search <Framework> <words…>`** prints the excerpts the tool `search_documentation` returns for the words (budget 6 000 characters), with the score, source and headings of each. With `--input <set>/<input>` instead of words it prints the excerpts of the prompt of `docs` for a cell of that input and target (budget 20 000). `--budget <characters>` names another budget, `--inputs <root>` another folder of inputs. The way to read what the retrieval returns.
 
-**`exp inputs check [<inputs root>]`** reads every `inputs/<set>/<input>/` against the format of an input and prints one line per problem: a missing file, a missing reference, an unknown field or value, a `lang` outside the list, a schema or fixture outside the input and `_shared` of its set, a file without `{{schema}}`. A folder whose name starts with `_` or `.` holds no input.
+**`exp inputs check [<inputs root>]`** reads every `inputs/<set>/<input>/` against the format of an input and prints one line per problem: a missing file, a missing reference, an unknown field or value, a `lang` outside the list, a schema or fixture outside the input and `_shared` of its set, a file without `{{schema}}`, a file under `files/` that holds the text `Excerpt note` or the words `the tool` (in any letter case; such a comment reaches the prompt). A folder whose name starts with `_` or `.` holds no input.
 
 **`exp sample`** writes the list of cells.
 
@@ -99,7 +99,7 @@ The unit of the draw is a pair of an input and a target. Its stratum is the popu
 | Written | Content |
 |---|---|
 | `cells.tsv` | the cells |
-| `run.json` | `protocol`, `created`, `commit` and `treeClean` (read with `git`, `null` without it), `templates` (variant to template id), `attemptsPerCell`, `attemptsOf` (with `--attempts-of`), `outcomeBasis`, `inputs`, `seed` and `sampling` (from the strata file beside the cells file, `null` without it), `producers`, `trainingCutoffs` (per producer `trainingCutoff` of its file, `null` where it states none), `excludedCells` (below), `assistance` (the sentence of `METHODOLOGY.md` 10 on the help of models of Anthropic in the tool and the judges), the empty lists `sites`, `environment`, `deviations`, and `corpus` (the manifest, its SHA-256 and the frameworks with documentation) where a cell is of `docs` or `tools` |
+| `run.json` | `protocol`, `created`, `commit` and `treeClean` (read with `git`, `null` without it), `templates` (variant to template id), `attemptsPerCell`, `attemptsOf` (with `--attempts-of`), `outcomeBasis`, `inputs`, `seed` and `sampling` (from the strata file beside the cells file, `null` without it), `producers`, `producerSettings` (every producer file copied whole, as it stands at the freeze: the summary and the attempt driver read the settings of the run from it, not from `producers/`, whose files may change later), `trainingCutoffs` (per producer `trainingCutoff` of its file, `null` where it states none), `excludedCells` (below), `assistance` (the sentence of `METHODOLOGY.md` 10 on the help of models of Anthropic in the tool, the judges, the drivers and the inputs, and on the trial attempts the inputs of `adversarial-model` were chosen after), the empty lists `sites`, `environment`, `deviations`, and `corpus` (the manifest, its SHA-256 and the frameworks with documentation) where a cell is of `docs` or `tools` |
 | `prompts/<cell>.md` | the rendered prompts |
 | `attempts.tsv` | one row per cell, producer and attempt number: `attempt`, `cell`, `prompt` (the file name in `prompts/`), `promptSha256`, `n`, `producer`. The other columns are empty. A producer whose protocol does not serve `tools` (`client`, `manual`) gets no row of a cell of `tools`, and a line names it with the number of such cells: the protocols `openai`, `anthropic` and `orm-convertor-http` serve it, and a producer without a file is given the rows. A producer whose file has `maxPromptCharacters` gets no row of a cell whose rendered prompt has more characters; a line names it with the number of such cells, and `excludedCells` of `run.json` lists them with the bound. |
 
@@ -112,7 +112,7 @@ The unit of the draw is a pair of an input and a target. Its stratum is the popu
 - Every cell of the run gets the rows of the producer, cell by cell, with `n` from 1 to `--attempts` (default: `attemptsPerCell` of the run). A row names the prompt file of the cell and the hash the other rows of the cell record. A prompt file that is missing, or whose hash is not the one its rows record, stops the command and nothing is written.
 - A cell of `repair` gets no row: `exp repair` adds the rows of the producer once its first attempts are made and judged, from the variant and with the template the run records. A cell of `tools` gets none where the protocol of the producer does not serve it, and a cell whose prompt is longer than its `maxPromptCharacters` none either, as in `exp run init`. A line says each.
 - A producer that the manifest lists or that has a row is refused, and so is one without a file (`--skip-producer-check` lifts the second).
-- `run.json` gets the producer at the end of `producers`, its cutoff in `trainingCutoffs`, its excluded cells in `excludedCells`, and an entry in `addedProducers`: `producer`, `date` (`--date`), `commit` and `treeClean` of the folder at the addition, `attempts`. Nothing else of the run changes. The ledger is written under the lock the attempt driver holds.
+- `run.json` gets the producer at the end of `producers`, its file copied whole into `producerSettings`, its cutoff in `trainingCutoffs`, its excluded cells in `excludedCells`, and an entry in `addedProducers`: `producer`, `date` (`--date`), `commit` and `treeClean` of the folder at the addition, `attempts`. Nothing else of the run changes. The ledger is written under the lock the attempt driver holds.
 
 **`exp prompts render <run folder> [--inputs <root>] [--update-unattempted]`** renders every prompt again and writes the files that are missing or differ, from the inputs the manifest names or those of `--inputs`. A prompt whose hash in the ledger would change is listed, nothing is written and the exit code is 1. `--update-unattempted` lets the ledger follow the new prompt of a cell that has no status, no start and no attempt folder in any row. A repair prompt is never rendered again, because it is derived from a first attempt: the hash of every one in the ledger is verified, and a missing or changed one is listed with the exit code 1.
 
@@ -134,7 +134,7 @@ exp sample --inputs inputs --populations benchmark --targets all --variants sche
 exp run init runs/2026-12-20-benchmark --cells work/benchmark.tsv --protocol 1 --attempts 3 \
   --producers orm-convertor-2-5-0-tool,claude-haiku-5-5-api --attempts-of orm-convertor-2-5-0-tool=1
 # ... attempts as below, then:
-EXPERIMENTS_SQLSERVER='Server=localhost,1450;User ID=sa;Password=<password>;TrustServerCertificate=true' exp judge runs/2026-12-20-benchmark
+exp judge runs/2026-12-20-benchmark
 ```
 
 ### 2. Rehearsal
@@ -189,6 +189,12 @@ exp judge runs/2026-12-18-headline
 | `--normalize both\|no\|only` | which of the two verdicts. Default `both`. |
 | `--settings <file>` | another file than `judge/judges.json` |
 | `--inputs <root>` | another folder of inputs |
+| `--rejudge` | removes every verdict of the run and its `judgings`, and judges the whole run again. Takes no `--attempts`. |
+| `--dry-run` | starts no judge and writes no verdict: lists every judging that would be made, with the folder of its input and the items of the input. With `--rejudge` it lists the whole run and removes nothing. |
+
+**The inputs of a run.** `exp judge`, `exp repair`, `exp prompts render`, `exp package build` and `attempt make` read the task of a run from the inputs of the commit `run.json` names, not from the working tree, whose inputs change in place after a run (a renamed item, a new item, a changed fixture). The first command that needs them takes the folder of inputs of that commit out of git (`git archive <commit>:<path of the inputs>`, run at the top of the repository) into `runs/<run>/work/inputs-<12 characters of the commit>/`, which git ignores and which lies inside the folder of the experiments, where the Java judge reads it; later commands reuse it. A run without a commit, or whose commit git cannot give, is read from the working tree, and a line on the standard error says so. `--inputs <root>` names another folder and overrides both. An added producer is attempted and judged against the same inputs as the others. The summary reads `referenceVerified` from the same commit, but `origin.firstPublic` from the working tree, because that date is a fact that may be corrected after the run. `exp inputs check` reports a source file with a note of the excerpt as a problem; such a file does not keep an input from being read, so an input frozen with one is still judged.
+
+Every judging that writes a verdict is recorded in `judgings` of `run.json`: `date` (`--date`), `judgeTree` (the git tree of `judge/` at HEAD, `git rev-parse HEAD:./judge`; `null` without git), `judgeUncommitted` (whether `judge/` had changes not committed) and `verdicts` (how many were written). A run whose `judgings` name another tree than the one at HEAD gets no further verdict: the command stops with exit code 2 and names the trees, because the verdicts of two judges are not mixed in one run. A run with verdicts and no `judgings` is stopped the same way. `--rejudge` judges such a run again from the start.
 
 `judge/judges.json` says how the judge of a target is started: `command`, `arguments`, the `targets` it serves, the files it `requires`, and `batch`. The working folder of the judge is the folder of the experiments, and paths under it are passed relative to it, with forward slashes.
 
@@ -251,17 +257,24 @@ exp check runs/2026-12-18-headline
 
 The status is that of the verdict after normalization (`"outcomeBasis": "normalized"`, which `exp run init` writes and which a manifest without the field is read as). With `"outcomeBasis": "received"`, a deviation, it is that of the verdict as received. `ratings.tsv` keeps the status under that basis.
 
-**`exp summary <run folder>`** writes `summary.md` from `attempts.tsv`, `cells.tsv`, `items.tsv` and, where the run has it, `timings.tsv`. It has one section per population and variant, and populations are never pooled.
+**`exp summary <run folder> [--allow-unjudged]`** writes `summary.md` from `attempts.tsv`, `cells.tsv`, `items.tsv`, the verdicts after normalization (for their repairs), `run.json` and, where the run has it, `timings.tsv`. It has one section per population and variant, and populations are never pooled. The settings of a producer (its channel, model and price list) are read from `producerSettings` of `run.json`, and from `producers/` only for a producer the run has no copy of, which the header names.
+
+While an attempt with a reply (`ok`, `truncated`) lacks a verdict as received or after normalization in `items.tsv`, the summary is not written: the attempts are listed and the exit code is 1. `--allow-unjudged` writes it with their count in the header; they enter no share.
+
+Before the sections stand: the header table (with `judgings` and the settings source), the `deviations` and the `assistance` of `run.json` as lists, the table *Producers* (channel and model from the settings, rows by status, the state `complete` or `partial` with its counts and the number of cells where it has every attempt judged, the first and the last start of its attempts, the date and the prices of its price list, where its settings come from) and the table *Normalization* (per producer, population and variant: the verdicts after normalization that record a repair, and the cells that reached level 3, best of n, as received and after normalization).
 
 | Table | Content |
 |---|---|
 | Attempts | per producer: rows of the ledger by status, attempts judged, cells without a reply |
-| Correctness, as received and normalized | attempts by highest level, attempts whose every item agrees, items that agree, per attempt and best of n per cell, each with a 95 % interval. Where producers differ in their cells, also over the cells all of them have. |
+| Correctness, as received and normalized | attempts by highest level, attempts whose every item agrees, items that agree, per attempt and best of n per cell, each with a 95 % interval. A figure best of n stands over the cells where the producer has every attempt with a reply and a verdict (`Cells`: `k of m, with every attempt` where some lack one); a figure per attempt over every judged attempt. Where producers differ in their cells, also over the cells all of them have. |
+| Items at level 4 by kind of reference | per producer, items that agree per attempt under the verdict the outcome is read from, apart by `referenceVerified` of the item (`source-run`, `canonical`, `unverified`, not stated), read from `input.json` as it stood at the commit of the run (`git show`), or as it stands where git cannot give it |
 | Correctness by the training cutoff | per producer after normalization: the items that agree per attempt over the cells whose input was first public by the cutoff of its model (`trainingCutoffs`, against `origin.firstPublic`; a month counts whole), over those public after it, and the cells of no date; "not stated" where the run has no cutoff |
-| Paired differences | every pair of producers over the cells both have a verdict for |
+| Paired differences | every pair of producers over the cells both have a verdict for; a figure best of n over the cells where both have every attempt |
 | Outcome of items | once an item has an outcome |
-| Time | per producer and channel: median, quartiles and sum of `seconds`, for all attempts with a reply, for the first attempt of a cell and for the later ones, and the median time to the first token |
-| Tokens and cost | per producer, channel and cost basis: requests, sums of tokens, sum of cost, cost per cell, per item and per correct item as received and after normalization. A cost below 0.0001 USD keeps three significant digits. The earlier requests at the head of a note are added. An attempt of `tools` counts the requests its note names. |
+| Time | per producer and channel: median, quartiles and sum of `seconds`, for all attempts with a reply, for the first attempt of a cell and for the later ones, and the median time to the first token. The first attempt of a cell is the one with the earliest `startedUtc` within the cell and the producer (attempts are made in random order); rows without a start follow, by `n`. |
+| Time per item and to a correct translation | per producer and channel: seconds per item (the seconds of the timed attempts with a verdict over the items of their inputs), and the derived time to a correct translation (METHODOLOGY 7): per cell the mean time of its attempts over the share of its attempts that are correct (every item agrees; level 3 for an input without items), its median and quartiles over the cells with a correct attempt, and the cells without one |
+| Tokens of the first and the later attempts of a cell | per producer and channel: median and sum of tokens in, out and read from a cache, for the first and the later attempts, and the attempts with a cache read |
+| Tokens and cost | per producer, channel and cost basis: requests, the requests with tokens unknown (an interrupted request, a row without tokens; `n/a` for the tool), sums of tokens, sum of cost, cost per cell, per item and per correct item as received and after normalization. The basis `list price` of the channel `subscription` is written `list-price equivalent`. A cost below 0.0001 USD keeps three significant digits. The earlier requests at the head of a note are added. An attempt of `tools` counts the requests its note names. |
 | Timings of the tool | every numeric column of `timings.tsv`, over the rows of the cells of the section |
 | Difference between variants | per population and producer, over the pairs of an input and a target judged under both variants |
 
@@ -272,7 +285,7 @@ The status is that of the verdict after normalization (`"outcomeBasis": "normali
 - A share is written as `count/denominator (percent)`.
 - The interval is the percentile interval of 2000 resamples of cells, drawn with the generator of the sample, seeded with `seed` of `run.json` (`--seed` names another) and the names of the section. Attempts of one cell stay together.
 - Quantiles are interpolated linearly between the two nearest order statistics.
-- The same run gives the same file. The header holds the name of the run, the protocol, the commit, the templates, the producers and the seeds, the attempts of a producer that has its own number, the cells a producer could not take (`excludedCells`), and the sentences of `assistance`, and no machine name, no path and no time of writing.
+- The same run gives the same file. The header holds the name of the run, the protocol, the commit, the templates, the producers and the seeds, the attempts of a producer that has its own number, the cells a producer could not take (`excludedCells`), where the settings come from and the judgings, and no machine name, no path and no time of writing.
 - A producer of `addedProducers` is marked in the header as added, with the date, the commit and its attempts per cell, and a line under *How to read* says what an added producer may have seen and that its times are compared only at one site (METHODOLOGY 10.1).
 
 **`exp check <folder>`** is the privacy check before a commit. It reads every text file under the folder, outside `.git`, `bin`, `obj` and `node_modules` and outside the folders git does not hold: every `work/` (of a run: files extracted from replies, transcripts, logs, the batch files of the judges), `corpus/` beside `prompts/corpus.json`, and a folder that a `.gitignore` of the folder or above it names by its plain name (`out/` of a self-test). It names the folders it left out for that reason, and prints file, line and kind of every finding, never the value:
@@ -280,9 +293,10 @@ The status is that of the verdict after normalization (`"outcomeBasis": "normali
 | Kind | Found by |
 |---|---|
 | e-mail address | an address outside `Exp/Templates/allowed-emails.txt` (`--allowed-emails <file>` names another list). An entry is an address, or `@domain` for a domain and its subdomains. |
-| string that looks like a key | `sk-` and twenty or more characters, `Bearer` and a token, a token of a code host or a cloud account, a long value after `key`, `token`, `secret` or `password` |
-| absolute path of a user profile | a path into the folder of a user under Windows, Linux or macOS |
+| string that looks like a key | `sk-` and twenty or more characters, `Bearer` and a token, a token of a code host or a cloud account, a long value after `key`, `token`, `secret` or `password` (not after a hyphen: the `unique-key` of a mapping names a constraint) |
+| absolute path of a user profile | a path into the folder of a user under Windows (`C:\Users\<user>`, `C:/Users/<user>`), Git Bash or WSL (`/c/Users/<user>`, `/mnt/c/Users/<user>`), Linux (`/home/<user>`) or macOS (`/Users/<user>`) |
 | machine name, user name | the names of the machine and of the user the check runs as, of three or more characters |
+| private name | a name of the environment variable `EXPERIMENTS_PRIVATE_NAMES` (comma separated, three or more characters each): the names of the other machine and its user, set on each machine and never written into git |
 
 The exit code is 1 with a finding. An address in the source code of a third-party excerpt is a finding until its domain or the address is put on the list. There is no allow-list of keys: a dummy credential in a test is written so that it does not look like a key (`Bearer stub-credential`).
 

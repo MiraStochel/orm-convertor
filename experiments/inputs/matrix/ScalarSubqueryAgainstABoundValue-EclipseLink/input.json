@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindScalarSubqueryAgainstABoundValue.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindScalarSubqueryAgainstABoundValue",
+      "name": "FindResult",
       "args": { "minLines": 2 },
       "ordered": false,
       "fields": [ "CompanyId", "OrderId", "CustomerId", "PlacedAt", "IsCancelled" ],
       "returns": "entity",
-      "reference": "reference/FindScalarSubqueryAgainstABoundValue.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

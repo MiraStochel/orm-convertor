@@ -1,18 +1,3 @@
--- Excerpt note: taken from cwoodruff/ChinookDatabase at 8065767, Scripts/Chinook_SqlServer.sql -
--- the database the Web API's README points at (Chinook Database 1.4 by Luis Rocha, MIT).
--- Changed: the eleven CREATE TABLE statements and the foreign keys are kept; the database
--- creation, the indexes and the inserted rows are left out, and every table is qualified with
--- {{schema}}, the schema the caller creates, where the script creates in dbo. The single-column
--- primary keys are renamed from <Table>Id to Id - AlbumId to Album.Id, ArtistId to Artist.Id
--- and so on -, because that is the variant the project runs against: every entity declares
--- [Key] public int Id, its fluent configuration maps the table under that name, and its Dapper
--- statements say Album.Id; PlaylistTrack keeps PlaylistId and TrackId, which are foreign keys
--- as well. The foreign key columns, the types, the lengths, the nullability and the constraint
--- names are the script's own.
---
--- The test suites put these tables, empty, into a schema of their own as the catalog of the
--- excerpt.
-
 CREATE TABLE [{{schema}}].[Album]
 (
     [Id] INT NOT NULL,

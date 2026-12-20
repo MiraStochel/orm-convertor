@@ -1,6 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Assets/ImageAsset.cs.
-// Changed: the property typed with an enum outside the excerpt is written with the type of its column,
-// marked where it stands. See README.md in the folder.
 namespace Cofoundry.Domain.Data;
 
 /// <summary>
@@ -53,9 +50,6 @@ public class ImageAsset : IUpdateAuditable
     /// The focal point to use when using dynamic cropping
     /// by default. 
     /// </summary>
-    // Excerpt note: the project types this property with its enum ImageAnchorLocation, which is not part of
-    // the excerpt; it is written as int?, the type of its column ImageCropAnchorLocationId.
-    // Original: public ImageAnchorLocation? DefaultAnchorLocation { get; set; }
     public int? DefaultAnchorLocation { get; set; }
 
     /// <summary>

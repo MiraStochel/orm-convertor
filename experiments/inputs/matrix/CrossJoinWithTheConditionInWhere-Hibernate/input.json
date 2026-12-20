@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindCrossJoinWithTheConditionInWhere.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindCrossJoinWithTheConditionInWhere",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Text", "CustomerId" ],
       "returns": "projection",
-      "reference": "reference/FindCrossJoinWithTheConditionInWhere.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

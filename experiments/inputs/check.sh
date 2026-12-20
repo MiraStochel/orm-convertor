@@ -9,7 +9,7 @@
 #
 # A reply check/<reply>/reply.md is judged after normalization, for the target its rows name,
 # in one batch per judge.
-# The .NET judge needs EXPERIMENTS_SQLSERVER (default: LocalDB), the Java judge needs Docker and
+# The .NET judge needs EXPERIMENTS_SQLSERVER (default: the server of judge/compose.yml), the Java judge needs Docker and
 # the SQL Server of ../judge/compose.yml. Verdicts and extracted files go to work/input-checks/
 # of the folder experiments/, which git ignores.
 #

@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindDistinctProjection.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindDistinctProjection",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId" ],
       "returns": "projection",
-      "reference": "reference/FindDistinctProjection.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

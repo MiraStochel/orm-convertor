@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/PageTemplates/PageTemplateMap.cs.
-// Changed: the relation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
 using Cofoundry.Core.EntityFramework;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -33,6 +31,5 @@ public class PageTemplateMap : IEntityTypeConfiguration<PageTemplate>
         builder.Property(s => s.CreateDate).IsUtc();
         builder.Property(s => s.UpdateDate).IsUtc();
 
-        // Excerpt note: the relation to CustomEntityDefinition is left out with its navigation (see PageTemplate.cs).
     }
 }

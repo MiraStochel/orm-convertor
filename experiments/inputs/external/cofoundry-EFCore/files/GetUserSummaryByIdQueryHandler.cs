@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Users/Queries/GetUserSummaryByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -34,8 +30,8 @@ public class GetUserSummaryByIdQueryHandler
         var dbResult = await _dbContext
             .Users
             .AsNoTracking()
-            .Include(u => u.Role).Include(u => u.Creator) // Excerpt note: was .IncludeForSummary()
-            .Where(u => u.UserId == query.UserId) // Excerpt note: was .FilterById(query.UserId)
+            .Include(u => u.Role).Include(u => u.Creator)
+            .Where(u => u.UserId == query.UserId)
             .SingleOrDefaultAsync();
         var user = _userSummaryMapper.Map(dbResult);
 

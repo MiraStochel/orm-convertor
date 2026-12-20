@@ -22,6 +22,7 @@ final class EclipseLinkHost extends JpaHost {
     void configure(Map<String, Object> properties, ClassLoader loader) {
         properties.put("eclipselink.classloader", loader);
         properties.put("eclipselink.weaving", "false");
+        properties.put("eclipselink.cache.shared.default", "false");
         properties.put("eclipselink.target-database", "SQLServer");
         properties.put("eclipselink.logging.logger", EclipseLinkSqlLog.class.getName());
         properties.put("eclipselink.logging.level", "WARNING");

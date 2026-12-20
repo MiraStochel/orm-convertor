@@ -1,6 +1,4 @@
-﻿// Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataEF/ChinookContext.cs.
-// Unchanged apart from this note.
-using System.Threading;
+﻿using System.Threading;
 using Chinook.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 

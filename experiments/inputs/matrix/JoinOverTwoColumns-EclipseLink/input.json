@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindJoinOverTwoColumns.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindJoinOverTwoColumns",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Text", "CustomerId" ],
       "returns": "projection",
-      "reference": "reference/FindJoinOverTwoColumns.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

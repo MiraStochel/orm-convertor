@@ -38,18 +38,19 @@ attempt make <run folder> --producer <key> [options]
 | `--order random\|ledger` | order of the attempts. Default `random` |
 | `--seed <n>` | seed of the random order. Default: `seed` of `run.json`. Without both: the clock, printed |
 | `--dry-run` | checks the producer file as the channel reads it (what a request would carry, the settings of the driver; not the key, the client or the server), checks the prompts, for the tool reads the input of every waiting cell and makes its units, lists the attempts in their order, sends and writes nothing. The way to check a new producer file |
-| `--retry-failed` | also makes the attempts with the status `failed` |
+| `--retry-failed` | also makes the attempts with the status `failed`: those without a reply for a cause of the infrastructure. A reply cut by the time bound is `truncated` and is not made again |
 | `--retry-refused` | also makes the attempts with the status `refused` |
 | `--measure-context` | protocol `client`: one attempt whose context is printed, not judged |
 | `--cold` | protocol `orm-convertor-http`: restarts the instance before the first request of every cell |
 | `--producers <folder>` | producer files. Default `../../producers` of the run folder |
-| `--inputs <folder>` | inputs. Default `../../inputs` of the run folder |
+| `--inputs <folder>` | inputs. Default: the inputs of the commit of the run, taken out of git into `work/inputs-<12 characters of the commit>/` of the run on first use; the working tree's `../../inputs` where the run names no commit or git cannot give it, with a line that says so (drivers/README.md, *The inputs of a run*). The tool and the tool `check` read the input files from there |
 | `--max-consecutive-failures <n>` | stops after n failed requests in a row. Default 3 |
 
 Exit code: `0` every waiting attempt was made and counts. `3` an attempt failed, was refused, or still waits. `2` the call, the producer file or a file of the run is wrong, and nothing further was sent.
 
 ## What a call does
 
+0. **Settings of the run.** Where `run.json` holds a copy of the producer file (`producerSettings`, written by `exp run init` and `exp run add-producer`), the cost is priced by the price list and the machine rate of that copy, and a producer file that defines another request than the copy stops the call with exit code 2 and nothing sent: every field but `note`, `prices`, `machine` and the operational fields of `extra` (`measuredContext`, `volatilePatterns`, `stopAfterAttempts`, `pauseSecondsBetweenAttempts`, `stopAtUtilization`, `stopAtUtilizationOf`, `timeoutSeconds`, `workingDirectory`, `workingDirectoryVariable`, `keepEnvironment`, `instructionFiles`) is compared. A changed request is a new producer key.
 1. **Selection.** The rows whose `producer` is the key and whose `status` is empty. A row with a status is never sent again, unless `--retry-failed` or `--retry-refused` names its status. A row that `exp repair` carried (its note begins `carried from `) was no request and is never selected. Rows of the variant `tools` stop the call with exit code 2 and nothing sent where the protocol does not serve the variant (`client`; `exp run init` and `exp run add-producer` give such a producer no row of it), and need the judges and the corpus: `judge/judges.json` is found and the judge of every waiting target is checked, and so are the files of the corpus of every waiting target, before the first request (*The variant `tools`*).
 2. **Order.** Random by default: a Fisher-Yates shuffle of the waiting rows by xoshiro256**, seeded through SplitMix64. The generator is part of the program, so a seed gives the same order on every runtime. The seed is printed and written to `work/logs/`.
 3. **Prompt check.** Before the first request, the SHA-256 of every waiting prompt is compared with `promptSha256`. A mismatch stops the call with exit code 2 and nothing sent. The bytes sent are the bytes the hash names. Where a checkout turned the line ends of the file into CRLF and the LF form has the recorded hash, the LF form is sent.
@@ -63,9 +64,11 @@ The ledger is read by its header. A column the driver does not know is kept. A c
 | Status | When | Files |
 |---|---|---|
 | `ok` | the channel gave a complete reply | `reply.md` |
-| `truncated` | the channel names the output cap as the stop reason (`length`, `max_tokens`). Variant `tools`: also a call past the bound of tool calls | `reply.md` |
-| `refused` | the driver did not accept the attempt: the capture check, the turn count, the version or the catalog state of the tool's instance, a control request | `refused-<k>.txt` with the reason, `refused-<k>.md` with the reply |
-| `failed` | the request failed: network error, status outside 2xx, an error event, a stream that broke, a timeout, a client that exits with an error. Variant `tools`: also a request of the loop that failed, or a tool that could not be run (the call stops) | none. A partial reply goes to `work/transcripts/` |
+| `truncated` | the channel names the output cap as the stop reason (`length`, `max_tokens`), or the time bound (`timeoutSeconds`) cut the reply after the output had begun (a first token, text or reasoning; for a client a message of the assistant, a streamed event or a count of thinking tokens): the reply is the text received, and `note` says `cut by the time bound of <n> s after the output began`. Variant `tools`: also a call past the bound of tool calls, and a request of the loop cut so, whose text (or the last text of the loop) is the reply | `reply.md` |
+| `refused` | the driver did not accept the attempt: the capture check, the turn count, a name of `prompts/forbidden.txt` in the reply (any letter case), the version or the catalog state of the tool's instance, a control request | `refused-<k>.txt` with the reason, `refused-<k>.md` with the reply |
+| `failed` | no reply, for a cause of the infrastructure: a status outside 2xx, an error event, a connection that broke, a stream that ended early, no output within the time bound, a client process that exits with an error, prints no result or reports an error. `note` begins with the cause (`cause: HTTP error before any output; …`, `cause: the connection; …`, `cause: no output within the time bound; …`, `cause: the client process; …`). Variant `tools`: also a request of the loop that failed so, or a tool that could not be run (the call stops) | none. A partial reply goes to `work/transcripts/` |
+
+A failed row is the only one `--retry-failed` makes again, and it enters no share of the summary. A truncated row is judged and counts like any other: a reply cut by the time bound is a result of the producer, as one cut at the output cap.
 
 A refusal by the model's safety classifier (`stop_reason` `refusal`) is a reply: status `ok`, the stop reason in `note`.
 
@@ -74,8 +77,8 @@ A refusal by the model's safety classifier (`stop_reason` `refusal`) is a reply:
 ### Every request is accounted for
 
 - A failed or refused request keeps its row, with `seconds`, the tokens and the cost the channel reported, and the reason in `note`.
-- When such a row is made again, what it recorded moves into the head of `note`: `earlier requests: <f> failed, <r> refused, <i> interrupted, tokensIn <n>, tokensOut <n>, costUsd <x>`. The sums grow with every repetition. A summary that adds up cost adds these.
-- `interrupted` counts a request that was out when the driver was stopped: the row had a start and no status. Its tokens are unknown.
+- When such a row is made again, what it recorded moves into the head of `note`: `earlier requests: <f> failed, <r> refused, <i> interrupted, tokensIn <n>, tokensOut <n>, costUsd <x>`, and `, unknown <k>` where k of these requests have no tokens on record. The sums grow with every repetition and cover the requests with tokens; where none has any, they are written empty (`tokensIn , tokensOut , costUsd , unknown 1`), never as zero. A summary that adds up cost adds these and counts the unknown ones beside the sums.
+- `interrupted` counts a request that was out when the driver was stopped: the row had a start and no status. Its tokens are unknown. A failed or refused row without tokens is unknown too.
 
 ### Ledger columns
 
@@ -180,9 +183,9 @@ Channel `subscription`. One call of a command-line client per attempt, described
 | `stopAtUtilizationOf` | the same share for a window by its name, which takes precedence: `{ "five_hour": 0.9 }` |
 
 - **Working directory.** Checked before the client is asked for its version and before every attempt: it exists, it is empty, and neither it nor any folder above it holds `.git`, `AGENTS.md`, a Markdown file whose name begins with the name of the command in capitals (the instruction file a client reads on its own), or a name of `instructionFiles`. Otherwise the call stops with exit code 2 and the client does not run.
-- **The call.** The prompt bytes go to the standard input. The clock runs around the process. A client that does not finish within `timeoutSeconds` is stopped with its process tree, and the attempt is `failed`.
-- **The result.** The standard output is read as one JSON object, a JSON array of events, or one JSON event per line. The result is the event of the type `result`: `result` (the reply), `is_error` (`failed`), `num_turns` (other than 1: `refused`), `stop_reason` (`max_tokens`: `truncated`), `usage` (`input_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`, `output_tokens`, `output_tokens_details.thinking_tokens`), `total_cost_usd`, `modelUsage`.
-- **Cost.** `costUsd` is `total_cost_usd`, the list-price equivalent the client reports. `costBasis` is `list price`. It is never `billed`. Where the client reports no cost and the producer file has `prices`, the cost is computed from them and `note` says so.
+- **The call.** The prompt bytes go to the standard input. The clock runs around the process. A client that does not finish within `timeoutSeconds` is stopped with its process tree, and what it printed is read: where the output had begun, the attempt is `truncated` with the text of the messages of the assistant it printed and the usage of the last of them; otherwise it is `failed` (`cause: no output within the time bound`).
+- **The result.** The standard output is read as one JSON object, a JSON array of events, or one JSON event per line. The result is the event of the type `result`: `result` (the reply), `is_error` (`failed`, with `subtype` and `api_error_status` in `note`), `num_turns` (other than 1: `refused`), `stop_reason` (`max_tokens`: `truncated`), `usage` (`input_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`, `output_tokens`, `output_tokens_details.thinking_tokens`), `total_cost_usd`, `modelUsage`.
+- **Cost.** `costUsd` is computed from the tokens by the price list of the producer as for the channel `api`: every input token, those read from and written to a cache included, at the plain input price, and the output tokens at the output price, without the cache pricing the client applies. `costBasis` is `list price`; the summary calls it a list-price equivalent, because a subscription bills none. It is never `billed`. The figure the client reports itself (`total_cost_usd`, with its cache pricing) stands in `note` as `client cost <x>`.
 - **Usage windows.** Every `utilization` the output states is written to `note` with the name of its window. The share an event states for the window it is about goes under the name of that window (`rateLimitType`). With `stopAtUtilization` the call stops once a window is at the bound, with `stopAtUtilizationOf` at the bound of that window. A window the client lists under `others`, a scope the request did not draw on (the weekly window of another model), is written with `(not of this call)` and stops nothing.
 - **Frontend.** The client is asked for its version once per call. `frontend` is the name of the command and the first line of the answer.
 
@@ -197,10 +200,12 @@ An attempt is accepted only when all of these hold:
 3. The request carries no tools and no MCP servers.
 4. Every message has the role `user` or `system`, and every block is text.
 5. Every other text block (the blocks of `system`, reminders beside the prompt, an environment section) has, after normalization, a SHA-256 listed in `measuredContext`.
+6. The request asks for what the producer settings set: `model` equal to `model`, `max_tokens` equal to `maxTokens`, `output_config.effort` equal to `effort`, and `thinking.type` equal to `extra.thinking.type` where the settings name one, or not absent and not `disabled` where they set an effort. A client that falls back to another model or setting does not stand for the producer.
+7. No other request carries `messages` (a second completion whose tokens the usage of the reply may not hold), a count of tokens (`…/count_tokens`) aside.
 
 Normalization of a block: CRLF to LF. The working directory, in the forms a client writes it, becomes `<cwd>`. E-mail addresses become `<email>`. Dates (ISO with or without a time, `8/12/2026`, `8. 12. 2026`, `December 8, 2026`, `8 Dec 2026`) become `<date>`. Matches of `volatilePatterns` become `<volatile>`. Surrounding white space is trimmed. The hash is over the UTF-8 bytes of the result.
 
-A rejected attempt has the status `refused`, the reasons in `note` and in `refused-<k>.txt`, and its tokens and cost in the row. An accepted one has `capture accepted: 1 request, <n> context blocks, <m> characters` in `note`. Without `capture` the row carries `unverified context`.
+A rejected attempt has the status `refused`, the reasons in `note` and in `refused-<k>.txt`, and its tokens and cost in the row. An accepted one has `capture accepted: 1 request, <n> context blocks, <m> characters` in `note`, and, where the client sent other requests, their method and path: Claude Code sends `HEAD /api/hello`, with no body and no model, before the request to the model. Without `capture` the row carries `unverified context`.
 
 `--measure-context` makes one attempt, prints every block beside the prompt (place, size, hash, normalized text) and the line `"measuredContext": [...]` for the producer file, and writes the same to `work/captures/<attempt>.context.json`. The attempt is a control request: its row is `refused` with its tokens and cost, and `--retry-refused` makes it again once the producer file holds the hashes. The size of the measured context goes into the run manifest by hand.
 
@@ -258,7 +263,7 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 |---|---|---|
 | `openai`, `anthropic` with `prices` | (`tokensIn` × `usdPerMillionIn` + `tokensOut` × `usdPerMillionOut`) / 1 000 000, at the prices of `prices.above` where the request has more input tokens than its `inputTokens`. An attempt of `tools`: the sum of its requests, each priced so on its own | `list price` |
 | `openai` on the channel `local` with `machine` | `seconds` × `watts` / 3 600 000 × `usdPerKwh` | `machine` |
-| `client` | `total_cost_usd` as the client reports it | `list price` |
+| `client` with `prices` | as `anthropic`, from the tokens the client reports; `total_cost_usd` of the client goes into `note` as `client cost` | `list price` (a list-price equivalent) |
 | `orm-convertor-http` with `machine` | `seconds` × `watts` / 3 600 000 × `usdPerKwh`, with `seconds` of the first request | `machine` |
 | none of the above | empty | empty |
 
@@ -269,6 +274,7 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 ## Limits
 
 - No request is repeated by the driver. A rate limit is a `failed` row, and `--retry-failed` is a new call.
+- Every reply is read for the names of `prompts/forbidden.txt` of the folder of the experiments (two levels above the run), in any letter case, before it is stored: a reply that holds one is `refused`.
 - Reasoning that a server writes into the content of the reply itself, for example between `<think>` tags, is part of the reply as received. A local server is configured to send it apart.
 - The time to the first token counts streamed reasoning. A model whose reasoning is not streamed shows the wait as the time to the first token of the reply.
 - The capture check knows text blocks only. A client that sends its context in another form is refused.

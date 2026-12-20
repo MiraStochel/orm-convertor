@@ -41,6 +41,7 @@ public sealed class ClientTests : IDisposable
         ["model"] = "stub-model-1",
         ["effort"] = "high",
         ["maxTokens"] = 32000,
+        ["prices"] = new JsonObject { ["date"] = "2026-01-01", ["source"] = "test", ["usdPerMillionIn"] = 2, ["usdPerMillionOut"] = 10 },
         ["extra"] = new JsonObject
         {
             ["command"] = "dotnet",
@@ -107,15 +108,18 @@ public sealed class ClientTests : IDisposable
             Assert.Equal("40", row["tokensOut"]);
             Assert.Equal("5", row["tokensReasoning"]);
 
-            // The list-price equivalent the client reports, never called billed.
-            Assert.Equal("0.0125", row["costUsd"]);
+            // The list-price equivalent, computed from the tokens as for the channel api: 60 input tokens, the
+            // cache included, at 2 USD and 40 output tokens at 10 USD per million. The client's own figure is in the note.
+            Assert.Equal("0.00052", row["costUsd"]);
             Assert.Equal("list price", row["costBasis"]);
+            Assert.Contains("client cost 0.0125", row["note"]);
             Assert.Contains("capture accepted: 1 request, 3 context blocks", row["note"]);
+            Assert.Contains("1 other requests (HEAD /api/hello, no body; none to the model)", row["note"]);
             Assert.NotEqual(string.Empty, row["seconds"]);
             Assert.Equal(string.Empty, row["secondsToFirstToken"]);
         }
 
-        Assert.StartsWith("earlier requests: 0 failed, 1 refused, 0 interrupted, tokensIn 60, tokensOut 40, costUsd 0.0125", run.Row(attempts[0])["note"]);
+        Assert.StartsWith("earlier requests: 0 failed, 1 refused, 0 interrupted, tokensIn 60, tokensOut 40, costUsd 0.00052", run.Row(attempts[0])["note"]);
 
         // The client got the prompt on its standard input byte for byte, its arguments filled from the producer file,
         // and an environment without the names the producer file removes.
@@ -147,6 +151,7 @@ public sealed class ClientTests : IDisposable
     [InlineData("two-requests", "2 requests to the model")]
     [InlineData("altered-prompt", "no user message carries the prompt unchanged")]
     [InlineData("two-turns", "took 2 turns")]
+    [InlineData("other-model", "asks for the model stub-model-fallback, the producer file for stub-model-1")]
     public async Task The_capture_check_refuses_an_attempt_that_breaks_the_protocol(string mode, string reason)
     {
         await using var upstream = await UpstreamAsync();
@@ -169,7 +174,61 @@ public sealed class ClientTests : IDisposable
 
         // The request was sent, so its tokens and its cost stay in the ledger.
         Assert.Equal("60", row["tokensIn"]);
-        Assert.Equal("0.0125", row["costUsd"]);
+        Assert.Equal("0.00052", row["costUsd"]);
+    }
+
+    /// <summary>A request with another output cap or effort than the producer file sets does not stand for the producer.</summary>
+    [Theory]
+    [InlineData("max", "the request has max_tokens 1000, the producer file 32000")]
+    [InlineData("effort", "the request has the effort low, the producer file high")]
+    public async Task A_captured_request_with_other_settings_than_the_producer_file_is_refused(string what, string reason)
+    {
+        await using var upstream = await UpstreamAsync();
+        var check = new CaptureCheck(working, [], []);
+        var measured = new JsonArray(
+            Text.Sha256(check.Normalize("You are a stub client.")),
+            Text.Sha256("# Environment\nWorking directory: <cwd>\nToday's date: <date>\nAccount: <email>"),
+            Text.Sha256("<system-reminder>\nuserEmail: <email>\n</system-reminder>"));
+        var settings = Settings(upstream.Url, measured: measured);
+        if (what == "max")
+        {
+            settings["extra"]!["environment"]!["STUB_MAX_OUTPUT"] = "1000";
+        }
+        else
+        {
+            var arguments = settings["extra"]!["args"]!.AsArray();
+            arguments[arguments.Select(node => node!.GetValue<string>()).ToList().IndexOf("{effort}")] = "low";
+        }
+
+        run.Producer("sub", settings);
+        var attempt = run.Cell("c0000000208", "sub", Prompt)[0];
+
+        var (exit, output, error) = await run.MakeAsync("sub");
+
+        Assert.True(exit == 3, output + error);
+        var row = run.Row(attempt);
+        Assert.Equal("refused", row["status"]);
+        Assert.Contains(reason, row["note"]);
+        Assert.DoesNotContain("was not measured", row["note"]);
+    }
+
+    /// <summary>The time bound stops a client after the model began: the attempt is truncated with the text received, not failed.</summary>
+    [Fact]
+    public async Task A_client_stopped_after_its_output_began_is_truncated_with_the_text_received()
+    {
+        var settings = Settings(null, "hang-after-output");
+        settings["extra"]!["timeoutSeconds"] = 5;
+        run.Producer("sub", settings);
+        var attempt = run.Cell("c0000000209", "sub", Prompt)[0];
+
+        var (exit, output, error) = await run.MakeAsync("sub");
+
+        Assert.True(exit == 0, output + error);
+        var row = run.Row(attempt);
+        Assert.Equal("truncated", row["status"]);
+        Assert.Contains("cut by the time bound of 5 s after the output began", row["note"]);
+        Assert.Equal("FILE: A.cs | CSharpEntity\n```csharp\nclass A", run.Reply(attempt));
+        Assert.Equal("10", row["tokensIn"]);
     }
 
     [Fact]
@@ -245,8 +304,8 @@ public sealed class ClientTests : IDisposable
     }
 
     [Theory]
-    [InlineData("exit", "exit code 7")]
-    [InlineData("error", "reported an error")]
+    [InlineData("exit", "cause: the client process; it ended with exit code 7")]
+    [InlineData("error", "cause: the client reported an error")]
     public async Task A_client_that_fails_leaves_a_failed_row(string mode, string reason)
     {
         run.Producer("sub", Settings(null, mode));
@@ -274,7 +333,8 @@ public sealed class ClientTests : IDisposable
         Assert.Equal(3, exit);
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(40));
         Assert.Equal("failed", run.Row(attempt)["status"]);
-        Assert.Contains("did not finish within 3 s", run.Row(attempt)["note"]);
+        Assert.Contains("cause: no output within the time bound", run.Row(attempt)["note"]);
+        Assert.Contains("within 3 s", run.Row(attempt)["note"]);
     }
 
     [Fact]

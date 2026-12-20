@@ -92,13 +92,14 @@ public class SummaryAndCheckTests
         Assert.Contains("| `model-a` | attempts whose highest level is 3 (accepted) | 3/3 (100.0 %) |", received);
         Assert.Contains("| `model-a` | attempts whose every item agrees | 2/3 (66.7 %) |", received);
         Assert.Contains("| `model-a` | items that agree, per attempt | 5/6 (83.3 %) | 75.0 to 100.0 % | 2 |", received);
-        Assert.Contains("| `model-a` | cells that reached level 3, best of n | 2/2 (100.0 %) |", received);
-        Assert.Contains("| `model-a` | cells whose every item agrees, best of n | 2/2 (100.0 %) |", received);
-        Assert.Contains("| `model-a` | items that agree, best of n | 4/4 (100.0 %) |", received);
+        // Best of n stands over the cells where the producer has every attempt judged: cell B has a refused attempt of model-a.
+        Assert.Contains("| `model-a` | cells that reached level 3, best of n | 1/1 (100.0 %) | 100.0 to 100.0 % | 1 of 2, with every attempt |", received);
+        Assert.Contains("| `model-a` | cells whose every item agrees, best of n | 1/1 (100.0 %) |", received);
+        Assert.Contains("| `model-a` | items that agree, best of n | 2/2 (100.0 %) |", received);
         Assert.Contains("| `model-b` | attempts whose highest level is 0 (unreadable) | 1/2 (50.0 %) |", received);
         Assert.Contains("| `model-b` | attempts whose highest level is 2 (compiled) | 1/2 (50.0 %) |", received);
         Assert.Contains("| `model-b` | items that agree, per attempt | 0/4 (0.0 %) | 0.0 to 0.0 % | 1 |", received);
-        Assert.Contains("Over the 1 cells every producer has a verdict for (as received):", received);
+        Assert.Contains("Over the 1 cells every producer has a verdict for (as received); a figure best of n over those of them where the producer has every attempt:", received);
         Assert.Contains("| `model-a` | items that agree, per attempt | 3/4 (75.0 %) | 75.0 to 75.0 % | 1 |", received);
 
         // The second verdict of the same artifacts, after normalization.
@@ -119,16 +120,17 @@ public class SummaryAndCheckTests
         Assert.Contains("| `model-a` | api | first of a cell | 2 | 2 | 20.0 | 15.0 | 25.0 | 40.0 | 1.5 (of 1) |", matrixSchema);
         Assert.Contains("| `model-a` | api | later of a cell | 1 | 1 | 20.0 | 20.0 | 20.0 | 20.0 | |", matrixSchema);
         Assert.Contains("| `model-b` | local | all | 2 | 2 | 6.0 | 5.5 | 6.5 | 12.0 | |", matrixSchema);
-        Assert.Contains("| `model-a` | api | list price | 5 | 2500 (of 3) | 500 (of 2) | | | | 0.4500 (of 4) | 0.2250 (0.4500/2 cells) | 0.0750 (0.4500/6 items) | 0.0900 (0.4500/5 correct items as received) | 0.0900 (0.4500/5 correct items normalized) |", matrixSchema);
-        Assert.Contains("| `model-b` | local | machine | 2 | | | | | | 0.0200 (of 2) | 0.0200 (0.0200/1 cells) | 0.0050 (0.0200/4 items) | none (0 correct items as received) | 0.0200 (0.0200/1 correct items normalized) |", matrixSchema);
-        Assert.Contains("| `model-b` | local | none | 1 | | | | | | | | | | |", matrixSchema);
+        // Two rows of model-a record no tokens: they are counted as unknown, beside the sums.
+        Assert.Contains("| `model-a` | api | list price | 5 | 2 | 2500 (of 3) | 500 (of 2) | | | | 0.4500 (of 4) | 0.2250 (0.4500/2 cells) | 0.0750 (0.4500/6 items) | 0.0900 (0.4500/5 correct items as received) | 0.0900 (0.4500/5 correct items normalized) |", matrixSchema);
+        Assert.Contains("| `model-b` | local | machine | 2 | 2 | | | | | | 0.0200 (of 2) | 0.0200 (0.0200/1 cells) | 0.0050 (0.0200/4 items) | none (0 correct items as received) | 0.0200 (0.0200/1 correct items normalized) |", matrixSchema);
+        Assert.Contains("| `model-b` | local | none | 1 | 1 | | | | | | | | | | |", matrixSchema);
         Assert.Contains("| `coldSeconds` | 2 | 2 | 2 | 1.5 | 2.5 | 4 |", matrixSchema);
         Assert.DoesNotContain("`note`", matrixSchema);
 
         // Populations are never pooled: the cell of `external` has a section and numbers of its own.
         Assert.Contains("| `model-a` | attempts whose highest level is 1 (read) | 1/1 (100.0 %) |", external);
         Assert.Contains("| `model-a` | items that agree, per attempt | 0/0 | none | 1 |", external);
-        Assert.Contains("| `model-a` | api | list price | 1 | | | | | | 0.2000 (of 1) | 0.2000 (0.2000/1 cells) | none (0 items) | none (0 correct items as received) | none (0 correct items normalized) |", external);
+        Assert.Contains("| `model-a` | api | list price | 1 | 1 | | | | | | 0.2000 (of 1) | 0.2000 (0.2000/1 cells) | none (0 items) | none (0 correct items as received) | none (0 correct items normalized) |", external);
         Assert.Contains("| `coldSeconds` | 1 | 1 | 9 | 9 | 9 | 9 |", external);
         Assert.DoesNotContain("model-b` | items", external);
 
@@ -184,7 +186,7 @@ public class SummaryAndCheckTests
 
         Assert.Equal(0, workspace.Exp("summary", run.Folder));
         Assert.Contains(
-            "| `tool` | tool | machine | 1 | | | | | | 0.0000152 (of 1) | 0.0000152 (0.0000152/1 cells) | 0.00000762 (0.0000152/2 items) | none (0 correct items as received) | 0.0000152 (0.0000152/1 correct items normalized) |",
+            "| `tool` | tool | machine | 1 | n/a | | | | | | 0.0000152 (of 1) | 0.0000152 (0.0000152/1 cells) | 0.00000762 (0.0000152/2 items) | none (0 correct items as received) | 0.0000152 (0.0000152/1 correct items normalized) |",
             File.ReadAllText(run.SummaryFile));
     }
 

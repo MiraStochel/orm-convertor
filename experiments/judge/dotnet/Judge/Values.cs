@@ -367,9 +367,10 @@ internal static class Values
         string text => new Norm(NormKind.Text, null, null, text, "string", nameof(String)),
         char single => new Norm(NormKind.Text, null, null, single.ToString(), "string", nameof(Char)),
         sbyte or byte or short or ushort or int or uint or long or ulong => new Norm(NormKind.Number, Convert.ToDecimal(value, Invariant), null, null, "integer", value.GetType().Name),
-        Enum => new Norm(NormKind.Number, Convert.ToDecimal(Convert.ChangeType(value, Enum.GetUnderlyingType(value.GetType()), Invariant), Invariant), null, null, "integer", value.GetType().Name),
+        Enum => new Norm(NormKind.Enum, Convert.ToDecimal(Convert.ChangeType(value, Enum.GetUnderlyingType(value.GetType()), Invariant), Invariant), null, value.ToString(), "enum", value.GetType().Name),
         decimal number => new Norm(NormKind.Number, number, null, null, "decimal", nameof(Decimal)),
-        float or double => Floating(Convert.ToDouble(value, Invariant), value.GetType().Name),
+        float single => Single(single),
+        double number => Floating(number, nameof(Double)),
         DateTime moment => new Norm(NormKind.Moment, null, null, moment.ToString("yyyy-MM-dd'T'HH:mm:ss.fff", Invariant), "moment", nameof(DateTime)),
         DateOnly day => new Norm(NormKind.Moment, null, null, day.ToDateTime(TimeOnly.MinValue).ToString("yyyy-MM-dd'T'HH:mm:ss.fff", Invariant), "moment", nameof(DateOnly)),
         DateTimeOffset offset => new Norm(NormKind.Moment, null, null, offset.ToString("yyyy-MM-dd'T'HH:mm:ss.fffzzz", Invariant), "moment", nameof(DateTimeOffset)),
@@ -392,11 +393,48 @@ internal static class Values
             : new Norm(NormKind.Number, null, number, null, "floating", clr);
     }
 
+    /// <summary>
+    /// A single-precision value as its shortest round-trip decimal text (0.1f is 0.1, not the
+    /// 0.100000001490116 of its exact widening), the value Java's Float.toString gives.
+    /// </summary>
+    private static Norm Single(float number)
+    {
+        if (float.IsNaN(number) || float.IsInfinity(number))
+        {
+            return new Norm(NormKind.Text, null, null, ((double)number).ToString(Invariant), "floating", nameof(Single));
+        }
+
+        var text = number.ToString("R", Invariant);
+        var asDouble = double.Parse(text, NumberStyles.Float, Invariant);
+        return decimal.TryParse(text, NumberStyles.Float, Invariant, out var asDecimal)
+            ? new Norm(NormKind.Number, asDecimal, asDouble, null, "floating", nameof(Single))
+            : new Norm(NormKind.Number, null, asDouble, null, "floating", nameof(Single));
+    }
+
     private static string Span(TimeSpan span)
         => (span.Days != 0 ? span.Days.ToString(Invariant) + "." : string.Empty) + span.ToString(@"hh\:mm\:ss\.fff", Invariant);
 
+    /// <summary>
+    /// Whether two values are equal by the rule both judges share (../values-parity.tsv): NULL
+    /// equals NULL alone; an enumeration equals a text by its name and a number by its
+    /// underlying number, another enumeration by its name; integers and decimals compare exactly;
+    /// a tolerance of 1e-9 relative (at least 1e-9 absolute) applies only where a side is floating
+    /// point; a flag equals a flag alone; text, moments, GUIDs and bytes compare by their text.
+    /// </summary>
     public static bool Same(Norm left, Norm right)
     {
+        if (left.Kind == NormKind.Enum || right.Kind == NormKind.Enum)
+        {
+            var e = left.Kind == NormKind.Enum ? left : right;
+            var o = left.Kind == NormKind.Enum ? right : left;
+            return o.Kind switch
+            {
+                NormKind.Enum or NormKind.Text => string.Equals(e.Text, o.Text, StringComparison.Ordinal),
+                NormKind.Number => o.Decimal is { } number ? number == e.Decimal : o.Double == (double)e.Decimal!.Value,
+                _ => false,
+            };
+        }
+
         if (left.Kind != right.Kind)
         {
             return false;
@@ -407,8 +445,9 @@ internal static class Values
             return string.Equals(left.Text, right.Text, StringComparison.Ordinal);
         }
 
-        if (left.Family == "integer" && right.Family == "integer")
+        if (left.Family != "floating" && right.Family != "floating")
         {
+            // Integers and decimals: exactly, 5 equals 5.0 and 3000000001 differs from 3000000000.
             return left.Decimal == right.Decimal;
         }
 
@@ -444,9 +483,10 @@ internal enum NormKind
     Number,
     Text,
     Moment,
+    Enum,
     Other,
 }
 
-/// <param name="Family">null, bool, integer, decimal, floating, string, moment, time, guid, bytes or other.</param>
+/// <param name="Family">null, bool, integer, decimal, floating, string, moment, time, guid, bytes, enum or other.</param>
 /// <param name="Clr">The CLR type the value came as.</param>
 internal sealed record Norm(NormKind Kind, decimal? Decimal, double? Double, string? Text, string Family, string Clr);

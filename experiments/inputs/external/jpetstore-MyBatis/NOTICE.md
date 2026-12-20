@@ -2,11 +2,23 @@
 
 The files under `files/` are an excerpt of a third-party project. They are not the whole project and not an unchanged copy of it. `LICENSE.txt` is the licence of the project.
 
-- Every file opens, after the project's own licence header where it has one, with a note that names the project, the commit and the path of the file, and says whether the file was changed. A changed place inside a file has a note of its own. A note begins with `Excerpt note:`.
-- `schema.sql` and `fixture.sql` are not files of the project. Their opening note says what they were made from. They hold tables and no rows.
+- The notes that name the project, the commit and the path of every file, say whether it was changed, and mark each changed place are in *Changes in the files* at the end of this document; the files hold none of them, so a prompt shows the code alone. A changed file of a project under the Apache License 2.0 keeps one line saying that it was modified from its original.
+- `schema.sql` is the project's schema script and `fixture.sql` its schema and sample data scripts, changed as *Changes in the files* says; `fixture.sql` opens with a note of what it was made from. The orders, order statuses and line items at the end of `fixture.sql` are not the project's: its sample data has none, and they were written for this input on 2026-12-20.
 - The description below was kept with the excerpt where this input was taken from. It covers the whole excerpt. This input holds the code files of `domain/` and `mapper/`, without their folders.
 - Where the description or a note says `README.md`, it means this document. "The tool" in them is the program the excerpt was first prepared for.
-- Changed for this input, in the files and in the description: the first word of a note, references to numbered records of the place of origin, and line endings.
+- Changed for this input, in the files and in the description: the first word of a note, references to numbered records of the place of origin, and line endings. On 2026-12-20 every table name of the mapper documents was qualified with `{{schema}}`, so that their SQL reads the schema the judge creates for an attempt, as every other input whose source holds SQL does.
+
+## The items of this input
+
+Written on 2026-12-20, so that this input is judged to level 4.
+
+- One item per `<select>` of the mapper documents but `getSequence`, named after its mapper method with an upper-case first letter (`getAccountByUsername` is the item `GetAccountByUsername`). `getSequence` takes a `Sequence` object, and an item's arguments are plain values a judge binds to a parameter of a plain type; no item calls it.
+- The arguments are values of the fixture. Each item returns at least one row, and a list at least two where the data allow.
+- `fields` are the properties of the domain class the statement fills, in the order of its select list, as the class names them. `GetInventoryQuantity` returns a number, read as the one field `value`, the label of its column. The nested `product` of an item, which the dotted aliases fill, is no field: the readers of both judges read a property of the row's own class.
+- `listOption` and `bannerOption` of `Account` are `boolean` properties over `int` columns, which MyBatis reads as `true` for a value other than 0; their references cast the column to `bit`.
+- `GetOrdersByUsername` is `ordered`: its `ORDER BY ORDERDATE` orders the two orders of `j2ee` it returns, whose dates differ and run against their keys. No other statement orders its rows.
+- The references are the statements as T-SQL with `@name` parameters. `check/source/reply.md` is the input's own files as a reply with MyBatis as the target; judged by the Java judge it agrees on every item, so every reference is `source-run`. The reply adds the project's `Cart.java` and `CartItem.java` at the same commit, which the domain classes use and the excerpt leaves out, and names the class of every `resultType` in full, because the judge registers no type alias.
+- The fixture's limits: every row of `inventory` has the quantity 10000, so `GetInventoryQuantity` over another item returns the same value; order 1003 has no order status, so the inner join of the order statements leaves it out.
 
 ---
 
@@ -111,3 +123,154 @@ OGNL
 //  DAMAGE.
 //--------------------------------------------------------------------------
 ```
+
+---
+
+## Changes in the files
+
+The notes below stood as comments in the files until 2026-12-20 and were moved here, so that a prompt holds the code without them. Each note is kept as it was written; "the tool" in them is the program the excerpt was first prepared for. A changed file keeps one line saying that it was modified from its original, as section 4(b) of the Apache License 2.0 asks.
+
+### `Account.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/Account.java.
+    Unchanged apart from this note.
+
+### `AccountMapper.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/AccountMapper.java.
+    Changed: the two parameters of getAccountByUsernameAndPassword are named by @Param, so the
+    mapper document can bind them by name. See README.md in the folder above.
+
+### `AccountMapper.xml`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/AccountMapper.xml.
+    Changed: the statements that write (updateAccount, insertAccount, updateProfile,
+    insertProfile, updateSignon, insertSignon) are left out; in the selects, the comma-separated
+    tables are written as INNER JOIN ... ON with the same conditions; #{param1} and #{param2}
+    become #{username} and #{password}. See README.md in the folder above.
+    Changed for this input on 2026-12-20: every table name is qualified with {{schema}}.
+
+### `Category.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/Category.java.
+    Unchanged apart from this note.
+
+### `CategoryMapper.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/CategoryMapper.java.
+    Unchanged apart from this note.
+
+### `CategoryMapper.xml`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/CategoryMapper.xml.
+    Unchanged apart from this note.
+    Changed for this input on 2026-12-20: every table name is qualified with {{schema}}. The line saying
+    that the file was modified from its original was added with it.
+
+### `Item.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/Item.java.
+    Unchanged apart from this note.
+
+### `ItemMapper.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/ItemMapper.java.
+    Unchanged apart from this note.
+
+### `ItemMapper.xml`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/ItemMapper.xml.
+    Changed: the statements that write (updateInventoryQuantity) are left out; in the selects,
+    the comma-separated tables are written as INNER JOIN ... ON with the same conditions;
+    #{value} becomes #{productId}; #{value} becomes #{itemId}. The columns the original leaves
+    bare and its dotted aliases ("product.productId") stay as they are. See README.md in the
+    folder above.
+    Changed for this input on 2026-12-20: every table name is qualified with {{schema}}.
+
+### `LineItem.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/LineItem.java.
+    Unchanged apart from this note.
+
+### `LineItemMapper.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/LineItemMapper.java.
+    Unchanged apart from this note.
+
+### `LineItemMapper.xml`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/LineItemMapper.xml.
+    Changed: the statements that write (insertLineItem) are left out. See README.md in the
+    folder above.
+    Changed for this input on 2026-12-20: every table name is qualified with {{schema}}.
+
+### `Order.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/Order.java.
+    Unchanged apart from this note.
+
+### `OrderMapper.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/OrderMapper.java.
+    Unchanged apart from this note.
+
+### `OrderMapper.xml`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/OrderMapper.xml.
+    Changed: the statements that write (insertOrder, insertOrderStatus) are left out; in the
+    selects, the comma-separated tables are written as INNER JOIN ... ON with the same
+    conditions; #{value} becomes #{orderId}; #{value} becomes #{username}. The columns the
+    original leaves bare stay as they are. See README.md in the folder above.
+    Changed for this input on 2026-12-20: every table name is qualified with {{schema}}.
+
+### `Product.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/Product.java.
+    Unchanged apart from this note.
+
+### `ProductMapper.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/ProductMapper.java.
+    Unchanged apart from this note.
+
+### `ProductMapper.xml`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/ProductMapper.xml.
+    Changed: in the selects, #{value} becomes #{categoryId}; #{value} becomes #{keywords}. See
+    README.md in the folder above.
+    Changed for this input on 2026-12-20: every table name is qualified with {{schema}}.
+
+### `Sequence.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/domain/Sequence.java.
+    Unchanged apart from this note.
+
+### `SequenceMapper.java`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/java/org/mybatis/jpetstore/mapper/SequenceMapper.java.
+    Unchanged apart from this note.
+
+### `SequenceMapper.xml`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/SequenceMapper.xml.
+    Changed: the statements that write (updateSequence) are left out. See README.md in the
+    folder above.
+    Changed for this input on 2026-12-20: every table name is qualified with {{schema}}.
+
+### `schema.sql`
+
+    Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/database/jpetstore-hsqldb-schema.sql.
+    Changed: the thirteen tables and their constraints are kept as the HSQLDB script writes them -
+    the types int, varchar(n), decimal(10,2) and date are T-SQL as they stand -, every table is
+    qualified with {{schema}}, the schema the caller creates, and the column timestamp of
+    orderstatus is bracketed, because unbracketed T-SQL reads a column named timestamp as the
+    rowversion shorthand. The four indexes are left out; the catalog reads none.
+
+    The test suites put these tables, empty, into a schema of their own as the catalog of the
+    excerpt.
+
+This note stood at the top of `schema.sql` until 2026-12-20, where a prompt of the variant `schema` showed it.
+
+### `fixture.sql`
+
+Written for this input on 2026-12-20: the tables of `schema.sql`, then every statement of the project's `src/main/resources/database/jpetstore-hsqldb-dataload.sql` at the same commit with its tables qualified with `{{schema}}`, then four orders of the two sample accounts, three order statuses and six line items, which are not the project's. Its opening note says the same.

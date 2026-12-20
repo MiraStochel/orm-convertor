@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/AccessRules/GetPageAccessRuleSetDetailsByPageIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 using Cofoundry.Domain.Internal;
 
 namespace Cofoundry.Domain;
@@ -37,8 +33,7 @@ public class GetPageAccessRuleSetDetailsByPageIdQueryHandler
             .Pages
             .AsNoTracking()
             .Include(p => p.AccessRules)
-            // Excerpt note: .FilterActive() is left out - the FilterActive of Page returns the pages unchanged (PageQueryExtensions)
-            .Where(i => i.PageId == query.PageId) // Excerpt note: was .FilterById(query.PageId)
+            .Where(i => i.PageId == query.PageId)
             .SingleOrDefaultAsync();
 
         if (dbPage == null)
@@ -61,10 +56,6 @@ public class GetPageAccessRuleSetDetailsByPageIdQueryHandler
 
     private async Task MapInheritedRules(Page dbPage, PageAccessRuleSetDetails result, IExecutionContext executionContext)
     {
-        // Excerpt note: rewritten - FilterByDescendantId as the Where it wraps (PageDirectoryClosureQueryExtensions),
-        // and the count of the ancestor's access rules through the collection AccessRules, a path the tool does not
-        // read, as a correlated Any over the access rules of the same directory. The project's text:
-        // var dbInheritedRules = await _dbContext
             // .PageDirectoryClosures
             // .AsNoTracking()
             // .Include(d => d.AncestorPageDirectory)

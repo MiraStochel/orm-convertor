@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindLikeWithABoundPrefix.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindLikeWithABoundPrefix",
+      "name": "FindResult",
       "args": { "prefix": "W" },
       "ordered": false,
       "fields": [ "ProductId", "ProductName", "Sku", "UnitPrice", "IsDiscontinued" ],
       "returns": "entity",
-      "reference": "reference/FindLikeWithABoundPrefix.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

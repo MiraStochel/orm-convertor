@@ -117,10 +117,17 @@ final class Db {
         }
     }
 
-    /** Drops the schema with everything in it and creates it again from the fixture; the same end state however often it runs. */
-    static void resetSchema(String schema, String fixtureScript) {
+    /**
+     * Drops the schema with everything in it and creates it again from the fixture; the same end
+     * state however often it runs. With a lock timeout above 0 (the reload after an item that
+     * changed the fixture) it waits that many seconds for a lock.
+     */
+    static void resetSchema(String schema, String fixtureScript, int lockTimeoutSeconds) {
         ensureDatabase();
         try (Connection connection = connect()) {
+            if (lockTimeoutSeconds > 0) {
+                execute(connection, "SET LOCK_TIMEOUT " + lockTimeoutSeconds * 1000 + ";");
+            }
             execute(connection, dropScript(schema));
             execute(connection, "CREATE SCHEMA [" + schema + "];");
             List<String> batches = batches(fixtureScript.replace("{{schema}}", schema));
@@ -145,6 +152,93 @@ final class Db {
             execute(connection, "SET LOCK_TIMEOUT 10000;");
             execute(connection, dropScript(schema));
         }
+    }
+
+    private static volatile String serverVersion;
+
+    /** SERVERPROPERTY('ProductVersion') of the server, read once per JVM. */
+    static String serverVersion() {
+        if (serverVersion != null) {
+            return serverVersion;
+        }
+        try (Connection connection = connect();
+             Statement statement = connection.createStatement();
+             ResultSet row = statement.executeQuery("SELECT CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(128));")) {
+            serverVersion = row.next() ? row.getString(1) : "unknown";
+            return serverVersion;
+        } catch (SQLException e) {
+            throw new JudgeException("the server of EXPERIMENTS_JDBC does not answer: " + e.getMessage(), e);
+        }
+    }
+
+    /** Null where the server answers a trivial query within 15 seconds, otherwise why not. */
+    static String unreachable() {
+        try {
+            String quick = url("master") + ";loginTimeout=15";
+            try (Connection connection = USER == null ? DriverManager.getConnection(quick) : DriverManager.getConnection(quick, USER, PASSWORD);
+                 Statement statement = connection.createStatement()) {
+                statement.setQueryTimeout(15);
+                statement.execute("SELECT 1;");
+                return null;
+            }
+        } catch (SQLException | RuntimeException e) {
+            return e.getMessage();
+        }
+    }
+
+    /**
+     * The fingerprint of the tables of a schema: per table its row count and
+     * the sum and the CHECKSUM_AGG of BINARY_CHECKSUM(*), read uncommitted so that a lock of an
+     * item past its time limit does not block it. CHECKSUM_AGG alone is blind to a change made to
+     * an even number of rows alike (it combines by exclusive or), the sum is not. A synonym (the
+     * fixture of a benchmark input) is no table: the data sets it names are read-only. A failure is the judge's: a JudgeException.
+     */
+    static Map<String, String> fingerprint(String schema) {
+        Map<String, String> tables = new java.util.TreeMap<>();
+        try (Connection connection = connect()) {
+            connection.setTransactionIsolation(Connection.TRANSACTION_READ_UNCOMMITTED);
+            List<String> names = new ArrayList<>();
+            try (PreparedStatement list = connection.prepareStatement("SELECT t.name FROM sys.tables AS t WHERE t.schema_id = SCHEMA_ID(?);")) {
+                list.setString(1, schema);
+                try (ResultSet rows = list.executeQuery()) {
+                    while (rows.next()) {
+                        names.add(rows.getString(1));
+                    }
+                }
+            }
+            for (String name : names) {
+                // The schema name is [A-Za-z0-9_] only; the table name is quoted with its brackets doubled.
+                String table = "[" + schema + "].[" + name.replace("]", "]]") + "]";
+                try (Statement statement = connection.createStatement()) {
+                    statement.setQueryTimeout(300);
+                    try (ResultSet row = statement.executeQuery("SELECT COUNT_BIG(*), SUM(CAST(BINARY_CHECKSUM(*) AS bigint)), CHECKSUM_AGG(BINARY_CHECKSUM(*)) FROM " + table + ";")) {
+                        row.next();
+                        long count = row.getLong(1);
+                        String sum = row.getString(2);
+                        String aggregate = row.getString(3);
+                        tables.put(name, count + " rows, checksums " + sum + " " + aggregate);
+                    }
+                }
+            }
+            return tables;
+        } catch (SQLException e) {
+            throw new JudgeException("the tables of the schema " + schema + " cannot be read after an item: " + e.getMessage(), e);
+        }
+    }
+
+    /** Null where two fingerprints are equal, otherwise the tables that differ, said briefly. */
+    static String changes(Map<String, String> before, Map<String, String> after) {
+        java.util.TreeSet<String> names = new java.util.TreeSet<>(before.keySet());
+        names.addAll(after.keySet());
+        List<String> changes = new ArrayList<>();
+        for (String name : names) {
+            String was = before.get(name);
+            String now = after.get(name);
+            if (!java.util.Objects.equals(was, now)) {
+                changes.add(name + ": " + (was == null ? "no table" : was) + " before, " + (now == null ? "no table" : now) + " after");
+            }
+        }
+        return changes.isEmpty() ? null : String.join("; ", changes);
     }
 
     private static final Pattern GO = Pattern.compile("^[ \\t]*GO[ \\t]*(?:--.*)?$", Pattern.CASE_INSENSITIVE | Pattern.MULTILINE);

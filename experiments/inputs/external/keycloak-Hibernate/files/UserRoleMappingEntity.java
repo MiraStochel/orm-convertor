@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserRoleMappingEntity.java.
- * Changed: of its 8 named queries, 5 that write are left out and 3 are rewritten, each with a note and, where rewritten, the original text above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.io.Serializable;
@@ -40,20 +36,9 @@ import jakarta.persistence.Table;
  * @version $Revision: 1 $
  */
 @NamedQueries({
-        // Excerpt note: rewritten - compares the key column, and takes the key as the parameter, instead of the whole entity.
-        //   was: select m from UserRoleMappingEntity m where m.user = :user and m.roleId = :roleId
         @NamedQuery(name = "userHasRole", query = "select m from UserRoleMappingEntity m where m.USER_ID = :userId and m.roleId = :roleId"),
-        // Excerpt note: rewritten - compares the key column, and takes the key as the parameter, instead of the whole entity.
-        //   was: select m from UserRoleMappingEntity m where m.user = :user
         @NamedQuery(name = "userRoleMappings", query = "select m from UserRoleMappingEntity m where m.USER_ID = :userId"),
-        // Excerpt note: rewritten - compares the key column, and takes the key as the parameter, instead of the whole entity.
-        //   was: select m.roleId from UserRoleMappingEntity m where m.user = :user
         @NamedQuery(name = "userRoleMappingIds", query = "select m.roleId from UserRoleMappingEntity m where m.USER_ID = :userId")
-        // Excerpt note: "deleteUserRoleMappingsByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserRoleMappingsByRealmAndLink" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserRoleMappingsByRole" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUserRoleMappingsByUser" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "grantRoleToAllUsers" is left out: it is a bulk insert statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 @Table(name="USER_ROLE_MAPPING")
 @Entity

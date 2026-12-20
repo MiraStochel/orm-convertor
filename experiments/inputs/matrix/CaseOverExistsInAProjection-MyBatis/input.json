@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindCaseOverExistsInAProjectionMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindCaseOverExistsInAProjection",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "LineNumber", "IsAllocated" ],
       "returns": "projection",
-      "reference": "reference/FindCaseOverExistsInAProjection.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -1,8 +1,4 @@
-﻿// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Domain/Pages/Queries/GetUpdatePageDraftVersionCommandByIdQueryHandler.cs.
-// Changed: the project's query extensions are written as the Where (OrderBy, Include) each one wraps,
-// and what the tool does not read is rewritten or left out, each change marked where it stands.
-// See README.md in the folder.
-using Cofoundry.Domain.Data;
+﻿using Cofoundry.Domain.Data;
 
 namespace Cofoundry.Domain.Internal;
 
@@ -21,13 +17,13 @@ public class GetUpdatePageDraftVersionCommandByIdQueryHandler
 
     public async Task<UpdatePageDraftVersionCommand?> ExecuteAsync(GetPatchableCommandByIdQuery<UpdatePageDraftVersionCommand> query, IExecutionContext executionContext)
     {
-        var draft = (int)WorkFlowStatus.Draft; // Excerpt note: evaluated into a local before the query (README, change 5)
+        var draft = (int)WorkFlowStatus.Draft;
         var command = await _dbContext
             .PageVersions
             .AsNoTracking()
-            .Where(v => !v.PageTemplate.IsArchived) // Excerpt note: was .FilterActive()
-            .Where(v => v.PageId == query.Id) // Excerpt note: was .FilterByPageId(query.Id)
-            .Where(p => p.WorkFlowStatusId == draft) // Excerpt note: was == (int)WorkFlowStatus.Draft
+            .Where(v => !v.PageTemplate.IsArchived)
+            .Where(v => v.PageId == query.Id)
+            .Where(p => p.WorkFlowStatusId == draft)
             .Select(v => new UpdatePageDraftVersionCommand
             {
                 MetaDescription = v.MetaDescription,

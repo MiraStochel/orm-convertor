@@ -2,7 +2,7 @@
 
 The files under `files/` are an excerpt of a third-party project. They are not the whole project and not an unchanged copy of it. `LICENSE.txt` is the licence of the project.
 
-- Every file opens, after the project's own licence header where it has one, with a note that names the project, the commit and the path of the file, and says whether the file was changed. A changed place inside a file has a note of its own. A note begins with `Excerpt note:`.
+- The notes that name the project, the commit and the path of every file, say whether it was changed, and mark each changed place are in *Changes in the files* at the end of this document; the files hold none of them, so a prompt shows the code alone. A changed file of a project under the Apache License 2.0 keeps one line saying that it was modified from its original.
 - `schema.sql` and `fixture.sql` are not files of the project. Their opening note says what they were made from. They hold tables and no rows.
 - The description below was kept with the excerpt where this input was taken from. It covers the whole excerpt. This input holds the code files of `Entities/` and `DataDapper/`, without their folders.
 - Where the description or a note says `README.md`, it means this document. "The tool" in them is the program the excerpt was first prepared for.
@@ -60,3 +60,168 @@ Upstream mistakes that do not keep the code from running stay as they are: `GetB
 the EF Core track repository and `GetByEmployeeId` of the invoice repository compare with the
 literal `5` instead of `id`, and the Dapper `GetByArtistId` of the track repository compares
 `A.Id`, another column than its method name promises.
+
+---
+
+## Changes in the files
+
+The notes below stood as comments in the files until 2026-12-20 and were moved here, so that a prompt holds the code without them. Each note is kept as it was written; "the tool" in them is the program the excerpt was first prepared for.
+
+### `Album.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Album.cs.
+    Unchanged apart from this note.
+
+### `AlbumRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/AlbumRepository.cs.
+    Changed: the read-only methods are kept and AlbumExists, Add, Update, Delete are left out,
+    because they write through Dapper.Contrib or only serve writing; the using of Dapper.Contrib
+    goes with them. See README.md in the folder above.
+
+### `Artist.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Artist.cs.
+    Unchanged apart from this note.
+
+### `ArtistRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/ArtistRepository.cs.
+    Changed: the read-only methods are kept and ArtistExists, Add, Update, Delete are left out,
+    because they write through Dapper.Contrib or only serve writing; the using of Dapper.Contrib
+    goes with them. See README.md in the folder above.
+
+### `Customer.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Customer.cs.
+    Unchanged apart from this note.
+
+### `CustomerRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/CustomerRepository.cs.
+    Changed: the read-only methods are kept and CustomerExists, Add, Update, Delete are left
+    out, because they write through Dapper.Contrib or only serve writing; the using of
+    Dapper.Contrib goes with them; in GetBySupportRepId the column ArtistId, which
+    Customer does not have, is corrected to SupportRepId. See README.md in the folder above.
+    Excerpt note: corrected - the query named the column ArtistId, which Customer does not
+    have (the method asks for the support representative), so it did not run.
+      was: "Select * From Customer WHERE ArtistId = @Id"
+
+### `Employee.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Employee.cs.
+    Unchanged apart from this note.
+
+### `EmployeeRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/EmployeeRepository.cs.
+    Changed: the read-only methods are kept and EmployeeExists, Add, Update, Delete are left
+    out, because they write through Dapper.Contrib or only serve writing; the using of
+    Dapper.Contrib goes with them. See README.md in the folder above.
+
+### `Genre.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Genre.cs.
+    Unchanged apart from this note.
+
+### `GenreRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/GenreRepository.cs.
+    Changed: the read-only methods are kept and GenreExists, Add, Update, Delete are left out,
+    because they write through Dapper.Contrib or only serve writing; the using of Dapper.Contrib
+    goes with them. See README.md in the folder above.
+
+### `Invoice.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Invoice.cs.
+    Unchanged apart from this note.
+
+### `InvoiceLine.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/InvoiceLine.cs.
+    Unchanged apart from this note.
+
+### `InvoiceLineRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/InvoiceLineRepository.cs.
+    Changed: the read-only methods are kept and InvoiceLineExists, Add, Update, Delete are left
+    out, because they write through Dapper.Contrib or only serve writing; the using of
+    Dapper.Contrib goes with them. See README.md in the folder above.
+
+### `InvoiceRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/InvoiceRepository.cs.
+    Changed: the read-only methods are kept and InvoiceExists, Add, Update, Delete are left out,
+    because they write through Dapper.Contrib or only serve writing; the using of Dapper.Contrib
+    goes with them. See README.md in the folder above.
+
+### `MediaType.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/MediaType.cs.
+    Unchanged apart from this note.
+
+### `MediaTypeRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/MediaTypeRepository.cs.
+    Changed: the read-only methods are kept and MediaTypeExists, Add, Update, Delete are left
+    out, because they write through Dapper.Contrib or only serve writing; the using of
+    Dapper.Contrib goes with them. See README.md in the folder above.
+
+### `Playlist.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Playlist.cs.
+    Unchanged apart from this note.
+
+### `PlaylistRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/PlaylistRepository.cs.
+    Changed: the read-only methods are kept and PlaylistExists, Add, Update, Delete are left
+    out, because they write through Dapper.Contrib or only serve writing; the using of
+    Dapper.Contrib goes with them; in GetTrackByPlaylistId the column Playlist.PlaylistId, which
+    the schema and the class call Id, is corrected. See README.md in the folder above.
+    Excerpt note: corrected - the query named the column Playlist.PlaylistId, which the
+    schema of this project calls Id (the class Playlist has no PlaylistId either).
+      was: "SELECT Track.* FROM Playlist INNER JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId INNER JOIN Track ON PlaylistTrack.TrackId = Track.Id WHERE Playlist.PlaylistId = @Id"
+
+### `PlaylistTrack.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/PlaylistTrack.cs.
+    Unchanged apart from this note.
+
+### `PlaylistTrackRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/PlaylistTrackRepository.cs.
+    Changed: the read-only methods are kept and Add, Update, Delete are left out, because they
+    write through Dapper.Contrib or only serve writing; the using of Dapper.Contrib goes with
+    them. See README.md in the folder above.
+
+### `Track.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.Domain/Entities/Track.cs.
+    Unchanged apart from this note.
+
+### `TrackRepository.cs`
+
+    Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataDapper/Repositories/TrackRepository.cs.
+    Changed: the read-only methods are kept and TrackExists, Add, Update, Delete are left out,
+    because they write through Dapper.Contrib or only serve writing; the using of Dapper.Contrib
+    goes with them. See README.md in the folder above.
+
+### `schema.sql` and `fixture.sql`
+
+The note that opened both scripts until 2026-12-20, when it was moved here because the DDL of `schema.sql` is the database section of a prompt of the variant `schema`:
+
+    Excerpt note: taken from cwoodruff/ChinookDatabase at 8065767, Scripts/Chinook_SqlServer.sql -
+    the database the Web API's README points at (Chinook Database 1.4 by Luis Rocha, MIT).
+    Changed: the eleven CREATE TABLE statements and the foreign keys are kept; the database
+    creation, the indexes and the inserted rows are left out, and every table is qualified with
+    {{schema}}, the schema the caller creates, where the script creates in dbo. The single-column
+    primary keys are renamed from <Table>Id to Id - AlbumId to Album.Id, ArtistId to Artist.Id
+    and so on -, because that is the variant the project runs against: every entity declares
+    [Key] public int Id, its fluent configuration maps the table under that name, and its Dapper
+    statements say Album.Id; PlaylistTrack keeps PlaylistId and TrackId, which are foreign keys
+    as well. The foreign key columns, the types, the lengths, the nullability and the constraint
+    names are the script's own.
+    
+    The test suites put these tables, empty, into a schema of their own as the catalog of the
+    excerpt.

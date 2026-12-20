@@ -15,11 +15,7 @@
  * limitations under the License.
  */
 
-/*
- * Excerpt note: taken from keycloak/keycloak at 5cbbdeb, model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserEntity.java.
- * Changed: of its 10 named queries, 3 that write are left out, each with a note above it; the rest stand as the project wrote them. See README.md.
- */
-
+// This file was modified from its original.
 package org.keycloak.models.jpa.entities;
 
 import java.util.Collection;
@@ -58,9 +54,6 @@ import org.hibernate.annotations.Nationalized;
                 "where u.realmId = :realmId and attr.name = :name and attr.value = :value"),
         @NamedQuery(name="getRealmUsersByAttributeNameAndLongValue", query="select u from UserEntity u join u.attributes attr " +
                 "where u.realmId = :realmId and attr.name = :name and attr.longValueHash = :longValueHash")
-        // Excerpt note: "deleteUsersByRealm" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "deleteUsersByRealmAndLink" is left out: it is a bulk delete statement, which changes the rows other queries read; the tool translates read-only queries.
-        // Excerpt note: "unlinkUsers" is left out: it is a bulk update statement, which changes the rows other queries read; the tool translates read-only queries.
 })
 @Entity
 @Table(name="USER_ENTITY", uniqueConstraints = {

@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindGroupingOverAGroupedResult.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindGroupingOverAGroupedResult",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "Lines", "Orders" ],
       "returns": "projection",
-      "reference": "reference/FindGroupingOverAGroupedResult.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

@@ -64,7 +64,7 @@ docker compose -f judge/compose.yml stop sqlserver
 | `--work` | the files of the reply are written to `<folder>/<attempt>/`, with `--normalize` to `<folder>/<attempt>.normalized/`. That subfolder is deleted and written again on every run. Without `--work` a folder inside the container is used and lost with it. |
 | `--batch <file>` | a tab-separated file. Either a table with the header `input`, `attempt`, `target`, `out`, `normalize`, `work` and one row per verdict (`normalize` is `yes` or empty, `work` may be empty), or one command line per line, its arguments separated by tabs (by spaces where no path holds one). Empty lines and lines that open with `#` are skipped. A line that cannot be judged does not stop the others. |
 
-Relative paths are read from the current folder. `judge.sh` maps them into the container: a folder under `experiments/` is read through the read-only mount `/experiments`, another folder gets a read-only mount of its own whose path ends in the last two parts of the folder's path, so that the attempt, its schema and the input keep their names, and the folders of `--out` and `--work` are mounted writable. A batch runs in containers of at most `EXPERIMENTS_BATCH_SIZE` judgings (default 40), each with one JVM.
+Relative paths are read from the current folder. In the container the judge (`Main`) is a supervisor: it starts a worker JVM with its own options and class path, hands it the judgings one after another and prints what it reports. A reply that ends the worker (`System.exit`, a crash of the JVM, an exhausted heap under `-XX:+ExitOnOutOfMemoryError`) ends only the judging it was in: that one is judged again alone in a new worker, the judgings after it go on in another, and the one that ends a worker alone gets a verdict at level 0 (*The verdict*). `judge.sh` maps the paths into the container: a folder under `experiments/` is read through the read-only mount `/experiments`, another folder gets a read-only mount of its own whose path ends in the last two parts of the folder's path, so that the attempt, its schema and the input keep their names, and the folders of `--out` and `--work` are mounted writable. A batch runs in containers of at most `EXPERIMENTS_BATCH_SIZE` judgings (default 40), each with one JVM.
 
 | Environment variable | Read by | Meaning | Default |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Relative paths are read from the current folder. `judge.sh` maps them into the c
 | Exit code | Meaning |
 |---|---|
 | 0 | every verdict was written, whatever it says |
-| 1 | a verdict is missing: the input is defective (no `input.json`, no fixture, a reference that is missing, fails or returns another number of columns than the item has fields), the attempt folder holds no `reply.md`, or the database or Docker does not answer. The reason is on standard error. |
+| 1 | a verdict is missing: the input is defective (no `input.json`, no fixture, a reference that is missing, fails, times out or returns another number of columns than the item has fields), the attempt folder holds no `reply.md`, the database or Docker does not answer (also when the database stops answering between two items), a file cannot be read or written, or a worker JVM ended before it began a judging. The reason is on standard error. A reply the judge ends on is no such case: it gets a verdict (*The verdict*). |
 | 2 | wrong command line |
 
 Standard output: one line `verdict`, attempt, target, `as received` or `normalized`, level reached, verdict, number of repairs, and one line `item`, name, status, detail for every item. Tab-separated.
@@ -112,6 +112,7 @@ docker compose -f judge/compose.yml run --rm -T judge-java \
 - The schema is dropped with everything in it (foreign keys pointing into it first) and created again from the fixture of the input before the items run, and dropped at the end. The fixture is the file `input.json` names as `fixture`, by default `fixture.sql` of the input. It has to lie in the input folder or in `_shared` of its set. No other file is read in its place.
 - The fixture is split into batches at lines that hold `GO` alone. CRLF and LF are both read, in every file the judge reads.
 - `{{schema}}` is replaced by the schema name in the fixture, in every reference and in every file of the reply.
+- After every item the judge reads a fingerprint of the tables of the schema: per table its row count and `CHECKSUM_AGG(BINARY_CHECKSUM(*))`, read uncommitted. Where it differs from the fingerprint after the fixture was loaded (DML in a reply, a flush, an `executeUpdate`), the item's `notes` say which tables changed, and the schema is dropped and loaded again from the fixture before the next item (waiting at most ten seconds for a lock). The status of that item stays what its rows gave. A synonym of a benchmark fixture is no table and is not read: the data sets are read-only databases. A reload that fails is noted, and the later items read the schema as the item left it.
 - The schema is not created when the reply does not compile far enough to run an item. For an input without items the judge creates the database and no schema, because a JPA provider connects when it builds its factory.
 - Judges of different attempts can run at the same time, and so can the two judgings of one attempt. The judge touches nothing on the server but the database `Experiments` and its own schema.
 
@@ -158,8 +159,8 @@ The classes of the reply are loaded by a class loader of their own, one per judg
 
 | Target | What is built | A query method |
 |---|---|---|
-| `Hibernate` | an entity manager factory, by `HibernatePersistenceProvider.createContainerEntityManagerFactory` over a persistence unit made in code. It lists every class of the reply that carries `@Entity`, `@Embeddable`, `@MappedSuperclass` or `@Converter`, nested classes included, and nothing else. Dialect `SQLServerDialect`, no schema generation. | public static, its first parameter takes the `EntityManager` |
-| `EclipseLink` | the same unit through `org.eclipse.persistence.jpa.PersistenceProvider`. Platform `SQLServer`, no weaving. The first entity manager is opened at once, so a mapping EclipseLink refuses at deployment is refused here. | the same |
+| `Hibernate` | an entity manager factory, by `HibernatePersistenceProvider.createContainerEntityManagerFactory` over a persistence unit made in code. It lists every class of the reply that carries `@Entity`, `@Embeddable`, `@MappedSuperclass` or `@Converter`, nested classes included, and nothing else. Dialect `SQLServerDialect`, no schema generation, shared cache mode `NONE`. | public static, its first parameter takes the `EntityManager` |
+| `EclipseLink` | the same unit through `org.eclipse.persistence.jpa.PersistenceProvider`. Platform `SQLServer`, no weaving, no shared cache (shared cache mode `NONE`, `eclipselink.cache.shared.default` `false`): an item reads what the database holds, also after the fixture was loaded again. The first entity manager is opened at once, so a mapping EclipseLink refuses at deployment is refused here. | the same |
 | `MyBatis` | a `Configuration` made in code with default settings (`mapUnderscoreToCamelCase` off, no type alias registered). Every mapper document of the reply is parsed, every interface of the reply is added as a mapper, and every statement is built at once. | a method of a registered mapper interface that is not static |
 
 An exception here leaves the artifact at level 2, verdict `not accepted`. Every item is `failed` with the whole chain of exceptions. Otherwise the artifact is at level 3, verdict `ran`. The classes a persistence unit lists are named in `notes`.
@@ -229,21 +230,23 @@ A row that cannot be read so is the status `differs`, with the reason in `notes`
 
 Reference rows and rows of the item compare as a multiset: every reference row takes the first equal row not yet taken. Where the item is `ordered` and the multisets are equal, the rows also compare position by position, and another order is `differs`.
 
+Values compare by the rule both judges share, written in [`../README.md`](../README.md#comparing-values) and checked against [`../values-parity.tsv`](../values-parity.tsv) by the self-test. The Java types:
+
 | Value | Compared as |
 |---|---|
 | NULL | equal to NULL alone |
-| `Boolean` | itself |
-| `Byte`, `Short`, `Integer`, `Long`, `BigInteger` | exactly, as whole numbers |
-| a number against a number where one is `BigDecimal`, `Double` or `Float` | numerically: 5 equals 5.0, 5 differs from 5.5. Tolerance 1e-9 relative to the larger value, at least 1e-9 absolute. |
+| `Boolean` | equal to a `Boolean` of the same value alone, never to a number or a text |
+| `Byte`, `Short`, `Integer`, `Long`, `BigInteger`, `BigDecimal` and another `Number` | exactly, by value: 5 equals 5.0, 3000000001 differs from 3000000000 |
+| `Double`, and `Float` taken as its shortest round-trip decimal (`Float.toString`: 0.1, not 0.100000001490116) | numerically against any number, with a tolerance of 1e-9 relative to the larger value, at least 1e-9 absolute |
+| an enumeration | against a string by its name, against a number by its ordinal, against another enumeration by its name |
 | `String`, `Character`, `char[]` | exactly. Letter case and trailing spaces count. |
-| `LocalDateTime`, `LocalDate`, `java.sql.Timestamp`, `java.sql.Date`, `java.util.Date`, `Instant` | ISO text with milliseconds, without a zone |
-| `OffsetDateTime`, `ZonedDateTime` | ISO text with milliseconds and offset |
+| `LocalDateTime`, `LocalDate`, `java.sql.Timestamp`, `java.sql.Date`, `java.util.Date` (in the zone of the JVM), `Instant` (in UTC) | ISO text cut to milliseconds, without a zone. A `LocalDate` is its midnight. |
+| `OffsetDateTime`, `ZonedDateTime` | ISO text cut to milliseconds, with the offset |
 | `LocalTime`, `java.sql.Time`, `Duration` | `hh:mm:ss.fff`, with days in front where there are any |
 | `UUID` | lower-case text |
-| `byte[]` | hexadecimal text |
-| an enumeration | against another enumeration or a string by its name, against a number by its ordinal |
+| `byte[]` | lower-case hexadecimal text |
 
-A boolean never equals a number, and a string never equals a number or a moment. A field whose type family (integer, floating, decimal, …) differs between the reference and the item is named in the item's `notes`, whether the values are equal or not.
+A flag never equals a number, and a text never equals a number or a moment. A field whose type family (integer, floating, decimal, …) differs between the reference and the item is named in the item's `notes`, whether the values are equal or not.
 
 Status of an item: `agrees`, `differs` (other rows, another order, or a row that cannot be read by the fields), `failed` (an exception, the time limit, arguments that cannot be bound, a file that does not compile, a level not reached), `missing` (no method of that name). `missingRows` and `extraRows` hold at most ten rows each. The full counts are in `notes` when there are more.
 
@@ -268,11 +271,13 @@ Each is noted in the item's `notes` when it is used.
 - `files` lists the files of the reply with the name and the role the reply states, before any repair.
 - `errors`: parse and compiler diagnostics, or why the reply holds no file. `notes`: every tolerance used and every file left out. `repairs`: see below.
 - Every item carries every field. A field that has no value is `null`. `expected` and `actual` are row counts.
+- `server` is `SERVERPROPERTY('ProductVersion')` of the server the items ran on (`16.0.…` for the pinned SQL Server 2022), `null` where the judging touched no schema.
 - An input without `items` is judged to level 3, and `items` is empty.
+- **A reply the judge ends on gets a verdict at level 0**: an exception outside every item that the judge does not expect, or a reply that ends the worker JVM alone (*Build and run*). `reached` is 0, `verdict` `unreadable`, `errors` holds the sentence `the judge ended on this reply: …` with the reason, `notes` says that the verdict is set so, and every item is `failed` with the same sentence. Such a reply scores no better than one that does not parse. Before it is written the judge asks the database for `SELECT 1`; where that fails, the failure is the database's, and no verdict is written.
 
 ## Normalization
 
-Without `--normalize` the artifact is judged as received: nothing is changed in any file but `{{schema}}`. The tolerances of an as-received judging are the reader of step 1, the fallback of step 2 for a file without a role of the target, and the rules of steps 7 and 8 for finding the method, binding its arguments and reading its rows. Each use of one is in `notes`.
+Without `--normalize` the artifact is judged as received: nothing is changed in any file but `{{schema}}`, which is replaced by the schema of the attempt in both verdicts. The tolerances of an as-received judging are the reader of step 1, the fallback of step 2 for a file without a role of the target, and the rules of steps 7 and 8 for finding the method, binding its arguments and reading its rows. Each use of one is in `notes`.
 
 With `--normalize` the judge applies the closed list below, in this order. Each repair made is one sentence in `repairs`, naming the file.
 
@@ -280,9 +285,9 @@ With `--normalize` the judge applies the closed list below, in this order. Each 
 |---|---|---|
 | 1 | **Extension.** The file gets the extension its role implies: `.java` for `JavaEntity` and `JavaQuery`, `.xml` for `XML`, `.jpql` for `JpqlQuery`, `.sql` for `SqlQuery`. It is appended, or it replaces an extension no role of the target implies. | a file with a role of the target whose name does not end in the extension of the role. A file that carries the extension of another role of the target is left as it is, with a note. |
 | 2 | **One file per public type.** The file becomes one file per public top-level type, named after the type, each with the package statement and the imports of the original. A type that is not public stays with the public type before it. | a compiled file that declares two or more public top-level types |
-| 3 | **Wrapper type.** The methods are wrapped in `public class <File>`, named after the file. A file without a package statement gets the package of the files that declare types, where they state exactly one. For `MyBatis`, where no method has a body, in `public interface <File>`; where every method of the file is the `id` of a statement of mapper documents of the reply that name one namespace, in the interface that namespace names instead, in its package, and the file takes its name (`<Interface>.java`). That interface is the one the reply says its statements belong to; the rule is left for the one of the file name where the name is no identifier, the file states another package, or the reply holds that type or a file of that name. The package statement and the imports stay in front. | a compiled file that declares no type and holds, after its package statement and its imports, at least one parenthesis |
+| 3 | **Wrapper type.** The methods are wrapped in `public class <File>`, named after the file, as they stand: no modifier is added, so a JPA query method has to say `public static` itself to be found (step 7; the .NET judge adds `public` and `static`). A file without a package statement gets the package of the files that declare types, where they state exactly one. For `MyBatis`, where no method has a body, in `public interface <File>`; where every method of the file is the `id` of a statement of mapper documents of the reply that name one namespace, in the interface that namespace names instead, in its package, and the file takes its name (`<Interface>.java`). That interface is the one the reply says its statements belong to; the rule is left for the one of the file name where the name is no identifier, the file states another package, or the reply holds that type or a file of that name. The package statement and the imports stay in front. | a compiled file that declares no type and holds, after its package statement and its imports, at least one parenthesis |
 | 4 | **Mapper namespace** (`MyBatis`). The attribute `namespace` of the root element is set to the full name of the interface. | a mapper document that holds a statement (`select`, `insert`, `update`, `delete`) and whose namespace is not that interface, where the reply declares exactly one interface |
-| 5 | **Imports.** The file gets a single-type import for every simple name the compiler reports as a class it cannot find in that file, where the standard list of the target holds a type of that name. The imports go after the package statement. The repair is kept only when the file compiles without an error afterwards. | a compiled file in which the compiler reports such a name. The compilation is repeated, at most five times. |
+| 5 | **Imports.** The file gets a single-type import for every simple name the compiler reports as a class it cannot find in that file, where the standard list of the target holds a type of that name; of several, the first in the order of the list. The imports go after the package statement. The repair is kept only for a file that compiles without an error afterwards, and taken out again of one that does not. | a compiled file, every file of it parsed, in which the compiler reports such a name. The compilation is repeated, at most five times. |
 
 The standard list of repair 5, asked in this order:
 
@@ -303,7 +308,7 @@ Repairs 1 to 4 work on the outline of a file: its package statement, its imports
 bash judge/java/selftest/selftest.sh
 ```
 
-The script judges every row of `expected.tsv` in one batch and fails when the level reached, the verdict, the number of repairs or the status of an item differs. Verdicts and extracted files go to `selftest/work/`, which git ignores.
+The script judges every row of `expected.tsv` in one batch and fails when the level reached, the verdict, the number of repairs or the status of an item differs. It also fails when the verdict of `hibernate-exit` does not name the end of the JVM, when the verdict of `hibernate-mutates` does not note the changed fixture on exactly one item, when a verdict that ran its items names no server or one that touched no schema names one, and when the comparison of values does not hold for every row of `../values-parity.tsv` (`judge-java --check-values /experiments/judge/values-parity.tsv`). The rows after `hibernate-exit` show that the judgings after a reply that ends the JVM go on. Verdicts and extracted files go to `selftest/work/`, which git ignores.
 
 The items of the input: `FindFiltering` (no argument, returns entities), `FindLinesOfProducts` (an array, a projection), `FindCheapProducts` (a number, a projection, ordered).
 
@@ -324,6 +329,8 @@ The items of the input: `FindFiltering` (no argument, returns entities), `FindLi
 | `mybatis-envelope`: imports left out of the domain class and of the mapper interface, a mapper document whose namespace names no interface | `MyBatis` | 1, every item failed | 3, every item agrees, three repairs |
 | `mybatis-bare-methods`: three bare query methods in files named `JavaQuery`, `JavaQuery2`, `JavaQuery3`, each with a mapper document whose namespace names an interface after its query, as the tool writes them | `MyBatis` | 1, every item failed | 3, every item agrees, six repairs: three wrappers in the interfaces the namespaces name, three imports |
 | `unreadable`: no `FILE:` line | `Hibernate` | 0, every item failed | |
+| `hibernate-exit`: the first query calls `System.exit(3)` | `Hibernate` | 0, every item failed: the judge ended on this reply | |
+| `hibernate-mutates`: the first query reads its rows, then changes every description of the order lines in a transaction of its own, which the second query would read | `Hibernate` | 3, every item agrees, the first noting the changed fixture | |
 
 ## Limits
 
@@ -338,8 +345,11 @@ The items of the input: `FindFiltering` (no argument, returns entities), `FindLi
 - The compiled reply runs inside the JVM of the judge, without isolation from it. It can read the environment of the judge, including the login of the database, which is a server that holds nothing else. The container is what contains it.
 - The JVM of the judge has all three frameworks on its class path, the compiler has not. A reply cannot name a class of another framework, but a service lookup of a provider could find one.
 - An item past its time limit keeps its thread and its connection until the JVM ends. In a batch that is the end of the container. Its schema is then dropped with a lock timeout of ten seconds and may stay behind.
-- Items of one attempt run one after another over one loaded fixture. An item that writes rows changes what the later items read. The reference rows are all read before the first item.
+- Items of one attempt run one after another over one loaded fixture. An item that writes rows into the tables of its schema is noted and the fixture is loaded again behind it (*Database*); a write into another schema or database, or one that a timed-out item makes after its fingerprint was read, is not seen. The reference rows are all read before the first item.
+- A reply that hangs the worker outside an item (an endless loop in a static initializer while the factory is built) is not limited by the time limit of an item.
 - In a batch every judging has a class loader of its own, and the frameworks keep static state between them. `judge.sh` limits a container to `EXPERIMENTS_BATCH_SIZE` judgings for that reason.
 - Warnings of EclipseLink go to standard error, not into the verdict.
 - The outline reader of normalization is no parser: it finds type declarations by their keyword outside every brace. A file whose annotations hold braces around a type keyword is read wrongly.
 - On Linux the container runs as the calling user. On Windows the files it writes belong to the user of Docker Desktop.
+- An input folder outside `experiments/` is mounted alone, without its set: a fixture in `_shared` of the set is then not found, and the judgings of that input get no verdict. Inputs are judged from under `experiments/` (`exp judge --inputs` naming a folder elsewhere meets this).
+- Two judgings that drop their schemas at the same moment can deadlock on the catalog; the loser leaves its schema behind with a message on standard error, which the next judging of that attempt drops.

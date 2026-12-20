@@ -8,6 +8,11 @@ using Experiments.Inputs.Import;
 // benchmarks <output root> --tool <address> --release <version> --verify "<connection string>" [--sets <ldbc,fiben,sede>]
 //     Writes the population benchmark under the output root: the catalogs an instance of the tool serves at the address,
 //     over the data sets loaded into the server (datasets/README.md), and checks the inputs it wrote.
+//     The address may be a folder holding <set>.json, the catalogs as the tool served them.
+//
+// benchmarks-timing <output root> --tool <address or folder> --verify "<connection string>" [--sets <ldbc,fiben,sede>]
+//     Times every query of the catalogs once with a cold cache and writes _import/benchmarks/timing.tsv and slow.tsv,
+//     which benchmarks reads for its time rule. Run it on a server that runs nothing else.
 //
 // The connection string names a SQL Server without a database. The import and the check create the database
 // ExperimentsImport there when it is missing, and a schema per check, which they drop again.
@@ -26,6 +31,32 @@ try
 
         server = arguments[verify + 1];
         arguments.RemoveRange(verify, 2);
+    }
+
+    if (arguments is ["benchmarks-timing", ..])
+    {
+        string? Named(string name)
+        {
+            var at = arguments.IndexOf(name);
+            if (at < 0 || at + 1 >= arguments.Count)
+            {
+                return null;
+            }
+
+            var value = arguments[at + 1];
+            arguments.RemoveRange(at, 2);
+            return value;
+        }
+
+        var timingTool = Named("--tool");
+        var timingSets = Named("--sets")?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) ?? [];
+        if (server is null || timingTool is null || arguments is not ["benchmarks-timing", var timingRoot])
+        {
+            Console.Error.WriteLine("usage: Import benchmarks-timing <output root> --tool <address or folder> --verify \"<connection string>\" [--sets <ldbc,fiben,sede>]");
+            return 2;
+        }
+
+        return await BenchmarkImport.Time(Path.GetFullPath(timingRoot), timingTool, server, timingSets);
     }
 
     if (arguments is ["benchmarks", ..])

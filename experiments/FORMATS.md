@@ -50,13 +50,15 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 }
 ```
 
+- `origin.firstPublic` is the earliest date the content of the input is known to be public anywhere: for an excerpt of a public project, the date its upstream repository was first public; `origin.excerptFirstPublic`, optional, is then the date the excerpt was first committed to this repository.
 - `schema` and `fixture` default to `schema.sql` and `fixture.sql` of the input.
 - The scripts create tables, not the schema: the judge creates the schema before it runs the fixture. `{{schema}}` stands in brackets in the scripts and bare in source files and references (`{{schema}}.ShopOrders`), so the name filled in is a regular identifier.
 - The fixture of an input of the population `benchmark` holds no rows and creates no table: it makes, in the schema of the attempt, a synonym for every table of a data set that is loaded into the same server beforehand (`datasets/README.md`), and stops with a message where the data set is not there. Its `schema.sql` states the tables the query reads, as the loaded data set has them.
 - `files/` is flat. A file may start with a byte order mark, which a reader drops.
 - The order of `args` is the order of the query's parameters.
 - `lang` is the tag of the code fence in the prompt: `csharp`, `java`, `xml`, `sql`, `hql`, `jpql`. A file entry may carry `contentType` where the tool's driver cannot derive the content type of the file from `lang` and the source.
-- An item's `name` is the name of the query. The target method has the same name; a Java target writes its first letter in lower case.
+- An item's `name` is the name of the query. The target method has the same name; a Java target writes its first letter in lower case. A prompt states it, so it never names the difficulty of the item: the one item of a `matrix` input is `FindResult` in every input.
+- A source file carries no comment that names the tool, the difficulty or a change made to an excerpt; `exp inputs check` reports `Excerpt note` and the words `the tool`.
 - `query` is optional. It names the query an item calls where that is not the item's name: several items call one query with other arguments, each under a name of its own and with a reference of its own. A prompt describes the query once. An argument that is `null` in one of the calls is described by the type it has in another and as one that may be null.
 - `targets` is optional. It lists the targets the input is made for, and a list of cells takes the input for those targets alone. Without it the input serves every target but its source.
 - `args` values: number, string, boolean, `null`, array. A string of the form `2024-01-31T00:00:00` is a moment, a string of the form of a GUID is a GUID.
@@ -157,7 +159,7 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 
 | File | Content |
 |---|---|
-| `run.json` | manifest: `protocol`, `created`, `commit`, `treeClean`, `templates`, `attemptsPerCell`, `attemptsOf` (a producer's own number of attempts per cell, where the run names one), `producers` (keys of `producers/`), `addedProducers` (one entry per producer added after the freeze: `producer`, `date`, `commit` and `treeClean` of the folder at the addition, `attempts`; `METHODOLOGY.md` 10.1), `assistance` (sentences on the help of a model of a measured vendor in the tool and the judges, `METHODOLOGY.md` 10), `trainingCutoffs` (per producer the training cutoff of its model from its file, `null` where it states none; for a producer of `manual` the import writes the one the operator states), `excludedCells` (per producer whose file has `maxPromptCharacters`: the bound and the cells whose prompt is longer, which got no row), `inputs`, `seed` and `sampling` (the strata of the draw), `sites`, `environment` (readings before and after), `deviations`, `outcomeBasis`: the verdict the outcome of an item is read from and the items are rated by, `normalized` (the verdict after normalization, `METHODOLOGY.md` 6.4; a manifest without the field is read so) or `received` (a deviation, listed in `deviations`), `repair` (`from`, `template`) once the run has a repair round, and `corpus` (`manifest`, `sha256` of `prompts/corpus.json` as 4.1 computes it, `frameworks` with documentation) where a cell is of `docs` or `tools` |
+| `run.json` | manifest: `protocol`, `created`, `commit` (the commit whose inputs define the task of the run: the drivers read them from git, not from the working tree), `treeClean`, `templates`, `attemptsPerCell`, `attemptsOf` (a producer's own number of attempts per cell, where the run names one), `producers` (keys of `producers/`), `addedProducers` (one entry per producer added after the freeze: `producer`, `date`, `commit` and `treeClean` of the folder at the addition, `attempts`; `METHODOLOGY.md` 10.1), `assistance` (sentences on the help of a model of a measured vendor in the tool, the judges, the drivers and the inputs, `METHODOLOGY.md` 10), `producerSettings` (per producer key, its file of `producers/` copied whole by `exp run init` or `exp run add-producer`: the settings the run reads, never the file as it stands later), `judgings` (one entry per judging that wrote a verdict: `date`, `judgeTree`, the git tree of `judge/` at HEAD or `null` without git, `judgeUncommitted`, whether `judge/` had changes not committed, `verdicts`, how many were written, and optionally `note`), `trainingCutoffs` (per producer the training cutoff of its model from its file, `null` where it states none; for a producer of `manual` the import writes the one the operator states), `excludedCells` (per producer whose file has `maxPromptCharacters`: the bound and the cells whose prompt is longer, which got no row), `inputs`, `seed` and `sampling` (the strata of the draw), `sites`, `environment` (readings before and after), `deviations`, `outcomeBasis`: the verdict the outcome of an item is read from and the items are rated by, `normalized` (the verdict after normalization, `METHODOLOGY.md` 6.4; a manifest without the field is read so) or `received` (a deviation, listed in `deviations`), `repair` (`from`, `template`) once the run has a repair round, and `corpus` (`manifest`, `sha256` of `prompts/corpus.json` as 4.1 computes it, `frameworks` with documentation) where a cell is of `docs` or `tools` |
 | `cells.tsv` | the cells of the run |
 | `prompts/<cell>.md` | the rendered prompt of each cell |
 | `prompts/<attempt>.md` | the prompt of a repair attempt, derived from its first attempt |
@@ -173,7 +175,7 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 | `ratings.tsv` | readings of the reports against the rubric: `attempt`, `item`, `status` (of the item under `outcomeBasis`), `rater`, `named`, `quote` |
 | `summary.md` | generated |
 
-Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs.
+Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs, and `work/inputs-<12 characters of the commit>/`, the folder of inputs of the commit of the run, taken out of git (`git archive`) by the first command that needs it and reused after: a judge, the repair round, the rendering of the prompts, a package and the attempts of the tool read it. The working tree's `inputs/` serves only a run without a commit or where git cannot give it, and the command says so. `--inputs` names another folder.
 
 ### 6.1 The ledger
 
@@ -189,9 +191,9 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 | `site` | where the attempt was made |
 | `startedUtc`, `seconds`, `secondsToFirstToken` | timing |
 | `tokensIn`, `tokensOut`, `tokensReasoning`, `tokensCacheRead`, `tokensCacheWrite` | empty where the channel shows none. `tokensIn` includes the tokens read from and written to a cache. |
-| `costUsd`, `costBasis` | `billed`, `list price`, `machine` or empty |
-| `status` | `ok`, `truncated`, `refused` (the driver or the import did not accept the attempt), `failed` (the request failed). Empty: not made yet. A start without a status is an interrupted request. |
-| `note` | deviations, `unverified context`. A repeated attempt keeps the sums of its earlier requests at the head: `earlier requests: … tokensIn, tokensOut, costUsd`. A row of `tools` carries `requests <n>, check <k>, search_documentation <m>, tool seconds <x>` (a count for every tool of the driver, by its name). A carried row begins with `carried from <attempt>: <reason>`. |
+| `costUsd`, `costBasis` | `billed`, `list price`, `machine` or empty. For the channel `subscription`, `list price` is a list-price equivalent |
+| `status` | `ok`, `truncated` (cut at the output cap, or by the time bound after the output began: the text received is the reply), `refused` (the driver or the import did not accept the attempt), `failed` (no reply, for a cause of the infrastructure; the note begins with `cause: …`). Empty: not made yet. A start without a status is an interrupted request. |
+| `note` | deviations, `unverified context`. A repeated attempt keeps the sums of its earlier requests at the head: `earlier requests: <f> failed, <r> refused, <i> interrupted, tokensIn <n>, tokensOut <n>, costUsd <x>[, unknown <k>]`; k of these requests have no tokens on record and the sums leave them out, which are written empty where no earlier request has any. A row of `subscription` carries `client cost <x>`, the cost the client reports with its cache pricing. A row of `tools` carries `requests <n>, check <k>, search_documentation <m>, tool seconds <x>` (a count for every tool of the driver, by its name). A carried row begins with `carried from <attempt>: <reason>`. |
 
 - An attempt of `tools`: the tokens are the sums over its requests, `seconds` the whole loop with the tools, `secondsToFirstToken` that of the first request.
 - A row of `repair` with something to repair has `prompt` = `<attempt>.md` and the hash of that file, and waits like any other row. A carried row has no `prompt`, no hash, no time, no tokens and no cost. It keeps `model`, `version`, `channel`, `frontend`, `site` and `status` of its first attempt, and its folder holds the first `reply.md` (and `records.json`) byte for byte. It was no request and is never made again.
@@ -200,7 +202,7 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 
 ```json
 {
-  "attempt": "…", "cell": "…", "input": "…", "target": "…", "normalized": false,
+  "attempt": "…", "cell": "…", "input": "…", "target": "…", "normalized": false, "server": "16.0.…",
   "files": [ { "name": "…", "role": "…" } ],
   "reached": 0,
   "verdict": "ran | not accepted | not compiled | unreadable",
@@ -215,6 +217,9 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 - `reached` is the highest level the artifact reached as a whole: 0 unreadable, 1 read, 2 compiled, 3 mapping accepted. A query the framework refuses to build is that item's `failed`, not a lower `reached`.
 - An item is at level 4 when its status is `agrees`. The status of an item is never inferred from `reached`: where the whole does not compile, a query file that compiles beside the entity files alone is still run.
 - Every item carries every field, `null` where there is no value.
+- `server` is `SERVERPROPERTY('ProductVersion')` of the SQL Server the items ran on, or `null` where the judging touched no database.
+- A reply the judge ends on has `reached` 0, `verdict` `unreadable`, the sentence `the judge ended on this reply: <reason>` in `errors`, and every item `failed` with that sentence.
+- An item that changed the fixture carries the note `the fixture changed during this item (<tables>)…`; the fixture is loaded again before the next item.
 - `cell` is taken from an attempt name that starts with a cell identifier and `-`, otherwise it is empty. `input` is the last two parts of the path of the input folder.
 - `repairs` lists what normalization changed, one sentence per repair with the file named.
 
@@ -295,12 +300,12 @@ judge <input folder> <attempt folder> --target <Framework> --out <verdict file> 
 - Reads `reply.md` of the attempt folder and the input. Writes the verdict. Extracted files go to the work folder.
 - Both judges also take `judge --batch <file>`: many judgings with one start of the runtime (the .NET judge in one worker process, the Java judge in one JVM per container). The file is a table with the header `input attempt target out normalize work`, or one tab-separated command line per line. A line that fails does not stop the batch. The output lines of one judging stand together. Exit code 2 when a line is no command line, otherwise 1 when a verdict is missing.
 - Both judges print one line `verdict` and one line `item` per item to standard output, tab-separated.
-- Database: SQL Server. The connection comes from the environment: `EXPERIMENTS_SQLSERVER` (an ADO.NET connection string without a database) for the .NET judge, `EXPERIMENTS_JDBC` (a JDBC URL without a database) with `EXPERIMENTS_JDBC_USER` and `EXPERIMENTS_JDBC_PASSWORD` for the Java judge. The judge creates the database `Experiments` when it is missing, and for every attempt drops and recreates one schema from the fixture of the input. It touches nothing else on the server. The fixture of an input of `benchmark` reads a database of a data set on the same server (`datasets/README.md`), which no judge writes to: both judges are then pointed at the server that holds it.
+- Database: SQL Server. The connection comes from the environment: `EXPERIMENTS_SQLSERVER` (an ADO.NET connection string without a database) for the .NET judge, `EXPERIMENTS_JDBC` (a JDBC URL without a database) with `EXPERIMENTS_JDBC_USER` and `EXPERIMENTS_JDBC_PASSWORD` for the Java judge. The default of `EXPERIMENTS_SQLSERVER` is the server of `judge/compose.yml`, which the Java judge uses, so both judges run on one engine; the variable names another server. The judge creates the database `Experiments` when it is missing, and for every attempt drops and recreates one schema from the fixture of the input. It touches nothing else on the server. The fixture of an input of `benchmark` reads a database of a data set on the same server (`datasets/README.md`), which no judge writes to: both judges are then pointed at the server that holds it.
 - The schema of an attempt is `x_<attempt>` (sanitized, at most 100 characters), with the suffix `_n` for the normalized judging, so judges of different attempts run at once. It is dropped at the end unless `EXPERIMENTS_KEEP_SCHEMA=1`.
 - Extracted files go to `<work>/<attempt>/` and `<work>/<attempt>.normalized/`. One work folder serves a whole run.
 - `EXPERIMENTS_QUERY_TIMEOUT`: seconds per item, default 120.
 - The method of an item is found by the name of its query, in the spellings each judge documents. Where the items of the input call one query and every query method of the reply has one name, that method is the query's: a source that names no query gives a producer no name to write.
-- Exit code 0 when a verdict was written, whatever it says. 1 when none could be written: a defective input, no `reply.md`, the database not reachable. 2 for a wrong command line.
+- Exit code 0 when a verdict was written, whatever it says. 1 when none could be written: a defective input, no `reply.md`, the database not reachable. 2 for a wrong command line. A reply that makes the judge end gets a verdict (exit code 0); exit code 1 is reserved for the judge's own failures.
 - As received, a file is used only when its name has the extension of its role (`.cs`, `.java`, `.xml`, `.hql`, `.jpql`, `.sql`). Giving it that extension is a repair of normalization.
 
 What a prompt states about the judge, because it is the environment of the artifact: the first parameter of a query method per target, the implicit using directives the caller supplies (`System`, `System.Collections.Generic`, `System.Linq`) and that every other directive or import stands in the file, the language version (C# 14 with nullable enabled, Java 25), which packages the compilation references, and that a file's name carries the extension of its role.

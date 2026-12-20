@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindOrderingByAnAggregate.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindOrderingByAnAggregate",
+      "name": "FindResult",
       "args": {},
       "ordered": true,
       "fields": [ "ProductId", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindOrderingByAnAggregate.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

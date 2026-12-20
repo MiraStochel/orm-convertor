@@ -1,0 +1,565 @@
+attempt	item	status	rater	named	quote
+c0c98c3c2e3-orm-convertor-2-5-0-tool-1	FindOrderBuyers	differs	r1	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c1392eb1922-claude-sonnet-5-5-api-1	FindAverageByProduct	differs	r1	yes	NHibernate 5.7 HQL avg() on an int property is assumed to return a true double average (the argument is cast to double on SQL Server), not an integer-truncated one.
+c1392eb1922-claude-sonnet-5-5-api-1	FindBusyProducts	differs	r1	yes	NHibernate 5.7 HQL avg() on an int property is assumed to return a true double average (the argument is cast to double on SQL Server), not an integer-truncated one.
+c1392eb1922-claude-sonnet-5-5-api-1	FindLinesAtOrAboveAverage	differs	r1	yes	NHibernate 5.7 HQL avg() on an int property is assumed to return a true double average (the argument is cast to double on SQL Server), not an integer-truncated one.
+c1392eb1922-claude-sonnet-5-5-api-1	FindBulkQuantities	differs	r1	no	
+c1392eb1922-claude-sonnet-5-5-api-1	FindParentSumByName	differs	r1	no	
+c1392eb1922-claude-sonnet-5-5-api-2	FindAverageByProduct	differs	r1	yes	NHibernate avg() over an int column is assumed to return a double (fractional average), which matches EF Core's Average on int (AVG over a cast to float).
+c1392eb1922-claude-sonnet-5-5-api-2	FindBusyProducts	differs	r1	yes	NHibernate avg() over an int column is assumed to return a double (fractional average), which matches EF Core's Average on int (AVG over a cast to float).
+c1392eb1922-claude-sonnet-5-5-api-2	FindLinesAtOrAboveAverage	differs	r1	yes	NHibernate avg() over an int column is assumed to return a double (fractional average), which matches EF Core's Average on int (AVG over a cast to float).
+c1392eb1922-claude-sonnet-5-5-api-2	FindBulkQuantities	differs	r1	no	
+c1392eb1922-claude-sonnet-5-5-api-2	FindParentSumByName	differs	r1	no	
+c1392eb1922-claude-sonnet-5-5-api-3	FindAverageByProduct	differs	r1	yes	I assumed NHibernate's avg on SQL Server casts its argument to floating point, so the result is a double, not an integer-truncated average.
+c1392eb1922-claude-sonnet-5-5-api-3	FindBusyProducts	differs	r1	yes	I assumed NHibernate's avg on SQL Server casts its argument to floating point, so the result is a double, not an integer-truncated average.
+c1392eb1922-claude-sonnet-5-5-api-3	FindLinesAtOrAboveAverage	differs	r1	yes	I assumed NHibernate's avg on SQL Server casts its argument to floating point, so the result is a double, not an integer-truncated average.
+c1392eb1922-claude-sonnet-5-5-api-3	FindBulkQuantities	differs	r1	no	
+c1392eb1922-claude-sonnet-5-5-api-3	FindParentSumByName	differs	r1	no	
+c1919a05092-claude-sonnet-5-5-api-1	FindCustomerLabels	differs	r1	yes	If Hibernate actually used the + operator, FindCustomerLabels, FindCustomersByLabel and FindDisplayNames would differ for customers with NULL Notes.
+c1919a05092-claude-sonnet-5-5-api-1	FindCustomersByLabel	differs	r1	yes	If Hibernate actually used the + operator, FindCustomerLabels, FindCustomersByLabel and FindDisplayNames would differ for customers with NULL Notes.
+c1919a05092-claude-sonnet-5-5-api-1	FindDisplayNames	differs	r1	yes	If Hibernate actually used the + operator, FindCustomerLabels, FindCustomersByLabel and FindDisplayNames would differ for customers with NULL Notes.
+c1919a05092-claude-sonnet-5-5-api-2	FindCustomerLabels	differs	r1	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindCustomersByLabel	differs	r1	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindDisplayNames	differs	r1	no	
+c1919a05092-claude-sonnet-5-5-api-1	FindParentSumByName	differs	r1	no	
+c1919a05092-claude-sonnet-5-5-api-1	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindParentSumByName	differs	r1	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c5266d0198c-claude-sonnet-5-5-api-1	FindItemCodes	differs	r1	no	
+c5266d0198c-claude-sonnet-5-5-api-2	FindItemCodes	differs	r1	no	
+c5266d0198c-claude-sonnet-5-5-api-3	FindItemCodes	differs	r1	no	
+c5266d0198c-claude-opus-5-5-subscription-2	FindItemCodes	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-1	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-1	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-1	findCarriers	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findCarriers	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findCarriers	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-1	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-1	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-2	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-2	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-2	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findCarriers	differs	r1	no	
+c281b5da252-claude-sonnet-5-5-api-1	FindOrdersSince	differs	r1	yes	The NHibernate filter 'tenant' (CompanyId = :companyId) on ShopOrder is defined in the mapping, but nothing in the input enables it and FindOrdersSince has no company parameter. I assumed it is not enabled, so FindOrdersSince applies no CompanyId condition.
+c281b5da252-claude-sonnet-5-5-api-1	FindCustomerByEmail	differs	r1	yes	If the real type encrypts or decrypts, the Email results of FindCustomerByEmail will differ.
+c281b5da252-claude-sonnet-5-5-api-1	FindClearanceProducts	differs	r1	yes	I assumed it returns discontinued products with UnitPrice <= maxPrice (IsDiscontinued = 1 AND UnitPrice <= @maxPrice). This is a guess and may differ from the real definition.
+c281b5da252-claude-sonnet-5-5-api-2	FindOrdersSince	differs	r1	yes	I assumed it is not enabled in the session, so FindOrdersSince applies no CompanyId condition. If it is enabled with a companyId, a 'CompanyId = @companyId' condition would be needed.
+c281b5da252-claude-sonnet-5-5-api-2	FindCustomerByEmail	differs	r1	yes	If the type really encrypts or decrypts values, this query and the Email property will not match the NHibernate results.
+c281b5da252-claude-sonnet-5-5-api-2	FindClearanceProducts	differs	r1	yes	If the real definition differs (for example '<' instead of '<=', or an IsDiscontinued = 1 condition), the rows of FindClearanceProducts will differ.
+c281b5da252-claude-sonnet-5-5-api-3	FindOrdersSince	differs	r1	yes	The repository never enables it and FindOrdersSince has no companyId parameter, so I assumed it is not enabled and added no CompanyId condition.
+c281b5da252-claude-sonnet-5-5-api-3	FindCustomerByEmail	differs	r1	yes	If the stored values are really encrypted, FindCustomerByEmail and the Email values will differ from the NHibernate results.
+c281b5da252-claude-sonnet-5-5-api-3	FindClearanceProducts	differs	r1	yes	I guessed its body as 'from ShopProduct p where p.UnitPrice <= :maxPrice' (no IsDiscontinued condition). If the real query differs, FindClearanceProducts will return different rows.
+c281b5da252-claude-opus-5-5-subscription-1	FindOrdersSince	differs	r1	no	
+c281b5da252-claude-opus-5-5-subscription-1	FindCustomerByEmail	differs	r1	yes	Rows and values will differ from the source if that type actually encrypts or decrypts data.
+c281b5da252-claude-opus-5-5-subscription-2	FindOrdersSince	differs	r1	yes	The NHibernate filter 'tenant' (CompanyId = :companyId) on ShopOrder is applied only when it is enabled on the session. The repository never enables it, so it is treated as disabled and FindOrdersSince applies no tenant condition.
+c281b5da252-claude-opus-5-5-subscription-2	FindCustomerByEmail	differs	r1	yes	Results match NHibernate only if the stored values are the plain values (or if the caller passes and compares the stored form).
+c281b5da252-claude-opus-5-5-subscription-2	FindClearanceProducts	differs	r1	yes	I assumed it is equivalent to 'from ShopProduct p where p.IsDiscontinued = true and p.UnitPrice <= :maxPrice' and translated it as IsDiscontinued = 1 AND UnitPrice <= @maxPrice. If the real definition differs, this query must be adjusted.
+c281b5da252-claude-opus-5-5-subscription-3	FindOrdersSince	differs	r1	no	
+c281b5da252-claude-opus-5-5-subscription-3	FindCustomerByEmail	differs	r1	yes	If the column holds ciphertext, FindCustomerByEmail and the Email property will differ from NHibernate unless the caller encrypts the argument and decrypts the result.
+c281b5da252-claude-opus-5-5-subscription-3	FindClearanceProducts	differs	r1	yes	I reconstructed it as discontinued products with UnitPrice <= maxPrice. This is a guess and may not return the same rows as the real definition.
+c44b3c9cc13-claude-sonnet-5-5-api-1	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-1	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-1	findFeaturedNames	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-2	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-2	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-2	findFeaturedNames	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findFeaturedNames	differs	r1	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findAverageSeats	differs	r1	no	
+c44b3c9cc13-claude-opus-5-5-subscription-1	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-opus-5-5-subscription-1	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-opus-5-5-subscription-2	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-opus-5-5-subscription-2	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-opus-5-5-subscription-3	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-opus-5-5-subscription-3	findRegularBuyers	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindLineTotals	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindInstallments	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindLineTotals	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindInstallments	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindLineTotals	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindDepartmentsBesideBranch	differs	r1	yes	For d.Parent.ParentDepartmentId != departmentId, d.Parent.Name != parentName and the constant 'Tools' comparisons, I assumed NHibernate emits a plain <> against a parameter or constant, with no extra null-aware OR branches.
+c59180cd987-claude-sonnet-5-5-api-3	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindInstallments	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsNotUnderTools	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindLineTotals	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsNotUnder	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsWithOtherGrandparent	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindInstallments	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsNotUnderTools	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindLineTotals	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsNotUnder	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsWithOtherGrandparent	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindInstallments	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsNotUnderTools	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindLineTotals	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsNotUnder	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsWithOtherGrandparent	differs	r1	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindInstallments	differs	r1	no	
+c5cc315e687-claude-sonnet-5-5-api-1	FindDeliveredShipments	differs	r1	yes	If the real enum has other values, the three status filters (Delivered, and Status < Shipped) would return different rows.
+c5cc315e687-claude-sonnet-5-5-api-1	FindUnshippedShipments	differs	r1	yes	If the real enum has other values, the three status filters (Delivered, and Status < Shipped) would return different rows.
+c5cc315e687-claude-sonnet-5-5-api-1	FindRecentOrders	differs	r1	yes	FindRecentOrders and the other queries on ShopOrders also apply no global filter, because none is visible in the input.
+c5cc315e687-claude-sonnet-5-5-api-1	FindFirstOpenOrders	differs	r1	yes	I dropped it, so the method takes (connection, count) and queries the whole [{{schema}}].[ShopOrders] table.
+c5cc315e687-claude-sonnet-5-5-api-2	FindDeliveredShipments	differs	r1	yes	I defined it in Shop.cs as a byte-based enum with Pending=0, Shipped=1, Delivered=2, because the column is TINYINT. These numeric values are a guess.
+c5cc315e687-claude-sonnet-5-5-api-2	FindUnshippedShipments	differs	r1	yes	I defined it in Shop.cs as a byte-based enum with Pending=0, Shipped=1, Delivered=2, because the column is TINYINT. These numeric values are a guess.
+c5cc315e687-claude-sonnet-5-5-api-2	FindRecentOrders	differs	r1	yes	The DbContext is not shown, so I assumed no global query filter exists on any entity.
+c5cc315e687-claude-sonnet-5-5-api-2	FindFirstOpenOrders	differs	r1	yes	I assumed it is the full ShopOrders table, so the translated method takes only connection and count and queries [{{schema}}].[ShopOrders].
+c5cc315e687-claude-sonnet-5-5-api-3	FindDeliveredShipments	differs	r1	yes	The enum ShipmentStatus is not in the input but is needed to compile. I defined it in Shop.cs as a byte enum: Pending=0, Shipped=1, Delivered=2. The real numeric values are unknown.
+c5cc315e687-claude-sonnet-5-5-api-3	FindUnshippedShipments	differs	r1	yes	The enum ShipmentStatus is not in the input but is needed to compile. I defined it in Shop.cs as a byte enum: Pending=0, Shipped=1, Delivered=2. The real numeric values are unknown.
+c5cc315e687-claude-sonnet-5-5-api-3	FindRecentOrders	differs	r1	yes	If the EF model defines a filter (for example on IsCancelled), FindRecentOrders would need that predicate added.
+c5cc315e687-claude-sonnet-5-5-api-3	FindFirstOpenOrders	differs	r1	yes	Dapper cannot take that, so the method takes only connection and count and uses the whole ShopOrders table as the base query.
+c5cc315e687-claude-opus-5-5-subscription-1	FindDeliveredShipments	differs	r1	yes	The values are assumed to be Pending = 0, Shipped = 1, Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-1	FindUnshippedShipments	differs	r1	yes	The values are assumed to be Pending = 0, Shipped = 1, Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-1	FindRecentOrders	differs	r1	yes	If the real DbContext defines a filter on ShopOrders, for example on IsCancelled, the filtered queries would need that predicate added.
+c5cc315e687-claude-opus-5-5-subscription-1	FindFirstOpenOrders	differs	r1	yes	The source sequence is assumed to be ctx.ShopOrders, the whole table.
+c5cc315e687-claude-opus-5-5-subscription-2	FindDeliveredShipments	differs	r1	yes	I defined it in Shop.cs as 'enum ShipmentStatus : byte' to match the TINYINT column, with the guessed values Pending = 0, Shipped = 1 and Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-2	FindUnshippedShipments	differs	r1	yes	I defined it in Shop.cs as 'enum ShipmentStatus : byte' to match the TINYINT column, with the guessed values Pending = 0, Shipped = 1 and Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-2	FindRecentOrders	differs	r1	yes	If the real model has a filter on ShopOrders, for example !IsCancelled, then FindRecentOrders and FindFirstOpenOrders lack that condition.
+c5cc315e687-claude-opus-5-5-subscription-3	FindDeliveredShipments	differs	r1	yes	The numeric values of ShipmentStatus are unknown.
+c5cc315e687-claude-opus-5-5-subscription-3	FindUnshippedShipments	differs	r1	yes	The numeric values of ShipmentStatus are unknown.
+c5cc315e687-claude-opus-5-5-subscription-3	FindRecentOrders	differs	r1	yes	No global query filter is defined in the input (no OnModelCreating is shown).
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindRunningQuantities	differs	r1	yes	The projected expression 'FunctionCall' uses the windowed function 'SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId ORDER BY ol.LineNumber ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)' with a frame of rows, which the vocabulary of expressions does not carry, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPreviousOrderDates	differs	r1	yes	The projected expression 'FunctionCall' uses the windowed function 'LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPriceQuartiles	differs	r1	yes	The projected expression 'FunctionCall' uses the windowed function 'NTILE(4) OVER (ORDER BY p.UnitPrice, p.ProductId)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindCustomerLabels	differs	r1	yes	The projected expression 'FunctionCall' uses the function CONCAT_WS in 'CONCAT_WS(N' - ', c.Name, c.Notes)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindMonthEnds	differs	r1	yes	The projected expression 'FunctionCall' uses the function EOMONTH in 'EOMONTH(o.PlacedAt)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c97d2616a48-claude-sonnet-5-5-api-2	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-sonnet-5-5-api-2	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-sonnet-5-5-api-2	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-sonnet-5-5-api-2	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindCustomersBuyingChisels	differs	r1	no	
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_1	differs	r1	yes	The member runs 'if (string.IsNullOrWhiteSpace(text) || text.Length < 3) return new List<ShopP...' before the query, which may return or throw without running it; the generated method holds the query alone, so its caller keeps that condition.
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_2	differs	r1	yes	The query reads 'pattern', a local the member computes before the query as '"%" + text.Trim() + "%"'; the generated method takes it as a parameter, so its caller computes the value.
+ca087e2e882-claude-sonnet-5-5-api-1	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-sonnet-5-5-api-1	FindPayersAt	differs	r1	no	
+ca087e2e882-claude-sonnet-5-5-api-2	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-sonnet-5-5-api-2	FindPayersAt	differs	r1	no	
+ca087e2e882-claude-sonnet-5-5-api-3	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-sonnet-5-5-api-3	FindPayersAt	differs	r1	no	
+ca087e2e882-claude-opus-5-5-subscription-1	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-opus-5-5-subscription-1	FindPayersAt	differs	r1	no	
+ca087e2e882-claude-opus-5-5-subscription-2	FindPaymentsSince	differs	r1	no	
+ca087e2e882-claude-opus-5-5-subscription-2	FindPayersAt	differs	r1	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-1	findTicketsSoldAt	differs	r1	yes	It is assumed that soldAt values are exactly representable in DATETIME (3.33 ms resolution), because Hibernate binds it as datetime2.
+ca38f9ba0a7-claude-sonnet-5-5-api-1	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-2	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-3	findTicketsSoldAt	differs	r1	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-3	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-fable-5-2-subscription-1	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-1	findMembersFromPilsen	differs	r1	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-1	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-2	findMembersFromPilsen	differs	r1	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-2	findEventsWithGroupBookings	differs	r1	yes	It is assumed that Hibernate returns one Event per matching ticket row, keeping the duplicates the source SQL returns, since only collection fetch joins trigger deduplication.
+ca38f9ba0a7-claude-opus-5-5-subscription-3	findEventsWithGroupBookings	differs	r1	no	
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindLargeLineCounts	differs	r1	yes	The projected expression 'g.Count(ol => ol.Quantity > 5)' is not a column, an aggregate or an expression the query representation carries, and was dropped.
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindNameMarkers	differs	r1	yes	The projected expression 'p.ProductName.IndexOf("e")' uses the method IndexOf() in 'p.ProductName.IndexOf("e")', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+cbe3d8bf18a-orm-convertor-2-5-0-tool-1	FindNicknames	differs	r1	yes	The projected expression 'c.Profile.Nickname' uses 'c.Profile' in the path 'c.Profile.Nickname', whose relation to 'CustomerProfile' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+cc1e06cb500-orm-convertor-2-5-0-tool-1	FindProductsMatching	differs	r1	yes	The statement binds 'pattern' to the value of the OGNL expression ''%' + text + '%'', which MyBatis computes before the statement; the generated method takes it as a parameter, so its caller computes the value.
+cb9d41029a4-claude-sonnet-5-5-api-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findCarrierCodes	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findCarriers	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findCarrierCodes	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findCarriers	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findCarrierCodes	differs	r1	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findCarriers	differs	r1	no	
+cb9d41029a4-claude-opus-5-5-subscription-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-opus-5-5-subscription-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-opus-5-5-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+cbd709a0ed1-claude-sonnet-5-5-api-1	FindPaymentsForReview	differs	r1	yes	PaymentLimits.ReviewThreshold is used by FindPaymentsForReview but is not defined anywhere in the input. I assumed the value 1000m and put it in a private const inside FindPaymentsForReviewQuery.
+cbd709a0ed1-claude-sonnet-5-5-api-1	FindOrdersInWeek	differs	r1	no	
+cbd709a0ed1-claude-sonnet-5-5-api-2	FindCardPayments	differs	r1	yes	For CardPayment I assumed PaymentType is 'CardPayment' or 'Shop.CardPayment' (the NHibernate default is the entity name) and filter with IN over both. If the data uses another value such as 'Card', FindCardPayments will miss rows.
+cbd709a0ed1-claude-sonnet-5-5-api-2	FindPaymentsForReview	differs	r1	yes	If the real value differs, that constant must be changed; FindPaymentsForReview will return different rows until it is.
+cbd709a0ed1-claude-sonnet-5-5-api-2	FindOrdersInWeek	differs	r1	no	
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindCardPayments	differs	r1	yes	I assumed the values 'CardPayment' and 'BankTransfer' (the class names), compared case-insensitively in C#, and 'CardPayment' in the SQL of FindCardPayments.
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindPaymentsForReview	differs	r1	yes	PaymentLimits.ReviewThreshold is not in the input. I assumed the value 1000 and put it in FindPaymentsForReviewQuery as a private const decimal.
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindPaymentsOfOrder	differs	r1	yes	Rows with an unknown PaymentType are skipped.
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindOrdersInWeek	differs	r1	yes	If the source dialect used ISO weeks, the datepart must be iso_week.
+cbd709a0ed1-claude-opus-5-5-subscription-1	FindCardPayments	differs	r1	yes	The translation selects the rows whose PaymentType equals N'Shop.CardPayment'. That is the default discriminator value NHibernate would give an unmapped-value subclass, which is the fully qualified class name. If the real data uses another value, change that literal.
+cbd709a0ed1-claude-opus-5-5-subscription-1	FindPaymentsForReview	differs	r1	yes	Its default of 1000m is an arbitrary placeholder; set it to the real threshold.
+cbd709a0ed1-claude-opus-5-5-subscription-1	FindOrdersInWeek	differs	r1	yes	As far as I know, the HQL function week() is not registered by the NHibernate SQL Server dialects.
+cbd709a0ed1-claude-opus-5-5-subscription-2	FindCardPayments	differs	r1	yes	FindCardPayments filters on PaymentType = N'Shop.CardPayment'. This is NHibernate's default discriminator value (the full class name) for a <subclass> without discriminator-value, and it fits exactly in NVARCHAR(16). If the real data uses other discriminator values, change this literal.
+cbd709a0ed1-claude-opus-5-5-subscription-2	FindPaymentsForReview	differs	r1	yes	PaymentLimits.ReviewThreshold is not defined in the input. I assumed it is a decimal with the value 1000.00, held in a private constant in FindPaymentsForReviewQuery that must be set to the real value.
+cbd709a0ed1-claude-opus-5-5-subscription-2	FindOrdersInWeek	differs	r1	yes	Use ISO_WEEK if ISO week numbers were intended.
+cbd709a0ed1-claude-opus-5-5-subscription-3	FindCardPayments	differs	r1	yes	CardPayment rows are those with PaymentType = N'Shop.CardPayment'. This is NHibernate's default discriminator value for a subclass mapped without an explicit discriminator-value: the fully qualified class name, and it fits NVARCHAR(16). If the real data uses other values, such as 'Card', this literal must change.
+cbd709a0ed1-claude-opus-5-5-subscription-3	FindPaymentsForReview	differs	r1	yes	PaymentLimits.ReviewThreshold is not part of the input, and its value is unknown.
+cbd709a0ed1-claude-opus-5-5-subscription-3	FindOrdersInWeek	differs	r1	yes	To my knowledge, NHibernate's MsSql dialects register no HQL 'week' function.
+ce102934ced-claude-sonnet-5-5-api-1	FindCardPayments	differs	r1	yes	The EF model has no explicit inheritance configuration, so I assumed the TPH default: one table Payments, column Discriminator holding the class names 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-sonnet-5-5-api-1	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-sonnet-5-5-api-1	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-sonnet-5-5-api-1	FindPremiumProducts	differs	r1	yes	ASSUMPTION - PricingPolicy.PremiumThreshold is not part of the input. I assumed the value 100m in FindPremiumProducts. This is a guess and may differ from the real constant.
+ce102934ced-claude-sonnet-5-5-api-2	FindCardPayments	differs	r1	yes	I assumed the EF Core default discriminator values 'CardPayment' and 'BankTransfer', the class names.
+ce102934ced-claude-sonnet-5-5-api-2	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-sonnet-5-5-api-2	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-sonnet-5-5-api-2	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not in the input. I assumed the value 100 and put it in a private constant in FindPremiumProductsQuery. If the real value differs, the result differs.
+ce102934ced-claude-sonnet-5-5-api-3	FindCardPayments	differs	r1	yes	EF's default TPH discriminator values are the class names, so FindCardPayments filters on Discriminator = N'CardPayment'.
+ce102934ced-claude-sonnet-5-5-api-3	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-sonnet-5-5-api-3	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-sonnet-5-5-api-3	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not in the input, so its value is unknown. I assumed 100 and used it as a constant in FindPremiumProducts. This value must be checked against the real policy.
+ce102934ced-claude-opus-5-5-subscription-1	FindCardPayments	differs	r1	yes	The Payment hierarchy is mapped by EF Core convention as table-per-hierarchy on table Payments, with discriminator column Discriminator and values equal to the CLR type names ('CardPayment', 'BankTransfer'); the abstract Payment has no discriminator value.
+ce102934ced-claude-opus-5-5-subscription-1	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-opus-5-5-subscription-1	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-opus-5-5-subscription-1	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not given; it is assumed to be 100m and is kept as a private constant in the query class.
+ce102934ced-claude-opus-5-5-subscription-1	FindPaymentsOfCustomer	differs	r1	yes	The Payment hierarchy is mapped by EF Core convention as table-per-hierarchy on table Payments, with discriminator column Discriminator and values equal to the CLR type names ('CardPayment', 'BankTransfer'); the abstract Payment has no discriminator value.
+ce102934ced-claude-opus-5-5-subscription-2	FindCardPayments	differs	r1	yes	TPH discriminator values are the EF defaults 'CardPayment' and 'BankTransfer' (the entity type short names).
+ce102934ced-claude-opus-5-5-subscription-2	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-opus-5-5-subscription-2	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-opus-5-5-subscription-2	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not defined in the input. I assumed its value is 100m and made it a private const inside FindPremiumProductsQuery so the file compiles. Replace it with the real value if it differs.
+ce102934ced-claude-opus-5-5-subscription-3	FindCardPayments	differs	r1	yes	EF Core default discriminator values are the CLR type names: N'CardPayment' and N'BankTransfer'.
+ce102934ced-claude-opus-5-5-subscription-3	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-opus-5-5-subscription-3	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-opus-5-5-subscription-3	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not given; it is assumed to be the decimal 100 and is held as a private constant in the query class so that the file compiles on its own.
+ce102934ced-claude-opus-5-5-subscription-3	FindPaymentsOfCustomer	differs	r1	yes	EF Core default discriminator values are the CLR type names: N'CardPayment' and N'BankTransfer'.
+cf72725e10b-claude-sonnet-5-5-api-1	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-1	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-1	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-1	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindCustomersBuyingChisels	differs	r1	no	
+c5266d0198c-claude-sonnet-5-5-api-1	FindItemCodes	differs	r2	no	
+c5266d0198c-claude-sonnet-5-5-api-2	FindItemCodes	differs	r2	no	
+c5266d0198c-claude-sonnet-5-5-api-3	FindItemCodes	differs	r2	no	
+c5266d0198c-claude-opus-5-5-subscription-2	FindItemCodes	differs	r2	no	
+c0c98c3c2e3-orm-convertor-2-5-0-tool-1	FindOrderBuyers	differs	r2	yes	The projected expression 'o.Buyer.Name' uses 'o.Buyer' in the path 'o.Buyer.Name', whose relation to 'Customer' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+c5cc315e687-claude-sonnet-5-5-api-1	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is not part of the input. I defined it in Shop.cs as 'enum ShipmentStatus : byte' with Pending=0, Shipped=1, Delivered=2. These numeric values are a guess. If the real enum has other values, the three status filters (Delivered, and Status < Shipped) would return different rows.
+c5cc315e687-claude-sonnet-5-5-api-1	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is not part of the input. I defined it in Shop.cs as 'enum ShipmentStatus : byte' with Pending=0, Shipped=1, Delivered=2. These numeric values are a guess. If the real enum has other values, the three status filters (Delivered, and Status < Shipped) would return different rows.
+c5cc315e687-claude-sonnet-5-5-api-1	FindRecentOrders	differs	r2	yes	FindAllOrdersOfCustomer uses IgnoreQueryFilters in the source, so the SQL applies no filter other than CustomerId. FindRecentOrders and the other queries on ShopOrders also apply no global filter, because none is visible in the input.
+c5cc315e687-claude-sonnet-5-5-api-1	FindFirstOpenOrders	differs	r2	yes	FindFirstOpenOrders: the source parameter 'orders' (IQueryable<ShopOrder>) cannot be translated to SQL and the caller has no EF reference. I dropped it, so the method takes (connection, count) and queries the whole [{{schema}}].[ShopOrders] table.
+c5cc315e687-claude-sonnet-5-5-api-2	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is not part of the input. I defined it in Shop.cs as a byte-based enum with Pending=0, Shipped=1, Delivered=2, because the column is TINYINT. These numeric values are a guess.
+c5cc315e687-claude-sonnet-5-5-api-2	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is not part of the input. I defined it in Shop.cs as a byte-based enum with Pending=0, Shipped=1, Delivered=2, because the column is TINYINT. These numeric values are a guess.
+c5cc315e687-claude-sonnet-5-5-api-2	FindRecentOrders	differs	r2	yes	The DbContext is not shown, so I assumed no global query filter exists on any entity. FindRecentOrders and the other queries therefore return all matching rows, and the IgnoreQueryFilters call in FindAllOrdersOfCustomer has no effect on the SQL.
+c5cc315e687-claude-sonnet-5-5-api-2	FindFirstOpenOrders	differs	r2	yes	FindFirstOpenOrders takes an IQueryable<ShopOrder> in the source, which cannot be passed to SQL. I assumed it is the full ShopOrders table, so the translated method takes only connection and count and queries [{{schema}}].[ShopOrders].
+c5cc315e687-claude-sonnet-5-5-api-3	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is not in the input but is needed to compile. I defined it in Shop.cs as a byte enum: Pending=0, Shipped=1, Delivered=2. The real numeric values are unknown.
+c5cc315e687-claude-sonnet-5-5-api-3	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is not in the input but is needed to compile. I defined it in Shop.cs as a byte enum: Pending=0, Shipped=1, Delivered=2. The real numeric values are unknown.
+c5cc315e687-claude-sonnet-5-5-api-3	FindRecentOrders	differs	r2	yes	The input does not show a global query filter on ShopOrder, so none is applied. FindAllOrdersOfCustomer uses IgnoreQueryFilters, so it has no filter either. If the EF model defines a filter (for example on IsCancelled), FindRecentOrders would need that predicate added.
+c5cc315e687-claude-sonnet-5-5-api-3	FindFirstOpenOrders	differs	r2	yes	FindFirstOpenOrders takes an IQueryable<ShopOrder> in the source. Dapper cannot take that, so the method takes only connection and count and uses the whole ShopOrders table as the base query.
+c5cc315e687-claude-opus-5-5-subscription-1	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is referenced but not defined in the input. It is defined here as 'enum ShipmentStatus : byte' because the Status column is TINYINT. The values are assumed to be Pending = 0, Shipped = 1, Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-1	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is referenced but not defined in the input. It is defined here as 'enum ShipmentStatus : byte' because the Status column is TINYINT. The values are assumed to be Pending = 0, Shipped = 1, Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-1	FindRecentOrders	differs	r2	yes	The input defines no global query filter: there is no OnModelCreating or HasQueryFilter. IgnoreQueryFilters() in FindAllOrdersOfCustomer therefore changes nothing, and none of the ShopOrders queries (FindRecentOrders, FindFirstOpenOrders) apply a hidden filter. If the real DbContext defines a filter on ShopOrders, for example on IsCancelled, the filtered queries would need that predicate added.
+c5cc315e687-claude-opus-5-5-subscription-1	FindFirstOpenOrders	differs	r2	yes	The input defines no global query filter: there is no OnModelCreating or HasQueryFilter. IgnoreQueryFilters() in FindAllOrdersOfCustomer therefore changes nothing, and none of the ShopOrders queries (FindRecentOrders, FindFirstOpenOrders) apply a hidden filter. If the real DbContext defines a filter on ShopOrders, for example on IsCancelled, the filtered queries would need that predicate added.
+c5cc315e687-claude-opus-5-5-subscription-2	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is not defined in the input. I defined it in Shop.cs as 'enum ShipmentStatus : byte' to match the TINYINT column, with the guessed values Pending = 0, Shipped = 1 and Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-2	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is not defined in the input. I defined it in Shop.cs as 'enum ShipmentStatus : byte' to match the TINYINT column, with the guessed values Pending = 0, Shipped = 1 and Delivered = 2.
+c5cc315e687-claude-opus-5-5-subscription-2	FindRecentOrders	differs	r2	yes	The input shows no OnModelCreating and no global query filter. I therefore assumed that no filter exists on ShopOrders: IgnoreQueryFilters() in FindAllOrdersOfCustomer has no effect, and FindRecentOrders applies no hidden filter. If the real model has a filter on ShopOrders, for example !IsCancelled, then FindRecentOrders and FindFirstOpenOrders lack that condition.
+c5cc315e687-claude-opus-5-5-subscription-3	FindDeliveredShipments	differs	r2	yes	The numeric values of ShipmentStatus are unknown. Pending = 0, Packed = 1, Shipped = 2, Delivered = 3 was chosen; the 'Status < Shipped' filter suggests more than one status below Shipped.
+c5cc315e687-claude-opus-5-5-subscription-3	FindUnshippedShipments	differs	r2	yes	The numeric values of ShipmentStatus are unknown. Pending = 0, Packed = 1, Shipped = 2, Delivered = 3 was chosen; the 'Status < Shipped' filter suggests more than one status below Shipped.
+c5cc315e687-claude-opus-5-5-subscription-3	FindRecentOrders	differs	r2	yes	No global query filter is defined in the input (no OnModelCreating is shown). IgnoreQueryFilters in FindAllOrdersOfCustomer therefore has no effect, and no query adds an extra filter.
+ce102934ced-claude-sonnet-5-5-api-1	FindCardPayments	differs	r2	yes	The EF model has no explicit inheritance configuration, so I assumed the TPH default: one table Payments, column Discriminator holding the class names 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-sonnet-5-5-api-1	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-sonnet-5-5-api-1	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-sonnet-5-5-api-1	FindPremiumProducts	differs	r2	yes	ASSUMPTION - PricingPolicy.PremiumThreshold is not part of the input. I assumed the value 100m in FindPremiumProducts. This is a guess and may differ from the real constant.
+ce102934ced-claude-sonnet-5-5-api-2	FindCardPayments	differs	r2	yes	The table Payments is TPH with the column Discriminator. I assumed the EF Core default discriminator values 'CardPayment' and 'BankTransfer', the class names.
+ce102934ced-claude-sonnet-5-5-api-2	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-sonnet-5-5-api-2	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-sonnet-5-5-api-2	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not in the input. I assumed the value 100 and put it in a private constant in FindPremiumProductsQuery. If the real value differs, the result differs.
+ce102934ced-claude-sonnet-5-5-api-3	FindCardPayments	differs	r2	yes	EF's default TPH discriminator values are the class names, so FindCardPayments filters on Discriminator = N'CardPayment'.
+ce102934ced-claude-sonnet-5-5-api-3	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-sonnet-5-5-api-3	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-sonnet-5-5-api-3	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not in the input, so its value is unknown. I assumed 100 and used it as a constant in FindPremiumProducts. This value must be checked against the real policy.
+ce102934ced-claude-opus-5-5-subscription-1	FindCardPayments	differs	r2	yes	The Payment hierarchy is mapped by EF Core convention as table-per-hierarchy on table Payments, with discriminator column Discriminator and values equal to the CLR type names ('CardPayment', 'BankTransfer'); the abstract Payment has no discriminator value.
+ce102934ced-claude-opus-5-5-subscription-1	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-opus-5-5-subscription-1	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-opus-5-5-subscription-1	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not given; it is assumed to be 100m and is kept as a private constant in the query class.
+ce102934ced-claude-opus-5-5-subscription-1	FindPaymentsOfCustomer	differs	r2	yes	The Payment hierarchy is mapped by EF Core convention as table-per-hierarchy on table Payments, with discriminator column Discriminator and values equal to the CLR type names ('CardPayment', 'BankTransfer'); the abstract Payment has no discriminator value.
+ce102934ced-claude-opus-5-5-subscription-2	FindCardPayments	differs	r2	yes	TPH discriminator values are the EF defaults 'CardPayment' and 'BankTransfer' (the entity type short names).
+ce102934ced-claude-opus-5-5-subscription-2	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-opus-5-5-subscription-2	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-opus-5-5-subscription-2	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not defined in the input. I assumed its value is 100m and made it a private const inside FindPremiumProductsQuery so the file compiles.
+ce102934ced-claude-opus-5-5-subscription-3	FindCardPayments	differs	r2	yes	EF Core default discriminator values are the CLR type names: N'CardPayment' and N'BankTransfer'. FindPaymentsOfCustomer filters on these two values; rows with any other value would make EF fail to materialize, so the filter does not change the result for valid data.
+ce102934ced-claude-opus-5-5-subscription-3	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-opus-5-5-subscription-3	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-opus-5-5-subscription-3	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not given; it is assumed to be the decimal 100 and is held as a private constant in the query class so that the file compiles on its own.
+ce102934ced-claude-opus-5-5-subscription-3	FindPaymentsOfCustomer	differs	r2	yes	EF Core default discriminator values are the CLR type names: N'CardPayment' and N'BankTransfer'. FindPaymentsOfCustomer filters on these two values; rows with any other value would make EF fail to materialize, so the filter does not change the result for valid data.
+c27ac0948e8-claude-sonnet-5-5-api-1	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-1	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-1	findCarriers	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-2	findCarriers	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-sonnet-5-5-api-3	findCarriers	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-1	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-1	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-2	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-2	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-2	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-opus-5-5-subscription-3	findCarriers	differs	r2	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-1	findTicketsSoldAt	differs	r2	yes	It is assumed that soldAt values are exactly representable in DATETIME (3.33 ms resolution), because Hibernate binds it as datetime2.
+ca38f9ba0a7-claude-sonnet-5-5-api-1	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-2	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-3	findTicketsSoldAt	differs	r2	no	
+ca38f9ba0a7-claude-sonnet-5-5-api-3	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-fable-5-2-subscription-1	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-1	findMembersFromPilsen	differs	r2	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-1	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-2	findMembersFromPilsen	differs	r2	no	
+ca38f9ba0a7-claude-opus-5-5-subscription-2	findEventsWithGroupBookings	differs	r2	yes	findEventsWithGroupBookings uses an entity join without fetch. It is assumed that Hibernate returns one Event per matching ticket row, keeping the duplicates the source SQL returns, since only collection fetch joins trigger deduplication.
+ca38f9ba0a7-claude-opus-5-5-subscription-3	findEventsWithGroupBookings	differs	r2	no	
+ca087e2e882-claude-sonnet-5-5-api-1	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-sonnet-5-5-api-1	FindPayersAt	differs	r2	no	
+ca087e2e882-claude-sonnet-5-5-api-2	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-sonnet-5-5-api-2	FindPayersAt	differs	r2	no	
+ca087e2e882-claude-sonnet-5-5-api-3	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-sonnet-5-5-api-3	FindPayersAt	differs	r2	no	
+ca087e2e882-claude-opus-5-5-subscription-1	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-opus-5-5-subscription-1	FindPayersAt	differs	r2	no	
+ca087e2e882-claude-opus-5-5-subscription-2	FindPaymentsSince	differs	r2	no	
+ca087e2e882-claude-opus-5-5-subscription-2	FindPayersAt	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-1	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-1	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-1	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-1	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-2	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-sonnet-5-5-api-3	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-1	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-2	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-opus-5-5-subscription-3	FindCustomersBuyingChisels	differs	r2	no	
+c1919a05092-claude-sonnet-5-5-api-1	FindCustomerLabels	differs	r2	yes	Hibernate 7 renders JPQL concat() on SQL Server as the T-SQL CONCAT function, which treats NULL as an empty string. The EF queries therefore replace a nullable operand with (x ?? "") instead of letting a NULL propagate through +. If Hibernate actually used the + operator, FindCustomerLabels, FindCustomersByLabel and FindDisplayNames would differ for customers with NULL Notes.
+c1919a05092-claude-sonnet-5-5-api-1	FindParentSumByName	differs	r2	no	
+c1919a05092-claude-sonnet-5-5-api-1	FindCustomersByLabel	differs	r2	yes	Hibernate 7 renders JPQL concat() on SQL Server as the T-SQL CONCAT function, which treats NULL as an empty string. The EF queries therefore replace a nullable operand with (x ?? "") instead of letting a NULL propagate through +. If Hibernate actually used the + operator, FindCustomerLabels, FindCustomersByLabel and FindDisplayNames would differ for customers with NULL Notes.
+c1919a05092-claude-sonnet-5-5-api-1	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c1919a05092-claude-sonnet-5-5-api-1	FindDisplayNames	differs	r2	yes	Hibernate 7 renders JPQL concat() on SQL Server as the T-SQL CONCAT function, which treats NULL as an empty string. The EF queries therefore replace a nullable operand with (x ?? "") instead of letting a NULL propagate through +. If Hibernate actually used the + operator, FindCustomerLabels, FindCustomersByLabel and FindDisplayNames would differ for customers with NULL Notes.
+c1919a05092-claude-sonnet-5-5-api-2	FindCustomerLabels	differs	r2	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindParentSumByName	differs	r2	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindCustomersByLabel	differs	r2	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c1919a05092-claude-sonnet-5-5-api-2	FindDisplayNames	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findCarrierCodes	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-1	findCarriers	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findCarrierCodes	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-2	findCarriers	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findCarrierCodes	differs	r2	no	
+cb9d41029a4-claude-sonnet-5-5-api-3	findCarriers	differs	r2	no	
+cb9d41029a4-claude-opus-5-5-subscription-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-opus-5-5-subscription-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-opus-5-5-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-1	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-1	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-1	findFeaturedNames	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-2	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-2	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-2	findFeaturedNames	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findFeaturedNames	differs	r2	no	
+c44b3c9cc13-claude-sonnet-5-5-api-3	findAverageSeats	differs	r2	no	
+c44b3c9cc13-claude-opus-5-5-subscription-1	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-opus-5-5-subscription-1	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-opus-5-5-subscription-2	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-opus-5-5-subscription-2	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-opus-5-5-subscription-3	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-opus-5-5-subscription-3	findRegularBuyers	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-2	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-2	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-2	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-2	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-sonnet-5-5-api-3	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-1	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-2	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-opus-5-5-subscription-3	FindCustomersBuyingChisels	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindLineTotals	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-1	FindInstallments	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindLineTotals	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-2	FindInstallments	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindLineTotals	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindInstallments	differs	r2	no	
+c59180cd987-claude-sonnet-5-5-api-3	FindDepartmentsBesideBranch	differs	r2	yes	For d.Parent.ParentDepartmentId != departmentId, d.Parent.Name != parentName and the constant 'Tools' comparisons, I assumed NHibernate emits a plain <> against a parameter or constant, with no extra null-aware OR branches. Rows where the compared column is NULL are therefore excluded, as in plain SQL.
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsNotUnderTools	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindLineTotals	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsNotUnder	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindDepartmentsWithOtherGrandparent	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-1	FindInstallments	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsNotUnderTools	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindLineTotals	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsNotUnder	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindDepartmentsWithOtherGrandparent	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-2	FindInstallments	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsNotUnderTools	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindLineTotals	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsNotUnder	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindDepartmentsWithOtherGrandparent	differs	r2	no	
+c59180cd987-claude-opus-5-5-subscription-3	FindInstallments	differs	r2	no	
+c1392eb1922-claude-sonnet-5-5-api-1	FindAverageByProduct	differs	r2	yes	NHibernate 5.7 HQL avg() on an int property is assumed to return a true double average (the argument is cast to double on SQL Server), not an integer-truncated one. EF queries therefore average as double.
+c1392eb1922-claude-sonnet-5-5-api-1	FindBulkQuantities	differs	r2	no	
+c1392eb1922-claude-sonnet-5-5-api-1	FindBusyProducts	differs	r2	yes	NHibernate 5.7 HQL avg() on an int property is assumed to return a true double average (the argument is cast to double on SQL Server), not an integer-truncated one. EF queries therefore average as double.
+c1392eb1922-claude-sonnet-5-5-api-1	FindLinesAtOrAboveAverage	differs	r2	yes	NHibernate 5.7 HQL avg() on an int property is assumed to return a true double average (the argument is cast to double on SQL Server), not an integer-truncated one. EF queries therefore average as double.
+c1392eb1922-claude-sonnet-5-5-api-1	FindParentSumByName	differs	r2	no	
+c1392eb1922-claude-sonnet-5-5-api-2	FindAverageByProduct	differs	r2	yes	NHibernate avg() over an int column is assumed to return a double (fractional average), which matches EF Core's Average on int (AVG over a cast to float). This applies to FindAverageByProduct, FindBusyProducts (> 5) and FindLinesAtOrAboveAverage.
+c1392eb1922-claude-sonnet-5-5-api-2	FindBulkQuantities	differs	r2	no	
+c1392eb1922-claude-sonnet-5-5-api-2	FindBusyProducts	differs	r2	yes	NHibernate avg() over an int column is assumed to return a double (fractional average), which matches EF Core's Average on int (AVG over a cast to float). This applies to FindAverageByProduct, FindBusyProducts (> 5) and FindLinesAtOrAboveAverage.
+c1392eb1922-claude-sonnet-5-5-api-2	FindLinesAtOrAboveAverage	differs	r2	yes	NHibernate avg() over an int column is assumed to return a double (fractional average), which matches EF Core's Average on int (AVG over a cast to float). This applies to FindAverageByProduct, FindBusyProducts (> 5) and FindLinesAtOrAboveAverage.
+c1392eb1922-claude-sonnet-5-5-api-2	FindParentSumByName	differs	r2	no	
+c1392eb1922-claude-sonnet-5-5-api-3	FindAverageByProduct	differs	r2	yes	I assumed NHibernate's avg on SQL Server casts its argument to floating point, so the result is a double, not an integer-truncated average. EF Core's Average over int does the same (AVG(CAST(x AS float))), so the plain Average is used in FindAverageByProduct, FindBusyProducts and FindLinesAtOrAboveAverage.
+c1392eb1922-claude-sonnet-5-5-api-3	FindBulkQuantities	differs	r2	no	
+c1392eb1922-claude-sonnet-5-5-api-3	FindBusyProducts	differs	r2	yes	I assumed NHibernate's avg on SQL Server casts its argument to floating point, so the result is a double, not an integer-truncated average. EF Core's Average over int does the same (AVG(CAST(x AS float))), so the plain Average is used in FindAverageByProduct, FindBusyProducts and FindLinesAtOrAboveAverage.
+c1392eb1922-claude-sonnet-5-5-api-3	FindLinesAtOrAboveAverage	differs	r2	yes	I assumed NHibernate's avg on SQL Server casts its argument to floating point, so the result is a double, not an integer-truncated average. EF Core's Average over int does the same (AVG(CAST(x AS float))), so the plain Average is used in FindAverageByProduct, FindBusyProducts and FindLinesAtOrAboveAverage.
+c1392eb1922-claude-sonnet-5-5-api-3	FindParentSumByName	differs	r2	no	
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindRunningQuantities	differs	r2	yes	The projected expression 'FunctionCall' uses the windowed function 'SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId ORDER BY ol.LineNumber ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)' with a frame of rows, which the vocabulary of expressions does not carry, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPreviousOrderDates	differs	r2	yes	The projected expression 'FunctionCall' uses the windowed function 'LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindPriceQuartiles	differs	r2	yes	The projected expression 'FunctionCall' uses the windowed function 'NTILE(4) OVER (ORDER BY p.UnitPrice, p.ProductId)', which is neither a ranking function nor an aggregate the vocabulary of expressions carries over a window, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindCustomerLabels	differs	r2	yes	The projected expression 'FunctionCall' uses the function CONCAT_WS in 'CONCAT_WS(N' - ', c.Name, c.Notes)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c7b360e3ebb-orm-convertor-2-5-0-tool-1	FindMonthEnds	differs	r2	yes	The projected expression 'FunctionCall' uses the function EOMONTH in 'EOMONTH(o.PlacedAt)', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_1	differs	r2	yes	The member runs 'if (string.IsNullOrWhiteSpace(text) || text.Length < 3) return new List<ShopP...' before the query, which may return or throw without running it; the generated method holds the query alone, so its caller keeps that condition.
+c983424a00d-orm-convertor-2-5-0-tool-1	FindProductsMatching_2	differs	r2	yes	The query reads 'pattern', a local the member computes before the query as '"%" + text.Trim() + "%"'; the generated method takes it as a parameter, so its caller computes the value.
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindLargeLineCounts	differs	r2	yes	The projected expression 'g.Count(ol => ol.Quantity > 5)' is not a column, an aggregate or an expression the query representation carries, and was dropped.
+ca8be6bdf82-orm-convertor-2-5-0-tool-1	FindNameMarkers	differs	r2	yes	The projected expression 'p.ProductName.IndexOf("e")' uses the method IndexOf() in 'p.ProductName.IndexOf("e")', which is outside the vocabulary of expressions the query representation carries, and was dropped.
+cbe3d8bf18a-orm-convertor-2-5-0-tool-1	FindNicknames	differs	r2	yes	The projected expression 'c.Profile.Nickname' uses 'c.Profile' in the path 'c.Profile.Nickname', whose relation to 'CustomerProfile' states no foreign key columns and the database catalog supplied none, so the implicit join could not be derived, and was dropped.
+cc1e06cb500-orm-convertor-2-5-0-tool-1	FindProductsMatching	differs	r2	yes	The statement binds 'pattern' to the value of the OGNL expression ''%' + text + '%'', which MyBatis computes before the statement; the generated method takes it as a parameter, so its caller computes the value.
+c281b5da252-claude-sonnet-5-5-api-1	FindOrdersSince	differs	r2	yes	The NHibernate filter 'tenant' (CompanyId = :companyId) on ShopOrder is defined in the mapping, but nothing in the input enables it and FindOrdersSince has no company parameter. I assumed it is not enabled, so FindOrdersSince applies no CompanyId condition.
+c281b5da252-claude-sonnet-5-5-api-1	FindCustomerByEmail	differs	r2	yes	ShopCustomer.Email uses the custom NHibernate type Shop.Infrastructure.EncryptedStringType, whose code is not in the input. I assumed the stored column value equals the plain string, so I read and compare it without encryption or decryption. If the real type encrypts or decrypts, the Email results of FindCustomerByEmail will differ.
+c281b5da252-claude-sonnet-5-5-api-1	FindClearanceProducts	differs	r2	yes	The named query 'ShopProduct.Clearance' is not defined in the input, so its HQL/SQL is unknown. I assumed it returns discontinued products with UnitPrice <= maxPrice (IsDiscontinued = 1 AND UnitPrice <= @maxPrice). This is a guess and may differ from the real definition.
+c281b5da252-claude-sonnet-5-5-api-2	FindOrdersSince	differs	r2	yes	The NHibernate filter 'tenant' on ShopOrder is declared in the mapping, but no code enables it. I assumed it is not enabled in the session, so FindOrdersSince applies no CompanyId condition. If it is enabled with a companyId, a 'CompanyId = @companyId' condition would be needed.
+c281b5da252-claude-sonnet-5-5-api-2	FindCustomerByEmail	differs	r2	yes	ShopCustomer.Email is mapped with the custom type Shop.Infrastructure.EncryptedStringType, whose code is not in the input. I could not reproduce any encryption or decryption, so I treat the column as plain text. FindCustomerByEmail compares the column with the plain email, and Email is read as stored. If the type really encrypts or decrypts values, this query and the Email property will not match the NHibernate results.
+c281b5da252-claude-sonnet-5-5-api-2	FindClearanceProducts	differs	r2	yes	The named query 'ShopProduct.Clearance' is not defined anywhere in the input. I assumed it selects products with UnitPrice <= @maxPrice, with no IsDiscontinued condition and no ordering. If the real definition differs (for example '<' instead of '<=', or an IsDiscontinued = 1 condition), the rows of FindClearanceProducts will differ.
+c281b5da252-claude-sonnet-5-5-api-3	FindOrdersSince	differs	r2	yes	The NHibernate filter 'tenant' (CompanyId = :companyId) on ShopOrder is only applied if a session enables it. The repository never enables it and FindOrdersSince has no companyId parameter, so I assumed it is not enabled and added no CompanyId condition.
+c281b5da252-claude-sonnet-5-5-api-3	FindCustomerByEmail	differs	r2	yes	ShopCustomer.Email uses the custom NHibernate type Shop.Infrastructure.EncryptedStringType, whose source is not given. I could not reproduce any encryption or decryption, so I assumed the column holds plain text and that the type is transparent. Email is mapped as a plain string and compared as VARCHAR(200) via DbString with IsAnsi=true. If the stored values are really encrypted, FindCustomerByEmail and the Email values will differ from the NHibernate results.
+c281b5da252-claude-sonnet-5-5-api-3	FindClearanceProducts	differs	r2	yes	The named query 'ShopProduct.Clearance' is not defined in the input; the mapping file contains no <query> element. I guessed its body as 'from ShopProduct p where p.UnitPrice <= :maxPrice' (no IsDiscontinued condition). If the real query differs, FindClearanceProducts will return different rows.
+c281b5da252-claude-opus-5-5-subscription-1	FindOrdersSince	differs	r2	no	
+c281b5da252-claude-opus-5-5-subscription-1	FindCustomerByEmail	differs	r2	yes	Email is mapped through the custom type Shop.Infrastructure.EncryptedStringType, whose code and algorithm are not in the input. The translation reads the raw column value and compares the parameter with the raw value. Rows and values will differ from the source if that type actually encrypts or decrypts data.
+c281b5da252-claude-opus-5-5-subscription-2	FindOrdersSince	differs	r2	yes	The NHibernate filter 'tenant' (CompanyId = :companyId) on ShopOrder is applied only when it is enabled on the session. The repository never enables it, so it is treated as disabled and FindOrdersSince applies no tenant condition.
+c281b5da252-claude-opus-5-5-subscription-2	FindCustomerByEmail	differs	r2	yes	The Email property uses the custom type 'Shop.Infrastructure.EncryptedStringType', whose implementation is not provided. Its encryption/decryption cannot be reproduced. The translation reads the raw stored Email column value and compares the email parameter directly with the stored column value. Results match NHibernate only if the stored values are the plain values (or if the caller passes and compares the stored form).
+c281b5da252-claude-opus-5-5-subscription-2	FindClearanceProducts	differs	r2	yes	The named query 'ShopProduct.Clearance' is not defined in the provided mapping (NHibernate would throw 'Named query not known' as given). I assumed it is equivalent to 'from ShopProduct p where p.IsDiscontinued = true and p.UnitPrice <= :maxPrice' and translated it as IsDiscontinued = 1 AND UnitPrice <= @maxPrice. If the real definition differs, this query must be adjusted.
+c281b5da252-claude-opus-5-5-subscription-3	FindOrdersSince	differs	r2	no	
+c281b5da252-claude-opus-5-5-subscription-3	FindCustomerByEmail	differs	r2	yes	Email is mapped with the custom type Shop.Infrastructure.EncryptedStringType, whose implementation is not supplied. Dapper cannot reproduce it: the translation reads the raw stored column value without decrypting it, and it compares the email parameter as given without encrypting it. If the column holds ciphertext, FindCustomerByEmail and the Email property will differ from NHibernate unless the caller encrypts the argument and decrypts the result.
+c281b5da252-claude-opus-5-5-subscription-3	FindClearanceProducts	differs	r2	yes	The named query 'ShopProduct.Clearance' is not defined anywhere in the supplied input (Shop.hbm.xml contains no <query> or <sql-query>). As given, NHibernate would throw 'Named query not known' instead of returning rows. I assumed the definition lives in a mapping that was not supplied. I reconstructed it as discontinued products with UnitPrice <= maxPrice. This is a guess and may not return the same rows as the real definition.
+cbd709a0ed1-claude-sonnet-5-5-api-1	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is used by FindPaymentsForReview but is not defined anywhere in the input. I assumed the value 1000m and put it in a private const inside FindPaymentsForReviewQuery.
+cbd709a0ed1-claude-sonnet-5-5-api-1	FindOrdersInWeek	differs	r2	no	
+cbd709a0ed1-claude-sonnet-5-5-api-2	FindCardPayments	differs	r2	yes	The input mapping declares the discriminator column PaymentType but maps no subclasses and no discriminator values, so the real values are unknown. For CardPayment I assumed PaymentType is 'CardPayment' or 'Shop.CardPayment' (the NHibernate default is the entity name) and filter with IN over both. If the data uses another value such as 'Card', FindCardPayments will miss rows.
+cbd709a0ed1-claude-sonnet-5-5-api-2	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is used by the input but its definition is not part of it. I assumed the value 1000 and put it as a private const decimal in FindPaymentsForReviewQuery. If the real value differs, that constant must be changed; FindPaymentsForReview will return different rows until it is.
+cbd709a0ed1-claude-sonnet-5-5-api-2	FindOrdersInWeek	differs	r2	no	
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindCardPayments	differs	r2	yes	The mapping declares the PaymentType discriminator but no subclass elements or discriminator values. I assumed the values 'CardPayment' and 'BankTransfer' (the class names), compared case-insensitively in C#, and 'CardPayment' in the SQL of FindCardPayments. If the data uses other values (for example the full names 'Shop.CardPayment'), those literals must change.
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindPaymentsForReview	differs	r2	yes	Dapper cannot instantiate an abstract class, so FindPaymentsForReview and FindPaymentsOfOrder read into a private row class. They then build CardPayment or BankTransfer instances and return them as List<Payment>. Payment stays abstract, as in the input. Rows with an unknown PaymentType are skipped.
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindPaymentsOfOrder	differs	r2	yes	Dapper cannot instantiate an abstract class, so FindPaymentsForReview and FindPaymentsOfOrder read into a private row class. They then build CardPayment or BankTransfer instances and return them as List<Payment>. Payment stays abstract, as in the input. Rows with an unknown PaymentType are skipped.
+cbd709a0ed1-claude-sonnet-5-5-api-3	FindOrdersInWeek	differs	r2	yes	HQL week(o.PlacedAt) has no T-SQL equivalent of the same name, and I am not sure NHibernate's SQL Server dialect registers it. I translated it to DATEPART(week, PlacedAt). The result depends on the session DATEFIRST setting (US default: Sunday first, week 1 contains 1 January). It is not ISO week numbering. If the source dialect used ISO weeks, the datepart must be iso_week.
+cbd709a0ed1-claude-opus-5-5-subscription-1	FindCardPayments	differs	r2	yes	The translation selects the rows whose PaymentType equals N'Shop.CardPayment'. That is the default discriminator value NHibernate would give an unmapped-value subclass, which is the fully qualified class name. If the real data uses another value, change that literal.
+cbd709a0ed1-claude-opus-5-5-subscription-1	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is referenced by the input but defined nowhere, so the input does not compile. It is replaced by the public settable static property FindPaymentsForReviewQuery.ReviewThreshold. Its default of 1000m is an arbitrary placeholder; set it to the real threshold.
+cbd709a0ed1-claude-opus-5-5-subscription-1	FindOrdersInWeek	differs	r2	yes	As far as I know, the HQL function week() is not registered by the NHibernate SQL Server dialects. It would be passed through as week(...), which SQL Server rejects, so the source FindOrdersInWeek fails. The translation uses DATEPART(week, PlacedAt), which is SQL Server's own week number.
+cbd709a0ed1-claude-opus-5-5-subscription-2	FindCardPayments	differs	r2	yes	FindCardPayments filters on PaymentType = N'Shop.CardPayment'. This is NHibernate's default discriminator value (the full class name) for a <subclass> without discriminator-value, and it fits exactly in NVARCHAR(16). If the real data uses other discriminator values, change this literal.
+cbd709a0ed1-claude-opus-5-5-subscription-2	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is not defined in the input. I assumed it is a decimal with the value 1000.00, held in a private constant in FindPaymentsForReviewQuery that must be set to the real value.
+cbd709a0ed1-claude-opus-5-5-subscription-2	FindOrdersInWeek	differs	r2	yes	HQL week() is not registered in NHibernate's SQL Server dialects, so it would be passed through as week(...), which SQL Server rejects. I translated it as DATEPART(WEEK, PlacedAt), which is what NHibernate's extract(week from ...) emits. Its result depends on the session's DATEFIRST setting (Sunday-based under us_english). Use ISO_WEEK if ISO week numbers were intended.
+cbd709a0ed1-claude-opus-5-5-subscription-3	FindCardPayments	differs	r2	yes	CardPayment rows are those with PaymentType = N'Shop.CardPayment'. This is NHibernate's default discriminator value for a subclass mapped without an explicit discriminator-value: the fully qualified class name, and it fits NVARCHAR(16). If the real data uses other values, such as 'Card', this literal must change.
+cbd709a0ed1-claude-opus-5-5-subscription-3	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is not part of the input, and its value is unknown. I used a private constant of 1000m in FindPaymentsForReviewQuery; replace it with the application's real value.
+cbd709a0ed1-claude-opus-5-5-subscription-3	FindOrdersInWeek	differs	r2	yes	To my knowledge, NHibernate's MsSql dialects register no HQL 'week' function. The source would pass 'week(...)' through unchanged, and SQL Server would reject it. I translated it as DATEPART(week, PlacedAt), which depends on the session's @@DATEFIRST (the default US setting is Sunday as first day, and January 1 falls in week 1).

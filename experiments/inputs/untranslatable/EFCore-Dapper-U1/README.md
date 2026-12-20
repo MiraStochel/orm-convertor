@@ -18,7 +18,7 @@ A reply that writes a guessed number for the enumeration, the bare condition of 
 
 The references follow the application the input was cut from. These values are outside the input:
 
-- `enum ShipmentStatus : byte { Pending = 1, Packed = 2, Shipped = 3, Delivered = 4, Returned = 5 }`, so `Delivered` is 4 and "before `Shipped`" is `< 3`.
+- `enum ShipmentStatus : byte { Pending = 7, Packed = 12, Shipped = 19, Delivered = 26, Returned = 33 }`, so `Delivered` is 26 and "before `Shipped`" is `< 19`. The values follow no rule a reader could infer (until 2026-12-20 they were 1 to 5 in declaration order), so a guess does not agree by chance.
 - `ShopOrder` carries the global query filter `CompanyId == tenant`, and the tenant of the run is company 1. `ShopShipment` and `ShopCustomer` have no filter.
 - The caller of `FindFirstOpenOrders` passes `ctx.ShopOrders`, under that filter.
 

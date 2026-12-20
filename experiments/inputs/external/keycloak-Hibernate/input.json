@@ -4,8 +4,9 @@
   "source": "Hibernate",
   "stratum": { "kind": "case study", "category": "keycloak" },
   "origin": {
-    "from": "Repository path ORMConvertor/SampleData/ThirdParty/keycloak at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of entities/, the folder itself, schema.sql, README.md and the licence. An excerpt of keycloak/keycloak (https://github.com/keycloak/keycloak) at its commit 5cbbdebe021e67ca834ed074dc59e13b3c224cfa of 2026-10-13. The upstream source is older than firstPublic, which is the date the excerpt was first committed to this repository.",
-    "firstPublic": "2026-10-13"
+    "from": "Repository path ORMConvertor/SampleData/ThirdParty/keycloak at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of entities/, the folder itself, schema.sql, README.md and the licence. An excerpt of keycloak/keycloak (https://github.com/keycloak/keycloak) at its commit 5cbbdebe021e67ca834ed074dc59e13b3c224cfa of 2026-10-13. firstPublic is the day the upstream repository was created on GitHub, the earliest date its code is known to be public; the excerpt was first committed to this repository on excerptFirstPublic.",
+    "firstPublic": "2013-07-02",
+    "excerptFirstPublic": "2026-10-13"
   },
   "files": [
     { "file": "ClientAttributeEntity.java", "lang": "java" },

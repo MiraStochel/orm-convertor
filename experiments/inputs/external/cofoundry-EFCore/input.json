@@ -4,8 +4,9 @@
   "source": "EFCore",
   "stratum": { "kind": "case study", "category": "cofoundry" },
   "origin": {
-    "from": "Repository path ORMConvertor/SampleData/ThirdParty/cofoundry at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of Data/, Queries/, schema.sql, README.md and the licence. An excerpt of cofoundry-cms/cofoundry (https://github.com/cofoundry-cms/cofoundry) at its commit d3b30b1016c509c077ed1518d8a30864dcd799ed of 2026-02-13. The upstream source is older than firstPublic, which is the date the excerpt was first committed to this repository.",
-    "firstPublic": "2026-10-25"
+    "from": "Repository path ORMConvertor/SampleData/ThirdParty/cofoundry at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of Data/, Queries/, schema.sql, README.md and the licence. An excerpt of cofoundry-cms/cofoundry (https://github.com/cofoundry-cms/cofoundry) at its commit d3b30b1016c509c077ed1518d8a30864dcd799ed of 2026-02-13. firstPublic is the day the upstream repository was created on GitHub, the earliest date its code is known to be public; the excerpt was first committed to this repository on excerptFirstPublic.",
+    "firstPublic": "2016-09-05",
+    "excerptFirstPublic": "2026-10-25"
   },
   "files": [
     { "file": "CofoundryDbContext.cs", "lang": "csharp" },

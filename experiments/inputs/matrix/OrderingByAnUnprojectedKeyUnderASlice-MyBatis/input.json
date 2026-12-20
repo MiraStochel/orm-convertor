@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindOrderingByAnUnprojectedKeyUnderASliceMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindOrderingByAnUnprojectedKeyUnderASlice",
+      "name": "FindResult",
       "args": {},
       "ordered": true,
       "fields": [ "ProductName", "Lines" ],
       "returns": "projection",
-      "reference": "reference/FindOrderingByAnUnprojectedKeyUnderASlice.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

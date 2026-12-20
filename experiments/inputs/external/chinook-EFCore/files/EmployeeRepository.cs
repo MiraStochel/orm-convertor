@@ -1,9 +1,4 @@
-﻿// Excerpt note: taken from cwoodruff/ChinookASPNETWebAPI at 82c89e0, ChinookASPNETWebAPI/Chinook.DataEF/Repositories/EmployeeRepository.cs.
-// Changed: the read-only methods are kept and EmployeeExists, Add, Update, Delete,
-// GetToReports are left out, because they write or only serve writing (GetToReports hands
-// FindAsync a query instead of a key, which EF Core rejects at run time). See README.md in
-// the folder above.
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Chinook.DataEF;

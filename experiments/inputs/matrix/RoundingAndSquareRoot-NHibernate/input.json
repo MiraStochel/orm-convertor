@@ -12,16 +12,16 @@
   "files": [
     { "file": "Shop.cs", "lang": "csharp" },
     { "file": "Shop.hbm.xml", "lang": "xml" },
-    { "file": "FindRoundingAndSquareRoot.hql", "lang": "hql" }
+    { "file": "FindResult.hql", "lang": "hql" }
   ],
   "items": [
     {
-      "name": "FindRoundingAndSquareRoot",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductId", "RoundedPrice", "PriceRoot" ],
       "returns": "projection",
-      "reference": "reference/FindRoundingAndSquareRoot.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

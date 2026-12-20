@@ -7,8 +7,9 @@
 #
 # Then every row again in one batch (--batch), with lines that test the batch itself.
 #
-# The database is the one EXPERIMENTS_SQLSERVER names (default: LocalDB). The verdicts and the
-# extracted files are written to out/ beside this script, which git ignores.
+# The values of ../../values-parity.tsv are checked first. The database is the one
+# EXPERIMENTS_SQLSERVER names (default: the server of ../../compose.yml on port 1450). The
+# verdicts and the extracted files are written to out/ beside this script, which git ignores.
 set -u
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,6 +22,14 @@ fi
 judge=../Judge/bin/Release/net10.0/Judge.dll
 rm -rf out
 mkdir -p out/verdicts out/work
+
+parity_failed=0
+if ! dotnet "$judge" --check-values ../../values-parity.tsv > out/parity.txt; then
+  parity_failed=1
+  grep -v ": ok$" out/parity.txt
+fi
+tail -n 1 out/parity.txt
+echo
 
 failures=0
 rows=0
@@ -68,9 +77,10 @@ done < <(tr -d '\r' < expected.tsv)
 # ---- the batch -------------------------------------------------------------------------------
 # Every row once more, in one batch of four judgings at a time, with four lines more: a row
 # repeated (the same attempt and kind of verdict, so one schema), an attempt folder of the same
-# name in another folder (one schema too), a reply that overflows the
-# stack and ends its worker, and an attempt folder that does not exist. Every verdict of the
-# batch is the verdict of the single run, seconds aside; the last two lines get none.
+# name in another folder (one schema too), a reply that overflows the stack and ends its
+# worker, which gets a verdict at level 0 once it ends a worker alone, and an attempt folder
+# that does not exist, which gets none. Every verdict of the batch is the verdict of the single
+# run, seconds aside.
 echo
 echo "batch"
 mkdir -p out/batch
@@ -105,7 +115,7 @@ check() {
   fi
 }
 
-[ "$code" -eq 1 ] && check "exit code 1: two lines have no verdict" ok || check "exit code 1: two lines have no verdict" "exit code $code"
+[ "$code" -eq 1 ] && check "exit code 1: a line has no verdict" ok || check "exit code 1: a line has no verdict" "exit code $code"
 for file in out/verdicts/*.json; do
   name="$(basename "$file")"
   if [ ! -s "out/batch/$name" ]; then
@@ -126,10 +136,27 @@ if [ -s out/batch/efcore-right.elsewhere.json ] && same out/verdicts/efcore-righ
 else
   check "an attempt folder of the same name elsewhere: the same verdict" "missing or different"
 fi
-if [ ! -e out/batch/dapper-stack-overflow.json ] && grep -q "no verdict for batch/dapper-stack-overflow: the judge ended while judging it alone" out/batch.err; then
-  check "a reply that ends the worker: no verdict, the others go on" ok
+if [ -s out/batch/dapper-stack-overflow.json ] && tr -d '\r' < out/batch/dapper-stack-overflow.json | grep -q '"reached": 0' \
+  && grep -q 'the judge ended on this reply: its process ended' out/batch/dapper-stack-overflow.json; then
+  check "a reply that ends the worker alone: a verdict at level 0, the others go on" ok
 else
-  check "a reply that ends the worker: no verdict, the others go on" "a verdict was written or the reason is not on standard error"
+  check "a reply that ends the worker alone: a verdict at level 0, the others go on" "no verdict at level 0 naming the end of the process"
+fi
+if grep -q 'the judge ended on this reply' out/verdicts/dapper-type-load.json 2> /dev/null; then
+  check "a reply whose types do not load: a verdict at level 0 that says so" ok
+else
+  check "a reply whose types do not load: a verdict at level 0 that says so" "the verdict does not say the judge ended on the reply"
+fi
+if grep -q 'the fixture changed during this item' out/verdicts/dapper-mutates.json 2> /dev/null \
+  && [ "$(grep -c 'the fixture changed during this item' out/verdicts/dapper-mutates.json)" -eq 1 ]; then
+  check "an item that changes the fixture: noted on it, the fixture loaded again" ok
+else
+  check "an item that changes the fixture: noted on it, the fixture loaded again" "no note, or a note on more than one item"
+fi
+if tr -d '\r' < out/verdicts/dapper-right.json | grep -q '"server": "1[0-9]\.' && tr -d '\r' < out/verdicts/dapper-unreadable.json | grep -q '"server": null'; then
+  check "the verdict names the server it ran its items on" ok
+else
+  check "the verdict names the server it ran its items on" "no version in a verdict that ran, or one in a verdict that touched no database"
 fi
 if [ ! -e out/batch/no-such-attempt.json ] && grep -q "no verdict for attempts/no-such-attempt" out/batch.err; then
   check "an attempt without reply.md: no verdict" ok
@@ -149,9 +176,9 @@ else
 fi
 
 echo
-if [ "$failures" -ne 0 ] || [ "$batch_failures" -ne 0 ]; then
-  echo "self-test FAILED: $failures of $rows rows differ, $batch_failures of $batch_rows batch checks fail"
+if [ "$failures" -ne 0 ] || [ "$batch_failures" -ne 0 ] || [ "$parity_failed" -ne 0 ]; then
+  echo "self-test FAILED: $failures of $rows rows differ, $batch_failures of $batch_rows batch checks fail, values parity $( [ "$parity_failed" -eq 0 ] && echo holds || echo fails)"
   exit 1
 fi
 
-echo "self-test passed: $rows rows, $batch_rows batch checks"
+echo "self-test passed: values parity, $rows rows, $batch_rows batch checks"

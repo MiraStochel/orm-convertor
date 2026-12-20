@@ -18,16 +18,16 @@
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
     { "file": "ShopMapper.xml", "lang": "xml" },
-    { "file": "FindSubqueryInAJoinConditionMapper.xml", "lang": "xml" }
+    { "file": "FindResultMapper.xml", "lang": "xml" }
   ],
   "items": [
     {
-      "name": "FindSubqueryInAJoinCondition",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "ProductName", "Description" ],
       "returns": "projection",
-      "reference": "reference/FindSubqueryInAJoinCondition.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

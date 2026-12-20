@@ -4,8 +4,9 @@
   "source": "EclipseLink",
   "stratum": { "kind": "case study", "category": "ambari" },
   "origin": {
-    "from": "Repository path ORMConvertor/SampleData/ThirdParty/ambari at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of entities/, the folder itself, schema.sql, README.md and the licence. An excerpt of apache/ambari (https://github.com/apache/ambari) at its commit a01b6745cf618b20accde2e670b7c78115c21367 of 2026-09-23. The upstream source is older than firstPublic, which is the date the excerpt was first committed to this repository.",
-    "firstPublic": "2026-10-13"
+    "from": "Repository path ORMConvertor/SampleData/ThirdParty/ambari at commit a2d23c02006a9274973b5dc833ac61c88e920a1d: the code files of entities/, the folder itself, schema.sql, README.md and the licence. An excerpt of apache/ambari (https://github.com/apache/ambari) at its commit a01b6745cf618b20accde2e670b7c78115c21367 of 2026-09-23. firstPublic is the day the upstream repository was created on GitHub, the earliest date its code is known to be public; the excerpt was first committed to this repository on excerptFirstPublic.",
+    "firstPublic": "2011-09-23",
+    "excerptFirstPublic": "2026-10-13"
   },
   "files": [
     { "file": "AlertCurrentEntity.java", "lang": "java" },

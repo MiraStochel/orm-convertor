@@ -16,13 +16,7 @@
        limitations under the License.
 
 -->
-<!--
-  Excerpt note: taken from mybatis/jpetstore-6 at 344ef63, src/main/resources/org/mybatis/jpetstore/mapper/AccountMapper.xml.
-  Changed: the statements that write (updateAccount, insertAccount, updateProfile,
-  insertProfile, updateSignon, insertSignon) are left out; in the selects, the comma-separated
-  tables are written as INNER JOIN ... ON with the same conditions; #{param1} and #{param2}
-  become #{username} and #{password}. See README.md in the folder above.
--->
+<!-- This file was modified from its original. -->
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -49,10 +43,10 @@
           PROFILE.MYLISTOPT AS listOption,
           PROFILE.BANNEROPT AS bannerOption,
           BANNERDATA.BANNERNAME
-    FROM ACCOUNT
-    INNER JOIN SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID
-    INNER JOIN PROFILE ON PROFILE.USERID = ACCOUNT.USERID
-    INNER JOIN BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
+    FROM {{schema}}.ACCOUNT
+    INNER JOIN {{schema}}.SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID
+    INNER JOIN {{schema}}.PROFILE ON PROFILE.USERID = ACCOUNT.USERID
+    INNER JOIN {{schema}}.BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
     WHERE ACCOUNT.USERID = #{username}
   </select>
 
@@ -75,10 +69,10 @@
       PROFILE.MYLISTOPT AS listOption,
       PROFILE.BANNEROPT AS bannerOption,
       BANNERDATA.BANNERNAME
-    FROM ACCOUNT
-    INNER JOIN SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID
-    INNER JOIN PROFILE ON PROFILE.USERID = ACCOUNT.USERID
-    INNER JOIN BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
+    FROM {{schema}}.ACCOUNT
+    INNER JOIN {{schema}}.SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID
+    INNER JOIN {{schema}}.PROFILE ON PROFILE.USERID = ACCOUNT.USERID
+    INNER JOIN {{schema}}.BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
     WHERE ACCOUNT.USERID = #{username}
       AND SIGNON.PASSWORD = #{password}
   </select>

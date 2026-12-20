@@ -53,7 +53,7 @@ The model files of `api` take their values from the vendor's documentation of 20
 |---|---|
 | weights | `Qwen3.5-9B-Q4_K_M.gguf` of `unsloth/Qwen3.5-9B-GGUF` (a quantization of `Qwen/Qwen3.5-9B`, Apache 2.0), 5 680 522 464 bytes, SHA-256 `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8`. The file is not in git |
 | server | `ghcr.io/ggml-org/llama.cpp:server` at `sha256:e67d88af487390098c76d7982b1761484339fa147b7e41d3c64ae1318759f78b` (build `b12030-a91eab67d`), on the CPU |
-| flags | set at the freeze. The pilot ran `-c 16384 -t 4 --load-mode none --temp 0 --seed 1` with reasoning turned off; a run leaves reasoning at the default of the model and names it (METHODOLOGY 9). `-c` decides which cells fit: at 16 384 tokens no prompt of `external` fits with room for an answer and for the reasoning. The context set at the freeze gives `maxPromptCharacters` of the file, and the cells beyond it get no row (METHODOLOGY 3.3, 5.3) |
+| flags | `-c 32768 -t 4 --load-mode none --jinja`, and no flag of sampling: the request carries every setting of the file (temperature, `top_p`, `top_k`, `min_p`, `presence_penalty`, `repeat_penalty`, the seed, the cap, `chat_template_kwargs` with thinking off). The settings are the model card's for its non-thinking mode (Best Practices of `Qwen/Qwen3.5-9B`, read 2026-12-20). Thinking is off and the cap is 8 192 tokens so that a run ends in about a night: on this processor the model reads about 13 tokens a second and writes about 3 (the pilot of 2026-11-01), and with thinking an attempt writes tens of thousands of tokens; the pilot's replies never needed 4 000. `presence_penalty` 1.5 is the card's means against endless repetition, which ran 12 of the pilot's 39 attempts to the cap. The context of 32 768 tokens leaves 24 576 for the prompt, at 3 characters a token or more 73 000 characters (`maxPromptCharacters`): 34 of the 42 cells of the channels list, every cell of the adversarial populations and of `untranslatable` and 2 of the 10 of `external`, about 13 hours by the pilot's speeds. The rehearsal checks the memory, the tokens of the longest admitted prompt by the server's tokenizer, that two attempts of a cell are byte-identical, and the share of replies cut at the cap. |
 | address | `http://127.0.0.1:8080/v1`, the file's `url` |
 
 The variant `tools` over this server was not tried. Whether the server streams tool calls in the form the driver reads is checked in a rehearsal before a run gives it cells of `tools`.
@@ -66,7 +66,7 @@ A value that could not be read from an official source or measured is not in a f
 |---|---|---|
 | `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. The files hold the context of Claude Code 2.1.353, measured on 2026-12-19; another version of the client is measured again |
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
-| the flags of the server, `-c` among them, and `maxPromptCharacters` | run manifest, `qwen3-5-9b-local` | above. No value follows from a documented context: the context is the server's, set by its flag |
+| the memory the server takes at `-c 131072`, the tokens of the longest prompt, the share of replies that loop to the cap | rehearsal of `qwen3-5-9b-local`, run manifest | set on 2026-12-20 (above), measured before the producer's first attempt of a run |
 | `trainingCutoff` | `qwen3-5-9b-local` | its vendor states none; the summary says "not stated" |
 | `extra.stopCommand`, `startCommand` and their `NoSchema` pair | `orm-convertor-2-5-0-tool` | commands of the site; without them `--cold` is refused |
 | `maxTokens` | the files of `api` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |
@@ -79,6 +79,8 @@ A value that could not be read from an official source or measured is not in a f
 ## Adding a method
 
 A producer can be added before the freeze, and after it with `exp run add-producer` ([`drivers/README.md`](../drivers/README.md), 1; [`METHODOLOGY.md`](../METHODOLOGY.md), 10.1).
+
+`exp run init` and `exp run add-producer` copy the file whole into `producerSettings` of `run.json`. The run reads its settings from that copy: the summary its channel, model and price list, `attempt make` the prices and the machine rate it costs an attempt by. A later change of the file changes nothing of the run, and a change of what the request carries (any field but `note`, `prices`, `machine` and the operational fields of `extra`: the measured context, the bounds and pauses of a usage window, the time bound, the working directory) stops `attempt make` on that run: a changed request is a new key.
 
 | Case | What it takes |
 |---|---|
@@ -138,8 +140,9 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 
 | Field | Meaning |
 |---|---|
-| `model`, `effort`, `maxTokens` | fill `{model}`, `{effort}`, `{maxTokens}` in `args` and `environment` |
-| `prices` | used only where the client reports no cost |
+| `model`, `effort`, `maxTokens` | fill `{model}`, `{effort}`, `{maxTokens}` in `args` and `environment`. With the capture, the captured request must ask for the same `model`, `max_tokens` and `output_config.effort`, and for thinking that is not off, or the attempt is refused |
+| `prices` | the cost: tokens × prices as for `api`, the tokens read from and written to a cache at the plain input price. A list-price equivalent; the figure the client reports goes into `note` as `client cost` |
+| `extra.thinking` | optional: `{ "type": "…" }`, the kind of thinking the captured request must carry |
 | `extra.command` | the executable |
 | `extra.args` | arguments of every call |
 | `extra.versionArgs` | arguments that print the version. Default `["--version"]` |

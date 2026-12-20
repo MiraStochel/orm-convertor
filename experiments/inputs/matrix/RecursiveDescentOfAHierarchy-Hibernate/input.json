@@ -17,16 +17,16 @@
     { "file": "ShopProduct.java", "lang": "java" },
     { "file": "ShopDepartment.java", "lang": "java" },
     { "file": "ShopProductLink.java", "lang": "java" },
-    { "file": "FindRecursiveDescentOfAHierarchy.jpql", "lang": "jpql" }
+    { "file": "FindResult.jpql", "lang": "jpql" }
   ],
   "items": [
     {
-      "name": "FindRecursiveDescentOfAHierarchy",
+      "name": "FindResult",
       "args": {},
       "ordered": false,
       "fields": [ "DepartmentId", "Name", "Depth" ],
       "returns": "projection",
-      "reference": "reference/FindRecursiveDescentOfAHierarchy.sql",
+      "reference": "reference/FindResult.sql",
       "referenceVerified": "canonical"
     }
   ]

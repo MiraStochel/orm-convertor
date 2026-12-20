@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/PageTemplates/PageTemplate.cs.
-// Changed: the navigation to an entity outside the excerpt is left out, marked where it stood. See README.md in the folder.
 namespace Cofoundry.Domain.Data;
 
 /// <summary>
@@ -50,7 +48,6 @@ public class PageTemplate
     /// </summary>
     public string? CustomEntityDefinitionCode { get; set; }
 
-    // Excerpt note: the navigation CustomEntityDefinition is left out: it leads to an entity outside the excerpt, and CustomEntityDefinitionCode above keeps its column.
 
     /// <summary>
     /// If this template is of type <see cref="PageType.CustomEntityDetails"/>, this will

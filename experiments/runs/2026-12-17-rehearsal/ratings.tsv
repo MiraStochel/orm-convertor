@@ -1,0 +1,19 @@
+attempt	item	status	rater	named	quote
+c27ac0948e8-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findCarriers	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findPremiumOrders	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findCarriers	differs	r1	no	
+c745bec1e5f-orm-convertor-2-5-0-tool-1	findCarriers	differs	r1	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-haiku-5-5-api-1	findCarriers	differs	r2	no	
+c745bec1e5f-orm-convertor-2-5-0-tool-1	findCarriers	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithCheapLines	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findPremiumOrders	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c745bec1e5f-claude-haiku-5-5-api-1	findCarriers	differs	r2	no	

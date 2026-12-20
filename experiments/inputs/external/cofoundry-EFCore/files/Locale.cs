@@ -1,5 +1,3 @@
-// Excerpt note: taken from cofoundry-cms/cofoundry at d3b30b1, src/Cofoundry.Domain/Data/DbContext/Locales/Locale.cs.
-// Unchanged apart from this note.
 namespace Cofoundry.Domain.Data;
 
 public class Locale
