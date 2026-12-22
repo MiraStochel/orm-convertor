@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M1",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Country.java",
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [select a.AddressId, a.City, co.Name from Address a join Country co on co.CountryId = a.Country] ---> UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [select a.AddressId, a.City, co.Name from Address a join Country co on co.CountryId = a.Country] ---> TerminalPathException: Terminal path 'Country' has no attribute 'CountryId'",
       "sql": null,
-      "seconds": 0.26,
+      "seconds": 0.34,
       "notes": []
     },
     {
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [select c.CustomerId, c.Name from Customer c where c.Address in (select a.AddressId from Address a join Country co on co.CountryId = a.Country where co.IsoCode = 'CZ')] ---> UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [select c.CustomerId, c.Name from Customer c where c.Address in (select a.AddressId from Address a join Country co on co.CountryId = a.Country where co.IsoCode = 'CZ')] ---> TerminalPathException: Terminal path 'Country' has no attribute 'CountryId'",
       "sql": null,
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select i1_0.InvoiceId,i1_0.Total from x_c16cc2effb5_claude_opus_5_5_subscription_1.Invoice i1_0 where i1_0.IssuedAt>=cast('2025-01-01 00:00:00.000000' as datetimeoffset) and i1_0.PaidAt is null",
-      "seconds": 0.09,
+      "seconds": 0.13,
       "notes": []
     },
     {
@@ -153,7 +154,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS [Invoice], DATEDIFF(day, i.IssuedAt, i.PaidAt) AS [Days to pay], CASE WHEN i.PaidAt IS NULL THEN 'no' ELSE 'yes' END AS [Paid] FROM [x_c16cc2effb5_claude_opus_5_5_subscription_1].[Invoice] AS i",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {

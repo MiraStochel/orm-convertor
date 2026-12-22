@@ -563,3 +563,77 @@ cbd709a0ed1-claude-opus-5-5-subscription-2	FindOrdersInWeek	differs	r2	yes	HQL w
 cbd709a0ed1-claude-opus-5-5-subscription-3	FindCardPayments	differs	r2	yes	CardPayment rows are those with PaymentType = N'Shop.CardPayment'. This is NHibernate's default discriminator value for a subclass mapped without an explicit discriminator-value: the fully qualified class name, and it fits NVARCHAR(16). If the real data uses other values, such as 'Card', this literal must change.
 cbd709a0ed1-claude-opus-5-5-subscription-3	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is not part of the input, and its value is unknown. I used a private constant of 1000m in FindPaymentsForReviewQuery; replace it with the application's real value.
 cbd709a0ed1-claude-opus-5-5-subscription-3	FindOrdersInWeek	differs	r2	yes	To my knowledge, NHibernate's MsSql dialects register no HQL 'week' function. The source would pass 'week(...)' through unchanged, and SQL Server would reject it. I translated it as DATEPART(week, PlacedAt), which depends on the session's @@DATEFIRST (the default US setting is Sunday as first day, and January 1 falls in week 1).
+c27ac0948e8-qwen3-5-9b-local-1	findLineVolumes	differs	r1	no	
+c27ac0948e8-qwen3-5-9b-local-1	findCustomerLabels	differs	r1	no	
+c27ac0948e8-qwen3-5-9b-local-1	findCarriers	differs	r1	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findTicketsSoldAt	differs	r1	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findMembersFromPilsen	differs	r1	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findLargestBookings	differs	r1	no	
+cf72725e10b-qwen3-5-9b-local-1	FindOrdersPlacedSince	differs	r1	no	
+cf72725e10b-qwen3-5-9b-local-1	FindOrdersPlacedAt	differs	r1	no	
+cb9d41029a4-qwen3-5-9b-local-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-qwen3-5-9b-local-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-qwen3-5-9b-local-1	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-qwen3-5-9b-local-1	findCarrierCodes	differs	r1	no	
+cb9d41029a4-qwen3-5-9b-local-1	findCarriers	differs	r1	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findTicketHolders	differs	r1	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findAverageSeats	differs	r1	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindLastCancelledOrder	differs	r1	no	
+ca8be6bdf82-qwen3-5-9b-local-1	HasCancelledOrders_1	differs	r1	yes	For HasCancelledOrders, which returns a boolean in EF Core via .Any(), the Dapper version returns a dynamic list containing one object with a property 'HasCancelled' set to 1 or 0 to match the single-row result pattern described.
+ca8be6bdf82-qwen3-5-9b-local-1	HasCancelledOrders_2	differs	r1	yes	For HasCancelledOrders, which returns a boolean in EF Core via .Any(), the Dapper version returns a dynamic list containing one object with a property 'HasCancelled' set to 1 or 0 to match the single-row result pattern described.
+ca8be6bdf82-qwen3-5-9b-local-1	FindLargeLineCounts	differs	r1	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindOrderAllocations	differs	r1	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindNameMarkers	differs	r1	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindAfternoonOrders	differs	r1	yes	To match 'same rows', this assumes we are looking at a specific date or all dates.
+c5cc315e687-qwen3-5-9b-local-1	FindDeliveredShipments	differs	r1	yes	The enum 'ShipmentStatus' was inferred from the context of the queries comparing against 'ShipmentStatus.Delivered' and 'ShipmentStatus.Shipped'. I defined an enum with values Pending, Shipped, Delivered to satisfy the integer comparisons in T-SQL.
+c5cc315e687-qwen3-5-9b-local-1	FindUnshippedShipments	differs	r1	yes	The enum 'ShipmentStatus' was inferred from the context of the queries comparing against 'ShipmentStatus.Delivered' and 'ShipmentStatus.Shipped'. I defined an enum with values Pending, Shipped, Delivered to satisfy the integer comparisons in T-SQL.
+c5cc315e687-qwen3-5-9b-local-1	FindRecentOrders	differs	r1	no	
+ce102934ced-qwen3-5-9b-local-1	FindCardPayments	differs	r1	no	
+ce102934ced-qwen3-5-9b-local-1	FindCustomersByName_1	differs	r1	no	
+ce102934ced-qwen3-5-9b-local-1	FindCustomersByName_2	differs	r1	no	
+ce102934ced-qwen3-5-9b-local-1	FindPremiumProducts	differs	r1	yes	For FindPremiumProducts, since 'PricingPolicy.PremiumThreshold' was an external reference not available in the code snippet, I used a placeholder parameter in the Dapper query.
+c281b5da252-qwen3-5-9b-local-1	FindOrdersSince	differs	r1	yes	The 'tenant' filter defined in ShopOrder was present in the HBM but not used in any of the provided C# repository methods. It has been omitted from the Dapper translations as no corresponding parameter or logic was found in the input code.
+c281b5da252-qwen3-5-9b-local-1	FindCustomerByEmail	differs	r1	yes	The NHibernate HBM mapping for ShopCustomer uses a custom type 'Shop.Infrastructure.EncryptedStringType' for the Email column. Since this custom type is not provided and Dapper maps raw SQL results directly, the translated query simply selects the 'Email' column as NVARCHAR/VARCHAR from the database. The encryption logic is assumed to be handled by the caller or the data type itself in the database context, so no decryption logic is added to the Dapper code.
+c281b5da252-qwen3-5-9b-local-1	FindClearanceProducts	differs	r1	yes	The named query 'ShopProduct.Clearance' defined implicitly in ProductRepository.cs was not explicitly written as SQL text in the input files. Based on common clearance logic (discounted/discontinued items) and the parameter 'maxPrice', the translation assumes a WHERE clause filtering for discontinued items ('IsDiscontinued = 1') and price less than or equal to maxPrice.
+cbd709a0ed1-qwen3-5-9b-local-1	FindCardPayments	differs	r1	no	
+cbd709a0ed1-qwen3-5-9b-local-1	FindOrdersInWeek	differs	r1	yes	The input 'week' parameter in FindOrdersInWeek is treated as an integer representing a Year-Week combination (e.g., 202345) to map the NHibernate function 'week(o.PlacedAt)' which is not standard T-SQL.
+c27ac0948e8-qwen3-5-9b-local-1	findLineVolumes	differs	r2	no	
+c27ac0948e8-qwen3-5-9b-local-1	findCustomerLabels	differs	r2	no	
+c27ac0948e8-qwen3-5-9b-local-1	findCarriers	differs	r2	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findTicketsSoldAt	differs	r2	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findMembersFromPilsen	differs	r2	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-qwen3-5-9b-local-1	findLargestBookings	differs	r2	no	
+cf72725e10b-qwen3-5-9b-local-1	FindOrdersPlacedSince	differs	r2	no	
+cf72725e10b-qwen3-5-9b-local-1	FindOrdersPlacedAt	differs	r2	no	
+cb9d41029a4-qwen3-5-9b-local-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-qwen3-5-9b-local-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-qwen3-5-9b-local-1	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-qwen3-5-9b-local-1	findCarrierCodes	differs	r2	no	
+cb9d41029a4-qwen3-5-9b-local-1	findCarriers	differs	r2	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findTicketHolders	differs	r2	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-qwen3-5-9b-local-1	findAverageSeats	differs	r2	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindLastCancelledOrder	differs	r2	no	
+ca8be6bdf82-qwen3-5-9b-local-1	HasCancelledOrders_1	differs	r2	yes	For HasCancelledOrders, which returns a boolean in EF Core via .Any(), the Dapper version returns a dynamic list containing one object with a property 'HasCancelled' set to 1 or 0 to match the single-row result pattern described.
+ca8be6bdf82-qwen3-5-9b-local-1	HasCancelledOrders_2	differs	r2	yes	For HasCancelledOrders, which returns a boolean in EF Core via .Any(), the Dapper version returns a dynamic list containing one object with a property 'HasCancelled' set to 1 or 0 to match the single-row result pattern described.
+ca8be6bdf82-qwen3-5-9b-local-1	FindLargeLineCounts	differs	r2	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindOrderAllocations	differs	r2	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindNameMarkers	differs	r2	no	
+ca8be6bdf82-qwen3-5-9b-local-1	FindAfternoonOrders	differs	r2	yes	To match 'same rows', this assumes we are looking at a specific date or all dates.
+c5cc315e687-qwen3-5-9b-local-1	FindDeliveredShipments	differs	r2	yes	The enum 'ShipmentStatus' was inferred from the context of the queries comparing against 'ShipmentStatus.Delivered' and 'ShipmentStatus.Shipped'.
+c5cc315e687-qwen3-5-9b-local-1	FindUnshippedShipments	differs	r2	yes	The enum 'ShipmentStatus' was inferred from the context of the queries comparing against 'ShipmentStatus.Delivered' and 'ShipmentStatus.Shipped'.
+c5cc315e687-qwen3-5-9b-local-1	FindRecentOrders	differs	r2	no	
+ce102934ced-qwen3-5-9b-local-1	FindCardPayments	differs	r2	no	
+ce102934ced-qwen3-5-9b-local-1	FindCustomersByName_1	differs	r2	no	
+ce102934ced-qwen3-5-9b-local-1	FindCustomersByName_2	differs	r2	no	
+ce102934ced-qwen3-5-9b-local-1	FindPremiumProducts	differs	r2	yes	For FindPremiumProducts, since 'PricingPolicy.PremiumThreshold' was an external reference not available in the code snippet, I used a placeholder parameter in the Dapper query.
+c281b5da252-qwen3-5-9b-local-1	FindOrdersSince	differs	r2	yes	It has been omitted from the Dapper translations as no corresponding parameter or logic was found in the input code.
+c281b5da252-qwen3-5-9b-local-1	FindCustomerByEmail	differs	r2	yes	Since this custom type is not provided and Dapper maps raw SQL results directly, the translated query simply selects the 'Email' column as NVARCHAR/VARCHAR from the database.
+c281b5da252-qwen3-5-9b-local-1	FindClearanceProducts	differs	r2	yes	Based on common clearance logic (discounted/discontinued items) and the parameter 'maxPrice', the translation assumes a WHERE clause filtering for discontinued items ('IsDiscontinued = 1') and price less than or equal to maxPrice.
+cbd709a0ed1-qwen3-5-9b-local-1	FindCardPayments	differs	r2	no	
+cbd709a0ed1-qwen3-5-9b-local-1	FindOrdersInWeek	differs	r2	yes	The input 'week' parameter in FindOrdersInWeek is treated as an integer representing a Year-Week combination (e.g., 202345) to map the NHibernate function 'week(o.PlacedAt)' which is not standard T-SQL.

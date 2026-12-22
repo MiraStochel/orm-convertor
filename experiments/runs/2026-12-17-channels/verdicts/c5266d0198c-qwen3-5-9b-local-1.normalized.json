@@ -1,0 +1,117 @@
+{
+  "attempt": "c5266d0198c-qwen3-5-9b-local-1",
+  "cell": "c5266d0198c",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductVersions.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductVersions.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindUserByKey.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindUserByKey.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindItemCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindItemCodes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> ValidationException: Exception Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> ValidationException: Exception Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> ValidationException: Exception Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-12] failed.\nInternal Exception: Exception [EclipseLink-7168] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp. ---> ValidationException: Exception Description: The attribute [Version] of type [class [B] on the entity class [class Shop.ShopProduct] is not valid for a version property. The following types are supported: int, Integer, short, Short, long, Long, Timestamp.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "attempt": "c281b5da252-qwen3-5-9b-local-1",
+  "cell": "c281b5da252",
+  "input": "untranslatable/NHibernate-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/Queries/FindOrdersSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/Queries/FindOrderLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/Queries/FindCustomerByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/Queries/FindCustomerNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/Queries/FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/Queries/FindClearanceProducts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersSince",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [2, 2, 1, "2025-05-15T11:20:00.000", false]
+      ],
+      "error": null,
+      "sql": "\n            SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\n            FROM [x_c281b5da252_qwen3_5_9b_local_1_n].[ShopOrders]\n            WHERE [PlacedAt] >= @since",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrdersSince.MethodName"]
+    },
+    {
+      "name": "FindOrderLines",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Quantity], [UnitPrice]\n            FROM [x_c281b5da252_qwen3_5_9b_local_1_n].[ShopOrderLines]\n            WHERE [CompanyId] = @companyId AND [OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrderLines.MethodName"]
+    },
+    {
+      "name": "FindCustomerByEmail",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bob", "bob@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT [CustomerId], [Name], [Email]\n            FROM [x_c281b5da252_qwen3_5_9b_local_1_n].[ShopCustomers]\n            WHERE [Email] = @email",
+      "seconds": 0,
+      "notes": ["the method is FindCustomerByEmail.MethodName"]
+    },
+    {
+      "name": "FindCustomerNames",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT [CustomerId], [Name]\n            FROM [x_c281b5da252_qwen3_5_9b_local_1_n].[ShopCustomers]",
+      "seconds": 0,
+      "notes": ["the method is FindCustomerNames.MethodName"]
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\n            FROM [x_c281b5da252_qwen3_5_9b_local_1_n].[ShopProducts]\n            WHERE [UnitPrice] > @minPrice",
+      "seconds": 0.01,
+      "notes": ["the method is FindProductsAbovePrice.MethodName"]
+    },
+    {
+      "name": "FindClearanceProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Clamp", "CL-3", 6.0000, true],
+        [5, "Easel", "EA-5", 9.0000, true]
+      ],
+      "error": null,
+      "sql": "\n            SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\n            FROM [x_c281b5da252_qwen3_5_9b_local_1_n].[ShopProducts]\n            WHERE [IsDiscontinued] = 1 AND [UnitPrice] <= @maxPrice",
+      "seconds": 0,
+      "notes": ["the method is FindClearanceProducts.MethodName"]
+    }
+  ]
+}

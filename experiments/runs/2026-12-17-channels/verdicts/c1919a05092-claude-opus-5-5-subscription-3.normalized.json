@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND AS [Label]\r\nFROM [x_c1919a05092_claude_opus_5_5_subscription_3_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -105,7 +106,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Name], CASE\r\n    WHEN MAX([s].[ParentDepartmentId]) IS NULL THEN NULL\r\n    ELSE COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint))\r\nEND AS [ParentSum]\r\nFROM [x_c1919a05092_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -117,7 +118,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name]\r\nFROM [x_c1919a05092_claude_opus_5_5_subscription_3_n].[ShopCustomers] AS [s]\r\nWHERE [s].[Notes] IS NOT NULL AND [s].[Name] + N' ' + [s].[Notes] LIKE N'%e%'",
-      "seconds": 0.01,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT a.[CompanyId] AS [CompanyId],\r\n       a.[OrderId] AS [OrderId],\r\n       a.[LineNumber] AS [LineNumber],\r\n       STRING_AGG(a.[Notes], N'; ') WITHIN GROUP (ORDER BY a.[AllocationId] ASC) AS [Notes]\r\nFROM [x_c1919a05092_claude_opus_5_5_subscription_3_n].[ShopOrderLineAllocations] AS a\r\nGROUP BY a.[CompanyId], a.[OrderId], a.[LineNumber]\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

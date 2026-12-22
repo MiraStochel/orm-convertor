@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -73,7 +74,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select setting0_.[Key] as col_0_0_, setting0_.[Value] as col_1_0_ from [x_c243eb99112_claude_fable_5_2_subscription_2_n].[Setting] setting0_ where setting0_.[Key]=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

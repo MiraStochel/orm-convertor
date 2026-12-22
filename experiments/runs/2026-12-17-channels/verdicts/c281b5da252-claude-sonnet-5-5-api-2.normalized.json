@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -116,7 +117,7 @@
       ],
       "error": null,
       "sql": "\nSELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_2_n].[ShopProducts] p\nWHERE p.[UnitPrice] <= @maxPrice",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

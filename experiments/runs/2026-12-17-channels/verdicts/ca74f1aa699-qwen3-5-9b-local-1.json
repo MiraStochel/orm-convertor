@@ -1,0 +1,73 @@
+{
+  "attempt": "ca74f1aa699-qwen3-5-9b-local-1",
+  "cell": "ca74f1aa699",
+  "input": "adversarial-model/NHibernate-MyBatis-MF1",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCardNumbers.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindNicknames.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: ShopCustomerMapper.getCardsForCustomer, ShopCustomerMapper.getCustomersWithProfilesAndCards, ShopCustomerMapper.getOpenOrdersForCustomer, ShopCustomerMapper.getProfilesForCustomer"
+      ]
+    },
+    {
+      "name": "FindNicknames",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: ShopCustomerMapper.getCardsForCustomer, ShopCustomerMapper.getCustomersWithProfilesAndCards, ShopCustomerMapper.getOpenOrdersForCustomer, ShopCustomerMapper.getProfilesForCustomer"
+      ]
+    }
+  ]
+}

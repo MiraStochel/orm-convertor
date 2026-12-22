@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c1392eb1922_claude_fable_5_2_subscription_2].[ShopOrderLines] AS [s]\r\nWHERE CAST([s].[Quantity] AS bigint) >= (\r\n    SELECT COALESCE(SUM(CAST([s0].[Quantity] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_c1392eb1922_claude_fable_5_2_subscription_2].[ShopOrderLines] AS [s0]) / CAST(CASE\r\n    WHEN EXISTS (\r\n        SELECT 1\r\n        FROM [x_c1392eb1922_claude_fable_5_2_subscription_2].[ShopOrderLines] AS [s1]) THEN (\r\n        SELECT COUNT(*)\r\n        FROM [x_c1392eb1922_claude_fable_5_2_subscription_2].[ShopOrderLines] AS [s2])\r\n    ELSE 1\r\nEND AS bigint)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Name], CASE\r\n    WHEN COUNT(CASE\r\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\r\n    END) = 0 THEN NULL\r\n    ELSE COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint))\r\nEND AS [ParentSum]\r\nFROM [x_c1392eb1922_claude_fable_5_2_subscription_2].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

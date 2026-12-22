@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -45,7 +46,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.[OrderId] as col_0_0_, user1_.[Login] as col_1_0_ from x_c243eb99112_claude_sonnet_5_5_api_2.[Order] order0_ inner join x_c243eb99112_claude_sonnet_5_5_api_2.[User] user1_ on order0_.[UserId]=user1_.[UserId] inner join x_c243eb99112_claude_sonnet_5_5_api_2.[Group] group2_ on user1_.[GroupId]=group2_.[GroupId] where group2_.[Name]=?",
-      "seconds": 0.52,
+      "seconds": 0.26,
       "notes": ["the method is FindOrdersOfGroup.Query"]
     },
     {
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select setting0_.[Key] as col_0_0_, setting0_.[Value] as col_1_0_ from x_c243eb99112_claude_sonnet_5_5_api_2.[Setting] setting0_ where setting0_.[Key]=?",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the method is FindSettingValue.Query"]
     },
     {
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.[OrderId] as col_0_0_, order0_.[Unit Price]*cast(order0_.[Quantity] as DECIMAL(29, 10)) as col_1_0_ from x_c243eb99112_claude_sonnet_5_5_api_2.[Order] order0_",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["the method is FindLineAmounts.Query"]
     },
     {

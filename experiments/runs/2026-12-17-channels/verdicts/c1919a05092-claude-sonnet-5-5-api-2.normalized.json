@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -89,7 +90,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopCustomers] AS [s]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -101,7 +102,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select p.ProductId as ProductId, p.ProductName as ProductName,\r\n       (select string_agg(ol.Description, '; ') within group (order by ol.LineNumber asc)\r\n        from [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopOrderLines] ol\r\n        where ol.ProductId = p.ProductId and ol.Quantity > 2) as Descriptions\r\nfrom [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopProducts] p\r\nwhere p.UnitPrice > 20\r\n",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -119,7 +120,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select a.CompanyId as CompanyId, a.OrderId as OrderId, a.LineNumber as LineNumber,\r\n       string_agg(a.Notes, '; ') within group (order by a.AllocationId asc) as Notes\r\nfrom [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopOrderLineAllocations] a\r\ngroup by a.CompanyId, a.OrderId, a.LineNumber\r\n",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -159,7 +160,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopProducts] AS [s]\r\nWHERE CAST([s].[ProductId] AS bigint) >= (\r\n    SELECT COALESCE(SUM(CAST([s0].[LinkId] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopProductLinks] AS [s0]\r\n    WHERE [s0].[FromProductId] = [s].[ProductId])",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -179,7 +180,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [DisplayName]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_2_n].[ShopCustomers] AS [s]",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     }
   ]

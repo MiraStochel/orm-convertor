@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -67,7 +68,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount]\nFROM [x_cbd709a0ed1_claude_opus_5_5_subscription_3].[Payments] AS p\nWHERE p.[Amount] >= @limit",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

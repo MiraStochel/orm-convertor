@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

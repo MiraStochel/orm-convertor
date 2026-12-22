@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-MF1",
   "target": "EFCore",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopClient.cs",

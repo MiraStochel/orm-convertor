@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": "QueryException: No data type for node: MethodNode ( ( rtrim ( exprList ( shopproduc0_.Sku shopproduc0_.ProductId Sku ) ) ) [select p.ProductId, rtrim(p.Sku) from ShopProduct p where p.IsDiscontinued = false]",
       "sql": null,
-      "seconds": 0.02,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -121,7 +122,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\r\nFROM [x_c6d8d6b2f96_claude_opus_5_5_subscription_2_n].[ShopOrderLines] AS ol\r\nGROUP BY ol.CompanyId, ol.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\r\nFROM [x_c6d8d6b2f96_claude_opus_5_5_subscription_2_n].[ShopOrderLines] AS ol\r\nGROUP BY ol.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

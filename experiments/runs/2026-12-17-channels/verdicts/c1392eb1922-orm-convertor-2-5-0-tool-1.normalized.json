@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -98,7 +99,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nINNER JOIN [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -110,7 +111,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], CAST(AVG(CAST([s].[Quantity] AS float)) AS int) AS [AverageQuantity]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -122,7 +123,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], (\r\n    SELECT MAX([s2].[c])\r\n    FROM (\r\n        SELECT COALESCE(SUM([s1].[Quantity]), 0) AS [c]\r\n        FROM (\r\n            SELECT [s0].[Quantity], 1 AS [Key]\r\n            FROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]\r\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10\r\n        ) AS [s1]\r\n        GROUP BY [s1].[Key]\r\n    ) AS [s2]) AS [BulkQuantity]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]",
-      "seconds": 0.05,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -134,7 +135,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING CAST(AVG(CAST([s].[Quantity] AS float)) AS int) > 5",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -146,7 +147,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND AS [Label]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -158,7 +159,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nINNER JOIN [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[Name] <> N'Tools'",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -170,7 +171,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nWHERE [s].[Quantity] >= CAST((\r\n    SELECT AVG(CAST([s0].[Quantity] AS float))\r\n    FROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]) AS int)",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -182,7 +183,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Name], CASE\r\n    WHEN COUNT(CASE\r\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\r\n    END) > 0 THEN COALESCE(SUM([s].[ParentDepartmentId]), 0)\r\nEND AS [ParentSum]\r\nFROM [x_c1392eb1922_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

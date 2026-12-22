@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -101,7 +102,7 @@
       ],
       "error": null,
       "sql": "\nselect ol.CompanyId as CompanyId, ol.OrderId as OrderId, sum(ol.Quantity * ol.UnitPrice) as Total\nfrom [x_c59180cd987_claude_sonnet_5_5_api_3].[ShopOrderLines] ol\ngroup by ol.CompanyId, ol.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["Total: the reference gives integer (Int64), the query decimal (Decimal)"]
     },
     {
@@ -167,7 +168,7 @@
       ],
       "error": null,
       "sql": "\nselect p.ProductId as ProductId, p.UnitPrice / 4 as Installment\nfrom [x_c59180cd987_claude_sonnet_5_5_api_3].[ShopProducts] p",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["Installment: the reference gives integer (Int32), the query decimal (Decimal)"]
     }
   ]

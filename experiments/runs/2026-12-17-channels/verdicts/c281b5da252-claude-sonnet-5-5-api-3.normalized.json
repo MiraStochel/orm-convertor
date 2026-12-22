@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -51,7 +52,7 @@
       ],
       "error": null,
       "sql": "\nSELECT o.[CompanyId], o.[OrderId], o.[CustomerId],\n       DATEADD(MILLISECOND, -DATEPART(MILLISECOND, o.[PlacedAt]), o.[PlacedAt]) AS [PlacedAt],\n       o.[IsCancelled]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_3_n].[ShopOrders] o\nWHERE o.[PlacedAt] >= @since",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -63,7 +64,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT l.[CompanyId], l.[OrderId], l.[LineNumber], l.[ProductId], l.[Quantity], l.[UnitPrice]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_3_n].[ShopOrderLines] l\nWHERE l.[CompanyId] = @companyId AND l.[OrderId] = @orderId",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -101,7 +102,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_3_n].[ShopProducts] p\nWHERE p.[UnitPrice] > @minPrice",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -116,7 +117,7 @@
       ],
       "error": null,
       "sql": "\nSELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_sonnet_5_5_api_3_n].[ShopProducts] p\nWHERE p.[UnitPrice] <= @maxPrice",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

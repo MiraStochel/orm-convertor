@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -132,7 +133,7 @@
       ],
       "error": null,
       "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\nFROM [x_ce102934ced_claude_sonnet_5_5_api_3].[ShopProducts]\nWHERE [IsDiscontinued] = 0 AND [UnitPrice] >= @threshold",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -156,7 +157,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CustomerId]\nFROM [x_ce102934ced_claude_sonnet_5_5_api_3].[ShopCustomers]\nWHERE [Email] LIKE @pattern ESCAPE '\\'",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

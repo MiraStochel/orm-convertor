@@ -1,0 +1,218 @@
+{
+  "attempt": "ca8be6bdf82-qwen3-5-9b-local-1",
+  "cell": "ca8be6bdf82",
+  "input": "adversarial-tool/EFCore-Dapper-T2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAllocationCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNearTop.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLastCancelledOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HasCancelledOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargeLineCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderAllocations.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNameMarkers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAfternoonOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsBySku.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAllocationCounts",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter customerId (Int32) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindAllocationCounts.MethodName"]
+    },
+    {
+      "name": "FindDepartmentsNearTop",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId, d.ParentDepartmentId, d.Name\nFROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopDepartments] AS d\nWHERE COALESCE(d.ParentDepartmentId, 0) <= 1",
+      "seconds": 0,
+      "notes": ["the method is FindDepartmentsNearTop.MethodName"]
+    },
+    {
+      "name": "FindLastCancelledOrder",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [2, 3, 0, "2023-01-15T10:10:10.100", true]
+      ],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\nFROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopOrders] AS o\nWHERE o.IsCancelled = 1\nORDER BY o.PlacedAt DESC",
+      "seconds": 0.01,
+      "notes": ["the method is FindLastCancelledOrder.MethodName"]
+    },
+    {
+      "name": "HasCancelledOrders_1",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [true]
+      ],
+      "extraRows": [
+        [1]
+      ],
+      "error": null,
+      "sql": "SELECT CASE WHEN EXISTS (\n            SELECT 1 FROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopOrders] AS o\n            WHERE o.CustomerId = @CustomerId AND o.IsCancelled = 1\n        ) THEN 1 ELSE 0 END AS HasCancelled",
+      "seconds": 0,
+      "notes": ["the method is HasCancelledOrders.MethodName", "HasCancelled: the reference gives bool (Boolean), the query integer (Int32)"]
+    },
+    {
+      "name": "HasCancelledOrders_2",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [false]
+      ],
+      "extraRows": [
+        [0]
+      ],
+      "error": null,
+      "sql": "SELECT CASE WHEN EXISTS (\n            SELECT 1 FROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopOrders] AS o\n            WHERE o.CustomerId = @CustomerId AND o.IsCancelled = 1\n        ) THEN 1 ELSE 0 END AS HasCancelled",
+      "seconds": 0,
+      "notes": ["the method is HasCancelledOrders.MethodName", "HasCancelled: the reference gives bool (Boolean), the query integer (Int32)"]
+    },
+    {
+      "name": "FindLargeLineCounts",
+      "status": "differs",
+      "expected": 6,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId, COUNT(*) AS LargeLines\nFROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopOrderLines] AS ol\nWHERE ol.Quantity > 5\nGROUP BY ol.ProductId",
+      "seconds": 0.01,
+      "notes": [
+        "the method is FindLargeLineCounts.MethodName",
+        "the row type Shop.ShopProduct has no member \"LargeLines\"; it has ProductId, ProductName, Sku, UnitPrice, IsDiscontinued"
+      ]
+    },
+    {
+      "name": "FindOrderAllocations",
+      "status": "differs",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId, a.AllocationId, a.AllocatedQuantity\nFROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopOrders] AS o\nLEFT JOIN [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopOrderLineAllocations] AS a \n    ON o.CompanyId = a.CompanyId AND o.OrderId = a.OrderId",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrderAllocations.MethodName", "the row type Shop.ShopCustomer has no member \"CompanyId\"; it has CustomerId, Name, Notes"]
+    },
+    {
+      "name": "FindNameMarkers",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId, p.ProductName, CHARINDEX('e', p.ProductName) AS FirstE\nFROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopProducts] AS p",
+      "seconds": 0,
+      "notes": [
+        "the method is FindNameMarkers.MethodName",
+        "the row type Shop.ShopProduct has no member \"FirstE\"; it has ProductId, ProductName, Sku, UnitPrice, IsDiscontinued"
+      ]
+    },
+    {
+      "name": "FindAfternoonOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [
+        [1, 1, 1, "2024-11-05T09:30:00.000", false],
+        [1, 3, 0, "2025-03-01T08:00:00.000", true],
+        [2, 2, 1, "2025-06-30T12:00:00.000", false],
+        [2, 3, 0, "2023-01-15T10:10:10.100", true]
+      ],
+      "error": null,
+      "sql": "SELECT o.CompanyId, o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\nFROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopOrders] AS o\nWHERE o.PlacedAt > DATEADD(HOUR, 12, CAST('1900-01-01' AS DATETIME2(3)))",
+      "seconds": 0,
+      "notes": ["the method is FindAfternoonOrders.MethodName"]
+    },
+    {
+      "name": "FindProductsBySku",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\nFROM [x_ca8be6bdf82_qwen3_5_9b_local_1_n].[ShopProducts] AS p\nWHERE p.Sku = @Sku",
+      "seconds": 0.01,
+      "notes": ["the method is FindProductsBySku.MethodName"]
+    }
+  ]
+}

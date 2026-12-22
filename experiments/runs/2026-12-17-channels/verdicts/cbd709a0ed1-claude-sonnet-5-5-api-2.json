@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -116,7 +117,7 @@
       ],
       "error": null,
       "sql": "SELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled] FROM [x_cbd709a0ed1_claude_sonnet_5_5_api_2].[ShopOrders] o WHERE DATEPART(week, o.[PlacedAt]) = @week",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -140,7 +141,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.[CustomerId] AS CustomerId, COUNT(o.[OrderId]) AS OpenOrders FROM [x_cbd709a0ed1_claude_sonnet_5_5_api_2].[ShopOrders] o WHERE o.[IsCancelled] = 0 GROUP BY o.[CustomerId]",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

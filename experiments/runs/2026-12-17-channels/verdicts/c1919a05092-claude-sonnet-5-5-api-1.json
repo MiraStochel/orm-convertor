@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -89,7 +90,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopCustomers] AS [s]",
-      "seconds": 1.28,
+      "seconds": 0.02,
       "notes": ["the method is FindCustomerLabels.FindCustomerLabelsQuery"]
     },
     {
@@ -101,7 +102,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[ProductId] AS [ProductId], p.[ProductName] AS [ProductName],\r\n       (SELECT STRING_AGG(CAST(ol.[Description] AS nvarchar(max)), N'; ') WITHIN GROUP (ORDER BY ol.[LineNumber] ASC)\r\n        FROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopOrderLines] ol\r\n        WHERE ol.[ProductId] = p.[ProductId] AND ol.[Quantity] > 2) AS [Descriptions]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopProducts] p\r\nWHERE p.[UnitPrice] > 20\r\n",
-      "seconds": 0.26,
+      "seconds": 0.04,
       "notes": ["the method is FindProductLineDescriptions.FindProductLineDescriptionsQuery"]
     },
     {
@@ -119,7 +120,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.05,
+      "seconds": 0.02,
       "notes": ["the method is FindParentSumByName.FindParentSumByNameQuery"]
     },
     {
@@ -133,7 +134,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopCustomers] AS [s]\r\nWHERE [s].[Name] + N' ' + COALESCE([s].[Notes], N'') LIKE N'%e%'",
-      "seconds": 0.04,
+      "seconds": 0.01,
       "notes": ["the method is FindCustomersByLabel.FindCustomersByLabelQuery"]
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT a.[CompanyId] AS [CompanyId], a.[OrderId] AS [OrderId], a.[LineNumber] AS [LineNumber],\r\n       STRING_AGG(CAST(a.[Notes] AS nvarchar(max)), N'; ') WITHIN GROUP (ORDER BY a.[AllocationId] ASC) AS [Notes]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopOrderLineAllocations] a\r\nGROUP BY a.[CompanyId], a.[OrderId], a.[LineNumber]\r\n",
-      "seconds": 0.07,
+      "seconds": 0.04,
       "notes": ["the method is FindAllocationNotes.FindAllocationNotesQuery"]
     },
     {
@@ -159,7 +160,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE CAST([s].[ProductId] AS bigint) >= (\r\n    SELECT COALESCE(SUM(CAST([s0].[LinkId] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopProductLinks] AS [s0]\r\n    WHERE [s0].[FromProductId] = [s].[ProductId])",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": ["the method is FindProductsAtOrAboveLinkSum.FindProductsAtOrAboveLinkSumQuery"]
     },
     {
@@ -179,7 +180,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [DisplayName]\r\nFROM [x_c1919a05092_claude_sonnet_5_5_api_1].[ShopCustomers] AS [s]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["the method is FindDisplayNames.FindDisplayNamesQuery"]
     }
   ]

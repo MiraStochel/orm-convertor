@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_1].[ShopDepartments] AS [s]\r\nINNER JOIN [x_c1392eb1922_claude_opus_5_5_subscription_1].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_1].[ShopOrderLines] AS [s]\r\nWHERE [s].[Quantity] >= CAST((\r\n    SELECT AVG(CAST([s0].[Quantity] AS float))\r\n    FROM [x_c1392eb1922_claude_opus_5_5_subscription_1].[ShopOrderLines] AS [s0]) AS int)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Name], CASE\r\n    WHEN COUNT(CASE\r\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\r\n    END) = 0 THEN NULL\r\n    ELSE CAST(COALESCE(SUM([s].[ParentDepartmentId]), 0) AS bigint)\r\nEND AS [ParentSum]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_1].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

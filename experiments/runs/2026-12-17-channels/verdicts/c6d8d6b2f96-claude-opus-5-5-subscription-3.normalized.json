@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_, (select cast(count(*) as INT) from x_c6d8d6b2f96_claude_opus_5_5_subscription_3_n.ShopOrderLines shoporderl1_ where shoporderl1_.ProductId=shopproduc0_.ProductId) as col_2_0_ from x_c6d8d6b2f96_claude_opus_5_5_subscription_3_n.ShopProducts shopproduc0_",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.LineNumber as col_0_0_, shoporderl0_.UnitPrice*shoporderl0_.Quantity as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_5_subscription_3_n.ShopOrderLines shoporderl0_",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -121,7 +122,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.CompanyId as col_0_0_, shoporderl0_.OrderId as col_1_0_, sum(shoporderl0_.UnitPrice*shoporderl0_.Quantity) as col_2_0_ from x_c6d8d6b2f96_claude_opus_5_5_subscription_3_n.ShopOrderLines shoporderl0_ group by shoporderl0_.CompanyId , shoporderl0_.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -133,7 +134,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.UnitPrice/4 as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_5_subscription_3_n.ShopProducts shopproduc0_ where shopproduc0_.IsDiscontinued=0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.ProductId as col_0_0_, max(shoporderl0_.UnitPrice*shoporderl0_.Quantity) as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_5_subscription_3_n.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.UnitPrice+5 as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_5_subscription_3_n.ShopProducts shopproduc0_",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

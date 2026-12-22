@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-Dapper-MF1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [c].[CustomerId], [c].[Name]\nFROM [x_c46c660a71c_claude_opus_5_5_subscription_3_n].[Customers] AS [c]\nWHERE [c].[City] = @city OR ([c].[City] IS NULL AND @city IS NULL)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

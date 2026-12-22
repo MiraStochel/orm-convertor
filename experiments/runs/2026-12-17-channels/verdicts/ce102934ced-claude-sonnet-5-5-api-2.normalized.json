@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -76,7 +77,7 @@
       ],
       "error": null,
       "sql": "SELECT [CustomerId], [Name], [Email] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopCustomers] WHERE [Name] = @name OR (@name IS NULL AND [Name] IS NULL)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -102,7 +103,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopProducts] ORDER BY [ProductName], [ProductId] OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -128,7 +129,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [PaymentId], [CustomerId], [Amount], [PaidAt] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[Payments] WHERE [CustomerId] = @customerId ORDER BY [PaidAt], [PaymentId]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -140,7 +141,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CustomerId] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopCustomers] WHERE [Email] LIKE N'%' + @pattern ESCAPE N'\\'",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -152,7 +153,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_ce102934ced_claude_sonnet_5_5_api_2_n].[ShopProducts] WHERE [IsDiscontinued] = 1",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

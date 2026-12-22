@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -90,7 +91,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_c5cc315e687_orm_convertor_2_5_0_tool_1_n.ShopShipments AS s\nWHERE s.CompanyId = @companyId AND s.OrderId = @orderId",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

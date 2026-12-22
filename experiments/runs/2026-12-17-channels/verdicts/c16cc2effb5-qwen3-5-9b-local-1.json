@@ -1,0 +1,180 @@
+{
+  "attempt": "c16cc2effb5-qwen3-5-9b-local-1",
+  "cell": "c16cc2effb5",
+  "input": "adversarial-model/Dapper-Hibernate-M1",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Country.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Address.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAddressCountries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAddressCountries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerCities.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerCities.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCzechCustomers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCzechCustomers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindInvoiceAges.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindInvoiceAges.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindOpenInvoices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoices.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "Customer.java(15,15): error: <identifier> expected",
+    "Customer.java(15,24): error: <identifier> expected",
+    "Customer.java(19,31): error: <identifier> expected",
+    "Invoice.java(17,20): error: <identifier> expected",
+    "Invoice.java(17,28): error: <identifier> expected",
+    "Invoice.java(24,35): error: <identifier> expected"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Customer.java, Invoice.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerCities",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Customer.java, Invoice.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findRevenueByCountry",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Customer.java, Invoice.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCzechCustomers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Customer.java, Invoice.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Customer.java, Invoice.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findInvoiceAges",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Customer.java, Invoice.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Customer.java, Invoice.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

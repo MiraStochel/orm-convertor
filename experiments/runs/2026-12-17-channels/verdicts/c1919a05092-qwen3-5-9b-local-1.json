@@ -1,0 +1,199 @@
+{
+  "attempt": "c1919a05092-qwen3-5-9b-local-1",
+  "cell": "c1919a05092",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment-2.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions-2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindAllocationNotes-2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDisplayNames-2.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindAllocationNotes-2.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'FindAllocationNotes'",
+    "FindAllocationNotes-2.cs(8,90): error CS0111: Type 'FindAllocationNotes' already defines a member called 'MethodName' with the same parameter types",
+    "FindAllocationNotes-2.cs(10,16): error CS0266: Cannot implicitly convert type 'System.Linq.IQueryable<Shop.ShopOrderLineAllocation>' to 'System.Linq.IQueryable<(int CompanyId, int OrderId, int LineNumber, string Notes)>'. An explicit conversion exists (are you missing a cast?)",
+    "FindAllocationNotes.cs(12,26): error CS8143: An expression tree may not contain a tuple literal.",
+    "FindCustomerLabels.cs(12,26): error CS8143: An expression tree may not contain a tuple literal.",
+    "FindCustomersByLabel.cs(12,26): error CS8143: An expression tree may not contain a tuple literal.",
+    "FindDisplayNames-2.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'FindDisplayNames'",
+    "FindDisplayNames-2.cs(8,68): error CS0111: Type 'FindDisplayNames' already defines a member called 'MethodName' with the same parameter types",
+    "FindDisplayNames-2.cs(10,16): error CS0266: Cannot implicitly convert type 'System.Linq.IQueryable<Shop.ShopCustomer>' to 'System.Linq.IQueryable<(int CustomerId, string DisplayName)>'. An explicit conversion exists (are you missing a cast?)",
+    "FindDisplayNames.cs(11,26): error CS8143: An expression tree may not contain a tuple literal.",
+    "FindParentSumByName.cs(11,29): error CS0229: Ambiguity between 'ShopDepartment.Name' and 'ShopDepartment.Name'",
+    "FindProductLineDescriptions-2.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'FindProductLineDescriptions'",
+    "FindProductLineDescriptions-2.cs(8,88): error CS0111: Type 'FindProductLineDescriptions' already defines a member called 'MethodName' with the same parameter types",
+    "FindProductLineDescriptions-2.cs(12,14): error CS0411: The type arguments for method 'RelationalQueryableExtensions.FromSqlRaw<TEntity>(DbSet<TEntity>, string, params object?[])' cannot be inferred from the usage. Try specifying the type arguments explicitly.",
+    "FindProductLineDescriptions.cs(13,26): error CS8143: An expression tree may not contain a tuple literal.",
+    "ShopDepartment-2.cs(7,2): error CS0579: Duplicate 'Table' attribute",
+    "ShopDepartment-2.cs(8,14): error CS0101: The namespace 'Shop' already contains a definition for 'ShopDepartment'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

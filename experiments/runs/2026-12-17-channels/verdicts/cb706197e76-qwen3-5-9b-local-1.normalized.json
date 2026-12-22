@@ -1,0 +1,175 @@
+{
+  "attempt": "cb706197e76-qwen3-5-9b-local-1",
+  "cell": "cb706197e76",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ProductMapper.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ProductMapper2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ProductMapper3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CategoryMapper.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CategoryMapper.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AccountMapper.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AccountMapper.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AccountMapper2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ItemMapper.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapper.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ItemMapper2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "LineItemMapper.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "OrderMapper.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapper-2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ProductMapper2-2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CategoryMapper-2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SequenceMapper.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SequenceMapper.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Account.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Category.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Item.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LineItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sequence.hbm.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "Item.cs(57,1): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Item.cs(57,5): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Item.cs(57,16): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Item.cs(57,19): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Item.cs(57,21): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Item.cs(58,1): error CS1056: Unexpected character '`'",
+    "Item.cs(58,2): error CS1056: Unexpected character '`'",
+    "Item.cs(58,3): error CS1056: Unexpected character '`'",
+    "Item.cs(58,4): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "CategoryMapper.cs(11,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IList<Shop.Category>' to 'System.Collections.Generic.List<Shop.Category>'. An explicit conversion exists (are you missing a cast?)",
+    "Item.cs(9,18): error CS0234: The type or namespace name 'MappingBy' does not exist in the namespace 'NHibernate' (are you missing an assembly reference?)",
+    "Item.cs(16,25): error CS0234: The type or namespace name 'Abstract' does not exist in the namespace 'NHibernate.AdoNet' (are you missing an assembly reference?)",
+    "Item.cs(23,18): error CS0234: The type or namespace name 'UI' does not exist in the namespace 'System.Web' (are you missing an assembly reference?)",
+    "Item.cs(59,11): error CS8954: Source file can only contain one file-scoped namespace declaration.",
+    "Item.cs(66,18): error CS0234: The type or namespace name 'MappingBy' does not exist in the namespace 'NHibernate' (are you missing an assembly reference?)",
+    "Item.cs(73,25): error CS0234: The type or namespace name 'Abstract' does not exist in the namespace 'NHibernate.AdoNet' (are you missing an assembly reference?)",
+    "Item.cs(80,18): error CS0234: The type or namespace name 'UI' does not exist in the namespace 'System.Web' (are you missing an assembly reference?)",
+    "Item.cs(104,21): error CS0266: Cannot implicitly convert type 'decimal?' to 'decimal'. An explicit conversion exists (are you missing a cast?)",
+    "ItemMapper.cs(10,18): error CS0234: The type or namespace name 'MappingBy' does not exist in the namespace 'NHibernate' (are you missing an assembly reference?)",
+    "ItemMapper.cs(17,25): error CS0234: The type or namespace name 'Abstract' does not exist in the namespace 'NHibernate.AdoNet' (are you missing an assembly reference?)",
+    "ItemMapper.cs(24,18): error CS0234: The type or namespace name 'UI' does not exist in the namespace 'System.Web' (are you missing an assembly reference?)",
+    "ItemMapper.cs(45,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IList<Shop.Item>' to 'System.Collections.Generic.List<Shop.Item>'. An explicit conversion exists (are you missing a cast?)",
+    "ItemMapper.cs(54,66): error CS0246: The type or namespace name 'Map<,>' could not be found (are you missing a using directive or an assembly reference?)",
+    "LineItemMapper.cs(8,24): error CS0246: The type or namespace name 'LineItem' could not be found (are you missing a using directive or an assembly reference?)",
+    "LineItemMapper.cs(11,79): error CS0246: The type or namespace name 'LineItem' could not be found (are you missing a using directive or an assembly reference?)",
+    "LineItemMapper.cs(14,57): error CS0246: The type or namespace name 'LineItem' could not be found (are you missing a using directive or an assembly reference?)",
+    "Order.cs(8,18): error CS0234: The type or namespace name 'MappingBy' does not exist in the namespace 'NHibernate' (are you missing an assembly reference?)",
+    "Order.cs(15,25): error CS0234: The type or namespace name 'Abstract' does not exist in the namespace 'NHibernate.AdoNet' (are you missing an assembly reference?)",
+    "Order.cs(22,18): error CS0234: The type or namespace name 'UI' does not exist in the namespace 'System.Web' (are you missing an assembly reference?)",
+    "Order.cs(60,25): error CS0246: The type or namespace name 'LineItem' could not be found (are you missing a using directive or an assembly reference?)",
+    "Order.cs(64,30): error CS0246: The type or namespace name 'LineItem' could not be found (are you missing a using directive or an assembly reference?)",
+    "OrderMapper.cs(11,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IList<Shop.Order>' to 'System.Collections.Generic.List<Shop.Order>'. An explicit conversion exists (are you missing a cast?)",
+    "ProductMapper.cs(11,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IList<Shop.Product>' to 'System.Collections.Generic.List<Shop.Product>'. An explicit conversion exists (are you missing a cast?)",
+    "ProductMapper.cs(24,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IList<Shop.Product>' to 'System.Collections.Generic.List<Shop.Product>'. An explicit conversion exists (are you missing a cast?)",
+    "SequenceMapper.cs(7,19): error CS0246: The type or namespace name 'Sequence' could not be found (are you missing a using directive or an assembly reference?)",
+    "SequenceMapper.cs(7,58): error CS0246: The type or namespace name 'Sequence' could not be found (are you missing a using directive or an assembly reference?)",
+    "SequenceMapper.cs(10,90): error CS0246: The type or namespace name 'Sequence' could not be found (are you missing a using directive or an assembly reference?)",
+    "SequenceMapper.cs(13,57): error CS0246: The type or namespace name 'Sequence' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -54,7 +55,7 @@
       "error": null,
       "sql": "\nSELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\nFROM [x_c5cc315e687_claude_sonnet_5_5_api_2_n].[ShopShipments]\nWHERE [CompanyId] = @companyId AND [OrderId] = @orderId",
       "seconds": 0.01,
-      "notes": []
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
     },
     {
       "name": "FindDeliveredShipments",
@@ -66,12 +67,12 @@
         [4, 2, 1, 4, "2025-02-03T09:00:00.000"]
       ],
       "extraRows": [
-        [3, 1, 4, 2, null]
+        [3, 1, 4, "Delivered", null]
       ],
       "error": null,
       "sql": "\nSELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\nFROM [x_c5cc315e687_claude_sonnet_5_5_api_2_n].[ShopShipments]\nWHERE [Status] = @delivered",
       "seconds": 0.01,
-      "notes": []
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
     },
     {
       "name": "FindUnshippedShipments",
@@ -111,7 +112,7 @@
       ],
       "error": null,
       "sql": "\nSELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\nFROM [x_c5cc315e687_claude_sonnet_5_5_api_2_n].[ShopOrders]\nWHERE [PlacedAt] >= @since",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

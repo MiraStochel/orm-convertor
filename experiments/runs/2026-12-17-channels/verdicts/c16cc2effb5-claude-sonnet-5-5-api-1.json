@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M1",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Country.java",
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [select a.AddressId, a.City, co.Name\nfrom Address a\njoin Country co on co.CountryId = a.Country] ---> UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [select a.AddressId, a.City, co.Name\nfrom Address a\njoin Country co on co.CountryId = a.Country] ---> TerminalPathException: Terminal path 'Country' has no attribute 'CountryId'",
       "sql": null,
-      "seconds": 0.06,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -117,7 +118,7 @@
       "extraRows": [],
       "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Customer' has no attribute 'CustomerId' [select co.Name, sum(i.Total)\nfrom Invoice i\njoin Customer c on c.CustomerId = i.Customer\njoin Address a on a.AddressId = c.Address\njoin Country co on co.CountryId = a.Country\ngroup by co.Name] ---> UnknownPathException: Terminal path 'Customer' has no attribute 'CustomerId' [select co.Name, sum(i.Total)\nfrom Invoice i\njoin Customer c on c.CustomerId = i.Customer\njoin Address a on a.AddressId = c.Address\njoin Country co on co.CountryId = a.Country\ngroup by co.Name] ---> TerminalPathException: Terminal path 'Customer' has no attribute 'CustomerId'",
       "sql": null,
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

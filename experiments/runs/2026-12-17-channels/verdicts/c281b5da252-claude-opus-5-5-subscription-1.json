@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -51,7 +52,7 @@
       ],
       "error": null,
       "sql": "SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_1].[ShopOrders] o\nWHERE o.[PlacedAt] >= @since",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -77,7 +78,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.[CustomerId], c.[Name], c.[Email]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_1].[ShopCustomers] c\nWHERE c.[Email] = @email",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -101,7 +102,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM [x_c281b5da252_claude_opus_5_5_subscription_1].[ShopProducts] p\nWHERE p.[UnitPrice] > @minPrice",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

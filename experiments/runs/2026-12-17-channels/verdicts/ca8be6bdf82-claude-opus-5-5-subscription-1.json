@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -73,7 +74,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [d].[DepartmentId], [d].[ParentDepartmentId], [d].[Name]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_1].[ShopDepartments] AS [d]\nWHERE COALESCE([d].[ParentDepartmentId], 0) <= 1",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

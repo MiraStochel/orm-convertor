@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -129,7 +130,7 @@
       ],
       "error": null,
       "sql": "\nSELECT ol.[ProductId] AS ProductId, MAX(ol.[Quantity] * ol.[UnitPrice]) AS TopLineValue\nFROM [x_c59180cd987_claude_sonnet_5_5_api_2_n].[ShopOrderLines] AS ol\nGROUP BY ol.[ProductId]",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["TopLineValue: the reference gives integer (Int32), the query decimal (Decimal)"]
     },
     {

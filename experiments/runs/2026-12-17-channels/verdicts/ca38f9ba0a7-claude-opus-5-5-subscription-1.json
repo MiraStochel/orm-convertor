@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -171,7 +172,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,t1_0.TicketId from x_ca38f9ba0a7_claude_opus_5_5_subscription_1.Events e1_0 join x_ca38f9ba0a7_claude_opus_5_5_subscription_1.Tickets t1_0 on t1_0.EventId=e1_0.EventId where not exists(select t2_0.TicketId from x_ca38f9ba0a7_claude_opus_5_5_subscription_1.Tickets t2_0 where t2_0.EventId=e1_0.EventId and (t2_0.SoldAt<t1_0.SoldAt or (t2_0.SoldAt=t1_0.SoldAt and t2_0.TicketId<t1_0.TicketId)))",
-      "seconds": 0.04,
+      "seconds": 0.08,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -54,7 +55,7 @@
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s].[CompanyId], [s].[OrderId], [s].[Status], [s].[ShippedAt]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_3_n].[ShopShipments] AS [s]\nWHERE [s].[CompanyId] = @companyId AND [s].[OrderId] = @orderId",
       "seconds": 0.01,
-      "notes": []
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
     },
     {
       "name": "FindDeliveredShipments",
@@ -66,13 +67,13 @@
         [4, 2, 1, 4, "2025-02-03T09:00:00.000"]
       ],
       "extraRows": [
-        [2, 1, 2, 3, "2025-03-07T07:30:00.000"],
-        [7, 2, 2, 3, "2025-05-17T10:00:00.000"]
+        [2, 1, 2, "Delivered", "2025-03-07T07:30:00.000"],
+        [7, 2, 2, "Delivered", "2025-05-17T10:00:00.000"]
       ],
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s].[CompanyId], [s].[OrderId], [s].[Status], [s].[ShippedAt]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_3_n].[ShopShipments] AS [s]\nWHERE [s].[Status] = @status",
       "seconds": 0,
-      "notes": []
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
     },
     {
       "name": "FindUnshippedShipments",
@@ -86,7 +87,7 @@
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s].[CompanyId], [s].[OrderId], [s].[Status], [s].[ShippedAt]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_3_n].[ShopShipments] AS [s]\nWHERE [s].[Status] < @status",
       "seconds": 0,
-      "notes": []
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
     },
     {
       "name": "FindAllOrdersOfCustomer",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [o].[CompanyId], [o].[OrderId], [o].[CustomerId], [o].[PlacedAt], [o].[IsCancelled]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\nWHERE [o].[CustomerId] = @customerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -135,7 +136,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [c].[CustomerId], [c].[Name], [c].[Notes]\nFROM [x_c5cc315e687_claude_opus_5_5_subscription_3_n].[ShopCustomers] AS [c]\nWHERE [c].[Notes] IS NOT NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

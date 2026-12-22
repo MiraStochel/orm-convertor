@@ -4,6 +4,7 @@
   "input": "external/jpetstore-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "Category.java",

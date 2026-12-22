@@ -4,6 +4,7 @@
   "input": "adversarial-tool/MyBatis-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopProduct.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(100) = N'W_';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName], [s].[Sku], [s].[UnitPrice], [s].[IsDiscontinued]\r\nFROM [x_cc1e06cb500_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] LIKE @pattern",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["the parameter pattern takes the argument text by position: the names differ"]
     }
   ]

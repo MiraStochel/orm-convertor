@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_2_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING COALESCE(SUM([s].[Quantity]), 0) / COUNT(*) > 5",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Name], CASE\r\n    WHEN COUNT(CASE\r\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\r\n    END) > 0 THEN CAST(COALESCE(SUM([s].[ParentDepartmentId]), 0) AS bigint)\r\nEND AS [ParentSum]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_2_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

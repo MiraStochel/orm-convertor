@@ -1,0 +1,163 @@
+{
+  "attempt": "c44b3c9cc13-qwen3-5-9b-local-1",
+  "cell": "c44b3c9cc13",
+  "input": "adversarial-model/Hibernate-EclipseLink-M2",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketHolders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindRegularBuyers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFeaturedNames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketBuyers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAverageSeats.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindTicketHolders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindRegularBuyers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindFeaturedNames.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTicketBuyers.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindAverageSeats.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Event, Member, Ticket, Venue"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "differs",
+      "expected": 3,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [
+        [2, "Rock Legends", 1200],
+        [2, "Rock Legends", 1200]
+      ],
+      "error": null,
+      "sql": "SELECT t1.EventId, t1.IsCancelled, t1.Capacity, t1.StartsAt, t1.Title, t1.VenueId FROM x_c44b3c9cc13_qwen3_5_9b_local_1_n.Tickets t0, x_c44b3c9cc13_qwen3_5_9b_local_1_n.Events t1 WHERE ((t0.Seats >= ?) AND (t0.EventId = t1.EventId))\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_qwen3_5_9b_local_1_n.Venues WHERE (VenueId = ?)\n\tbind => [2]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_qwen3_5_9b_local_1_n.Venues WHERE (VenueId = ?)\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_qwen3_5_9b_local_1_n.Venues WHERE (VenueId = ?)\n\tbind => [1]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "findTicketHolders",
+      "status": "differs",
+      "expected": 10,
+      "actual": 8,
+      "missingRows": [
+        [5, null],
+        [9, null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.TicketId, t1.MemberId FROM x_c44b3c9cc13_qwen3_5_9b_local_1_n.Tickets t0, x_c44b3c9cc13_qwen3_5_9b_local_1_n.Members t1 WHERE (t1.MemberId = t0.MemberId)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findRegularBuyers",
+      "status": "differs",
+      "expected": 5,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.MemberId, t0.City, t0.FullName FROM x_c44b3c9cc13_qwen3_5_9b_local_1_n.Tickets t1 LEFT OUTER JOIN x_c44b3c9cc13_qwen3_5_9b_local_1_n.Members t0 ON (t0.MemberId = t1.MemberId) WHERE (t1.Seats >= ?)\n\tbind => [2]",
+      "seconds": 0.01,
+      "notes": ["a row is null and the item states 2 fields"]
+    },
+    {
+      "name": "findFeaturedNames",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: An exception occurred while creating a query in EntityManager: \nException Description: Syntax error parsing [select v.name\nfrom Venue v\nwhere v.city = 'Brno'\nunion all\nselect e.title\nfrom Event e\nwhere e.capacity >= 500\norder by e.title desc\nlimit 2\n]. \n[110, 141] The query contains a malformed ending. (select v.name from Venue v where v.city = 'Brno' union all select e.title from Event e where e.capacity >= 500 [ select v.name from Venue v where v.city = 'Brno' union all select e.title from Event e where e.capacity >= 500\norder by e.title desc\nlimit 2\n ] ... ---> JPQLException: Exception Description: Syntax error parsing [select v.name\nfrom Venue v\nwhere v.city = 'Brno'\nunion all\nselect e.title\nfrom Event e\nwhere e.capacity >= 500\norder by e.title desc\nlimit 2\n]. \n[110, 141] The query contains a malformed ending. (select v.name from Venue v where v.city = 'Brno' union all select e.title from Event e where e.capacity >= 500 [ select v.name from Venue v where v.city = 'Brno' union all select e.title from Event e where e.capacity >= 500\norder by e.title desc\nlimit 2\n ] ...",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findTicketBuyers",
+      "status": "failed",
+      "expected": 10,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: An exception occurred while creating a query in EntityManager: \nException Description: Syntax error parsing [select t.ticketId, m.fullName\nfrom Ticket t\nleft join Member m on m = t.member\n]. \n[54, 62] The join association path is not a valid expression. (select t.ticketId, m.fullName from Ticket t left join  [ left join Member m on m = t.member ] ...\n[63, 63] An identification variable must be defined for a JOIN expression. (select t.ticketId, m.fullName from Ticket t left join Member m  [ left join Member m on m = t.member ] ... ---> JPQLException: Exception Description: Syntax error parsing [select t.ticketId, m.fullName\nfrom Ticket t\nleft join Member m on m = t.member\n]. \n[54, 62] The join association path is not a valid expression. (select t.ticketId, m.fullName from Ticket t left join  [ left join Member m on m = t.member ] ...\n[63, 63] An identification variable must be defined for a JOIN expression. (select t.ticketId, m.fullName from Ticket t left join Member m  [ left join Member m on m = t.member ] ...",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findAverageSeats",
+      "status": "differs",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [
+        [2, 4.666666666666667]
+      ],
+      "extraRows": [
+        [2, 4]
+      ],
+      "error": null,
+      "sql": "SELECT t0.EventId, AVG(t1.Seats) FROM x_c44b3c9cc13_qwen3_5_9b_local_1_n.Events t0, x_c44b3c9cc13_qwen3_5_9b_local_1_n.Tickets t1 WHERE (t1.EventId = t0.EventId) GROUP BY t0.EventId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

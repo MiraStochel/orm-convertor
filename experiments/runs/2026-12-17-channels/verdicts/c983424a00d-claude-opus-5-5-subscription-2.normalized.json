@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_c983424a00d_claude_opus_5_5_subscription_2_n].[ShopProducts] AS [p]\nWHERE [p].[ProductName] LIKE @pattern;",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

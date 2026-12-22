@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -112,7 +113,7 @@
       ],
       "error": null,
       "sql": "\nSELECT c.[CustomerId], c.[Name], c.[City]\nFROM [x_cf72725e10b_claude_opus_5_5_subscription_3].[Customers] AS c\nCROSS JOIN [x_cf72725e10b_claude_opus_5_5_subscription_3].[OrderLines] AS l\nINNER JOIN [x_cf72725e10b_claude_opus_5_5_subscription_3].[Orders] AS o\n    ON o.[OrderId] = l.[OrderId]\nINNER JOIN [x_cf72725e10b_claude_opus_5_5_subscription_3].[Products] AS p\n    ON p.[ProductId] = l.[ProductId]\nWHERE o.[CustomerId] = c.[CustomerId]\n  AND p.[Name] = N'Chisel'",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -148,7 +149,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT c.[CustomerId] AS [customerId], COUNT_BIG(o.[OrderId]) AS [orderCount]\nFROM [x_cf72725e10b_claude_opus_5_5_subscription_3].[Customers] AS c\nLEFT OUTER JOIN [x_cf72725e10b_claude_opus_5_5_subscription_3].[Orders] AS o\n    ON o.[CustomerId] = c.[CustomerId]\nGROUP BY c.[CustomerId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

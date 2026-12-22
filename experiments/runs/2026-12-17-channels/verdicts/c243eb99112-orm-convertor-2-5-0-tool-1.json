@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Group.cs",

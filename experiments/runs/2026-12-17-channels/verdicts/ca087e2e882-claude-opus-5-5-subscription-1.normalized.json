@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, customer0_.Name as col_1_0_ from x_ca087e2e882_claude_opus_5_5_subscription_1_n.Customers customer0_ where customer0_.City=?",
-      "seconds": 0,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId AS OrderId,\r\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\r\n            WHEN o.Status = 2 THEN N'Vyřízená'\r\n            ELSE N'Stornovaná' END AS StatusLabel\r\nFROM x_ca087e2e882_claude_opus_5_5_subscription_1_n.Orders AS o",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -111,7 +112,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select payment0_.PaymentId as col_0_0_, payment0_.Amount as col_1_0_ from x_ca087e2e882_claude_opus_5_5_subscription_1_n.Payments payment0_ where payment0_.ReceivedAt>=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -149,7 +150,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, customer0_.Name as col_1_0_, sum(order1_.Total) as col_2_0_ from x_ca087e2e882_claude_opus_5_5_subscription_1_n.Customers customer0_, x_ca087e2e882_claude_opus_5_5_subscription_1_n.Orders order1_ where order1_.CustomerId=customer0_.CustomerId group by customer0_.CustomerId , customer0_.Name having sum(order1_.Total)>=all (select sum(order2_.Total) from x_ca087e2e882_claude_opus_5_5_subscription_1_n.Orders order2_ group by order2_.CustomerId) order by sum(order1_.Total) desc",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

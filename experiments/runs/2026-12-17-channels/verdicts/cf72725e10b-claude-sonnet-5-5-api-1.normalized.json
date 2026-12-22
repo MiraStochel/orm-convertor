@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -67,7 +68,7 @@
       ],
       "error": null,
       "sql": "\nselect c.[CustomerId], c.[Name], c.[City]\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Customers] c\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o on o.[CustomerId] = c.[CustomerId]\nwhere o.[Total] >= 1000",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -84,7 +85,7 @@
       ],
       "error": null,
       "sql": "\nselect p.[ProductId], p.[Name], p.[UnitPrice]\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[OrderLines] l\njoin [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Products] p on p.[ProductId] = l.[ProductId]\nwhere l.[Quantity] >= 5",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -124,7 +125,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nselect o.[OrderId] as orderId, o.[Total] as total\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_1_n].[Orders] o\nwhere o.[PlacedAt] >= @since",
-      "seconds": 0.02,
+      "seconds": 0,
       "notes": []
     },
     {

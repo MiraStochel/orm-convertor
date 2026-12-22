@@ -1,0 +1,145 @@
+{
+  "attempt": "c1d438ba7aa-qwen3-5-9b-local-1",
+  "cell": "c1d438ba7aa",
+  "input": "adversarial-model/Hibernate-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopCard.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopProfile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrderNote.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Shop/ShopCard.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Shop/ShopProfile.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Shop/ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Shop/ShopOrderNote.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Shop/ShopShipment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Shop/FindCardNumbers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindCardNumbers.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Shop/FindNicknames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindNicknames.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Shop/FindOrderNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindOrderNotes.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Shop/FindShipmentOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindShipmentOrders.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(5,51): XML validation error: The 'cached' attribute is not declared. ---> XmlSchemaValidationException: The 'cached' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(5,51): XML validation error: The 'cached' attribute is not declared. ---> XmlSchemaValidationException: The 'cached' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(5,51): XML validation error: The 'cached' attribute is not declared. ---> XmlSchemaValidationException: The 'cached' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(5,51): XML validation error: The 'cached' attribute is not declared. ---> XmlSchemaValidationException: The 'cached' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

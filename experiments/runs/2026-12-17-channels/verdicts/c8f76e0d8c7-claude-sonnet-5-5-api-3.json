@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-MF1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopClient.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s0].[Name] AS [CarrierName]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_3].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_claude_sonnet_5_5_api_3].[ShopCarriers] AS [s0] ON [s].[Carrier_CarrierId] = [s0].[CarrierId]",
-      "seconds": 0.05,
+      "seconds": 0.02,
       "notes": ["the method is FindShipmentCarriers.FindShipmentCarriersQuery"]
     },
     {
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s0].[CompanyId], [s0].[PurchaseId], [s0].[Total]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_3].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_claude_sonnet_5_5_api_3].[ShopPurchases] AS [s0] ON [s].[CompanyRef] = [s0].[CompanyId] AND [s].[PurchaseRef] = [s0].[PurchaseId]",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": ["the method is FindShipmentPurchases.FindShipmentPurchasesQuery"]
     }
   ]

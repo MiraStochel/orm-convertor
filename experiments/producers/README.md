@@ -53,8 +53,24 @@ The model files of `api` take their values from the vendor's documentation of 20
 |---|---|
 | weights | `Qwen3.5-9B-Q4_K_M.gguf` of `unsloth/Qwen3.5-9B-GGUF` (a quantization of `Qwen/Qwen3.5-9B`, Apache 2.0), 5 680 522 464 bytes, SHA-256 `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8`. The file is not in git |
 | server | `ghcr.io/ggml-org/llama.cpp:server` at `sha256:e67d88af487390098c76d7982b1761484339fa147b7e41d3c64ae1318759f78b` (build `b12030-a91eab67d`), on the CPU |
-| flags | `-c 32768 -t 4 --load-mode none --jinja`, and no flag of sampling: the request carries every setting of the file (temperature, `top_p`, `top_k`, `min_p`, `presence_penalty`, `repeat_penalty`, the seed, the cap, `chat_template_kwargs` with thinking off). The settings are the model card's for its non-thinking mode (Best Practices of `Qwen/Qwen3.5-9B`, read 2026-12-20). Thinking is off and the cap is 8 192 tokens so that a run ends in about a night: on this processor the model reads about 13 tokens a second and writes about 3 (the pilot of 2026-11-01), and with thinking an attempt writes tens of thousands of tokens; the pilot's replies never needed 4 000. `presence_penalty` 1.5 is the card's means against endless repetition, which ran 12 of the pilot's 39 attempts to the cap. The context of 32 768 tokens leaves 24 576 for the prompt, at 3 characters a token or more 73 000 characters (`maxPromptCharacters`): 34 of the 42 cells of the channels list, every cell of the adversarial populations and of `untranslatable` and 2 of the 10 of `external`, about 13 hours by the pilot's speeds. The rehearsal checks the memory, the tokens of the longest admitted prompt by the server's tokenizer, that two attempts of a cell are byte-identical, and the share of replies cut at the cap. |
+| flags | `-c 32768 -t 4 --load-mode none --jinja`, and no flag of sampling: the request carries every setting of the file (temperature, `top_p`, `top_k`, `min_p`, `presence_penalty`, `repeat_penalty`, the seed, the cap, `chat_template_kwargs` with thinking off). The settings are the model card's for its non-thinking mode (Best Practices of `Qwen/Qwen3.5-9B`, read 2026-12-20). Thinking is off and the cap is 8 192 tokens so that a run ends in about a night: on this processor the model reads about 13 tokens a second and writes about 3 (the pilot of 2026-11-01), and with thinking an attempt writes tens of thousands of tokens; the pilot's replies never needed 4 000. `presence_penalty` 1.5 is the card's means against endless repetition, which ran 12 of the pilot's 39 attempts to the cap. The context of 32 768 tokens leaves 24 576 for the prompt, at 3.5 characters a token 86 000 characters (`maxPromptCharacters`): the server's tokenizer counted 3.57 to 4.23 characters a token over the 42 prompts of the channels list, so the bound admits 36 of them, every cell of the adversarial populations and of `untranslatable` and 4 of the 10 of `external`, the longest with 21 029 tokens. The rehearsal of 2026-12-20 measured the rest (*The rehearsal of the local server*, below). |
 | address | `http://127.0.0.1:8080/v1`, the file's `url` |
+
+#### The rehearsal of the local server
+
+On 2026-12-20, before the producer's first attempt of `runs/2026-12-17-channels`, with the flags above, over scratch runs of cells of the channels list (three attempts made to the end over two cells, a fourth stopped; not kept):
+
+| Measured | Value |
+|---|---|
+| memory of the container | 6.6 GiB after the model is loaded, 7.5 GiB at most with 19 687 tokens in the context, of the 11.7 GiB of the Docker VM |
+| tokens of the longest admitted prompt | 21 029 by the server's tokenizer (`cb706197e76`, 75 102 characters), with the chat template and thinking off; with the cap 29 221 of the 32 768 |
+| identity | the two attempts of `c1d438ba7aa` gave byte-identical replies (3 631 tokens in, 2 691 out), on two different slots of the server |
+| replies cut at the cap | one of the two cells: the excerpt `chinook-EFCore` to NHibernate wrote its files and the start of its report in about 6 200 tokens and then repeated the lines of its `assumptions` to the cap of 8 192, as in the pilot; `presence_penalty` 1.5 does not prevent it |
+| speed, turbo on | reading 15 to 18 tokens a second, writing 2.1 to 2.9 (the more context, the slower); an attempt took 18 minutes with a short prompt and a short reply and 79 minutes with 11 496 tokens in and the cap reached |
+
+By these speeds the 36 cells take about a day and a half, not the 13 hours estimated from the pilot: the replies that loop to the cap take the most of it.
+
+In the run of 2026-12-21 (`runs/2026-12-17-channels`) the 36 attempts took 16.5 hours. The memory of the container grew with every request up to the 11.7 GiB of the VM, and the kernel ended the server three times: this build of the server keeps the states of earlier prompts in a cache of its own of up to 8 GiB (`--cache-ram`, default 8192 MiB), which `cache_prompt: false` of the request does not turn off. A server started for a later run adds `--cache-ram 0`; the cache only serves a prompt sent again, so the flag changes no reply.
 
 The variant `tools` over this server was not tried. Whether the server streams tool calls in the form the driver reads is checked in a rehearsal before a run gives it cells of `tools`.
 
@@ -66,7 +82,7 @@ A value that could not be read from an official source or measured is not in a f
 |---|---|---|
 | `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. The files hold the context of Claude Code 2.1.353, measured on 2026-12-19; another version of the client is measured again |
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
-| the memory the server takes at `-c 131072`, the tokens of the longest prompt, the share of replies that loop to the cap | rehearsal of `qwen3-5-9b-local`, run manifest | set on 2026-12-20 (above), measured before the producer's first attempt of a run |
+| the memory the server takes, the tokens of the longest prompt, the identity of two attempts, the share of replies that loop to the cap | rehearsal of `qwen3-5-9b-local`, run manifest | measured on 2026-12-20 (*The rehearsal of the local server*, above); the share of loops of a run is in its ledger |
 | `trainingCutoff` | `qwen3-5-9b-local` | its vendor states none; the summary says "not stated" |
 | `extra.stopCommand`, `startCommand` and their `NoSchema` pair | `orm-convertor-2-5-0-tool` | commands of the site; without them `--cold` is refused |
 | `maxTokens` | the files of `api` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |

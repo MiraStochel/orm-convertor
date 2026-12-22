@@ -1,0 +1,65 @@
+{
+  "attempt": "c975b870c32-qwen3-5-9b-local-1",
+  "cell": "c975b870c32",
+  "input": "adversarial-model/Dapper-Hibernate-MF1",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopPriceHistory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCoupon.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindPriceHistory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPriceHistory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindPricesOf.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPricesOf.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: ShopCoupon, ShopPriceHistory"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindPriceHistory",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory'.] [select sph1_0.ProductId,sph1_0.Price,sph1_0.ValidFrom from [x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory] sph1_0] ---> SQLServerException: Invalid object name 'x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory'.",
+      "sql": "select sph1_0.ProductId,sph1_0.Price,sph1_0.ValidFrom from [x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory] sph1_0",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPricesOf",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory'.] [select sph1_0.ProductId,sph1_0.Price,sph1_0.ValidFrom from [x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory] sph1_0 where sph1_0.ProductId=?] ---> SQLServerException: Invalid object name 'x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory'.",
+      "sql": "select sph1_0.ProductId,sph1_0.Price,sph1_0.ValidFrom from [x_c975b870c32_qwen3_5_9b_local_1.ShopPriceHistory] sph1_0 where sph1_0.ProductId=?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

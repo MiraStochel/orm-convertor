@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -72,7 +73,7 @@
       ],
       "error": null,
       "sql": "SELECT [CustomerId], [Name], [Email] FROM [x_ce102934ced_claude_sonnet_5_5_api_1].[ShopCustomers] WHERE [Name] = @name OR (@name IS NULL AND [Name] IS NULL)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is FindCustomersByName.Run"]
     },
     {
@@ -124,7 +125,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [PaymentId], [CustomerId], [Amount], [PaidAt], [Discriminator], [CardLast4], [Iban] FROM [x_ce102934ced_claude_sonnet_5_5_api_1].[Payments] WHERE [CustomerId] = @customerId ORDER BY [PaidAt], [PaymentId]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the method is FindPaymentsOfCustomer.Run"]
     },
     {

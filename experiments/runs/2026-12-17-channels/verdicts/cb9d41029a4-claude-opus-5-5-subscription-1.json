@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -169,7 +170,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_cb9d41029a4_claude_opus_5_5_subscription_1.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -181,7 +182,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CustomerId, CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN (Name + ?) ELSE ((Name + ?) + (Notes + ?)) END FROM x_cb9d41029a4_claude_opus_5_5_subscription_1.ShopCustomers\n\tbind => [10,  (see notes),  (, )]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -241,7 +242,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.[LineNumber], p.[ProductName], a.[AllocationId]\nFROM [x_cb9d41029a4_claude_opus_5_5_subscription_1].[ShopOrderLines] ol\nINNER JOIN [x_cb9d41029a4_claude_opus_5_5_subscription_1].[ShopProducts] p\n    ON p.[ProductId] = ol.[ProductId]\nLEFT OUTER JOIN [x_cb9d41029a4_claude_opus_5_5_subscription_1].[ShopOrderLineAllocations] a\n    ON a.[CompanyId] = ol.[CompanyId]\n   AND a.[OrderId] = ol.[OrderId]\n   AND a.[LineNumber] = ol.[LineNumber]\n   AND p.[IsDiscontinued] = 0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

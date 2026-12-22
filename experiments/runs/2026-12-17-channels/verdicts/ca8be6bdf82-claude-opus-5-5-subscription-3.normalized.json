@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [o].[CompanyId], [o].[OrderId],\n       (SELECT COUNT(*)\n        FROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrderLineAllocations] AS [a]\n        WHERE [a].[CompanyId] = [o].[CompanyId] AND [a].[OrderId] = [o].[OrderId]) AS [Allocations]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -133,7 +134,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [o].[CompanyId], [o].[OrderId],\n       [a].[AllocationId] AS [AllocationId],\n       [a].[AllocatedQuantity] AS [AllocatedQuantity]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\nLEFT JOIN [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrderLineAllocations] AS [a]\n    ON [o].[CompanyId] = [a].[CompanyId] AND [o].[OrderId] = [a].[OrderId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [o].[CompanyId], [o].[OrderId], [o].[CustomerId], [o].[PlacedAt], [o].[IsCancelled]\nFROM [x_ca8be6bdf82_claude_opus_5_5_subscription_3_n].[ShopOrders] AS [o]\nWHERE CONVERT(time, [o].[PlacedAt]) > CAST('12:00:00' AS time)",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

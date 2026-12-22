@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-M1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": "QueryException: could not resolve property: invoices of: Shop.Customer [select c\nfrom Customer c\njoin c.invoices i\nwhere i.total >= 1000]",
       "sql": null,
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select i.[InvoiceId] as invoiceId, datediff_big(week, i.[IssuedAt], i.[PaidAt]) as weeksToPay\r\nfrom [x_c97d2616a48_claude_sonnet_5_5_api_1].[Invoices] i\r\nwhere i.[PaidAt] is not null",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

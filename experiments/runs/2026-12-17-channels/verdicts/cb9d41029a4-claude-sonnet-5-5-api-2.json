@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -169,7 +170,7 @@
       "extraRows": [],
       "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines\") ---> SQLServerException: Incorrect syntax near the keyword 'ELSE'.",
       "sql": "SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -181,7 +182,7 @@
       "extraRows": [],
       "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopCustomers\n\tbind => [ (, 10, see notes, )]\nQuery: ReportQuery(referenceClass=ShopCustomer sql=\"SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopCustomers\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopCustomers\n\tbind => [ (, 10, see notes, )]\nQuery: ReportQuery(referenceClass=ShopCustomer sql=\"SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopCustomers\") ---> SQLServerException: Incorrect syntax near the keyword 'ELSE'. ---> next SQLServerException: Incorrect syntax near 'Name'.",
       "sql": "SELECT CustomerId, CASE  ELSE (((Name + ?) + CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN ? ELSE Notes END) + ?) END FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopCustomers\n\tbind => [ (, 10, see notes, )]\n;\nSELECT 1",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -221,7 +222,7 @@
       ],
       "error": null,
       "sql": "SELECT CarrierId, Code, Name FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopCarriers",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -257,7 +258,7 @@
       "extraRows": [],
       "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: The multi-part identifier \"t1.IsDiscontinued\" could not be bound.\nError Code: 4104\nCall: SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines t0 LEFT OUTER JOIN x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\n\tbind => [false]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines t0 LEFT OUTER JOIN x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: The multi-part identifier \"t1.IsDiscontinued\" could not be bound.\nError Code: 4104\nCall: SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines t0 LEFT OUTER JOIN x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\n\tbind => [false]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines t0 LEFT OUTER JOIN x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\") ---> SQLServerException: The multi-part identifier \"t1.IsDiscontinued\" could not be bound.",
       "sql": "SELECT t0.LineNumber, t1.ProductName, t2.AllocationId FROM x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLines t0 LEFT OUTER JOIN x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopOrderLineAllocations t2 ON ((((t2.CompanyId = t0.CompanyId) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.IsDiscontinued = ?)), x_cb9d41029a4_claude_sonnet_5_5_api_2.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId)\n\tbind => [false]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -1,0 +1,120 @@
+{
+  "attempt": "c638dd2f89d-qwen3-5-9b-local-1",
+  "cell": "c638dd2f89d",
+  "input": "external/chinook-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlbumQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistTrackQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackQuery.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "Track.java(41,17): error: <identifier> expected",
+    "Track.java(41,24): error: <identifier> expected",
+    "Track.java(45,17): error: <identifier> expected",
+    "Track.java(45,24): error: <identifier> expected",
+    "Track.java(49,21): error: <identifier> expected",
+    "Track.java(49,32): error: <identifier> expected",
+    "Track.java(96,17): error: <identifier> expected",
+    "Track.java(96,19): error: invalid method declaration; return type required",
+    "Track.java(97,31): error: <identifier> expected",
+    "Track.java(99,17): error: <identifier> expected",
+    "Track.java(99,19): error: invalid method declaration; return type required",
+    "Track.java(100,31): error: <identifier> expected",
+    "Track.java(102,21): error: <identifier> expected",
+    "Track.java(102,23): error: invalid method declaration; return type required",
+    "Track.java(103,39): error: <identifier> expected"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

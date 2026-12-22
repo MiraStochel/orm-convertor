@@ -1,0 +1,184 @@
+{
+  "attempt": "c6d8d6b2f96-qwen3-5-9b-local-1",
+  "cell": "c6d8d6b2f96",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProductLineCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineCounts.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindActiveSkus.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindActiveSkus.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindActiveSkus.cs(5,21): error CS0101: The namespace 'Shop' already contains a definition for 'QueryFinder'",
+    "FindInstallments.cs(5,21): error CS0101: The namespace 'Shop' already contains a definition for 'QueryFinder'",
+    "FindLineTotals.cs(5,21): error CS0101: The namespace 'Shop' already contains a definition for 'QueryFinder'",
+    "FindOrderTotals.cs(5,21): error CS0101: The namespace 'Shop' already contains a definition for 'QueryFinder'",
+    "FindPricesWithHandlingFee.cs(5,21): error CS0101: The namespace 'Shop' already contains a definition for 'QueryFinder'",
+    "FindTopLineValues.cs(5,21): error CS0101: The namespace 'Shop' already contains a definition for 'QueryFinder'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

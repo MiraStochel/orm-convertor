@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -188,7 +189,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_ca8be6bdf82_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nWHERE p.Sku = @sku",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -1,0 +1,176 @@
+{
+  "attempt": "c8d3461ce21-qwen3-5-9b-local-1",
+  "cell": "c8d3461ce21",
+  "input": "adversarial-tool/Hibernate-NHibernate-T1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopParty.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopBuyer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopVendor.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopAddress.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopInvoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopParty.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopInvoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopCustomer-2.hbm.xml",
+      "role": "XML (Updated with Embedded)"
+    },
+    {
+      "name": "FindBuyers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersInCity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoicesWithCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsTagged.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBuyers.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersInCity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindInvoicesWithCustomer.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsTagged.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "ShopCustomer.hbm.xml: An XML comment cannot contain '--', and '-' cannot be the last character. Line 28, position 84.",
+    "ShopProduct.cs(11,20): error CS0246: The type or namespace name 'Set<>' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": ["ShopCustomer-2.hbm.xml states the role XML (Updated with Embedded), which NHibernate does not have: read as a mapping document by its extension"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBuyers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopCustomer.hbm.xml",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersInCity",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopCustomer.hbm.xml",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInvoicesWithCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopCustomer.hbm.xml",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsTagged",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopCustomer.hbm.xml",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopCustomer.hbm.xml",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

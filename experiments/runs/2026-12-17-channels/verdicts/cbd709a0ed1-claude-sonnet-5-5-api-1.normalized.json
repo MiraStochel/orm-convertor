@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount], p.[CardLast4] FROM [x_cbd709a0ed1_claude_sonnet_5_5_api_1_n].[Payments] p WHERE p.[CardLast4] IS NOT NULL AND p.[Amount] >= @minAmount",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

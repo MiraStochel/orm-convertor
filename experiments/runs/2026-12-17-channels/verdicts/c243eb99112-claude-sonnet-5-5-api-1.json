@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select product0_.ProductId as col_0_0_, product0_.[Version] as col_1_0_ from x_c243eb99112_claude_sonnet_5_5_api_1.[Products] product0_",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

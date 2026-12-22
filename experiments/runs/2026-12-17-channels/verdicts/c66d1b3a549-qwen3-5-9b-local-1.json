@@ -1,0 +1,215 @@
+{
+  "attempt": "c66d1b3a549-qwen3-5-9b-local-1",
+  "cell": "c66d1b3a549",
+  "input": "external/chinook-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Artist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Employee.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Genre.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaType.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Playlist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrack.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Track.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ArtistRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GenreRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaTypeRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "AlbumRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "AlbumRepository.cs(8,36): error CS0246: The type or namespace name 'IAlbumRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(19,32): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(21,40): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(22,32): error CS1061: 'IQueryable<Album>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Album>' could be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(25,27): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(27,46): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(31,32): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(33,40): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "AlbumRepository.cs(34,32): error CS1061: 'IQueryable<Album>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Album>' could be found (are you missing a using directive or an assembly reference?)",
+    "ArtistRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "ArtistRepository.cs(8,37): error CS0246: The type or namespace name 'IArtistRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "ArtistRepository.cs(19,32): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "ArtistRepository.cs(21,40): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "ArtistRepository.cs(22,32): error CS1061: 'IQueryable<Artist>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Artist>' could be found (are you missing a using directive or an assembly reference?)",
+    "ArtistRepository.cs(25,27): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "ArtistRepository.cs(27,47): error CS0246: The type or namespace name 'Artist' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "CustomerRepository.cs(8,39): error CS0246: The type or namespace name 'ICustomerRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(19,32): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(21,40): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(22,32): error CS1061: 'IQueryable<Customer>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Customer>' could be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(25,27): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(27,49): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(31,32): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(33,40): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "CustomerRepository.cs(34,32): error CS1061: 'IQueryable<Customer>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Customer>' could be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "EmployeeRepository.cs(8,39): error CS0246: The type or namespace name 'IEmployeeRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(19,32): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(21,40): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(22,32): error CS1061: 'IQueryable<Employee>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Employee>' could be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(25,27): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(27,49): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(31,27): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(33,49): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(37,32): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(39,40): error CS0246: The type or namespace name 'Employee' could not be found (are you missing a using directive or an assembly reference?)",
+    "EmployeeRepository.cs(40,32): error CS1061: 'IQueryable<Employee>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Employee>' could be found (are you missing a using directive or an assembly reference?)",
+    "GenreRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "GenreRepository.cs(8,36): error CS0246: The type or namespace name 'IGenreRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "GenreRepository.cs(19,32): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "GenreRepository.cs(21,40): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "GenreRepository.cs(22,32): error CS1061: 'IQueryable<Genre>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Genre>' could be found (are you missing a using directive or an assembly reference?)",
+    "GenreRepository.cs(25,27): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "GenreRepository.cs(27,46): error CS0246: The type or namespace name 'Genre' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "InvoiceLineRepository.cs(8,42): error CS0246: The type or namespace name 'IInvoiceLineRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(19,32): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(21,40): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(22,32): error CS1061: 'IQueryable<InvoiceLine>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<InvoiceLine>' could be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(25,27): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(27,52): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(31,32): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(33,40): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(34,32): error CS1061: 'IQueryable<InvoiceLine>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<InvoiceLine>' could be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(37,32): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(39,40): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceLineRepository.cs(40,32): error CS1061: 'IQueryable<InvoiceLine>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<InvoiceLine>' could be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(4,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "InvoiceRepository.cs(12,38): error CS0246: The type or namespace name 'IInvoiceRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(29,32): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(31,43): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(32,35): error CS1061: 'IQueryable<Invoice>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Invoice>' could be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(35,27): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(37,48): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(43,32): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(45,40): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(45,77): error CS0246: The type or namespace name 'Customer' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(49,32): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(51,40): error CS0246: The type or namespace name 'Invoice' could not be found (are you missing a using directive or an assembly reference?)",
+    "InvoiceRepository.cs(52,32): error CS1061: 'IQueryable<Invoice>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Invoice>' could be found (are you missing a using directive or an assembly reference?)",
+    "MediaTypeRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "MediaTypeRepository.cs(8,40): error CS0246: The type or namespace name 'IMediaTypeRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "MediaTypeRepository.cs(19,32): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "MediaTypeRepository.cs(21,40): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "MediaTypeRepository.cs(22,32): error CS1061: 'IQueryable<MediaType>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<MediaType>' could be found (are you missing a using directive or an assembly reference?)",
+    "MediaTypeRepository.cs(25,27): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "MediaTypeRepository.cs(27,50): error CS0246: The type or namespace name 'MediaType' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(3,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "PlaylistRepository.cs(8,39): error CS0246: The type or namespace name 'IPlaylistRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(19,32): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(21,40): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(22,32): error CS1061: 'IQueryable<Playlist>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Playlist>' could be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(25,27): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(27,49): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(31,32): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(33,41): error CS0246: The type or namespace name 'Playlist' could not be found (are you missing a using directive or an assembly reference?)",
+    "PlaylistRepository.cs(34,44): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(4,15): error CS0234: The type or namespace name 'Domain' does not exist in the namespace 'Chinook' (are you missing an assembly reference?)",
+    "TrackRepository.cs(9,36): error CS0246: The type or namespace name 'ITrackRepository' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(20,32): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(22,40): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(23,32): error CS1061: 'IQueryable<Track>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Track>' could be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(26,27): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(28,46): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(32,32): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(34,40): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(35,32): error CS1061: 'IQueryable<Track>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Track>' could be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(38,32): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(40,40): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(41,32): error CS1061: 'IQueryable<Track>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Track>' could be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(44,32): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(46,40): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(47,32): error CS1061: 'IQueryable<Track>' does not contain a definition for 'AsNoTracking' and no accessible extension method 'AsNoTracking' accepting a first argument of type 'IQueryable<Track>' could be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(52,32): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(54,40): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(54,75): error CS0246: The type or namespace name 'PlaylistTrack' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(60,32): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(62,40): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(62,75): error CS0246: The type or namespace name 'Album' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(66,32): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(66,87): error CS0246: The type or namespace name 'Track' could not be found (are you missing a using directive or an assembly reference?)",
+    "TrackRepository.cs(67,40): error CS0246: The type or namespace name 'InvoiceLine' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

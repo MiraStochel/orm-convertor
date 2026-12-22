@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, customer0_.Name as col_1_0_ from x_ca087e2e882_claude_opus_5_5_subscription_1.Customers customer0_ where customer0_.City=?",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -137,7 +138,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.OrderId as col_0_0_, order0_.Total as col_1_0_ from x_ca087e2e882_claude_opus_5_5_subscription_1.Orders order0_ where (select count(*) from x_ca087e2e882_claude_opus_5_5_subscription_1.Orders order1_ where order1_.Total>order0_.Total)<2 order by order0_.Total desc",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -149,7 +150,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, customer0_.Name as col_1_0_, sum(order1_.Total) as col_2_0_ from x_ca087e2e882_claude_opus_5_5_subscription_1.Customers customer0_, x_ca087e2e882_claude_opus_5_5_subscription_1.Orders order1_ where order1_.CustomerId=customer0_.CustomerId group by customer0_.CustomerId , customer0_.Name having sum(order1_.Total)>=all (select sum(order2_.Total) from x_ca087e2e882_claude_opus_5_5_subscription_1.Orders order2_ group by order2_.CustomerId) order by sum(order1_.Total) desc",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

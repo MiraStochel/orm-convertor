@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee\r\nFROM x_c6d8d6b2f96_claude_sonnet_5_5_api_1_n.ShopProducts AS p",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is FindPricesWithHandlingFee.FindPricesWithHandlingFeeQuery"]
     }
   ]

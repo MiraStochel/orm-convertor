@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -98,7 +99,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_ce102934ced_claude_sonnet_5_5_api_1_n].[ShopProducts] ORDER BY [ProductName], [ProductId] OFFSET @skip ROWS FETCH NEXT @size ROWS ONLY",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the method is FindProductPage.Run"]
     },
     {
@@ -148,7 +149,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_ce102934ced_claude_sonnet_5_5_api_1_n].[ShopProducts] WHERE [IsDiscontinued] = 1",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is FindDiscontinuedProducts.Run"]
     }
   ]

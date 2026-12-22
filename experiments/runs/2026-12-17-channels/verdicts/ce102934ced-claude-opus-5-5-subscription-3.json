@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt], [p].[CardLast4]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[Payments] AS [p]\nWHERE [p].[Discriminator] = N'CardPayment' AND [p].[Amount] >= @minAmount",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -112,7 +113,7 @@
       ],
       "error": null,
       "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[ShopProducts] AS [p]\nWHERE [p].[IsDiscontinued] = CAST(0 AS bit) AND [p].[UnitPrice] >= @premiumThreshold",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -127,7 +128,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_3].[Payments] AS [p]\nWHERE [p].[Discriminator] IN (N'BankTransfer', N'CardPayment')\n  AND [p].[CustomerId] = @customerId\nORDER BY [p].[PaidAt], [p].[PaymentId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

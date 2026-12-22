@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT [p].[ProductId],\n       CHARINDEX(N'e', [p].[ProductName]) - 1 AS [FirstE]\nFROM [x_ca8be6bdf82_claude_sonnet_5_5_api_2].[ShopProducts] AS [p]",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT [o].[CompanyId], [o].[OrderId], [o].[CustomerId], [o].[PlacedAt], [o].[IsCancelled]\nFROM [x_ca8be6bdf82_claude_sonnet_5_5_api_2].[ShopOrders] AS [o]\nWHERE CONVERT(time, [o].[PlacedAt]) > '12:00:00'",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

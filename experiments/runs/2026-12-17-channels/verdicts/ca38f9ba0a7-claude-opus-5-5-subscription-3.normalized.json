@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t.TicketId, t.Seats\nFROM x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets AS t\nWHERE t.SoldAt = CAST(? AS DATETIME)",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -105,7 +106,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select m1_0.MemberId,m1_0.FullName from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Members m1_0 where m1_0.City=?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -120,7 +121,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Capacity,e1_0.IsCancelled,e1_0.StartsAt,e1_0.Title,e1_0.VenueId from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 join x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t1_0 on t1_0.EventId=e1_0.EventId where t1_0.Seats>=4",
-      "seconds": 0.01,
+      "seconds": 0.06,
       "notes": []
     },
     {
@@ -132,7 +133,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select t1_0.TicketId,t1_0.Seats from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t1_0 where (select count_big(t2_0.TicketId) from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t2_0 where t2_0.Seats>t1_0.Seats)<3 order by t1_0.Seats desc",
-      "seconds": 0.01,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -144,7 +145,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Title from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 where e1_0.StartsAt>=? and e1_0.StartsAt<?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -156,7 +157,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.VenueId,cast(count_big(*) as int) from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 where e1_0.IsCancelled=0 group by e1_0.VenueId",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -168,7 +169,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,t1_0.TicketId from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Events e1_0 join x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t1_0 on t1_0.EventId=e1_0.EventId where not exists(select t2_0.TicketId from x_ca38f9ba0a7_claude_opus_5_5_subscription_3_n.Tickets t2_0 where t2_0.EventId=e1_0.EventId and (t2_0.SoldAt<t1_0.SoldAt or (t2_0.SoldAt=t1_0.SoldAt and t2_0.TicketId<t1_0.TicketId)))",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -136,7 +137,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, COUNT(*) AS Lines\nFROM x_c27ac0948e8_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nINNER JOIN x_c27ac0948e8_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ol ON ol.ProductId = p.ProductId\nGROUP BY p.ProductId\nHAVING MIN(ol.UnitPrice) < 100",
-      "seconds": 0.05,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -172,7 +173,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c27ac0948e8_orm_convertor_2_5_0_tool_1_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0.14,
+      "seconds": 0.13,
       "notes": []
     },
     {
@@ -184,7 +185,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS CustomerId, CASE WHEN c.Notes IS NULL THEN c.Name ELSE c.Name + ' (' + CASE WHEN LEN(c.Notes) > 10 THEN 'see notes' ELSE c.Notes END + ')' END AS Label\nFROM x_c27ac0948e8_orm_convertor_2_5_0_tool_1_n.ShopCustomers AS c",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -208,7 +209,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.Name, t1.Description FROM x_c27ac0948e8_orm_convertor_2_5_0_tool_1_n.ShopCustomers t0, x_c27ac0948e8_orm_convertor_2_5_0_tool_1_n.ShopOrders t2, x_c27ac0948e8_orm_convertor_2_5_0_tool_1_n.ShopOrderLines t1 WHERE ((t1.Quantity > ?) AND (((t1.CompanyId = t2.CompanyId) AND (t1.OrderId = t2.OrderId)) AND (t0.CustomerId = t2.CustomerId)))\n\tbind => [8]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

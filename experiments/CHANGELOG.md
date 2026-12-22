@@ -2,6 +2,17 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry says what changed and why.
 
+## 2026-12-22
+
+- `runs/2026-12-17-channels` has the attempts of `qwen3-5-9b-local`: one per cell over the 36 cells its context admits, made 2026-12-21 on the site's machine in 16.5 hours (33 `ok`, 3 `truncated`), judged, rated and in `summary.md`; `sites`, `environment` and `deviations` of `run.json` describe the server, the processor state and what departs from the method. Reason: `METHODOLOGY.md` 12 puts the model with open weights into the channels run.
+- The whole channels run is judged again (`exp judge --rejudge`) by the judges of commit `5ad621b`, both over the pinned SQL Server 2022. The 628 verdicts of the other producers kept their level, verdict, repairs and item statuses; the files gained what the corrected judges write (the version of the server, the time of an item, a note where the type family of a field differs, an enumeration shown by its name). Reason: `exp judge` gives no further verdict to a run whose verdicts another judge tree made, and the verdicts of two judges are not mixed in one run; the audit had judged a copy of the run again with the same verdicts.
+- The 37 items of `qwen3-5-9b-local` that returned other rows are rated by two raters, agents running Claude Opus 5.5 with working folders of their own; they agree on all 37 (10 flagged, 27 silent errors). Reason: the outcome of an item needs its ratings (`METHODOLOGY.md` 6.3).
+- `producers/README.md`, *The rehearsal of the local server*, states the time of the run and that this build of the llama.cpp server keeps a cache of earlier prompts of up to 8 GiB (`--cache-ram`) that `cache_prompt: false` does not turn off; it grew the memory of the container to the limit of the VM, and the kernel ended the server three times. A server started for a later run adds `--cache-ram 0`. Reason: six requests of the run failed on the connection and were made again, and one attempt ran three times slower at the limit.
+
+## 2026-12-21
+
+- `qwen3-5-9b-local` has `maxPromptCharacters` 86 000 in place of 73 000, and `producers/README.md` has *The rehearsal of the local server*: the memory of the server (7.5 GiB at most), the tokens of the longest admitted prompt (21 029), two byte-identical attempts of one cell, a reply that loops to the cap, the speeds, and the time a run takes by them (about a day and a half for the 36 cells). Reason: the rehearsal before the producer's first attempt counted the prompts of the channels list with the server's tokenizer at 3.57 to 4.23 characters a token, not the 3 assumed, so the 24 576 tokens the context leaves for a prompt hold 86 000 characters at 3.5 a token. The bound admits 36 of the 42 cells, the two of the excerpt `jpetstore-MyBatis` among them, the one judged to level 4, which the old bound left out. The producer had no attempt in any run when its file changed.
+
 ## 2026-12-20
 
 The changes below follow Míra's answers to the audit below, the same day.

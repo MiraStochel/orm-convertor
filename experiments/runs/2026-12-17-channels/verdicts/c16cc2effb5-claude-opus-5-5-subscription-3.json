@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M1",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Country.java",
@@ -153,7 +154,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select i1_0.InvoiceId,cast(datediff_big(day,i1_0.IssuedAt,i1_0.PaidAt) as int),case when i1_0.PaidAt is null then 'no' else 'yes' end from x_c16cc2effb5_claude_opus_5_5_subscription_3.Invoice i1_0",
-      "seconds": 0.05,
+      "seconds": 0.06,
       "notes": []
     },
     {

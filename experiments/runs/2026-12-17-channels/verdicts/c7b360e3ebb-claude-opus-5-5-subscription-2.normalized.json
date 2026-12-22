@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -89,7 +90,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, YEAR(o.PlacedAt) AS PlacedYear, COUNT(*) AS Orders\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2_n].[ShopOrders] AS o\r\nGROUP BY ROLLUP (o.CompanyId, YEAR(o.PlacedAt))\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -149,7 +150,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, o.OrderId, o.CustomerId, o.PlacedAt,\r\n       LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt) AS PreviousPlacedAt\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2_n].[ShopOrders] AS o\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -161,7 +162,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId, p.UnitPrice,\r\n       NTILE(4) OVER (ORDER BY p.UnitPrice, p.ProductId) AS Quartile\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2_n].[ShopProducts] AS p\r\n",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -173,7 +174,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN [s].[Name]\r\n    ELSE [s].[Name] + N' - ' + COALESCE([s].[Notes], N'')\r\nEND AS [Label]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -185,7 +186,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], MAX(CASE\r\n    WHEN [s].[CompanyId] = 1 THEN [s].[PlacedAt]\r\nEND) AS [LatestInCompany1], MAX(CASE\r\n    WHEN [s].[CompanyId] = 2 THEN [s].[PlacedAt]\r\nEND) AS [LatestInCompany2]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2_n].[ShopOrders] AS [s]\r\nGROUP BY [s].[CustomerId]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -197,7 +198,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, o.OrderId, EOMONTH(o.PlacedAt) AS MonthEnd\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2_n].[ShopOrders] AS o\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -209,7 +210,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @customerId int = 1;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c7b360e3ebb_claude_opus_5_5_subscription_2_n].[ShopOrders] AS [s]\r\nWHERE [s].[CustomerId] = @customerId",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId AS OrderId,\r\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\r\n            WHEN o.Status = 2 THEN N'Vyřízená'\r\n            ELSE N'Stornovaná' END AS StatusLabel\r\nFROM x_ca087e2e882_claude_sonnet_5_5_api_1_n.Orders AS o",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

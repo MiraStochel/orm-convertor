@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -99,7 +100,7 @@
       ],
       "error": null,
       "sql": "select customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c97d2616a48_claude_opus_5_5_subscription_1_n.Customers customer0_ inner join x_c97d2616a48_claude_opus_5_5_subscription_1_n.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId where invoices1_.Total>=1000",
-      "seconds": 0.04,
+      "seconds": 0.01,
       "notes": []
     },
     {

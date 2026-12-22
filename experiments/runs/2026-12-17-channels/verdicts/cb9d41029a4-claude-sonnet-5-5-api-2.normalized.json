@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -245,7 +246,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS VARCHAR(255))) FROM x_cb9d41029a4_claude_sonnet_5_5_api_2_n.ShopProducts\n\tbind => [ #]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -173,7 +174,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c27ac0948e8_claude_opus_5_5_subscription_3_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -185,7 +186,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CustomerId, CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN (Name + ?) ELSE (((Name + ?) + Notes) + ?) END FROM x_c27ac0948e8_claude_opus_5_5_subscription_3_n.ShopCustomers\n\tbind => [10,  (see notes),  (, )]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -205,7 +206,7 @@
       ],
       "error": null,
       "sql": "SELECT CarrierId, Code, Name FROM x_c27ac0948e8_claude_opus_5_5_subscription_3_n.ShopCarriers",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -241,7 +242,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.LineNumber AS LineNumber, p.ProductName AS ProductName, a.AllocationId AS AllocationId FROM x_c27ac0948e8_claude_opus_5_5_subscription_3_n.ShopOrderLines AS ol INNER JOIN x_c27ac0948e8_claude_opus_5_5_subscription_3_n.ShopProducts AS p ON p.ProductId = ol.ProductId LEFT JOIN x_c27ac0948e8_claude_opus_5_5_subscription_3_n.ShopOrderLineAllocations AS a ON a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber AND p.IsDiscontinued = 0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

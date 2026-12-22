@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt], [p].[CardLast4]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_1_n].[Payments] AS [p]\nWHERE [p].[Discriminator] = N'CardPayment' AND [p].[Amount] >= @minAmount",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -72,7 +73,7 @@
       ],
       "error": null,
       "sql": "SELECT [c].[CustomerId], [c].[Name], [c].[Email]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_1_n].[ShopCustomers] AS [c]\nWHERE [c].[Name] = @name OR ([c].[Name] IS NULL AND @name IS NULL)",
-      "seconds": 0,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -98,7 +99,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_1_n].[ShopProducts] AS [p]\nORDER BY [p].[ProductName], [p].[ProductId]\nOFFSET @offset ROWS FETCH NEXT @size ROWS ONLY",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -112,7 +113,7 @@
       ],
       "error": null,
       "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_1_n].[ShopProducts] AS [p]\nWHERE [p].[IsDiscontinued] = CAST(0 AS bit) AND [p].[UnitPrice] >= @premiumThreshold",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -127,7 +128,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_1_n].[Payments] AS [p]\nWHERE [p].[CustomerId] = @customerId\n  AND [p].[Discriminator] IN (N'BankTransfer', N'CardPayment')\nORDER BY [p].[PaidAt]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -139,7 +140,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [c].[CustomerId]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_1_n].[ShopCustomers] AS [c]\nWHERE [c].[Email] LIKE @pattern ESCAPE N'\\'",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -151,7 +152,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_ce102934ced_claude_opus_5_5_subscription_1_n].[ShopProducts] AS [p]\nWHERE [p].[IsDiscontinued] = CAST(1 AS bit)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

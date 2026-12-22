@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-MF1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopClient.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s0].[Name] AS [CarrierName]\r\nFROM [x_c8f76e0d8c7_claude_opus_5_5_subscription_2].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_claude_opus_5_5_subscription_2].[ShopCarriers] AS [s0] ON [s].[Carrier_CarrierId] = [s0].[CarrierId]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @state varchar(16) = 'SHIPPED';\r\n\r\nSELECT [s].[CompanyId], [s].[PurchaseId], [s].[Total]\r\nFROM [x_c8f76e0d8c7_claude_opus_5_5_subscription_2].[ShopPurchases] AS [s]\r\nWHERE [s].[State] = @state",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [c].[ClientId], [c].[Name]\r\nFROM [x_c8f76e0d8c7_claude_opus_5_5_subscription_2].[Client] AS [c]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

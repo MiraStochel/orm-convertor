@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -130,7 +131,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c7b360e3ebb_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": ["the row type <anonymous> has no member \"RunningQuantity\"; it has CompanyId, OrderId, LineNumber, Quantity"]
     },
     {
@@ -142,7 +143,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[PlacedAt]\r\nFROM [x_c7b360e3ebb_orm_convertor_2_5_0_tool_1_n].[ShopOrders] AS [s]",
-      "seconds": 0.04,
+      "seconds": 0.01,
       "notes": ["the row type <anonymous> has no member \"PreviousPlacedAt\"; it has CompanyId, OrderId, CustomerId, PlacedAt"]
     },
     {
@@ -154,7 +155,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], [s].[UnitPrice]\r\nFROM [x_c7b360e3ebb_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": ["the row type <anonymous> has no member \"Quartile\"; it has ProductId, UnitPrice"]
     },
     {
@@ -166,7 +167,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId]\r\nFROM [x_c7b360e3ebb_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the row type <anonymous> has no member \"Label\"; it has CustomerId"]
     },
     {
@@ -192,7 +193,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CompanyId], [s].[OrderId]\r\nFROM [x_c7b360e3ebb_orm_convertor_2_5_0_tool_1_n].[ShopOrders] AS [s]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the row type <anonymous> has no member \"MonthEnd\"; it has CompanyId, OrderId"]
     },
     {
@@ -204,7 +205,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @customerId int = 1;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[PlacedAt], [s].[IsCancelled]\r\nFROM [x_c7b360e3ebb_orm_convertor_2_5_0_tool_1_n].[ShopOrders] AS [s]\r\nWHERE [s].[CustomerId] = @customerId",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

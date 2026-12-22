@@ -1,0 +1,149 @@
+{
+  "attempt": "cf72725e10b-qwen3-5-9b-local-1",
+  "cell": "cf72725e10b",
+  "input": "adversarial-model/Hibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedAt.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter minTotal (Int32) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindCustomersWithLargeOrders.MethodName"]
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter minQuantity (Int32) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindProductsInBulkLines.MethodName"]
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter maxTotal (Int32) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindCustomersWithSmallOrders.MethodName"]
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Incorrect syntax near the keyword 'Order'.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": ["the method is FindCustomersBuyingChisels.MethodName"]
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "status": "differs",
+      "expected": 3,
+      "actual": 2,
+      "missingRows": [
+        [13, 1100.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.OrderId AS orderId, o.Total AS total\nFROM x_cf72725e10b_qwen3_5_9b_local_1.Orders o\nWHERE o.PlacedAt >= @Since",
+      "seconds": 0,
+      "notes": ["the method is FindOrdersPlacedSince.MethodName"]
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [12, "Bohumil Šťastný"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.OrderId AS orderId, c.Name AS customerName\nFROM x_cf72725e10b_qwen3_5_9b_local_1.Orders o\nJOIN x_cf72725e10b_qwen3_5_9b_local_1.Customers c ON o.CustomerId = c.CustomerId\nWHERE o.PlacedAt = @PlacedAt",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrdersPlacedAt.MethodName"]
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT c.CustomerId AS customerId, COUNT(o.OrderId) AS orderCount\nFROM x_cf72725e10b_qwen3_5_9b_local_1.Customers c\nLEFT JOIN x_cf72725e10b_qwen3_5_9b_local_1.Orders o ON c.CustomerId = o.CustomerId\nGROUP BY c.CustomerId",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrderCountsPerCustomer.MethodName"]
+    }
+  ]
+}

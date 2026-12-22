@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EclipseLink-MF1",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -73,7 +74,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ProductId, Version FROM x_c5266d0198c_claude_fable_5_2_subscription_2.ShopProducts",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

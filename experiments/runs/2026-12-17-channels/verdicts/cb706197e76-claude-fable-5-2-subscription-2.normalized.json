@@ -4,6 +4,7 @@
   "input": "external/jpetstore-MyBatis",
   "target": "NHibernate",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "Account.cs",

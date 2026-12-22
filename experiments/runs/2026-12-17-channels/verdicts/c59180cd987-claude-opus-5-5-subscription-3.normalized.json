@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -60,7 +61,7 @@
       ],
       "error": null,
       "sql": "SELECT d.[DepartmentId] AS [DepartmentId]\nFROM [x_c59180cd987_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS d\nLEFT OUTER JOIN [x_c59180cd987_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> N'Tools'\n   OR p.[Name] IS NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -91,7 +92,7 @@
       ],
       "error": null,
       "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_c59180cd987_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS d\nLEFT OUTER JOIN [x_c59180cd987_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> @parentName\n   OR (p.[Name] IS NULL AND @parentName IS NOT NULL)\n   OR (p.[Name] IS NOT NULL AND @parentName IS NULL)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -156,7 +157,7 @@
       ],
       "error": null,
       "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_c59180cd987_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS d\nLEFT OUTER JOIN [x_c59180cd987_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nLEFT OUTER JOIN [x_c59180cd987_claude_opus_5_5_subscription_3_n].[ShopDepartments] AS gp\n    ON gp.[DepartmentId] = p.[ParentDepartmentId]\nWHERE gp.[Name] <> N'Tools'\n   OR gp.[Name] IS NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

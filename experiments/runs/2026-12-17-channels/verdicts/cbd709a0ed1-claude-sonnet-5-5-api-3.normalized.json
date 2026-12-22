@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -84,7 +85,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount], p.[PaymentType], p.[CardLast4], p.[Iban] FROM [x_cbd709a0ed1_claude_sonnet_5_5_api_3_n].[Payments] p WHERE p.[Amount] >= @limit",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -98,7 +99,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount], p.[PaymentType], p.[CardLast4], p.[Iban] FROM [x_cbd709a0ed1_claude_sonnet_5_5_api_3_n].[Payments] p WHERE p.[OrderId] = @orderId",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -115,7 +116,7 @@
       ],
       "error": null,
       "sql": "SELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled] FROM [x_cbd709a0ed1_claude_sonnet_5_5_api_3_n].[ShopOrders] o WHERE DATEPART(week, o.[PlacedAt]) = @week",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

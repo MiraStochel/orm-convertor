@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -170,7 +171,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopshipme0_.ShipmentId as col_0_0_, shoporder1_.CompanyId as col_1_0_, shoporder1_.OrderId as col_2_0_, shoporder1_.PlacedBy as col_3_0_ from x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopShipments shopshipme0_ inner join x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopOrders shoporder1_ on  ((shopshipme0_.CompanyRef = shoporder1_.CompanyId and shopshipme0_.OrderRef = shoporder1_.OrderId))",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindShipmentOrders; the one in a file of role CSharpQuery (FindShipmentOrdersQuery) is run"]
     }
   ]

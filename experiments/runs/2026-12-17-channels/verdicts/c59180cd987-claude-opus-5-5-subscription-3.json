@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -156,7 +157,7 @@
       ],
       "error": null,
       "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_c59180cd987_claude_opus_5_5_subscription_3].[ShopDepartments] AS d\nLEFT OUTER JOIN [x_c59180cd987_claude_opus_5_5_subscription_3].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nLEFT OUTER JOIN [x_c59180cd987_claude_opus_5_5_subscription_3].[ShopDepartments] AS gp\n    ON gp.[DepartmentId] = p.[ParentDepartmentId]\nWHERE gp.[Name] <> N'Tools'\n   OR gp.[Name] IS NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

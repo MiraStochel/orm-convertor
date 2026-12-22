@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-Hibernate-TF1",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopPriceHistory.java",
@@ -41,7 +42,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sc1_0.Code,sc1_0.Discount from x_c6d1eb1b9ca_claude_opus_5_5_subscription_1.ShopCoupons sc1_0 where sc1_0.Code=?",
-      "seconds": 0.3,
+      "seconds": 0.38,
       "notes": []
     }
   ]

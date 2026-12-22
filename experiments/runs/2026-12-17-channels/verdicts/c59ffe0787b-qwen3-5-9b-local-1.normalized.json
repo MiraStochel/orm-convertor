@@ -1,0 +1,65 @@
+{
+  "attempt": "c59ffe0787b-qwen3-5-9b-local-1",
+  "cell": "c59ffe0787b",
+  "input": "adversarial-tool/NHibernate-MyBatis-TF1",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ShopMapper.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: IllegalStateException: the mapper document ShopMapper.xml: BuilderException: Error parsing Mapper XML. The XML location is 'ShopMapper.xml'. Cause: java.lang.IllegalStateException: No typehandler found for property profile ---> IllegalStateException: No typehandler found for property profile ---> BuilderException: Error parsing Mapper XML. The XML location is 'ShopMapper.xml'. Cause: java.lang.IllegalStateException: No typehandler found for property profile ---> IllegalStateException: No typehandler found for property profile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: IllegalStateException: the mapper document ShopMapper.xml: BuilderException: Error parsing Mapper XML. The XML location is 'ShopMapper.xml'. Cause: java.lang.IllegalStateException: No typehandler found for property profile ---> IllegalStateException: No typehandler found for property profile ---> BuilderException: Error parsing Mapper XML. The XML location is 'ShopMapper.xml'. Cause: java.lang.IllegalStateException: No typehandler found for property profile ---> IllegalStateException: No typehandler found for property profile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

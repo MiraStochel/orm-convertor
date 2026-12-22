@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -154,7 +155,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select distinct customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Customers customer0_ inner join x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Invoices invoice1_ on  (invoice1_.CustomerId=customer0_.CustomerId) where invoice1_.Total>=1000",
-      "seconds": 0.11,
+      "seconds": 0.05,
       "notes": ["2 methods are named FindCustomersWithLargeInvoices; the one in a file of role CSharpQuery (FindCustomersWithLargeInvoicesQuery) is run"]
     },
     {
@@ -166,7 +167,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select distinct product1_.ProductId as productid1_1_, product1_.Name as name2_1_, product1_.UnitPrice as unitprice3_1_ from x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.InvoiceLines invoicelin0_ inner join x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Products product1_ on  (invoicelin0_.ProductId=product1_.ProductId) where invoicelin0_.Quantity>=5",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindProductsInBulkLines; the one in a file of role CSharpQuery (FindProductsInBulkLinesQuery) is run"]
     },
     {
@@ -178,7 +179,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select distinct customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Customers customer0_ inner join x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Invoices invoice1_ on  (invoice1_.CustomerId=customer0_.CustomerId) where invoice1_.Total<500",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindCustomersWithSmallInvoices; the one in a file of role CSharpQuery (FindCustomersWithSmallInvoicesQuery) is run"]
     },
     {
@@ -190,7 +191,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select distinct customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Customers customer0_ cross join x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.InvoiceLines invoicelin1_ inner join x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Invoices invoice2_ on  (invoicelin1_.InvoiceId=invoice2_.InvoiceId) inner join x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Products product3_ on  (invoicelin1_.ProductId=product3_.ProductId) where invoice2_.CustomerId=customer0_.CustomerId and product3_.Name='Chisel'",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindCustomersBuyingChisels; the one in a file of role CSharpQuery (FindCustomersBuyingChiselsQuery) is run"]
     },
     {
@@ -202,7 +203,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) WITH TIES i.InvoiceId AS invoiceId, i.Total AS total\r\nFROM x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Invoices AS i\r\nORDER BY i.Total DESC",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -214,7 +215,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS invoiceId, DATEDIFF(week, i.IssuedAt, i.PaidAt) AS weeksToPay\r\nFROM x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Invoices AS i\r\nWHERE i.PaidAt IS NOT NULL",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -226,7 +227,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, count(invoice1_.InvoiceId) as col_1_0_ from x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Customers customer0_ left outer join x_c97d2616a48_orm_convertor_2_5_0_tool_1_n.Invoices invoice1_ on  (invoice1_.CustomerId=customer0_.CustomerId) group by customer0_.CustomerId",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindInvoiceCountsPerCustomer; the one in a file of role CSharpQuery (FindInvoiceCountsPerCustomerQuery) is run"]
     }
   ]

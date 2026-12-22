@@ -1,0 +1,67 @@
+{
+  "attempt": "cc1e06cb500-qwen3-5-9b-local-1",
+  "cell": "cc1e06cb500",
+  "input": "adversarial-tool/MyBatis-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductQueries.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "ShopProductQueries.cs(19,39): error CS1003: Syntax error, ',' expected",
+    "ShopProductQueries.cs(19,44): error CS1003: Syntax error, ',' expected",
+    "ShopProductQueries.cs(19,25): error CS0029: Cannot implicitly convert type 'string' to 'bool'",
+    "ShopProductQueries.cs(19,25): error CS1662: Cannot convert lambda expression to intended delegate type because some of the return types in the block are not implicitly convertible to the delegate return type",
+    "ShopProductQueries.cs(19,39): error CS0103: The name 'LIKE' does not exist in the current context"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductsByIds_1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopProductQueries.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsByIds_2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopProductQueries.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopProductQueries.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

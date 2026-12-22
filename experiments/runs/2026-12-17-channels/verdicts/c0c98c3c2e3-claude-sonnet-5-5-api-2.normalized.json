@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-TF1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT o.[OrderId] AS [OrderId], o.[Total] AS [Total]\nFROM [x_c0c98c3c2e3_claude_sonnet_5_5_api_2_n].[Orders] AS o\nINNER JOIN [x_c0c98c3c2e3_claude_sonnet_5_5_api_2_n].[Customers] AS p ON o.[PayerCustomerId] = p.[CustomerId]\nWHERE p.[Name] = @name",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

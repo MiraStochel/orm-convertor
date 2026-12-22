@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -33,7 +34,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice]\nFROM (\n    SELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId], ol.[Description], ol.[Quantity], ol.[UnitPrice],\n           ROW_NUMBER() OVER (\n               PARTITION BY ol.[ProductId]\n               ORDER BY ol.[UnitPrice] DESC, ol.[CompanyId] ASC, ol.[OrderId] ASC, ol.[LineNumber] ASC) AS [rn]\n    FROM [x_c983424a00d_claude_sonnet_5_5_api_2_n].[ShopOrderLines] AS ol\n) AS t\nWHERE t.[rn] = 1\nORDER BY t.[ProductId]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -175,7 +176,7 @@
       "extraRows": [],
       "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopOrderLines\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopOrderLines\") ---> SQLServerException: Incorrect syntax near the keyword 'ELSE'.",
       "sql": "SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -235,7 +236,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.LineNumber AS LineNumber, p.ProductName AS ProductName, a.AllocationId AS AllocationId FROM x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopOrderLines AS ol INNER JOIN x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopProducts AS p ON p.ProductId = ol.ProductId LEFT JOIN x_c27ac0948e8_claude_opus_5_5_subscription_1_n.ShopOrderLineAllocations AS a ON a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber AND p.IsDiscontinued = 0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

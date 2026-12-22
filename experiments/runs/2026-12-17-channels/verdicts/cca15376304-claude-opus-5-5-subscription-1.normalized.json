@@ -4,6 +4,7 @@
   "input": "external/keycloak-Hibernate",
   "target": "MyBatis",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "ClientAttributeEntity.java",

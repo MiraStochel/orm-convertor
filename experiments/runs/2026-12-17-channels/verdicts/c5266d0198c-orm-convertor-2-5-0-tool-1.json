@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EclipseLink-MF1",
   "target": "EclipseLink",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

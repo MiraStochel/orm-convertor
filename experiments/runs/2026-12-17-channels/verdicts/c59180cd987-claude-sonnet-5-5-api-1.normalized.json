@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -187,7 +188,7 @@
       ],
       "error": null,
       "sql": "\nselect p.ProductId as ProductId, p.UnitPrice / 4 as Installment\nfrom [x_c59180cd987_claude_sonnet_5_5_api_1_n].[ShopProducts] p",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["Installment: the reference gives integer (Int32), the query decimal (Decimal)"]
     }
   ]

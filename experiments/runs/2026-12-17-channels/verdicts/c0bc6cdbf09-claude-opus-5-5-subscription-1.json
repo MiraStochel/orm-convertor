@@ -4,6 +4,7 @@
   "input": "external/cofoundry-EFCore",
   "target": "EclipseLink",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "EmailDomain.java",

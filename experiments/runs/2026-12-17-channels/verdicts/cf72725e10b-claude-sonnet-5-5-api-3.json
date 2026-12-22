@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -84,7 +85,7 @@
       ],
       "error": null,
       "sql": "\nselect p.[ProductId] as ProductId, p.[Name] as Name, p.[UnitPrice] as UnitPrice\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_3].[OrderLines] l\njoin [x_cf72725e10b_claude_sonnet_5_5_api_3].[Products] p on p.[ProductId] = l.[ProductId]\nwhere l.[Quantity] >= 5",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -112,7 +113,7 @@
       ],
       "error": null,
       "sql": "\nselect c.[CustomerId] as CustomerId, c.[Name] as Name, c.[City] as City\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_3].[Customers] c\ncross join [x_cf72725e10b_claude_sonnet_5_5_api_3].[OrderLines] l\njoin [x_cf72725e10b_claude_sonnet_5_5_api_3].[Orders] o on o.[OrderId] = l.[OrderId]\njoin [x_cf72725e10b_claude_sonnet_5_5_api_3].[Products] p on p.[ProductId] = l.[ProductId]\nwhere o.[CustomerId] = c.[CustomerId]\n  and p.[Name] = 'Chisel'",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -124,7 +125,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nselect o.[OrderId] as orderId, o.[Total] as total\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_3].[Orders] o\nwhere o.[PlacedAt] >= @since",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -148,7 +149,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nselect c.[CustomerId] as customerId, count_big(o.[OrderId]) as orderCount\nfrom [x_cf72725e10b_claude_sonnet_5_5_api_3].[Customers] c\nleft join [x_cf72725e10b_claude_sonnet_5_5_api_3].[Orders] o on o.[CustomerId] = c.[CustomerId]\ngroup by c.[CustomerId]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

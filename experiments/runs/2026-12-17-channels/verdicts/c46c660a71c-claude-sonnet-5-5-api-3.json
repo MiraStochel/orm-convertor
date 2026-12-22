@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-Dapper-MF1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",

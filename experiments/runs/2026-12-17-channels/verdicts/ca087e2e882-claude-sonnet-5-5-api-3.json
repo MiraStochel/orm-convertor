@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -149,7 +150,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent FROM x_ca087e2e882_claude_sonnet_5_5_api_3.Customers AS c INNER JOIN x_ca087e2e882_claude_sonnet_5_5_api_3.Orders AS o ON o.CustomerId = c.CustomerId GROUP BY c.CustomerId, c.Name ORDER BY SUM(o.Total) DESC",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the method is FindTopSpenders.FindTopSpendersQuery"]
     },
     {

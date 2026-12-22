@@ -1,0 +1,127 @@
+{
+  "attempt": "cbd709a0ed1-qwen3-5-9b-local-1",
+  "cell": "cbd709a0ed1",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/Entities.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindPaymentsForReview.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindPaymentsOfOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindOrdersInWeek.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindOpenOrderCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Shop/FindOpenOrderCounts.cs(16,16): error CS0029: Cannot implicitly convert type 'System.Collections.Generic.List<System.Collections.Generic.List<dynamic>>' to 'System.Collections.Generic.List<dynamic>'"
+  ],
+  "notes": ["Shop/FindOpenOrderCounts.cs does not compile and is left out; the items that do not depend on it are judged"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 250.00, "4242"],
+        [3, 3, 45.00, "1111"],
+        [4, 4, 600.00, "0005"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.PaymentId, p.OrderId, p.Amount, p.CardLast4\n                     FROM x_cbd709a0ed1_qwen3_5_9b_local_1.Payments p\n                     WHERE p.PaymentType = 'Card' AND p.Amount >= @minAmount",
+      "seconds": 0.01,
+      "notes": ["the method is FindCardPayments.MethodName"]
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter limit (Decimal) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindPaymentsForReview.MethodName"]
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "InvalidOperationException: Instances of abstract classes cannot be created.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": ["the method is FindPaymentsOfOrder.MethodName"]
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, "2024-12-31T10:00:00.000", false],
+        [2, 2, "2025-01-03T09:00:00.000", false],
+        [3, 1, "2025-01-05T18:30:00.000", false]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\n                     FROM x_cbd709a0ed1_qwen3_5_9b_local_1.ShopOrders o\n                     WHERE DATEPART(ISO_WEEK, o.PlacedAt) * 100 + YEAR(o.PlacedAt) = @week",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrdersInWeek.MethodName"]
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\n                     FROM x_cbd709a0ed1_qwen3_5_9b_local_1.ShopOrders o\n                     WHERE o.CustomerId = @customerId\n                     ORDER BY o.PlacedAt",
+      "seconds": 0.01,
+      "notes": ["the method is FindOrdersOfCustomer.MethodName"]
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "Shop/FindOpenOrderCounts.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

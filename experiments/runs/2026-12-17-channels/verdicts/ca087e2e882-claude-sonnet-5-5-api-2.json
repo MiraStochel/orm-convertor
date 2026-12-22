@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId AS OrderId,\r\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\r\n            WHEN o.Status = 2 THEN N'Vyřízená'\r\n            ELSE N'Stornovaná' END AS StatusLabel\r\nFROM x_ca087e2e882_claude_sonnet_5_5_api_2.Orders AS o",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -125,7 +126,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer2_.CustomerId as col_0_0_, customer2_.Name as col_1_0_, payment0_.Amount as col_2_0_ from x_ca087e2e882_claude_sonnet_5_5_api_2.Payments payment0_, x_ca087e2e882_claude_sonnet_5_5_api_2.Orders order1_, x_ca087e2e882_claude_sonnet_5_5_api_2.Customers customer2_ where order1_.OrderId=payment0_.OrderId and customer2_.CustomerId=order1_.CustomerId and payment0_.ReceivedAt=?",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -137,7 +138,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\r\nFROM x_ca087e2e882_claude_sonnet_5_5_api_2.Orders AS o\r\nORDER BY o.Total DESC",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -161,7 +162,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\r\nFROM x_ca087e2e882_claude_sonnet_5_5_api_2.Customers AS c\r\nLEFT JOIN x_ca087e2e882_claude_sonnet_5_5_api_2.Orders AS o ON o.CustomerId = c.CustomerId\r\nGROUP BY c.CustomerId",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -105,7 +106,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Name], CASE\r\n    WHEN MAX([s].[ParentDepartmentId]) IS NULL THEN NULL\r\n    ELSE COALESCE(SUM([s].[ParentDepartmentId]), 0)\r\nEND AS [ParentSum]\r\nFROM [x_c1919a05092_claude_opus_5_5_subscription_2].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -117,7 +118,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name]\r\nFROM [x_c1919a05092_claude_opus_5_5_subscription_2].[ShopCustomers] AS [s]\r\nWHERE [s].[Notes] IS NOT NULL AND [s].[Name] + N' ' + [s].[Notes] LIKE N'%e%'",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT a.[CompanyId] AS [CompanyId], a.[OrderId] AS [OrderId], a.[LineNumber] AS [LineNumber], STRING_AGG(CAST(a.[Notes] AS nvarchar(max)), N'; ') WITHIN GROUP (ORDER BY a.[AllocationId] ASC) AS [Notes] FROM [x_c1919a05092_claude_opus_5_5_subscription_2].[ShopOrderLineAllocations] AS a GROUP BY a.[CompanyId], a.[OrderId], a.[LineNumber]\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

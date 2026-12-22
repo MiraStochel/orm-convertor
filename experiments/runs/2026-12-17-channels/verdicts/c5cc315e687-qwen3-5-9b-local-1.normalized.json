@@ -1,0 +1,159 @@
+{
+  "attempt": "c5cc315e687-qwen3-5-9b-local-1",
+  "cell": "c5cc315e687",
+  "input": "untranslatable/EFCore-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentsOfOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUnshippedShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecentOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFirstOpenOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [
+    "FindShipmentsOfOrder.query.cs: added using System.Data;.",
+    "FindDeliveredShipments.query.cs: added using System.Data;.",
+    "FindUnshippedShipments.query.cs: added using System.Data;.",
+    "FindAllOrdersOfCustomer.query.cs: added using System.Data;.",
+    "FindRecentOrders.query.cs: added using System.Data;.",
+    "FindFirstOpenOrders.query.cs: added using System.Data;.",
+    "FindCustomersWithNotes.query.cs: added using System.Data;."
+  ],
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\n                              FROM [x_c5cc315e687_qwen3_5_9b_local_1_n].[ShopShipments]\n                              WHERE [CompanyId] = @companyId AND [OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": ["the method is FindShipmentsOfOrder.MethodName", "Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [1, 1, 1, 4, "2025-01-12T08:00:00.000"],
+        [4, 2, 1, 4, "2025-02-03T09:00:00.000"]
+      ],
+      "extraRows": [
+        [3, 1, 4, "Delivered", null]
+      ],
+      "error": null,
+      "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\n                              FROM [x_c5cc315e687_qwen3_5_9b_local_1_n].[ShopShipments]\n                              WHERE [Status] = @status",
+      "seconds": 0,
+      "notes": ["the method is FindDeliveredShipments.MethodName", "Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [3, 1, 4, 2, null],
+        [5, 2, 2, 1, null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\n                              FROM [x_c5cc315e687_qwen3_5_9b_local_1_n].[ShopShipments]\n                              WHERE [Status] < @status",
+      "seconds": 0,
+      "notes": ["the method is FindUnshippedShipments.MethodName"]
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\n                              FROM [x_c5cc315e687_qwen3_5_9b_local_1_n].[ShopOrders]\n                              WHERE [CustomerId] = @customerId",
+      "seconds": 0.01,
+      "notes": ["the method is FindAllOrdersOfCustomer.MethodName"]
+    },
+    {
+      "name": "FindRecentOrders",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [2, 2, 4, "2025-05-15T11:20:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\n                              FROM [x_c5cc315e687_qwen3_5_9b_local_1_n].[ShopOrders]\n                              WHERE [PlacedAt] >= @since",
+      "seconds": 0,
+      "notes": ["the method is FindRecentOrders.MethodName"]
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter orders (IQueryable`1) and the item gives no argument for it; it gives count",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindFirstOpenOrders.MethodName"]
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId], [Name], [Notes]\n                              FROM [x_c5cc315e687_qwen3_5_9b_local_1_n].[ShopCustomers]\n                              WHERE [Notes] IS NOT NULL",
+      "seconds": 0.01,
+      "notes": ["the method is FindCustomersWithNotes.MethodName"]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "attempt": "c983424a00d-qwen3-5-9b-local-1",
+  "cell": "c983424a00d",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/FindMostExpensiveLinePerProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter text (String) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindMostExpensiveLinePerProduct.MethodName"]
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is FindProductsMatching.MethodName"]
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n            FROM [x_c983424a00d_qwen3_5_9b_local_1_n].[ShopProducts] AS p\n            WHERE p.ProductName LIKE @Pattern;",
+      "seconds": 0.01,
+      "notes": ["the method is FindProductsMatching.MethodName"]
+    }
+  ]
+}

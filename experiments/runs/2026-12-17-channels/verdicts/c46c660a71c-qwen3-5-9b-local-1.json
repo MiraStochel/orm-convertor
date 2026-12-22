@@ -1,0 +1,47 @@
+{
+  "attempt": "c46c660a71c-qwen3-5-9b-local-1",
+  "cell": "c46c660a71c",
+  "input": "adversarial-model/EFCore-Dapper-MF1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersInCity.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Order.cs(5,14): error CS0101: The namespace 'Shop' already contains a definition for 'Customer'",
+    "Order.cs(16,2): error CS0246: The type or namespace name 'Owned' could not be found (are you missing a using directive or an assembly reference?)",
+    "Order.cs(16,2): error CS0246: The type or namespace name 'OwnedAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "Order.cs(30,6): error CS0246: The type or namespace name 'Precision' could not be found (are you missing a using directive or an assembly reference?)",
+    "Order.cs(30,6): error CS0246: The type or namespace name 'PrecisionAttribute' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

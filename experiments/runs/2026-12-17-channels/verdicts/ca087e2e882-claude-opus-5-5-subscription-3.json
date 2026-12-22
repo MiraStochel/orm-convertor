@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -121,7 +122,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\r\nFROM [x_ca087e2e882_claude_opus_5_5_subscription_3].[Payments] AS p\r\nINNER JOIN [x_ca087e2e882_claude_opus_5_5_subscription_3].[Orders] AS o ON o.OrderId = p.OrderId\r\nINNER JOIN [x_ca087e2e882_claude_opus_5_5_subscription_3].[Customers] AS c ON c.CustomerId = o.CustomerId\r\nWHERE p.ReceivedAt = CAST(? AS DATETIME)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -133,7 +134,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.OrderId as col_0_0_, order0_.Total as col_1_0_ from x_ca087e2e882_claude_opus_5_5_subscription_3.Orders order0_ where 2>(select count(*) from x_ca087e2e882_claude_opus_5_5_subscription_3.Orders order1_ where order1_.Total>order0_.Total) order by order0_.Total desc",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

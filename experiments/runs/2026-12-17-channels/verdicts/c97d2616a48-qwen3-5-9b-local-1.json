@@ -1,0 +1,189 @@
+{
+  "attempt": "c97d2616a48-qwen3-5-9b-local-1",
+  "cell": "c97d2616a48",
+  "input": "adversarial-model/Hibernate-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLargestInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Problem trying to set property type by reflection ---> PropertyNotFoundException: Could not find a getter for property 'customerId' in class 'Shop.Customer'",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Problem trying to set property type by reflection ---> PropertyNotFoundException: Could not find a getter for property 'customerId' in class 'Shop.Customer'",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Problem trying to set property type by reflection ---> PropertyNotFoundException: Could not find a getter for property 'customerId' in class 'Shop.Customer'",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Problem trying to set property type by reflection ---> PropertyNotFoundException: Could not find a getter for property 'customerId' in class 'Shop.Customer'",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLargestInvoices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Problem trying to set property type by reflection ---> PropertyNotFoundException: Could not find a getter for property 'customerId' in class 'Shop.Customer'",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindWeeksToPayment",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Problem trying to set property type by reflection ---> PropertyNotFoundException: Could not find a getter for property 'customerId' in class 'Shop.Customer'",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Problem trying to set property type by reflection ---> PropertyNotFoundException: Could not find a getter for property 'customerId' in class 'Shop.Customer'",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

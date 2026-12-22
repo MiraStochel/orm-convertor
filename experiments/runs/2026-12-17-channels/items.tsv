@@ -1415,3 +1415,187 @@ cbd709a0ed1-claude-opus-5-5-subscription-3	cbd709a0ed1	claude-opus-5-5-subscript
 cbd709a0ed1-claude-opus-5-5-subscription-3	cbd709a0ed1	claude-opus-5-5-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOrdersInWeek	3	differs	3	differs	flagged error
 cbd709a0ed1-claude-opus-5-5-subscription-3	cbd709a0ed1	claude-opus-5-5-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
 cbd709a0ed1-claude-opus-5-5-subscription-3	cbd709a0ed1	claude-opus-5-5-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	3	failed	3	failed	loud failure
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	3	failed	3	failed	loud failure
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	3	failed	3	failed	loud failure
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	3	differs	3	differs	silent error
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	3	differs	3	differs	silent error
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	3	differs	3	differs	silent error
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLines	3	failed	3	failed	loud failure
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findTopOrders	3	failed	3	failed	loud failure
+c27ac0948e8-qwen3-5-9b-local-1	c27ac0948e8	qwen3-5-9b-local	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineAllocations	3	failed	3	failed	loud failure
+c16cc2effb5-qwen3-5-9b-local-1	c16cc2effb5	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	findAddressCountries	0	failed	0	failed	loud failure
+c16cc2effb5-qwen3-5-9b-local-1	c16cc2effb5	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	findCustomerCities	0	failed	0	failed	loud failure
+c16cc2effb5-qwen3-5-9b-local-1	c16cc2effb5	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	findRevenueByCountry	0	failed	0	failed	loud failure
+c16cc2effb5-qwen3-5-9b-local-1	c16cc2effb5	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	findCzechCustomers	0	failed	0	failed	loud failure
+c16cc2effb5-qwen3-5-9b-local-1	c16cc2effb5	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	findOpenInvoicesOf2025	0	failed	0	failed	loud failure
+c16cc2effb5-qwen3-5-9b-local-1	c16cc2effb5	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	findInvoiceAges	0	failed	0	failed	loud failure
+c16cc2effb5-qwen3-5-9b-local-1	c16cc2effb5	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	findOpenInvoices	0	failed	0	failed	loud failure
+ca38f9ba0a7-qwen3-5-9b-local-1	ca38f9ba0a7	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	findTicketsSoldAt	1	differs	1	differs	silent error
+ca38f9ba0a7-qwen3-5-9b-local-1	ca38f9ba0a7	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	findMembersFromPilsen	1	differs	1	differs	silent error
+ca38f9ba0a7-qwen3-5-9b-local-1	ca38f9ba0a7	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	findEventsWithGroupBookings	1	failed	1	differs	silent error
+ca38f9ba0a7-qwen3-5-9b-local-1	ca38f9ba0a7	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	findLargestBookings	1	differs	1	differs	silent error
+ca38f9ba0a7-qwen3-5-9b-local-1	ca38f9ba0a7	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	findMayEvents	1	failed	1	failed	loud failure
+ca38f9ba0a7-qwen3-5-9b-local-1	ca38f9ba0a7	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	countOpenEventsByVenue	1	agrees	1	agrees	correct
+ca38f9ba0a7-qwen3-5-9b-local-1	ca38f9ba0a7	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	findFirstSalePerEvent	1	failed	1	failed	loud failure
+c975b870c32-qwen3-5-9b-local-1	c975b870c32	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	FindPriceHistory	3	failed	3	failed	loud failure
+c975b870c32-qwen3-5-9b-local-1	c975b870c32	qwen3-5-9b-local	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	FindPricesOf	3	failed	3	failed	loud failure
+c6d8d6b2f96-qwen3-5-9b-local-1	c6d8d6b2f96	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindProductLineCounts	1	failed	1	failed	loud failure
+c6d8d6b2f96-qwen3-5-9b-local-1	c6d8d6b2f96	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindLineTotals	1	failed	1	failed	loud failure
+c6d8d6b2f96-qwen3-5-9b-local-1	c6d8d6b2f96	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindActiveSkus	1	failed	1	failed	loud failure
+c6d8d6b2f96-qwen3-5-9b-local-1	c6d8d6b2f96	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindOrderTotals	1	failed	1	failed	loud failure
+c6d8d6b2f96-qwen3-5-9b-local-1	c6d8d6b2f96	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindInstallments	1	failed	1	failed	loud failure
+c6d8d6b2f96-qwen3-5-9b-local-1	c6d8d6b2f96	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindTopLineValues	1	failed	1	failed	loud failure
+c6d8d6b2f96-qwen3-5-9b-local-1	c6d8d6b2f96	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindPricesWithHandlingFee	1	failed	1	failed	loud failure
+ca087e2e882-qwen3-5-9b-local-1	ca087e2e882	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	FindCustomersInCity	1	failed	1	failed	loud failure
+ca087e2e882-qwen3-5-9b-local-1	ca087e2e882	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	FindOrderStatusLabels	1	failed	1	failed	loud failure
+ca087e2e882-qwen3-5-9b-local-1	ca087e2e882	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	FindPaymentsSince	1	failed	1	failed	loud failure
+ca087e2e882-qwen3-5-9b-local-1	ca087e2e882	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	FindPayersAt	1	failed	1	failed	loud failure
+ca087e2e882-qwen3-5-9b-local-1	ca087e2e882	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	FindLargestOrders	1	failed	1	failed	loud failure
+ca087e2e882-qwen3-5-9b-local-1	ca087e2e882	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	FindTopSpenders	1	failed	1	failed	loud failure
+ca087e2e882-qwen3-5-9b-local-1	ca087e2e882	qwen3-5-9b-local	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	FindCustomerOrderCounts	1	failed	1	failed	loud failure
+c46c660a71c-qwen3-5-9b-local-1	c46c660a71c	qwen3-5-9b-local	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	FindCustomersInCity	1	failed	1	failed	loud failure
+c243eb99112-qwen3-5-9b-local-1	c243eb99112	qwen3-5-9b-local	adversarial-model/EFCore-NHibernate-MF1	NHibernate	schema	adversarial-model	FindOrdersOfGroup	1	failed	1	failed	loud failure
+c243eb99112-qwen3-5-9b-local-1	c243eb99112	qwen3-5-9b-local	adversarial-model/EFCore-NHibernate-MF1	NHibernate	schema	adversarial-model	FindSettingValue	1	failed	1	failed	loud failure
+c243eb99112-qwen3-5-9b-local-1	c243eb99112	qwen3-5-9b-local	adversarial-model/EFCore-NHibernate-MF1	NHibernate	schema	adversarial-model	FindLineAmounts	1	failed	1	failed	loud failure
+c243eb99112-qwen3-5-9b-local-1	c243eb99112	qwen3-5-9b-local	adversarial-model/EFCore-NHibernate-MF1	NHibernate	schema	adversarial-model	FindProductVersions	1	failed	1	failed	loud failure
+cf72725e10b-qwen3-5-9b-local-1	cf72725e10b	qwen3-5-9b-local	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	FindCustomersWithLargeOrders	3	failed	3	failed	loud failure
+cf72725e10b-qwen3-5-9b-local-1	cf72725e10b	qwen3-5-9b-local	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	FindProductsInBulkLines	3	failed	3	failed	loud failure
+cf72725e10b-qwen3-5-9b-local-1	cf72725e10b	qwen3-5-9b-local	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	FindCustomersWithSmallOrders	3	failed	3	failed	loud failure
+cf72725e10b-qwen3-5-9b-local-1	cf72725e10b	qwen3-5-9b-local	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	FindCustomersBuyingChisels	3	failed	3	failed	loud failure
+cf72725e10b-qwen3-5-9b-local-1	cf72725e10b	qwen3-5-9b-local	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	FindOrdersPlacedSince	3	differs	3	differs	silent error
+cf72725e10b-qwen3-5-9b-local-1	cf72725e10b	qwen3-5-9b-local	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	FindOrdersPlacedAt	3	differs	3	differs	silent error
+cf72725e10b-qwen3-5-9b-local-1	cf72725e10b	qwen3-5-9b-local	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	FindOrderCountsPerCustomer	3	agrees	3	agrees	correct
+c1919a05092-qwen3-5-9b-local-1	c1919a05092	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	FindCustomerLabels	1	failed	1	failed	loud failure
+c1919a05092-qwen3-5-9b-local-1	c1919a05092	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	FindProductLineDescriptions	1	failed	1	failed	loud failure
+c1919a05092-qwen3-5-9b-local-1	c1919a05092	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	FindParentSumByName	1	failed	1	failed	loud failure
+c1919a05092-qwen3-5-9b-local-1	c1919a05092	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	FindCustomersByLabel	1	failed	1	failed	loud failure
+c1919a05092-qwen3-5-9b-local-1	c1919a05092	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	FindAllocationNotes	1	failed	1	failed	loud failure
+c1919a05092-qwen3-5-9b-local-1	c1919a05092	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	FindProductsAtOrAboveLinkSum	1	failed	1	failed	loud failure
+c1919a05092-qwen3-5-9b-local-1	c1919a05092	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	FindDisplayNames	1	failed	1	failed	loud failure
+c8f76e0d8c7-qwen3-5-9b-local-1	c8f76e0d8c7	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	FindShipmentCarriers	1	failed	1	failed	loud failure
+c8f76e0d8c7-qwen3-5-9b-local-1	c8f76e0d8c7	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	FindPurchasesInState	1	failed	1	failed	loud failure
+c8f76e0d8c7-qwen3-5-9b-local-1	c8f76e0d8c7	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	FindClients	1	failed	1	failed	loud failure
+c8f76e0d8c7-qwen3-5-9b-local-1	c8f76e0d8c7	qwen3-5-9b-local	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	FindShipmentPurchases	1	failed	1	failed	loud failure
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	3	failed	3	failed	loud failure
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	3	failed	3	failed	loud failure
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarrierCodes	3	differs	3	differs	silent error
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	3	differs	3	differs	silent error
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLines	3	failed	3	failed	loud failure
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductLabels	3	failed	3	failed	loud failure
+cb9d41029a4-qwen3-5-9b-local-1	cb9d41029a4	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineAllocations	3	failed	3	failed	loud failure
+c44b3c9cc13-qwen3-5-9b-local-1	c44b3c9cc13	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	findEventsWithGroupBookings	3	differs	3	differs	silent error
+c44b3c9cc13-qwen3-5-9b-local-1	c44b3c9cc13	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	findTicketHolders	3	differs	3	differs	silent error
+c44b3c9cc13-qwen3-5-9b-local-1	c44b3c9cc13	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	findRegularBuyers	3	differs	3	differs	silent error
+c44b3c9cc13-qwen3-5-9b-local-1	c44b3c9cc13	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	findFeaturedNames	3	failed	3	failed	loud failure
+c44b3c9cc13-qwen3-5-9b-local-1	c44b3c9cc13	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	findTicketBuyers	3	failed	3	failed	loud failure
+c44b3c9cc13-qwen3-5-9b-local-1	c44b3c9cc13	qwen3-5-9b-local	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	findAverageSeats	3	differs	3	differs	silent error
+c97d2616a48-qwen3-5-9b-local-1	c97d2616a48	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	FindCustomersWithLargeInvoices	2	failed	2	failed	loud failure
+c97d2616a48-qwen3-5-9b-local-1	c97d2616a48	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	FindProductsInBulkLines	2	failed	2	failed	loud failure
+c97d2616a48-qwen3-5-9b-local-1	c97d2616a48	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	FindCustomersWithSmallInvoices	2	failed	2	failed	loud failure
+c97d2616a48-qwen3-5-9b-local-1	c97d2616a48	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	FindCustomersBuyingChisels	2	failed	2	failed	loud failure
+c97d2616a48-qwen3-5-9b-local-1	c97d2616a48	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	FindLargestInvoices	2	failed	2	failed	loud failure
+c97d2616a48-qwen3-5-9b-local-1	c97d2616a48	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	FindWeeksToPayment	2	failed	2	failed	loud failure
+c97d2616a48-qwen3-5-9b-local-1	c97d2616a48	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	FindInvoiceCountsPerCustomer	2	failed	2	failed	loud failure
+c1d438ba7aa-qwen3-5-9b-local-1	c1d438ba7aa	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	FindCardNumbers	2	failed	2	failed	loud failure
+c1d438ba7aa-qwen3-5-9b-local-1	c1d438ba7aa	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	FindNicknames	2	failed	2	failed	loud failure
+c1d438ba7aa-qwen3-5-9b-local-1	c1d438ba7aa	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	FindOrderNotes	2	failed	2	failed	loud failure
+c1d438ba7aa-qwen3-5-9b-local-1	c1d438ba7aa	qwen3-5-9b-local	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	FindShipmentOrders	2	failed	2	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsNotUnderTools	1	failed	1	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindLineTotals	1	failed	1	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsNotUnder	1	failed	1	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindOrderTotals	1	failed	1	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsBesideBranch	1	failed	1	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindTopLineValues	1	failed	1	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsWithOtherGrandparent	1	failed	1	failed	loud failure
+c59180cd987-qwen3-5-9b-local-1	c59180cd987	qwen3-5-9b-local	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindInstallments	1	failed	1	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindDepartmentParents	2	failed	2	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindAverageByProduct	2	failed	2	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindBulkQuantities	2	failed	2	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindBusyProducts	2	failed	2	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindCustomerLabels	2	failed	2	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindDepartmentsNotUnderTools	2	failed	2	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindLinesAtOrAboveAverage	2	failed	2	failed	loud failure
+c1392eb1922-qwen3-5-9b-local-1	c1392eb1922	qwen3-5-9b-local	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindParentSumByName	2	failed	2	failed	loud failure
+c5266d0198c-qwen3-5-9b-local-1	c5266d0198c	qwen3-5-9b-local	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindProductVersions	2	failed	2	failed	loud failure
+c5266d0198c-qwen3-5-9b-local-1	c5266d0198c	qwen3-5-9b-local	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindUserByKey	2	failed	2	failed	loud failure
+c5266d0198c-qwen3-5-9b-local-1	c5266d0198c	qwen3-5-9b-local	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindItemCodes	2	failed	2	failed	loud failure
+c5266d0198c-qwen3-5-9b-local-1	c5266d0198c	qwen3-5-9b-local	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindNicknames	2	failed	2	failed	loud failure
+ca74f1aa699-qwen3-5-9b-local-1	ca74f1aa699	qwen3-5-9b-local	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	schema	adversarial-model	FindCardNumbers	3	missing	3	missing	loud failure
+ca74f1aa699-qwen3-5-9b-local-1	ca74f1aa699	qwen3-5-9b-local	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	schema	adversarial-model	FindNicknames	3	missing	3	missing	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindOrderCountsWithSubtotals	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindProductsMatching_1	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindProductsMatching_2	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindUpperHalfByPrice	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindRunningQuantities	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindPreviousOrderDates	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindPriceQuartiles	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindCustomerLabels	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindLatestOrderPerCompany	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindMonthEnds	1	failed	1	failed	loud failure
+c7b360e3ebb-qwen3-5-9b-local-1	c7b360e3ebb	qwen3-5-9b-local	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	FindOrdersOfCustomer	1	failed	1	failed	loud failure
+c6d1eb1b9ca-qwen3-5-9b-local-1	c6d1eb1b9ca	qwen3-5-9b-local	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	schema	adversarial-tool	FindCoupon	3	failed	3	failed	loud failure
+c983424a00d-qwen3-5-9b-local-1	c983424a00d	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T1	Dapper	schema	adversarial-tool	FindMostExpensiveLinePerProduct	3	failed	3	failed	loud failure
+c983424a00d-qwen3-5-9b-local-1	c983424a00d	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T1	Dapper	schema	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+c983424a00d-qwen3-5-9b-local-1	c983424a00d	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T1	Dapper	schema	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindAllocationCounts	3	failed	3	failed	loud failure
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindDepartmentsNearTop	3	agrees	3	agrees	correct
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindLastCancelledOrder	3	differs	3	differs	silent error
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	HasCancelledOrders_1	3	differs	3	differs	flagged error
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	HasCancelledOrders_2	3	differs	3	differs	flagged error
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindLargeLineCounts	3	differs	3	differs	silent error
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindOrderAllocations	3	differs	3	differs	silent error
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindNameMarkers	3	differs	3	differs	silent error
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindAfternoonOrders	3	differs	3	differs	flagged error
+ca8be6bdf82-qwen3-5-9b-local-1	ca8be6bdf82	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	FindProductsBySku	3	agrees	3	agrees	correct
+c0c98c3c2e3-qwen3-5-9b-local-1	c0c98c3c2e3	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	FindOrderBuyers	1	failed	1	failed	loud failure
+c0c98c3c2e3-qwen3-5-9b-local-1	c0c98c3c2e3	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	FindOrdersPaidBy	1	failed	1	failed	loud failure
+c0c98c3c2e3-qwen3-5-9b-local-1	c0c98c3c2e3	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	FindOrdersShippedTo	1	failed	1	failed	loud failure
+c0c98c3c2e3-qwen3-5-9b-local-1	c0c98c3c2e3	qwen3-5-9b-local	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	FindCustomerLabels	1	failed	1	failed	loud failure
+cbe3d8bf18a-qwen3-5-9b-local-1	cbe3d8bf18a	qwen3-5-9b-local	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	schema	adversarial-tool	FindShippedOrders	1	failed	1	failed	loud failure
+cbe3d8bf18a-qwen3-5-9b-local-1	cbe3d8bf18a	qwen3-5-9b-local	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	schema	adversarial-tool	FindBuyerNames	1	failed	1	failed	loud failure
+cbe3d8bf18a-qwen3-5-9b-local-1	cbe3d8bf18a	qwen3-5-9b-local	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	schema	adversarial-tool	FindNicknames	1	failed	1	failed	loud failure
+c8d3461ce21-qwen3-5-9b-local-1	c8d3461ce21	qwen3-5-9b-local	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	FindBuyers	0	failed	0	failed	loud failure
+c8d3461ce21-qwen3-5-9b-local-1	c8d3461ce21	qwen3-5-9b-local	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	FindCustomersInCity	0	failed	0	failed	loud failure
+c8d3461ce21-qwen3-5-9b-local-1	c8d3461ce21	qwen3-5-9b-local	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	FindInvoicesWithCustomer	0	failed	0	failed	loud failure
+c8d3461ce21-qwen3-5-9b-local-1	c8d3461ce21	qwen3-5-9b-local	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	FindProductsTagged	0	failed	0	failed	loud failure
+c8d3461ce21-qwen3-5-9b-local-1	c8d3461ce21	qwen3-5-9b-local	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	FindProductsAbovePrice	0	failed	0	failed	loud failure
+cc1e06cb500-qwen3-5-9b-local-1	cc1e06cb500	qwen3-5-9b-local	adversarial-tool/MyBatis-EFCore-T1	EFCore	schema	adversarial-tool	FindProductsByIds_1	0	failed	0	failed	loud failure
+cc1e06cb500-qwen3-5-9b-local-1	cc1e06cb500	qwen3-5-9b-local	adversarial-tool/MyBatis-EFCore-T1	EFCore	schema	adversarial-tool	FindProductsByIds_2	0	failed	0	failed	loud failure
+cc1e06cb500-qwen3-5-9b-local-1	cc1e06cb500	qwen3-5-9b-local	adversarial-tool/MyBatis-EFCore-T1	EFCore	schema	adversarial-tool	FindProductsMatching	0	failed	0	failed	loud failure
+c59ffe0787b-qwen3-5-9b-local-1	c59ffe0787b	qwen3-5-9b-local	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	schema	adversarial-tool	FindOrderCounts	2	failed	2	failed	loud failure
+c59ffe0787b-qwen3-5-9b-local-1	c59ffe0787b	qwen3-5-9b-local	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	schema	adversarial-tool	FindOpenOrderTotals	2	failed	2	failed	loud failure
+c638dd2f89d-qwen3-5-9b-local-1	c638dd2f89d	qwen3-5-9b-local	external/chinook-Dapper	EclipseLink	schema	external		0		0		
+c66d1b3a549-qwen3-5-9b-local-1	c66d1b3a549	qwen3-5-9b-local	external/chinook-EFCore	NHibernate	schema	external		1		1		
+c715be1a631-qwen3-5-9b-local-1	c715be1a631	qwen3-5-9b-local	external/jpetstore-MyBatis	Hibernate	schema	external		0		0		
+cb706197e76-qwen3-5-9b-local-1	cb706197e76	qwen3-5-9b-local	external/jpetstore-MyBatis	NHibernate	schema	external		0		0		
+c5cc315e687-qwen3-5-9b-local-1	c5cc315e687	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindShipmentsOfOrder	1	failed	3	agrees	correct
+c5cc315e687-qwen3-5-9b-local-1	c5cc315e687	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindDeliveredShipments	1	failed	3	differs	flagged error
+c5cc315e687-qwen3-5-9b-local-1	c5cc315e687	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindUnshippedShipments	1	failed	3	differs	flagged error
+c5cc315e687-qwen3-5-9b-local-1	c5cc315e687	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindAllOrdersOfCustomer	1	failed	3	agrees	correct
+c5cc315e687-qwen3-5-9b-local-1	c5cc315e687	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindRecentOrders	1	failed	3	differs	silent error
+c5cc315e687-qwen3-5-9b-local-1	c5cc315e687	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindFirstOpenOrders	1	failed	3	failed	loud failure
+c5cc315e687-qwen3-5-9b-local-1	c5cc315e687	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindCustomersWithNotes	1	failed	3	agrees	correct
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCardPayments	0	differs	0	differs	silent error
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_1	0	differs	0	differs	silent error
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_2	0	differs	0	differs	silent error
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindProductPage	0	agrees	0	agrees	correct
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindPremiumProducts	0	differs	0	differs	flagged error
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindPaymentsOfCustomer	0	failed	0	failed	loud failure
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomerIdsByEmail	0	agrees	0	agrees	correct
+ce102934ced-qwen3-5-9b-local-1	ce102934ced	qwen3-5-9b-local	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindDiscontinuedProducts	0	failed	0	failed	loud failure
+c281b5da252-qwen3-5-9b-local-1	c281b5da252	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
+c281b5da252-qwen3-5-9b-local-1	c281b5da252	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
+c281b5da252-qwen3-5-9b-local-1	c281b5da252	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindCustomerByEmail	3	differs	3	differs	flagged error
+c281b5da252-qwen3-5-9b-local-1	c281b5da252	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
+c281b5da252-qwen3-5-9b-local-1	c281b5da252	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
+c281b5da252-qwen3-5-9b-local-1	c281b5da252	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindClearanceProducts	3	differs	3	differs	flagged error
+cbd709a0ed1-qwen3-5-9b-local-1	cbd709a0ed1	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindCardPayments	1	differs	1	differs	silent error
+cbd709a0ed1-qwen3-5-9b-local-1	cbd709a0ed1	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindPaymentsForReview	1	failed	1	failed	loud failure
+cbd709a0ed1-qwen3-5-9b-local-1	cbd709a0ed1	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindPaymentsOfOrder	1	failed	1	failed	loud failure
+cbd709a0ed1-qwen3-5-9b-local-1	cbd709a0ed1	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOrdersInWeek	1	differs	1	differs	flagged error
+cbd709a0ed1-qwen3-5-9b-local-1	cbd709a0ed1	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOrdersOfCustomer	1	agrees	1	agrees	correct
+cbd709a0ed1-qwen3-5-9b-local-1	cbd709a0ed1	qwen3-5-9b-local	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOpenOrderCounts	1	failed	1	failed	loud failure

@@ -1,0 +1,198 @@
+{
+  "attempt": "ca38f9ba0a7-qwen3-5-9b-local-1",
+  "cell": "ca38f9ba0a7",
+  "input": "adversarial-model/Dapper-Hibernate-M2",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindTicketsSoldAtQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketsSoldAt.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindMembersFromPilsenQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMembersFromPilsen.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLargestBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLargestBookings.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLargestBookings.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMayEventsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMayEvents.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenue.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindFirstSalePerEventQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFirstSalePerEvent.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindEventsWithGroupBookingsQuery.java(17,9): error: cannot find symbol   symbol:   class TypedQuery   location: class Shop.FindEventsWithGroupBookingsQuery",
+    "FindLargestBookings.java(11,95): error: cannot find symbol   symbol:   method get(int)   location: variable row of type capture#1 of ?",
+    "FindLargestBookings.java(11,116): error: cannot find symbol   symbol:   method get(int)   location: variable row of type capture#1 of ?",
+    "FindMayEventsQuery.java(25,16): error: variable jpql is already defined in method findMayEvents(jakarta.persistence.EntityManager)",
+    "FindMayEventsQuery.java(26,30): error: variable query is already defined in method findMayEvents(jakarta.persistence.EntityManager)",
+    "FindFirstSalePerEventQuery.java(20,95): error: cannot find symbol   symbol:   method get(int)   location: variable row of type capture#2 of ?",
+    "FindFirstSalePerEventQuery.java(20,116): error: cannot find symbol   symbol:   method get(int)   location: variable row of type capture#2 of ?"
+  ],
+  "notes": [
+    "FindEventsWithGroupBookingsQuery.java, FindLargestBookings.java, FindMayEventsQuery.java, FindFirstSalePerEventQuery.java do not compile and are left out; the items that do not depend on them are judged",
+    "the persistence unit lists 4 classes: Event, Member, Ticket, Venue"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findTicketsSoldAt",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [1, 2],
+        [2, 1]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "select t1_0.TicketId,t1_0.EventId,t1_0.MemberId,t1_0.Price,t1_0.Seats,t1_0.SoldAt from x_ca38f9ba0a7_qwen3_5_9b_local_1.Tickets t1_0 where t1_0.SoldAt=?",
+      "seconds": 0.39,
+      "notes": ["the method returns java.util.ArrayList rather than a query; its result is read as it is"]
+    },
+    {
+      "name": "findMembersFromPilsen",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [1, "Jana Dvořáková"],
+        [3, "Łukasz Nowak"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "select m1_0.MemberId,m1_0.FullName from x_ca38f9ba0a7_qwen3_5_9b_local_1.Members m1_0 where upper(m1_0.City)='PLZEŇ'",
+      "seconds": 0.25,
+      "notes": ["the method returns java.util.ArrayList rather than a query; its result is read as it is"]
+    },
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindEventsWithGroupBookingsQuery.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findLargestBookings",
+      "status": "differs",
+      "expected": 5,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": [
+        "the method returns null rather than a query; its result is read as it is",
+        "the method returns a single null; read as one row",
+        "a row is null and the item states 2 fields"
+      ]
+    },
+    {
+      "name": "findMayEvents",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindMayEventsQuery.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "countOpenEventsByVenue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.VenueId,count_big(*) from x_ca38f9ba0a7_qwen3_5_9b_local_1.Events e1_0 where e1_0.IsCancelled=0 group by e1_0.VenueId",
+      "seconds": 0.03,
+      "notes": ["the method returns java.util.ArrayList rather than a query; its result is read as it is"]
+    },
+    {
+      "name": "findFirstSalePerEvent",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindFirstSalePerEventQuery.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t.TicketId, t.Seats\nFROM x_ca38f9ba0a7_claude_sonnet_5_5_api_2_n.Tickets AS t\nWHERE t.SoldAt = CAST(? AS DATETIME)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

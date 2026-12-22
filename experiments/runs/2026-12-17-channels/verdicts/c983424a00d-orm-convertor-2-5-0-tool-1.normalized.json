@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -71,7 +72,7 @@
       ],
       "error": null,
       "sql": "SELECT *\nFROM x_c983424a00d_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nWHERE p.ProductName LIKE @pattern",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the parameter pattern takes the argument text by position: the names differ"]
     },
     {

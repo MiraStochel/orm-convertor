@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EclipseLink-MF1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -115,7 +116,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.Name, t1.Nickname FROM x_c5266d0198c_claude_sonnet_5_5_api_2_n.ShopCustomers t0, x_c5266d0198c_claude_sonnet_5_5_api_2_n.ShopProfiles t1 WHERE (t1.CustomerId = t0.CustomerId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

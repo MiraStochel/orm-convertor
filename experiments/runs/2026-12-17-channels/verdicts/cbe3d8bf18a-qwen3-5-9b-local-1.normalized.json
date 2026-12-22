@@ -1,0 +1,112 @@
+{
+  "attempt": "cbe3d8bf18a-qwen3-5-9b-local-1",
+  "cell": "cbe3d8bf18a",
+  "input": "adversarial-tool/EFCore-Hibernate-TF1",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CustomerProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "OrderState.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindShippedOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindShippedOrders.query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindShippedOrders.query.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindBuyerNames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindBuyerNames.query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindBuyerNames.query.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.query.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindShippedOrders.query.java(7,8): error: class FindShippedOrders is public, should be declared in a file named FindShippedOrders.java",
+    "FindBuyerNames.query.java(7,8): error: class FindBuyerNames is public, should be declared in a file named FindBuyerNames.java",
+    "FindNicknames.query.java(7,8): error: class FindNicknames is public, should be declared in a file named FindNicknames.java"
+  ],
+  "notes": [
+    "FindShippedOrders.query.java, FindBuyerNames.query.java, FindNicknames.query.java do not compile and are left out; the items that do not depend on them are judged",
+    "the persistence unit lists 3 classes: Customer, CustomerProfile, Order"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShippedOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: IllegalArgumentException: the method takes the parameter orderId (int) and the item gives no argument for it; it gives",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindShippedOrders.methodName"]
+    },
+    {
+      "name": "FindBuyerNames",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: IllegalArgumentException: the method takes the parameter orderId (int) and the item gives no argument for it; it gives",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindBuyerNames.methodName"]
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: IllegalArgumentException: the method takes the parameter customerId (int) and the item gives no argument for it; it gives",
+      "sql": null,
+      "seconds": null,
+      "notes": ["the method is FindNicknames.methodName"]
+    }
+  ]
+}

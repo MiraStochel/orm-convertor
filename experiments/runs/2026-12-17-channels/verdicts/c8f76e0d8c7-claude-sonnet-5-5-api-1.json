@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-MF1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "PurchaseState.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s0].[Name] AS [CarrierName]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_claude_sonnet_5_5_api_1].[ShopCarriers] AS [s0] ON [s].[Carrier_CarrierId] = [s0].[CarrierId]",
-      "seconds": 0.05,
+      "seconds": 0.02,
       "notes": ["the method is FindShipmentCarriers.FindShipmentCarriersQuery"]
     },
     {
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @stateName varchar(16) = 'SHIPPED';\r\n\r\nSELECT [s].[CompanyId], [s].[PurchaseId], [s].[Total]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1].[ShopPurchases] AS [s]\r\nWHERE [s].[State] = @stateName",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": ["the method is FindPurchasesInState.FindPurchasesInStateQuery"]
     },
     {
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [c].[ClientId], [c].[Name]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1].[Client] AS [c]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the method is FindClients.FindClientsQuery"]
     },
     {
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s0].[CompanyId], [s0].[PurchaseId], [s0].[Total]\r\nFROM [x_c8f76e0d8c7_claude_sonnet_5_5_api_1].[ShopShipments] AS [s]\r\nINNER JOIN [x_c8f76e0d8c7_claude_sonnet_5_5_api_1].[ShopPurchases] AS [s0] ON [s].[CompanyRef] = [s0].[CompanyId] AND [s].[PurchaseRef] = [s0].[PurchaseId]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["the method is FindShipmentPurchases.FindShipmentPurchasesQuery"]
     }
   ]

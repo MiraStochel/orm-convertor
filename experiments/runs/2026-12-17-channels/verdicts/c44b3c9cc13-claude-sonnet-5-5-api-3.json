@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -88,7 +89,7 @@
       ],
       "error": null,
       "sql": "SELECT t1.EventId, t1.IsCancelled, t1.Capacity, t1.StartsAt, t1.Title, t1.VenueId FROM x_c44b3c9cc13_claude_sonnet_5_5_api_3.Tickets t0, x_c44b3c9cc13_claude_sonnet_5_5_api_3.Events t1 WHERE ((t0.Seats >= ?) AND (t0.EventId = t1.EventId))\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_sonnet_5_5_api_3.Venues WHERE (VenueId = ?)\n\tbind => [2]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_sonnet_5_5_api_3.Venues WHERE (VenueId = ?)\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_sonnet_5_5_api_3.Venues WHERE (VenueId = ?)\n\tbind => [1]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -130,7 +131,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select v.[Name]\nfrom [x_c44b3c9cc13_claude_sonnet_5_5_api_3].[Venues] v\nwhere v.[City] = 'Brno'\nunion all\nselect e.[Title]\nfrom [x_c44b3c9cc13_claude_sonnet_5_5_api_3].[Events] e\nwhere e.[Capacity] >= 500\norder by 1 desc\noffset 0 rows fetch next 2 rows only",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -158,7 +159,7 @@
       ],
       "error": null,
       "sql": "SELECT t0.EventId, AVG(t1.Seats) FROM x_c44b3c9cc13_claude_sonnet_5_5_api_3.Events t0, x_c44b3c9cc13_claude_sonnet_5_5_api_3.Tickets t1 WHERE (t1.EventId = t0.EventId) GROUP BY t0.EventId",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

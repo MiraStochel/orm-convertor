@@ -1,0 +1,112 @@
+{
+  "attempt": "c8f76e0d8c7-qwen3-5-9b-local-1",
+  "cell": "c8f76e0d8c7",
+  "input": "adversarial-model/Hibernate-EFCore-MF1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop/Client.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/Carrier.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/PurchaseState.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/Purchase.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/Shipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/FindShipmentCarriers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindPurchasesInState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindShipmentPurchases.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Shop/Carrier.cs(13,21): error CS0246: The type or namespace name 'Length' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop/Carrier.cs(13,34): error CS1069: The type name 'Nullable' could not be found in the namespace 'System'. This type has been forwarded to assembly 'System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e' Consider adding a reference to that assembly.",
+    "Shop/Client.cs(13,21): error CS0246: The type or namespace name 'Length' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop/Client.cs(13,35): error CS1069: The type name 'Nullable' could not be found in the namespace 'System'. This type has been forwarded to assembly 'System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e' Consider adding a reference to that assembly.",
+    "Shop/FindClients.cs(10,16): error CS0266: Cannot implicitly convert type 'System.Linq.IQueryable<<anonymous type: int ClientId, string Name>>' to 'System.Linq.IQueryable<Shop.Client>'. An explicit conversion exists (are you missing a cast?)",
+    "Shop/FindPurchasesInState.cs(10,16): error CS0266: Cannot implicitly convert type 'System.Linq.IQueryable<<anonymous type: int CompanyId, int PurchaseId, decimal Total>>' to 'System.Linq.IQueryable<Shop.Purchase>'. An explicit conversion exists (are you missing a cast?)",
+    "Shop/FindShipmentPurchases.cs(10,16): error CS0266: Cannot implicitly convert type 'System.Linq.IQueryable<<anonymous type: int ShipmentId, int CompanyId, int PurchaseId, decimal Total>>' to 'System.Linq.IQueryable<Shop.Shipment>'. An explicit conversion exists (are you missing a cast?)",
+    "Shop/Purchase.cs(22,22): error CS0246: The type or namespace name 'Length' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop/Purchase.cs(22,35): error CS1069: The type name 'Nullable' could not be found in the namespace 'System'. This type has been forwarded to assembly 'System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e' Consider adding a reference to that assembly.",
+    "Shop/Purchase.cs(25,22): error CS1069: The type name 'Nullable' could not be found in the namespace 'System'. This type has been forwarded to assembly 'System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e' Consider adding a reference to that assembly."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentCarriers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPurchasesInState",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindClients",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentPurchases",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

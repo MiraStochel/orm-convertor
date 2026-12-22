@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName,\r\n       (SELECT COUNT(*) FROM x_c6d8d6b2f96_claude_sonnet_5_5_api_1.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount\r\nFROM x_c6d8d6b2f96_claude_sonnet_5_5_api_1.ShopProducts AS p",
-      "seconds": 0.3,
+      "seconds": 0.1,
       "notes": ["the method is FindProductLineCounts.FindProductLineCountsQuery"]
     },
     {
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\r\nFROM x_c6d8d6b2f96_claude_sonnet_5_5_api_1.ShopOrderLines AS ol",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is FindLineTotals.FindLineTotalsQuery"]
     },
     {
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\r\nFROM x_c6d8d6b2f96_claude_sonnet_5_5_api_1.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is FindActiveSkus.FindActiveSkusQuery"]
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee\r\nFROM x_c6d8d6b2f96_claude_sonnet_5_5_api_1.ShopProducts AS p",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is FindPricesWithHandlingFee.FindPricesWithHandlingFeeQuery"]
     }
   ]

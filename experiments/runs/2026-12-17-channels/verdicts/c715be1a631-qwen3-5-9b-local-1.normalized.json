@@ -1,0 +1,96 @@
+{
+  "attempt": "c715be1a631-qwen3-5-9b-local-1",
+  "cell": "c715be1a631",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Account.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AccountMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AccountMapper-2.java",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CategoryMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CategoryMapper-2.java",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ItemMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ItemMapper-2.java",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItemMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LineItemMapper-2.java",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "OrderMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "OrderMapper-2.java",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ProductMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["ProductMapper.java(21,27): error: unclosed string literal", "ProductMapper.java(21,84): error: reached end of file while parsing"],
+  "notes": [
+    "AccountMapper-2.java is not renamed: its extension is the extension of another role",
+    "CategoryMapper-2.java is not renamed: its extension is the extension of another role",
+    "ItemMapper-2.java is not renamed: its extension is the extension of another role",
+    "LineItemMapper-2.java is not renamed: its extension is the extension of another role",
+    "OrderMapper-2.java is not renamed: its extension is the extension of another role",
+    "AccountMapper-2.java has the role JpqlQuery and not the extension .jpql: the file is left out",
+    "CategoryMapper-2.java has the role JpqlQuery and not the extension .jpql: the file is left out",
+    "ItemMapper-2.java has the role JpqlQuery and not the extension .jpql: the file is left out",
+    "LineItemMapper-2.java has the role JpqlQuery and not the extension .jpql: the file is left out",
+    "OrderMapper-2.java has the role JpqlQuery and not the extension .jpql: the file is left out",
+    "the reply ends inside the block of ProductMapper.java"
+  ],
+  "repairs": [],
+  "items": []
+}

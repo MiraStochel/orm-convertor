@@ -1,0 +1,181 @@
+{
+  "attempt": "ce102934ced-qwen3-5-9b-local-1",
+  "cell": "ce102934ced",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/Entities.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop/FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindCustomersByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindProductPage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindPremiumProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindPaymentsOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindCustomerIdsByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Shop/FindDiscontinuedProducts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "Shop/FindDiscontinuedProducts.cs(27,1): error CS0116: A namespace cannot directly contain members such as fields, methods or statements",
+    "Shop/FindDiscontinuedProducts.cs(27,7): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Shop/FindDiscontinuedProducts.cs(28,1): error CS1056: Unexpected character '`'",
+    "Shop/FindDiscontinuedProducts.cs(28,2): error CS1056: Unexpected character '`'",
+    "Shop/FindDiscontinuedProducts.cs(28,3): error CS1056: Unexpected character '`'",
+    "Shop/FindDiscontinuedProducts.cs(28,8): error CS1001: Identifier expected",
+    "Shop/FindDiscontinuedProducts.cs(30,3): error CS1014: A get or set accessor expected",
+    "Shop/FindDiscontinuedProducts.cs(31,17): error CS1001: Identifier expected",
+    "Shop/FindDiscontinuedProducts.cs(31,18): error CS1014: A get or set accessor expected",
+    "Shop/FindDiscontinuedProducts.cs(31,18): error CS1014: A get or set accessor expected",
+    "Shop/FindDiscontinuedProducts.cs(32,24): error CS1001: Identifier expected",
+    "Shop/FindDiscontinuedProducts.cs(32,25): error CS1014: A get or set accessor expected",
+    "Shop/FindDiscontinuedProducts.cs(32,25): error CS1014: A get or set accessor expected",
+    "Shop/FindDiscontinuedProducts.cs(33,19): error CS1001: Identifier expected",
+    "Shop/FindDiscontinuedProducts.cs(33,20): error CS1014: A get or set accessor expected",
+    "Shop/FindDiscontinuedProducts.cs(33,20): error CS1014: A get or set accessor expected",
+    "Shop/FindDiscontinuedProducts.cs(34,18): error CS1513: } expected",
+    "Shop/FindDiscontinuedProducts.cs(34,18): error CS1031: Type expected",
+    "Shop/FindDiscontinuedProducts.cs(44,1): error CS1022: Type or namespace definition, or end-of-file expected",
+    "Shop/FindDiscontinuedProducts.cs(28,4): error CS0246: The type or namespace name 'json' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop/FindDiscontinuedProducts.cs(29,1): error CS0548: '<invalid-global-code>.': property or indexer must have at least one accessor"
+  ],
+  "notes": ["Shop/FindDiscontinuedProducts.cs does not compile and is left out; the items that do not depend on it are judged"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 120.00, "2025-01-10T09:00:00.000", "4242"],
+        [4, 3, 560.00, "2025-02-20T08:15:00.000", "0005"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT \n                p.PaymentId,\n                p.CustomerId,\n                p.Amount,\n                p.PaidAt,\n                p.Discriminator,\n                p.CardLast4\n            FROM [x_ce102934ced_qwen3_5_9b_local_1_n].[Payments] AS p\n            WHERE p.Discriminator = 'CardPayment'\n              AND p.Amount >= @minAmount\n            ORDER BY p.PaymentId;",
+      "seconds": 0.01,
+      "notes": ["the method is FindCardPayments.MethodName"]
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [1, "Novak", "orders@novak-trading.example.org"]
+      ],
+      "extraRows": [
+        [4, "Novak", "petra.novak@example.com"]
+      ],
+      "error": null,
+      "sql": "\n            SELECT \n                CustomerId,\n                Name,\n                Email\n            FROM [x_ce102934ced_qwen3_5_9b_local_1_n].[ShopCustomers] AS c\n            WHERE c.Name = @name;",
+      "seconds": 0.01,
+      "notes": ["the method is FindCustomersByName.MethodName"]
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bauer", "jan.bauer@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT \n                CustomerId,\n                Name,\n                Email\n            FROM [x_ce102934ced_qwen3_5_9b_local_1_n].[ShopCustomers] AS c\n            WHERE c.Name = @name;",
+      "seconds": 0,
+      "notes": ["the method is FindCustomersByName.MethodName"]
+    },
+    {
+      "name": "FindProductPage",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT \n                ProductId,\n                ProductName,\n                Sku,\n                UnitPrice,\n                IsDiscontinued\n            FROM [x_ce102934ced_qwen3_5_9b_local_1_n].[ShopProducts] AS p\n            ORDER BY p.ProductName ASC, p.ProductId ASC\n            OFFSET @skip ROWS\n            FETCH NEXT @size ROWS ONLY;",
+      "seconds": 0.01,
+      "notes": ["the method is FindProductPage.MethodName"]
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Widget", "SKU-W1", 120.0000, false],
+        [2, "W_Bolt", "SKU-W2", 15.5000, false],
+        [3, "Whistle", "SKU-W3", 12.5000, false],
+        [5, "Bracket", "SKU-B5", 80.0000, false]
+      ],
+      "error": null,
+      "sql": "\n            SELECT \n                ProductId,\n                ProductName,\n                Sku,\n                UnitPrice,\n                IsDiscontinued\n            FROM [x_ce102934ced_qwen3_5_9b_local_1_n].[ShopProducts] AS p\n            WHERE p.IsDiscontinued = 0\n              AND p.UnitPrice >= @premiumThreshold;",
+      "seconds": 0,
+      "notes": ["the method is FindPremiumProducts.MethodName"]
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "InvalidOperationException: Instances of abstract classes cannot be created.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": ["the method is FindPaymentsOfCustomer.MethodName"]
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT CustomerId\n            FROM [x_ce102934ced_qwen3_5_9b_local_1_n].[ShopCustomers] AS c\n            WHERE c.Email LIKE '%' + @domain;",
+      "seconds": 0.01,
+      "notes": ["the method is FindCustomerIdsByEmail.MethodName"]
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "Shop/FindDiscontinuedProducts.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.[CustomerId] as col_0_0_, customer0_.[Name] as col_1_0_ from x_ca087e2e882_claude_opus_5_5_subscription_2.[Customers] customer0_ where customer0_.[City]=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -111,7 +112,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select payment0_.[PaymentId] as col_0_0_, payment0_.[Amount] as col_1_0_ from x_ca087e2e882_claude_opus_5_5_subscription_2.[Payments] payment0_ where payment0_.[ReceivedAt]>=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -125,7 +126,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer2_.[CustomerId] as col_0_0_, customer2_.[Name] as col_1_0_, payment0_.[Amount] as col_2_0_ from x_ca087e2e882_claude_opus_5_5_subscription_2.[Payments] payment0_, x_ca087e2e882_claude_opus_5_5_subscription_2.[Orders] order1_, x_ca087e2e882_claude_opus_5_5_subscription_2.[Customers] customer2_ where order1_.[OrderId]=payment0_.[OrderId] and customer2_.[CustomerId]=order1_.[CustomerId] and payment0_.[ReceivedAt]=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -137,7 +138,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\r\nFROM x_ca087e2e882_claude_opus_5_5_subscription_2.Orders AS o\r\nORDER BY o.Total DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

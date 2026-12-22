@@ -4,6 +4,7 @@
   "input": "adversarial-tool/MyBatis-EFCore-T1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopProduct.cs",
@@ -33,7 +34,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @ids1 int = 1;\r\nDECLARE @ids2 int = 3;\r\n\r\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_cc1e06cb500_claude_opus_5_5_subscription_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductId] IN (@ids1, @ids2)",
-      "seconds": 0.05,
+      "seconds": 0.01,
       "notes": []
     },
     {

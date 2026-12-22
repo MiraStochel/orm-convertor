@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_1_n].[ShopDepartments] AS [s]\r\nINNER JOIN [x_c1392eb1922_claude_opus_5_5_subscription_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING CAST(AVG(CAST([s].[Quantity] AS float)) AS int) > 5",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -117,7 +118,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_1_n].[ShopDepartments] AS [s]\r\nINNER JOIN [x_c1392eb1922_claude_opus_5_5_subscription_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[Name] <> N'Tools'",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Name], CASE\r\n    WHEN COUNT(CASE\r\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\r\n    END) = 0 THEN NULL\r\n    ELSE CAST(COALESCE(SUM([s].[ParentDepartmentId]), 0) AS bigint)\r\nEND AS [ParentSum]\r\nFROM [x_c1392eb1922_claude_opus_5_5_subscription_1_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

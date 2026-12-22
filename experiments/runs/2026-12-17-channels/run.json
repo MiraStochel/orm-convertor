@@ -316,7 +316,8 @@
     "orm-convertor-2-5-0-tool",
     "claude-sonnet-5-5-api",
     "claude-fable-5-2-subscription",
-    "claude-opus-5-5-subscription"
+    "claude-opus-5-5-subscription",
+    "qwen3-5-9b-local"
   ],
   "assistance": [
     "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5."
@@ -340,8 +341,8 @@
         "attempts": "2026-12-17T17:05Z to 2026-12-17T20:11Z"
       },
       "judges": {
-        "dotnet": "Judge built in Release from the commit of the run, on the host, over SQL Server LocalDB",
-        "java": "image experiments-judge-java built from the commit of the run, over the service sqlserver of judge/compose.yml"
+        "dotnet": "Judge built in Release from commit 5ad621b, on the host, over the service sqlserver of judge/compose.yml (the pinned SQL Server 2022)",
+        "java": "image experiments-judge-java built from commit 5ad621b, over the same service"
       },
       "addedModels": [
         {
@@ -357,6 +358,14 @@
           "client": "claude 2.1.353 (Claude Code)",
           "attempts": "2026-12-20T00:50Z to 2026-12-20T13:09Z",
           "made": "126 of 126"
+        },
+        {
+          "producer": "qwen3-5-9b-local",
+          "driver": "attempt 1.0.0, protocol openai, one request at a time in the random order of the seed of the run; the requests that failed on the connection were made again by later calls with --retry-failed",
+          "server": "llama.cpp server build b12030-a91eab67d, image ghcr.io/ggml-org/llama.cpp:server@sha256:e67d88af487390098c76d7982b1761484339fa147b7e41d3c64ae1318759f78b, flags -c 32768 -t 4 --load-mode none --jinja, on the CPU, in the VM of Docker Desktop with 11.7 GiB; weights Qwen3.5-9B-Q4_K_M.gguf, SHA-256 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+          "rehearsal": "2026-12-20, over scratch runs outside the run: memory, the tokens of the longest admitted prompt, two byte-identical attempts of one cell, a reply looping to the cap (producers/README.md, The rehearsal of the local server)",
+          "attempts": "2026-12-21T00:41Z to 2026-12-21T17:17Z",
+          "made": "36 of 36 (33 ok, 3 truncated), over the 36 cells whose prompt its maxPromptCharacters admits; 6 cells excluded"
         }
       ],
       "judgesOfAddedProducers": {
@@ -382,6 +391,22 @@
       "processorMaxState": "100 %",
       "processorMinState": "5 %",
       "note": "not read; the power plan was not changed since the reading of 2026-12-19: turbo on. The machine was in other use during the attempts (an assistant session, builds and tests of the drivers on 2026-12-20 between 07:45Z and 08:00Z)."
+    },
+    {
+      "site": "site-a",
+      "reading": "before the attempts of qwen3-5-9b-local",
+      "date": "2026-12-20",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on. The system stack of the tool on the machine was stopped for the attempts, and no other run, build or test ran beside them."
+    },
+    {
+      "site": "site-a",
+      "reading": "after the attempts of qwen3-5-9b-local",
+      "date": "2026-12-22",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on, unchanged during the attempts"
     }
   ],
   "deviations": [
@@ -394,18 +419,24 @@
     "The first 21 attempts of the subscription producers (20 of Fable 5.2, 1 of Opus 5.5) were made by the driver built from commit dbdc23c, the other 125 of Opus 5.5 by a build of the working tree after commit abaacd7 that does not stop a call for a usage window the client lists under others (CHANGELOG 2026-12-20). The request to the model is the same in both.",
     "The bound of a usage window was 0.9 for every window up to the first call of Opus 5.5 of 2026-12-20T07:41Z and 0.95 for every window in its later calls: the producer file changed during the run, and the build that made them does not read the bound of a single window. No window of Opus 5.5 reached either bound.",
     "The usage windows of the account were shared with other use during the attempts of the subscription producers (METHODOLOGY 5.1), and the times of the channel were measured on a machine in other use, with turbo on.",
-    "The attempts of the added producers were judged on 2026-12-20 with the working tree at commit abaacd7, not at the commit of the run: the sources of both judges are unchanged between the two, and the Java judge ran from the image of the first judging.",
     "The prompts of the cells of external held comments that marked the changes of the excerpts, some naming the tool and some quoting the original text of a rewritten query, and the prompts of matrix named the item after its query category (Find<Category>). Both are against METHODOLOGY 4 and were removed from the inputs on 2026-12-20 (CHANGELOG); the prompts and the numbers of this run are those with them.",
-    "The verdicts were made by the judges before their correction of 2026-12-20, the .NET judge on SQL Server LocalDB. Rejudged on 2026-12-20 with the corrected judges on the pinned SQL Server 2022 (a copy of the run), every verdict of the run came back with the same level, verdict, repairs and item statuses (CHANGELOG 2026-12-20).",
     "The items were rated on 2026-12-20, after the run, by two raters reading apart against the rubric of METHODOLOGY 6.3 (aliases r1 and r2 in ratings.tsv). Both raters were agents running Claude Opus 5.5, a model of the measured vendor and itself a producer of runs/2026-12-17-channels, so it read, among others, reports of its own. Over the 650 items of the three runs that differ they agree on 645; the 5 others are unresolved. For the first half of the items the scratch files of one rater could be seen by the other, and the two agree on all of that half; in the second half, where each kept its own, they disagree on 5 of 311.",
     "The rehearsal was not a gate: its attempts ended on 2026-12-17 at 16:48Z, and this run began minutes later, so nothing the rehearsal could have shown was changed before it (METHODOLOGY 10, step 2).",
-    "The attempts of Claude Haiku 5.5 (runs/2026-12-17-headline) and of Claude Sonnet 5.5 (runs/2026-12-17-channels) ran at the same time on 2026-12-17 for about three hours, from one driver host, each as requests to the vendor's API."
+    "The attempts of Claude Haiku 5.5 (runs/2026-12-17-headline) and of Claude Sonnet 5.5 (runs/2026-12-17-channels) ran at the same time on 2026-12-17 for about three hours, from one driver host, each as requests to the vendor's API.",
+    "The whole run was judged again on 2026-12-22 (exp judge --rejudge) by the judges of commit 5ad621b, the .NET judge on the host and the Java judge from an image built from that commit, both over the pinned SQL Server 2022 of judge/compose.yml, so that the attempts of qwen3-5-9b-local and of the other producers are judged by one judge tree. The 628 verdicts of the other producers came back with the same level, verdict, repairs and item statuses as the verdicts they replace, which the judges of the commit of the run (the .NET judge on SQL Server LocalDB) and of commit abaacd7 had made on 2026-12-17 and 2026-12-20; their two entries left judgings with the rejudging.",
+    "qwen3-5-9b-local has one attempt per cell (METHODOLOGY 3.3, a fixed seed) over 36 of the 42 cells; the prompts of the 6 others are longer than its maxPromptCharacters (excludedCells). Its producer file was changed before it joined the run (maxPromptCharacters 73 000 to 86 000, CHANGELOG 2026-12-21), and it joined from a tree with that change not committed.",
+    "The server of qwen3-5-9b-local was ended by the kernel for memory three times (2026-12-21 at about 03:35Z, 09:01Z and 15:41Z): its memory grew with every request to the 11.7 GiB of the VM, because this build keeps the states of earlier prompts in a cache of up to 8 GiB (--cache-ram) that cache_prompt false does not turn off. Six requests failed on the connection at their start, without a reply; the driver made them again after the server was started again, and the ledger notes each as an earlier failed request. At a fixed seed a request gives the same reply (producers/README.md), so the replies do not depend on the restarts.",
+    "Five attempts of qwen3-5-9b-local ran while the container stood at its memory limit (c8d3461ce21, c59180cd987, cbd709a0ed1, c16cc2effb5, and c0c98c3c2e3 for a minute). c16cc2effb5 wrote 0.88 tokens a second against 2.5 to 3.5 for the attempts of its size, so its time and its cost are about three times what they would be.",
+    "c715be1a631 of qwen3-5-9b-local was cut by the time bound of 7 200 s of its producer file, 30 minutes of it reading the prompt of 20 921 tokens: its reply is the text received, a part of its files without a report, and its tokens are not known. Two other attempts of it reached the output cap of 8 192 tokens, both while repeating the assumptions of their report.",
+    "The times of qwen3-5-9b-local were measured with turbo on, as the times of the other producers of the run. Whether the machine was in other use during the day of 2026-12-21 is not recorded.",
+    "The 37 items of qwen3-5-9b-local that returned other rows were rated on 2026-12-22 by two raters, agents running Claude Opus 5.5 given the rubric of METHODOLOGY 6.3 (aliases r1 and r2 in ratings.tsv), each with a working folder of its own; they agree on all 37 (10 flagged, 27 silent errors)."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-0-tool": null,
     "claude-sonnet-5-5-api": "2026-06",
     "claude-fable-5-2-subscription": "2026-06",
-    "claude-opus-5-5-subscription": "2026-06"
+    "claude-opus-5-5-subscription": "2026-06",
+    "qwen3-5-9b-local": null
   },
   "addedProducers": [
     {
@@ -421,6 +452,13 @@
       "commit": "abaacd7cadfebb351205d83940caa77eef1cd6d9",
       "treeClean": false,
       "attempts": 3
+    },
+    {
+      "producer": "qwen3-5-9b-local",
+      "date": "2026-12-21",
+      "commit": "5ad621bd6c5c245770bf1fbaa0d28be5dd7b427b",
+      "treeClean": false,
+      "attempts": 1
     }
   ],
   "producerSettings": {
@@ -606,22 +644,58 @@
         "pauseSecondsBetweenAttempts": 5,
         "stopAtUtilization": 0.9
       }
+    },
+    "qwen3-5-9b-local": {
+      "note": "Qwen3.5-9B, the quantization Q4_K_M of unsloth/Qwen3.5-9B-GGUF, on a llama.cpp server on the site's machine, CPU only. The version is the SHA-256 of the weight file. The server, its build and its flags are in producers/README.md and go into the run manifest (METHODOLOGY 5.3). Non-thinking mode with the settings the model card of Qwen/Qwen3.5-9B gives for it (Best Practices, read 2026-12-20): temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1; thinking is turned off by chat_template_kwargs. Thinking is off and the output cap is 8192 tokens so that a run ends in about a night on a CPU: with thinking an attempt writes tens of thousands of tokens at about 3 tokens a second, and the pilot's replies never needed 4000 tokens. presence_penalty 1.5 is the card's means against endless repetition, which in the pilot ran 12 of 39 attempts to the cap. Seed 1: with a fixed seed the server repeats its first reply to a prompt, so the producer gets one attempt per cell (METHODOLOGY 3.3); a rehearsal checks that two attempts are byte-identical. maxPromptCharacters follows from the context of the server, 32768 tokens: 24576 tokens for the prompt beside the cap, at 3.5 characters a token; the server's tokenizer counted 3.57 to 4.23 characters a token over the 42 prompts of the channels list (rehearsal of 2026-12-20). No trainingCutoff: the vendor states none for Qwen3.5. The machine block is the site's: 30 W is an estimate of the power draw of the machine under load, not a measurement, and 0.2 USD per kWh is its price of electricity.",
+      "key": "qwen3-5-9b-local",
+      "kind": "model",
+      "channel": "local",
+      "protocol": "openai",
+      "url": "http://127.0.0.1:8080/v1",
+      "model": "Qwen3.5-9B-Q4_K_M",
+      "version": "sha256:03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "temperature": 0.7,
+      "seed": 1,
+      "maxTokens": 8192,
+      "maxPromptCharacters": 86000,
+      "machine": {
+        "watts": 30,
+        "usdPerKwh": 0.2
+      },
+      "extra": {
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1.0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "cache_prompt": false,
+        "timeoutSeconds": 7200,
+        "maxToolCalls": 10
+      }
+    }
+  },
+  "excludedCells": {
+    "qwen3-5-9b-local": {
+      "maxPromptCharacters": 86000,
+      "cells": [
+        "c65fe417841",
+        "cf08d97c986",
+        "ce52419fe2d",
+        "c0bc6cdbf09",
+        "cca15376304",
+        "c54ddf58c55"
+      ]
     }
   },
   "judgings": [
     {
-      "date": "2026-12-17",
-      "judgeTree": "c6e374a62b334424e4e654dd13d9563d52c3eb49",
+      "date": "2026-12-22",
+      "judgeTree": "5d9a5b8a3a5d6b1044f03caa06077ba21042dfc4",
       "judgeUncommitted": false,
-      "verdicts": 336,
-      "note": "the attempts of orm-convertor-2-5-0-tool and claude-sonnet-5-5-api, by the Judge and the image of the Java judge built from the commit of the run; backfilled on 2026-12-20 from git history, the dates of the verdict files and the deviations of the run"
-    },
-    {
-      "date": "2026-12-20",
-      "judgeTree": "a406250c3f9613abdb7a59d125b77f57be82c53a",
-      "judgeUncommitted": false,
-      "verdicts": 292,
-      "note": "the attempts of the added producers, by the Judge built from the working tree at commit abaacd7 and the image of the Java judge of the first judging; the sources of both judges equal those of commit dbdc23c, the tree differs in judge/README.md and judge/compose.yml only; backfilled on 2026-12-20 from git history, the dates of the verdict files and the deviations of the run"
+      "verdicts": 700
     }
   ]
 }

@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -86,7 +87,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_c281b5da252_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS l\nWHERE l.CompanyId = @companyId AND l.OrderId = @orderId",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -124,7 +125,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_c281b5da252_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nWHERE p.UnitPrice > @minPrice",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

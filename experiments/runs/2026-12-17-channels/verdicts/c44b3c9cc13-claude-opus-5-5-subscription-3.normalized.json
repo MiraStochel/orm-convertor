@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -88,7 +89,7 @@
       ],
       "error": null,
       "sql": "SELECT t0.EventId, t0.IsCancelled, t0.Capacity, t0.StartsAt, t0.Title, t0.VenueId FROM x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Events t0, x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Tickets t1 WHERE ((t1.Seats >= ?) AND (t0.EventId = t1.EventId))\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Venues WHERE (VenueId = ?)\n\tbind => [2]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Venues WHERE (VenueId = ?)\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Venues WHERE (VenueId = ?)\n\tbind => [1]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -100,7 +101,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.TicketId, t1.MemberId FROM x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Tickets t0 LEFT OUTER JOIN x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Members t1 ON (t1.MemberId = t0.MemberId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -139,7 +140,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.TicketId, t1.FullName FROM x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Tickets t0 LEFT OUTER JOIN x_c44b3c9cc13_claude_opus_5_5_subscription_3_n.Members t1 ON (t1.MemberId = t0.MemberId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -151,7 +152,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT e.[EventId], AVG(CAST(t.[Seats] AS FLOAT)) AS averageSeats\nFROM [x_c44b3c9cc13_claude_opus_5_5_subscription_3_n].[Events] AS e\nINNER JOIN [x_c44b3c9cc13_claude_opus_5_5_subscription_3_n].[Tickets] AS t ON t.[EventId] = e.[EventId]\nGROUP BY e.[EventId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

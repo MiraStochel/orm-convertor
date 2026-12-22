@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -77,7 +78,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId], AVG(CAST([s].[Quantity] AS float)) AS [AverageQuantity]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
     },
     {
@@ -99,7 +100,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId], (\r\n    SELECT COALESCE(SUM(CAST([s0].[Quantity] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10) AS [BulkQuantity]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopProducts] AS [s]",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -113,7 +114,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING AVG(CAST([s].[Quantity] AS float)) > 5.0E0",
-      "seconds": 0.04,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -125,7 +126,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND AS [Label]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopCustomers] AS [s]",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -137,7 +138,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL AND ([s0].[Name] <> N'Tools' OR [s0].[Name] IS NULL)",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -151,7 +152,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopOrderLines] AS [s]\r\nWHERE CAST([s].[Quantity] AS float) >= (\r\n    SELECT AVG(CAST([s0].[Quantity] AS float))\r\n    FROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopOrderLines] AS [s0])",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -169,7 +170,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_c1392eb1922_claude_sonnet_5_5_api_3_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

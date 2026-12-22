@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -181,7 +182,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CustomerId, CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN (Name + ?) ELSE ((Name + ?) + (Notes + ?)) END FROM x_cb9d41029a4_claude_opus_5_5_subscription_1_n.ShopCustomers\n\tbind => [10,  (see notes),  (, )]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -205,7 +206,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CarrierId, Code, Name FROM x_cb9d41029a4_claude_opus_5_5_subscription_1_n.ShopCarriers",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

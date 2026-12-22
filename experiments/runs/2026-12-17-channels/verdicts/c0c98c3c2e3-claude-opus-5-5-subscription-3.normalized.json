@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-TF1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.[OrderId] AS [OrderId], o.[Total] AS [Total]\nFROM [x_c0c98c3c2e3_claude_opus_5_5_subscription_3_n].[Orders] AS o\nINNER JOIN [x_c0c98c3c2e3_claude_opus_5_5_subscription_3_n].[Customers] AS c ON o.[PayerCustomerId] = c.[CustomerId]\nWHERE c.[Name] = @name",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -65,7 +66,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.[OrderId] AS [OrderId], o.[ShipTo_Street] AS [Street]\nFROM [x_c0c98c3c2e3_claude_opus_5_5_subscription_3_n].[Orders] AS o\nWHERE o.[ShipTo_City] = @city\n   OR (o.[ShipTo_City] IS NULL AND @city IS NULL)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

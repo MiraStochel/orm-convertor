@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -116,7 +117,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT c.*\nFROM x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Customers AS c\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\nWHERE o.Total >= 1000",
-      "seconds": 0.07,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -128,7 +129,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT p.*\nFROM x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.OrderLines AS l\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Products p ON l.ProductId = p.ProductId\nWHERE l.Quantity >= 5",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -140,7 +141,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT c.*\nFROM x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Customers AS c\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\nWHERE o.Total < 500",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -152,7 +153,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT c.*\nFROM x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Customers AS c\nCROSS JOIN x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.OrderLines l\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Orders l_order ON l.OrderId = l_order.OrderId\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Products l_product ON l.ProductId = l_product.ProductId\nWHERE l_order.CustomerId = c.CustomerId AND l_product.Name = 'Chisel'",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -164,7 +165,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId AS orderId, o.Total AS total\nFROM x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Orders AS o\nWHERE o.PlacedAt >= @since",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -188,7 +189,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS customerId, COUNT(o.OrderId) AS orderCount\nFROM x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Customers AS c\nLEFT JOIN x_cf72725e10b_orm_convertor_2_5_0_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -130,7 +131,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) u.[Name]\nFROM (\n    SELECT v.[Name] AS [Name]\n    FROM [x_c44b3c9cc13_claude_sonnet_5_5_api_1_n].[Venues] v\n    WHERE v.[City] = N'Brno'\n    UNION ALL\n    SELECT e.[Title] AS [Name]\n    FROM [x_c44b3c9cc13_claude_sonnet_5_5_api_1_n].[Events] e\n    WHERE e.[Capacity] >= 500\n) u\nORDER BY u.[Name] DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

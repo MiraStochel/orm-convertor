@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-TF1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -77,7 +78,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [c].[CustomerId], [c].[Name] + N' (' + COALESCE([c].[City], N'') + N')' AS [Label] FROM [x_c0c98c3c2e3_claude_fable_5_2_subscription_1_n].[Customers] AS [c]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

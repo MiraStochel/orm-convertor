@@ -4,6 +4,7 @@
   "input": "external/cofoundry-EFCore",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "User.cs",
