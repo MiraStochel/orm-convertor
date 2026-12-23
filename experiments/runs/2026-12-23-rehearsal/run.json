@@ -1,0 +1,239 @@
+{
+  "protocol": "2",
+  "created": "2026-12-23",
+  "commit": "0f407fdcadc16f17336d77249e1ead721a4521b0",
+  "treeClean": true,
+  "isRehearsal": true,
+  "templates": {
+    "no-schema": "no-schema-2",
+    "schema": "schema-2"
+  },
+  "attemptsPerCell": 1,
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "seed": null,
+  "sampling": null,
+  "producers": [
+    "orm-convertor-2-5-1-tool",
+    "claude-haiku-5-5-api",
+    "claude-sonnet-5-5-api",
+    "claude-fable-5-2-api"
+  ],
+  "producerSettings": {
+    "orm-convertor-2-5-1-tool": {
+      "note": "The tool at the release 2.5.1, through its HTTP interface: two containers of the image tool/compose.yml builds from the release commit of the public repository, which EXPERIMENTS_TOOL_COMMIT names (producers/README.md, The build of the instances), the first with its catalog on the database ExperimentsCatalog of the SQL Server of the judges, which the variable below names for the driver, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns, and restarts a container with docker for --cold. The machine block is the site's: 30 W is an upper bound of the power draw of the machine under load (producers/README.md, The machine rate), and 0.2 USD per kWh is its price of electricity. extra.wholeFiles asks for every query as a whole file with its namespace, its imports and a type around the method.",
+      "key": "orm-convertor-2-5-1-tool",
+      "kind": "tool",
+      "channel": "tool",
+      "protocol": "orm-convertor-http",
+      "url": "http://localhost:5072/orm",
+      "version": "2.5.1",
+      "machine": {
+        "watts": 30,
+        "usdPerKwh": 0.2
+      },
+      "extra": {
+        "wholeFiles": true,
+        "urlNoSchema": "http://localhost:5073/orm",
+        "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",
+        "catalogSchema": "exp",
+        "readyUrl": "http://localhost:5072/orm/required-content",
+        "readyUrlNoSchema": "http://localhost:5073/orm/required-content",
+        "stopCommand": [
+          "docker",
+          "stop",
+          "experiments-tool-schema"
+        ],
+        "startCommand": [
+          "docker",
+          "start",
+          "experiments-tool-schema"
+        ],
+        "stopCommandNoSchema": [
+          "docker",
+          "stop",
+          "experiments-tool-no-schema"
+        ],
+        "startCommandNoSchema": [
+          "docker",
+          "start",
+          "experiments-tool-no-schema"
+        ],
+        "timeoutSeconds": 600
+      }
+    },
+    "claude-haiku-5-5-api": {
+      "note": "Claude Haiku 5.5 over the Messages API under an API key. Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model, effort high, adaptive thinking. No temperature: the API version below rejects the field on every model, and the run records the temperature as the default. The model id is a pinned snapshot. The training cutoff is the training data cutoff the vendor states (month). Prices: list prices of the Claude API per million tokens, read on the date below. Haiku 5.5 is priced by the length of the prompt: a request of more than 100 000 tokens of input is priced at the tier `above`, as a whole. A refusal by the model's classifier is a reply; no fallback model is named.",
+      "key": "claude-haiku-5-5-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "anthropic",
+      "url": "https://api.anthropic.com",
+      "model": "claude-haiku-5-5",
+      "version": "claude-haiku-5-5",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "apiKeyVariable": "ANTHROPIC_API_KEY",
+      "prices": {
+        "date": "2026-12-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 0.1,
+        "usdPerMillionOut": 0.5,
+        "above": {
+          "inputTokens": 100000,
+          "usdPerMillionIn": 0.5,
+          "usdPerMillionOut": 2.5
+        }
+      },
+      "extra": {
+        "anthropicVersion": "2026-10-21",
+        "thinking": {
+          "type": "adaptive"
+        },
+        "timeoutSeconds": 3600,
+        "maxToolCalls": 10
+      }
+    },
+    "claude-sonnet-5-5-api": {
+      "note": "Claude Sonnet 5.5 over the Messages API under an API key. Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model, effort high, adaptive thinking. No temperature: the API version below rejects the field on every model, and the run records the temperature as the default. The model id is a pinned snapshot. The training cutoff is the training data cutoff the vendor states (month). Prices: list prices of the Claude API per million tokens, read on the date below. A refusal by the model's classifier is a reply; no fallback model is named.",
+      "key": "claude-sonnet-5-5-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "anthropic",
+      "url": "https://api.anthropic.com",
+      "model": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "apiKeyVariable": "ANTHROPIC_API_KEY",
+      "prices": {
+        "date": "2026-12-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 2,
+        "usdPerMillionOut": 10
+      },
+      "extra": {
+        "anthropicVersion": "2026-10-21",
+        "thinking": {
+          "type": "adaptive"
+        },
+        "timeoutSeconds": 3600,
+        "maxToolCalls": 10
+      }
+    },
+    "claude-fable-5-2-api": {
+      "note": "Claude Fable 5.2 over the Messages API under an API key. Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model, effort high, adaptive thinking. No temperature: the API version below rejects the field on every model, and the run records the temperature as the default. The model id is a pinned snapshot. The training cutoff is the training data cutoff the vendor states (month). Prices: list prices of the Claude API per million tokens, read on the date below. A refusal by the model's classifier is a reply; no fallback model is named.",
+      "key": "claude-fable-5-2-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "anthropic",
+      "url": "https://api.anthropic.com",
+      "model": "claude-fable-5-2",
+      "version": "claude-fable-5-2",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "apiKeyVariable": "ANTHROPIC_API_KEY",
+      "prices": {
+        "date": "2026-12-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 8,
+        "usdPerMillionOut": 40
+      },
+      "extra": {
+        "anthropicVersion": "2026-10-21",
+        "thinking": {
+          "type": "adaptive"
+        },
+        "timeoutSeconds": 3600,
+        "maxToolCalls": 10
+      }
+    }
+  },
+  "assistance": [
+    "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2026-12-23",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power; Docker VM with 4 processors and 11.7 GiB",
+      "tool": {
+        "producer": "orm-convertor-2-5-1-tool",
+        "version": "2.5.1",
+        "commit": "0f407fdcadc16f17336d77249e1ead721a4521b0",
+        "build": "image experiments-tool:2.5.1 built by tool/compose.yml from the release commit of the public repository",
+        "instances": "two containers of tool/compose.yml: tool-schema with its catalog in ExperimentsCatalog on the SQL Server of the judges, tool-no-schema without a catalog",
+        "attempts": "2026-12-23T08:03Z to 2026-12-23T08:04Z (starts), with --cold, alone"
+      },
+      "models": [
+        {
+          "producer": "claude-haiku-5-5-api",
+          "driver": "attempt, protocol anthropic, one request at a time per producer, the three producers side by side",
+          "attempts": "2026-12-23T08:04Z to 2026-12-23T08:24Z (starts)"
+        },
+        {
+          "producer": "claude-sonnet-5-5-api",
+          "driver": "attempt, protocol anthropic, one request at a time per producer, the three producers side by side",
+          "attempts": "2026-12-23T08:04Z to 2026-12-23T08:16Z (starts)"
+        },
+        {
+          "producer": "claude-fable-5-2-api",
+          "driver": "attempt, protocol anthropic, one request at a time per producer, the three producers side by side",
+          "attempts": "2026-12-23T08:04Z to 2026-12-23T08:59Z (starts)"
+        }
+      ],
+      "judges": {
+        "dotnet": "image experiments-judge-dotnet, in a container of judge/compose.yml",
+        "java": "image experiments-judge-java, in a container of judge/compose.yml",
+        "note": "the attempts of the tool were judged while the models were still making theirs"
+      },
+      "dataSets": "ExperimentsLdbc, ExperimentsFiben and ExperimentsSede on the SQL Server of the judges, loaded by datasets/load.sh"
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "before",
+      "date": "2026-12-23",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on"
+    }
+  ],
+  "deviations": [],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-1-tool": null,
+    "claude-haiku-5-5-api": "2026-06",
+    "claude-sonnet-5-5-api": "2026-06",
+    "claude-fable-5-2-api": "2026-06"
+  },
+  "judgings": [
+    {
+      "date": "2026-12-23",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 22
+    },
+    {
+      "date": "2026-12-23",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 22
+    },
+    {
+      "date": "2026-12-23",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 22
+    },
+    {
+      "date": "2026-12-23",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 22
+    }
+  ]
+}

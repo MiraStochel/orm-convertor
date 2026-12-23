@@ -1,0 +1,45 @@
+{
+  "attempt": "c090f1c36d7-claude-fable-5-2-api-1",
+  "cell": "c090f1c36d7",
+  "input": "benchmark/fiben-q98-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben98Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben98Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben98",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) oHolding.ISHELDBY AS oHolding_ISHELDBY, SUM(oHolding.HASCOUNT * oListedSecurity.HASLASTTRADEDVALUE) AS AggResult1, 1 AS RowMarker\n    FROM [x_c090f1c36d7_claude_fable_5_2_api_1].[HOLDING] oHolding\n    INNER JOIN [x_c090f1c36d7_claude_fable_5_2_api_1].[LISTEDSECURITY] oListedSecurity ON oHolding.REFERSTO = oListedSecurity.LISTEDSECURITYID\n    GROUP BY oHolding.ISHELDBY\n    ORDER BY SUM(oHolding.HASCOUNT * oListedSecurity.HASLASTTRADEDVALUE), oHolding.ISHELDBY",
+      "seconds": 0.12,
+      "notes": []
+    }
+  ]
+}

@@ -42,7 +42,8 @@
     "upstream": "https://api.anthropic.com",
     "baseUrlVariable": "ANTHROPIC_BASE_URL",
     "measuredContext": [
-      "2c7f859c4da74490628fdd99325d1d750fb7a3b4d0a37a48d690962e9994a096",
+      { "sha256": "02f6da63f6779d86e3db929474c402a6c50bc790c0590bcf4de4f9be9f85304a", "note": "the header of 2.1.357 beside a prompt of the first round" },
+      { "sha256": "433d7854fa873ff4e782a9d3c1f35ed3fb392383385d401b03b340fa9a403914", "note": "the header of 2.1.357 beside a prompt of repair" },
       "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
       "aac93fdf3b5602a98d4ec9dfa7442c315a984ca92bcc9ed5acd6885f1ff5dad8",
       "1189265166c9bd5e96bf9119d43d19301e5430e695ddeb53d59f441967b33deb"

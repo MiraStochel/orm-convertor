@@ -1,0 +1,61 @@
+{
+  "attempt": "c003e56b006-claude-haiku-5-5-api-1",
+  "cell": "c003e56b006",
+  "input": "matrix/InOverASetOperation-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName, p.UnitPrice FROM x_c003e56b006_claude_haiku_5_5_api_1_n.ShopProducts AS p WHERE p.ProductId IN (SELECT ol.ProductId FROM x_c003e56b006_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol WHERE ol.Quantity > 5 UNION SELECT l.ToProductId FROM x_c003e56b006_claude_haiku_5_5_api_1_n.ShopProductLinks AS l WHERE l.FromProductId = 4)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

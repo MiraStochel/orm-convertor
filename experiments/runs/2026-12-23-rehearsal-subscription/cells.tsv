@@ -1,0 +1,5 @@
+cell	input	target	variant	population	stratum
+c26ba2922a2	adversarial-model/Dapper-NHibernate-M2	NHibernate	few-shot	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+ce3ee9b108a	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	docs	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+c5cc315e687	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+c4861e3d96d	untranslatable/EFCore-Dapper-U1	Dapper	repair	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input

@@ -1,0 +1,125 @@
+{
+  "attempt": "c281b5da252-claude-haiku-5-5-api-1",
+  "cell": "c281b5da252",
+  "input": "untranslatable/NHibernate-Dapper-U1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrdersSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClearanceProducts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersSince",
+      "status": "differs",
+      "expected": 1,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [1, 2, 2, "2025-03-05T14:30:00.000", false],
+        [1, 3, 1, "2025-04-20T08:15:00.000", true]
+      ],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\n              FROM [x_c281b5da252_claude_haiku_5_5_api_1].[ShopOrders]\n              WHERE [PlacedAt] >= @since\n              ORDER BY [CompanyId], [OrderId];",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderLines",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Quantity], [UnitPrice]\n              FROM [x_c281b5da252_claude_haiku_5_5_api_1].[ShopOrderLines]\n              WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\n              ORDER BY [LineNumber];",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerByEmail",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, "Bob", "bob@example.com"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId], [Name], [Email]\n              FROM [x_c281b5da252_claude_haiku_5_5_api_1].[ShopCustomers]\n              WHERE [Email] = @email\n              ORDER BY [CustomerId];",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerNames",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId], [Name]\n              FROM [x_c281b5da252_claude_haiku_5_5_api_1].[ShopCustomers]\n              ORDER BY [CustomerId];",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\n              FROM [x_c281b5da252_claude_haiku_5_5_api_1].[ShopProducts]\n              WHERE [UnitPrice] > @minPrice\n              ORDER BY [ProductId];",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindClearanceProducts",
+      "status": "differs",
+      "expected": 1,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Clamp", "CL-3", 6.0000, true],
+        [5, "Easel", "EA-5", 9.0000, true]
+      ],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\n              FROM [x_c281b5da252_claude_haiku_5_5_api_1].[ShopProducts]\n              WHERE [IsDiscontinued] = 1 AND [UnitPrice] <= @maxPrice\n              ORDER BY [ProductId];",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

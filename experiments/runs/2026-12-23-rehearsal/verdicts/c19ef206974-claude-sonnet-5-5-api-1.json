@@ -1,0 +1,123 @@
+{
+  "attempt": "c19ef206974-claude-sonnet-5-5-api-1",
+  "cell": "c19ef206974",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductVersions.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductVersions.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindUserByKey.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindUserByKey.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindItemCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindItemCodes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: ShopCustomer, ShopItem, ShopProduct, ShopProfile, ShopUser"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, Version FROM x_c19ef206974_claude_sonnet_5_5_api_1.ShopProducts",
+      "seconds": 0.14,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT UserId, Login FROM \"x_c19ef206974_claude_sonnet_5_5_api_1\".\"User\" WHERE (\"Key\" = ?)\n\tbind => [k-200]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "differs",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [
+        [1, "AB    "],
+        [3, "Q 7   "]
+      ],
+      "extraRows": [
+        [1, "AB"],
+        [3, "Q 7"]
+      ],
+      "error": null,
+      "sql": "SELECT ItemId, Code FROM x_c19ef206974_claude_sonnet_5_5_api_1.ShopItems",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Name, t1.Nickname FROM x_c19ef206974_claude_sonnet_5_5_api_1.ShopCustomers t0, x_c19ef206974_claude_sonnet_5_5_api_1.ShopProfiles t1 WHERE (t1.CustomerId = t0.CustomerId)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -81,6 +81,18 @@ exp run init runs/2026-12-31-channels --cells work/channels.tsv --protocol 2 --a
   --producers $tool,qwen3-5-9b-local-64k,claude-fable-5-2-subscription,claude-opus-5-5-subscription,codex-subscription,chatgpt-web \
   --attempts-of $tool=1,qwen3-5-9b-local-64k=1,chatgpt-web=1 --rehearsal <a rehearsal with these producers>
 
+# 7. Subscription runs: one attempt a cell through Claude Code, every variant but tools. docs is a run of its own,
+# because the attempts go in random order and a usage window that ends a run leaves every variant of it in part.
+exp sample --populations external --all adversarial-model,adversarial-tool,untranslatable \
+  --targets all --variants schema,few-shot --quota 1 --seed 20261218 --out work/subscription-schema.tsv
+exp sample --populations external --all adversarial-model,adversarial-tool,untranslatable \
+  --targets all --variants docs --quota 1 --seed 20261218 --out work/subscription-docs.tsv
+exp run init runs/<date>-subscription --cells work/subscription-schema.tsv --protocol 2 --attempts 1 \
+  --producers $tool,claude-fable-5-2-subscription --rehearsal runs/2026-12-23-rehearsal-subscription
+exp repair runs/<date>-subscription   # once its first round is judged; then attempt make and exp judge again
+exp run init runs/<date>-subscription-docs --cells work/subscription-docs.tsv --protocol 2 --attempts 1 \
+  --producers $tool,claude-fable-5-2-subscription --rehearsal runs/2026-12-23-rehearsal-subscription
+
 # A second vendor, to any of the runs, after a rehearsal of its own.
 exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --attempts 3
 ```
@@ -103,6 +115,7 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 - The basis is the ledgers of version 1, by population: Claude Haiku 5.5 wrote 17 800 output tokens an attempt over the headline list (12 400 over `matrix`, 60 000 over `external`, 15 000 to 19 200 over the others) and Claude Sonnet 5.5 15 300 over the channels list (43 600 over `external`, 4 800 to 7 200 over the others). The average of a list is made by its share of `external`, so each population is estimated on its own. The input is the rendered prompts at 2.5 characters a token, as both ledgers give.
 - Not measured, and assumed: Sonnet 5.5 over `matrix` at 4 500 output tokens (the ratio of the two models over the adversarial populations), `benchmark` as `matrix`, Fable 5.2 and every other model as Sonnet 5.5, and an attempt of `tools` as one request, which its loop makes more. The rehearsal corrects the figures before the freeze: its ledger has the tokens of every producer.
 - Fable 5.2 with one attempt a cell (`--attempts-of claude-fable-5-2-api=1`) costs a third. GPT-6.2 Sol has the prices of Sonnet 5.5; its tokens are unknown.
+- **Subscription runs of Fable 5.2**, one attempt a cell, an estimate from its 20 attempts in `runs/2026-12-17-channels`: `schema` 42 cells, 4 hours of requests, about 35 % of its weekly usage window; `few-shot` 42 cells, the same; `docs` 33 cells, 3 hours, about 30 %; `repair` at most 42 cells, only those with something to repair. A five-hour window holds about two hours of requests. The shares hold for the plan of that site.
 - The tool costs machine time alone, and a run of it over all the lists takes minutes to a few hours, the restart of a container before every cell the largest part.
 
 **`exp corpus fetch [--frameworks <list>]`** downloads every file of `prompts/corpus.json` that is missing under `corpus/` or differs, from the address the manifest gives, with a generic client name. A download whose SHA-256 is not the manifest's is not written and is listed, with the exit code 1. A framework without documentation is named with the reason. The variants `docs` and `tools` need it before `exp run init` and `attempt make`; the other variants do not.

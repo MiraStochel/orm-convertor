@@ -108,7 +108,7 @@ A value that could not be read from an official source or measured is not in a f
 
 | What | Where | Why it is open |
 |---|---|---|
-| `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. The files hold the context of Claude Code 2.1.353, measured on 2026-12-19; another version of the client is measured again |
+| `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. `claude-fable-5-2-subscription` holds the context of Claude Code 2.1.357, measured on 2026-12-23, `claude-opus-5-5-subscription` that of 2.1.353, measured on 2026-12-19; another version of the client is measured again: its header names the version, with a suffix that differs between the prompts of the first round and those of `repair`, so an update changes two hashes, and each is measured |
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
 | the memory the server takes, the tokens of the longest prompt, the identity of two attempts, the share of replies that loop to the cap | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k`, run manifest | measured from 2026-12-20 to 2026-12-22 (*What the settings rest on*, above); the share of loops of a run is in its ledger |
 | `trainingCutoff` | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k` | its vendor states none; the summary says "not stated" |

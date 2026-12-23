@@ -1,0 +1,185 @@
+{
+  "attempt": "c26ba2922a2-orm-convertor-2-5-1-tool-1",
+  "cell": "c26ba2922a2",
+  "input": "adversarial-model/Dapper-NHibernate-M2",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersInCityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderStatusLabelsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPaymentsSinceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPayersAtQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLargestOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopSpendersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerOrderCountsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomerOrderCountsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name\nFROM x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Customers AS c\nWHERE c.City = N'Plzeň'",
+      "seconds": 0.06,
+      "notes": []
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId, CASE WHEN o.Status = 1 THEN N'Přijatá' WHEN o.Status = 2 THEN N'Vyřízená' ELSE N'Stornovaná' END AS StatusLabel\nFROM x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Orders AS o",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsSince",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.PaymentId AS PaymentId, p.Amount AS Amount\nFROM x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Payments AS p\nWHERE p.ReceivedAt >= CAST(? AS datetime)",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPayersAt",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\nFROM x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Payments AS p\nINNER JOIN x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Orders o ON o.OrderId = p.OrderId\nINNER JOIN x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Customers c ON c.CustomerId = o.CustomerId\nWHERE p.ReceivedAt = CAST(? AS datetime)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLargestOrders",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\nFROM x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Orders AS o\nORDER BY o.Total DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopSpenders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\nFROM x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Customers AS c\nINNER JOIN x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Orders o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId, c.Name\nORDER BY SUM(o.Total) DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select customer0_.CustomerId as col_0_0_, count(order1_.OrderId) as col_1_0_ from x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Customers customer0_ left outer join x_c26ba2922a2_orm_convertor_2_5_1_tool_1.Orders order1_ on  (order1_.CustomerId=customer0_.CustomerId) group by customer0_.CustomerId",
+      "seconds": 0.23,
+      "notes": ["2 methods are named FindCustomerOrderCounts; the one in a file of role CSharpQuery (FindCustomerOrderCountsQuery) is run"]
+    }
+  ]
+}

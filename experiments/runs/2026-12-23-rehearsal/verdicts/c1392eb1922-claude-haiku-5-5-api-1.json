@@ -1,0 +1,173 @@
+{
+  "attempt": "c1392eb1922-claude-haiku-5-5-api-1",
+  "cell": "c1392eb1922",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentParents.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBulkQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBusyProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["FindDepartmentParents.cs(13,30): error CS8072: An expression tree lambda may not contain a null propagating operator."],
+  "notes": ["FindDepartmentParents.cs does not compile and is left out; the items that do not depend on it are judged"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "failed",
+      "expected": 7,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindDepartmentParents.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], CAST(COALESCE(SUM(CAST([s].[Quantity] AS bigint)), CAST(0 AS bigint)) / CAST(COUNT(*) AS bigint) AS float) AS [AverageQuantity]\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]",
+      "seconds": 0.52,
+      "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, null],
+        [3, null],
+        [4, null],
+        [5, null]
+      ],
+      "extraRows": [
+        [1, 0],
+        [3, 0],
+        [4, 0],
+        [5, 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], (\n    SELECT COALESCE(SUM(CAST([s0].[Quantity] AS bigint)), CAST(0 AS bigint))\n    FROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s0]\n    WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10) AS [BulkQuantity]\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopProducts] AS [s]",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]\nHAVING COALESCE(SUM(CAST([s].[Quantity] AS bigint)), CAST(0 AS bigint)) / CAST(COUNT(*) AS bigint) > CAST(5 AS bigint)",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name]\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopDepartments] AS [s]\nLEFT JOIN [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\nWHERE [s0].[DepartmentId] IS NOT NULL AND ([s0].[Name] <> N'Tools' OR [s0].[Name] IS NULL)",
+      "seconds": 0.06,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @p bigint = CAST(10 AS bigint);\n\nSELECT [s].[LineNumber], [s].[Quantity]\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]\nWHERE CAST([s].[Quantity] AS bigint) >= (\n    SELECT COALESCE(SUM(CAST([s0].[Quantity] AS bigint)), CAST(0 AS bigint))\n    FROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s0]) / @p",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "differs",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [
+        ["Garden", null],
+        ["Tools", null]
+      ],
+      "extraRows": [
+        ["Garden", 0],
+        ["Tools", 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1].[ShopDepartments] AS [s]\nGROUP BY [s].[Name]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

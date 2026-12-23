@@ -1,0 +1,61 @@
+{
+  "attempt": "c003e56b006-claude-sonnet-5-5-api-1",
+  "cell": "c003e56b006",
+  "input": "matrix/InOverASetOperation-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select p.ProductName as ProductName, p.UnitPrice as UnitPrice from [x_c003e56b006_claude_sonnet_5_5_api_1].[ShopProducts] p where p.ProductId in (select ol.ProductId from [x_c003e56b006_claude_sonnet_5_5_api_1].[ShopOrderLines] ol where ol.Quantity > 5 union select l.ToProductId from [x_c003e56b006_claude_sonnet_5_5_api_1].[ShopProductLinks] l where l.FromProductId = 4)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

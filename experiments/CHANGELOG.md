@@ -2,6 +2,12 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry says what changed and why.
 
+## 2026-12-23
+
+- **Subscription runs** (`METHODOLOGY.md` 12, `drivers/README.md`): any list of cells and every variant but `tools` may be run through a client of a subscription, as a run of its own with one attempt per cell. The first are Claude Fable 5.2 over `schema`, `few-shot`, `repair` and `docs`. Their numbers stay apart from those of `api`. No cell, prompt or rule of a run made before changes, so the protocol stays version 2. Reason: the operator's decision; a flat-rate subscription makes the further variants affordable for the strongest model.
+- `measuredContext` of `claude-fable-5-2-subscription` holds the header of Claude Code 2.1.357 in place of that of 2.1.353, once for the prompts of the first round and once for those of `repair`: the version in it has a suffix that differs between the two. Reason: `runs/2026-12-23-rehearsal-subscription` had an attempt of each refused. `claude-opus-5-5-subscription` still holds the header of 2.1.353 and is measured again before its next run.
+- `runs/2026-12-23-rehearsal-subscription`: the rehearsal of these runs, three cells and one repair, the tool and Claude Fable 5.2, all made and judged; not reported.
+
 ## 2026-12-22
 
 The changes from here to *Protocol version 2* answer a list of twenty points of the folder and the tool made the same day. Protocol version 2 has no run yet, so they belong to it.

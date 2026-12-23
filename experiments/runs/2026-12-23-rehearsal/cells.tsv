@@ -1,0 +1,12 @@
+cell	input	target	variant	population	stratum
+c1392eb1922	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+c19ef206974	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+c0c98c3c2e3	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+c10362aa531	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+c090f1c36d7	benchmark/fiben-q98-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c098bb1e4ba	external/jpetstore-MyBatis	Hibernate	no-schema	external	case study|java>java|jpetstore
+c09dd61bc48	external/keycloak-Hibernate	EFCore	schema	external	case study|java>dotnet|keycloak
+c003e56b006	matrix/InOverASetOperation-Hibernate	Dapper	no-schema	matrix	query category|java>dotnet|InOverASetOperation
+c0157d8199e	matrix/ListAggregationOverACorrelatedSubquery-Dapper	EclipseLink	schema	matrix	query category|dotnet>java|ListAggregationOverACorrelatedSubquery
+c04a7532392	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+c281b5da252	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
