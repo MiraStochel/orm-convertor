@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Hibernate-NHibernate-T1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopParty.cs",
@@ -133,7 +134,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select distinct shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_ from x_c8d3461ce21_claude_haiku_5_5_api_3_n.ShopProducts shopproduc0_ inner join x_c8d3461ce21_claude_haiku_5_5_api_3_n.ShopProductTags tags1_ on shopproduc0_.ProductId=tags1_.ProductId where ( shopproduc0_.IsDiscontinued = 0) and tags1_.Tag=?",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

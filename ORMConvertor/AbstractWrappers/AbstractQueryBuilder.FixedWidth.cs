@@ -35,8 +35,70 @@ public abstract partial class AbstractQueryBuilder
     private IReadOnlyList<QueryInstruction> ReadFixedWidthAsTheSource(IReadOnlyList<QueryInstruction> body)
     {
         namelessReads.Clear();
+        if (Descriptor.TrimsFixedWidthOnRead)
+        {
+            ReportUntypedText(body);
+        }
+
         return FixedWidthScope(body);
     }
+
+    /// <summary>
+    /// Says which text the query hands over may lose its padding because nobody typed its
+    /// column: a source that states no database types, and no catalog that would. Whether the
+    /// column is fixed-width decides whether the target trims it, and rewriting every text
+    /// would claim a type nobody stated, so the query stays as it is and the record names the
+    /// columns.
+    /// </summary>
+    private void ReportUntypedText(IReadOnlyList<QueryInstruction> body)
+    {
+        var untyped = new List<string>();
+        CollectUntypedText(body, untyped);
+        if (untyped.Count > 0)
+        {
+            Report(
+                ConversionRecordKind.Incompleteness,
+                $"{Descriptor.Framework} hands a value of a fixed-width column (CHAR, NCHAR) over without the trailing spaces SQL pads it with, and neither the source nor a catalog "
+                + $"states the database type of {string.Join(", ", untyped.Distinct(StringComparer.OrdinalIgnoreCase).Select(column => $"'{column}'"))}; "
+                + "if such a column is fixed-width, its value comes back trimmed. A conversion with a database connection writes the projection so that the padding stays (decision 169).",
+                QueryFeature.Projection);
+        }
+    }
+
+    private void CollectUntypedText(IReadOnlyList<QueryInstruction> body, List<string> untyped)
+    {
+        var scope = Unwrap(body);
+        if (scope.Count > 0 && scope[0] is SetOperationInstruction operation)
+        {
+            CollectUntypedText(operation.Left.Instructions, untyped);
+            CollectUntypedText(operation.Right.Instructions, untyped);
+            return;
+        }
+
+        var aliases = ScopeAliases(scope, new Dictionary<string, EntityMap>(StringComparer.OrdinalIgnoreCase), RenderedEntityFor);
+        var projections = scope.OfType<ProjectInstruction>().Select(projection => projection.Operand).ToList();
+
+        // A query without a select list hands over the whole row of its source.
+        if (projections.Count == 0 && scope.OfType<FromInstruction>().FirstOrDefault() is { } from)
+        {
+            projections.Add(QueryOperand.Column(from.Alias ?? from.Table, "*"));
+        }
+
+        foreach (var operand in projections.Where(operand => operand.IsColumn && (!operand.IsAggregate || IsMinOrMax(operand))))
+        {
+            var rows = operand.Table is { } alias
+                ? aliases.TryGetValue(alias, out var map) ? [(Alias: alias, Map: map)] : []
+                : operand.Property == "*" ? aliases.Select(row => (Alias: row.Key, Map: row.Value)).ToList() : [];
+            foreach (var row in rows.Where(row => row.Map.ColumnTypesAreUnstated))
+            {
+                var columns = operand.Property == "*" ? row.Map.PropertyMaps : ColumnMember.TypedBy(row.Map, operand.Property!) is { } one ? [one] : [];
+                untyped.AddRange(columns.Where(IsUntypedText).Select(column => $"{row.Alias}.{column.ColumnName ?? column.Property.Name}"));
+            }
+        }
+    }
+
+    private static bool IsUntypedText(PropertyMap column)
+        => column is { Type: null, InCatalog: not false, Property.Type: { Category: LangTypeCategory.Scalar, ScalarType: ScalarType.String } };
 
     private IReadOnlyList<QueryInstruction> FixedWidthScope(IReadOnlyList<QueryInstruction> body)
     {

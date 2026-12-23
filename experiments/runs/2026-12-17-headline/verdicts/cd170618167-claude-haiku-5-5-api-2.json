@@ -4,6 +4,7 @@
   "input": "external/jpetstore-MyBatis",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "org.mybatis.jpetstore.domain.hbm.xml",

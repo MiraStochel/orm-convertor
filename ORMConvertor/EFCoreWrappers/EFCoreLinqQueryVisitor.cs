@@ -24,6 +24,14 @@ public sealed class EFCoreLinqQueryVisitor(
 {
     protected override string Provider => "EF Core 10";
 
+    /// <summary>
+    /// EF Core 10.0.10 makes a correlated SelectMany into a join where every conjunct of its
+    /// filter can stand in the ON, and takes a null test of the outer value of a comparison for
+    /// implied by it, although the comparison it writes still pairs a NULL with a NULL (measured,
+    /// <c>EFCore/EFCoreCorrelatedJoinNullTestProviderTest</c>).
+    /// </summary>
+    protected override bool DropsOuterNullTestOfCorrelatedJoin => true;
+
     /// <summary>EF.Functions.Like, which EF Core translates to LIKE unchanged, the escape as its third argument (decision 102).</summary>
     protected override string LikeCall(string left, string pattern, string? escape)
         => escape is null

@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Hibernate-TF1",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.java",

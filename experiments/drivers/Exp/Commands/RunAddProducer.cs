@@ -48,6 +48,7 @@ internal static class RunAddProducer
             }
         }
 
+        ProducerFile.RefuseChecks(layout, producers, manifest["isRehearsal"]?.ToString() == "true");
         var cells = run.Cells();
         using var guard = Tsv.Lock(run.LedgerFile);
         var ledger = run.ReadLedger();

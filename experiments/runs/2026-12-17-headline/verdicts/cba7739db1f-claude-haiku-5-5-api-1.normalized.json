@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-Hibernate",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId, d.ParentDepartmentId, d.Name\n        FROM x_cba7739db1f_claude_haiku_5_5_api_1_n.ShopDepartments d\n        WHERE d.DepartmentId < ALL (\n            SELECT c.ParentDepartmentId\n            FROM x_cba7739db1f_claude_haiku_5_5_api_1_n.ShopDepartments c\n            WHERE c.DepartmentId > d.DepartmentId\n        )",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

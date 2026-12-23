@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId AS DepartmentId\nFROM [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopDepartments] AS p\n    ON p.DepartmentId = d.ParentDepartmentId\nWHERE p.Name <> N'Tools'",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId AS DepartmentId,\n       d.Name AS Name\nFROM [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopDepartments] AS p\n    ON p.DepartmentId = d.ParentDepartmentId\nWHERE p.Name <> @parentName",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -125,7 +126,7 @@
       ],
       "error": null,
       "sql": "SELECT ol.CompanyId AS CompanyId,\n       ol.OrderId AS OrderId,\n       SUM(ol.Quantity * ol.UnitPrice) AS Total\nFROM [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS ol\nGROUP BY ol.CompanyId, ol.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["Total: the reference gives integer (Int64), the query decimal (Decimal)"]
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId AS DepartmentId,\n       d.Name AS Name\nFROM [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopDepartments] AS p\n    ON p.DepartmentId = d.ParentDepartmentId\nWHERE p.ParentDepartmentId <> @departmentId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       ],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId,\n       MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\nFROM [x_c59180cd987_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS ol\nGROUP BY ol.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["TopLineValue: the reference gives integer (Int32), the query decimal (Decimal)"]
     },
     {

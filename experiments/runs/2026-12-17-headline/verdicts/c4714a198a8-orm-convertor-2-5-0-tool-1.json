@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubqueryAgainstABoundValue-EFCore",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

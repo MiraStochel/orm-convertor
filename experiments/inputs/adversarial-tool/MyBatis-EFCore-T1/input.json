@@ -25,6 +25,7 @@
   "items": [
     {
       "name": "FindProductsByIds_1",
+      "role": "trap",
       "query": "FindProductsByIds",
       "args": {
         "ids": [
@@ -46,6 +47,7 @@
     },
     {
       "name": "FindProductsByIds_2",
+      "role": "trap",
       "query": "FindProductsByIds",
       "args": {
         "ids": []
@@ -64,6 +66,7 @@
     },
     {
       "name": "FindProductsMatching",
+      "role": "trap",
       "args": {
         "text": "W_"
       },

@@ -4,6 +4,7 @@
   "input": "matrix/ConcatenationOverANullableColumn-EFCore",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS CustomerId,\n               CASE WHEN c.Notes IS NULL THEN NULL\n                    ELSE c.Name + N' (' + c.Notes + N')'\n               END AS Label\n        FROM x_c509b01d0c6_claude_haiku_5_5_api_2.ShopCustomers AS c",
-      "seconds": 0.04,
+      "seconds": 0.03,
       "notes": ["the key Label is absent from a map row and present in another; read as NULL (MyBatis leaves a NULL column out of a map)"]
     }
   ]

@@ -4,6 +4,7 @@
   "input": "matrix/ConcatenationOverANullableColumn-EFCore",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -88,7 +89,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS CustomerId, c.Name + ' (' + c.Notes + ')' AS Label\n        FROM x_c509b01d0c6_orm_convertor_2_5_0_tool_1_n.ShopCustomers AS c",
-      "seconds": 0.12,
+      "seconds": 0.09,
       "notes": [
         "the method is QueryMapper.query, the only query of the reply for the only item of the input",
         "the key Label is absent from a map row and present in another; read as NULL (MyBatis leaves a NULL column out of a map)"

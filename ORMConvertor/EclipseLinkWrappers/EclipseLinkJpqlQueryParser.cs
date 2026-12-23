@@ -1,6 +1,7 @@
 using AbstractWrappers;
 using AbstractWrappers.Descriptors;
 using JakartaPersistence;
+using Model.AbstractRepresentation.Enums;
 
 namespace EclipseLinkWrappers;
 
@@ -58,4 +59,7 @@ public sealed class EclipseLinkJpqlQueryParser(
     protected override bool ReadsParenthesizedSetOperands => !EclipseLinkDescriptor.Profile.RefusesParenthesizedSetOperands;
 
     protected override string Framework => "EclipseLink";
+
+    /// <summary>EclipseLink binds the literal as a parameter the driver sends as a float, so the server computes in floating point (decisions 260 and 265).</summary>
+    protected override ScalarType FractionalLiteral => ScalarType.Double;
 }

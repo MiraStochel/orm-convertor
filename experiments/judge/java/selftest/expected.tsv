@@ -23,3 +23,6 @@ eclipselink-native-hint	shop/lines-Dapper	EclipseLink	normalized	3	ran	3	FindFil
 mybatis-bare-methods	shop/lines-Dapper	MyBatis	received	1	not compiled	0	FindFiltering=failed;FindLinesOfProducts=failed;FindCheapProducts=failed
 mybatis-bare-methods	shop/lines-Dapper	MyBatis	normalized	3	ran	6	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
 hibernate-mutates	shop/lines-Dapper	Hibernate	received	3	ran	0	FindFiltering=agrees;FindLinesOfProducts=agrees;FindCheapProducts=agrees
+eclipselink-not-accepted-no-items	shop/no-items-Dapper	EclipseLink	received	2	not accepted	0	
+mybatis-not-accepted-no-items	shop/no-items-Dapper	MyBatis	received	2	not accepted	0	
+hibernate-right-no-items	shop/no-items-Dapper	Hibernate	received	3	ran	0	

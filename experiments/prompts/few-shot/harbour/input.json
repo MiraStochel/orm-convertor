@@ -1,0 +1,16 @@
+{
+  "id": "harbour",
+  "purpose": "The examples of the variant few-shot. Not a measured input: it is judged once, so that every example a prompt shows reaches level 4 with equal rows.",
+  "source": "Dapper",
+  "origin": {
+    "from": "Repository at commit c58ccdba59ad0d96c4b3b3eb08badf674ec89a96, ORMConvertor/Tests/Database/Foreign: the folders few-shot-{projection,filtering,join-over-two-columns,aggregation-grouping-and-having}-{dapper,efcore,nhibernate,hibernate,eclipselink,mybatis}, artifacts written by hand.",
+    "changed": "Classes, tables, columns, query names, aliases and constants renamed from the shop to a harbour, because the shop is the domain of measured inputs. The three classes no example query reads are left out. The files of the four queries of a framework are joined into one reply in the form the templates ask. The tables and rows are new.",
+    "names": "ShopCustomer: Shipper (Name: FullName, Notes: Remarks). ShopOrder: Voyage (CompanyId: PortId, OrderId: VoyageId, PlacedAt: DepartedAt, IsCancelled: IsAborted). ShopOrderLine: Container (LineNumber: SlotNumber, Description: Contents, Quantity: Pieces, UnitPrice: Weight). ShopProduct: Cargo (Sku: TariffCode, UnitPrice: Rate, IsDiscontinued: IsHazardous). FindProjection: ListContainerContents. FindFiltering: ListHeavyContainers. FindJoinOverTwoColumns: ListShippedContents. FindAggregationGroupingAndHaving: CountContainersOfCargoes."
+  },
+  "items": [
+    { "name": "ListContainerContents", "args": {}, "ordered": false, "fields": [ "Goods", "Amount" ], "returns": "projection", "reference": "reference/ListContainerContents.sql" },
+    { "name": "ListHeavyContainers", "args": {}, "ordered": false, "fields": [ "PortId", "VoyageId", "SlotNumber", "CargoId", "Contents", "Pieces", "Weight" ], "returns": "entity", "reference": "reference/ListHeavyContainers.sql" },
+    { "name": "ListShippedContents", "args": {}, "ordered": false, "fields": [ "Goods", "ShipperId" ], "returns": "projection", "reference": "reference/ListShippedContents.sql" },
+    { "name": "CountContainersOfCargoes", "args": {}, "ordered": false, "fields": [ "CargoId", "PieceCount", "ContainerCount" ], "returns": "projection", "reference": "reference/CountContainersOfCargoes.sql" }
+  ]
+}

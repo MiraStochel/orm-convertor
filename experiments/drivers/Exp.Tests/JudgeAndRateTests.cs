@@ -36,12 +36,12 @@ public class JudgeAndRateTests
 
         var cells = workspace.PathOf("cells.tsv");
         var received = workspace.PathOf("runs", "received");
-        Assert.Equal(0, workspace.Exp("run", "init", received, "--cells", cells, "--producers", "model-a", "--attempts", "1", "--protocol", "test", "--outcome-basis", "received"));
+        Assert.Equal(0, workspace.Exp("run", "init", received, "--cells", cells, "--producers", "model-a", "--attempts", "1", "--protocol", "test", "--as-rehearsal", "--outcome-basis", "received"));
         var manifest = new RunFolder(received).ReadManifest();
         Assert.Equal("received", manifest["outcomeBasis"]?.ToString());
         Assert.Contains("verdict as received", Assert.Single(manifest["deviations"]!.AsArray())!.ToString());
 
-        Assert.Equal(2, workspace.Exp("run", "init", workspace.PathOf("runs", "both"), "--cells", cells, "--producers", "model-a", "--attempts", "1", "--protocol", "test", "--outcome-basis", "both"));
+        Assert.Equal(2, workspace.Exp("run", "init", workspace.PathOf("runs", "both"), "--cells", cells, "--producers", "model-a", "--attempts", "1", "--protocol", "test", "--as-rehearsal", "--outcome-basis", "both"));
     }
 
     [Fact]
@@ -238,12 +238,13 @@ public class JudgeAndRateTests
 
         // The outcome is read from the verdict after normalization (statusNormalized), the basis
         // `exp run init` writes.
-        Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, first, second, "--rater", "B"));
-        Assert.Contains("8 ratings taken.", workspace.Out.ToString());
+        Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, first, "--rater-is", "model:model-of-rater-a"));
+        Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, second, "--rater", "B", "--rater-is", "person"));
+        Assert.Contains("3 ratings taken.", workspace.Out.ToString());
         var outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
         Assert.Equal("correct", outcome["Correct"]);
         Assert.Equal("silent error", outcome["Rejected"]);
-        Assert.Equal("loud failure", outcome["Absent"]);
+        Assert.Equal("not delivered", outcome["Absent"]);
         Assert.Equal("flagged error", outcome["Flagged"]);
         Assert.Equal("correct", outcome["Silent"]);
         Assert.Equal("unresolved", outcome["Disputed"]);
@@ -278,6 +279,6 @@ public class JudgeAndRateTests
         run.WriteManifest(manifest);
         Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, Form("sixth.tsv", "A", ("Rejected", "no", ""))));
         outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
-        Assert.Equal(("loud failure", "silent error"), (outcome["Rejected"], outcome["Silent"]));
+        Assert.Equal(("rejected", "silent error"), (outcome["Rejected"], outcome["Silent"]));
     }
 }

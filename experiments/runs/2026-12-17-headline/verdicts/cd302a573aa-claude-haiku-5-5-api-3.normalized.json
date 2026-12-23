@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -96,7 +97,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select t1_0.TicketId,t1_0.Seats from x_cd302a573aa_claude_haiku_5_5_api_3_n.Tickets t1_0 where t1_0.SoldAt=?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindTicketsSoldAt"]
     },
     {
@@ -108,7 +109,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select m1_0.MemberId,m1_0.FullName from x_cd302a573aa_claude_haiku_5_5_api_3_n.Members m1_0 where m1_0.City=?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindMembersFromPilsen"]
     },
     {
@@ -123,7 +124,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Capacity,e1_0.IsCancelled,e1_0.StartsAt,e1_0.Title,e1_0.VenueId from x_cd302a573aa_claude_haiku_5_5_api_3_n.Events e1_0 join x_cd302a573aa_claude_haiku_5_5_api_3_n.Tickets t1_0 on t1_0.EventId=e1_0.EventId where t1_0.Seats>=4",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindEventsWithGroupBookings"]
     },
     {
@@ -147,7 +148,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Title from x_cd302a573aa_claude_haiku_5_5_api_3_n.Events e1_0 where e1_0.StartsAt>=? and e1_0.StartsAt<?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindMayEvents"]
     },
     {

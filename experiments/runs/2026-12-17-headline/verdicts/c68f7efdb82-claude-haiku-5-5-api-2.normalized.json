@@ -4,6 +4,7 @@
   "input": "matrix/CoalesceInAFilter-EclipseLink",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.CustomerId as customerid1_0_, shopcustom0_.Name as name2_0_, shopcustom0_.Notes as notes3_0_ from x_c68f7efdb82_claude_haiku_5_5_api_2_n.ShopCustomers shopcustom0_ where coalesce(shopcustom0_.Notes, 'none')='none'",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

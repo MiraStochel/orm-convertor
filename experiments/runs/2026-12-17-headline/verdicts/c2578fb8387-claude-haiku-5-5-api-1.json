@@ -4,6 +4,7 @@
   "input": "matrix/InOverASetOperation-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductName, p.UnitPrice FROM x_c2578fb8387_claude_haiku_5_5_api_1.ShopProducts AS p\r\nWHERE p.ProductId IN (SELECT ol.ProductId FROM x_c2578fb8387_claude_haiku_5_5_api_1.ShopOrderLines AS ol WHERE ol.Quantity > 5\r\n                      UNION\r\n                      SELECT l.ToProductId FROM x_c2578fb8387_claude_haiku_5_5_api_1.ShopProductLinks AS l WHERE l.FromProductId = 4)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

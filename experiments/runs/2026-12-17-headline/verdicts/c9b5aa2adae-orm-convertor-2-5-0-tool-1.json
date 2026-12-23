@@ -4,6 +4,7 @@
   "input": "external/chinook-Dapper",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "JavaQuery.java",

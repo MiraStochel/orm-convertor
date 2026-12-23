@@ -4,6 +4,7 @@
   "input": "matrix/WindowAggregate-Dapper",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Averaged AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice,\n           AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS AveragePrice\n    FROM x_c137b164446_claude_haiku_5_5_api_3.ShopOrderLines AS ol)\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\nFROM Averaged AS a\nWHERE a.UnitPrice > a.AveragePrice",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -241,7 +241,7 @@ public class RepairAndToolsTests
         Assert.Contains("| `model-a` | web | list price | 1 | 0 | 100 (of 1) | 50 (of 1) |", section);
         Assert.Contains("| `model-a` | web | all | 1 | 1 |", section);
         Assert.Contains("| `model-a` | attempts whose every item agrees | 2/2 (100.0 %) |", section);
-        Assert.Contains("| `model-a`, `schema` minus `repair` | normalized | attempts whose every item agrees | 1 | 1/2 (50.0 %) | 2/2 (100.0 %) | -50.0 pp |", summary);
+        Assert.Contains("| `model-a`, `schema` minus `repair` | normalized | attempts whose every item agrees | 1 | 1 | 1/2 (50.0 %) | 2/2 (100.0 %) | -50.0 pp |", summary);
     }
 
     [Fact]
@@ -254,7 +254,7 @@ public class RepairAndToolsTests
 
         Assert.Equal(0, workspace.Exp("sample", "--populations", "matrix", "--targets", "EFCore", "--variants", "schema,tools", "--quota", "1", "--seed", "1", "--out", cellsFile));
         var folder = workspace.PathOf("runs", "tools");
-        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a,model-b", "--attempts", "1", "--protocol", "test"));
+        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a,model-b", "--attempts", "1", "--protocol", "test", "--as-rehearsal"));
         var run = new RunFolder(folder);
         Assert.Equal("tools-1", run.ReadManifest()["templates"]!["tools"]!.GetValue<string>());
         var tools = run.Cells().Single(cell => cell.Variant == "tools");
@@ -276,6 +276,10 @@ public class RepairAndToolsTests
         Assert.DoesNotContain("## Database", renderer.Render(Template.Load(layout, "no-schema-1"), input, "EFCore", "tools"));
         Assert.Throws<ExpException>(() => renderer.Render(Template.Load(layout, "tools-1"), input, "EFCore", "no-schema"));
         Assert.Throws<ExpException>(() => renderer.Render(Template.Load(layout, "repair-1"), input, "EFCore", "repair"));
+
+        // A file that says its model takes no tools gets no rows of them, whatever its protocol.
+        File.WriteAllText(workspace.PathOf("producers", "model-c.json"), """{ "key": "model-c", "protocol": "openai", "servesTools": false }""");
+        Assert.False(ProducerFile.ServesTools(Layout.Find(new Context(TextWriter.Null, TextWriter.Null) { Root = workspace.Root }), "model-c"));
 
         // A package leaves the rows of tools out and says so.
         var packages = workspace.PathOf("out");

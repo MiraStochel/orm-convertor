@@ -37,7 +37,7 @@ public class CutoffAndLimitTests
 
         // The same rule in `run init`, and the summary names the exclusion.
         var folder = workspace.PathOf("runs", "limited");
-        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", workspace.PathOf("cells.tsv"), "--producers", "model-a,model-c", "--attempts", "1", "--protocol", "test"));
+        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", workspace.PathOf("cells.tsv"), "--producers", "model-a,model-c", "--attempts", "1", "--protocol", "test", "--as-rehearsal"));
         Assert.Contains($"model-c: no rows for {longer.Count} cells", workspace.Out.ToString());
         Assert.Equal(0, workspace.Exp("summary", folder));
         Assert.Contains($"| Cells a producer could not take | `model-c` {longer.Count} cells with a prompt longer than {bound} characters |", File.ReadAllText(Path.Combine(folder, "summary.md")));
@@ -58,11 +58,11 @@ public class CutoffAndLimitTests
         var cellsFile = workspace.PathOf("cells.tsv");
         Assert.Equal(0, workspace.Exp("sample", "--inputs", workspace.PathOf("inputs"), "--populations", "matrix,external", "--targets", "all",
             "--variants", "schema", "--quota", "1", "--seed", "20261208", "--out", cellsFile));
-        Assert.Equal(2, workspace.Exp("run", "init", workspace.PathOf("runs", "bad"), "--cells", cellsFile, "--producers", "model-d", "--attempts", "1", "--protocol", "test"));
+        Assert.Equal(2, workspace.Exp("run", "init", workspace.PathOf("runs", "bad"), "--cells", cellsFile, "--producers", "model-d", "--attempts", "1", "--protocol", "test", "--as-rehearsal"));
         Assert.Contains("not a month (2026-06) or a day (2026-06-30)", workspace.Error.ToString());
 
         var folder = workspace.PathOf("runs", "cutoff");
-        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a,model-c", "--attempts", "1", "--protocol", "test"));
+        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a,model-c", "--attempts", "1", "--protocol", "test", "--as-rehearsal"));
         var run = new RunFolder(folder);
         var cutoffs = run.ReadManifest()["trainingCutoffs"]!.AsObject();
         Assert.Null(cutoffs["model-a"]);

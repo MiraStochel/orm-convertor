@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -100,7 +101,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.TicketId, t1.MemberId FROM x_c44b3c9cc13_claude_haiku_5_5_api_1_n.Tickets t0 LEFT OUTER JOIN x_c44b3c9cc13_claude_haiku_5_5_api_1_n.Members t1 ON (t1.MemberId = t0.MemberId)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -155,7 +156,7 @@
       ],
       "error": null,
       "sql": "SELECT t0.EventId, AVG(t1.Seats) FROM x_c44b3c9cc13_claude_haiku_5_5_api_1_n.Events t0, x_c44b3c9cc13_claude_haiku_5_5_api_1_n.Tickets t1 WHERE (t1.EventId = t0.EventId) GROUP BY t0.EventId",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     }
   ]

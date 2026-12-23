@@ -4,6 +4,7 @@
   "input": "matrix/CastInAConcatenation-Hibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

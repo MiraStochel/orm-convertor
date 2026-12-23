@@ -4,6 +4,7 @@
   "input": "matrix/OrderingByAnAggregate-NHibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], COUNT(*) AS [Lines]\r\nFROM [x_c7a50afd54a_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nORDER BY COUNT(*) DESC, [s].[ProductId]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

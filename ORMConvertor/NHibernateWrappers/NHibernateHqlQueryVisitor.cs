@@ -695,9 +695,9 @@ public sealed class NHibernateHqlQueryVisitor(
     /// <summary>
     /// Writes a constant the way HQL wants it (decision 024). Strings and dates are quoted,
     /// numbers are not, and no suffix survives from whichever language the source was in. A
-    /// number with an exponent (1.0E6) is written out in full: the HQL parser of NHibernate
-    /// 5.7 reads no exponent and fails on the literal at run time (measured over the FIBEN
-    /// catalog, decision 149).
+    /// floating-point number is a conversion into double: HQL of NHibernate 5.7 reads no
+    /// exponent (decision 149) and writes a number without one into the SQL as it stands, where
+    /// it is a decimal or a whole number (decision 265).
     /// </summary>
     private static string Literal(QueryConstant constant) => constant.Type switch
     {
@@ -708,9 +708,14 @@ public sealed class NHibernateHqlQueryVisitor(
         ScalarType.DateTime or ScalarType.Date or ScalarType.TimeOfDay
             or ScalarType.DateTimeOffset or ScalarType.Duration => $"'{ConstantSpelling.ForSql(constant.Text, constant.Type)}'",
         ScalarType.Bool => constant.Text.ToLowerInvariant(),
-        _ when constant.Text.IndexOfAny(['e', 'E']) >= 0
-            && decimal.TryParse(constant.Text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var number)
-            => number.ToString(System.Globalization.CultureInfo.InvariantCulture),
+        ScalarType.Double or ScalarType.Float => FloatingPoint(constant.Text),
         _ => constant.Text,
     };
+
+    /// <summary>The number written out in full under the conversion, or its text where a decimal cannot hold it.</summary>
+    private static string FloatingPoint(string text)
+        => decimal.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var number)
+            && (double)number == double.Parse(text, System.Globalization.CultureInfo.InvariantCulture)
+                ? $"cast({number.ToString(System.Globalization.CultureInfo.InvariantCulture)} as double)"
+                : $"cast('{text}' as double)";
 }

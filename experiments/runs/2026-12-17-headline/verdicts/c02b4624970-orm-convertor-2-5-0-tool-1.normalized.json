@@ -4,6 +4,7 @@
   "input": "matrix/CaseInAProjection-Hibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[LineNumber], CASE\r\n    WHEN [s].[Quantity] > 5 THEN N'bulk'\r\n    ELSE N'single'\r\nEND AS [Volume]\r\nFROM [x_c02b4624970_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s]",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     }
   ]

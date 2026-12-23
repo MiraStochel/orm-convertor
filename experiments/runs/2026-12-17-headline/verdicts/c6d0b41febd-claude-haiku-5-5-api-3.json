@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -201,7 +202,7 @@
       ],
       "error": null,
       "sql": "SELECT CarrierId, Code FROM x_c6d0b41febd_claude_haiku_5_5_api_3.ShopCarriers",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -245,7 +246,7 @@
       "extraRows": [],
       "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Type String is not a defined system type.\nError Code: 243\nCall: SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_c6d0b41febd_claude_haiku_5_5_api_3.ShopProducts\n\tbind => [ #]\nQuery: ReportQuery(referenceClass=ShopProduct sql=\"SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_c6d0b41febd_claude_haiku_5_5_api_3.ShopProducts\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Type String is not a defined system type.\nError Code: 243\nCall: SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_c6d0b41febd_claude_haiku_5_5_api_3.ShopProducts\n\tbind => [ #]\nQuery: ReportQuery(referenceClass=ShopProduct sql=\"SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_c6d0b41febd_claude_haiku_5_5_api_3.ShopProducts\") ---> SQLServerException: Type String is not a defined system type.",
       "sql": "SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_c6d0b41febd_claude_haiku_5_5_api_3.ShopProducts\n\tbind => [ #]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

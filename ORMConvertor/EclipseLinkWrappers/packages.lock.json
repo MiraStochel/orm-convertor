@@ -18,32 +18,32 @@
       "abstractwrappers": {
         "type": "Project",
         "dependencies": {
-          "Common": "[2.5.0, )",
-          "Model": "[2.5.0, )"
+          "Common": "[2.5.1, )",
+          "Model": "[2.5.1, )"
         }
       },
       "common": {
         "type": "Project",
         "dependencies": {
           "Microsoft.CodeAnalysis.CSharp": "[5.6.0, )",
-          "Model": "[2.5.0, )"
+          "Model": "[2.5.1, )"
         }
       },
       "jakartapersistence": {
         "type": "Project",
         "dependencies": {
-          "AbstractWrappers": "[2.5.0, )",
-          "Common": "[2.5.0, )",
-          "JavaEntityParsing": "[2.5.0, )",
-          "Model": "[2.5.0, )",
-          "TransactSql": "[2.5.0, )"
+          "AbstractWrappers": "[2.5.1, )",
+          "Common": "[2.5.1, )",
+          "JavaEntityParsing": "[2.5.1, )",
+          "Model": "[2.5.1, )",
+          "TransactSql": "[2.5.1, )"
         }
       },
       "javaentityparsing": {
         "type": "Project",
         "dependencies": {
-          "AbstractWrappers": "[2.5.0, )",
-          "Model": "[2.5.0, )"
+          "AbstractWrappers": "[2.5.1, )",
+          "Model": "[2.5.1, )"
         }
       },
       "model": {
@@ -52,10 +52,10 @@
       "transactsql": {
         "type": "Project",
         "dependencies": {
-          "AbstractWrappers": "[2.5.0, )",
-          "Common": "[2.5.0, )",
+          "AbstractWrappers": "[2.5.1, )",
+          "Common": "[2.5.1, )",
           "Microsoft.SqlServer.TransactSql.ScriptDom": "[180.78.1, )",
-          "Model": "[2.5.0, )"
+          "Model": "[2.5.1, )"
         }
       },
       "Microsoft.CodeAnalysis.CSharp": {

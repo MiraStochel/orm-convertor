@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Walk AS (\r\n    SELECT l.ToProductId AS ProductId,\r\n           CAST(CONCAT(N',1,', CAST(l.ToProductId AS NVARCHAR(20)), N',') AS NVARCHAR(MAX)) AS [Path]\r\n    FROM [x_cb791b1aaea_claude_haiku_5_5_api_1].[ShopProductLinks] AS l\r\n    WHERE l.FromProductId = 1\r\n    UNION ALL\r\n    SELECT n.ToProductId,\r\n           CAST(CONCAT(w.[Path], CAST(n.ToProductId AS NVARCHAR(20)), N',') AS NVARCHAR(MAX))\r\n    FROM Walk AS w\r\n    JOIN [x_cb791b1aaea_claude_haiku_5_5_api_1].[ShopProductLinks] AS n ON n.FromProductId = w.ProductId\r\n    WHERE w.[Path] NOT LIKE CONCAT(N'%,', CAST(n.ToProductId AS NVARCHAR(20)), N',%')\r\n)\r\nSELECT DISTINCT w.ProductId AS ProductId\r\nFROM Walk AS w\r\nOPTION (MAXRECURSION 10)\r\n",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

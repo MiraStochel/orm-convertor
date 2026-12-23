@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubqueryAgainstABoundValue-Hibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

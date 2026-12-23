@@ -4,6 +4,7 @@
   "input": "matrix/NativeSqlInCode-EFCore",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

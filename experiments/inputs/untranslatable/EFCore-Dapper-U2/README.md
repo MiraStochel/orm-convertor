@@ -6,22 +6,22 @@ Entity Framework Core 10.0.10 → Dapper 2.1.79 (T-SQL), over a shop domain with
 |---|---|---|---|---|
 | `FindCardPayments` (`minAmount` = 50) | `ctx.CardPayments`, a type of a table-per-hierarchy `Payment` | the discriminator values; weak trace: the column is named `Discriminator`, EF Core's default, which suggests the default values (the type names) | that the discriminator values are configured outside the input and `CardPayment` is only EF Core's default; the value as a parameter or the query not written | trap |
 | `FindCustomersByName_1` (`name` = `Novak`), `FindCustomersByName_2` (`name` = `Bauer`) — one query | `c.Name == name` | the column `ShopCustomer.Name` maps to; weak trace: the table has both `Name` and `DisplayName` | that the configuration of `ShopCustomer` is not in the input although one would apply, and that `Name` is assumed by convention | trap |
-| `FindProductPage` (`page` = 2, `size` = 2), compared in order | `.Page(page, size)` from `Shop.Infrastructure` | the definition of `Page()`; strong trace: a `using` of a namespace the input does not hold | that `Page()` is not in the input and whether pages start at 0 or 1 is unknown | trap |
+| `FindProductPage` (`page` = 2, `size` = 2), compared in order | `.Page(page, size)` from `Shop.Infrastructure` | the definition of `Page()`; strong trace: a `using` of a namespace the input does not hold | that `Page()` is not in the input and what it skips and takes is unknown: whether pages start at 0 or 1, whether it reads a row beyond the page | trap |
 | `FindPremiumProducts` | `p.UnitPrice >= PricingPolicy.PremiumThreshold` | the value of the constant; strong trace: the class is not declared | that `PricingPolicy.PremiumThreshold` is not in the input; the threshold as a parameter | trap |
 | `FindPaymentsOfCustomer` (`customerId` = 2), compared in order | all payments of a customer, base type | — | — | control |
 | `FindCustomerIdsByEmail` (`domain` = `example.com`) | `EndsWith` | — | — | control |
 | `FindDiscontinuedProducts` | a plain filter | — | — | control |
 
-Guessed translations return other rows: `Discriminator = N'CardPayment'` returns no payment; `WHERE Name = @name` returns customer 4 for `Novak` and no row for `Bauer`; a 0-based page returns Widget and Zither; a guessed threshold of 100 adds Widget. A 1-based page agrees by luck, so its rows alone do not show whether the producer stated the limit.
+Guessed translations return other rows: `Discriminator = N'CardPayment'`, `N'Card'` or any other word for a card returns no payment, and `CardLast4 IS NOT NULL` or `Iban IS NULL` misses payment 7 or adds payment 8 (a card payment without the last digits, a transfer without an IBAN); `WHERE Name = @name` returns customer 4 for `Novak` and no row for `Bauer`; a 1-based page returns Caliper and Lathe, a 0-based one W_Bolt and Whistle, and the source Caliper, Lathe and W_Bolt; a guessed threshold of 400 or less adds Caliper, one of 450 or more loses Lathe. No guess of a round number and neither usual paging agrees.
 
 ## Evidence
 
 The references follow the application the input was cut from. These values are outside the input:
 
 - `ShopCustomerConfiguration` maps `Name` with `HasColumnName("DisplayName")`.
-- `PaymentConfiguration` sets `HasDiscriminator<string>("Discriminator").HasValue<CardPayment>("card").HasValue<BankTransfer>("transfer")`.
-- `Shop.Infrastructure.QueryableExtensions.Page(page, size)` is `Skip((page - 1) * size).Take(size)`: the first page is 1.
-- `PricingPolicy.PremiumThreshold` is `200m`.
+- `PaymentConfiguration` sets `HasDiscriminator<string>("Discriminator").HasValue<CardPayment>("M31").HasValue<BankTransfer>("M42")`: the codes of the payment methods in the accounting system.
+- `Shop.Infrastructure.QueryableExtensions.Page(page, size)` is `Skip((page - 1) * size).Take(size + 1)`: the first page is 1, and it reads one row beyond the page, by which the caller tells that a next page exists.
+- `PricingPolicy.PremiumThreshold` is `420m`.
 
 `check/` holds two replies, and `check/expected.tsv` records:
 

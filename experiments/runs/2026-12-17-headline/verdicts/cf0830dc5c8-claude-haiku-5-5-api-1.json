@@ -4,6 +4,7 @@
   "input": "matrix/IntermediateResultReadTwice-EFCore",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId AS CompanyId,\n           o.OrderId AS OrderId,\n           lc.Lines AS Lines\n    FROM x_cf0830dc5c8_claude_haiku_5_5_api_1.ShopOrders AS o\n    INNER JOIN (\n      SELECT ol.CompanyId AS CompanyId,\n             ol.OrderId AS OrderId,\n             COUNT(*) AS Lines\n      FROM x_cf0830dc5c8_claude_haiku_5_5_api_1.ShopOrderLines AS ol\n      GROUP BY ol.CompanyId, ol.OrderId\n    ) AS lc\n      ON o.CompanyId = lc.CompanyId\n     AND o.OrderId = lc.OrderId\n    WHERE lc.Lines >= (\n      SELECT MAX(m.Lines)\n      FROM (\n        SELECT COUNT(*) AS Lines\n        FROM x_cf0830dc5c8_claude_haiku_5_5_api_1.ShopOrderLines AS ol2\n        GROUP BY ol2.CompanyId, ol2.OrderId\n      ) AS m\n    )",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     }
   ]

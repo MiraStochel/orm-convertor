@@ -144,10 +144,22 @@ public final class ToolApi {
      * returns. No answer within the time, or no answer at all, is a {@link NoAnswer}.
      */
     public static ToolResponse convert(String base, int sourceOrm, int targetOrm, List<InputUnit> units, Duration timeout) {
+        return convert(base, sourceOrm, targetOrm, units, timeout, false);
+    }
+
+    /** The translation with every query method inside a whole source file (decision 267). */
+    public static ToolResponse convertToWholeFiles(int sourceOrm, int targetOrm, List<InputUnit> units) {
+        return convert(baseUrl(), sourceOrm, targetOrm, units, REQUEST_TIMEOUT, true);
+    }
+
+    private static ToolResponse convert(String base, int sourceOrm, int targetOrm, List<InputUnit> units, Duration timeout, boolean wholeFiles) {
         Map<String, Object> request = new LinkedHashMap<>();
         request.put("sourceOrm", sourceOrm);
         request.put("targetOrm", targetOrm);
         request.put("sources", units);
+        if (wholeFiles) {
+            request.put("wholeFiles", true);
+        }
 
         try {
             HttpResponse<String> response = CLIENT.send(

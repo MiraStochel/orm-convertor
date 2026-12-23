@@ -4,6 +4,7 @@
   "input": "matrix/CrossJoinWithTheConditionInWhere-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.Description AS Text, o.CustomerId AS CustomerId\nFROM x_c6748ddc9da_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nCROSS JOIN x_c6748ddc9da_orm_convertor_2_5_0_tool_1_n.ShopOrders o\nWHERE o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId AND o.CustomerId > 0",
-      "seconds": 0.1,
+      "seconds": 0.09,
       "notes": []
     }
   ]

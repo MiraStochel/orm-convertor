@@ -4,6 +4,7 @@
   "input": "external/cofoundry-EFCore",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Tag.java",

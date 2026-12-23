@@ -23,6 +23,8 @@ public class DapperSqlQueryBuilder : AbstractSqlQueryBuilder
 {
     public override TargetFrameworkDescriptor Descriptor => DapperDescriptor.Instance;
 
+    protected override IReadOnlyList<string> FileUsings => ["System.Data", "Dapper"];
+
     protected override List<ConversionSource> Emit(string sql, string? resultEntity)
     {
         var indented = string.Join("\n", sql.Split('\n').Select(line => "        " + line));

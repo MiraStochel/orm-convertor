@@ -19,7 +19,7 @@ internal static class GeneratedQueryCompiler
     /// usings around it. That is the consumer project's contribution, not the artifact's -
     /// the same division the entity compiler makes.
     /// </summary>
-    private const string ConsumerPreamble = """
+    public const string ConsumerPreamble = """
         global using System;
         global using System.Collections.Generic;
         global using System.Linq;

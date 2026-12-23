@@ -9,6 +9,21 @@ public class EntityMap
     public string? Schema { get; set; }
 
     /// <summary>
+    /// True where <see cref="Table"/> is stated by nobody and was paired with the entity by the
+    /// naming rule out of the tables the queries of the conversion name (decision 264). The
+    /// mapping of the target states it like any other; a claim that may follow from a stated
+    /// mapping only - the type of a parameter (decision 105) - does not follow from it.
+    /// </summary>
+    public bool TableIsConvention { get; set; }
+
+    /// <summary>
+    /// Whether the source states no database types - it maps no class to a table -, so that a
+    /// column without one is of a type nobody knows, rather than of the one the source's
+    /// framework takes by its own convention.
+    /// </summary>
+    public bool ColumnTypesAreUnstated { get; set; }
+
+    /// <summary>
     /// The name the source's query language names the entity by where the source states one
     /// other than the class name - JPA's <c>@Entity(name)</c> and the <c>name</c> of an
     /// <c>&lt;entity&gt;</c> of orm.xml -; null where the class name is that name. A query

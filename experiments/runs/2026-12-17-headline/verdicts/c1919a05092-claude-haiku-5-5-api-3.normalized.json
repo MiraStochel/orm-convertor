@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -100,7 +101,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_3_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -112,7 +113,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName,\r\n       (SELECT STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC)\r\n        FROM [x_c1919a05092_claude_haiku_5_5_api_3_n].[ShopOrderLines] ol\r\n        WHERE ol.ProductId = p.ProductId AND ol.Quantity > 2) AS Descriptions\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_3_n].[ShopProducts] p\r\nWHERE p.UnitPrice > 20\r\n",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -130,7 +131,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_3_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -144,7 +145,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name]\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_3_n].[ShopCustomers] AS [s]\r\nWHERE [s].[Name] + N' ' + COALESCE([s].[Notes], N'') LIKE N'%e%'",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -190,7 +191,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [DisplayName]\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_3_n].[ShopCustomers] AS [s]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

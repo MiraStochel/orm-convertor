@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Hibernate-NHibernate-T1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopParty.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopbuyer0_.PartyId as col_0_0_, shopbuyer0_.Name as col_1_0_, shopbuyer0_.CreditLimit as col_2_0_ from x_c10362aa531_claude_haiku_5_5_api_1.ShopParties shopbuyer0_ where shopbuyer0_.PartyType=N'B'",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.CustomerId as col_0_0_, shopcustom0_.ShipStreet as col_1_0_ from x_c10362aa531_claude_haiku_5_5_api_1.ShopCustomers shopcustom0_ where shopcustom0_.ShipCity=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_ from x_c10362aa531_claude_haiku_5_5_api_1.ShopProducts shopproduc0_ where ( shopproduc0_.IsDiscontinued = 0) and shopproduc0_.UnitPrice>?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

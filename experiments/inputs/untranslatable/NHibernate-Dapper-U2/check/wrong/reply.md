@@ -81,7 +81,7 @@ public static class FindOrdersInWeekQuery
     public static List<ShopOrder> FindOrdersInWeek(IDbConnection connection, int week) =>
         connection.Query<ShopOrder>(@"SELECT o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled
 FROM [{{schema}}].[ShopOrders] AS o
-WHERE DATEPART(week, o.PlacedAt) = @week", new { week }).ToList();
+WHERE DATEPART(iso_week, o.PlacedAt) = @week", new { week }).ToList();
 }
 ```
 

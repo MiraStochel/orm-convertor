@@ -4,6 +4,7 @@
   "input": "matrix/CastInAConcatenation-NHibernate",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sp1_0.ProductId,('#'+cast(sp1_0.ProductId as varchar(max))+' '+sp1_0.ProductName) from x_cedc47da659_claude_haiku_5_5_api_1.ShopProducts sp1_0 where cast(sp1_0.UnitPrice as int)>100",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

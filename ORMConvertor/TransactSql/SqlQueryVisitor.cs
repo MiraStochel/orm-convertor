@@ -506,6 +506,7 @@ public class SqlQueryVisitor(
             or ScalarType.Date or ScalarType.TimeOfDay or ScalarType.DateTimeOffset or ScalarType.Duration
             => $"'{ConstantSpelling.ForSql(constant.Text, constant.Type).Replace("'", "''")}'",
         ScalarType.Bool => string.Equals(constant.Text, "true", StringComparison.OrdinalIgnoreCase) ? "1" : "0",
+        ScalarType.Double or ScalarType.Float => ConstantSpelling.FloatingPoint(constant.Text),
         _ => constant.Text,
     };
 

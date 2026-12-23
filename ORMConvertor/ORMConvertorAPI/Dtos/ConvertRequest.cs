@@ -23,9 +23,17 @@ namespace ORMConvertorAPI.Dtos;
 /// dialect is a property of the database the source project speaks to, not of one file, so
 /// a mixed input is two requests rather than one with per-unit labels.
 /// </param>
+/// <param name="WholeFiles">
+/// Whether a query comes as a whole source file rather than as a bare method, optional
+/// (decision 267). Omitted or <c>false</c>, the artifact is the method, for the caller to put
+/// into a class of its own; <c>true</c> puts around it the namespace of the entities, the
+/// imports and a type named after the method - for MyBatis the mapper interface its document
+/// names -, so that the artifact compiles beside the entities as it is.
+/// </param>
 internal record ConvertRequest(
     ORMEnum SourceOrm,
     ORMEnum TargetOrm,
     List<ConversionSource> Sources,
-    SourceSqlDialect? DeclaredSourceDialect = null
+    SourceSqlDialect? DeclaredSourceDialect = null,
+    bool WholeFiles = false
 );

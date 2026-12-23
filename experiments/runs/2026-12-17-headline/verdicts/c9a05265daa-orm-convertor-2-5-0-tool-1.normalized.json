@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubqueryAgainstABoundValue-Hibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @minLines bigint = CAST(2 AS bigint);\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c9a05265daa_orm_convertor_2_5_0_tool_1_n].[ShopOrders] AS [s]\r\nWHERE CAST((\r\n    SELECT COUNT(*)\r\n    FROM [x_c9a05265daa_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] = [s].[OrderId]) AS bigint) >= @minLines",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     }
   ]

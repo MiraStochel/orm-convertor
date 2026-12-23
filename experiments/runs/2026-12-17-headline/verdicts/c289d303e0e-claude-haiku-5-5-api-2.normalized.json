@@ -4,6 +4,7 @@
   "input": "external/chinook-EFCore",
   "target": "EclipseLink",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "Album.java",

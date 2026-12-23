@@ -4,6 +4,7 @@
   "input": "matrix/DateArithmetic-EFCore",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select so1_0.CompanyId,so1_0.OrderId,dateadd(day,30,so1_0.PlacedAt),datediff_big(hour,cast('2025-01-01T00:00:00' as datetime2(7)),so1_0.PlacedAt) from x_cfbc90dfcf8_orm_convertor_2_5_0_tool_1_n.ShopOrders so1_0 where datediff_big(day,so1_0.PlacedAt,cast('2025-03-01T00:00:00' as datetime2(7)))>0",
-      "seconds": 0.22,
+      "seconds": 0.14,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

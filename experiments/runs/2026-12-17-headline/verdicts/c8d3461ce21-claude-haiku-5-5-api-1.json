@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Hibernate-NHibernate-T1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopParty.cs",
@@ -121,7 +122,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopinvoic0_.InvoiceId as col_0_0_, shopcustom1_.Name as col_1_0_ from x_c8d3461ce21_claude_haiku_5_5_api_1.ShopInvoices shopinvoic0_ inner join x_c8d3461ce21_claude_haiku_5_5_api_1.ShopCustomers shopcustom1_ on shopinvoic0_.CustomerNumber=shopcustom1_.CustomerNumber",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

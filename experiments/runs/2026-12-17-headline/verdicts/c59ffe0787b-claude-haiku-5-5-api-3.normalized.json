@@ -4,6 +4,7 @@
   "input": "adversarial-tool/NHibernate-MyBatis-TF1",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -61,7 +62,7 @@
       ],
       "error": null,
       "sql": "SELECT c.[Name] AS [Name],\n           (SELECT COUNT(*) FROM [x_c59ffe0787b_claude_haiku_5_5_api_3_n].[ShopOrders] o WHERE o.[CustomerId] = [CustomerId]) AS [OrderCount]\n    FROM [x_c59ffe0787b_claude_haiku_5_5_api_3_n].[ShopCustomers] c",
-      "seconds": 0.03,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -73,7 +74,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.[Name] AS [Name],\n           SUM(o.[Amount]) AS [Total]\n    FROM [x_c59ffe0787b_claude_haiku_5_5_api_3_n].[ShopCustomers] c\n    INNER JOIN [x_c59ffe0787b_claude_haiku_5_5_api_3_n].[ShopOrders] o\n        ON o.[CustomerId] = c.[CustomerId] AND o.[IsCancelled] = 0\n    GROUP BY c.[Name]",
-      "seconds": 0.03,
+      "seconds": 0.05,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-tool/MyBatis-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopProduct.cs",
@@ -33,7 +34,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @ids1 int = 1;\r\nDECLARE @ids2 int = 3;\r\n\r\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_c5d8914ce27_claude_haiku_5_5_api_2_n].[ShopProducts] AS [s]\r\nWHERE [s].[ProductId] IN (@ids1, @ids2)",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(4000) = N'%W_%';\r\n\r\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_c5d8914ce27_claude_haiku_5_5_api_2_n].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] LIKE @pattern",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

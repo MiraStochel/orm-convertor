@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-NHibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -33,7 +34,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.[DepartmentId], d.[ParentDepartmentId], d.[Name]\r\nFROM [x_c35905d10cb_claude_haiku_5_5_api_2_n].[ShopDepartments] AS d\r\nWHERE d.[DepartmentId] < ALL (\r\n    SELECT c.[ParentDepartmentId]\r\n    FROM [x_c35905d10cb_claude_haiku_5_5_api_2_n].[ShopDepartments] AS c\r\n    WHERE c.[DepartmentId] > d.[DepartmentId])\r\n",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

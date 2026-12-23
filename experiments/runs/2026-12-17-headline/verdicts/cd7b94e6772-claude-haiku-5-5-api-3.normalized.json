@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -88,7 +89,7 @@
       ],
       "error": null,
       "sql": "SELECT t1.EventId, t1.IsCancelled, t1.Capacity, t1.StartsAt, t1.Title, t1.VenueId FROM x_cd7b94e6772_claude_haiku_5_5_api_3_n.Tickets t0, x_cd7b94e6772_claude_haiku_5_5_api_3_n.Events t1 WHERE ((t0.Seats >= ?) AND (t0.EventId = t1.EventId))\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_cd7b94e6772_claude_haiku_5_5_api_3_n.Venues WHERE (VenueId = ?)\n\tbind => [2]\n;\nSELECT VenueId, City, Name FROM x_cd7b94e6772_claude_haiku_5_5_api_3_n.Venues WHERE (VenueId = ?)\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_cd7b94e6772_claude_haiku_5_5_api_3_n.Venues WHERE (VenueId = ?)\n\tbind => [1]",
-      "seconds": 0.02,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -115,7 +116,7 @@
       ],
       "error": null,
       "sql": "SELECT t0.MemberId, t0.City, t0.FullName FROM x_cd7b94e6772_claude_haiku_5_5_api_3_n.Members t0, x_cd7b94e6772_claude_haiku_5_5_api_3_n.Tickets t1 WHERE ((t1.Seats >= ?) AND (t0.MemberId = t1.MemberId))\n\tbind => [2]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -130,7 +131,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) x.Item\nFROM (\n    SELECT v.Name AS Item\n    FROM x_cd7b94e6772_claude_haiku_5_5_api_3_n.Venues v\n    WHERE v.City = N'Brno'\n    UNION ALL\n    SELECT e.Title AS Item\n    FROM x_cd7b94e6772_claude_haiku_5_5_api_3_n.Events e\n    WHERE e.Capacity >= 500\n) x\nORDER BY x.Item DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

@@ -4,6 +4,7 @@
   "input": "external/ambari-EclipseLink",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "AlertCurrentEntity.java",

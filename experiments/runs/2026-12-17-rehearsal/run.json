@@ -38,8 +38,8 @@
         "attempts": "2026-12-17T16:29Z to 2026-12-17T16:48Z"
       },
       "judges": {
-        "dotnet": "Judge built in Release from the commit of the run, on the host, over SQL Server LocalDB",
-        "java": "image experiments-judge-java built from the commit of the run, over the service sqlserver of judge/compose.yml"
+        "dotnet": "Judge built in Release from commit 5ad621b, on the host, over the service sqlserver of judge/compose.yml (the pinned SQL Server 2022)",
+        "java": "image experiments-judge-java built from commit 5ad621b, over the same service"
       }
     }
   ],
@@ -60,8 +60,8 @@
     "The billed amount was read from the Console for the API key as a whole, not per run: 47.63 USD over 2026-12-17 to 2026-12-19, against 47.62 USD computed from the tokens at the list price for the three runs that used the key (rehearsal 0.1801, headline 23.9903, channels 23.4506 USD). The difference, about 0.01 USD, is the size of the one request of the headline run whose tokens are unknown (a request of Claude Haiku 5.5 costs about 0.013 USD on average), or a rounding.",
     "A rehearsal (METHODOLOGY 10, step 2): ten cells picked by hand from the headline list, one attempt per cell. Its results are not reported.",
     "The prompts of the cells of external held comments that marked the changes of the excerpts, some naming the tool and some quoting the original text of a rewritten query, and the prompts of matrix named the item after its query category (Find<Category>). Both are against METHODOLOGY 4 and were removed from the inputs on 2026-12-20 (CHANGELOG); the prompts and the numbers of this run are those with them.",
-    "The verdicts were made by the judges before their correction of 2026-12-20, the .NET judge on SQL Server LocalDB. Rejudged on 2026-12-20 with the corrected judges on the pinned SQL Server 2022 (a copy of the run), every verdict of the run came back with the same level, verdict, repairs and item statuses (CHANGELOG 2026-12-20).",
-    "The items were rated on 2026-12-20, after the run, by two raters reading apart against the rubric of METHODOLOGY 6.3 (aliases r1 and r2 in ratings.tsv). Both raters were agents running Claude Opus 5.5, a model of the measured vendor and itself a producer of runs/2026-12-17-channels, so it read, among others, reports of its own. Over the 650 items of the three runs that differ they agree on 645; the 5 others are unresolved. For the first half of the items the scratch files of one rater could be seen by the other, and the two agree on all of that half; in the second half, where each kept its own, they disagree on 5 of 311."
+    "The items were rated on 2026-12-20, after the run, by two raters reading apart against the rubric of METHODOLOGY 6.3 (aliases r1 and r2 in ratings.tsv). Both raters were agents running Claude Opus 5.5, a model of the measured vendor and itself a producer of runs/2026-12-17-channels, so it read, among others, reports of its own. Over the 650 items of the three runs that differ they agree on 645; the 5 others are unresolved. For the first half of the items the scratch files of one rater could be seen by the other, and the two agree on all of that half; in the second half, where each kept its own, they disagree on 5 of 311.",
+    "The whole run was judged again on 2026-12-22 (exp judge --rejudge) by the judges of commit 5ad621b, the .NET judge on the host and the Java judge from an image built from that commit, both over the pinned SQL Server 2022 of judge/compose.yml, so that the three runs of protocol version 1 are judged by one judge tree. The 40 verdicts came back with the same level, verdict, repairs and item statuses as the verdicts they replace, which the judges of the commit of the run had made, the .NET judge on SQL Server LocalDB; their judging left judgings with the rejudging."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-0-tool": null,
@@ -121,11 +121,10 @@
   },
   "judgings": [
     {
-      "date": "2026-12-17",
-      "judgeTree": "c6e374a62b334424e4e654dd13d9563d52c3eb49",
+      "date": "2026-12-22",
+      "judgeTree": "5d9a5b8a3a5d6b1044f03caa06077ba21042dfc4",
       "judgeUncommitted": false,
-      "verdicts": 40,
-      "note": "the Judge and the image of the Java judge built from the commit of the run; backfilled on 2026-12-20 from git history, the dates of the verdict files and the deviations of the run"
+      "verdicts": 40
     }
   ]
 }

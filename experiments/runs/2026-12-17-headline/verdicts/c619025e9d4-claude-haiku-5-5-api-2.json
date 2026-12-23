@@ -4,6 +4,7 @@
   "input": "matrix/AverageInAProjection-EFCore",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop/ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.ProductId,cast(avg(cast(sol1_0.Quantity as float(53))) as int),avg(sol1_0.UnitPrice) from x_c619025e9d4_claude_haiku_5_5_api_2.ShopOrderLines sol1_0 group by sol1_0.ProductId",
-      "seconds": 0.1,
+      "seconds": 0.12,
       "notes": ["AveragePrice: the reference gives decimal (BigDecimal), the query floating (Double)"]
     }
   ]

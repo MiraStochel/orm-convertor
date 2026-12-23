@@ -4,6 +4,7 @@
   "input": "matrix/RoundingAndSquareRoot-Dapper",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ProductId, ROUND(UnitPrice, ?), SQRT(UnitPrice) FROM x_cb5ad561dea_orm_convertor_2_5_0_tool_1_n.ShopProducts WHERE (ROUND(UnitPrice, ?) > ?)\n\tbind => [0, 0, 50]",
-      "seconds": 0.17,
+      "seconds": 0.14,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-MyBatis-MF1",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -65,7 +66,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.[Name] AS [Name], p.[Nickname] AS [Nickname]\n    FROM [x_ca74f1aa699_claude_haiku_5_5_api_2_n].[ShopCustomers] AS c\n    INNER JOIN [x_ca74f1aa699_claude_haiku_5_5_api_2_n].[ShopProfiles] AS p ON p.[ProfileId] = c.[CustomerId]",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

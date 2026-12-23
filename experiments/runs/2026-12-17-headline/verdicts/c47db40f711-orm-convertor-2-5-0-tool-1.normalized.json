@@ -4,6 +4,7 @@
   "input": "external/cofoundry-EFCore",
   "target": "MyBatis",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "EmailDomain.java",

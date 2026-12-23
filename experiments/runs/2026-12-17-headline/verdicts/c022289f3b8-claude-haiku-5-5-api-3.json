@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubqueryAgainstABoundValue-EFCore",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select so1_0.CompanyId,so1_0.OrderId,so1_0.CustomerId,so1_0.IsCancelled,so1_0.PlacedAt from x_c022289f3b8_claude_haiku_5_5_api_3.ShopOrders so1_0 where (select count_big(*) from x_c022289f3b8_claude_haiku_5_5_api_3.ShopOrderLines sol1_0 where sol1_0.CompanyId=so1_0.CompanyId and sol1_0.OrderId=so1_0.OrderId)>=?",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

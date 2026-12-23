@@ -604,6 +604,28 @@ public class NHibernateHqlProviderTest
         Assert.Equal("EUR  ", global::NHibernate.NHibernateUtil.String.Get(reader, 0, null!));
     }
 
+    /// <summary>
+    /// What HQL makes of a number with a fraction (decision 265): into the SQL it goes as it
+    /// stands, so the server reads a decimal; only the conversion into a double is a float
+    /// there.
+    /// </summary>
+    [Theory]
+    [InlineData("bare", "1.5", "*1.5 as")]
+    [InlineData("suffixD", "1.5d", "*1.5 as")]
+    [InlineData("suffixF", "1.5f", "*1.5 as")]
+    [InlineData("castInto", "cast(1.5 as double)", "*cast(1.5 as FLOAT(53)) as")]
+    [InlineData("castWhole", "cast(2 as double)", "*cast(2 as FLOAT(53)) as")]
+    public void ANumberWithAFractionIsADecimalUnlessConverted(string shape, string number, string hallmark)
+    {
+        var sql = Sql("Fraction" + shape, $"select p.CustomerId * {number} from Purchase p");
+
+        Assert.True(sql.Contains(hallmark, StringComparison.Ordinal), sql);
+    }
+
+    [Fact]
+    public void TheProviderReadsNoExponent()
+        => Assert.ThrowsAny<Exception>(() => Sql("Exponent", "select p.CustomerId * 1.5E0 from Purchase p"));
+
     private static string Sql(string shape, string hql)
     {
         var compiled = GeneratedEntityCompiler.CompileOrFail(

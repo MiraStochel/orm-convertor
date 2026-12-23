@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId,\n       d.ParentDepartmentId,\n       d.Name\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_1_n.ShopDepartments AS d\nWHERE COALESCE(d.ParentDepartmentId, 0) <= 1",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -105,7 +106,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (1) o.CompanyId,\n               o.OrderId,\n               o.CustomerId,\n               o.PlacedAt,\n               o.IsCancelled\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_1_n.ShopOrders AS o\nORDER BY o.IsCancelled DESC,\n         o.PlacedAt DESC,\n         o.CompanyId DESC,\n         o.OrderId DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId,\n       COUNT(CASE WHEN ol.Quantity > 5 THEN 1 END) AS LargeLines\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol\nGROUP BY ol.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -153,7 +154,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId,\n       o.OrderId,\n       a.AllocationId,\n       a.AllocatedQuantity\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_1_n.ShopOrders AS o\nLEFT JOIN x_c9fe5d246c2_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations AS a\n       ON a.CompanyId = o.CompanyId\n      AND a.OrderId = o.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -165,7 +166,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId,\n       CHARINDEX(N'e', p.ProductName) - 1 AS FirstE\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_1_n.ShopProducts AS p",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -177,7 +178,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId,\n       o.OrderId,\n       o.CustomerId,\n       o.PlacedAt,\n       o.IsCancelled\nFROM x_c9fe5d246c2_claude_haiku_5_5_api_1_n.ShopOrders AS o\nWHERE CAST(o.PlacedAt AS time(7)) > CAST('12:00:00' AS time(7))",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

@@ -4,6 +4,7 @@
   "input": "matrix/CollectionParameterOverAnIntermediateResult-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -88,7 +89,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH LineCount AS (\r\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\r\n    FROM x_c763bdd0730_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\n    WHERE ol.ProductId IN (?, ?)\r\n    GROUP BY ol.CompanyId, ol.OrderId\r\n)\r\nSELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\r\nFROM x_c763bdd0730_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\r\nINNER JOIN LineCount lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     }
   ]

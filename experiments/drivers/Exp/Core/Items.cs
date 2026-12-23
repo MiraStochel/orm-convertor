@@ -19,6 +19,10 @@ internal static class Items
     public const string Missing = "missing";
 
     public const string Correct = "correct";
+    public const string NotDelivered = "not delivered";
+    public const string Rejected = "rejected";
+
+    /// <summary>The one word of protocol 1 for <see cref="NotDelivered"/> and <see cref="Rejected"/>. A run of that protocol keeps it.</summary>
     public const string LoudFailure = "loud failure";
     public const string FlaggedError = "flagged error";
     public const string SilentError = "silent error";
@@ -42,16 +46,23 @@ internal static class Items
 
     public static bool OutcomeFromNormalized(RunFolder run) => OutcomeFromNormalized(run.ReadManifest());
 
+    /// <summary>Whether the run keeps the outcomes of protocol 1, which has the one word `loud failure`.</summary>
+    public static bool OneWordOfFailure(System.Text.Json.Nodes.JsonObject manifest) => manifest["protocol"]?.ToString() == "1";
+
     /// <summary>
-    /// The outcome of an item. Reference rows are correct. An item that failed or is missing is a
-    /// loud failure. Other rows are a flagged error when the raters found the cause named in the
+    /// The outcome of an item. Reference rows are correct. An item the reply does not deliver (its
+    /// query is not found, or the reply holds no file) is not delivered; an item that failed in an
+    /// artifact that was given - the compiler, the framework, the database or the call refused it -
+    /// is rejected. Other rows are a flagged error when the raters found the cause named in the
     /// report, a silent error when they did not, and unresolved when they disagree. Other rows
     /// without a rating have no outcome yet.
     /// </summary>
-    public static string Outcome(string status, IReadOnlyCollection<string> named) => status switch
+    public static string Outcome(string status, IReadOnlyCollection<string> named, bool withoutFile = false, bool oneWord = false) => status switch
     {
         Agrees => Correct,
-        Failed or Missing => LoudFailure,
+        Failed or Missing when oneWord => LoudFailure,
+        Missing => NotDelivered,
+        Failed => withoutFile ? NotDelivered : Rejected,
         Differs when named.Count == 0 => string.Empty,
         Differs when named.All(value => value == "yes") => FlaggedError,
         Differs when named.All(value => value == "no") => SilentError,
@@ -60,7 +71,7 @@ internal static class Items
     };
 
     /// <summary>The verdict file as far as the items need it, or null where there is none.</summary>
-    private static (string Reached, List<(string Name, string Status)> Items)? Verdict(string file)
+    private static (string Reached, List<(string Name, string Status)> Items, bool WithoutFile)? Verdict(string file)
     {
         if (!File.Exists(file))
         {
@@ -83,7 +94,8 @@ internal static class Items
                 }
             }
 
-            return (reached, items);
+            var withoutFile = root.TryGetProperty("files", out var files) && files.ValueKind == JsonValueKind.Array && files.GetArrayLength() == 0;
+            return (reached, items, withoutFile);
         }
         catch (Exception exception) when (exception is JsonException or FormatException or InvalidOperationException)
         {
@@ -114,19 +126,33 @@ internal static class Items
     /// <summary>Fills the outcome of every row of `items.tsv` from its status and the ratings. The verdict columns stay as they are.</summary>
     public static Tsv ApplyOutcomes(RunFolder run)
     {
-        var normalizedBasis = OutcomeFromNormalized(run);
+        var manifest = run.ReadManifest();
+        var normalizedBasis = OutcomeFromNormalized(manifest);
+        var oneWord = OneWordOfFailure(manifest);
         var ratings = Ratings(run);
+        var withoutFile = new Dictionary<string, bool>(StringComparer.Ordinal);
         var table = Tsv.Read(run.ItemsFile);
         table.Ensure(Columns);
         foreach (var row in table.Rows)
         {
+            var status = normalizedBasis ? row["statusNormalized"] : row["status"];
             row["outcome"] = row["item"].Length == 0
                 ? string.Empty
-                : Outcome(normalizedBasis ? row["statusNormalized"] : row["status"], ratings.TryGetValue((row["attempt"], row["item"]), out var byRater) ? byRater.Values : []);
+                : Outcome(status, ratings.TryGetValue((row["attempt"], row["item"]), out var byRater) ? byRater.Values : [], !oneWord && status == Failed && WithoutFile(row["attempt"]), oneWord);
         }
 
         table.Write(run.ItemsFile);
         return table;
+
+        bool WithoutFile(string attempt)
+        {
+            if (!withoutFile.TryGetValue(attempt, out var without))
+            {
+                withoutFile[attempt] = without = Verdict(run.Verdict(attempt, normalizedBasis))?.WithoutFile == true;
+            }
+
+            return without;
+        }
     }
 
     /// <summary>
@@ -138,7 +164,9 @@ internal static class Items
     public static Tsv Rewrite(RunFolder run, Func<string, IReadOnlyList<string>?> itemsOf)
     {
         var cells = run.Cells().ToDictionary(cell => cell.Id, StringComparer.Ordinal);
-        var normalizedBasis = OutcomeFromNormalized(run);
+        var manifest = run.ReadManifest();
+        var normalizedBasis = OutcomeFromNormalized(manifest);
+        var oneWord = OneWordOfFailure(manifest);
         var ratings = Ratings(run);
         var rated = File.Exists(run.RatingsFile);
         var table = new Tsv(Columns);
@@ -181,14 +209,15 @@ internal static class Items
                 // The outcome stays empty until the run has ratings. With ratings, a new verdict keeps the outcomes in step.
                 row["outcome"] = name.Length == 0 || !rated
                     ? string.Empty
-                    : Outcome(normalizedBasis ? row["statusNormalized"] : row["status"], ratings.TryGetValue((id, name), out var byRater) ? byRater.Values : []);
+                    : Outcome(normalizedBasis ? row["statusNormalized"] : row["status"], ratings.TryGetValue((id, name), out var byRater) ? byRater.Values : [],
+                        (normalizedBasis ? normalized : received)?.WithoutFile == true, oneWord);
             }
         }
 
         table.Write(run.ItemsFile);
         return table;
 
-        static string Status((string Reached, List<(string Name, string Status)> Items)? verdict, string name)
+        static string Status((string Reached, List<(string Name, string Status)> Items, bool WithoutFile)? verdict, string name)
         {
             if (verdict is not { } known || name.Length == 0)
             {

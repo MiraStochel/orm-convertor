@@ -4,6 +4,7 @@
   "input": "matrix/DistinctProjection-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "CSharpQuery.cs",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT ol.ProductId AS ProductId\r\nFROM x_c96dfde3a6f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

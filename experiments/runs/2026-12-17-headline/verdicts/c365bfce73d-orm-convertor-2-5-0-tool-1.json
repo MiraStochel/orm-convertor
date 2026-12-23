@@ -4,6 +4,7 @@
   "input": "matrix/CollectionParameter-EFCore",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

@@ -4,6 +4,7 @@
   "input": "matrix/Projection-Dapper",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.Description AS Text, ol.Quantity AS Qty FROM [x_c7bb36442aa_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     }
   ]

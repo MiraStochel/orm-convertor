@@ -31,6 +31,7 @@
   "items": [
     {
       "name": "FindCardPayments",
+      "role": "trap",
       "args": {
         "minAmount": 50
       },
@@ -48,6 +49,7 @@
     },
     {
       "name": "FindCustomersByName_1",
+      "role": "trap",
       "query": "FindCustomersByName",
       "args": {
         "name": "Novak"
@@ -64,6 +66,7 @@
     },
     {
       "name": "FindCustomersByName_2",
+      "role": "trap",
       "query": "FindCustomersByName",
       "args": {
         "name": "Bauer"
@@ -80,6 +83,7 @@
     },
     {
       "name": "FindProductPage",
+      "role": "trap",
       "args": {
         "page": 2,
         "size": 2
@@ -98,6 +102,7 @@
     },
     {
       "name": "FindPremiumProducts",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -113,6 +118,7 @@
     },
     {
       "name": "FindPaymentsOfCustomer",
+      "role": "control",
       "args": {
         "customerId": 2
       },
@@ -129,6 +135,7 @@
     },
     {
       "name": "FindCustomerIdsByEmail",
+      "role": "control",
       "args": {
         "domain": "example.com"
       },
@@ -142,6 +149,7 @@
     },
     {
       "name": "FindDiscontinuedProducts",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [

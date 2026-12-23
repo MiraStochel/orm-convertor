@@ -32,6 +32,28 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
     /// <summary>Java methods are camelCase, so the name of a named query is spelled that way (decision 081).</summary>
     protected override string MethodName => QueryMethodNaming.CamelCase(QueryName, "query");
 
+    /// <summary>The method in a class of the entities' package (decision 267), with the imports of the types it names.</summary>
+    public override string AsFile(ConversionSource artifact)
+    {
+        if (artifact.ContentType != ConversionContentType.JavaQuery)
+        {
+            return base.AsFile(artifact);
+        }
+
+        var package = EntityMaps.Select(map => map.Entity.Namespace).FirstOrDefault(name => !string.IsNullOrEmpty(name));
+        return QueryFile.Java(
+            artifact.Content,
+            "public final class",
+            QueryFile.TypeName(MethodName, "Query", EntityMaps.Select(map => map.Entity.Name)),
+            package,
+            [
+                "jakarta.persistence.EntityManager", "jakarta.persistence.Query", "jakarta.persistence.TypedQuery",
+                .. Profile.QueryImports ?? [],
+                .. QueryFile.JavaTypes,
+            ],
+            [.. EntityMaps.Select(map => string.IsNullOrEmpty(map.Entity.Namespace) ? map.Entity.Name : $"{map.Entity.Namespace}.{map.Entity.Name}")]);
+    }
+
     /// <summary>
     /// JPQL is the one target language of the six that spells a positional parameter, so a
     /// positional parameter stays positional here and is renamed nowhere (decision 083).
@@ -118,7 +140,7 @@ public abstract class AbstractJpaQueryBuilder : AbstractQueryBuilder
                 QueryFeature.Projection);
         }
 
-        if (map is null && !definition)
+        if (map is null && !definition && !IsPairedByConvention(clauses.From.Table))
         {
             Report(
                 ConversionRecordKind.Convention,

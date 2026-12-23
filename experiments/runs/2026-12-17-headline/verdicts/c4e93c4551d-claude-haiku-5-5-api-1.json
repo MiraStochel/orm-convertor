@@ -4,6 +4,7 @@
   "input": "matrix/WindowAggregate-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], [s].[LineNumber], [s].[UnitPrice], (\r\n    SELECT AVG([s1].[UnitPrice])\r\n    FROM [x_c4e93c4551d_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s1]\r\n    WHERE [s1].[ProductId] = [s].[ProductId]) AS [AveragePrice]\r\nFROM [x_c4e93c4551d_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]\r\nWHERE [s].[UnitPrice] > (\r\n    SELECT AVG([s0].[UnitPrice])\r\n    FROM [x_c4e93c4551d_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[ProductId] = [s].[ProductId])",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

@@ -29,6 +29,7 @@
   "items": [
     {
       "name": "FindShipmentsOfOrder",
+      "role": "control",
       "args": {
         "companyId": 1,
         "orderId": 1
@@ -47,6 +48,7 @@
     },
     {
       "name": "FindDeliveredShipments",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -62,6 +64,7 @@
     },
     {
       "name": "FindUnshippedShipments",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -77,6 +80,7 @@
     },
     {
       "name": "FindAllOrdersOfCustomer",
+      "role": "control",
       "args": {
         "customerId": 1
       },
@@ -94,6 +98,7 @@
     },
     {
       "name": "FindRecentOrders",
+      "role": "trap",
       "args": {
         "since": "2025-03-01T00:00:00"
       },
@@ -111,6 +116,7 @@
     },
     {
       "name": "FindFirstOpenOrders",
+      "role": "trap",
       "args": {
         "count": 2
       },
@@ -128,6 +134,7 @@
     },
     {
       "name": "FindCustomersWithNotes",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [

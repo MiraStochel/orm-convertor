@@ -4,6 +4,7 @@
   "input": "matrix/ConcatenationOverANullableColumn-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -61,7 +62,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_cdc13774c93_claude_haiku_5_5_api_1].[ShopCustomers] AS [s]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

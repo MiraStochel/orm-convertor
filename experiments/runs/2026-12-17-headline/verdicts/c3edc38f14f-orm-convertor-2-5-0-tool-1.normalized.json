@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithABoundPrefix-NHibernate",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -88,7 +89,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\n        FROM x_c3edc38f14f_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\n        WHERE p.ProductName LIKE ? + '%'",
-      "seconds": 0.08,
+      "seconds": 0.07,
       "notes": []
     }
   ]

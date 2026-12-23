@@ -31,6 +31,7 @@
   "items": [
     {
       "name": "findEventsWithGroupBookings",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -44,6 +45,7 @@
     },
     {
       "name": "findTicketHolders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -56,6 +58,7 @@
     },
     {
       "name": "findRegularBuyers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -68,6 +71,7 @@
     },
     {
       "name": "findFeaturedNames",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -79,6 +83,7 @@
     },
     {
       "name": "findTicketBuyers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -91,6 +96,7 @@
     },
     {
       "name": "findAverageSeats",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

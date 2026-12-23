@@ -4,6 +4,7 @@
   "input": "matrix/JoinOverTwoColumns-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.Description AS Text, o.CustomerId AS CustomerId\nFROM x_c60b030ab62_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nINNER JOIN x_c60b030ab62_orm_convertor_2_5_0_tool_1_n.ShopOrders o ON o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId\nWHERE o.CustomerId > 0",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     }
   ]

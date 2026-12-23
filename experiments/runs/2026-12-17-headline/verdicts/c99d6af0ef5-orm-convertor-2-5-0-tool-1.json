@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "CSharpQuery.cs",

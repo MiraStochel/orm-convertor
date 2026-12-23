@@ -4,6 +4,7 @@
   "input": "matrix/SetOperationChain-EFCore",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "((SELECT t0.Description FROM x_c1ac380db1c_orm_convertor_2_5_0_tool_1_n.ShopOrderLines t0 WHERE (t0.Quantity > ?) UNION (SELECT t1.ProductName FROM x_c1ac380db1c_orm_convertor_2_5_0_tool_1_n.ShopProducts t1 WHERE (t1.UnitPrice > ?))) EXCEPT (SELECT t2.ProductName FROM x_c1ac380db1c_orm_convertor_2_5_0_tool_1_n.ShopProducts t2 WHERE (t2.UnitPrice < ?)))\n\tbind => [5, 100, 20]",
-      "seconds": 0.21,
+      "seconds": 0.23,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

@@ -20,7 +20,7 @@ public class SummaryAndCheckTests
         var run = new RunFolder(folder);
 
         var a = new Cell(Cell.IdOf("s/I1", "EFCore", "schema"), "s/I1", "EFCore", "schema", "matrix", "k|dotnet>dotnet|c");
-        var b = new Cell(Cell.IdOf("s/I2", "Hibernate", "schema"), "s/I2", "Hibernate", "schema", "matrix", "k|dotnet>java|c");
+        var b = new Cell(Cell.IdOf("s/I2", "Hibernate", "schema"), "s/I2", "Hibernate", "schema", "matrix", "k|dotnet>java|d");
         var a2 = new Cell(Cell.IdOf("s/I1", "EFCore", "no-schema"), "s/I1", "EFCore", "no-schema", "matrix", "k|dotnet>dotnet|c");
         var c = new Cell(Cell.IdOf("v/J1", "MyBatis", "schema"), "v/J1", "MyBatis", "schema", "external", "k|java>java|c");
         Cell.Table([a, b, a2, c]).Write(run.CellsFile);
@@ -63,10 +63,10 @@ public class SummaryAndCheckTests
         Item(a, "model-a", 1, "Y", 3, "differs", 3, "differs", "silent error");
         Item(a, "model-a", 2, "X", 3, "agrees", 3, "agrees", "correct");
         Item(a, "model-a", 2, "Y", 3, "agrees", 3, "agrees", "correct");
-        Item(a, "model-b", 1, "X", 2, "failed", 3, "agrees", "loud failure");
-        Item(a, "model-b", 1, "Y", 2, "failed", 3, "differs", "loud failure");
-        Item(a, "model-b", 2, "X", 0, "missing", 0, "missing", "loud failure");
-        Item(a, "model-b", 2, "Y", 0, "missing", 0, "missing", "loud failure");
+        Item(a, "model-b", 1, "X", 2, "failed", 3, "agrees", "correct");
+        Item(a, "model-b", 1, "Y", 2, "failed", 3, "differs", "rejected");
+        Item(a, "model-b", 2, "X", 0, "missing", 0, "missing", "not delivered");
+        Item(a, "model-b", 2, "Y", 0, "missing", 0, "missing", "not delivered");
         Item(b, "model-a", 1, "X", 3, "agrees", 3, "agrees", "correct");
         Item(b, "model-a", 1, "Y", 3, "agrees", 3, "agrees", "correct");
         Item(a2, "model-a", 1, "X", 3, "differs", 3, "differs");
@@ -88,19 +88,19 @@ public class SummaryAndCheckTests
 
         // Correctness as received, per attempt and best of n, each share with its count and denominator.
         var received = Section(matrixSchema, "### Correctness, verdict as received");
-        Assert.Contains("| `model-a` | attempts whose highest level is 0 (unreadable) | 0/3 (0.0 %) | 0.0 to 0.0 % | 2 |", received);
+        Assert.Contains("| `model-a` | attempts whose highest level is 0 (unreadable) | 0/3 (0.0 %) | 0.0 to 0.0 % | 2 | 2 |", received);
         Assert.Contains("| `model-a` | attempts whose highest level is 3 (accepted) | 3/3 (100.0 %) |", received);
         Assert.Contains("| `model-a` | attempts whose every item agrees | 2/3 (66.7 %) |", received);
-        Assert.Contains("| `model-a` | items that agree, per attempt | 5/6 (83.3 %) | 75.0 to 100.0 % | 2 |", received);
+        Assert.Contains("| `model-a` | items that agree, per attempt | 5/6 (83.3 %) | 75.0 to 100.0 % | 2 | 2 |", received);
         // Best of n stands over the cells where the producer has every attempt judged: cell B has a refused attempt of model-a.
-        Assert.Contains("| `model-a` | cells that reached level 3, best of n | 1/1 (100.0 %) | 100.0 to 100.0 % | 1 of 2, with every attempt |", received);
+        Assert.Contains("| `model-a` | cells that reached level 3, best of n | 1/1 (100.0 %) | none | 1 of 2, with every attempt | 1 |", received);
         Assert.Contains("| `model-a` | cells whose every item agrees, best of n | 1/1 (100.0 %) |", received);
         Assert.Contains("| `model-a` | items that agree, best of n | 2/2 (100.0 %) |", received);
         Assert.Contains("| `model-b` | attempts whose highest level is 0 (unreadable) | 1/2 (50.0 %) |", received);
         Assert.Contains("| `model-b` | attempts whose highest level is 2 (compiled) | 1/2 (50.0 %) |", received);
-        Assert.Contains("| `model-b` | items that agree, per attempt | 0/4 (0.0 %) | 0.0 to 0.0 % | 1 |", received);
+        Assert.Contains("| `model-b` | items that agree, per attempt | 0/4 (0.0 %) | none | 1 | 1 |", received);
         Assert.Contains("Over the 1 cells every producer has a verdict for (as received); a figure best of n over those of them where the producer has every attempt:", received);
-        Assert.Contains("| `model-a` | items that agree, per attempt | 3/4 (75.0 %) | 75.0 to 75.0 % | 1 |", received);
+        Assert.Contains("| `model-a` | items that agree, per attempt | 3/4 (75.0 %) | none | 1 | 1 |", received);
 
         // The second verdict of the same artifacts, after normalization.
         var normalized = Section(matrixSchema, "### Correctness, verdict normalized");
@@ -109,13 +109,13 @@ public class SummaryAndCheckTests
         Assert.Contains("| `model-b` | items that agree, best of n | 1/2 (50.0 %) |", normalized);
 
         // The difference between the producers over the cell both have, and between the variants of one producer.
-        Assert.Contains("| `model-a` minus `model-b` | as received | items that agree, per attempt | 1 | 3/4 (75.0 %) | 0/4 (0.0 %) | +75.0 pp | 75.0 to 75.0 pp |", matrixSchema);
-        Assert.Contains("| `model-a` minus `model-b` | normalized | items that agree, per attempt | 1 | 3/4 (75.0 %) | 1/4 (25.0 %) | +50.0 pp |", matrixSchema);
-        Assert.Contains("| `model-a`, `schema` minus `no-schema` | as received | items that agree, per attempt | 1 | 3/4 (75.0 %) | 0/2 (0.0 %) | +75.0 pp |", summary);
+        Assert.Contains("| `model-a` minus `model-b` | as received | items that agree, per attempt | 1 | 1 | 3/4 (75.0 %) | 0/4 (0.0 %) | +75.0 pp | none |", matrixSchema);
+        Assert.Contains("| `model-a` minus `model-b` | normalized | items that agree, per attempt | 1 | 1 | 3/4 (75.0 %) | 1/4 (25.0 %) | +50.0 pp |", matrixSchema);
+        Assert.Contains("| `model-a`, `schema` minus `no-schema` | as received | items that agree, per attempt | 1 | 1 | 3/4 (75.0 %) | 0/2 (0.0 %) | +75.0 pp |", summary);
 
         // Outcomes, time and cost.
-        Assert.Contains("| `model-a` | 5/6 (83.3 %) | 0/6 (0.0 %) | 0/6 (0.0 %) | 1/6 (16.7 %) | 0/6 (0.0 %) | 0/6 (0.0 %) |", matrixSchema);
-        Assert.Contains("| `model-b` | 0/4 (0.0 %) | 4/4 (100.0 %) |", matrixSchema);
+        Assert.Contains("| `model-a` | 5/6 (83.3 %) | 0/6 (0.0 %) | 0/6 (0.0 %) | 0/6 (0.0 %) | 1/6 (16.7 %) | 0/6 (0.0 %) | 0/6 (0.0 %) |", matrixSchema);
+        Assert.Contains("| `model-b` | 1/4 (25.0 %) | 2/4 (50.0 %) | 1/4 (25.0 %) |", matrixSchema);
         Assert.Contains("| `model-a` | api | all | 3 | 3 | 20.0 | 15.0 | 25.0 | 60.0 | 1.5 (of 1) |", matrixSchema);
         Assert.Contains("| `model-a` | api | first of a cell | 2 | 2 | 20.0 | 15.0 | 25.0 | 40.0 | 1.5 (of 1) |", matrixSchema);
         Assert.Contains("| `model-a` | api | later of a cell | 1 | 1 | 20.0 | 20.0 | 20.0 | 20.0 | |", matrixSchema);
@@ -129,7 +129,7 @@ public class SummaryAndCheckTests
 
         // Populations are never pooled: the cell of `external` has a section and numbers of its own.
         Assert.Contains("| `model-a` | attempts whose highest level is 1 (read) | 1/1 (100.0 %) |", external);
-        Assert.Contains("| `model-a` | items that agree, per attempt | 0/0 | none | 1 |", external);
+        Assert.Contains("| `model-a` | items that agree, per attempt | 0/0 | none | 1 | 1 |", external);
         Assert.Contains("| `model-a` | api | list price | 1 | 1 | | | | | | 0.2000 (of 1) | 0.2000 (0.2000/1 cells) | none (0 items) | none (0 correct items as received) | none (0 correct items normalized) |", external);
         Assert.Contains("| `coldSeconds` | 1 | 1 | 9 | 9 | 9 | 9 |", external);
         Assert.DoesNotContain("model-b` | items", external);
@@ -138,7 +138,7 @@ public class SummaryAndCheckTests
         var header = summary[..summary.IndexOf("\n## ", StringComparison.Ordinal)];
         Assert.StartsWith("# Summary of 2026-12-08-hand\n", header);
         Assert.Contains("| Commit | 0123abc, clean tree |", header);
-        Assert.Contains("2000 resamples of cells, seed `5`", header);
+        Assert.Contains("2000 resamples of clusters of cells, seed `5`", header);
         Assert.DoesNotContain(workspace.Root, summary);
         Assert.DoesNotContain(Path.GetTempPath().TrimEnd('\\', '/'), summary);
         Assert.DoesNotContain(Environment.MachineName, header, StringComparison.OrdinalIgnoreCase);

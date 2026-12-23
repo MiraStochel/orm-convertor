@@ -4,6 +4,7 @@
   "input": "adversarial-tool/MyBatis-EFCore-T1",
   "target": "EFCore",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopProduct.cs",

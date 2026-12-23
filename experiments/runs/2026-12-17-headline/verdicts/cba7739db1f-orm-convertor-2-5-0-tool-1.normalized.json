@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-Hibernate",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -88,7 +89,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\n        FROM x_cba7739db1f_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS d\n        WHERE d.DepartmentId < ALL (SELECT c.ParentDepartmentId FROM x_cba7739db1f_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS c WHERE c.DepartmentId > d.DepartmentId)",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M1",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Country.java",
@@ -153,7 +154,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS [Invoice], DATEDIFF(day, i.IssuedAt, i.PaidAt) AS [Days to pay], CASE WHEN i.PaidAt IS NULL THEN 'no' ELSE 'yes' END AS [Paid] FROM x_c16cc2effb5_claude_haiku_5_5_api_1_n.Invoice AS i",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is spelled FindInvoiceAges"]
     },
     {

@@ -4,6 +4,7 @@
   "input": "matrix/DateArithmetic-Hibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.[CompanyId] AS [CompanyId],\n           o.[OrderId] AS [OrderId],\n           DATEADD(day, 30, o.[PlacedAt]) AS [DueAt],\n           DATEDIFF(hour, CAST('2025-01-01T00:00:00' AS DATETIME2(3)), o.[PlacedAt]) AS [HoursFromNewYear]\n    FROM [x_c9bc84c26a3_claude_haiku_5_5_api_1].[ShopOrders] o\n    WHERE DATEDIFF(day, o.[PlacedAt], CAST('2025-03-01T00:00:00' AS DATETIME2(3))) > 0",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     }
   ]

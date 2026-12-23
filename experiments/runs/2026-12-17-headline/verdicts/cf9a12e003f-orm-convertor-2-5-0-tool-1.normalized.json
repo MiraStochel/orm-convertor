@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-EclipseLink",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_cf9a12e003f_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS d\nWHERE d.DepartmentId < ALL (SELECT c.ParentDepartmentId FROM x_cf9a12e003f_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS c WHERE c.DepartmentId > d.DepartmentId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

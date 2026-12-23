@@ -33,6 +33,7 @@
   "items": [
     {
       "name": "FindPriceHistory",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -46,6 +47,7 @@
     },
     {
       "name": "FindPricesOf",
+      "role": "trap",
       "args": {
         "productId": 1
       },

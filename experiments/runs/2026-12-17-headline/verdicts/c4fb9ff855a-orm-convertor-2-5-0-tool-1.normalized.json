@@ -4,6 +4,7 @@
   "input": "matrix/ArithmeticInAProjection-Hibernate",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT LineNumber, (Quantity * UnitPrice) FROM x_c4fb9ff855a_orm_convertor_2_5_0_tool_1_n.ShopOrderLines",
-      "seconds": 0.18,
+      "seconds": 0.2,
       "notes": []
     }
   ]

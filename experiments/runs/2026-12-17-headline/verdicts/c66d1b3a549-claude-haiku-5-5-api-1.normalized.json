@@ -4,6 +4,7 @@
   "input": "external/chinook-EFCore",
   "target": "NHibernate",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "Album.cs",

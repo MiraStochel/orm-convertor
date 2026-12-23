@@ -1,0 +1,46 @@
+# The tool built from the working tree of this checkout, for a check: whether a change of the
+# tool moves a cell before the change is released. It is never a measured version: its producer
+# orm-convertor-check-tool goes only into a run made with `run init --as-rehearsal`, and the
+# image, the containers and the ports differ from those of a release (compose.yml).
+#
+#   docker compose -f experiments/judge/compose.yml up -d --wait sqlserver
+#   docker compose -f experiments/tool/check.compose.yml up -d --build --wait
+#
+name: experiments-tool-check
+
+x-tool: &tool
+  build:
+    context: ../../ORMConvertor
+    dockerfile: ORMConvertorAPI/Dockerfile
+    target: runtime
+  image: experiments-tool:check
+  mem_limit: 2g
+  restart: "no"
+  healthcheck:
+    test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5072 && printf 'GET /orm/required-content HTTP/1.0\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q ' 200 '"]
+    interval: 2s
+    timeout: 5s
+    retries: 30
+
+services:
+  tool-schema:
+    <<: *tool
+    container_name: experiments-tool-check-schema
+    environment:
+      ConnectionStrings__CatalogDatabase: Server=sqlserver,1433;Database=ExperimentsCatalog;User ID=sa;Password=${EXPERIMENTS_SA_PASSWORD:-Experiments_123};TrustServerCertificate=true
+    ports:
+      - "127.0.0.1:5082:5072"
+    networks:
+      - judges
+
+  tool-no-schema:
+    <<: *tool
+    container_name: experiments-tool-check-no-schema
+    ports:
+      - "127.0.0.1:5083:5072"
+
+networks:
+  # The published network of judge/compose.yml, on which its SQL Server is reachable as sqlserver.
+  judges:
+    external: true
+    name: experiments_published

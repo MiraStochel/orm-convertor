@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-MF1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopClient.cs",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @stateName varchar(16) = 'SHIPPED';\r\n\r\nSELECT [s].[CompanyId], [s].[PurchaseId], [s].[Total]\r\nFROM [x_c8f76e0d8c7_claude_haiku_5_5_api_2_n].[ShopPurchases] AS [s]\r\nWHERE [s].[State] = @stateName",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [c].[ClientId], [c].[Name]\r\nFROM [x_c8f76e0d8c7_claude_haiku_5_5_api_2_n].[Client] AS [c]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

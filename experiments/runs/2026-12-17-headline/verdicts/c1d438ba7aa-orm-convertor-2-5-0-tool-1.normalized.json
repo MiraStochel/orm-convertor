@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -134,7 +135,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopcard1_.CardNumber as col_1_0_ from x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopCards shopcard1_ on  (shopcard1_.CustomerId=shopcustom0_.CustomerId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindCardNumbers; the one in a file of role CSharpQuery (FindCardNumbersQuery) is run"]
     },
     {
@@ -146,7 +147,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopprofil1_.Nickname as col_1_0_ from x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopProfiles shopprofil1_ on  (shopprofil1_.CustomerId=shopcustom0_.CustomerId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindNicknames; the one in a file of role CSharpQuery (FindNicknamesQuery) is run"]
     },
     {
@@ -158,7 +159,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporder0_.CompanyId as col_0_0_, shoporder0_.OrderId as col_1_0_, shopordern1_.Text as col_2_0_ from x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopOrders shoporder0_ inner join x_c1d438ba7aa_orm_convertor_2_5_0_tool_1_n.ShopOrderNotes shopordern1_ on  (shopordern1_.CompanyId=shoporder0_.CompanyId and shopordern1_.OrderId=shoporder0_.OrderId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindOrderNotes; the one in a file of role CSharpQuery (FindOrderNotesQuery) is run"]
     },
     {

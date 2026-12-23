@@ -238,6 +238,11 @@ internal sealed class Judging
                 errors.Add(problem);
             }
 
+            if (errors.Count == 0)
+            {
+                errors.Add("the reply holds no file");
+            }
+
             AllItems("failed", "the reply holds no file");
             return;
         }
@@ -380,7 +385,10 @@ internal sealed class Judging
                 notes.Add(note);
             }
 
-            AllItems("failed", (target == "EFCore" ? "building the EF Core model: " : "building the session factory: ") + Describe(exception));
+            // The verdict states the reason itself: an input without items has no item to carry it.
+            var refusal = (target == "EFCore" ? "building the EF Core model: " : "building the session factory: ") + Describe(exception);
+            errors.Add(refusal);
+            AllItems("failed", refusal);
             return;
         }
 
@@ -1144,6 +1152,12 @@ internal sealed class Judging
             }
 
             parts.Add($"{current.GetType().Name}: {current.Message}");
+            if (current is ReflectionTypeLoadException load)
+            {
+                // Its reasons stand in no inner exception.
+                parts.AddRange(load.LoaderExceptions.OfType<Exception>().Select(Describe).Distinct(StringComparer.Ordinal));
+            }
+
             if (current is AggregateException aggregate && aggregate.InnerExceptions.Count > 1)
             {
                 parts.AddRange(aggregate.InnerExceptions.Select(inner => "  " + Describe(inner)));

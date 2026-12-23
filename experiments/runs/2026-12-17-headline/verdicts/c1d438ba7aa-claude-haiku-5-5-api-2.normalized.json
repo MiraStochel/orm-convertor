@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopcard1_.CardNumber as col_1_0_ from x_c1d438ba7aa_claude_haiku_5_5_api_2_n.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_claude_haiku_5_5_api_2_n.ShopCards shopcard1_ on shopcustom0_.CustomerId=shopcard1_.CustomerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopprofil1_.Nickname as col_1_0_ from x_c1d438ba7aa_claude_haiku_5_5_api_2_n.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_claude_haiku_5_5_api_2_n.ShopProfiles shopprofil1_ on shopcustom0_.CustomerId=shopprofil1_.CustomerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -105,7 +106,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporder0_.CompanyId as col_0_0_, shoporder0_.OrderId as col_1_0_, shopordern1_.Text as col_2_0_ from x_c1d438ba7aa_claude_haiku_5_5_api_2_n.ShopOrders shoporder0_ inner join x_c1d438ba7aa_claude_haiku_5_5_api_2_n.ShopOrderNotes shopordern1_ on shoporder0_.CompanyId=shopordern1_.CompanyId and shoporder0_.OrderId=shopordern1_.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

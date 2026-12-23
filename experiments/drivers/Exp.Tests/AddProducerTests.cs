@@ -82,7 +82,7 @@ public class AddProducerTests
         var cellsFile = workspace.PathOf("cells.tsv");
         Assert.Equal(0, workspace.Exp("sample", "--populations", "matrix", "--targets", "EFCore", "--variants", "schema,tools", "--quota", "1", "--seed", "1", "--out", cellsFile));
         var folder = workspace.PathOf("runs", "tools");
-        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-b", "--attempts", "2", "--protocol", "test"));
+        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-b", "--attempts", "2", "--protocol", "test", "--as-rehearsal"));
         var run = new RunFolder(folder);
 
         // A cell of repair, as `exp repair` adds it after the first round.
@@ -109,9 +109,9 @@ public class AddProducerTests
         Assert.Equal(0, workspace.Exp("sample", "--inputs", workspace.PathOf("inputs"), "--populations", "matrix,external", "--targets", "all",
             "--variants", "schema", "--quota", "1", "--seed", "20261208", "--out", cells));
         var folder = workspace.PathOf("runs", "channels");
-        Assert.Equal(2, workspace.Exp("run", "init", folder, "--cells", cells, "--producers", "model-a,model-b", "--attempts", "3", "--attempts-of", "model-z=1", "--protocol", "test"));
-        Assert.Equal(2, workspace.Exp("run", "init", folder, "--cells", cells, "--producers", "model-a,model-b", "--attempts", "3", "--attempts-of", "model-a=0", "--protocol", "test"));
-        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cells, "--producers", "model-a,model-b", "--attempts", "3", "--attempts-of", "model-a=1", "--protocol", "test"));
+        Assert.Equal(2, workspace.Exp("run", "init", folder, "--cells", cells, "--producers", "model-a,model-b", "--attempts", "3", "--attempts-of", "model-z=1", "--protocol", "test", "--as-rehearsal"));
+        Assert.Equal(2, workspace.Exp("run", "init", folder, "--cells", cells, "--producers", "model-a,model-b", "--attempts", "3", "--attempts-of", "model-a=0", "--protocol", "test", "--as-rehearsal"));
+        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cells, "--producers", "model-a,model-b", "--attempts", "3", "--attempts-of", "model-a=1", "--protocol", "test", "--as-rehearsal"));
 
         var run = new RunFolder(folder);
         var count = run.Cells().Count;

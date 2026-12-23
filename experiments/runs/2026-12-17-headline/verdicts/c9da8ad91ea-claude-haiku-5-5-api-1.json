@@ -4,6 +4,7 @@
   "input": "matrix/JoinBeyondEqualities-NHibernate",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT p.[ProductName] AS [ProductName], ol.[Description] AS [Description]\nFROM [x_c9da8ad91ea_claude_haiku_5_5_api_1].[ShopProducts] AS p\nLEFT JOIN [x_c9da8ad91ea_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol\n    ON ol.[ProductId] = p.[ProductId]\n   AND ol.[UnitPrice] < p.[UnitPrice]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

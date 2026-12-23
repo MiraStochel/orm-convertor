@@ -4,6 +4,7 @@
   "input": "matrix/AggregationGroupingAndHaving-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "CSharpQuery.cs",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId, SUM(ol.Quantity) AS Total, COUNT(*) AS Lines\r\nFROM x_c4869c4539e_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\nGROUP BY ol.ProductId\r\nHAVING SUM(ol.Quantity) > 10",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     }
   ]

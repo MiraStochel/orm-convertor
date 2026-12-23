@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -75,7 +76,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Quantity], [UnitPrice]\nFROM [x_c281b5da252_claude_haiku_5_5_api_3].[ShopOrderLines]\nWHERE [CompanyId] = @companyId AND [OrderId] = @orderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -89,7 +90,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CustomerId], [Name], [Email]\nFROM [x_c281b5da252_claude_haiku_5_5_api_3].[ShopCustomers]\nWHERE [Email] = @email",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -113,7 +114,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\nFROM [x_c281b5da252_claude_haiku_5_5_api_3].[ShopProducts]\nWHERE [UnitPrice] > @minPrice",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

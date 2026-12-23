@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -169,7 +170,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c745bec1e5f_claude_haiku_5_5_api_3.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -201,7 +202,7 @@
       ],
       "error": null,
       "sql": "SELECT CarrierId, Code, Name FROM x_c745bec1e5f_claude_haiku_5_5_api_3.ShopCarriers",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

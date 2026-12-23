@@ -15,7 +15,7 @@ Everything Java runs in a container. The host needs Docker and a shell (Git Bash
 | `Dockerfile` | the image: every dependency resolved and the judge built at image build |
 | `../compose.yml` | the service `sqlserver` (the database of both judges) and the service `judge-java` |
 | `judge.sh` | the judge by its command line, started from the host |
-| `selftest/` | one input, hand-made attempts, the expected results and the script that checks them |
+| `selftest/` | two inputs, hand-made attempts, the expected results and the script that checks them |
 
 ## Pinned versions
 
@@ -100,7 +100,7 @@ docker compose -f judge/compose.yml run --rm -T judge-java \
 ## Container and network
 
 - `compose.yml` has the project name `experiments` and shares nothing with any other compose project.
-- `sqlserver` keeps its data in the volume `experiments_sqlserver-data`, is limited to 2 GB of memory and publishes its port on the host (1450), where the .NET judge reaches it.
+- `sqlserver` keeps its data in the volume `experiments_sqlserver-data`, is limited to 2 GB of memory and publishes its port on the host (1450), where the driver of the tool reaches its catalog database.
 - `judge-java` is limited to 2 GB of memory (the JVM to a 1 GB heap), does not restart and is removed after every run.
 - A reply is untrusted code, and the judge runs it. `judge-java` joins one network only, `judge`, which is internal: the container reaches `sqlserver` and nothing else, not the host and not the internet. `sqlserver` is also on a second network, which carries its published port.
 - The reply reads `experiments/` and cannot write it. It writes the folders of `--out` and `--work` and the schema of its attempt.
@@ -163,7 +163,7 @@ The classes of the reply are loaded by a class loader of their own, one per judg
 | `EclipseLink` | the same unit through `org.eclipse.persistence.jpa.PersistenceProvider`. Platform `SQLServer`, no weaving, no shared cache (shared cache mode `NONE`, `eclipselink.cache.shared.default` `false`): an item reads what the database holds, also after the fixture was loaded again. The first entity manager is opened at once, so a mapping EclipseLink refuses at deployment is refused here. | the same |
 | `MyBatis` | a `Configuration` made in code with default settings (`mapUnderscoreToCamelCase` off, no type alias registered). Every mapper document of the reply is parsed, every interface of the reply is added as a mapper, and every statement is built at once. | a method of a registered mapper interface that is not static |
 
-An exception here leaves the artifact at level 2, verdict `not accepted`. Every item is `failed` with the whole chain of exceptions. Otherwise the artifact is at level 3, verdict `ran`. The classes a persistence unit lists are named in `notes`.
+An exception here leaves the artifact at level 2, verdict `not accepted`. `errors` holds the whole chain of exceptions, down to the innermost, and every item is `failed` with the same text; an input without items has the reason in `errors` alone. Otherwise the artifact is at level 3, verdict `ran`. The classes a persistence unit lists are named in `notes`.
 
 A query the framework refuses when its method is called is the status `failed` of that item. It does not lower `reached`.
 
@@ -269,7 +269,7 @@ Each is noted in the item's `notes` when it is used.
 
 - `attempt` is the name of the attempt folder. `cell` is its leading `c` with ten hexadecimal digits where the name starts so and a `-` follows, otherwise empty. `input` is `<set>/<input>` from the path of the input folder.
 - `files` lists the files of the reply with the name and the role the reply states, before any repair.
-- `errors`: parse and compiler diagnostics, or why the reply holds no file. `notes`: every tolerance used and every file left out. `repairs`: see below.
+- `errors`: the reason of every verdict but `ran`: why the reply holds no file, the parse and compiler diagnostics, or the chain of exceptions of a refused mapping. `notes`: every tolerance used and every file left out. `repairs`: see below.
 - Every item carries every field. A field that has no value is `null`. `expected` and `actual` are row counts.
 - `server` is `SERVERPROPERTY('ProductVersion')` of the server the items ran on (`16.0.…` for the pinned SQL Server 2022), `null` where the judging touched no schema.
 - An input without `items` is judged to level 3, and `items` is empty.
@@ -302,15 +302,15 @@ Repairs 1 to 4 work on the outline of a file: its package statement, its imports
 
 ## Self-test
 
-`selftest/` holds one input over the tables of a small shop (`inputs/shop/lines-Dapper`, fixture and schema in `inputs/shop/_shared/`), the hand-made attempts and `expected.tsv`. It reads nothing outside its folder.
+`selftest/` holds an input over the tables of a small shop (`inputs/shop/lines-Dapper`, fixture and schema in `inputs/shop/_shared/`) and one without items (`inputs/shop/no-items-Dapper`), the hand-made attempts and `expected.tsv`. It reads nothing outside its folder.
 
 ```sh
 bash judge/java/selftest/selftest.sh
 ```
 
-The script judges every row of `expected.tsv` in one batch and fails when the level reached, the verdict, the number of repairs or the status of an item differs. It also fails when the verdict of `hibernate-exit` does not name the end of the JVM, when the verdict of `hibernate-mutates` does not note the changed fixture on exactly one item, when a verdict that ran its items names no server or one that touched no schema names one, and when the comparison of values does not hold for every row of `../values-parity.tsv` (`judge-java --check-values /experiments/judge/values-parity.tsv`). The rows after `hibernate-exit` show that the judgings after a reply that ends the JVM go on. Verdicts and extracted files go to `selftest/work/`, which git ignores.
+The script judges every row of `expected.tsv` in one batch and fails when the level reached, the verdict, the number of repairs or the status of an item differs. It also fails when the verdict of `hibernate-exit` does not name the end of the JVM, when `errors` of a refused mapping lacks the reason of the framework, with items or without, when the verdict of `hibernate-mutates` does not note the changed fixture on exactly one item, when a verdict that ran its items names no server or one that touched no schema names one, and when the comparison of values does not hold for every row of `../values-parity.tsv` (`judge-java --check-values /experiments/judge/values-parity.tsv`). The rows after `hibernate-exit` show that the judgings after a reply that ends the JVM go on. Verdicts and extracted files go to `selftest/work/`, which git ignores.
 
-The items of the input: `FindFiltering` (no argument, returns entities), `FindLinesOfProducts` (an array, a projection), `FindCheapProducts` (a number, a projection, ordered).
+The items of `lines-Dapper`: `FindFiltering` (no argument, returns entities), `FindLinesOfProducts` (an array, a projection), `FindCheapProducts` (a number, a projection, ordered).
 
 | Attempt | Target | As received | Normalized |
 |---|---|---|---|
@@ -322,6 +322,9 @@ The items of the input: `FindFiltering` (no argument, returns entities), `FindLi
 | `hibernate-wrong`: a filter lost in one query, the order turned round in another | `Hibernate` | 3, one item has a row too many, one has the rows in another order, one agrees | |
 | `eclipselink-not-compiled`: a query file calls a method the entity manager does not have | `EclipseLink` | 1, that item failed, the others agree | the same, no repair |
 | `eclipselink-not-accepted`: an entity without an identifier | `EclipseLink` | 2, every item failed | |
+| `eclipselink-not-accepted-no-items`: the same reply for the input without items | `EclipseLink` | 2, the reason in `errors` | |
+| `mybatis-not-accepted-no-items`: a mapper document whose `resultType` names no class, for the input without items | `MyBatis` | 2, the reason in `errors` | |
+| `hibernate-right-no-items`: a right reply for the input without items | `Hibernate` | 3, no item | |
 | `mybatis-partial`: one query is not in the reply | `MyBatis` | 3, that item missing, the others agree | |
 | `hibernate-envelope`: two public classes in one file, a query file named `.txt`, imports left out of three classes | `Hibernate` | 1, every item failed | 3, every item agrees, five repairs |
 | `eclipselink-bare-method`: a query file that holds its imports and a bare method | `EclipseLink` | not in `expected.tsv`: the parser of Java 25 reads a file without a class as a compact source file, and whether it stops at level 0 or 1 is not fixed here | 3, every item agrees, one repair |

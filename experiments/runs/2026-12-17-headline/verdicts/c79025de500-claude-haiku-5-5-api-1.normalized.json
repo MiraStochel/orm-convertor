@@ -4,6 +4,7 @@
   "input": "matrix/CaseOverExistsInAProjection-EFCore",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -29,7 +30,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.[LineNumber] AS [LineNumber],\n       CASE WHEN EXISTS (\n           SELECT 1\n           FROM [x_c79025de500_claude_haiku_5_5_api_1_n].[ShopOrderLineAllocations] a\n           WHERE a.[CompanyId] = ol.[CompanyId]\n             AND a.[OrderId] = ol.[OrderId]\n             AND a.[LineNumber] = ol.[LineNumber]\n       ) THEN 1 ELSE 0 END AS [IsAllocated]\nFROM [x_c79025de500_claude_haiku_5_5_api_1_n].[ShopOrderLines] ol\nWHERE ol.[Quantity] > 1",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

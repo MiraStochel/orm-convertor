@@ -371,13 +371,16 @@ export const getSede = () => getJson("sede");
  * declaredSourceDialect is optional on the way in and null means the source declares
  * nothing, which reads as it always did (decision 088); the field is sent only when it has
  * a value, so an undeclared conversion is byte for byte the request it was before.
+ * wholeFiles asks for every query method inside a complete source file (decision 267) and is
+ * sent the same way, only when it is asked for.
  */
-export const convert = async (sourceOrm, targetOrm, sources, declaredSourceDialect = null) =>
+export const convert = async (sourceOrm, targetOrm, sources, declaredSourceDialect = null, wholeFiles = false) =>
   (await post("convert", {
     sourceOrm,
     targetOrm,
     sources,
     ...(declaredSourceDialect == null ? {} : { declaredSourceDialect }),
+    ...(wholeFiles ? { wholeFiles } : {}),
   })).json();
 
 /** POST /advisor/run - needs the native ILP solver, available only in the Docker image. */

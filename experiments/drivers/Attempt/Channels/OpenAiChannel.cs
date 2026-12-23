@@ -13,7 +13,15 @@ namespace Experiments.Drivers.Attempts.Channels;
 /// </summary>
 internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(producer)
 {
-    private static readonly HashSet<string> Settings = new(StringComparer.Ordinal) { "reasoningTokensInOutput", "timeoutSeconds", "headers", "maxToolCalls" };
+    private static readonly HashSet<string> Settings = new(StringComparer.Ordinal) { "reasoningTokensInOutput", "timeoutSeconds", "headers", "maxToolCalls", "outputCapField" };
+
+    /// <summary>The field of the request that carries the output cap: <c>max_tokens</c>, or the one <c>extra.outputCapField</c> names (<c>max_completion_tokens</c> for the reasoning models of the vendor of the protocol).</summary>
+    private string OutputCapField => Producer.Extra["outputCapField"]?.ToString() switch
+    {
+        null or "max_tokens" => "max_tokens",
+        "max_completion_tokens" => "max_completion_tokens",
+        _ => throw new DriverException($"{Producer.File}: \"extra.outputCapField\" is max_tokens or max_completion_tokens."),
+    };
 
     protected override ISet<string> DriverFields => Settings;
 
@@ -40,7 +48,7 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
 
         if (Producer.MaxTokens is int cap)
         {
-            body["max_tokens"] = cap;
+            body[OutputCapField] = cap;
         }
 
         if (Producer.Seed is long seed)

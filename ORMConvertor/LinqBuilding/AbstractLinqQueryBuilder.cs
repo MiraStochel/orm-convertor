@@ -174,7 +174,7 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
             : IsDefinition(materialized) ? null : EntityFor(materialized)?.Entity.Name ?? SingularOf(materialized);
         artifact.Source.Append(definition ? Variables[clauses.From.Table] : Root(entity!));
 
-        if (map is null && !definition)
+        if (map is null && !definition && !IsPairedByConvention(clauses.From.Table))
         {
             Report(
                 ConversionRecordKind.Convention,
@@ -435,6 +435,7 @@ public abstract class AbstractLinqQueryBuilder : AbstractQueryBuilder
         }
 
         var innerVisitor = NewVisitor(inner, visitor);
+        innerVisitor.InCorrelatedJoin = correlatedTo is not null;
 
         var savedScope = scope;
         var savedVisitor = visitor;

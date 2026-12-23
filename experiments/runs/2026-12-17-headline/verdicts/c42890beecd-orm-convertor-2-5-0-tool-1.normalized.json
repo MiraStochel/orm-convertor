@@ -4,6 +4,7 @@
   "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-EFCore",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.ProductName, COUNT(t1.CompanyId) FROM x_c42890beecd_orm_convertor_2_5_0_tool_1_n.ShopProducts t0, x_c42890beecd_orm_convertor_2_5_0_tool_1_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId, t0.ProductName ORDER BY COUNT(t1.CompanyId) DESC, t0.ProductId ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [0, 3]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

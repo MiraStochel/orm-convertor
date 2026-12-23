@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Venue.java",

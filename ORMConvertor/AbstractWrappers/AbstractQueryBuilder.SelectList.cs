@@ -38,7 +38,11 @@ public abstract partial class AbstractQueryBuilder
     /// scope over a join leaves it bare. Qualifying it with the first table of the join, which
     /// the readers used to do, wrote a different column, or one the database refuses; giving a
     /// correlated subquery's outer column the subquery's own table did the same. An ordering
-    /// key that names the alias of a projection is that alias and no column. Walks every scope
+    /// key that names the alias of a projection is that alias and no column. A property maps a
+    /// column by its bare name only as far as the catalog does not deny it
+    /// (<see cref="PropertyMap.InCatalog"/>), and beside a row the mapping does not describe
+    /// only where the source or the catalog states the column: the property of a class filled
+    /// from a join may stand for a column of the other table. Walks every scope
     /// the way the typing of temporal literals does; the maps a scope resolves through are
     /// those of its own aliases, the enclosing ones beneath them.
     /// </summary>
@@ -58,13 +62,16 @@ public abstract partial class AbstractQueryBuilder
         IReadOnlyList<IReadOnlyList<(string Alias, EntityMap? Map)>> inner = declared.Count == 0 ? outerScopes : [here, .. outerScopes];
         var feature = QueryFeature.Projection;
 
-        // The owner of a bare column in this scope, or null to leave it bare.
+        // The owner of a bare column in this scope, or null to leave it bare. A property the
+        // catalog has no column for gives way to a row with a better claim, not to a row with
+        // none: where nothing else maps the column, the class of the source is what is known.
         string? OwnerOf(string column)
         {
-            foreach (var scope in inner)
+            foreach (var (scope, denied) in inner.Select(scope => (scope, false)).Concat(inner.Select(scope => (scope, true))))
             {
+                var undescribed = scope.Any(row => row.Map is null);
                 var owners = scope
-                    .Where(row => row.Map is { } map && MapsColumn(map, column))
+                    .Where(row => row.Map is { } map && MapsColumn(map, column, stated: undescribed && scope.Count > 1, denied))
                     .Select(row => row.Alias)
                     .Distinct(StringComparer.OrdinalIgnoreCase)
                     .ToList();
@@ -83,7 +90,7 @@ public abstract partial class AbstractQueryBuilder
                     return null;
                 }
 
-                if (scope.Any(row => row.Map is null))
+                if (undescribed)
                 {
                     break;
                 }
@@ -156,9 +163,16 @@ public abstract partial class AbstractQueryBuilder
         return result;
     }
 
-    /// <summary>Whether the entity maps the column: a scalar property maps it, or an owning reference holds it as a part of its foreign key.</summary>
-    private static bool MapsColumn(EntityMap map, string column)
-        => ColumnMember.ScalarOf(map, column) is not null || ColumnMember.HeldBy(map, column) is not null;
+    /// <summary>
+    /// Whether the entity maps the column: a scalar property maps it, unless the catalog has no
+    /// such column, or an owning reference holds it as a part of its foreign key. With
+    /// <paramref name="stated"/> a property without a stated column counts only where the
+    /// catalog confirmed it; with <paramref name="denied"/> one the catalog has no column for
+    /// counts too.
+    /// </summary>
+    private static bool MapsColumn(EntityMap map, string column, bool stated, bool denied)
+        => ColumnMember.ScalarOf(map, column) is { } scalar && (denied || scalar.InCatalog != false) && (!stated || scalar.ColumnName is not null || scalar.InCatalog == true)
+           || ColumnMember.HeldBy(map, column) is not null;
 
     /// <summary>
     /// The rules of one scope's select list, held once for every target before the clauses

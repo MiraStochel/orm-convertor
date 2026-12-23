@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Group.cs",
@@ -89,7 +90,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT s.[Key], s.[Value]\r\nFROM [x_c243eb99112_claude_haiku_5_5_api_2].[Setting] s\r\nWHERE s.[Key] = ?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

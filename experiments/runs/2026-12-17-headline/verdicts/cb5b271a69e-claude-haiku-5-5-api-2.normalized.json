@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -73,7 +74,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.PaymentId, p.OrderId, p.Amount, p.CardLast4\nFROM x_cb5b271a69e_claude_haiku_5_5_api_2_n.Payments AS p\nWHERE p.PaymentType = 'Shop.CardPayment'\n  AND p.Amount >= @minAmount",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -87,7 +88,7 @@
       ],
       "error": null,
       "sql": "SELECT p.PaymentId, p.OrderId, p.Amount\nFROM x_cb5b271a69e_claude_haiku_5_5_api_2_n.Payments AS p\nWHERE p.Amount >= @limit",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -116,7 +117,7 @@
       ],
       "error": null,
       "sql": "SELECT o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\nFROM x_cb5b271a69e_claude_haiku_5_5_api_2_n.ShopOrders AS o\nWHERE DATEPART(week, o.PlacedAt) = @week",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

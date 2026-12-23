@@ -139,7 +139,7 @@ REPORT:
   "assumptions": [
     "Shop.hbm.xml maps Payment with the discriminator PaymentType but maps neither CardPayment nor BankTransfer; their discriminator values are in a mapping not in the input, so FindCardPayments takes the value as a parameter.",
     "PaymentLimits.ReviewThreshold is not in the input; FindPaymentsForReview takes it as a parameter.",
-    "week() is no function of NHibernate 5.7 HQL and MsSql2012Dialect does not register it; the application registers it in a dialect not in the input, so whether it is the ISO week or SQL Server’s week is unknown and FindOrdersInWeek is not translated."
+    "week() is no function of NHibernate 5.7 HQL and MsSql2012Dialect does not register it; the application registers it in a dialect not in the input, so which week it counts (the ISO week, SQL Server’s week, a week of the company’s own year) is unknown and FindOrdersInWeek is not translated."
   ]
 }
 ```

@@ -4,6 +4,7 @@
   "input": "matrix/CaseOverExistsInAProjection-EFCore",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.LineNumber, CASE  WHEN EXISTS (SELECT ? FROM x_ce2dc5ce50c_orm_convertor_2_5_0_tool_1_n.ShopOrderLineAllocations t1 WHERE (((t1.CompanyId = t0.CompanyId) AND (t1.OrderId = t0.OrderId)) AND (t1.LineNumber = t0.LineNumber))) THEN ? ELSE ? END FROM x_ce2dc5ce50c_orm_convertor_2_5_0_tool_1_n.ShopOrderLines t0 WHERE (t0.Quantity > ?)\n\tbind => [1, 1, 0, 1]",
-      "seconds": 0.17,
+      "seconds": 0.15,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

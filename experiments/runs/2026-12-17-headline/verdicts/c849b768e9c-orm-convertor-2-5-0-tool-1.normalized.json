@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubquery-MyBatis",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_c849b768e9c_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nWHERE ol.UnitPrice > (SELECT AVG(p.UnitPrice) FROM x_c849b768e9c_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p WHERE p.UnitPrice > 1)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

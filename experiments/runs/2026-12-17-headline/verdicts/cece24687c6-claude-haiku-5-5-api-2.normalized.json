@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveDescentOfAHierarchy-Dapper",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH DepartmentTree AS (\n    SELECT d.DepartmentId AS DepartmentId, d.Name AS Name, 0 AS Depth\n    FROM x_cece24687c6_claude_haiku_5_5_api_2_n.ShopDepartments AS d\n    WHERE d.ParentDepartmentId IS NULL\n    UNION ALL\n    SELECT c.DepartmentId, c.Name, t.Depth + 1\n    FROM x_cece24687c6_claude_haiku_5_5_api_2_n.ShopDepartments AS c\n    JOIN DepartmentTree AS t ON c.ParentDepartmentId = t.DepartmentId)\nSELECT t.DepartmentId AS DepartmentId, t.Name AS Name, t.Depth AS Depth\nFROM DepartmentTree AS t\nWHERE t.Depth >= 2",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

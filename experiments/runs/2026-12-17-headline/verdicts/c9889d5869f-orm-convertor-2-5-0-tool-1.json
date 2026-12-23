@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveDescentOfAHierarchy-MyBatis",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

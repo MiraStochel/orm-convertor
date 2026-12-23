@@ -43,6 +43,8 @@ public class NHibernateHqlQueryBuilder : AbstractQueryBuilder
 
     public override TargetFrameworkDescriptor Descriptor => NHibernateDescriptor.Instance;
 
+    protected override IReadOnlyList<string> FileUsings => ["NHibernate", "NHibernate.Linq"];
+
     /// <summary>What HQL does not speak goes out as native SQL through CreateSQLQuery (decision 113).</summary>
     protected override AbstractQueryBuilder NativeSqlBuilder() => new NHibernateNativeSqlQueryBuilder();
 
@@ -88,7 +90,7 @@ public class NHibernateHqlQueryBuilder : AbstractQueryBuilder
         // appears in the output, which is the clearest single sign that this is not SQL.
         artifact.Source.Append($"from {written ?? entity} {alias}");
 
-        if (map is null)
+        if (map is null && !IsPairedByConvention(clauses.From.Table))
         {
             Report(
                 ConversionRecordKind.Convention,

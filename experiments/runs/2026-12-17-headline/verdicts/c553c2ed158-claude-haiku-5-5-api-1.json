@@ -4,6 +4,7 @@
   "input": "matrix/ConstantOfAMoment-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c553c2ed158_claude_haiku_5_5_api_1].[ShopOrders] AS [s]\r\nWHERE [s].[PlacedAt] > '2025-01-01T00:00:00.0000000'",
-      "seconds": 0.03,
+      "seconds": 0.05,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, COUNT(*) AS Lines\nFROM x_c745bec1e5f_claude_haiku_5_5_api_3_n.ShopProducts AS p\nINNER JOIN x_c745bec1e5f_claude_haiku_5_5_api_3_n.ShopOrderLines AS ol ON ol.ProductId = p.ProductId\nGROUP BY p.ProductId\nHAVING MIN(ol.UnitPrice) < 100",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

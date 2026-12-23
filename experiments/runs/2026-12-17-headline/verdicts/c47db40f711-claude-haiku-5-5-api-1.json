@@ -4,6 +4,7 @@
   "input": "external/cofoundry-EFCore",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Locale.java",

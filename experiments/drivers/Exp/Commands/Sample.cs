@@ -10,8 +10,8 @@ internal static class Sample
 {
     public static readonly Command Command = new(
         "sample",
-        "sample --inputs <root> --populations <list> [--all <populations taken whole>] --targets <all|list> --variants <list> --quota <n per stratum> --seed <n> --out <cells.tsv>",
-        ["inputs", "populations", "all", "targets", "variants", "quota", "seed", "out"],
+        "sample --inputs <root> --populations <list> [--all <populations taken whole>] --targets <all|list> --variants <list> --quota <n per stratum> --seed <n> --out <cells.tsv> | sample --rehearsal-of <cells.tsv,…> --out <cells.tsv>",
+        ["inputs", "populations", "all", "targets", "variants", "quota", "seed", "out", "rehearsal-of"],
         [],
         Run);
 
@@ -24,6 +24,20 @@ internal static class Sample
     private static int Run(Arguments arguments, Context context)
     {
         arguments.NoMoreThan(0);
+        if (arguments.List("rehearsal-of") is { Length: > 0 } lists)
+        {
+            if (new[] { "inputs", "populations", "all", "targets", "variants", "quota", "seed" }.FirstOrDefault(option => arguments.Option(option) is not null) is { } other)
+            {
+                throw new ExpException($"--rehearsal-of draws from the lists it names: --{other} does not go with it.");
+            }
+
+            var missing = lists.FirstOrDefault(list => !File.Exists(list));
+            var chosen = OfRehearsal([.. lists.SelectMany(list => missing is null ? Cell.Read(list) : throw new ExpException($"{missing} was not found."))]);
+            Cell.Table(chosen).Write(arguments.Required("out"));
+            context.Out.WriteLine($"{chosen.Count} cells for a rehearsal: {string.Join(", ", chosen.GroupBy(cell => cell.Population).Select(group => $"{group.Key} {group.Count()}"))}.");
+            return 0;
+        }
+
         var layout = Layout.Find(context, arguments.Option("inputs"));
         var frameworks = Frameworks.Load(layout);
         var root = arguments.Option("inputs") ?? layout.Inputs;
@@ -100,6 +114,31 @@ internal static class Sample
         }
 
         return 0;
+    }
+
+    /// <summary>
+    /// The cells of a rehearsal of the runs over the given lists: one of every population and variant,
+    /// each with the target taken least often so far, and one more for every target still without a
+    /// cell. Among equals the smallest cell id wins, which is a hash: the choice looks at nothing of the input.
+    /// </summary>
+    internal static List<Cell> OfRehearsal(IReadOnlyList<Cell> cells)
+    {
+        var byId = cells.DistinctBy(cell => cell.Id).OrderBy(cell => cell.Id, StringComparer.Ordinal).ToList();
+        var chosen = new List<Cell>();
+        foreach (var group in byId
+            .GroupBy(cell => (cell.Population, cell.Variant))
+            .OrderBy(group => group.Key.Population, StringComparer.Ordinal)
+            .ThenBy(group => group.Key.Variant, StringComparer.Ordinal))
+        {
+            chosen.Add(group.OrderBy(cell => chosen.Count(taken => taken.Target == cell.Target)).First());
+        }
+
+        foreach (var target in byId.Select(cell => cell.Target).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).Where(target => chosen.All(cell => cell.Target != target)).ToList())
+        {
+            chosen.Add(byId.First(cell => cell.Target == target));
+        }
+
+        return [.. chosen.OrderBy(cell => cell.Input, StringComparer.Ordinal).ThenBy(cell => cell.Target, StringComparer.Ordinal).ThenBy(cell => cell.Variant, StringComparer.Ordinal)];
     }
 
     /// <summary>

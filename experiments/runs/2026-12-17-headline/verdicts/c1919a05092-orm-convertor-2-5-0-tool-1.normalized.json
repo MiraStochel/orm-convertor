@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -92,7 +93,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND AS [Label]\r\nFROM [x_c1919a05092_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]",
-      "seconds": 0.62,
+      "seconds": 0.66,
       "notes": []
     },
     {
@@ -104,7 +105,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], [s].[ProductName], (\r\n    SELECT MAX([s2].[c])\r\n    FROM (\r\n        SELECT COALESCE(STRING_AGG([s1].[Description], N'; ') WITHIN GROUP (ORDER BY [s1].[LineNumber]), N'') AS [c]\r\n        FROM (\r\n            SELECT [s0].[LineNumber], [s0].[Description], 1 AS [Key]\r\n            FROM [x_c1919a05092_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]\r\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 2\r\n        ) AS [s1]\r\n        GROUP BY [s1].[Key]\r\n    ) AS [s2]) AS [Descriptions]\r\nFROM [x_c1919a05092_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]\r\nWHERE [s].[UnitPrice] > 20.0",
-      "seconds": 0.27,
+      "seconds": 0.3,
       "notes": []
     },
     {
@@ -128,7 +129,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name]\r\nFROM [x_c1919a05092_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]\r\nWHERE CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' ' + COALESCE([s].[Notes], N'')\r\nEND LIKE N'%e%'",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -140,7 +141,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT a.CompanyId AS CompanyId, a.OrderId AS OrderId, a.LineNumber AS LineNumber, STRING_AGG(a.Notes, '; ') WITHIN GROUP (ORDER BY a.AllocationId ASC) AS Notes\r\nFROM x_c1919a05092_orm_convertor_2_5_0_tool_1_n.ShopOrderLineAllocations AS a\r\nGROUP BY a.CompanyId, a.OrderId, a.LineNumber\r\n",
-      "seconds": 0.1,
+      "seconds": 0.12,
       "notes": []
     },
     {
@@ -152,7 +153,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1919a05092_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]\r\nWHERE [s].[ProductId] >= (\r\n    SELECT MAX([s2].[c])\r\n    FROM (\r\n        SELECT COALESCE(SUM([s1].[LinkId]), 0) AS [c]\r\n        FROM (\r\n            SELECT [s0].[LinkId], 1 AS [Key]\r\n            FROM [x_c1919a05092_orm_convertor_2_5_0_tool_1_n].[ShopProductLinks] AS [s0]\r\n            WHERE [s0].[FromProductId] = [s].[ProductId]\r\n        ) AS [s1]\r\n        GROUP BY [s1].[Key]\r\n    ) AS [s2])",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -164,7 +165,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], COALESCE(CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND, [s].[Name]) AS [DisplayName]\r\nFROM [x_c1919a05092_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

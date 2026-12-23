@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.OrderId as col_0_0_, user1_.Login as col_1_0_ from x_c53e3198e66_claude_haiku_5_5_api_3_n.[Order] order0_ inner join x_c53e3198e66_claude_haiku_5_5_api_3_n.[User] user1_ on order0_.UserId=user1_.UserId inner join x_c53e3198e66_claude_haiku_5_5_api_3_n.[Group] group2_ on user1_.GroupId=group2_.GroupId where group2_.Name=?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -73,7 +74,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select setting0_.[Key] as col_0_0_, setting0_.Value as col_1_0_ from x_c53e3198e66_claude_haiku_5_5_api_3_n.Setting setting0_ where setting0_.[Key]=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.OrderId as col_0_0_, order0_.[Unit Price]*order0_.Quantity as col_1_0_ from x_c53e3198e66_claude_haiku_5_5_api_3_n.[Order] order0_",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["Amount: the reference gives decimal (Decimal), the query integer (Int32)"]
     },
     {

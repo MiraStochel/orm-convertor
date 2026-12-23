@@ -1,0 +1,42 @@
+{
+  "note": "The tool built from the working tree by tool/check.compose.yml, for a check and never for a measured result: \"check\" keeps the producer out of every run that is not a rehearsal. No version is named, so the ledger holds the one the instances report. It shares the database ExperimentsCatalog and its schema exp with the producers of the releases: one of them runs at a time. extra.wholeFiles asks for every query as a whole file with its namespace, its imports and a type around the method.",
+  "key": "orm-convertor-check-tool",
+  "kind": "tool",
+  "channel": "tool",
+  "protocol": "orm-convertor-http",
+  "url": "http://localhost:5082/orm",
+  "check": true,
+  "machine": {
+    "watts": 30,
+    "usdPerKwh": 0.2
+  },
+  "extra": {
+    "wholeFiles": true,
+    "urlNoSchema": "http://localhost:5083/orm",
+    "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",
+    "catalogSchema": "exp",
+    "readyUrl": "http://localhost:5082/orm/required-content",
+    "readyUrlNoSchema": "http://localhost:5083/orm/required-content",
+    "stopCommand": [
+      "docker",
+      "stop",
+      "experiments-tool-check-schema"
+    ],
+    "startCommand": [
+      "docker",
+      "start",
+      "experiments-tool-check-schema"
+    ],
+    "stopCommandNoSchema": [
+      "docker",
+      "stop",
+      "experiments-tool-check-no-schema"
+    ],
+    "startCommandNoSchema": [
+      "docker",
+      "start",
+      "experiments-tool-check-no-schema"
+    ],
+    "timeoutSeconds": 600
+  }
+}

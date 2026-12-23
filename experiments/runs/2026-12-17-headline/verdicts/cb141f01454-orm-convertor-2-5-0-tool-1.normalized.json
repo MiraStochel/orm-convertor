@@ -4,6 +4,7 @@
   "input": "matrix/ScalarParameter-Hibernate",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -88,7 +89,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\n        FROM x_cb141f01454_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\n        WHERE ol.Quantity >= ?",
-      "seconds": 0.12,
+      "seconds": 0.1,
       "notes": []
     }
   ]

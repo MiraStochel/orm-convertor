@@ -54,7 +54,8 @@ internal static class PromptsRender
     {
         var frameworks = Frameworks.Load(layout);
         CorpusLibrary? library = null;
-        var renderer = new Renderer(frameworks, layout.Forbidden(), () => library ??= layout.Corpus());
+        FewShot? examples = null;
+        var renderer = new Renderer(frameworks, layout.Forbidden(), () => library ??= layout.Corpus(), () => examples ??= FewShot.Load(layout));
         var loadedTemplates = new Dictionary<string, Template>(StringComparer.Ordinal);
         var loadedInputs = new Dictionary<string, Input>(StringComparer.Ordinal);
         var prompts = new Dictionary<string, string>(StringComparer.Ordinal);

@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U2",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -73,7 +74,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount], p.[CardLast4]\nFROM [x_cbd709a0ed1_claude_haiku_5_5_api_3].[Payments] AS p\nWHERE p.[PaymentType] = N'CardPayment'\n  AND p.[Amount] >= @minAmount",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount]\nFROM [x_cbd709a0ed1_claude_haiku_5_5_api_3].[Payments] AS p\nWHERE p.[OrderId] = @orderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -114,7 +115,7 @@
       ],
       "error": null,
       "sql": "SELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_cbd709a0ed1_claude_haiku_5_5_api_3].[ShopOrders] AS o\nWHERE DATEPART(week, o.[PlacedAt]) = @week",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -126,7 +127,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_cbd709a0ed1_claude_haiku_5_5_api_3].[ShopOrders] AS o\nWHERE o.[CustomerId] = @customerId\nORDER BY o.[PlacedAt], o.[OrderId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

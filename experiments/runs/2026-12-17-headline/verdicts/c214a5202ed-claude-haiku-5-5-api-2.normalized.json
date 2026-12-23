@@ -4,6 +4,7 @@
   "input": "external/keycloak-Hibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "ClientEntity.cs",

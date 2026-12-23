@@ -184,6 +184,39 @@ class ResultMappingClaimsTest {
         assertTrue(innermost(missing).contains("does not contain value for claims.EntityMapper.Row"), innermost(missing));
     }
 
+    // ---- decision 266: the name of a column read as a path ----------------------------------
+
+    /** At a dot a row under resultType="map" nests a map, and the name itself carries no value. */
+    @Test
+    void aDotInTheNameOfAColumnNestsTheRow() {
+        String document = mapper("claims.Dotted", "<select id=\"s\" resultType=\"map\">SELECT 5 AS [Ave. score], 7 AS Other</select>");
+
+        Map<?, ?> row = (Map<?, ?>) first(List.of(document), "claims.Dotted.s", null);
+        assertNull(row.get("Ave. score"));
+        assertEquals(Map.of(" score", 5), row.get("Ave"));
+        assertEquals(7, row.get("Other"));
+    }
+
+    /** A bracket is an index into a list nobody made, and a dotted name beside the name before its dot has no map to nest into: both fail. */
+    @Test
+    void aBracketAndAColumnUnderAnotherFail() {
+        String bracket = mapper("claims.Bracket", "<select id=\"s\" resultType=\"map\">SELECT 5 AS [a[0]]], 7 AS Other</select>");
+        assertTrue(innermost(assertThrows(RuntimeException.class, () -> first(List.of(bracket), "claims.Bracket.s", null))).contains("because the property 'a' is null"));
+
+        String under = mapper("claims.Under", "<select id=\"s\" resultType=\"map\">SELECT 5 AS [Q], 7 AS [Q.Other]</select>");
+        assertTrue(innermost(assertThrows(RuntimeException.class, () -> first(List.of(under), "claims.Under.s", null))).contains("There is no setter for property named 'Other'"));
+    }
+
+    /** Any other character stands in a name as it is. */
+    @Test
+    void anotherCharacterStandsInTheName() {
+        String document = mapper("claims.Spaced", "<select id=\"s\" resultType=\"map\">SELECT 5 AS [Plain name], 7 AS [x#y$z]</select>");
+
+        Map<?, ?> row = (Map<?, ?>) first(List.of(document), "claims.Spaced.s", null);
+        assertEquals(5, row.get("Plain name"));
+        assertEquals(7, row.get("x#y$z"));
+    }
+
     private static String innermost(Throwable thrown) {
         Throwable root = thrown;
         while (root.getCause() != null) {

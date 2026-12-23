@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithABoundPrefix-Hibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @p nvarchar(4000) = N'W%';\r\n\r\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_c9af4916c53_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] LIKE @p",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

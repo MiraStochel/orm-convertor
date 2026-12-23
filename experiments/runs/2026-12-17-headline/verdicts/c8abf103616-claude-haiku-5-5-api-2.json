@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-NHibernate",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -29,7 +30,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\nFROM x_c8abf103616_claude_haiku_5_5_api_2.ShopOrderLines AS ol\nWHERE ol.ProductId IN (\n    SELECT ol2.ProductId\n    FROM x_c8abf103616_claude_haiku_5_5_api_2.ShopOrderLines AS ol2\n    INNER JOIN x_c8abf103616_claude_haiku_5_5_api_2.ShopOrders AS o\n        ON o.CompanyId = ol2.CompanyId AND o.OrderId = ol2.OrderId\n    WHERE o.CustomerId > 1)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

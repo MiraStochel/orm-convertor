@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-EclipseLink",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId, d.ParentDepartmentId, d.Name FROM x_c440c0313fe_claude_haiku_5_5_api_3_n.ShopDepartments AS d WHERE d.DepartmentId < ALL (SELECT c.ParentDepartmentId FROM x_c440c0313fe_claude_haiku_5_5_api_3_n.ShopDepartments AS c WHERE c.DepartmentId > d.DepartmentId)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

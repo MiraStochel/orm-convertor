@@ -4,6 +4,7 @@
   "input": "matrix/OuterJoinWithAFilterInOn-EclipseLink",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductName as col_0_0_, shoporderl1_.Description as col_1_0_ from x_c479b62a617_claude_haiku_5_5_api_1.ShopProducts shopproduc0_ left outer join x_c479b62a617_claude_haiku_5_5_api_1.ShopOrderLines shoporderl1_ on  (shoporderl1_.ProductId=shopproduc0_.ProductId and shoporderl1_.Quantity>5)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

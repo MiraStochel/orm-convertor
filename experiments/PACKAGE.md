@@ -22,7 +22,7 @@ A package holds no program. Attempts over `api`, `local` or a client a driver se
 
 A package never holds reference rows, fixture data, the list of difficulties of a cell, an artifact of another producer, or a result. Prompt and attempt names are opaque identifiers: they name no category, no population and no expected difficulty.
 
-The one exception is the prompt of a repair round: it holds the first prompt of the same producer's attempt, that attempt's reply and what the judge found in it, never the reference rows (`METHODOLOGY.md` 4.1). It is a new request like any other, and a package carries it. The variant `tools` needs a driver that runs the tools of the request, so a package does not carry its attempts. A prompt of the variant `docs` holds excerpts of the documentation of the target and nothing of the reference; it is self-contained, and a package carries it with the notices of the documentation.
+The one exception is the prompt of a repair round: it holds the first prompt of the same producer's attempt, that attempt's reply and what the judge found in it, never the reference rows (`METHODOLOGY.md` 4.1). It is a new request like any other, and a package carries it. The variant `tools` needs a driver that runs the tools of the request, so a package does not carry its attempts. A prompt of `few-shot` holds a worked example over a domain no input has, and a package carries it. A prompt of the variant `docs` holds excerpts of the documentation of the target and nothing of the reference; it is self-contained, and a package carries it with the notices of the documentation.
 
 ## The ledger
 

@@ -54,6 +54,28 @@ internal sealed partial class Template
         return File.Exists(file) ? new Template(id, Text.Read(file)) : throw new ExpException($"The template {id} was not found in prompts/.");
     }
 
+    /// <summary>The settings of the caller: the lines for every target, then those of the target.</summary>
+    public string Environment(string framework) =>
+        sections.TryGetValue("environment", out var common) && sections.TryGetValue("environment " + framework, out var own)
+            ? common + "\n" + own
+            : throw new ExpException($"The template {Id} lacks the section '=== environment ===' or '=== environment {framework} ==='.");
+
+    /// <summary>
+    /// The default template of a variant: the one with the highest number among the files
+    /// `prompts/&lt;variant&gt;-&lt;number&gt;.md`.
+    /// </summary>
+    public static string Newest(Layout layout, string variant)
+    {
+        var form = new Regex($"^{Regex.Escape(variant)}-([0-9]+)$", RegexOptions.CultureInvariant);
+        return Directory.EnumerateFiles(layout.Prompts, variant + "-*.md")
+            .Select(file => Path.GetFileNameWithoutExtension(file))
+            .Select(name => (Name: name, Match: form.Match(name)))
+            .Where(candidate => candidate.Match.Success)
+            .OrderByDescending(candidate => int.Parse(candidate.Match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture))
+            .Select(candidate => candidate.Name)
+            .FirstOrDefault() ?? throw new ExpException($"No template of the variant {variant} was found: prompts/{variant}-<number>.md.");
+    }
+
     public string Shape(string framework) =>
         sections.TryGetValue("shape " + framework, out var shape) ? shape : throw new ExpException($"The template {Id} has no section '=== shape {framework} ==='.");
 }
@@ -63,7 +85,7 @@ internal sealed partial class Template
 /// {{DOCUMENTATION}} also needs the corpus: the excerpts of the documentation of the target retrieved
 /// for the input.
 /// </summary>
-internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<string> forbidden, Func<CorpusLibrary>? corpus = null)
+internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<string> forbidden, Func<CorpusLibrary>? corpus = null, Func<FewShot>? examples = null)
 {
     public const string Schema = "schema";
     public const string NoSchema = "no-schema";
@@ -72,8 +94,11 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
     /// <summary>The variant whose prompt holds excerpts of the documentation of the target (METHODOLOGY 4).</summary>
     public const string Docs = "docs";
 
+    /// <summary>The variant whose prompt holds a worked example of the direction (METHODOLOGY 4).</summary>
+    public const string Examples = "few-shot";
+
     /// <summary>The variants whose cells are drawn by `exp sample`.</summary>
-    public static readonly string[] Sampled = [Schema, NoSchema, Tools, Docs];
+    public static readonly string[] Sampled = [Schema, NoSchema, Examples, Tools, Docs];
 
     /// <summary>The passages of the documentation left out of the prompts rendered so far because they hold a forbidden name.</summary>
     public int SkippedPassages { get; private set; }
@@ -155,6 +180,18 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
             throw new ExpException($"The template {template.Id} has the slot {{{{DOCUMENTATION}}}}, which serves the variant {Docs} alone.");
         }
 
+        // The worked example belongs to the variant few-shot alone, which holds the DDL too.
+        var hasExamples = template.Prompt.Contains("{{EXAMPLES}}", StringComparison.Ordinal);
+        if (variant == Examples && !(hasExamples && hasDatabase))
+        {
+            throw new ExpException($"The template {template.Id} lacks the slot {{{{EXAMPLES}}}} or {{{{DATABASE}}}}, which the variant {Examples} needs.");
+        }
+
+        if (variant != Examples && hasExamples)
+        {
+            throw new ExpException($"The template {template.Id} has the slot {{{{EXAMPLES}}}}, which serves the variant {Examples} alone.");
+        }
+
         var values = new Dictionary<string, Func<string>>(StringComparer.Ordinal)
         {
             ["{{SOURCE}}"] = () => source.Name,
@@ -165,6 +202,8 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
             ["{{SHAPE}}"] = () => template.Shape(target.Id),
             ["{{ROLES}}"] = () => Enumerate(target.Roles.Select(role => $"`{role}`")),
             ["{{CALL}}"] = () => input.Call.TryGetValue(target.Id, out var call) ? Text.Normalize(call).Trim() : Call(input, target),
+            ["{{ENVIRONMENT}}"] = () => template.Environment(target.Id),
+            ["{{EXAMPLES}}"] = () => (examples ?? throw new ExpException($"The prompt of {input.Key} for {target.Id} needs the examples of prompts/few-shot, and none were given."))().Render(input, source, target),
             ["{{DATABASE}}"] = () => Block("sql", Text.Read(input.SchemaFile)),
             ["{{INPUT}}"] = () => string.Join("\n\n", input.Files.Select(file =>
                 $"FILE: {file.File}\n{Block(file.Lang, Text.Read(Path.Combine(input.Folder, "files", file.File)))}")),

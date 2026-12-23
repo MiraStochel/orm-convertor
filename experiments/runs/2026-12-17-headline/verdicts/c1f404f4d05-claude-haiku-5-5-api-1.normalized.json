@@ -4,6 +4,7 @@
   "input": "matrix/GroupingOverAGroupedResult-EFCore",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -29,7 +30,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT lc.Lines, COUNT(*) AS Orders\nFROM (\n    SELECT ol.CompanyId, ol.OrderId, COUNT(*) AS Lines\n    FROM x_c1f404f4d05_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol\n    GROUP BY ol.CompanyId, ol.OrderId\n) AS lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines;",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

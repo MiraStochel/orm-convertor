@@ -107,8 +107,8 @@ The field `protocol` of the producer file chooses one. The fields of the produce
 
 Channels `api` and `local`. `POST <url>/chat/completions`.
 
-- Body: `model`, one `user` message whose content is the prompt, `stream: true`, `stream_options.include_usage: true`. `temperature`, `max_tokens`, `seed` and `reasoning_effort` only where the producer file sets `temperature`, `maxTokens`, `seed` and `effort`. No system message, and no tools outside the variant `tools`.
-- Every field of `extra` is merged into the body, except the driver's own settings `reasoningTokensInOutput`, `timeoutSeconds`, `headers` and `maxToolCalls`. Example: `"cache_prompt": false` for a llama.cpp server. An `extra` that adds `tools`, `system` or a `cache_control` is refused.
+- Body: `model`, one `user` message whose content is the prompt, `stream: true`, `stream_options.include_usage: true`. `temperature`, `max_tokens` (or the field `extra.outputCapField` names: `max_completion_tokens` for the reasoning models of OpenAI, which reject `max_tokens`), `seed` and `reasoning_effort` only where the producer file sets `temperature`, `maxTokens`, `seed` and `effort`. No system message, and no tools outside the variant `tools`.
+- Every field of `extra` is merged into the body, except the driver's own settings `reasoningTokensInOutput`, `timeoutSeconds`, `headers`, `maxToolCalls` and `outputCapField`. Example: `"cache_prompt": false` for a llama.cpp server. An `extra` that adds `tools`, `system` or a `cache_control` is refused.
 - Key: `Authorization: Bearer` with the value of the environment variable `apiKeyVariable`. Without the field no key is sent.
 - Read from the stream: `choices[0].delta.content` (the reply), `delta.reasoning_content` or `delta.reasoning` (transcript only), `finish_reason`, `model`, `system_fingerprint`, and `usage` of the last chunk: `prompt_tokens`, `completion_tokens`, `completion_tokens_details.reasoning_tokens`, `prompt_tokens_details.cached_tokens`.
 - `finish_reason` `length` is `truncated`. A stream that ends without a `finish_reason` and without `[DONE]` is `failed`.
@@ -129,7 +129,7 @@ Channel `api`. `POST <url>/v1/messages`, the vendor's Messages API with streamin
 
 ### The variant `tools`
 
-Protocols `openai` and `anthropic` (channels `api` and `local`). The request declares the tools of the driver, the model calls them on its own, and the driver runs the loop. The tool's driver takes a cell of `tools` as one of `schema`, and so a cell of `docs`, which for every other channel is one request with its prompt. The protocol `client` does not serve the variant (exit code 2, nothing sent), and neither does a package.
+Protocols `openai` and `anthropic` (channels `api` and `local`). The request declares the tools of the driver, the model calls them on its own, and the driver runs the loop. The tool's driver takes a cell of `tools` as one of `schema`, and so a cell of `few-shot` and of `docs`, which for every other channel are one request with its prompt. The protocol `client` does not serve the variant (exit code 2, nothing sent), neither does a package, and neither does a producer whose file has `"servesTools": false`.
 
 | Tool | Argument | What the driver does | Result |
 |---|---|---|---|
@@ -215,13 +215,14 @@ Channel `tool`, kind `tool`. `POST <instance>/convert` of a running instance of 
 
 | Field | Meaning |
 |---|---|
-| `url` | the instance for the variants `schema`, `tools` and `docs`, with its path base: `http://localhost:5072/orm` |
+| `url` | the instance for the variants `schema`, `few-shot`, `tools` and `docs`, with its path base: `http://localhost:5072/orm` |
 | `version` | the released version. The instance must report it |
 | `machine` | `watts`, `usdPerKwh`: the machine rate of the cost |
 | `extra.urlNoSchema` | the instance for the variant `no-schema`: one with no catalog database |
 | `extra.catalogConnection` | ADO.NET connection string of the database the first instance reads its catalog from. The driver owns that database. A string with a password is refused |
 | `extra.catalogConnectionVariable` | instead: the environment variable that holds the connection string |
 | `extra.catalogSchema` | the schema the tables of a cell are created in. Default `exp` |
+| `extra.wholeFiles` | `true`: the request asks for every query as a whole source file (`wholeFiles` of the conversion request, from the release `2.5.1`). Left out: the field is not sent, and a query comes as a bare method |
 | `extra.warmRepeats` | number of warm requests. Default: until at least 3 requests and at least 1 s in total |
 | `extra.stopCommand`, `extra.startCommand`, `extra.readyUrl` | for `--cold`: how the instance of `url` is stopped and started, and the address that answers 2xx once it is up. A command is an array (executable and arguments) or a string for the shell |
 | `extra.stopCommandNoSchema`, `extra.startCommandNoSchema`, `extra.readyUrlNoSchema` | the same for the instance of `urlNoSchema` |
@@ -231,16 +232,16 @@ Channel `tool`, kind `tool`. `POST <instance>/convert` of a running instance of 
 
 **Per cell**
 
-1. Variant `schema`, and `tools` and `docs`, which the tool takes as `schema` (the same request to the same instance; the tool reads no prompt): in the database of `catalogConnection`, every foreign key of or into the tables of `catalogSchema` and then every table of that schema is dropped, the schema is created where missing, and the input's `schema.sql` is run with `{{schema}}` replaced by the schema's name. Batches are split on lines that hold only `GO`. The connection must name a database that is no system database. Variant `no-schema`: no database work.
-2. Request: `sourceOrm` and `targetOrm` as the numbers of the API (`Dapper` 10, `NHibernate` 20, `EFCore` 30, `Hibernate` 40, `EclipseLink` 50, `MyBatis` 60), and one unit per entry of `files` with its name, its content with LF line ends and `{{schema}}` replaced by the schema's name, and its content type.
+1. Variant `schema`, and `few-shot`, `tools` and `docs`, which the tool takes as `schema` (the same request to the same instance; the tool reads no prompt): in the database of `catalogConnection`, every foreign key of or into the tables of `catalogSchema` and then every table of that schema is dropped, the schema is created where missing, and the input's `schema.sql` is run with `{{schema}}` replaced by the schema's name. Batches are split on lines that hold only `GO`. The connection must name a database that is no system database. Variant `no-schema`: no database work.
+2. Request: `sourceOrm` and `targetOrm` as the numbers of the API (`Dapper` 10, `NHibernate` 20, `EFCore` 30, `Hibernate` 40, `EclipseLink` 50, `MyBatis` 60), and one unit per entry of `files` with its name, its content with LF line ends and `{{schema}}` replaced by the schema's name, and its content type. With `extra.wholeFiles` also `wholeFiles: true`.
 3. Content type of a file, from `lang` and the source framework: `csharp` 90, `java` 100, `xml` 30, `sql` 40, `jpql` 80, `hql` 50 for the source `NHibernate` and 80 otherwise. An entry of `files` may carry `contentType` (a name such as `SqlQuery`, or the number), which wins.
-4. The reply, in the form of FORMATS 5: one `FILE: <name> | <role>` block per returned artifact, in the order returned, with the content as returned and the role being the artifact's content type (`CSharpEntity`, `CSharpQuery`, `CSharpLinqQuery`, `XML`, `SqlQuery`, `HqlQuery`, `JavaEntity`, `JavaQuery`, `JpqlQuery`). Then `REPORT:` with `model` = `tool <version>`, `contextUsed` = `database catalog: <state>` for the variants `schema`, `tools` and `docs`, and `assumptions` = one sentence per diagnostic record: `<Kind> (<entity>.<property>, query <q>, unit <u>, artifact <role>): <reason>`. Nothing is repaired: a bare query method is written as returned.
-5. An artifact has no file name. It is named `<Entity><extension>`, or `<Role><extension>` where it belongs to no entity. A repeated name gets `2`, `3` before the extension (`JavaQuery2.java`), so that the name stays an identifier a judge can name a wrapper class after. Extensions: `.cs`, `.java`, `.xml` (`.hbm.xml` for the target `NHibernate`), `.sql`, `.hql`, `.jpql`.
+4. The reply, in the form of FORMATS 5: one `FILE: <name> | <role>` block per returned artifact, in the order returned, with the content as returned and the role being the artifact's content type (`CSharpEntity`, `CSharpQuery`, `CSharpLinqQuery`, `XML`, `SqlQuery`, `HqlQuery`, `JavaEntity`, `JavaQuery`, `JpqlQuery`). Then `REPORT:` with `model` = `tool <version>`, `contextUsed` = `database catalog: <state>` for the variants `schema`, `few-shot`, `tools` and `docs`, and `assumptions` = one sentence per diagnostic record: `<Kind> (<entity>.<property>, query <q>, unit <u>, artifact <role>): <reason>`. Nothing is repaired: a query is written as returned, a whole file or a bare method.
+5. An artifact has no file name. It is named `<Entity><extension>`; with `extra.wholeFiles` a query that declares a public type `<Type><extension>`, the name a Java compiler demands of its file; any other `<Role><extension>`. A repeated name gets `2`, `3` before the extension (`JavaQuery2.java`), so that the name stays an identifier a judge can name a wrapper class after. Extensions: `.cs`, `.java`, `.xml` (`.hbm.xml` for the target `NHibernate`), `.sql`, `.hql`, `.jpql`.
 6. `{{schema}}` is written back into the artifacts and the assumptions where the schema's name stands as a schema: before the dot of a qualified name (`exp.Products`, `[exp].[Products]`) and alone between quotes or brackets (`Schema = "exp"`). `records.json` holds the records exactly as returned.
 7. A conversion the tool refuses is `ok` with a reply that holds no `FILE:` block: an answer with no artifacts, or `400` with a problem document, whose `detail` becomes the assumption `Refused: …`.
 8. With `n` > 1, `note` says whether the reply has the same bytes as the reply of the first attempt of the cell.
 
-**The instance is checked.** The attempt is `refused` when the reported `toolVersion` is not the producer file's `version` (or that version followed by `+…`), when the variant `schema`, `tools` or `docs` meets the catalog state `NotConfigured` or `Unreachable`, or when the variant `no-schema` meets any state but `NotConfigured`. `version` of the ledger is `toolVersion` as reported. The tool reports its version number without the commit it was built from, so the check cannot tell a build of the release tag from a build of a later tree with the same number: which build answers is the operator's to ensure ([`producers/README.md`](../../producers/README.md)).
+**The instance is checked.** The attempt is `refused` when the reported `toolVersion` is not the producer file's `version` (or that version followed by `+…`), when the variant `schema`, `few-shot`, `tools` or `docs` meets the catalog state `NotConfigured` or `Unreachable`, or when the variant `no-schema` meets any state but `NotConfigured`. `version` of the ledger is `toolVersion` as reported. The tool reports its version number without the commit it was built from, so the check cannot tell a build of the release tag from a build of a later tree with the same number: which build answers is the operator's to ensure ([`producers/README.md`](../../producers/README.md)).
 
 **Timing.** The clock runs from just before a conversion request is sent to the last byte of its answer. The database work is outside it.
 
@@ -298,5 +299,5 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 | `openai`, `anthropic` | stub HTTP servers inside the test process that stream events |
 | `client` | `StubClient`, a small console program run through `dotnet`, with the capture proxy in front of a stub server |
 | `orm-convertor-http` | a stub of `/convert` that answers in the shape of the tool's response |
-| database work of the variant `schema`, and cells of `tools` and `docs` taken as ones of `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |
+| database work of the variant `schema`, and cells of `few-shot`, `tools` and `docs` taken as ones of `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |
 | the variant `tools` | the stub servers of both protocols, streaming calls of both tools, a stub of the start of the judge that writes a verdict, and a corpus of two files written by the test. The refusals of `client`, of a judge that is not built, and of a corpus that is missing, changed or not the run's |

@@ -4,6 +4,7 @@
   "input": "matrix/AggregateOverTheWholeResult-Dapper",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT COUNT(*) AS Lines, SUM(ol.Quantity) AS Quantity\nFROM x_ccb39ee511a_claude_haiku_5_5_api_3.ShopOrderLines AS ol\nWHERE ol.Quantity > 5",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.ProductId,sol1_0.LineNumber,sol1_0.Quantity from x_cacebb67387_claude_haiku_5_5_api_2.ShopOrderLines sol1_0 where not exists(select 1 from x_cacebb67387_claude_haiku_5_5_api_2.ShopOrderLines sol2_0 where sol2_0.ProductId=sol1_0.ProductId and (sol2_0.Quantity>sol1_0.Quantity or (sol2_0.Quantity=sol1_0.Quantity and sol2_0.LineNumber<sol1_0.LineNumber) or (sol2_0.Quantity=sol1_0.Quantity and sol2_0.LineNumber=sol1_0.LineNumber and sol2_0.CompanyId<sol1_0.CompanyId) or (sol2_0.Quantity=sol1_0.Quantity and sol2_0.LineNumber=sol1_0.LineNumber and sol2_0.CompanyId=sol1_0.CompanyId and sol2_0.OrderId<sol1_0.OrderId)))",
-      "seconds": 0.12,
+      "seconds": 0.14,
       "notes": []
     }
   ]

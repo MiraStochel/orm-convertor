@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-MF1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopClient.cs",
@@ -98,7 +99,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ShipmentId], [s0].[CompanyId], [s0].[PurchaseId], [s0].[Total]\r\nFROM [x_cca3465d580_orm_convertor_2_5_0_tool_1_n].[ShopShipments] AS [s]\r\nINNER JOIN [x_cca3465d580_orm_convertor_2_5_0_tool_1_n].[ShopPurchases] AS [s0] ON [s].[CompanyRef] = [s0].[CompanyId] AND [s].[PurchaseRef] = [s0].[PurchaseId]",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

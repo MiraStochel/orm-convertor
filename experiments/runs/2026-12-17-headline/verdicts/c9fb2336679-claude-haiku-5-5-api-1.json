@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveWalkOfACyclicGraph-Dapper",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Walk AS (\n    SELECT l.ToProductId AS ProductId, ',1,' + CAST(l.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\n    FROM x_c9fb2336679_claude_haiku_5_5_api_1.ShopProductLinks AS l\n    WHERE l.FromProductId = 1\n    UNION ALL\n    SELECT n.ToProductId, w.Path + CAST(n.ToProductId AS NVARCHAR(MAX)) + ','\n    FROM Walk AS w\n    JOIN x_c9fb2336679_claude_haiku_5_5_api_1.ShopProductLinks AS n ON n.FromProductId = w.ProductId\n    WHERE w.Path NOT LIKE '%,' + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',%')\nSELECT DISTINCT w.ProductId AS ProductId\nFROM Walk AS w\nOPTION (MAXRECURSION 10)",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

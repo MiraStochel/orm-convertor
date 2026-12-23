@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopcard1_.CardNumber as col_1_0_ from x_c4a24a38f11_claude_haiku_5_5_api_2.ShopCustomers shopcustom0_ inner join x_c4a24a38f11_claude_haiku_5_5_api_2.ShopCards shopcard1_ on shopcustom0_.CustomerId=shopcard1_.CustomerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopprofil1_.Nickname as col_1_0_ from x_c4a24a38f11_claude_haiku_5_5_api_2.ShopCustomers shopcustom0_ inner join x_c4a24a38f11_claude_haiku_5_5_api_2.ShopProfiles shopprofil1_ on shopcustom0_.CustomerId=shopprofil1_.CustomerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -105,7 +106,7 @@
       "extraRows": [],
       "error": "QueryException: could not resolve property: CompanyId of: Shop.ShopOrder [select o.CompanyId as CompanyId, o.OrderId as OrderId, n.Text as Text\nfrom ShopOrder o\n    join o.Note n]",
       "sql": null,
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -117,7 +118,7 @@
       "extraRows": [],
       "error": "QueryException: could not resolve property: CompanyId of: Shop.ShopOrder [select s.ShipmentId as ShipmentId, o.CompanyId as CompanyId, o.OrderId as OrderId, o.PlacedBy as PlacedBy\nfrom ShopShipment s\n    join s.Order o]",
       "sql": null,
-      "seconds": 0,
+      "seconds": 0.02,
       "notes": []
     }
   ]

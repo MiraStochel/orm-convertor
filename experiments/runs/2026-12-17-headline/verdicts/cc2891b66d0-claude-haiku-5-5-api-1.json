@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId], ol.[Description], ol.[Quantity], ol.[UnitPrice]\n    FROM [x_cc2891b66d0_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol\n    WHERE ol.[ProductId] IN (\n      SELECT ol2.[ProductId]\n      FROM [x_cc2891b66d0_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol2\n      INNER JOIN [x_cc2891b66d0_claude_haiku_5_5_api_1].[ShopOrders] AS o\n        ON o.[CompanyId] = ol2.[CompanyId] AND o.[OrderId] = ol2.[OrderId]\n      WHERE o.[CustomerId] > 1\n    )",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "matrix/ScalarParameter-EFCore",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

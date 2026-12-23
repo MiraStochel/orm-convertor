@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -112,7 +113,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.MemberId, t0.City, t0.FullName FROM x_cd7b94e6772_claude_haiku_5_5_api_1.Tickets t1 LEFT OUTER JOIN x_cd7b94e6772_claude_haiku_5_5_api_1.Members t0 ON (t0.MemberId = t1.MemberId) WHERE (t1.Seats >= ?)\n\tbind => [2]",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": ["a row is null and the item states 2 fields"]
     },
     {

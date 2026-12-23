@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveDescentOfAHierarchy-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH DepartmentTree AS (\r\n    SELECT d.DepartmentId AS DepartmentId, d.Name AS Name, 0 AS Depth\r\n    FROM x_c035388da75_claude_haiku_5_5_api_3.ShopDepartments AS d\r\n    WHERE d.ParentDepartmentId IS NULL\r\n    UNION ALL\r\n    SELECT c.DepartmentId, c.Name, t.Depth + 1\r\n    FROM x_c035388da75_claude_haiku_5_5_api_3.ShopDepartments AS c\r\n    JOIN DepartmentTree AS t ON c.ParentDepartmentId = t.DepartmentId)\r\nSELECT t.DepartmentId AS DepartmentId, t.Name AS Name, t.Depth AS Depth\r\nFROM DepartmentTree AS t\r\nWHERE t.Depth >= 2",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

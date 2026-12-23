@@ -4,6 +4,7 @@
   "input": "matrix/AggregationGroupingAndHaving-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -59,7 +60,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], COALESCE(SUM(CAST([s].[Quantity] AS bigint)), CAST(0 AS bigint)) AS [Total], COUNT_BIG(*) AS [Lines]\r\nFROM [x_c635ef8bd99_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING COALESCE(SUM(CAST([s].[Quantity] AS bigint)), CAST(0 AS bigint)) > CAST(10 AS bigint)",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

@@ -192,6 +192,9 @@ final class Judge {
 
         if (artifact.isEmpty()) {
             errors.addAll(reply.problems);
+            if (errors.isEmpty()) {
+                errors.add("the reply holds no file");
+            }
             allItems("failed", "the reply holds no file");
             return;
         }
@@ -326,7 +329,10 @@ final class Judge {
         } catch (Throwable e) {
             notes.addAll(hostNotes);
             String what = target.equals("MyBatis") ? "building the session factory: " : "building the entity manager factory: ";
-            allItems("failed", what + Main.describe(e));
+            // The verdict states the reason itself: an input without items has no item to carry it.
+            String refusal = what + Main.describe(e);
+            errors.add(refusal);
+            allItems("failed", refusal);
             Host.Captured.clear();
             return;
         }

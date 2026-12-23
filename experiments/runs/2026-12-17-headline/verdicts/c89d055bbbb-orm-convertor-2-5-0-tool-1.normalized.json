@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAny-MyBatis",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name], [s].[ParentDepartmentId]\r\nFROM [x_c89d055bbbb_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nWHERE EXISTS (\r\n    SELECT 1\r\n    FROM [x_c89d055bbbb_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0]\r\n    WHERE [s0].[ParentDepartmentId] = [s].[DepartmentId] AND [s].[ParentDepartmentId] < [s0].[DepartmentId])",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

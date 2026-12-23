@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryInAJoinCondition-NHibernate",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAny-NHibernate",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sd1_0.DepartmentId,sd1_0.Name,sd1_0.ParentDepartmentId from x_c0fc47fc75d_claude_haiku_5_5_api_3_n.ShopDepartments sd1_0 where sd1_0.ParentDepartmentId<any(select sd2_0.DepartmentId from x_c0fc47fc75d_claude_haiku_5_5_api_3_n.ShopDepartments sd2_0 where sd2_0.ParentDepartmentId=sd1_0.DepartmentId)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

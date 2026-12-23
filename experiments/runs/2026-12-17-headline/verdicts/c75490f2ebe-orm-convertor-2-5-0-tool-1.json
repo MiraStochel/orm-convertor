@@ -4,6 +4,7 @@
   "input": "matrix/CaseOverExistsInAProjection-EclipseLink",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

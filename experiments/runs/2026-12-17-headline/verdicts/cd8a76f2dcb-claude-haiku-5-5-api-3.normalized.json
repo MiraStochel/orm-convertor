@@ -4,6 +4,7 @@
   "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Hibernate",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\nFROM x_cd8a76f2dcb_claude_haiku_5_5_api_3_n.ShopOrderLines AS ol\nWHERE ol.Quantity > 1\n  AND ol.ProductId IN (\n        SELECT l2.ToProductId\n        FROM x_cd8a76f2dcb_claude_haiku_5_5_api_3_n.ShopProductLinks AS l2\n        WHERE l2.FromProductId = 3\n           OR l2.FromProductId IN (\n                SELECT l1.ToProductId\n                FROM x_cd8a76f2dcb_claude_haiku_5_5_api_3_n.ShopProductLinks AS l1\n                WHERE l1.FromProductId = 3))",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

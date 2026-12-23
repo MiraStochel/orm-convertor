@@ -4,6 +4,7 @@
   "input": "matrix/AggregateOverTheWholeResult-EclipseLink",
   "target": "EFCore",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

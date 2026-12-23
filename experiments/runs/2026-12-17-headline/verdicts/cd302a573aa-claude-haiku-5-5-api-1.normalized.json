@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -123,7 +124,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Capacity,e1_0.IsCancelled,e1_0.StartsAt,e1_0.Title,e1_0.VenueId from x_cd302a573aa_claude_haiku_5_5_api_1_n.Events e1_0,x_cd302a573aa_claude_haiku_5_5_api_1_n.Tickets t1_0 where t1_0.EventId=e1_0.EventId and t1_0.Seats>=4",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": ["the method is spelled FindEventsWithGroupBookings"]
     },
     {
@@ -147,7 +148,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT e.EventId, e.Title\nFROM x_cd302a573aa_claude_haiku_5_5_api_1_n.Events AS e\nWHERE e.StartsAt >= '2025-05-01' AND e.StartsAt < '2025-06-01'",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is spelled FindMayEvents"]
     },
     {
@@ -159,7 +160,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT e.VenueId, COUNT(*) AS Events\nFROM x_cd302a573aa_claude_haiku_5_5_api_1_n.Events AS e\nWHERE e.IsCancelled = 0\nGROUP BY e.VenueId",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is spelled CountOpenEventsByVenue"]
     },
     {

@@ -4,6 +4,7 @@
   "input": "matrix/AggregationGroupingAndHaving-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId, SUM(ol.Quantity) AS Total, COUNT(*) AS Lines\nFROM x_c05ebcfd45b_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nGROUP BY ol.ProductId\nHAVING SUM(ol.Quantity) > 10",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

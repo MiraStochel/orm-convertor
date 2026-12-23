@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Group.cs",
@@ -126,7 +127,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.OrderId as col_0_0_, user1_.Login as col_1_0_ from x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[Order] order0_ inner join x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[User] user1_ on  (order0_.UserId=user1_.UserId) inner join x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[Group] group2_ on  (user1_.GroupId=group2_.GroupId) where group2_.Name=?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["2 methods are named FindOrdersOfGroup; the one in a file of role CSharpQuery (FindOrdersOfGroupQuery) is run"]
     },
     {
@@ -138,7 +139,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select setting0_.[Key] as col_0_0_, setting0_.Value as col_1_0_ from x_c243eb99112_orm_convertor_2_5_0_tool_1_n.Setting setting0_ where setting0_.[Key]=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindSettingValue; the one in a file of role CSharpQuery (FindSettingValueQuery) is run"]
     },
     {
@@ -150,7 +151,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select order0_.OrderId as col_0_0_, cast(order0_.[Unit Price]*order0_.Quantity as DECIMAL(29, 10)) as col_1_0_ from x_c243eb99112_orm_convertor_2_5_0_tool_1_n.[Order] order0_",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindLineAmounts; the one in a file of role CSharpQuery (FindLineAmountsQuery) is run"]
     },
     {

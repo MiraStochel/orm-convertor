@@ -4,6 +4,7 @@
   "input": "matrix/InOverAListOfValues-EclipseLink",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

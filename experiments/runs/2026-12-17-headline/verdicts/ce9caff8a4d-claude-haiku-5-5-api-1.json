@@ -4,6 +4,7 @@
   "input": "matrix/GroupingOverAGroupedResult-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT lc.Lines AS Lines, COUNT(*) AS Orders\nFROM (SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n      FROM [x_ce9caff8a4d_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol\n      GROUP BY ol.CompanyId, ol.OrderId) AS lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines",
-      "seconds": 0.04,
+      "seconds": 0.05,
       "notes": []
     }
   ]

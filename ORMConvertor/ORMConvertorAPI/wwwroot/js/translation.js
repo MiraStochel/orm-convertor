@@ -69,6 +69,7 @@ const state = {
   // null is the third state and the default: the source declares nothing about the dialect
   // of its literal SQL, and that SQL is read as it always was (decision 088).
   sourceDialect: null,
+  wholeFiles: false,
   units: [],
   requiredContent: [],
   // The sample of every unit /required-content asks for: together, one input per framework
@@ -149,6 +150,7 @@ function saveState() {
         sourceOrm: state.sourceOrm,
         targetOrm: state.targetOrm,
         sourceDialect: state.sourceDialect,
+        wholeFiles: state.wholeFiles,
         units: state.units.map(({ name, contentType, content }) => ({
           name,
           contentType,
@@ -182,6 +184,7 @@ function restoreState() {
   if (Object.values(SourceDialect).includes(stored.sourceDialect)) {
     state.sourceDialect = stored.sourceDialect;
   }
+  state.wholeFiles = stored.wholeFiles === true;
 
   if (!Array.isArray(stored.units)) return;
   // A unit restored with a value the source no longer reads - a role value stored before
@@ -760,7 +763,7 @@ async function onConvert() {
       content: unit.content,
       name: unit.name.trim() === "" ? null : unit.name.trim(),
     }));
-    state.result = await convert(state.sourceOrm, state.targetOrm, sources, state.sourceDialect);
+    state.result = await convert(state.sourceOrm, state.targetOrm, sources, state.sourceDialect, state.wholeFiles);
     state.sent = sources;
     renderResult();
 
@@ -1026,6 +1029,12 @@ async function init() {
   });
   document.getElementById("source-dialect").addEventListener("change", (event) => {
     state.sourceDialect = event.target.value === "" ? null : Number(event.target.value);
+    saveState();
+  });
+  const wholeFiles = document.getElementById("whole-files");
+  wholeFiles.checked = state.wholeFiles;
+  wholeFiles.addEventListener("change", () => {
+    state.wholeFiles = wholeFiles.checked;
     saveState();
   });
   document.getElementById("add-unit").addEventListener("click", () => {

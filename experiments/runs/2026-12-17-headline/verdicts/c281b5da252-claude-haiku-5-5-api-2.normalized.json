@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -63,7 +64,7 @@
       ],
       "error": null,
       "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] FROM [x_c281b5da252_claude_haiku_5_5_api_2_n].[ShopOrders] WHERE [PlacedAt] >= @since",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -75,7 +76,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Quantity], [UnitPrice] FROM [x_c281b5da252_claude_haiku_5_5_api_2_n].[ShopOrderLines] WHERE [CompanyId] = @companyId AND [OrderId] = @orderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -89,7 +90,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CustomerId], [Name], [Email] FROM [x_c281b5da252_claude_haiku_5_5_api_2_n].[ShopCustomers] WHERE [Email] = @email",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -113,7 +114,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued] FROM [x_c281b5da252_claude_haiku_5_5_api_2_n].[ShopProducts] WHERE [UnitPrice] > @minPrice",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

@@ -4,6 +4,7 @@
   "input": "matrix/FunctionInAFilter-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sp1_0.ProductId,sp1_0.IsDiscontinued,sp1_0.ProductName,sp1_0.Sku,sp1_0.UnitPrice from x_c837ce24350_claude_haiku_5_5_api_3.ShopProducts sp1_0 where len(sp1_0.ProductName)=6",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

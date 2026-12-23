@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -117,7 +118,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, YEAR(o.PlacedAt) AS PlacedYear, COUNT(*) AS Orders\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_1.ShopOrders AS o\r\nGROUP BY ROLLUP (o.CompanyId, YEAR(o.PlacedAt))\r\n",
-      "seconds": 0.04,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(100) = N'%a%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_c7b360e3ebb_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(100) = N'w%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_c7b360e3ebb_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -213,7 +214,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT pv.CustomerId, pv.[1] AS LatestInCompany1, pv.[2] AS LatestInCompany2\r\nFROM (SELECT o.CustomerId, o.CompanyId, o.PlacedAt\r\n      FROM x_c7b360e3ebb_claude_haiku_5_5_api_1.ShopOrders AS o) AS src\r\nPIVOT (MAX(src.PlacedAt) FOR src.CompanyId IN ([1], [2])) AS pv\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -237,7 +238,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @customerId int = 1;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c7b360e3ebb_claude_haiku_5_5_api_1].[ShopOrders] AS [s]\r\nWHERE [s].[CustomerId] = @customerId",
-      "seconds": 0.12,
+      "seconds": 0.11,
       "notes": []
     }
   ]

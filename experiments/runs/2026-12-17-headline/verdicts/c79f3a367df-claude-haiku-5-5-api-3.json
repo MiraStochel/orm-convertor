@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "with Walk as (\n        select l.ToProductId as ProductId, concat(',1,', cast(l.ToProductId as varchar(max)), ',') as Path\n        from x_c79f3a367df_claude_haiku_5_5_api_3.ShopProductLinks l\n        where l.FromProductId = 1\n        union all\n        select n.ToProductId as ProductId, concat(w.Path, cast(n.ToProductId as varchar(max)), ',') as Path\n        from Walk w\n        join x_c79f3a367df_claude_haiku_5_5_api_3.ShopProductLinks n on n.FromProductId = w.ProductId\n        where w.Path not like concat('%,', cast(n.ToProductId as varchar(max)), ',%'))\n    select distinct w.ProductId as ProductId\n    from Walk w",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

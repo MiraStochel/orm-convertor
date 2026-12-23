@@ -85,7 +85,7 @@ public static class FindProductPageQuery
         connection.Query<ShopProduct>(@"SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued
 FROM [{{schema}}].[ShopProducts] AS p
 ORDER BY p.ProductName, p.ProductId
-OFFSET @page * @size ROWS FETCH NEXT @size ROWS ONLY", new { page, size }).ToList();
+OFFSET (@page - 1) * @size ROWS FETCH NEXT @size ROWS ONLY", new { page, size }).ToList();
 }
 ```
 

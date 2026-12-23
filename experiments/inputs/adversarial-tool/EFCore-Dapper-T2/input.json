@@ -32,6 +32,7 @@
   "items": [
     {
       "name": "FindAllocationCounts",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -45,6 +46,7 @@
     },
     {
       "name": "FindDepartmentsNearTop",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -58,6 +60,7 @@
     },
     {
       "name": "FindLastCancelledOrder",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -73,6 +76,7 @@
     },
     {
       "name": "HasCancelledOrders_1",
+      "role": "trap",
       "query": "HasCancelledOrders",
       "args": {
         "customerId": 0
@@ -87,6 +91,7 @@
     },
     {
       "name": "HasCancelledOrders_2",
+      "role": "trap",
       "query": "HasCancelledOrders",
       "args": {
         "customerId": 1
@@ -101,6 +106,7 @@
     },
     {
       "name": "FindLargeLineCounts",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -113,6 +119,7 @@
     },
     {
       "name": "FindOrderAllocations",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -127,6 +134,7 @@
     },
     {
       "name": "FindNameMarkers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -139,6 +147,7 @@
     },
     {
       "name": "FindAfternoonOrders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -154,6 +163,7 @@
     },
     {
       "name": "FindProductsBySku",
+      "role": "control",
       "args": {
         "sku": "SKU-B5"
       },

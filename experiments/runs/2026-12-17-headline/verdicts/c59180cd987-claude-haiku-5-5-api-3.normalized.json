@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT d.DepartmentId AS DepartmentId\nFROM [x_c59180cd987_claude_haiku_5_5_api_3_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_3_n].[ShopDepartments] AS p ON p.DepartmentId = d.ParentDepartmentId\nWHERE p.Name <> N'Tools'\n",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -97,7 +98,7 @@
       ],
       "error": null,
       "sql": "\nSELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\nFROM [x_c59180cd987_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS ol\n",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["Total: the reference gives integer (Int32), the query decimal (Decimal)"]
     },
     {
@@ -125,7 +126,7 @@
       ],
       "error": null,
       "sql": "\nSELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\nFROM [x_c59180cd987_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS ol\nGROUP BY ol.CompanyId, ol.OrderId\n",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["Total: the reference gives integer (Int64), the query decimal (Decimal)"]
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM [x_c59180cd987_claude_haiku_5_5_api_3_n].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_3_n].[ShopDepartments] AS p ON p.DepartmentId = d.ParentDepartmentId\nWHERE p.ParentDepartmentId <> @departmentId\n",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       ],
       "error": null,
       "sql": "\nSELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\nFROM [x_c59180cd987_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS ol\nGROUP BY ol.ProductId\n",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["TopLineValue: the reference gives integer (Int32), the query decimal (Decimal)"]
     },
     {

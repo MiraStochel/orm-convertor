@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.[DepartmentId] AS [DepartmentId]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1].[ShopDepartments] AS d\nINNER JOIN [x_c59180cd987_claude_haiku_5_5_api_1].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> N'Tools'",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -97,7 +98,7 @@
       ],
       "error": null,
       "sql": "SELECT ol.[LineNumber] AS [LineNumber],\n       ol.[Quantity] * ol.[UnitPrice] AS [Total]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["Total: the reference gives integer (Int32), the query decimal (Decimal)"]
     },
     {
@@ -125,7 +126,7 @@
       ],
       "error": null,
       "sql": "SELECT ol.[CompanyId] AS [CompanyId],\n       ol.[OrderId] AS [OrderId],\n       SUM(ol.[Quantity] * ol.[UnitPrice]) AS [Total]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol\nGROUP BY ol.[CompanyId], ol.[OrderId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["Total: the reference gives integer (Int64), the query decimal (Decimal)"]
     },
     {
@@ -191,7 +192,7 @@
       ],
       "error": null,
       "sql": "SELECT p.[ProductId] AS [ProductId],\n       p.[UnitPrice] / 4 AS [Installment]\nFROM [x_c59180cd987_claude_haiku_5_5_api_1].[ShopProducts] AS p",
-      "seconds": 0.03,
+      "seconds": 0,
       "notes": ["Installment: the reference gives integer (Int32), the query decimal (Decimal)"]
     }
   ]

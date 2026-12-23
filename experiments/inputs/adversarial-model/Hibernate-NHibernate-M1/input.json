@@ -32,6 +32,7 @@
   "items": [
     {
       "name": "FindCustomersWithLargeInvoices",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -44,6 +45,7 @@
     },
     {
       "name": "FindProductsInBulkLines",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -57,6 +59,7 @@
     },
     {
       "name": "FindCustomersWithSmallInvoices",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -69,6 +72,7 @@
     },
     {
       "name": "FindCustomersBuyingChisels",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -81,6 +85,7 @@
     },
     {
       "name": "FindLargestInvoices",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -93,6 +98,7 @@
     },
     {
       "name": "FindWeeksToPayment",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -105,6 +111,7 @@
     },
     {
       "name": "FindInvoiceCountsPerCustomer",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [

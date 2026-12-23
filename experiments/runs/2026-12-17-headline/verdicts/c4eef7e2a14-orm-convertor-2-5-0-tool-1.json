@@ -4,6 +4,7 @@
   "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

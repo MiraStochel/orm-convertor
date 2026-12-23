@@ -4,6 +4,7 @@
   "input": "matrix/SetOperationChain-EFCore",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

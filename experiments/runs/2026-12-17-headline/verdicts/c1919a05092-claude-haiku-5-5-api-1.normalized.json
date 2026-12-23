@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -89,7 +90,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_1_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {

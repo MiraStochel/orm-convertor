@@ -4,6 +4,7 @@
   "input": "matrix/IntermediateResultReadTwice-MyBatis",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH LineCount AS (\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n    FROM [x_cc2b312884e_claude_haiku_5_5_api_2].[ShopOrderLines] AS ol\n    GROUP BY ol.CompanyId, ol.OrderId)\nSELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\nFROM [x_cc2b312884e_claude_haiku_5_5_api_2].[ShopOrders] AS o\nJOIN LineCount AS lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId\nWHERE lc.Lines >= (SELECT MAX(m.Lines) FROM LineCount AS m)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

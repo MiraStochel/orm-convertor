@@ -4,6 +4,7 @@
   "input": "matrix/CorrelatedExistsWithAJoin-EFCore",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -94,7 +95,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.CompanyId as companyid1_2_2_, shoporderl0_.OrderId as orderid2_2_2_, shoporderl0_.LineNumber as linenumber3_2_2_, shoporderl0_.ProductId as productid4_2_2_, shoporderl0_.Description as description5_2_2_, shoporderl0_.Quantity as quantity6_2_2_, shoporderl0_.UnitPrice as unitprice7_2_2_ from x_c71a5f26ce0_orm_convertor_2_5_0_tool_1_n.ShopOrderLines shoporderl0_ where exists (select shoporderl1_.CompanyId, shoporderl1_.OrderId, shoporderl1_.LineNumber, shoporderl1_.AllocationId, shoporder2_.CompanyId, shoporder2_.OrderId from x_c71a5f26ce0_orm_convertor_2_5_0_tool_1_n.ShopOrderLineAllocations shoporderl1_ inner join x_c71a5f26ce0_orm_convertor_2_5_0_tool_1_n.ShopOrders shoporder2_ on  (shoporderl1_.CompanyId=shoporder2_.CompanyId and shoporderl1_.OrderId=shoporder2_.OrderId) where shoporderl1_.CompanyId=shoporderl0_.CompanyId and shoporderl1_.OrderId=shoporderl0_.OrderId and shoporderl1_.LineNumber=shoporderl0_.LineNumber and shoporder2_.CustomerId>1)",
-      "seconds": 0.06,
+      "seconds": 0.03,
       "notes": [
         "the method is QueryQuery.Query, the only query of the reply for the only item of the input",
         "2 methods are named Query; the one in a file of role CSharpQuery (QueryQuery) is run"

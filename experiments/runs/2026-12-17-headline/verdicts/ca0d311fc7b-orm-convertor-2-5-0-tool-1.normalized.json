@@ -4,6 +4,7 @@
   "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Dapper",
   "target": "Hibernate",
   "normalized": true,
+  "server": null,
   "files": [],
   "reached": 0,
   "verdict": "unreadable",

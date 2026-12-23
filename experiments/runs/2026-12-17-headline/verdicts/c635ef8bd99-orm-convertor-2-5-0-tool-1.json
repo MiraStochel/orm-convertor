@@ -4,6 +4,7 @@
   "input": "matrix/AggregationGroupingAndHaving-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

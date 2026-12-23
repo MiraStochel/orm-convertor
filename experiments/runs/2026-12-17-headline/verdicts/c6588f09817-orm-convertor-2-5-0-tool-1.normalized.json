@@ -4,6 +4,7 @@
   "input": "matrix/NativeSqlInCode-EclipseLink",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -94,7 +95,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_ from x_c6588f09817_orm_convertor_2_5_0_tool_1_n.ShopProducts shopproduc0_ where shopproduc0_.UnitPrice>? order by shopproduc0_.UnitPrice desc, shopproduc0_.ProductId asc",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": [
         "the method is QueryQuery.Query, the only query of the reply for the only item of the input",
         "2 methods are named Query; the one in a file of role CSharpQuery (QueryQuery) is run",

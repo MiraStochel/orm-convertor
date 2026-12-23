@@ -4,6 +4,7 @@
   "input": "matrix/AverageInAProjection-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId, AVG(ol.Quantity) AS AverageQuantity, AVG(ol.UnitPrice) AS AveragePrice FROM x_c1dcc2317cd_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol GROUP BY ol.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

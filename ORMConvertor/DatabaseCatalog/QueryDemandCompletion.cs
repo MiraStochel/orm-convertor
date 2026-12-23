@@ -105,7 +105,7 @@ public static class QueryDemandCompletion
         foreach (var demand in demands)
         {
             var matching = entities
-                .Where(em => em.Table is null
+                .Where(em => (em.Table is null || em.TableIsConvention)
                     && EntityTableNaming.TableCandidatesFor(em.Entity.Name)
                         .Contains(demand.Table.Table, StringComparer.OrdinalIgnoreCase))
                 .ToList();
@@ -217,9 +217,10 @@ public static class QueryDemandCompletion
     {
         var written = false;
 
-        if (em.Table is null)
+        if (em.Table is null || em.TableIsConvention)
         {
             em.Table = image.Name;
+            em.TableIsConvention = false;
             written = true;
             Report(demand, ConversionRecordKind.Supplied,
                 $"Table name '{image.Name}' supplied by the database catalog: the query names the table and the source "

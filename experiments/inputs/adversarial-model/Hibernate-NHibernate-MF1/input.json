@@ -31,6 +31,7 @@
   "items": [
     {
       "name": "FindCardNumbers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -43,6 +44,7 @@
     },
     {
       "name": "FindNicknames",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [
@@ -55,6 +57,7 @@
     },
     {
       "name": "FindOrderNotes",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -68,6 +71,7 @@
     },
     {
       "name": "FindShipmentOrders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

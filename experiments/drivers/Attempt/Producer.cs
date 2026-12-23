@@ -51,6 +51,9 @@ internal sealed class Producer
 
     public JsonObject Extra { get; init; } = [];
 
+    /// <summary><c>servesTools</c>: false where the vendor gives the model no function calling over the protocol. The producer then gets no cell of <c>tools</c>.</summary>
+    public bool ServesTools { get; init; } = true;
+
     public static Producer Load(string file, string key) => Parse(ReadObject(file), file, key);
 
     /// <summary>The producer file as a JSON object.</summary>
@@ -114,6 +117,7 @@ internal sealed class Producer
                     Json.Decimal(machine, "watts") ?? throw new DriverException($"{file}: \"machine\" has no \"watts\"."),
                     Json.Decimal(machine, "usdPerKwh") ?? throw new DriverException($"{file}: \"machine\" has no \"usdPerKwh\".")),
             Extra = Json.Obj(root, "extra") ?? [],
+            ServesTools = root["servesTools"]?.ToString() != "false",
         };
     }
 

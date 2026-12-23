@@ -4,6 +4,7 @@
   "input": "matrix/GroupingByAnExpression-NHibernate",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop/ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select datepart(year,so1_0.PlacedAt),so1_0.CompanyId,case when so1_0.CustomerId=1 then 1 else 0 end,count_big(*) from x_c496d37afd7_claude_haiku_5_5_api_1_n.ShopOrders so1_0 where so1_0.CustomerId>0 group by datepart(year,so1_0.PlacedAt),so1_0.CompanyId,case when so1_0.CustomerId=1 then 1 else 0 end",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "external/jpetstore-MyBatis",
   "target": "EclipseLink",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "Category.java",

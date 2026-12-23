@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-MF1",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCoupon.java",
@@ -46,7 +47,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT h.ProductId, h.ValidFrom, h.Price\nFROM x_c975b870c32_orm_convertor_2_5_0_tool_1_n.ShopPriceHistory AS h",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

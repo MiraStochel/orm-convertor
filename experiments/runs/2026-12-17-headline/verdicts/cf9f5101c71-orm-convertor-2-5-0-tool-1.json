@@ -4,6 +4,7 @@
   "input": "matrix/JoinBeyondEqualities-NHibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

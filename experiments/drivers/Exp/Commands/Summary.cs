@@ -11,7 +11,7 @@ namespace Experiments.Drivers;
 /// keeps (`producerSettings` of `run.json`), and a summary is not written while an attempt with a
 /// reply has no verdict, unless `--allow-unjudged` states the gap in its header.
 /// </summary>
-internal static class Summary
+internal static partial class Summary
 {
     public static readonly Command Command = new(
         "summary",
@@ -41,11 +41,21 @@ internal static class Summary
     }
 
     /// <summary>
-    /// The judged attempts of one producer over one cell: the unit the bootstrap resamples.
+    /// The judged attempts of one producer over one cell. The bootstrap resamples clusters of units:
+    /// <see cref="Cluster"/> is the one of the cell (<see cref="ClusterOf"/>).
     /// <see cref="Complete"/>: every row of the producer for the cell has a reply with this verdict,
     /// so a figure best of n stands over all its attempts.
     /// </summary>
-    private sealed record Unit(string Cell, IReadOnlyList<View> Attempts, bool Complete);
+    private sealed record Unit(string Cell, string Cluster, IReadOnlyList<View> Attempts, bool Complete);
+
+    /// <summary>
+    /// What cells depend on each other through: in `matrix` the category of the query (one query
+    /// written for six sources), in every other population the input (one input for several targets).
+    /// </summary>
+    private static string ClusterOf(Cell cell) =>
+        cell.Population == "matrix" && cell.Stratum.Split('|', 3) is [var kind, _, var category] ? $"{kind}|{category}" : cell.Input;
+
+    private static int Clusters(IEnumerable<Unit> units) => units.Select(unit => unit.Cluster).Distinct(StringComparer.Ordinal).Count();
 
     /// <summary>A measure of a unit. One best of n is taken over the complete units alone.</summary>
     private sealed record Measure(string Label, Func<Unit, (double Count, double Of)> Of, bool BestOfN = false);
@@ -225,7 +235,7 @@ internal static class Summary
         var cutoffs = manifest["trainingCutoffs"] as JsonObject ?? [];
         var inputsRoot = InputsRoot(run, layout, manifest);
         var firstPublic = FirstPublic(inputsRoot, cells);
-        var references = ReferenceKindsOf(layout, inputsRoot, manifest["commit"]?.ToString(), cells);
+        var facts = ItemFactsOf(layout, inputsRoot, manifest["commit"]?.ToString(), cells);
         var repairs = RepairsOf(run, ledger);
 
         var md = new StringBuilder();
@@ -258,9 +268,19 @@ internal static class Summary
 
         md.Append($"| Cells | {cells.Count} |\n");
         md.Append($"| Seed of the sample | {manifest["seed"]?.ToString() ?? "not recorded"} |\n");
-        md.Append($"| Bootstrap | {Stats.Resamples} resamples of cells, seed `{seed}`, 95 % percentile interval |\n");
+        md.Append($"| Bootstrap | {Stats.Resamples} resamples of clusters of cells, seed `{seed}`, 95 % percentile interval. The cluster is the query category in `matrix` and the input in every other population |\n");
         md.Append($"| Outcome of an item is read from | the verdict {(normalizedBasis ? "after normalization" : Received + ", a deviation from the method")} |\n");
         md.Append($"| Settings of the producers | {(snapshots is { Count: > 0 } ? "the copies in `run.json` (`producerSettings`)" : "the files in `producers/` as they stand now: the run keeps no copy")}{(producers.Any(producer => !SettingsOf(producer).FromRun) && snapshots is { Count: > 0 } ? $"; from `producers/` for {string.Join(", ", producers.Where(producer => !SettingsOf(producer).FromRun).Select(producer => $"`{producer}`"))}, which the run has no copy of" : string.Empty)} |\n");
+        if (manifest["isRehearsal"]?.ToString() == "true")
+        {
+            md.Append("| Rehearsal | this run is a rehearsal and reports nothing |\n");
+        }
+        else if (manifest["rehearsal"] is JsonObject rehearsal)
+        {
+            var not = (rehearsal["notRehearsed"] as JsonArray ?? []).Select(node => node?.ToString()).ToList();
+            md.Append($"| Rehearsal | `{rehearsal["run"]}`, {rehearsal["decision"]} on {rehearsal["date"]}{(not.Count > 0 ? $"; not rehearsed: {string.Join(", ", not)}" : string.Empty)} |\n");
+        }
+
         if (manifest["judgings"] is JsonArray judgings && judgings.Count > 0)
         {
             md.Append($"| Judgings | {string.Join("; ", judgings.OfType<JsonObject>().Select(Judging))} |\n");
@@ -281,18 +301,20 @@ internal static class Summary
         md.Append("## Help of a model in what measures the run\n\nAs `assistance` of `run.json` states it (METHODOLOGY 10).\n\n");
         md.Append(assistance.Count == 0 ? "None stated.\n\n" : string.Concat(assistance.Select(text => $"- {text}\n")) + "\n");
 
+        Overview(md, seed, cells, ledger, producers, judged, populations);
         ProducersTable(md, run, cells, ledger, producers, judged, SettingsOf, Channel);
         NormalizationTable(md, cells, ledger, producers, judged, populations, repairs);
+        RatersTable(md, run, manifest);
 
         md.Append("How to read the tables:\n\n");
-        md.Append("- A share is written as `count/denominator (percent)`. An interval is the 95 % bootstrap interval over cells: cells are resampled, attempts of one cell stay together.\n");
+        md.Append("- A share is written as `count/denominator (percent)`. An interval is the 95 % bootstrap interval over clusters of cells: a cluster is resampled whole, with every cell and every attempt in it, and the column `Clusters` says how many there are. Under two clusters no interval is given. An interval says how much a figure moves with the drawn queries or inputs, and nothing of other schemas: the cells of `matrix` share one domain of seven tables (METHODOLOGY 6.5).\n");
         md.Append("- Levels: 0 unreadable, 1 read, 2 compiled, 3 accepted. An item is at level 4 when it agrees with its reference rows.\n");
         md.Append("- Every artifact has two verdicts: as received, and after normalization of the file envelope.\n");
         md.Append("- Per attempt: every judged attempt counts. Best of n: a cell counts once, with its best attempt, and only where every attempt of the producer for the cell has a reply with a verdict; a cell with an attempt still waiting, failed or refused is left out of every figure best of n, and the column `Cells` says over how many cells a figure stands.\n");
         md.Append("- A denominator of attempts holds the attempts that have a verdict. A truncated attempt has a reply and is judged like any other. A failed attempt (no reply, for a cause of the infrastructure) and a refused one enter no share and are made again; both are counted in the first table of each section.\n");
         md.Append("- Quantiles are interpolated linearly between the two nearest order statistics.\n");
         md.Append("- First and later attempts of a cell: the first is the one with the earliest start within the cell and the producer, whatever its number.\n");
-        md.Append("- The verdicts judge the replies against the inputs of the commit of the run. Of the inputs, the summary reads `referenceVerified` of an item as it stood at that commit, and `origin.firstPublic` (beside it `origin.excerptFirstPublic`) from the inputs as they stand now: the date an input was first public is a fact that may have been corrected after the run.\n");
+        md.Append("- The verdicts judge the replies against the inputs of the commit of the run. Of the inputs, the summary reads `referenceVerified` and `role` of an item as they stood at that commit (a `role` that commit lacks from the inputs as they stand now), and `origin.firstPublic` (beside it `origin.excerptFirstPublic`) from the inputs as they stand now: the date an input was first public is a fact that may have been corrected after the run.\n");
         md.Append("- Numbers of different populations are never pooled. Channels are never mixed in one number of time or cost.\n");
         if (added.Count > 0)
         {
@@ -316,10 +338,13 @@ internal static class Summary
                     Correctness(md, kind, $"{seed}|{population}|{variant}", group, rows, producers, judged);
                 }
 
-                ByReference(md, basisKind, group, rows, producers, judged, references);
+                ByTarget(md, group, rows, producers, judged);
+                ByRole(md, population, group, rows, producers, judged, facts);
+                CausesTable(md, run, normalizedBasis, group, rows, producers);
+                ByReference(md, basisKind, group, rows, producers, judged, facts);
                 Cutoffs(md, group, rows, producers, judged, cutoffs, firstPublic);
                 Paired(md, $"{seed}|{population}|{variant}", group, rows, producers, judged);
-                Outcomes(md, rows, producers, judged);
+                Outcomes(md, rows, producers, judged, Items.OneWordOfFailure(manifest));
                 Time(md, rows, producers, Channel);
                 PerItemAndDerived(md, basisKind, rows, producers, judged, Channel);
                 FirstAndLaterTokens(md, rows, producers, Channel);
@@ -393,14 +418,15 @@ internal static class Summary
     }
 
     /// <summary>
-    /// `referenceVerified` of every item of every input of the run, by input and item name (case
-    /// ignored): as the input stood at the commit of the run, whose references the verdicts compared
+    /// `referenceVerified` and `role` of every item of every input of the run, by input and item name
+    /// (case ignored): as the input stood at the commit of the run, whose references the verdicts compared
     /// with (an input may be renamed or changed after the run), and from the inputs as they stand
-    /// where git or the commit cannot give it.
+    /// where git or the commit cannot give it. A role the commit does not state is read from the
+    /// inputs as they stand: it says what the item was made for and changes no verdict.
     /// </summary>
-    private static Dictionary<string, Dictionary<string, string>> ReferenceKindsOf(Layout? layout, string? root, string? commit, List<Cell> cells)
+    private static Dictionary<string, Dictionary<string, ItemFacts>> ItemFactsOf(Layout? layout, string? root, string? commit, List<Cell> cells)
     {
-        var kinds = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+        var kinds = new Dictionary<string, Dictionary<string, ItemFacts>>(StringComparer.Ordinal);
         var relative = layout is not null && root is not null ? Text.RelativeTo(layout.Root, root).Replace('\\', '/') : null;
         foreach (var input in cells.Select(cell => cell.Input).Distinct(StringComparer.Ordinal))
         {
@@ -417,12 +443,17 @@ internal static class Summary
                 }
             }
 
-            var byItem = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var item in ((atCommit ?? InputJson(root, input))?["items"] as JsonArray ?? []).OfType<JsonObject>())
+            var byItem = new Dictionary<string, ItemFacts>(StringComparer.OrdinalIgnoreCase);
+            var now = InputJson(root, input);
+            var roles = (now?["items"] as JsonArray ?? []).OfType<JsonObject>()
+                .Where(item => item["name"] is not null && item["role"] is not null)
+                .GroupBy(item => item["name"]!.ToString(), StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(same => same.Key, same => same.First()["role"]!.ToString(), StringComparer.OrdinalIgnoreCase);
+            foreach (var item in ((atCommit ?? now)?["items"] as JsonArray ?? []).OfType<JsonObject>())
             {
                 if (item["name"]?.ToString() is { Length: > 0 } name)
                 {
-                    byItem[name] = item["referenceVerified"]?.ToString() ?? string.Empty;
+                    byItem[name] = new ItemFacts(item["referenceVerified"]?.ToString() ?? string.Empty, item["role"]?.ToString() ?? roles.GetValueOrDefault(name, string.Empty));
                 }
             }
 
@@ -616,6 +647,10 @@ internal static class Summary
         {
             md.Append("\nThe prompt of the variant `docs` is the prompt of `schema` with excerpts of the documentation of the target, retrieved for the input. A target without documentation in the corpus has no cell of this variant.\n");
         }
+        else if (variant == Renderer.Examples)
+        {
+            md.Append("\nThe prompt of the variant `few-shot` is the prompt of `schema` with one worked example of the direction: three queries over tables no input has, in the source and in the target framework.\n");
+        }
     }
 
     private static View? ViewOf(Judged? judged, string kind)
@@ -639,7 +674,7 @@ internal static class Summary
             var views = own.Select(row => ViewOf(judged.GetValueOrDefault(row["attempt"]), kind)).OfType<View>().ToList();
             if (views.Count > 0)
             {
-                units.Add(new Unit(cell.Id, views, views.Count == own.Count));
+                units.Add(new Unit(cell.Id, ClusterOf(cell), views, views.Count == own.Count));
             }
         }
 
@@ -661,8 +696,8 @@ internal static class Summary
 
     private static (double Low, double High)? Interval(IReadOnlyList<Unit> units, Measure measure, string seed)
     {
-        var parts = units.Select(measure.Of).ToArray();
-        return Stats.Bootstrap(parts.Length, seed, sample =>
+        var parts = units.GroupBy(unit => unit.Cluster, StringComparer.Ordinal).Select(cluster => Total(cluster, measure)).ToArray();
+        return parts.Length < 2 ? null : Stats.Bootstrap(parts.Length, seed, sample =>
         {
             double count = 0, of = 0;
             foreach (var index in sample)
@@ -715,7 +750,7 @@ internal static class Summary
         }
 
         md.Append($"\n### Correctness, verdict {kind}\n\n");
-        md.Append("| Producer | Measure | Share | 95 % interval | Cells |\n|---|---|---|---|---|\n");
+        md.Append("| Producer | Measure | Share | 95 % interval | Cells | Clusters |\n|---|---|---|---|---|---|\n");
         foreach (var producer in producers)
         {
             var units = byProducer[producer];
@@ -723,7 +758,7 @@ internal static class Summary
             {
                 var over = Over(units, measure);
                 var (count, of) = Total(over, measure);
-                md.Append($"| `{producer}` | {measure.Label} | {Share(count, of)} | {Percent(Interval(over, measure, $"{seed}|{producer}|{kind}"))} | {over.Count}{(over.Count < units.Count ? $" of {units.Count}, with every attempt" : string.Empty)} |\n");
+                md.Append($"| `{producer}` | {measure.Label} | {Share(count, of)} | {Percent(Interval(over, measure, $"{seed}|{producer}|{kind}"))} | {over.Count}{(over.Count < units.Count ? $" of {units.Count}, with every attempt" : string.Empty)} | {Clusters(over)} |\n");
             }
         }
 
@@ -741,7 +776,7 @@ internal static class Summary
         }
 
         md.Append($"\nOver the {common.Count} cells every producer has a verdict for ({kind}); a figure best of n over those of them where the producer has every attempt:\n\n");
-        md.Append("| Producer | Measure | Share | 95 % interval | Cells |\n|---|---|---|---|---|\n");
+        md.Append("| Producer | Measure | Share | 95 % interval | Cells | Clusters |\n|---|---|---|---|---|---|\n");
         foreach (var producer in withUnits)
         {
             var units = byProducer[producer].Where(unit => common.Contains(unit.Cell)).ToList();
@@ -749,13 +784,13 @@ internal static class Summary
             {
                 var over = Over(units, measure);
                 var (count, of) = Total(over, measure);
-                md.Append($"| `{producer}` | {measure.Label} | {Share(count, of)} | {Percent(Interval(over, measure, $"{seed}|common|{producer}|{kind}"))} | {over.Count} |\n");
+                md.Append($"| `{producer}` | {measure.Label} | {Share(count, of)} | {Percent(Interval(over, measure, $"{seed}|common|{producer}|{kind}"))} | {over.Count} | {Clusters(over)} |\n");
             }
         }
     }
 
     /// <summary>Items at level 4 apart by the kind of their reference (`referenceVerified` of the input), under the verdict the outcome is read from.</summary>
-    private static void ByReference(StringBuilder md, string kind, List<Cell> group, List<Tsv.Row> rows, List<string> producers, Dictionary<string, Judged> judged, Dictionary<string, Dictionary<string, string>> references)
+    private static void ByReference(StringBuilder md, string kind, List<Cell> group, List<Tsv.Row> rows, List<string> producers, Dictionary<string, Judged> judged, Dictionary<string, Dictionary<string, ItemFacts>> facts)
     {
         var input = group.ToDictionary(cell => cell.Id, cell => cell.Input, StringComparer.Ordinal);
         var lines = new StringBuilder();
@@ -769,10 +804,10 @@ internal static class Summary
                     continue;
                 }
 
-                var byItem = references.GetValueOrDefault(input[row["cell"]]);
+                var byItem = facts.GetValueOrDefault(input[row["cell"]]);
                 foreach (var (item, agrees) in view.Items)
                 {
-                    var reference = byItem?.GetValueOrDefault(item) is { } named && ReferenceKinds.Contains(named) ? named : string.Empty;
+                    var reference = byItem?.GetValueOrDefault(item)?.Verified is { } named && ReferenceKinds.Contains(named) ? named : string.Empty;
                     var (agree, of) = counts[reference];
                     counts[reference] = (agree + (agrees ? 1 : 0), of + 1);
                 }
@@ -802,8 +837,10 @@ internal static class Summary
         foreach (var measure in PairedMeasures)
         {
             var pairs = allPairs.Where(pair => !measure.BestOfN || (pair.Left.Complete && pair.Right.Complete)).ToList();
-            var left = pairs.Select(pair => measure.Of(pair.Left)).ToArray();
-            var right = pairs.Select(pair => measure.Of(pair.Right)).ToArray();
+            // Both sides of a pair are of one cluster: a cluster is resampled with both.
+            var clusters = pairs.GroupBy(pair => pair.Left.Cluster, StringComparer.Ordinal).ToList();
+            var left = clusters.Select(cluster => Total(cluster.Select(pair => pair.Left), measure)).ToArray();
+            var right = clusters.Select(cluster => Total(cluster.Select(pair => pair.Right), measure)).ToArray();
             double? Difference(IEnumerable<int> sample)
             {
                 double leftCount = 0, leftOf = 0, rightCount = 0, rightOf = 0;
@@ -818,9 +855,9 @@ internal static class Summary
                 return leftOf == 0 || rightOf == 0 ? null : (leftCount / leftOf) - (rightCount / rightOf);
             }
 
-            var difference = Difference(Enumerable.Range(0, pairs.Count));
-            var interval = Stats.Bootstrap(pairs.Count, seed, sample => Difference(sample));
-            md.Append($"| {label} | {kind} | {measure.Label} | {pairs.Count} ");
+            var difference = Difference(Enumerable.Range(0, clusters.Count));
+            var interval = clusters.Count < 2 ? null : Stats.Bootstrap(clusters.Count, seed, sample => Difference(sample));
+            md.Append($"| {label} | {kind} | {measure.Label} | {pairs.Count} | {clusters.Count} ");
             md.Append($"| {Share(left.Sum(part => part.Count), left.Sum(part => part.Of))} | {Share(right.Sum(part => part.Count), right.Sum(part => part.Of))} ");
             md.Append($"| {(difference is { } value ? Text.Invariant(100 * value, "+0.0;-0.0;0.0") + " pp" : "none")} | {Percent(interval, "pp")} |\n");
         }
@@ -846,7 +883,7 @@ internal static class Summary
                     if (!header)
                     {
                         md.Append("\n### Paired differences between producers\n\nOver the cells both producers have a verdict for; a figure best of n over those where both have every attempt. The difference is the first producer minus the second, in percentage points (pp).\n\n");
-                        md.Append("| Producers | Verdict | Measure | Cells | First | Second | Difference | 95 % interval |\n|---|---|---|---|---|---|---|---|\n");
+                        md.Append("| Producers | Verdict | Measure | Cells | Clusters | First | Second | Difference | 95 % interval |\n|---|---|---|---|---|---|---|---|---|\n");
                         header = true;
                     }
 
@@ -889,7 +926,7 @@ internal static class Summary
                         if (!header)
                         {
                             md.Append($"\n## Population `{population}`, difference between variants\n\nOver the pairs of an input and a target that a producer has a verdict for under both variants; a figure best of n over those where it has every attempt under both. The difference is the first variant minus the second, in percentage points (pp).\n\n");
-                            md.Append("| Producer, variants | Verdict | Measure | Pairs | First | Second | Difference | 95 % interval |\n|---|---|---|---|---|---|---|---|\n");
+                            md.Append("| Producer, variants | Verdict | Measure | Pairs | Clusters | First | Second | Difference | 95 % interval |\n|---|---|---|---|---|---|---|---|---|\n");
                             header = true;
                         }
 
@@ -900,7 +937,7 @@ internal static class Summary
         }
     }
 
-    private static void Outcomes(StringBuilder md, List<Tsv.Row> rows, List<string> producers, Dictionary<string, Judged> judged)
+    private static void Outcomes(StringBuilder md, List<Tsv.Row> rows, List<string> producers, Dictionary<string, Judged> judged, bool oneWord)
     {
         var byProducer = producers.ToDictionary(
             producer => producer,
@@ -911,13 +948,18 @@ internal static class Summary
             return;
         }
 
-        md.Append("\n### Outcome of items\n\nPer attempt. An item with other rows has no outcome until its report is rated.\n\n");
-        md.Append("| Producer | correct | loud failure | flagged error | silent error | unresolved | not rated |\n|---|---|---|---|---|---|---|\n");
+        // A run of protocol 1 has one word for what was not delivered and what was rejected.
+        string[] failures = oneWord ? [Items.LoudFailure] : [Items.NotDelivered, Items.Rejected];
+        md.Append("\n### Outcome of items\n\nPer attempt. An item with other rows has no outcome until its report is rated.");
+        md.Append(oneWord
+            ? " `loud failure` is the word of protocol 1 for an item that was not delivered or whose artifact was rejected.\n\n"
+            : " `not delivered`: the reply holds no file, or no method of the query was found. `rejected`: the compiler, the framework, the database or the call refused the artifact.\n\n");
+        md.Append($"| Producer | correct | {string.Join(" | ", failures)} | flagged error | silent error | unresolved | not rated |\n|---|---|{string.Concat(failures.Select(_ => "---|"))}---|---|---|---|\n");
         foreach (var producer in producers.Where(producer => byProducer[producer].Count > 0))
         {
             var outcomes = byProducer[producer];
             md.Append($"| `{producer}` ");
-            foreach (var outcome in new[] { Items.Correct, Items.LoudFailure, Items.FlaggedError, Items.SilentError, Items.Unresolved, string.Empty })
+            foreach (var outcome in (string[])[Items.Correct, .. failures, Items.FlaggedError, Items.SilentError, Items.Unresolved, string.Empty])
             {
                 md.Append($"| {Share(outcomes.Count(value => value == outcome), outcomes.Count)} ");
             }

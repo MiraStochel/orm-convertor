@@ -4,6 +4,7 @@
   "input": "matrix/ScalarParameter-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @minQuantity int = 5;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\r\nFROM [x_c0aeb1ae778_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]\r\nWHERE [s].[Quantity] >= @minQuantity",
-      "seconds": 0.05,
+      "seconds": 0.03,
       "notes": []
     }
   ]

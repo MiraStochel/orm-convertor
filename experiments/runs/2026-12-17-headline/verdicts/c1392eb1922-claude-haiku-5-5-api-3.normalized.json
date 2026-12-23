@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -60,7 +61,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_3_n].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_c1392eb1922_claude_haiku_5_5_api_3_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -72,7 +73,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], CAST(COALESCE(SUM(CAST([s].[Quantity] AS bigint)), CAST(0 AS bigint)) / CAST(COUNT(*) AS bigint) AS float) AS [AverageQuantity]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
     },
     {
@@ -126,7 +127,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_3_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -150,7 +151,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @p bigint = CAST(10 AS bigint);\r\n\r\nSELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s]\r\nWHERE CAST([s].[Quantity] AS bigint) >= (\r\n    SELECT COALESCE(SUM(CAST([s0].[Quantity] AS bigint)), CAST(0 AS bigint))\r\n    FROM [x_c1392eb1922_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s0]) / @p",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     },
     {

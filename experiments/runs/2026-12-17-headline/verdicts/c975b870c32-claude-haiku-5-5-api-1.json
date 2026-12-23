@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-MF1",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopPriceHistory.java",
@@ -49,7 +50,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sph1_0.ProductId,sph1_0.ValidFrom,sph1_0.Price from x_c975b870c32_claude_haiku_5_5_api_1.ShopPriceHistory sph1_0",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": ["a row is null and the item states 3 fields"]
     },
     {

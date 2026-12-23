@@ -4,6 +4,7 @@
   "input": "matrix/NativeSqlInCode-Hibernate",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ProductId, ProductName FROM x_c56a95dd965_orm_convertor_2_5_0_tool_1_n.ShopProducts WHERE (UnitPrice > ?) ORDER BY UnitPrice DESC, ProductId ASC\n\tbind => [100]",
-      "seconds": 0.28,
+      "seconds": 0.16,
       "notes": [
         "the method is JavaQuery.query, the only query of the reply for the only item of the input",
         "the parameter p1 takes the argument minPrice by position: the names differ"

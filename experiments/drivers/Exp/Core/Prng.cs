@@ -58,7 +58,7 @@ internal struct Prng
     }
 }
 
-/// <summary>Quantiles and the bootstrap over cells.</summary>
+/// <summary>Quantiles, the bootstrap over units (clusters of cells) and the agreement of two raters.</summary>
 internal static class Stats
 {
     public const int Resamples = 2000;
@@ -82,6 +82,20 @@ internal static class Stats
         var list = values.ToList();
         list.Sort();
         return list;
+    }
+
+    /// <summary>Cohen's kappa of two raters over yes and no. Null where it is undefined: no item, or a chance agreement of 1.</summary>
+    public static double? Kappa(int bothYes, int bothNo, int onlyFirst, int onlySecond)
+    {
+        double all = bothYes + bothNo + onlyFirst + onlySecond;
+        if (all == 0)
+        {
+            return null;
+        }
+
+        var (first, second) = ((bothYes + onlyFirst) / all, (bothYes + onlySecond) / all);
+        var chance = (first * second) + ((1 - first) * (1 - second));
+        return chance >= 1 ? null : (((bothYes + bothNo) / all) - chance) / (1 - chance);
     }
 
     /// <summary>

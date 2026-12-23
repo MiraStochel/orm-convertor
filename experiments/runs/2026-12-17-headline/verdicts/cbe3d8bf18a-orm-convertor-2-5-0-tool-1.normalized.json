@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Hibernate-TF1",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.java",
@@ -76,7 +77,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select o1_0.OrderId,c1_0.Name from x_cbe3d8bf18a_orm_convertor_2_5_0_tool_1_n.Orders o1_0 left join x_cbe3d8bf18a_orm_convertor_2_5_0_tool_1_n.Customers c1_0 on o1_0.BuyerCustomerId=c1_0.CustomerId",
-      "seconds": 0.03,
+      "seconds": 0.05,
       "notes": []
     },
     {

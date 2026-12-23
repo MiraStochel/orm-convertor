@@ -172,6 +172,25 @@ class DecimalLiteralClaimsTest {
                 hql("select d.up * 1.5E6, function('SQL_VARIANT_PROPERTY', d.up * 1.5E6, 'BaseType') from HbDecimalLiteral d where d.id = 3"));
     }
 
+    /**
+     * What makes a number a float on the server (decision 265): only an exponent or a conversion.
+     * With the suffix of a double or a float, and without any, Hibernate writes the number into
+     * the SQL as it stands - a numeric there - and averages over it are cut off at the sixth place.
+     */
+    @Test
+    void onlyAnExponentMakesANumberAFloatOnTheServer() {
+        for (String number : List.of("1.5", "1.5d", "1.5f")) {
+            assertEquals(List.of("numeric:String"), hql("select function('SQL_VARIANT_PROPERTY', d.up * " + number + ", 'BaseType') from HbDecimalLiteral d where d.id = 3"), number);
+            assertEquals(List.of("2.166666:Double"), hql("select avg(d.score + " + number + ") from HbDecimalLiteral d where d.owner = 1"), number);
+        }
+        for (String number : List.of("1.5E0", "15E-1", "cast(1.5 as Double)")) {
+            assertEquals(List.of("float:String"), hql("select function('SQL_VARIANT_PROPERTY', d.up * " + number + ", 'BaseType') from HbDecimalLiteral d where d.id = 3"), number);
+            assertEquals(List.of("2.1666666666666665:Double"), hql("select avg(d.score + " + number + ") from HbDecimalLiteral d where d.owner = 1"), number);
+        }
+        assertEquals(List.of("0:Integer"), hql("select d.up / 2 from HbDecimalLiteral d where d.id = 1"));
+        assertEquals(List.of("0.5:Double"), hql("select d.up / 2E0 from HbDecimalLiteral d where d.id = 1"));
+    }
+
     /** The rejected alternative: the whole value converted into a decimal of a chosen scale rounds where the source cuts off. */
     @Test
     void theWholeValueConvertedRoundsWhereTheSourceCutsOff() {

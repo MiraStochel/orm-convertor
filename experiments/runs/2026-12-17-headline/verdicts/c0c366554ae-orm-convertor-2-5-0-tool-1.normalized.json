@@ -4,6 +4,7 @@
   "input": "matrix/JoinOverTwoColumns-NHibernate",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.Description,so1_0.CustomerId from x_c0c366554ae_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0 join x_c0c366554ae_orm_convertor_2_5_0_tool_1_n.ShopOrders so1_0 on (so1_0.CompanyId=sol1_0.CompanyId and so1_0.OrderId=sol1_0.OrderId) where so1_0.CustomerId>0",
-      "seconds": 0.55,
+      "seconds": 0.54,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -123,7 +124,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Capacity,e1_0.IsCancelled,e1_0.StartsAt,e1_0.Title,e1_0.VenueId from x_ca38f9ba0a7_claude_haiku_5_5_api_2_n.Events e1_0,x_ca38f9ba0a7_claude_haiku_5_5_api_2_n.Tickets t1_0 where t1_0.EventId=e1_0.EventId and t1_0.Seats>=4",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindEventsWithGroupBookings"]
     },
     {
@@ -135,7 +136,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (3) WITH TIES t.TicketId, t.Seats\nFROM [x_ca38f9ba0a7_claude_haiku_5_5_api_2_n].[Tickets] AS t\nORDER BY t.Seats DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is spelled FindLargestBookings"]
     },
     {
@@ -147,7 +148,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Title from x_ca38f9ba0a7_claude_haiku_5_5_api_2_n.Events e1_0 where e1_0.StartsAt>=? and e1_0.StartsAt<?",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindMayEvents"]
     },
     {
@@ -171,7 +172,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT e.EventId, x.TicketId\nFROM [x_ca38f9ba0a7_claude_haiku_5_5_api_2_n].[Events] AS e\nCROSS APPLY (\n    SELECT TOP (1) t.TicketId\n    FROM [x_ca38f9ba0a7_claude_haiku_5_5_api_2_n].[Tickets] AS t\n    WHERE t.EventId = e.EventId\n    ORDER BY t.SoldAt, t.TicketId\n) AS x",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindFirstSalePerEvent"]
     }
   ]

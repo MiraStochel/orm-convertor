@@ -4,6 +4,7 @@
   "input": "matrix/ListAggregationOverACorrelatedSubquery-Dapper",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], [s].[ProductName], (\r\n    SELECT MAX([s2].[c])\r\n    FROM (\r\n        SELECT COALESCE(STRING_AGG([s1].[Description], N'; ') WITHIN GROUP (ORDER BY [s1].[LineNumber]), N'') AS [c]\r\n        FROM (\r\n            SELECT [s0].[LineNumber], [s0].[Description], 1 AS [Key]\r\n            FROM [x_c6dd0816b13_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]\r\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 2\r\n        ) AS [s1]\r\n        GROUP BY [s1].[Key]\r\n    ) AS [s2]) AS [Descriptions]\r\nFROM [x_c6dd0816b13_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]\r\nWHERE [s].[UnitPrice] > 20.0",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

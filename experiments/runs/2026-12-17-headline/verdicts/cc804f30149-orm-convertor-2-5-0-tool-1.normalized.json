@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-Dapper",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Ranked AS (\r\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.Quantity AS Quantity, ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber\r\n    FROM x_cc804f30149_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\r\n)\r\nSELECT r.ProductId AS ProductId, r.LineNumber AS LineNumber, r.Quantity AS Quantity\r\nFROM Ranked AS r\r\nWHERE r.RowNumber = 1\r\n",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

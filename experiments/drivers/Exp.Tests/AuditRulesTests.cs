@@ -120,10 +120,10 @@ public class AuditRulesTests
 
         // Best of n of `part` over cell B alone, where it has both attempts; per attempt over all three.
         var normalized = summary[summary.IndexOf("### Correctness, verdict normalized", StringComparison.Ordinal)..];
-        Assert.Contains("| `part` | cells whose every item agrees, best of n | 0/1 (0.0 %) | 0.0 to 0.0 % | 1 of 2, with every attempt |", normalized);
+        Assert.Contains("| `part` | cells whose every item agrees, best of n | 0/1 (0.0 %) | none | 1 of 2, with every attempt | 1 |", normalized);
         Assert.Contains("| `part` | items that agree, per attempt | 3/6 (50.0 %) |", normalized);
-        Assert.Contains("| `full` minus `part` | normalized | cells whose every item agrees, best of n | 1 | 0/1 (0.0 %) | 0/1 (0.0 %) |", summary);
-        Assert.Contains("| `full` minus `part` | normalized | items that agree, per attempt | 2 | 3/8 (37.5 %) | 3/6 (50.0 %) |", summary);
+        Assert.Contains("| `full` minus `part` | normalized | cells whose every item agrees, best of n | 1 | 1 | 0/1 (0.0 %) | 0/1 (0.0 %) |", summary);
+        Assert.Contains("| `full` minus `part` | normalized | items that agree, per attempt | 2 | 2 | 3/8 (37.5 %) | 3/6 (50.0 %) |", summary);
 
         // Level 4 apart by the kind of reference: FindCheapProducts is source-run, CountProducts unverified.
         Assert.Contains("| `full` | 2/4 (50.0 %) |  | 1/4 (25.0 %) |  |", summary);

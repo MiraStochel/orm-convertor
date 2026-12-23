@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-Hibernate-TF1",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCoupon.java",

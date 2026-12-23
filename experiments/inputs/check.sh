@@ -9,7 +9,7 @@
 #
 # A reply check/<reply>/reply.md is judged after normalization, for the target its rows name,
 # in one batch per judge.
-# The .NET judge needs EXPERIMENTS_SQLSERVER (default: the server of judge/compose.yml), the Java judge needs Docker and
+# Both judges run in containers of ../judge/compose.yml and need Docker and
 # the SQL Server of ../judge/compose.yml. Verdicts and extracted files go to work/input-checks/
 # of the folder experiments/, which git ignores.
 #
@@ -111,10 +111,7 @@ for name in "${names[@]}"; do
 done
 
 if [ -s "$dotnet_rows" ]; then
-  # The .NET judge is a Windows program under Git Bash: with the path conversion of MSYS
-  # switched off it is handed paths it cannot open. The Java judge needs it off and sets that
-  # itself, so it is cleared for this call alone.
-  env -u MSYS_NO_PATHCONV -u MSYS2_ARG_CONV_EXCL bash judge/dotnet/judge.sh --batch "$dotnet_batch" > "$out/dotnet-batch.txt" 2> "$out/dotnet-batch.err"
+  bash judge/dotnet/judge.sh --batch "$dotnet_batch" > "$out/dotnet-batch.txt" 2> "$out/dotnet-batch.err"
   code=$?
   while IFS=$'\t' read -r name reply target verdict; do
     if [ -f "$verdict" ]; then

@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-T2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -140,7 +141,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId\nFROM x_c9fe5d246c2_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nGROUP BY ol.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the row has no column \"LargeLines\"; it has ProductId"]
     },
     {

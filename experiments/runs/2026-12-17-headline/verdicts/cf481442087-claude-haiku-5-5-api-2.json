@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select distinct sol1_0.ProductId,sol1_0.LineNumber,sol1_0.Quantity from x_cf481442087_claude_haiku_5_5_api_2.ShopOrderLines sol1_0 where sol1_0.Quantity=(select max(sol2_0.Quantity) from x_cf481442087_claude_haiku_5_5_api_2.ShopOrderLines sol2_0 where (sol2_0.ProductId=sol1_0.ProductId or (sol2_0.ProductId is null and sol1_0.ProductId is null))) and sol1_0.LineNumber=(select min(sol3_0.LineNumber) from x_cf481442087_claude_haiku_5_5_api_2.ShopOrderLines sol3_0 where (sol3_0.ProductId=sol1_0.ProductId or (sol3_0.ProductId is null and sol1_0.ProductId is null)) and sol3_0.Quantity=sol1_0.Quantity)",
-      "seconds": 0.74,
+      "seconds": 0.76,
       "notes": []
     }
   ]

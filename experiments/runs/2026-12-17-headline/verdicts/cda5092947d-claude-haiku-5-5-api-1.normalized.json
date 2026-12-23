@@ -4,6 +4,7 @@
   "input": "matrix/Filtering-Dapper",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -72,7 +73,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CompanyId, OrderId, LineNumber, Description, ProductId, Quantity, UnitPrice FROM x_cda5092947d_claude_haiku_5_5_api_1_n.ShopOrderLines WHERE ((((Quantity > ?) OR (UnitPrice >= ?)) AND (Description IS NOT NULL)) AND NOT ((ProductId = ?)))\n\tbind => [5, 100.5, 3]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

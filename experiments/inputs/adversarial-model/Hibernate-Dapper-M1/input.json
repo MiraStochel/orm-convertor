@@ -32,6 +32,7 @@
   "items": [
     {
       "name": "FindCustomersWithLargeOrders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -44,6 +45,7 @@
     },
     {
       "name": "FindProductsInBulkLines",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -57,6 +59,7 @@
     },
     {
       "name": "FindCustomersWithSmallOrders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -69,6 +72,7 @@
     },
     {
       "name": "FindCustomersBuyingChisels",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -81,6 +85,7 @@
     },
     {
       "name": "FindOrdersPlacedSince",
+      "role": "trap",
       "args": {
         "since": "2025-03-31T10:20:30.1250001"
       },
@@ -95,6 +100,7 @@
     },
     {
       "name": "FindOrdersPlacedAt",
+      "role": "trap",
       "args": {
         "placedAt": "2025-03-31T10:20:30.1234567"
       },
@@ -109,6 +115,7 @@
     },
     {
       "name": "FindOrderCountsPerCustomer",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [

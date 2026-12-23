@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryAsTheRightSideOfIn-NHibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

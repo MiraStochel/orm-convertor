@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -100,7 +101,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c8d67d9940d_claude_haiku_5_5_api_3_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -130,7 +131,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_c8d67d9940d_claude_haiku_5_5_api_3_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -156,7 +157,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT a.CompanyId AS CompanyId,\r\n       a.OrderId AS OrderId,\r\n       a.LineNumber AS LineNumber,\r\n       STRING_AGG(a.Notes, '; ') WITHIN GROUP (ORDER BY a.AllocationId ASC) AS Notes\r\nFROM [x_c8d67d9940d_claude_haiku_5_5_api_3_n].[ShopOrderLineAllocations] a\r\nGROUP BY a.CompanyId, a.OrderId, a.LineNumber\r\n",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {

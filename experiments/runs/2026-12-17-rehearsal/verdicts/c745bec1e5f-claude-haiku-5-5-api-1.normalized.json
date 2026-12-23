@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -173,7 +174,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c745bec1e5f_claude_haiku_5_5_api_1_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

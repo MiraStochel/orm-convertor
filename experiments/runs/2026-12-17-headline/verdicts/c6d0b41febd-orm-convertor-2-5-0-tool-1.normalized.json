@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -206,7 +207,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CarrierId, (Code + ?) FROM x_c6d0b41febd_orm_convertor_2_5_0_tool_1_n.ShopCarriers\n\tbind => []",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

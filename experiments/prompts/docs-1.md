@@ -1,4 +1,4 @@
-# Prompt template docs-1, for the variant `docs`: the text of schema-1, with the DDL of the
+# Prompt template docs-1, for the variant `docs`: the text of schema-2, with the DDL of the
 # tables of the input, and a section "Documentation of the target" with excerpts of the
 # documentation of the target framework at its pinned version (prompts/corpus.json), retrieved
 # for the cell without a model: the passages that rank best under BM25 for the text of the
@@ -7,10 +7,11 @@
 #
 # The lines before the first section are this note. They are not part of a prompt.
 # Sections: "=== prompt ===" is the text of the prompt. "=== shape <Framework> ===" says what
-# a reply holds for that target framework.
+# a reply holds for that target framework. "=== environment ===" says what the caller of every
+# target sets, "=== environment <Framework> ===" what it sets for that target: the settings of
+# the judges (judge/), stated as settings, without what follows from them for a translation.
 # Slots, filled by the renderer in one pass: {{SOURCE}}, {{SOURCE_VERSION}}, {{TARGET}},
-# {{TARGET_VERSION}}, {{DIALECT}}, {{SHAPE}}, {{ROLES}}, {{CALL}}, {{DATABASE}}, {{INPUT}},
-# {{DOCUMENTATION}}.
+# {{TARGET_VERSION}}, {{DIALECT}}, {{SHAPE}}, {{ROLES}}, {{CALL}}, {{ENVIRONMENT}}, {{DATABASE}}, {{INPUT}}, {{DOCUMENTATION}}.
 # {{schema}} in lower case is no slot: it stays in the prompt and in the reply.
 # A template that a run has used is never edited. A change is a new file with a new template
 # id.
@@ -34,6 +35,12 @@ You are given the data-access code of an application written for {{SOURCE}} {{SO
 ## How the query is called
 
 {{CALL}}
+
+## The environment of the caller
+
+The caller supplies this environment, and the translation neither configures nor changes it:
+
+{{ENVIRONMENT}}
 
 ## The database
 
@@ -112,3 +119,33 @@ In the report, name the model you are. List every tool you or your interface use
 - **One mapper interface per query**, role `JavaQuery`: a complete Java source file - the package of the domain classes (`package Shop;`), its imports (`java.util.List`, `org.apache.ibatis.annotations.Param`, …) and `public interface <MapperName>`, named after the file and as the namespace of its mapper document names it, holding the one method `List<TRow> methodName(@Param("name") Type name, …);`. The caller compiles the file as it is, together with the domain classes, on a class path that holds MyBatis; every import stands in the file.
 - **The build of the caller**: the files are compiled as Java 25 on a class path that holds `org.mybatis:mybatis` of the version named above with its dependencies, and nothing else. The name of every file ends in the extension of its role: `.java` for `JavaEntity` and `JavaQuery`, `.xml` for `XML`.
 - Nothing else: no `mybatis-config.xml`, no configuration, no connection string.
+=== environment ===
+- The code runs against Microsoft SQL Server 2022, database compatibility level 160, collation `SQL_Latin1_General_CP1_CI_AS`.
+- The session has the defaults of the driver: language `us_english`, `DATEFIRST 7`, `DATEFORMAT mdy`; `ANSI_NULLS`, `QUOTED_IDENTIFIER`, `ANSI_WARNINGS`, `ANSI_PADDING` and `CONCAT_NULL_YIELDS_NULL` on, `ARITHABORT` off; isolation level `READ COMMITTED`.
+- The default schema of the login is `dbo`, and the tables of the input are not in it.
+- The process and the server run in the time zone UTC. The culture of a .NET process is the invariant culture, the locale of a Java process is `en_US`.
+- Every query runs in a connection, context, session or entity manager of its own, and the caller begins no transaction. The command timeout is 120 seconds.
+- The caller creates and validates no table: no schema generation, no migration, no schema validation.
+=== environment Dapper ===
+- The connection is an open `Microsoft.Data.SqlClient.SqlConnection`.
+- Dapper runs with its default settings: the caller registers no type handler and no type map and changes nothing in `SqlMapper.Settings`; `DefaultTypeMap.MatchNamesWithUnderscores` is `false`.
+=== environment EFCore ===
+- The context is configured with `UseSqlServer(connectionString)` and a command timeout, and nothing else: the compatibility level of the provider is its default, 150; relational null semantics are off; queries track their entities and are not split.
+- The caller adds no lazy-loading proxies, no interceptor, no package of naming conventions, no value converter and no configuration of conventions. The model is what the attributes of the entity classes and the conventions of Entity Framework Core make over all registered classes together.
+=== environment NHibernate ===
+- The session factory is built from the mapping documents of the answer alone, with these properties: `dialect` = `NHibernate.Dialect.MsSql2012Dialect`, `connection.driver_class` = `NHibernate.Driver.MicrosoftDataSqlClientDriver`, `hbm2ddl.keywords` = `none`. Every other property has its default.
+- With `hbm2ddl.keywords` = `none`, NHibernate does not quote reserved words by itself.
+- The caller sets no `default_schema` and registers no naming strategy, no user type, no filter, no custom function and no LINQ generator. The flush mode is `Auto`.
+=== environment Hibernate ===
+- The persistence unit is built in code from the classes of the answer marked `@Entity`, `@Embeddable`, `@MappedSuperclass` or `@Converter`. There is no `persistence.xml` and no `orm.xml`, and a `package-info` is not listed.
+- Its properties: `hibernate.dialect` = `org.hibernate.dialect.SQLServerDialect`, which takes the version 16.0 from the connection; `hibernate.hbm2ddl.auto` = `none`; `jakarta.persistence.schema-generation.database.action` = `none`; shared cache mode `NONE`; validation mode `NONE`; transaction type `RESOURCE_LOCAL`. Every other property has its default: the default implicit and physical naming strategies; `hibernate.globally_quoted_identifiers`, `hibernate.auto_quote_keyword` and `hibernate.use_nationalized_character_data` off; no query cache.
+- The classes are not enhanced, neither at build time nor at load time.
+- The JDBC driver is `com.microsoft.sqlserver.jdbc.SQLServerDriver` with its default properties (`sendStringParametersAsUnicode` = `true`).
+=== environment EclipseLink ===
+- The persistence unit is built in code from the classes of the answer marked `@Entity`, `@Embeddable`, `@MappedSuperclass` or `@Converter`. There is no `persistence.xml` and no `orm.xml`, and a `package-info` is not listed.
+- Its properties: `eclipselink.target-database` = `SQLServer`; `eclipselink.weaving` = `false`; `eclipselink.cache.shared.default` = `false`; shared cache mode `NONE`; validation mode `NONE`; transaction type `RESOURCE_LOCAL`; no schema generation. Every other property has its default: `eclipselink.jpa.uppercase-column-names` is not set, parameters are bound, and there is no session or descriptor customizer.
+- The JDBC driver is `com.microsoft.sqlserver.jdbc.SQLServerDriver` with its default properties (`sendStringParametersAsUnicode` = `true`).
+=== environment MyBatis ===
+- The configuration is built in code with the default settings: `mapUnderscoreToCamelCase` = `false`, `autoMappingBehavior` = `PARTIAL`, `callSettersOnNulls` = `false`, `returnInstanceForEmptyRow` = `false`, `useActualParamName` = `true`, `jdbcTypeForNull` = `OTHER`. The caller registers no type alias, no type handler and no database id.
+- The caller parses every mapper document of the answer, then adds every interface of the answer as a mapper. Every statement and result map is resolved before the first call. A mapper document is read with the validation of MyBatis on, against the document type the file declares.
+- Transactions are JDBC transactions with auto-commit off. The JDBC driver is `com.microsoft.sqlserver.jdbc.SQLServerDriver` with its default properties (`sendStringParametersAsUnicode` = `true`).

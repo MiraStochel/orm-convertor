@@ -4,6 +4,7 @@
   "input": "matrix/CoalesceInAFilter-EclipseLink",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

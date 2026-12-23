@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-Dapper",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -31,7 +32,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT [s].[ProductId], [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c25553e3ec1_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nWHERE NOT EXISTS (\r\n    SELECT 1\r\n    FROM [x_c25553e3ec1_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[ProductId] = [s].[ProductId] AND ([s0].[Quantity] > [s].[Quantity] OR ([s0].[Quantity] = [s].[Quantity] AND [s0].[LineNumber] < [s].[LineNumber])))",
-      "seconds": 0.03,
+      "seconds": 0.07,
       "notes": []
     }
   ]

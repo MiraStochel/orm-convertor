@@ -4,6 +4,7 @@
   "input": "adversarial-model/EFCore-Dapper-MF1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -40,7 +41,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name\nFROM x_c46c660a71c_orm_convertor_2_5_0_tool_1_n.Customers AS c\nWHERE c.City = @city",
-      "seconds": 0.12,
+      "seconds": 0.05,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, customer0_.Name as col_1_0_ from x_c99d6af0ef5_claude_haiku_5_5_api_1_n.Customers customer0_ where customer0_.City=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -105,7 +106,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId AS OrderId,\r\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\r\n            WHEN o.Status = 2 THEN N'Vyřízená'\r\n            ELSE N'Stornovaná' END AS StatusLabel\r\nFROM x_c99d6af0ef5_claude_haiku_5_5_api_1_n.Orders AS o",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -119,7 +120,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select payment0_.PaymentId as col_0_0_, payment0_.Amount as col_1_0_ from x_c99d6af0ef5_claude_haiku_5_5_api_1_n.Payments payment0_ where payment0_.ReceivedAt>=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\r\nFROM x_c99d6af0ef5_claude_haiku_5_5_api_1_n.Customers AS c\r\nINNER JOIN x_c99d6af0ef5_claude_haiku_5_5_api_1_n.Orders AS o ON o.CustomerId = c.CustomerId\r\nGROUP BY c.CustomerId, c.Name\r\nORDER BY SUM(o.Total) DESC",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

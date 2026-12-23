@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EclipseLink-MF1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT UserId, Login FROM \"x_c5266d0198c_claude_haiku_5_5_api_1_n\".\"User\" WHERE (\"Key\" = ?)\n\tbind => [k-200]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -103,7 +104,7 @@
       ],
       "error": null,
       "sql": "SELECT ItemId, Code FROM x_c5266d0198c_claude_haiku_5_5_api_1_n.ShopItems",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

@@ -4,6 +4,7 @@
   "input": "matrix/ListAggregation-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "JavaQuery.java",

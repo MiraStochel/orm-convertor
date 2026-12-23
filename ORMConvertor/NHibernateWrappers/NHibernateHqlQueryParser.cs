@@ -2442,6 +2442,15 @@ public class NHibernateHqlQueryParser(
             return null;
         }
 
+        // A number converted into double is the floating-point number the HQL writer writes that
+        // way (decision 265).
+        if (scalar == ScalarType.Double
+            && value is { IsConstant: true, IsAggregate: false, Constant: { Type: ScalarType.Int or ScalarType.Decimal or ScalarType.String } number }
+            && double.TryParse(number.Text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _))
+        {
+            return QueryOperand.Value(QueryConstant.Of(number.Text, ScalarType.Double));
+        }
+
         return value is null || !IsLeaf(value) ? null : QueryOperand.Computed(QueryExpression.Call(QueryFunction.Cast, [value], castTo: scalar));
     }
 

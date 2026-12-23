@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U1",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

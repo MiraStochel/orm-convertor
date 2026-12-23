@@ -4,6 +4,7 @@
   "input": "matrix/ListAggregationOverACorrelatedSubquery-Dapper",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -33,7 +34,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId], [s].[ProductName], [s1].[Description], [s1].[CompanyId], [s1].[OrderId], [s1].[LineNumber]\r\nFROM [x_c9d551df042_claude_haiku_5_5_api_3_n].[ShopProducts] AS [s]\r\nLEFT JOIN (\r\n    SELECT [s0].[Description], [s0].[CompanyId], [s0].[OrderId], [s0].[LineNumber], [s0].[ProductId]\r\n    FROM [x_c9d551df042_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[Quantity] > 2\r\n) AS [s1] ON [s].[ProductId] = [s1].[ProductId]\r\nWHERE [s].[UnitPrice] > 20.0\r\nORDER BY [s].[ProductId], [s1].[LineNumber], [s1].[CompanyId]",
-      "seconds": 0.04,
+      "seconds": 0.05,
       "notes": []
     }
   ]

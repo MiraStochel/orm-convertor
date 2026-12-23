@@ -4,6 +4,7 @@
   "input": "matrix/CaseNestedInAnElseInAProjection-NHibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -29,7 +30,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[LineNumber], CASE\r\n    WHEN [s].[Quantity] > 10 THEN N'bulk'\r\n    WHEN [s].[Quantity] > 5 THEN N'several'\r\n    ELSE N'single'\r\nEND AS [Volume]\r\nFROM [x_c0e73d0c372_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]",
-      "seconds": 0.05,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -97,6 +97,17 @@ if grep -q 'the judge ended on this reply: its JVM ended' "$WORK/verdicts/hibern
 else
   check "a reply that ends the JVM alone: a verdict at level 0 that says so" "the verdict does not name the end of the JVM"
 fi
+# errors_of <verdict file>: its errors on one line.
+errors_of() {
+  tr -d '\r\n' < "$1" 2> /dev/null | sed 's/^.*"errors": //; s/"notes": .*$//'
+}
+if errors_of "$WORK/verdicts/eclipselink-not-accepted-no-items.json" | grep -q 'building the entity manager factory: .*has no primary key' \
+  && errors_of "$WORK/verdicts/mybatis-not-accepted-no-items.json" | grep -q 'building the session factory: .*NoSuchLine' \
+  && errors_of "$WORK/verdicts/eclipselink-not-accepted.json" | grep -q 'has no primary key'; then
+  check "a refused mapping: the reason in errors, with items and without" ok
+else
+  check "a refused mapping: the reason in errors, with items and without" "errors of the verdict do not hold the reason of the framework"
+fi
 if [ "$(grep -c 'the fixture changed during this item' "$WORK/verdicts/hibernate-mutates.json" 2> /dev/null)" = 1 ]; then
   check "an item that changes the fixture: noted on it, the fixture loaded again" ok
 else

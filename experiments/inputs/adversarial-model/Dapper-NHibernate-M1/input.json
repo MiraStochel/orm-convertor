@@ -30,6 +30,7 @@
   "items": [
     {
       "name": "FindProductLineCounts",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -43,6 +44,7 @@
     },
     {
       "name": "FindLineTotals",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -55,6 +57,7 @@
     },
     {
       "name": "FindActiveSkus",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -67,6 +70,7 @@
     },
     {
       "name": "FindOrderTotals",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -80,6 +84,7 @@
     },
     {
       "name": "FindInstallments",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -92,6 +97,7 @@
     },
     {
       "name": "FindTopLineValues",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -104,6 +110,7 @@
     },
     {
       "name": "FindPricesWithHandlingFee",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

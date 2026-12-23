@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -95,7 +96,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId AS DepartmentId\nFROM x_c6fb94862c9_orm_convertor_2_5_0_tool_1_n.ShopDepartments AS d\nINNER JOIN x_c6fb94862c9_orm_convertor_2_5_0_tool_1_n.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nWHERE d_Parent.Name <> 'Tools' OR d_Parent.Name IS NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

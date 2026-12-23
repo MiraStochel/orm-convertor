@@ -4,6 +4,7 @@
   "input": "matrix/AggregationGroupingAndHaving-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.ProductId,sum(sol1_0.Quantity),count_big(*) from x_ca83e7ab179_claude_haiku_5_5_api_1.ShopOrderLines sol1_0 group by sol1_0.ProductId having sum(sol1_0.Quantity)>10",
-      "seconds": 0.09,
+      "seconds": 0.17,
       "notes": []
     }
   ]

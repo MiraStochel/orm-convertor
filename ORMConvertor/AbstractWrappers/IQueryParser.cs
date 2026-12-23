@@ -35,4 +35,11 @@ public interface IQueryParser : IParser
         ConversionContentType contentType,
         string source,
         IReadOnlyList<EntityMap>? entityMaps = null);
+
+    /// <summary>
+    /// Whether the source framework maps no class to a table and names the tables in the text
+    /// of its queries alone - Dapper and MyBatis -, so that the text is where the table of an
+    /// entity comes from when no catalog supplies it (decision 264).
+    /// </summary>
+    bool TablesAreNamedByQueriesAlone => false;
 }

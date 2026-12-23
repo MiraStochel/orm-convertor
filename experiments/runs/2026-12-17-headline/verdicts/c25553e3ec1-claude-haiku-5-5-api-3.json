@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-Dapper",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -33,7 +34,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT r.ProductId AS ProductId, r.LineNumber AS LineNumber, r.Quantity AS Quantity\r\nFROM (\r\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.Quantity AS Quantity,\r\n           ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber\r\n    FROM [x_c25553e3ec1_claude_haiku_5_5_api_3].[ShopOrderLines] AS ol\r\n) AS r\r\nWHERE r.RowNumber = 1\r\n",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     }
   ]

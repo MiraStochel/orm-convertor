@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-NHibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name], [s].[ParentDepartmentId]\r\nFROM [x_cc404991124_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nWHERE NOT EXISTS (\r\n    SELECT 1\r\n    FROM [x_cc404991124_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0]\r\n    WHERE [s0].[DepartmentId] > [s].[DepartmentId] AND CASE\r\n        WHEN [s].[DepartmentId] < [s0].[ParentDepartmentId] THEN CAST(0 AS bit)\r\n        ELSE CAST(1 AS bit)\r\n    END = CAST(1 AS bit))",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

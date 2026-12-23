@@ -4,6 +4,7 @@
   "input": "matrix/CorrelatedExistsWithAJoin-EFCore",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_c0fdd99b724_claude_haiku_5_5_api_1_n.ShopOrderLines shoporderl0_ where exists (select shoporderl1_.AllocationId from x_c0fdd99b724_claude_haiku_5_5_api_1_n.ShopOrderLineAllocations shoporderl1_, x_c0fdd99b724_claude_haiku_5_5_api_1_n.ShopOrders shoporder2_ where shoporderl1_.CompanyId=shoporder2_.CompanyId and shoporderl1_.OrderId=shoporder2_.OrderId and shoporderl1_.CompanyId=shoporderl0_.CompanyId and shoporderl1_.OrderId=shoporderl0_.OrderId and shoporderl1_.LineNumber=shoporderl0_.LineNumber and shoporder2_.CustomerId>1)",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "matrix/CollectionParameter-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [],
   "reached": 0,
   "verdict": "unreadable",

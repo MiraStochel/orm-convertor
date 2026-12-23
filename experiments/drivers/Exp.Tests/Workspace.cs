@@ -43,7 +43,7 @@ internal sealed class Workspace : IDisposable
         Assert.Equal(0, Exp("sample", "--inputs", PathOf("inputs"), "--populations", "matrix,external", "--targets", "all",
             "--variants", "schema,no-schema", "--quota", "1", "--seed", "20261208", "--out", cells));
         var run = PathOf("runs", name);
-        Assert.Equal(0, Exp("run", "init", run, "--cells", cells, "--producers", producers, "--attempts", attempts.ToString(), "--protocol", "test"));
+        Assert.Equal(0, Exp("run", "init", run, "--cells", cells, "--producers", producers, "--attempts", attempts.ToString(), "--protocol", "test", "--as-rehearsal"));
         return run;
     }
 

@@ -4,6 +4,7 @@
   "input": "matrix/CollectionParameterOverAnIntermediateResult-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.CompanyId as col_0_0_, shoporderl0_.OrderId as col_1_0_, count(shoporderl0_.LineNumber) as col_2_0_ from x_cdc906eae92_claude_haiku_5_5_api_2_n.ShopOrderLines shoporderl0_, x_cdc906eae92_claude_haiku_5_5_api_2_n.ShopOrders shoporder1_ where shoporderl0_.CompanyId=shoporder1_.CompanyId and shoporderl0_.OrderId=shoporder1_.OrderId and (shoporderl0_.ProductId in (? , ?)) group by shoporderl0_.CompanyId , shoporderl0_.OrderId",
-      "seconds": 0.01,
+      "seconds": 0.08,
       "notes": []
     }
   ]

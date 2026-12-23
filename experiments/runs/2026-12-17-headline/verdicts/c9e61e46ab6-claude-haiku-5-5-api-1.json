@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithAnEscapedWildcard-Dapper",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ProductId, IsDiscontinued, ProductName, Sku, UnitPrice FROM x_c9e61e46ab6_claude_haiku_5_5_api_1.ShopProducts WHERE ProductName LIKE ? ESCAPE ?\n\tbind => [W!_%, !]",
-      "seconds": 0.2,
+      "seconds": 0.19,
       "notes": []
     }
   ]

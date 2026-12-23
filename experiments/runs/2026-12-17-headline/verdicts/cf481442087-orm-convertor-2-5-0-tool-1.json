@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "JavaQuery.java",

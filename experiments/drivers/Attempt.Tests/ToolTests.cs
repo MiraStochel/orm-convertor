@@ -140,6 +140,7 @@ public sealed class ToolTests : IDisposable
         Assert.Equal(40, units[1]!["contentType"]!.GetValue<int>());
         Assert.Contains("FROM exp.Products", units[1]!["content"]!.GetValue<string>());
         Assert.DoesNotContain("{{schema}}", tool.Requests[0].Body);
+        Assert.Equal(["sourceOrm", "targetOrm", "sources"], body.AsObject().Select(pair => pair.Key));
         Assert.All(tool.Requests, request => Assert.Equal(tool.Requests[0].Body, request.Body));
 
         // The reply: a FILE block per artifact with the content type as the role, the placeholder back, a REPORT block.
@@ -197,6 +198,33 @@ public sealed class ToolTests : IDisposable
         Assert.Equal(string.Empty, timing[5]);
         Assert.Equal(units.Sum(unit => System.Text.Encoding.UTF8.GetByteCount(unit!["content"]!.GetValue<string>())).ToString(CultureInfo.InvariantCulture), timing[6]);
         Assert.Equal(string.Empty, timing[7]);
+    }
+
+    /// <summary>With extra.wholeFiles the request asks for whole files, and a query is named after the type it declares. The test above sends no such field.</summary>
+    [Fact]
+    public async Task Whole_files_are_asked_for_by_the_producer_file_and_named_after_their_type()
+    {
+        Input();
+        await using var tool = await StubServer.StartAsync(async (received, response) =>
+        {
+            var converted = Converted(received, 0);
+            converted["sources"] = new JsonArray(
+                new JsonObject { ["contentType"] = 70, ["content"] = "package shop;\r\n\r\nimport java.util.List;\r\n\r\npublic final class FindCheapProductsQuery {\r\n}", ["entity"] = null },
+                new JsonObject { ["contentType"] = 70, ["content"] = "package shop;\n\npublic interface ProductMapper {\n}", ["entity"] = null },
+                new JsonObject { ["contentType"] = 20, ["content"] = "namespace Shop;\n\npublic static class CountProductsQuery\n{\n}", ["entity"] = null },
+                new JsonObject { ["contentType"] = 20, ["content"] = "public static int Bare() => 1; // public class No", ["entity"] = null });
+            response.ContentType = "application/json";
+            await response.WriteAsync(converted.ToJsonString());
+        });
+        run.Producer("tool", Settings(null, tool.Url, new JsonObject { ["wholeFiles"] = true }));
+        var attempt = run.Cell("c0000000320", "tool", "unused\n", variant: "no-schema")[0];
+
+        var (exit, output, error) = await run.MakeAsync("tool");
+
+        Assert.True(exit == 0, output + error);
+        Assert.All(tool.Requests, request => Assert.True(request.Json["wholeFiles"]!.GetValue<bool>()));
+        var names = run.Reply(attempt).Split('\n').Where(line => line.StartsWith("FILE: ", StringComparison.Ordinal));
+        Assert.Equal(["FILE: FindCheapProductsQuery.java | JavaQuery", "FILE: ProductMapper.java | JavaQuery", "FILE: CountProductsQuery.cs | CSharpQuery", "FILE: CSharpQuery.cs | CSharpQuery"], names);
     }
 
     [Fact]
@@ -415,8 +443,9 @@ public sealed class ToolTests : IDisposable
             run.Producer("tool", Settings(tool.Url, null, new JsonObject { ["catalogConnection"] = catalog }));
             var attempt = run.Cell("c0000000307", "tool", "unused\n", variant: "schema")[0];
 
-            // For the tool a cell of the variant tools or docs is a cell of schema: the same request to the instance with the catalog.
+            // For the tool a cell of the variant few-shot, tools or docs is a cell of schema: the same request to the instance with the catalog.
             var tools = run.Cell("c0000000310", "tool", "unused\n", variant: "tools")[0];
+            var examples = run.Cell("c0000000312", "tool", "unused\n", variant: "few-shot")[0];
             var docs = run.Cell("c0000000311", "tool", "unused\n", variant: "docs")[0];
 
             var (exit, output, error) = await run.MakeAsync("tool");
@@ -434,13 +463,14 @@ public sealed class ToolTests : IDisposable
             Assert.Equal("12.5", File.ReadAllLines(Path.Combine(run.Folder, "timings.tsv"))[1].Split('\t')[5]);
             Assert.Contains("Schema = \\\"exp\\\"", tool.Requests[0].Body);
 
+            Assert.Equal(run.Reply(attempt), run.Reply(examples));
             var asSchema = run.Row(tools);
             Assert.Equal("ok", asSchema["status"]);
             Assert.Contains("catalog Reached", asSchema["note"]);
             Assert.Contains("\"database catalog: Reached\"", run.Reply(tools));
             Assert.Equal("ok", run.Row(docs)["status"]);
             Assert.Contains("\"database catalog: Reached\"", run.Reply(docs));
-            Assert.Equal(12, tool.Requests.Count);
+            Assert.Equal(16, tool.Requests.Count);
             Assert.All(tool.Requests, request => Assert.Equal(tool.Requests[0].Body, request.Body));
         }
         finally

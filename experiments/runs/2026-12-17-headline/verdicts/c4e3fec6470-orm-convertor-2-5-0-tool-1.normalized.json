@@ -4,6 +4,7 @@
   "input": "matrix/InListWithABoundValue-EclipseLink",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.CompanyId,sol1_0.LineNumber,sol1_0.OrderId,sol1_0.Description,sol1_0.ProductId,sol1_0.Quantity,sol1_0.UnitPrice from x_c4e3fec6470_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0 where sol1_0.ProductId in (1,2,?)",
-      "seconds": 0.56,
+      "seconds": 0.61,
       "notes": []
     }
   ]

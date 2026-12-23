@@ -4,6 +4,7 @@
   "input": "matrix/CastInAConcatenation-NHibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], N'#' + CONVERT(varchar(11), [s].[ProductId]) + N' ' + [s].[ProductName] AS [Label]\r\nFROM [x_ccab6350a7b_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]\r\nWHERE CAST([s].[UnitPrice] AS int) > 100",
-      "seconds": 0.05,
+      "seconds": 0.01,
       "notes": []
     }
   ]

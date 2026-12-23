@@ -16,7 +16,8 @@ public static class ConversionHandler
         List<ConversionSource> sources,
         string? catalogConnectionString = null,
         SourceSqlDialect? declaredSourceDialect = null,
-        ParseLimits? limits = null
+        ParseLimits? limits = null,
+        bool wholeFiles = false
     )
     {
         // The reader lives and dies with the request; a caller holding a longer-lived
@@ -26,7 +27,7 @@ public static class ConversionHandler
             ? null
             : new SqlServerCatalogReader(catalogConnectionString);
 
-        return Convert(sourceOrm, targetOrm, sources, reader, declaredSourceDialect, limits);
+        return Convert(sourceOrm, targetOrm, sources, reader, declaredSourceDialect, limits, wholeFiles);
     }
 
     /// <param name="declaredSourceDialect">
@@ -41,6 +42,7 @@ public static class ConversionHandler
     /// the source, so nothing stops there, but the catalog is always SQL Server and a source
     /// that declared another system says so about the facts it took from one.
     /// </param>
+    /// <param name="wholeFiles">Whether a query method leaves in a whole source file (decision 267), rather than bare for the caller's own class.</param>
     /// <param name="limits">
     /// The limits the parsers read under (decision 092). It comes from the application's own
     /// configuration, never from the request: the input a cap defends against must not be able
@@ -53,7 +55,8 @@ public static class ConversionHandler
         List<ConversionSource> sources,
         ICatalogReader? catalogReader,
         SourceSqlDialect? declaredSourceDialect = null,
-        ParseLimits? limits = null
+        ParseLimits? limits = null,
+        bool wholeFiles = false
     )
     {
         var parseLimits = limits ?? ParseLimits.Default;
@@ -175,29 +178,6 @@ public static class ConversionHandler
         // queries formulate a demand of their own, served further down (decision 105).
         var catalogPhase = CatalogCompletion.Complete(entityBuilder, catalogReader, declaredSourceDialect);
 
-        // Emit entities for target ORM. One entity that cannot be generated is the builder's
-        // own record (decision 197); a defect in the phases over the whole model refuses the
-        // entity artifacts as a whole and says so about the run.
-        try
-        {
-            results.AddRange(entityBuilder.Build());
-        }
-        catch (Exception exception)
-        {
-            runRecords.Add(new ConversionRecord
-            {
-                Kind = ConversionRecordKind.Failure,
-                Framework = targetOrm,
-                Reason = TranslationDefect.Reason("generating the entities", exception),
-            });
-            defects.Add(new TranslationDefect(exception));
-        }
-
-        // 2) Translate each query independently so we can return multiple query outputs.
-        //    Records of the query builders join the entity builder's, because the caller
-        //    asked for one conversion (decision 022).
-        var queryRecords = new List<ConversionRecord>();
-
         // The factory the query parsers are constructed with: one fresh builder per query,
         // with this conversion's maps already on it (decision 081). The parser may not make
         // one - a builder belongs to the target framework and a parser to the source (S1) -
@@ -221,6 +201,71 @@ public static class ConversionHandler
             .ToList();
 
         var targetTakesQueries = QueryBuilderFactory.Supports(targetOrm);
+
+        // The table of an entity neither the source nor the catalog mapped, out of the text of
+        // the queries of a source that names its tables nowhere else (decision 264). The queries
+        // are read here for their tables alone and read again below, over the finished entities;
+        // what a reading reports or refuses is said there, once.
+        IReadOnlyList<QueryTableBinding.Bound> boundByQueries = [];
+        if (targetTakesQueries && queryParsers.Any(parser => parser.TablesAreNamedByQueriesAlone) && QueryTableBinding.Concerns(entityBuilder))
+        {
+            var named = new List<(string Unit, string Table)>();
+            foreach (var unit in units.Where(unit => !unit.Refused))
+            {
+                if (queryParsers.FirstOrDefault(p => p.CanParse(unit.Source.ContentType)) is not { TablesAreNamedByQueriesAlone: true } parser)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    named.AddRange(parser.Parse(unit.Source.ContentType, unit.Source.Content, entityBuilder.EntityMaps)
+                        .SelectMany(builder => builder.TablesNamed())
+                        .Select(table => (unit.Reference, table)));
+                }
+                catch (Exception)
+                {
+                    // The unit names no table then; the reading below refuses it with the reason.
+                }
+            }
+
+            boundByQueries = QueryTableBinding.Bind(entityBuilder, named);
+        }
+
+        // A source that maps no class to a table states no database type either; what the catalog
+        // did not type stays unknown, and a target whose reading depends on it says so.
+        if (queryParsers.Any(parser => parser.TablesAreNamedByQueriesAlone))
+        {
+            foreach (var map in entityBuilder.EntityMaps)
+            {
+                map.ColumnTypesAreUnstated = true;
+            }
+        }
+
+        // Emit entities for target ORM. One entity that cannot be generated is the builder's
+        // own record (decision 197); a defect in the phases over the whole model refuses the
+        // entity artifacts as a whole and says so about the run.
+        try
+        {
+            results.AddRange(entityBuilder.Build());
+        }
+        catch (Exception exception)
+        {
+            runRecords.Add(new ConversionRecord
+            {
+                Kind = ConversionRecordKind.Failure,
+                Framework = targetOrm,
+                Reason = TranslationDefect.Reason("generating the entities", exception),
+            });
+            defects.Add(new TranslationDefect(exception));
+        }
+
+        QueryTableBinding.Release(entityBuilder, boundByQueries);
+
+        // 2) Translate each query independently so we can return multiple query outputs.
+        //    Records of the query builders join the entity builder's, because the caller
+        //    asked for one conversion (decision 022).
+        var queryRecords = new List<ConversionRecord>();
 
         // One reading of a query unit, measured against the caps of decisions 191 and 194; null
         // where the unit was refused. A unit is read a second time where the catalog supplied the
@@ -413,7 +458,7 @@ public static class ConversionHandler
                 results.AddRange(built.Select(artifact => new ConversionSource
                 {
                     ContentType = artifact.ContentType,
-                    Content = artifact.Content,
+                    Content = wholeFiles ? queryBuilder.AsFile(artifact) : artifact.Content,
                     Name = artifact.Name,
                     Units = [unit.Reference],
                 }));

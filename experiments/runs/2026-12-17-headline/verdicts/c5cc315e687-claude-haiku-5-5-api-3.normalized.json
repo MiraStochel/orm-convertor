@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -65,8 +66,8 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopShipments]\nWHERE [CompanyId] = @companyId AND [OrderId] = @orderId",
-      "seconds": 0,
-      "notes": []
+      "seconds": 0.01,
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
     },
     {
       "name": "FindDeliveredShipments",
@@ -78,12 +79,12 @@
         [4, 2, 1, 4, "2025-02-03T09:00:00.000"]
       ],
       "extraRows": [
-        [3, 1, 4, 2, null]
+        [3, 1, 4, "Delivered", null]
       ],
       "error": null,
       "sql": "SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopShipments]\nWHERE [Status] = @delivered",
       "seconds": 0,
-      "notes": []
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
     },
     {
       "name": "FindUnshippedShipments",
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopOrders]\nWHERE [CustomerId] = @customerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -147,7 +148,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CustomerId], [Name], [Notes]\nFROM [x_c5cc315e687_claude_haiku_5_5_api_3_n].[ShopCustomers]\nWHERE [Notes] IS NOT NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

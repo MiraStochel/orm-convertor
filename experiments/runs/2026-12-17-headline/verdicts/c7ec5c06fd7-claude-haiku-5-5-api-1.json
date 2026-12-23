@@ -4,6 +4,7 @@
   "input": "matrix/ListAggregation-EFCore",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId,\r\n       STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber) AS Descriptions\r\nFROM x_c7ec5c06fd7_claude_haiku_5_5_api_1.ShopOrderLines AS ol\r\nWHERE ol.Quantity > 1\r\nGROUP BY ol.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

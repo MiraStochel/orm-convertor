@@ -4,6 +4,7 @@
   "input": "matrix/NativeSqlInCode-Hibernate",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName FROM x_c8024bfb98e_claude_haiku_5_5_api_3_n.ShopProducts AS p WHERE p.UnitPrice > ? ORDER BY p.UnitPrice DESC, p.ProductId ASC\n\tbind => [100]",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is FindNativeSqlInCode.query"]
     }
   ]

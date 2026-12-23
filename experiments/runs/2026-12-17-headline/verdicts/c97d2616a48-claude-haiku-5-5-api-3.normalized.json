@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -156,7 +157,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) WITH TIES i.InvoiceId AS invoiceId, i.Total AS total\r\nFROM [x_c97d2616a48_claude_haiku_5_5_api_3_n].[Invoices] AS i\r\nORDER BY i.Total DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -168,7 +169,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS invoiceId, DATEDIFF(week, i.IssuedAt, i.PaidAt) AS weeksToPay\r\nFROM [x_c97d2616a48_claude_haiku_5_5_api_3_n].[Invoices] AS i\r\nWHERE i.PaidAt IS NOT NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

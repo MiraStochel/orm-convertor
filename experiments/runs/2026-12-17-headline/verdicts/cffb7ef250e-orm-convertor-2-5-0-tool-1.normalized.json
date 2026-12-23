@@ -4,6 +4,7 @@
   "input": "matrix/RoundingAndSquareRoot-Dapper",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, ROUND(p.UnitPrice, 0) AS RoundedPrice, SQRT(p.UnitPrice) AS PriceRoot\nFROM x_cffb7ef250e_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nWHERE ROUND(p.UnitPrice, 0) > 50",
-      "seconds": 0.19,
+      "seconds": 0.06,
       "notes": []
     }
   ]

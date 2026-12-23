@@ -591,7 +591,7 @@ curl http://localhost:5072/orm/openapi/v1.json -o ORMConvertorAPI/openapi.json
 | `GET` | `/ldbc` | 41 LDBC read queries | → `LdbcCatalogDefinition` |
 | `GET` | `/fiben` | 237 FIBEN queries with their questions | → `FibenCatalogDefinition` |
 | `GET` | `/sede` | the SEDE queries with their titles, parameters and values | → `SedeCatalogDefinition` |
-| `POST` | `/convert` | Translation | `ConvertRequest` → `ConvertResponse` |
+| `POST` | `/convert` | Translation; with the optional `wholeFiles: true` every query method comes inside a whole source file - the namespace or package of the entities, imports and a type ([267](../docs/decisions/267-a-query-leaves-as-a-bare-method-and-as-a-whole-source-file-when-the-request-asks-for-one.md)) | `ConvertRequest` → `ConvertResponse` |
 | `POST` | `/archive` | ZIP of client-named files | `ArchiveRequest` → `application/zip` |
 | `POST` | `/advisor/run` | Advisor run with its translations ([059](../docs/decisions/059-advisor-response-carries-the-measured-translations.md)) | `AdvisorRunRequest` → `AdvisorRunResult` |
 | `POST` | `/advisor-test` | Bare ILP solver | `AdvisorSolveRequest` → `AdvisorSolveResponse` |

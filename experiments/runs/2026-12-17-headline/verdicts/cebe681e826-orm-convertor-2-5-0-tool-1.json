@@ -4,6 +4,7 @@
   "input": "matrix/CaseOverExistsInAProjection-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

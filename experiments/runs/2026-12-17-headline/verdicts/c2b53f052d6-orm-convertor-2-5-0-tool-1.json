@@ -4,6 +4,7 @@
   "input": "matrix/Ordering-EclipseLink",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

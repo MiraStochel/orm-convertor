@@ -4,6 +4,7 @@
   "input": "external/cofoundry-EFCore",
   "target": "Dapper",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "EmailDomain.cs",

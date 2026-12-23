@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubqueryAgainstABoundValue-Hibernate",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @minLines int = 2;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c3a733a87c7_claude_haiku_5_5_api_2].[ShopOrders] AS [s]\r\nWHERE (\r\n    SELECT COUNT(*)\r\n    FROM [x_c3a733a87c7_claude_haiku_5_5_api_2].[ShopOrderLines] AS [s0]\r\n    WHERE [s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] = [s].[OrderId]) >= @minLines",
-      "seconds": 0.02,
+      "seconds": 0.04,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubquery-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_c6c1612bf5e_claude_haiku_5_5_api_3.ShopOrderLines shoporderl0_ where shoporderl0_.UnitPrice>(select avg(shopproduc1_.UnitPrice) from x_c6c1612bf5e_claude_haiku_5_5_api_3.ShopProducts shopproduc1_ where shopproduc1_.UnitPrice>1)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "matrix/CaseOverExistsInAProjection-EFCore",
   "target": "EclipseLink",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

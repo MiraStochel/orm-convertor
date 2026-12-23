@@ -37,6 +37,7 @@
   "items": [
     {
       "name": "findProductsWithCheapLines",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -49,6 +50,7 @@
     },
     {
       "name": "findPremiumOrders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -62,6 +64,7 @@
     },
     {
       "name": "findProductsWithVaryingPrices",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -74,6 +77,7 @@
     },
     {
       "name": "findLineVolumes",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -86,6 +90,7 @@
     },
     {
       "name": "findCustomerLabels",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -98,6 +103,7 @@
     },
     {
       "name": "findCarrierCodes",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -110,6 +116,7 @@
     },
     {
       "name": "findCarriers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -123,6 +130,7 @@
     },
     {
       "name": "findCustomerLines",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -135,6 +143,7 @@
     },
     {
       "name": "findProductLabels",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -147,6 +156,7 @@
     },
     {
       "name": "findLineAllocations",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

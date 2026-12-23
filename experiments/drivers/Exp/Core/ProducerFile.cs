@@ -25,9 +25,26 @@ internal static class ProducerFile
     /// <summary>The channel the file names, or null.</summary>
     public static string? Channel(Layout layout, string key) => Field(Read(layout, key), "channel");
 
-    /// <summary>Whether the producer gets rows of the variant `tools`. A producer without a file is given them: nothing says it cannot serve them.</summary>
+    /// <summary>
+    /// Whether the producer gets rows of the variant `tools`: its protocol serves them and its file does
+    /// not say `"servesTools": false` (a model its vendor gives no function calling over the protocol).
+    /// A producer without a file is given them: nothing says it cannot serve them.
+    /// </summary>
     public static bool ServesTools(Layout layout, string key) =>
-        Protocol(layout, key) is not { } protocol || ToolsProtocols.Contains(protocol, StringComparer.Ordinal);
+        (Protocol(layout, key) is not { } protocol || ToolsProtocols.Contains(protocol, StringComparer.Ordinal))
+        && Field(Read(layout, key), "servesTools") != "false";
+
+    /// <summary>
+    /// Refuses a producer whose file says `"check": true` in a run that is not a rehearsal: a build of
+    /// the working tree is no released version, and no reported number rests on it (METHODOLOGY 10).
+    /// </summary>
+    public static void RefuseChecks(Layout layout, IEnumerable<string> producers, bool isRehearsal)
+    {
+        if (!isRehearsal && producers.FirstOrDefault(key => Field(Read(layout, key), "check") == "true") is { } check)
+        {
+            throw new ExpException($"{check} is a check of a build that is no released version (\"check\" of its file). It takes part only in a rehearsal (`run init --as-rehearsal`).");
+        }
+    }
 
     /// <summary>`maxPromptCharacters`: the longest prompt the producer can take, in characters of the rendered prompt, or null for no bound.</summary>
     public static long? MaxPromptCharacters(Layout layout, string key)

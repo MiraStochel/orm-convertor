@@ -4,6 +4,7 @@
   "input": "matrix/NativeSqlInCode-NHibernate",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

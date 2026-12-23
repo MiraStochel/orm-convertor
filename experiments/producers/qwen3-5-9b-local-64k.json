@@ -1,0 +1,29 @@
+{
+  "note": "Qwen3.5-9B, the quantization Q4_K_M of unsloth/Qwen3.5-9B-GGUF, on a llama.cpp server on the site's machine, CPU only, with the sampling of qwen3-5-9b-local and twice its context and output cap. The version is the SHA-256 of the weight file. The server, its build and its flags are in producers/README.md and go into the run manifest (METHODOLOGY 5.3). Non-thinking mode with the settings the model card of Qwen/Qwen3.5-9B gives for it (Best Practices, read 2026-12-20): temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1; thinking is turned off by chat_template_kwargs. The server's context is 65536 tokens. The output cap of 16384 covers the complete replies other models wrote for the excerpts the context admits; maxPromptCharacters is the rest of the context, 49152 tokens, at 3.5 characters a token (the server's tokenizer counts 3.57 to 4.23 over the prompts of the channels list). timeoutSeconds is 8 hours, so that the cap and not the clock ends an attempt: the longest admitted prompt with a reply at the cap takes about 5.5 hours. Seed 1: with a fixed seed the server repeats its first reply to a prompt, so the producer gets one attempt per cell (METHODOLOGY 3.3). No trainingCutoff: the vendor states none for Qwen3.5. The machine block is the site's: 30 W is an estimate of the power draw of the machine under load, not a measurement, and 0.2 USD per kWh is its price of electricity.",
+  "key": "qwen3-5-9b-local-64k",
+  "kind": "model",
+  "channel": "local",
+  "protocol": "openai",
+  "url": "http://127.0.0.1:8080/v1",
+  "model": "Qwen3.5-9B-Q4_K_M",
+  "version": "sha256:03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+  "temperature": 0.7,
+  "seed": 1,
+  "maxTokens": 16384,
+  "maxPromptCharacters": 172000,
+  "machine": {
+    "watts": 30,
+    "usdPerKwh": 0.2
+  },
+  "extra": {
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 1.5,
+    "repeat_penalty": 1.0,
+    "chat_template_kwargs": { "enable_thinking": false },
+    "cache_prompt": false,
+    "timeoutSeconds": 28800,
+    "maxToolCalls": 10
+  }
+}

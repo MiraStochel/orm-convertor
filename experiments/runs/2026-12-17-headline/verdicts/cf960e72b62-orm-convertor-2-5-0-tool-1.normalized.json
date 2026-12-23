@@ -4,6 +4,7 @@
   "input": "matrix/Filtering-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.CompanyId,sol1_0.LineNumber,sol1_0.OrderId,sol1_0.Description,sol1_0.ProductId,sol1_0.Quantity,sol1_0.UnitPrice from x_cf960e72b62_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0 where (sol1_0.Quantity>5 or sol1_0.UnitPrice>=cast(100.5 as numeric(4,1))) and sol1_0.Description is not null and not((sol1_0.ProductId=3))",
-      "seconds": 0.56,
+      "seconds": 0.55,
       "notes": []
     }
   ]

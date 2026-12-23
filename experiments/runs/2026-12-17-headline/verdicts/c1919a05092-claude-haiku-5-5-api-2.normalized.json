@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -101,7 +102,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId,\r\n       p.ProductName AS ProductName,\r\n       (SELECT STRING_AGG(ol.Description, N'; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC, ol.CompanyId ASC, ol.OrderId ASC)\r\n          FROM [x_c1919a05092_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS ol\r\n         WHERE ol.ProductId = p.ProductId\r\n           AND ol.Quantity > 2) AS Descriptions\r\n  FROM [x_c1919a05092_claude_haiku_5_5_api_2_n].[ShopProducts] AS p\r\n WHERE p.UnitPrice > 20\r\n",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -133,7 +134,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name]\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_2_n].[ShopCustomers] AS [s]\r\nWHERE [s].[Name] + N' ' + COALESCE([s].[Notes], N'') LIKE N'%e%'",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -179,7 +180,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [DisplayName]\r\nFROM [x_c1919a05092_claude_haiku_5_5_api_2_n].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

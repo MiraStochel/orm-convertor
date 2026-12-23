@@ -4,6 +4,7 @@
   "input": "matrix/ArithmeticInAProjection-NHibernate",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.LineNumber,(sol1_0.Quantity*sol1_0.UnitPrice) from x_c0ece120430_claude_haiku_5_5_api_2.ShopOrderLines sol1_0",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

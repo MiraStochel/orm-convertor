@@ -4,6 +4,7 @@
   "input": "matrix/ConstantOfAMoment-NHibernate",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\n    FROM [x_cd05a51a664_claude_haiku_5_5_api_3_n].[ShopOrders]\n    WHERE [PlacedAt] > '2025-01-01'",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     }
   ]

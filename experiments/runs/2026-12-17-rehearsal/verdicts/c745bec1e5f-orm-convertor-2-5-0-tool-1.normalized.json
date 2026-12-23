@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -124,7 +125,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\nFROM x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nCROSS JOIN x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopProducts p\nWHERE p.ProductId = ol.ProductId\nGROUP BY ol.CompanyId, ol.OrderId\nHAVING MIN(p.UnitPrice) >= 100",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -192,7 +193,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.Name AS CustomerName, ol.Description AS Description\nFROM x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\nINNER JOIN x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ol ON ol.CompanyId = o.CompanyId AND ol.OrderId = o.OrderId\nINNER JOIN x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopCustomers c ON c.CustomerId = o.CustomerId\nWHERE ol.Quantity > 8",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -204,7 +205,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Value\nFROM x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nGROUP BY ol.CompanyId, ol.OrderId\nORDER BY Value DESC",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -216,7 +217,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.LineNumber AS LineNumber, p.ProductName AS ProductName, a.AllocationId AS AllocationId\nFROM x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nINNER JOIN x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopProducts p ON p.ProductId = ol.ProductId\nLEFT JOIN x_c745bec1e5f_orm_convertor_2_5_0_tool_1_n.ShopOrderLineAllocations a ON a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber AND p.IsDiscontinued = 0",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

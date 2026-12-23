@@ -4,6 +4,7 @@
   "input": "matrix/IntermediateResultReadTwice-Hibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

@@ -4,6 +4,7 @@
   "input": "external/cofoundry-EFCore",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "EmailDomain.cs",

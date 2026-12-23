@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -221,7 +222,7 @@
       ],
       "error": null,
       "sql": "SELECT CarrierId, Code, Name FROM x_c6d0b41febd_claude_haiku_5_5_api_2_n.ShopCarriers",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {

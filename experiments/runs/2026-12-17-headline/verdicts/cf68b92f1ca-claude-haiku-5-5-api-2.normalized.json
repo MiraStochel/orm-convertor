@@ -4,6 +4,7 @@
   "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sp1_0.ProductName,sol1_0.Description from x_cf68b92f1ca_claude_haiku_5_5_api_2_n.ShopProducts sp1_0 left join x_cf68b92f1ca_claude_haiku_5_5_api_2_n.ShopOrderLines sol1_0 on sol1_0.ProductId=sp1_0.ProductId and sol1_0.Quantity>5",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

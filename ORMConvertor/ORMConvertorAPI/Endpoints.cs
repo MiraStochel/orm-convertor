@@ -295,7 +295,7 @@ public static class Endpoints
             // The limits come from the container, not from req: an operator's fact, not the
             // sender's (decision 092).
             var converted = ConversionHandler.Convert(
-                req.SourceOrm, req.TargetOrm, req.Sources, catalogConnectionString, req.DeclaredSourceDialect, limits);
+                req.SourceOrm, req.TargetOrm, req.Sources, catalogConnectionString, req.DeclaredSourceDialect, limits, req.WholeFiles);
 
             // A defect of the tool met during the run is a Failure record for the caller and
             // an exception for whoever runs the instance (decision 197): the record says what

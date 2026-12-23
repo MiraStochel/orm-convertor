@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-TF1",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Customer.cs",

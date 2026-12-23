@@ -4,6 +4,7 @@
   "input": "matrix/AggregateOverTheWholeResult-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select count_big(*),sum(sol1_0.Quantity) from x_c3bb8d8ee78_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0 where sol1_0.Quantity>5",
-      "seconds": 0.47,
+      "seconds": 0.45,
       "notes": []
     }
   ]

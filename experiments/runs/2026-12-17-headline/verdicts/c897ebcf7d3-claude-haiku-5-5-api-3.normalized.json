@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveWalkOfACyclicGraph-Dapper",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -33,7 +34,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Walk AS (\r\n    SELECT l.ToProductId AS ProductId, ',1,' + CAST(l.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\r\n    FROM x_c897ebcf7d3_claude_haiku_5_5_api_3_n.ShopProductLinks AS l\r\n    WHERE l.FromProductId = 1\r\n    UNION ALL\r\n    SELECT n.ToProductId, w.Path + CAST(n.ToProductId AS NVARCHAR(MAX)) + ','\r\n    FROM Walk AS w\r\n    JOIN x_c897ebcf7d3_claude_haiku_5_5_api_3_n.ShopProductLinks AS n ON n.FromProductId = w.ProductId\r\n    WHERE w.Path NOT LIKE '%,' + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',%')\r\nSELECT DISTINCT w.ProductId AS ProductId\r\nFROM Walk AS w\r\nOPTION (MAXRECURSION 10)\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

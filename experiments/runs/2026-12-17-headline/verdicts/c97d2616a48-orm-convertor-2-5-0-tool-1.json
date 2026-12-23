@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-M1",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Customer.cs",

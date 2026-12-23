@@ -262,7 +262,7 @@ public abstract class LinqQueryVisitor(
             // unreachable, because the template's gate refuses it (decisions 061 and 074).
             if (cond.Right.IsValueList)
             {
-                return $"{ValueList(cond.Right, NullableElementType(cond.Left))}.Contains({left})";
+                return $"{ValueList(cond.Right, NullableElementType(cond.Left), cond.Left)}.Contains({left})";
             }
 
             // A collection parameter turns around the same way (decision 083): the sequence
@@ -348,10 +348,17 @@ public abstract class LinqQueryVisitor(
     /// </summary>
     private string Tested(string comparison, ComparisonOperator op, QueryOperand left, QueryOperand right)
     {
+        // The value of the row around a correlated join beside a value of the joined row: its
+        // null test is the one the provider may leave out of the join it makes (decision 156).
+        var lost = InCorrelatedJoin && DropsOuterNullTestOfCorrelatedJoin && ReadsOwnRow(left) != ReadsOwnRow(right)
+            ? ReadsOwnRow(left) ? right : left
+            : null;
+
         var tests = new List<QueryOperand>();
         if (op == ComparisonOperator.Equal && MayBeNull(left) && MayBeNull(right))
         {
-            tests.Add(left.IsSubQuery && !right.IsSubQuery ? right : left);
+            // Either side keeps two NULLs from matching, so the joined row's is tested there.
+            tests.Add(ReferenceEquals(lost, left) || (left.IsSubQuery && !right.IsSubQuery) ? right : left);
         }
         else if (op == ComparisonOperator.NotEqual)
         {
@@ -360,8 +367,29 @@ public abstract class LinqQueryVisitor(
 
         return tests.Count == 0
             ? comparison
-            : $"{comparison} && {string.Join(" && ", tests.Select(NotNullTest))}";
+            : $"{comparison} && {string.Join(" && ", tests.Select(value => ReferenceEquals(value, lost) ? $"({NotNullTest(value)} ? true : false)" : NotNullTest(value)))}";
     }
+
+    /// <summary>
+    /// Whether the condition being written is the one of a correlated SelectMany the builder
+    /// writes a join as (decision 113), where the scope is the joined row alone and the rows
+    /// around it are the enclosing visitor's.
+    /// </summary>
+    public bool InCorrelatedJoin { get; set; }
+
+    /// <summary>
+    /// Whether the provider, turning a correlated SelectMany into a join, takes a null test of
+    /// the outer value of a comparison for redundant and leaves it out, while it keeps the
+    /// comparison true over NULL as C# has it. The test of an equality then goes to the value
+    /// of the joined row, and that of an inequality is written as a conditional, which the
+    /// provider does not recognize as a null test.
+    /// </summary>
+    protected virtual bool DropsOuterNullTestOfCorrelatedJoin => false;
+
+    /// <summary>Whether the value reads a column of the scope's own row, rather than of the enclosing ones alone.</summary>
+    private bool ReadsOwnRow(QueryOperand operand)
+        => operand.IsColumn ? operand.Table is null || Scope.Aliases.Contains(operand.Table)
+            : operand.IsExpression && operand.Expression!.Leaves().Any(ReadsOwnRow);
 
     /// <summary>
     /// The test that a value is there, as the left side of C#'s != null: lifted where C#
@@ -442,8 +470,11 @@ public abstract class LinqQueryVisitor(
     /// no Contains that takes an int?, so against such a column the array declares the
     /// nullable element type and the artifact compiles - which the inferred form did not.
     /// </summary>
-    private string ValueList(QueryOperand operand, string? elementType = null)
-        => $"new{(elementType is null ? string.Empty : " " + elementType)}[] {{ {string.Join(", ", operand.Values!.Select(Operand))} }}";
+    /// <param name="operand">The list.</param>
+    /// <param name="elementType">The element type to declare, null to have it inferred.</param>
+    /// <param name="compared">The value the list is compared with, whose scalar a number takes (<see cref="Beside"/>).</param>
+    private string ValueList(QueryOperand operand, string? elementType = null, QueryOperand? compared = null)
+        => $"new{(elementType is null ? string.Empty : " " + elementType)}[] {{ {string.Join(", ", operand.Values!.Select(value => compared is null ? Operand(value) : Beside(value, compared)))} }}";
 
     /// <summary>
     /// The C# spelling of the column's type when the mapping makes it a nullable value

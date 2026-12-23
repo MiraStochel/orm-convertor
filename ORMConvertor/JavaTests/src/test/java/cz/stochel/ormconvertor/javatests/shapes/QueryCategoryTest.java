@@ -33,6 +33,7 @@ import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
@@ -209,6 +210,45 @@ class QueryCategoryTest {
                     "MyBatis did not register the statement of " + namespace + " for " + row);
             assertTrue(factory.getConfiguration().hasMapper(project.load(namespace)),
                     "MyBatis did not bind the mapper interface " + namespace + " for " + row);
+        }
+    }
+
+    /**
+     * The query files the tool writes when it is asked for whole files (decision 267), of every
+     * category at once: {@code javac} takes them beside the entities as they are, without the
+     * class and the imports this suite otherwise puts around a bare method, and the interface
+     * of a mapper is the one its document names.
+     */
+    @ParameterizedTest
+    @CsvSource({"" + Orm.HIBERNATE, "" + Orm.ECLIPSELINK, "" + Orm.MYBATIS})
+    void theWholeFilesCompileAsTheyAre(int target) {
+        try (JavaProject entities = JavaProject.create("whole-files-entities");
+                JavaProject queries = JavaProject.create("whole-files", entities)) {
+            int files = 0;
+            for (QueryCategories.Category category : QueryCategories.all()) {
+                if (!category.statedBy(Orm.HIBERNATE)) {
+                    continue;
+                }
+
+                ToolResponse answer = ToolApi.convertToWholeFiles(Orm.HIBERNATE, target, category.input(Orm.HIBERNATE));
+                assertEquals(200, answer.statusCode(), answer.body());
+                if (files == 0) {
+                    answer.required().artifactsOf(ContentType.JAVA_ENTITY).forEach(entity -> entities.add(entity.content()));
+                    entities.compileAndLoad();
+                }
+
+                for (ConversionUnit file : answer.required().artifactsOf(ContentType.JAVA_QUERY)) {
+                    assertTrue(JavaSources.isCompilationUnit(file.content()), file.content());
+                    String type = queries.add(file.content());
+                    if (target == Orm.MYBATIS) {
+                        assertEquals(MyBatisBootstrap.namespaceOf(MyBatisAnswer.queryMapper(answer.required())), type);
+                    }
+                    files++;
+                }
+            }
+
+            assertTrue(files > 0, "No query came out for " + Orm.nameOf(target));
+            queries.compileAndLoad();
         }
     }
 

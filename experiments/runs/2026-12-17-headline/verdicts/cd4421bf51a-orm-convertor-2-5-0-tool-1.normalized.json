@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -124,7 +125,7 @@
       "extraRows": [],
       "error": "SqlException: Invalid object name 'ShopOrderLine'.",
       "sql": null,
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -136,7 +137,7 @@
       "extraRows": [],
       "error": "SqlException: Invalid object name 'ShopOrder'.",
       "sql": null,
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -148,7 +149,7 @@
       "extraRows": [],
       "error": "SqlException: Invalid object name 'ShopProduct'.",
       "sql": null,
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -160,7 +161,7 @@
       "extraRows": [],
       "error": "SqlException: Invalid object name 'ShopCustomer'.",
       "sql": null,
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

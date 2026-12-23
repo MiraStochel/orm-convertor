@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M1",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -140,7 +141,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS InvoiceId, i.Total AS Total\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Invoice AS i\nWHERE i.IssuedAt >= '2025-01-01T00:00:00' AND i.PaidAt IS NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -152,7 +153,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS [Invoice], DATEDIFF(day, i.IssuedAt, i.PaidAt) AS [Days to pay], CASE WHEN i.PaidAt IS NULL THEN 'no' ELSE 'yes' END AS [Paid?]\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Invoice AS i",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -164,7 +165,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS InvoiceId, c.Name AS CustomerName, i.Total AS Total\nFROM x_c73276da704_orm_convertor_2_5_0_tool_1_n.Invoice AS i\nINNER JOIN x_c73276da704_orm_convertor_2_5_0_tool_1_n.Customer c ON c.CustomerId = i.Customer\nWHERE i.PaidAt IS NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

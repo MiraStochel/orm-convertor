@@ -4,6 +4,7 @@
   "input": "matrix/GroupingOverAGroupedResult-EFCore",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH lc AS (\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n    FROM x_c0bbc37880c_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\n    GROUP BY ol.CompanyId, ol.OrderId\n)\nSELECT lc.Lines AS Lines, COUNT(*) AS Orders\nFROM lc AS lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is QueryQuery.Query, the only query of the reply for the only item of the input"]
     }
   ]

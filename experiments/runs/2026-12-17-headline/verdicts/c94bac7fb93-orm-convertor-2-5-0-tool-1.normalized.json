@@ -4,6 +4,7 @@
   "input": "matrix/NativeSqlInCode-EFCore",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName\nFROM x_c94bac7fb93_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nWHERE p.UnitPrice > @minPrice\nORDER BY p.UnitPrice DESC, p.ProductId ASC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is QueryQuery.Query, the only query of the reply for the only item of the input"]
     }
   ]

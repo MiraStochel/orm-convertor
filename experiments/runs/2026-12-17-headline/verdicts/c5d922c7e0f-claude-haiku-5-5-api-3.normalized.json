@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3_n.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -121,7 +122,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3_n.ShopOrderLines AS ol\r\nGROUP BY ol.CompanyId, ol.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\r\nFROM x_c5d922c7e0f_claude_haiku_5_5_api_3_n.ShopOrderLines AS ol\r\nGROUP BY ol.ProductId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

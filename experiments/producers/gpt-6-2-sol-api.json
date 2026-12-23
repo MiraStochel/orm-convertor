@@ -1,0 +1,27 @@
+{
+  "note": "GPT-6.2 Sol over Chat Completions under an API key. Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model (reasoning and answer together), effort high. No temperature: the vendor says to omit it for this model. The model page names no dated snapshot, so the version is the alias and the ledger records what the endpoint reports. prompt_cache_options.mode explicit without a breakpoint turns the prompt cache off, so no cache write is billed and tokens x prices is the bill. The vendor gives this model no function calling over Chat Completions: it gets no cell of tools. Values read on 2026-12-22 from developers.openai.com/api/docs: models/gpt-6.2-sol, pricing, guides/latest-model/gpt-6.2-astra, guides/prompt-caching. No request was sent with this file: its rehearsal is the first.",
+  "key": "gpt-6-2-sol-api",
+  "kind": "model",
+  "channel": "api",
+  "protocol": "openai",
+  "url": "https://api.openai.com/v1",
+  "model": "gpt-6.2-sol",
+  "version": "gpt-6.2-sol",
+  "trainingCutoff": "2026-06-01",
+  "maxTokens": 128000,
+  "effort": "high",
+  "servesTools": false,
+  "apiKeyVariable": "OPENAI_API_KEY",
+  "prices": {
+    "date": "2026-12-22",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "usdPerMillionIn": 2,
+    "usdPerMillionOut": 10,
+    "above": { "inputTokens": 272000, "usdPerMillionIn": 4, "usdPerMillionOut": 15 }
+  },
+  "extra": {
+    "outputCapField": "max_completion_tokens",
+    "prompt_cache_options": { "mode": "explicit" },
+    "timeoutSeconds": 3600
+  }
+}

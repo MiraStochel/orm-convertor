@@ -4,6 +4,7 @@
   "input": "matrix/Filtering-EFCore",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_c76ee8a3bd5_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nWHERE (ol.Quantity > 5 OR ol.UnitPrice >= 100.5) AND ol.Description IS NOT NULL AND NOT (ol.ProductId = 3)",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": ["the method is QueryQuery.Query, the only query of the reply for the only item of the input"]
     }
   ]

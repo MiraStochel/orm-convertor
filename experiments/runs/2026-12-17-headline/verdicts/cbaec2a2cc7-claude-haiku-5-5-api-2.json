@@ -4,6 +4,7 @@
   "input": "matrix/Filtering-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.CompanyId,sol1_0.LineNumber,sol1_0.OrderId,sol1_0.Description,sol1_0.ProductId,sol1_0.Quantity,sol1_0.UnitPrice from x_cbaec2a2cc7_claude_haiku_5_5_api_2.ShopOrderLines sol1_0 where (sol1_0.Quantity>5 or sol1_0.UnitPrice>=100.5) and sol1_0.Description is not null and not((sol1_0.ProductId=3))",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

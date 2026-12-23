@@ -4,6 +4,7 @@
   "input": "matrix/GroupingByAnExpression-MyBatis",
   "target": "EFCore",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

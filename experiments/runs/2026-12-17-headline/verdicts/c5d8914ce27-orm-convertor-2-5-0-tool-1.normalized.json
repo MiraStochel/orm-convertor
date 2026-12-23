@@ -4,6 +4,7 @@
   "input": "adversarial-tool/MyBatis-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopProduct.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": "SqlException: Invalid object name 'ShopProduct'.",
       "sql": null,
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the parameter pattern takes the argument text by position: the names differ"]
     }
   ]

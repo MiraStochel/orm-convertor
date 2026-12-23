@@ -4,6 +4,7 @@
   "input": "matrix/CoalesceInAFilter-EFCore",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",

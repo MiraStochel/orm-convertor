@@ -58,6 +58,8 @@ public class DapperSqlQueryParser(
     Func<AbstractQueryBuilder> queryBuilders,
     SourceSqlDialect? declaredSourceDialect = null) : IQueryParser
 {
+    public bool TablesAreNamedByQueriesAlone => true;
+
     /// <summary>
     /// The extension methods of Dapper's SqlMapper that send SQL to the server (decision 109):
     /// every one of them is a place where the source hands over a query, whether its text

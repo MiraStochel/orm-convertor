@@ -25,6 +25,7 @@
   "items": [
     {
       "name": "FindCardPayments",
+      "role": "trap",
       "args": {
         "minAmount": 40
       },
@@ -41,6 +42,7 @@
     },
     {
       "name": "FindPaymentsForReview",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -54,6 +56,7 @@
     },
     {
       "name": "FindPaymentsOfOrder",
+      "role": "control",
       "args": {
         "orderId": 2
       },
@@ -69,6 +72,7 @@
     },
     {
       "name": "FindOrdersInWeek",
+      "role": "trap",
       "args": {
         "week": 1
       },
@@ -85,6 +89,7 @@
     },
     {
       "name": "FindOrdersOfCustomer",
+      "role": "control",
       "args": {
         "customerId": 1
       },
@@ -101,6 +106,7 @@
     },
     {
       "name": "FindOpenOrderCounts",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [

@@ -29,6 +29,7 @@
   "items": [
     {
       "name": "findAddressCountries",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -42,6 +43,7 @@
     },
     {
       "name": "findCustomerCities",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -55,6 +57,7 @@
     },
     {
       "name": "findRevenueByCountry",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -67,6 +70,7 @@
     },
     {
       "name": "findCzechCustomers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -79,6 +83,7 @@
     },
     {
       "name": "findOpenInvoicesOf2025",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -91,6 +96,7 @@
     },
     {
       "name": "findInvoiceAges",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -104,6 +110,7 @@
     },
     {
       "name": "findOpenInvoices",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

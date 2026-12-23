@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -111,7 +112,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select payment0_.PaymentId as col_0_0_, payment0_.Amount as col_1_0_ from x_c99d6af0ef5_claude_haiku_5_5_api_2.Payments payment0_ where payment0_.ReceivedAt>=?",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -137,7 +138,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\r\nFROM x_c99d6af0ef5_claude_haiku_5_5_api_2.Orders AS o\r\nORDER BY o.Total DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

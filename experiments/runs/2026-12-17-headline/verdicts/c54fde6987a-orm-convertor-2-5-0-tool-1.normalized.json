@@ -4,6 +4,7 @@
   "input": "matrix/ListAggregation-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.ProductId,string_agg(sol1_0.Description,'; ') within group (order by sol1_0.LineNumber) from x_c54fde6987a_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0 where sol1_0.Quantity>1 group by sol1_0.ProductId",
-      "seconds": 0.59,
+      "seconds": 0.54,
       "notes": []
     }
   ]

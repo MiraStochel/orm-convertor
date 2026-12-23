@@ -127,6 +127,11 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
             throw new DriverException($"{toolRows.Count} attempts of {producer.Key} are of the variant {ToolsVariant}, which the protocol {producer.Protocol} does not serve: its requests carry no tools of the driver. The variant is made over the protocols openai and anthropic.");
         }
 
+        if (toolRows.Count > 0 && !producer.ServesTools)
+        {
+            throw new DriverException($"{toolRows.Count} attempts of {producer.Key} are of the variant {ToolsVariant}, and its file says that the model takes no tools over its protocol (servesTools).");
+        }
+
         JudgeRunner? judge = null;
         DocumentationCorpus? corpus = null;
         if (toolRows.Count > 0 && channel.RunsToolLoop)

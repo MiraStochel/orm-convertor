@@ -4,6 +4,7 @@
   "input": "matrix/DateArithmetic-EFCore",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select so1_0.CompanyId,so1_0.OrderId,dateadd(day,30,so1_0.PlacedAt),datediff_big(hour,cast('2025-01-01 00:00:00.000000' as datetimeoffset),so1_0.PlacedAt) from x_c9a815a3af8_claude_haiku_5_5_api_1.ShopOrders so1_0 where datediff_big(day,so1_0.PlacedAt,cast('2025-03-01 00:00:00.000000' as datetimeoffset))>0",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

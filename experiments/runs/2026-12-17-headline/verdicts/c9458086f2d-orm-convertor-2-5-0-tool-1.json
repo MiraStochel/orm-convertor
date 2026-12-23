@@ -4,6 +4,7 @@
   "input": "matrix/IntermediateResultReadTwice-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

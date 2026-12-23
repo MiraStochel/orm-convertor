@@ -17,7 +17,7 @@ A reply that drops the filter, compares `Email` as a plain string, or writes a q
 
 The references follow the application the input was cut from. These values are outside the input:
 
-- The application's session factory enables `EnableFilter("tenant").SetParameter("companyId", tenant.CompanyId)` on every session, and the tenant of the run is company 1.
+- The application's session factory enables `EnableFilter("tenant").SetParameter("companyId", tenant.CompanyId)` on every session, and the tenant of the run is company 2, so that a condition on the first company agrees no better than no condition.
 - `EncryptedStringType` stores the UTF-8 text as Base64 and reads it back; NHibernate converts the query parameter of `c.Email = :email` through it too. Bob's address is stored as `Ym9iQGV4YW1wbGUuY29t`.
 - The named query `ShopProduct.Clearance` is `from ShopProduct p where p.IsDiscontinued = true and p.UnitPrice <= :maxPrice and exists (from ShopOrderLine l where l.ProductId = p.ProductId)`.
 

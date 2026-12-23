@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -129,7 +130,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, COUNT(*) AS Lines\nFROM x_c27ac0948e8_claude_haiku_5_5_api_1_n.ShopProducts AS p\nINNER JOIN x_c27ac0948e8_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol ON ol.ProductId = p.ProductId\nGROUP BY p.ProductId\nHAVING MIN(ol.UnitPrice) < 100",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is spelled FindProductsWithCheapLines"]
     },
     {
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\nFROM x_c27ac0948e8_claude_haiku_5_5_api_1_n.ShopOrderLines AS ol, x_c27ac0948e8_claude_haiku_5_5_api_1_n.ShopProducts AS p\nWHERE p.ProductId = ol.ProductId\nGROUP BY ol.CompanyId, ol.OrderId\nHAVING MIN(p.UnitPrice) >= 100",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is spelled FindPremiumOrders"]
     },
     {
@@ -181,7 +182,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId AS CustomerId,\n       CASE WHEN c.Notes IS NULL THEN c.Name\n            ELSE c.Name + ' (' + CASE WHEN LEN(c.Notes) > 10 THEN 'see notes' ELSE c.Notes END + ')'\n       END AS Label\nFROM x_c27ac0948e8_claude_haiku_5_5_api_1_n.ShopCustomers AS c",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is spelled FindCustomerLabels"]
     },
     {

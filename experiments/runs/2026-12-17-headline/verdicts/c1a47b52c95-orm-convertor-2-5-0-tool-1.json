@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-Hibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

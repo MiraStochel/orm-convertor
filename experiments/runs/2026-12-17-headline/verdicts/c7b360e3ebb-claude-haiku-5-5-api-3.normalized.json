@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, YEAR(o.PlacedAt) AS PlacedYear, COUNT(*) AS Orders\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3_n.ShopOrders AS o\r\nGROUP BY ROLLUP (o.CompanyId, YEAR(o.PlacedAt))\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(100) = N'%a%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_c7b360e3ebb_claude_haiku_5_5_api_3_n].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.Quantity,\r\n       SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId\r\n                              ORDER BY ol.LineNumber\r\n                              ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningQuantity\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3_n.ShopOrderLines AS ol\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, o.OrderId, o.CustomerId, o.PlacedAt,\r\n       LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt) AS PreviousPlacedAt\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3_n.ShopOrders AS o\r\n",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -205,7 +206,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, o.OrderId, EOMONTH(o.PlacedAt) AS MonthEnd\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3_n.ShopOrders AS o\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

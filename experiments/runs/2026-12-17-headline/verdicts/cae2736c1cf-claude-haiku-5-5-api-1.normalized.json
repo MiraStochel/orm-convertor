@@ -4,6 +4,7 @@
   "input": "matrix/DateArithmetic-Hibernate",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId AS CompanyId,\n       o.OrderId AS OrderId,\n       DATEADD(day, 30, o.PlacedAt) AS DueAt,\n       DATEDIFF(hour, CAST('2025-01-01T00:00:00' AS datetime2), o.PlacedAt) AS HoursFromNewYear\nFROM x_cae2736c1cf_claude_haiku_5_5_api_1_n.ShopOrders AS o\nWHERE DATEDIFF(day, o.PlacedAt, CAST('2025-03-01T00:00:00' AS datetime2)) > 0",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

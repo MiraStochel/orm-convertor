@@ -4,6 +4,7 @@
   "input": "matrix/CorrelatedExistsOverThreeColumns-Hibernate",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId,\n       ol.OrderId,\n       ol.LineNumber,\n       ol.ProductId,\n       ol.Description,\n       ol.Quantity,\n       ol.UnitPrice\nFROM x_ce1a87e510a_claude_haiku_5_5_api_1.ShopOrderLines AS ol\nWHERE EXISTS (\n    SELECT a.AllocationId\n    FROM x_ce1a87e510a_claude_haiku_5_5_api_1.ShopOrderLineAllocations AS a\n    WHERE a.CompanyId = ol.CompanyId\n      AND a.OrderId = ol.OrderId\n      AND a.LineNumber = ol.LineNumber\n)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

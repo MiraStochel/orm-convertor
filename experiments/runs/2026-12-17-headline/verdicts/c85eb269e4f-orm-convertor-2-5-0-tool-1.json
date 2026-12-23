@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryInAJoinCondition-EclipseLink",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

@@ -67,6 +67,16 @@ public class PropertyMap
     public bool IsTransient { get; set; }
 
     /// <summary>
+    /// Whether the catalog, asked for the table of the entity, has the column of the property:
+    /// true where it has, false where it has none, null where nobody asked it. A property is
+    /// taken to map the column of its own name where the source states none, and a class filled
+    /// from a join carries properties whose columns stand in another table: a column a query
+    /// writes without its table is given to the row whose entity maps it, and a property the
+    /// catalog has no column for maps none.
+    /// </summary>
+    public bool? InCatalog { get; set; }
+
+    /// <summary>
     /// Whether the source's program receives the values of the column without their
     /// trailing characters up to U+0020 where the column is fixed-width (decision 169):
     /// EclipseLink trims them under its default session, the other frameworks hand over the

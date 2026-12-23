@@ -4,6 +4,7 @@
   "input": "external/keycloak-Hibernate",
   "target": "Dapper",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "ClientAttributeEntity.cs",

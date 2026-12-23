@@ -1,0 +1,12 @@
+{
+  "id": "Shop-NoItems",
+  "population": "selftest",
+  "source": "EFCore",
+  "stratum": { "kind": "selftest", "category": "an input without items" },
+  "origin": { "from": "written for the self-test of the .NET judge" },
+  "schema": "../Shop-EFCore/schema.sql",
+  "files": [
+    { "file": "Shop.cs", "lang": "csharp" }
+  ],
+  "items": []
+}

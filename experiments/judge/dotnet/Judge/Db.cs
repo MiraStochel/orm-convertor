@@ -34,6 +34,14 @@ internal static class Db
     /// <summary>The connection string of the database Experiments.</summary>
     public static string ConnectionString { get; } = For(Database);
 
+    /// <summary>
+    /// The same database through a connection pool of its own. The driver hands a pooled connection
+    /// on with the isolation level its last user set, so the reads of the fingerprint, which are
+    /// uncommitted, never share a connection with an item, which runs at the driver's default.
+    /// </summary>
+    private static readonly string FingerprintConnectionString =
+        new SqlConnectionStringBuilder(ConnectionString) { ApplicationName = "ExperimentsJudgeFingerprint" }.ConnectionString;
+
     private static string? serverVersion;
 
     /// <summary>SERVERPROPERTY('ProductVersion') of the server, read once per process.</summary>
@@ -210,7 +218,7 @@ internal static class Db
     {
         try
         {
-            using var connection = new SqlConnection(ConnectionString);
+            using var connection = new SqlConnection(FingerprintConnectionString);
             connection.Open();
             Execute(connection, "SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;", null);
             var names = new List<string>();

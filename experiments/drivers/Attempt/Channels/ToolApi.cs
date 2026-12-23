@@ -127,9 +127,11 @@ internal static class ToolApi
     /// The reply of the tool in the form of a reply of a model: a <c>FILE:</c> block per artifact,
     /// with the content type of the artifact as its role and the content as returned, and a
     /// <c>REPORT:</c> block whose assumptions are the diagnostic records. An artifact has no file
-    /// name of its own: it is named after its entity, or after its role where it belongs to none.
+    /// name of its own: it is named after its entity, where whole files were asked for
+    /// (<paramref name="wholeFiles"/>) a query after its public type, which a Java compiler demands,
+    /// and any other after its role.
     /// </summary>
-    public static string Reply(IReadOnlyList<JsonObject> artifacts, IReadOnlyList<string> assumptions, string version, string target, string schema, string? catalogState)
+    public static string Reply(IReadOnlyList<JsonObject> artifacts, IReadOnlyList<string> assumptions, string version, string target, string schema, string? catalogState, bool wholeFiles = false)
     {
         var builder = new StringBuilder();
         var used = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -138,7 +140,7 @@ internal static class ToolApi
             var number = (int)(Json.Long(artifact, "contentType") ?? 0);
             var kind = ContentKinds.GetValueOrDefault(number) ?? new ContentKind($"ContentType{number}", ".txt", "text");
             var content = PlaceholderBack(Text.Lf(Json.Str(artifact, "content") ?? string.Empty), schema);
-            var name = Unique(FileName(artifact, kind, target), used);
+            var name = Unique(FileName(artifact, kind, target, wholeFiles), used);
             var fence = Fence(content);
             builder.Append("FILE: ").Append(name).Append(" | ").Append(kind.Name).Append('\n');
             builder.Append(fence).Append(kind.Fence).Append('\n');
@@ -163,7 +165,7 @@ internal static class ToolApi
         return builder.ToString();
     }
 
-    private static string FileName(JsonObject artifact, ContentKind kind, string target)
+    private static string FileName(JsonObject artifact, ContentKind kind, string target, bool wholeFiles)
     {
         if (Json.Str(artifact, "name") is { Length: > 0 } given)
         {
@@ -171,8 +173,17 @@ internal static class ToolApi
         }
 
         var extension = kind.Name == "XML" && target == "NHibernate" ? ".hbm.xml" : kind.Extension;
-        return (Json.Str(artifact, "entity") is { Length: > 0 } entity ? entity : kind.Name) + extension;
+        if (Json.Str(artifact, "entity") is { Length: > 0 } entity)
+        {
+            return entity + extension;
+        }
+
+        var type = wholeFiles && kind.Name is "CSharpQuery" or "CSharpLinqQuery" or "JavaQuery" ? PublicType.Match(Json.Str(artifact, "content") ?? string.Empty) : Match.Empty;
+        return (type.Success ? type.Groups["name"].Value : kind.Name) + extension;
     }
+
+    /// <summary>The public type at the start of a line. A bare method has none.</summary>
+    private static readonly Regex PublicType = new(@"^public\s+(?:static\s+|final\s+|sealed\s+|abstract\s+)*(?:class|interface)\s+(?<name>\w+)", RegexOptions.CultureInvariant | RegexOptions.Multiline);
 
     private static string Unique(string name, Dictionary<string, int> used)
     {

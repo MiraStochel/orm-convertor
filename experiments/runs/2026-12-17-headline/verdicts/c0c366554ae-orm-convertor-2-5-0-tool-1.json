@@ -4,6 +4,7 @@
   "input": "matrix/JoinOverTwoColumns-NHibernate",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

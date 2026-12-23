@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAll-EFCore",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.DepartmentId, t0.Name, t0.ParentDepartmentId FROM x_ce251029caf_orm_convertor_2_5_0_tool_1_n.ShopDepartments t0 WHERE (t0.DepartmentId < ALL(SELECT t1.ParentDepartmentId FROM x_ce251029caf_orm_convertor_2_5_0_tool_1_n.ShopDepartments t1 WHERE (t1.DepartmentId > t0.DepartmentId)))",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

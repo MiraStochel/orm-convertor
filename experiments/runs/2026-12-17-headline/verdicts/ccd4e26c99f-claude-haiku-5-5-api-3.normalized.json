@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-TF1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -49,7 +50,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId, c.Name AS BuyerName\nFROM [x_ccd4e26c99f_claude_haiku_5_5_api_3_n].[Orders] AS o\nLEFT JOIN [x_ccd4e26c99f_claude_haiku_5_5_api_3_n].[Customers] AS c ON c.CustomerId = o.BuyerCustomerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -85,7 +86,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId,\n       c.Name + N' (' + COALESCE(c.City, N'') + N')' AS Label\nFROM [x_ccd4e26c99f_claude_haiku_5_5_api_3_n].[Customers] AS c",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

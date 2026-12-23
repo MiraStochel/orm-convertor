@@ -4,6 +4,7 @@
   "input": "external/chinook-EFCore",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Album.java",

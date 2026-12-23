@@ -4,6 +4,7 @@
   "input": "external/ambari-EclipseLink",
   "target": "EFCore",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "AlertCurrentEntity.cs",

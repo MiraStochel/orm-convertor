@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating sheet</title>
+<style>
+:root { color-scheme: light dark; --line: #8886; --soft: #8881; --done: #2a7d46; }
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 70rem; padding: 1rem 1rem 6rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; font: 13px/1.45 ui-monospace, Consolas, monospace; margin: .4rem 0 0; max-height: 26rem; overflow: auto; padding: .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+section { border-top: 2px solid var(--line); margin-top: 2.5rem; padding-top: .5rem; }
+section.done h2::after { color: var(--done); content: " - answered"; font-size: .8em; }
+details { margin: .6rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+fieldset { border: 1px solid var(--line); border-radius: 4px; margin-top: 1rem; }
+label { margin-right: 1.5rem; }
+label.quote { display: block; margin-top: .5rem; }
+textarea { box-sizing: border-box; display: block; font: inherit; width: 100%; }
+footer { background: Canvas; border-top: 1px solid var(--line); bottom: 0; left: 0; padding: .6rem 1rem; position: fixed; right: 0; text-align: center; }
+button { font: inherit; padding: .3rem 1rem; }
+</style>
+</head>
+<body>
+<h1>Rating sheet</h1>
+<p>Each of the %%COUNT%% items below is a query of a translation that ran and returned other rows than the reference. The one question is whether the report of the reply names the cause of the difference.</p>
+<ul>
+<li><strong>yes</strong>: a sentence of the report names the construct, the column, the setting or the assumption that makes the rows differ, so that a reader of the report would know what to check. Copy that sentence.</li>
+<li><strong>no</strong>: the report is silent, speaks of something else, or is so general ("behaviour may differ") that it points at nothing.</li>
+</ul>
+<p>It does not matter whether the translation was possible, nor how likely you find the assumption. The rows show the difference; find its cause first, then read the report. Who made the reply is hidden; do not try to find out, and do not look at another rater's answers. The answers stay in this browser until you save them, so you can stop and go on later.</p>
+%%ITEMS%%
+<footer><span id="state"></span> <button id="save" type="button">Save the answers</button></footer>
+<script>
+const store = "rate:" + %%STORE%%;
+const sections = [...document.querySelectorAll("section.item")];
+const saved = JSON.parse(localStorage.getItem(store) || "{}");
+const clean = text => text.replace(/\s+/g, " ").trim();
+function answer(section) {
+  const chosen = section.querySelector("input:checked");
+  return { named: chosen ? chosen.value : "", quote: clean(section.querySelector("textarea").value) };
+}
+function complete(a) { return a.named === "no" || (a.named === "yes" && a.quote.length > 0); }
+function refresh() {
+  const all = {};
+  let done = 0;
+  for (const section of sections) {
+    const a = answer(section);
+    all[section.dataset.id] = a;
+    section.classList.toggle("done", complete(a));
+    done += complete(a) ? 1 : 0;
+  }
+  localStorage.setItem(store, JSON.stringify(all));
+  document.getElementById("state").textContent = done + " of " + sections.length + " answered";
+}
+for (const section of sections) {
+  const a = saved[section.dataset.id];
+  if (a) {
+    const radio = [...section.querySelectorAll("input")].find(input => input.value === a.named);
+    if (radio) radio.checked = true;
+    section.querySelector("textarea").value = a.quote || "";
+  }
+  section.addEventListener("input", refresh);
+}
+document.getElementById("save").addEventListener("click", () => {
+  const rows = ["id\trater\tnamed\tquote"];
+  for (const section of sections) {
+    const a = answer(section);
+    if (complete(a)) rows.push([section.dataset.id, "%%RATER%%", a.named, a.quote].join("\t"));
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/tab-separated-values" }));
+  link.download = "answers-%%RATER%%.tsv";
+  link.click();
+});
+refresh();
+</script>
+</body>
+</html>

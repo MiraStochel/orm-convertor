@@ -4,6 +4,7 @@
   "input": "matrix/ConcatenationOverANullableColumn-Hibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -56,7 +57,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND AS [Label]\r\nFROM [x_cdc13774c93_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

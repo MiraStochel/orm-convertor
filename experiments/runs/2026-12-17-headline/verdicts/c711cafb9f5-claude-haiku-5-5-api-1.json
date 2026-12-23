@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithAnEscapedWildcard-Dapper",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -29,7 +30,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\r\nFROM [x_c711cafb9f5_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] LIKE N'W!_%' ESCAPE N'!'",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

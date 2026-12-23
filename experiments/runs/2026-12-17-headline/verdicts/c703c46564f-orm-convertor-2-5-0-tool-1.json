@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-MF1",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "JavaQuery.java",

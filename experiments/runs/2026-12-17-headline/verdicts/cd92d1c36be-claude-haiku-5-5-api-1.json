@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryInAJoinCondition-Hibernate",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.ProductName, t1.Description FROM x_cd92d1c36be_claude_haiku_5_5_api_1.ShopProducts t0 LEFT OUTER JOIN x_cd92d1c36be_claude_haiku_5_5_api_1.ShopOrderLines t1 ON ((t1.ProductId = t0.ProductId) AND t0.ProductId IN (SELECT t2.ProductId FROM x_cd92d1c36be_claude_haiku_5_5_api_1.ShopOrderLines t2 WHERE (t2.Quantity > ?)))\n\tbind => [5]",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

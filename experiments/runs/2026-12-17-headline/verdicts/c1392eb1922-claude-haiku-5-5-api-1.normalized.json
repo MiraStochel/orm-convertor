@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], CAST(COALESCE(SUM([s].[Quantity]), 0) / COUNT(*) AS float) AS [AverageQuantity]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
     },
     {
@@ -103,7 +104,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING COALESCE(SUM([s].[Quantity]), 0) / COUNT(*) > 5",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -135,7 +136,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1_n].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_c1392eb1922_claude_haiku_5_5_api_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL AND ([s0].[Name] <> N'Tools' OR [s0].[Name] IS NULL)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -147,7 +148,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @Count int = 10;\r\n\r\nSELECT [s].[LineNumber], [s].[Quantity]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nWHERE [s].[Quantity] >= (\r\n    SELECT COALESCE(SUM([s0].[Quantity]), 0)\r\n    FROM [x_c1392eb1922_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s0]) / @Count",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -165,7 +166,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_c1392eb1922_claude_haiku_5_5_api_1_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

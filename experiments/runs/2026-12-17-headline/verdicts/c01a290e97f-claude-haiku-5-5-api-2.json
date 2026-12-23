@@ -4,6 +4,7 @@
   "input": "matrix/CollectionParameterOverAnIntermediateResult-Hibernate",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.CompanyId, t0.OrderId, COUNT(t1.CompanyId) FROM x_c01a290e97f_claude_haiku_5_5_api_2.ShopOrders t0, x_c01a290e97f_claude_haiku_5_5_api_2.ShopOrderLines t1 WHERE (((t1.CompanyId = t0.CompanyId) AND (t1.OrderId = t0.OrderId)) AND (t1.ProductId IN (?,?))) GROUP BY t0.CompanyId, t0.OrderId\n\tbind => [2, 4]",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

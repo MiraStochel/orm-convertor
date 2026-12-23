@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M1",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Country.java",
@@ -108,7 +109,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select a1_0.AddressId,a1_0.City,c1_0.Name from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Address a1_0 join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Country c1_0 on c1_0.CountryId=a1_0.Country",
-      "seconds": 0.27,
+      "seconds": 0.36,
       "notes": []
     },
     {
@@ -132,7 +133,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select c2_0.Name,sum(i1_0.Total) from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Invoice i1_0 join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Customer c1_0 on c1_0.CustomerId=i1_0.Customer join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Address a1_0 on a1_0.AddressId=c1_0.Address join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Country c2_0 on c2_0.CountryId=a1_0.Country group by c2_0.Name",
-      "seconds": 0.04,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -144,7 +145,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select c1_0.CustomerId,c1_0.Name from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Customer c1_0 where c1_0.Address in (select a1_0.AddressId from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Address a1_0 join x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Country c2_0 on c2_0.CountryId=a1_0.Country where c2_0.IsoCode='CZ')",
-      "seconds": 0.04,
+      "seconds": 0.06,
       "notes": []
     },
     {
@@ -156,7 +157,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select i1_0.InvoiceId,i1_0.Total from x_c16cc2effb5_orm_convertor_2_5_0_tool_1_n.Invoice i1_0 where i1_0.IssuedAt>=cast('2025-01-01T00:00:00' as datetime2(7)) and i1_0.PaidAt is null",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

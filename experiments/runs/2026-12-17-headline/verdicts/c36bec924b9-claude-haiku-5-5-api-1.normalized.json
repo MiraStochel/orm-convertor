@@ -4,6 +4,7 @@
   "input": "matrix/CrossJoinWithTheConditionInWhere-Hibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[Description] AS [Text], [s0].[CustomerId]\r\nFROM [x_c36bec924b9_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nCROSS JOIN [x_c36bec924b9_claude_haiku_5_5_api_1_n].[ShopOrders] AS [s0]\r\nWHERE [s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] = [s].[OrderId] AND [s0].[CustomerId] > 0",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "matrix/AverageInAProjection-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "CSharpQuery.cs",

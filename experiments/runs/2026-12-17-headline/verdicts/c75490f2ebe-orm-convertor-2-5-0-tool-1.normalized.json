@@ -4,6 +4,7 @@
   "input": "matrix/CaseOverExistsInAProjection-EclipseLink",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -94,7 +95,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.LineNumber as col_0_0_, case when exists (select shoporderl1_.AllocationId from x_c75490f2ebe_orm_convertor_2_5_0_tool_1_n.ShopOrderLineAllocations shoporderl1_ where shoporderl1_.CompanyId=shoporderl0_.CompanyId and shoporderl1_.OrderId=shoporderl0_.OrderId and shoporderl1_.LineNumber=shoporderl0_.LineNumber) then 1 else 0 end as col_1_0_ from x_c75490f2ebe_orm_convertor_2_5_0_tool_1_n.ShopOrderLines shoporderl0_ where shoporderl0_.Quantity>1",
-      "seconds": 0.05,
+      "seconds": 0.02,
       "notes": ["2 methods are named FindCaseOverExistsInAProjection; the one in a file of role CSharpQuery (FindCaseOverExistsInAProjectionQuery) is run"]
     }
   ]

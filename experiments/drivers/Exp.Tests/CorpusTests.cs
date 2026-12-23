@@ -261,7 +261,7 @@ public class CorpusTests
         Assert.DoesNotContain(cells, cell => cell is { Target: "NHibernate", Variant: "docs" });
 
         var folder = workspace.PathOf("runs", "docs");
-        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a", "--attempts", "2", "--protocol", "test"));
+        Assert.Equal(0, workspace.Exp("run", "init", folder, "--cells", cellsFile, "--producers", "model-a", "--attempts", "2", "--protocol", "test", "--as-rehearsal"));
         Assert.Contains("2 passages of the documentation were skipped because they hold a name of prompts/forbidden.txt.", workspace.Out.ToString());
         var run = new RunFolder(folder);
         var manifest = run.ReadManifest();
@@ -309,7 +309,7 @@ public class CorpusTests
         Assert.Equal(0, workspace.Exp("sample", "--populations", "matrix", "--targets", "EFCore", "--variants", "docs", "--quota", "1", "--seed", "1", "--out", cellsFile));
         Directory.Delete(workspace.PathOf("corpus"), recursive: true);
 
-        Assert.Equal(2, workspace.Exp("run", "init", workspace.PathOf("runs", "docs"), "--cells", cellsFile, "--producers", "model-a", "--attempts", "1", "--protocol", "test"));
+        Assert.Equal(2, workspace.Exp("run", "init", workspace.PathOf("runs", "docs"), "--cells", cellsFile, "--producers", "model-a", "--attempts", "1", "--protocol", "test", "--as-rehearsal"));
         Assert.Contains("The corpus of EFCore is not complete on disk (2 files): corpus/EFCore/entity-framework/querying.md: missing. `exp corpus fetch` downloads it.", workspace.Error.ToString());
         Assert.False(Directory.Exists(workspace.PathOf("runs", "docs")));
 

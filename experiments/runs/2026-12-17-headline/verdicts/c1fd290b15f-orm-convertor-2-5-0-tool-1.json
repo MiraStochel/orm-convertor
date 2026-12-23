@@ -4,6 +4,7 @@
   "input": "matrix/Ordering-Hibernate",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

@@ -4,6 +4,7 @@
   "input": "adversarial-tool/EFCore-Dapper-TF1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -45,7 +46,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId, b.Name AS BuyerName\nFROM [x_c0c98c3c2e3_claude_haiku_5_5_api_1_n].[Orders] AS o\nLEFT JOIN [x_c0c98c3c2e3_claude_haiku_5_5_api_1_n].[Customers] AS b ON b.CustomerId = o.BuyerCustomerId\nORDER BY o.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId, o.Total\nFROM [x_c0c98c3c2e3_claude_haiku_5_5_api_1_n].[Orders] AS o\nINNER JOIN [x_c0c98c3c2e3_claude_haiku_5_5_api_1_n].[Customers] AS p ON p.CustomerId = o.PayerCustomerId\nWHERE p.Name = @name\nORDER BY o.OrderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId, o.ShipTo_Street AS Street\nFROM [x_c0c98c3c2e3_claude_haiku_5_5_api_1_n].[Orders] AS o\nWHERE o.ShipTo_City = @city OR (o.ShipTo_City IS NULL AND @city IS NULL)\nORDER BY o.OrderId",
-      "seconds": 0,
+      "seconds": 0.02,
       "notes": []
     },
     {

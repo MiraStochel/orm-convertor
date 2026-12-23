@@ -4,6 +4,7 @@
   "input": "matrix/GroupingOverAGroupedResult-Hibernate",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT lc.Lines AS Lines, COUNT(*) AS Orders\nFROM (\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n    FROM x_ce685696cc2_claude_haiku_5_5_api_2_n.ShopOrderLines AS ol\n    GROUP BY ol.CompanyId, ol.OrderId\n) AS lc\nWHERE lc.CompanyId > 1\nGROUP BY lc.Lines",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

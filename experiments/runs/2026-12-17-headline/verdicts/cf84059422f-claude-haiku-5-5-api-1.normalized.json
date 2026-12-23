@@ -4,6 +4,7 @@
   "input": "matrix/AverageInAProjection-Hibernate",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.[ProductId] AS [ProductId],\r\n       CAST(AVG(ol.[Quantity]) AS INT) AS [AverageQuantity],\r\n       CAST(AVG(ol.[UnitPrice]) AS DECIMAL(38,6)) AS [AveragePrice]\r\nFROM [x_cf84059422f_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS ol\r\nGROUP BY ol.[ProductId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

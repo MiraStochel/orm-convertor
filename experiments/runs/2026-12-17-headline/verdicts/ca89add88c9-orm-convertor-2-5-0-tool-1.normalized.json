@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryInAJoinCondition-NHibernate",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\nFROM x_ca89add88c9_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\nLEFT JOIN x_ca89add88c9_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ol ON ol.ProductId = p.ProductId AND p.ProductId IN (SELECT l.ProductId FROM x_ca89add88c9_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS l WHERE l.Quantity > 5)",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

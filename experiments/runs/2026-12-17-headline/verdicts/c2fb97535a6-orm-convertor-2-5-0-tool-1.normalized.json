@@ -4,6 +4,7 @@
   "input": "matrix/Projection-MyBatis",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT Description, Quantity FROM x_c2fb97535a6_orm_convertor_2_5_0_tool_1_n.ShopOrderLines",
-      "seconds": 0.2,
+      "seconds": 0.19,
       "notes": []
     }
   ]

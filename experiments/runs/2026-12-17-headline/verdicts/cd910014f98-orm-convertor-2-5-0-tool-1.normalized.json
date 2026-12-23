@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-NHibernate",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",

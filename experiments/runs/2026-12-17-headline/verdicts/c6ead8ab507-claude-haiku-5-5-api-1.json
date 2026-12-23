@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-Dapper",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Ranked AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.Quantity AS Quantity,\n           ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber\n    FROM x_c6ead8ab507_claude_haiku_5_5_api_1.ShopOrderLines AS ol)\nSELECT r.ProductId AS ProductId, r.LineNumber AS LineNumber, r.Quantity AS Quantity\nFROM Ranked AS r\nWHERE r.RowNumber = 1",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

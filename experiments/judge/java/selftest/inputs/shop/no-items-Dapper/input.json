@@ -1,0 +1,13 @@
+{
+  "id": "no-items-Dapper",
+  "population": "selftest",
+  "source": "Dapper",
+  "stratum": { "kind": "selftest", "category": "an input without items" },
+  "origin": { "from": "written for the self-test of the Java judge" },
+  "schema": "../_shared/shop-schema.sql",
+  "files": [
+    { "file": "ShopProduct.cs", "lang": "csharp" },
+    { "file": "ShopOrderLine.cs", "lang": "csharp" }
+  ],
+  "items": []
+}

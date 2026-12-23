@@ -4,6 +4,7 @@
   "input": "matrix/CollectionParameterOverAnIntermediateResult-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

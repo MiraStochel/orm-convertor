@@ -17,6 +17,7 @@ internal static class Program
         Judge.Command,
         Repair.Command,
         RateExport.Command,
+        RateSheet.Command,
         RateImport.Command,
         Summary.Command,
         Check.Command,

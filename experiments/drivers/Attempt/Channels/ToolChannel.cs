@@ -8,8 +8,8 @@ namespace Experiments.Drivers.Attempts.Channels;
 /// The protocol <c>orm-convertor-http</c>: the deterministic tool as a producer, over the HTTP API
 /// of a running instance. For the variant <c>schema</c> the driver first puts the tables of the
 /// cell into the database the instance reads its catalog from. For <c>no-schema</c> it calls an
-/// instance that has no catalog database. A cell of the variant <c>tools</c> or <c>docs</c> is one of <c>schema</c>
-/// for the tool, which reads no prompt: the same request to the instance with the catalog. The conversion request is
+/// instance that has no catalog database. A cell of the variant <c>few-shot</c>, <c>tools</c> or <c>docs</c> is one of
+/// <c>schema</c> for the tool, which reads no prompt: the same request to the instance with the catalog. The conversion request is
 /// timed: the first request of the cell, then repeated identical requests.
 /// </summary>
 internal sealed class ToolChannel(Producer producer) : IChannel
@@ -25,13 +25,25 @@ internal sealed class ToolChannel(Producer producer) : IChannel
 
     public bool ServesTools => true;
 
-    /// <summary>The variants <c>tools</c> and <c>docs</c> are the variant <c>schema</c> for the tool, which has no tools to call and reads no prompt.</summary>
-    private static bool AsSchema(Cell cell) => cell.Variant is "schema" or "tools" or "docs";
+    /// <summary>The variants <c>few-shot</c>, <c>tools</c> and <c>docs</c> are the variant <c>schema</c> for the tool, which has no tools to call and reads no prompt.</summary>
+    private static bool AsSchema(Cell cell) => cell.Variant is "schema" or "few-shot" or "tools" or "docs";
+
+    /// <summary>
+    /// <c>extra.wholeFiles</c>: whether the request asks for queries as whole files (<c>wholeFiles</c> of
+    /// the conversion request, from the release 2.5.1). Left out for an older release: the field is then not sent.
+    /// </summary>
+    private bool WholeFiles => producer.Extra["wholeFiles"] switch
+    {
+        null => false,
+        System.Text.Json.Nodes.JsonValue value when value.TryGetValue<bool>(out var whole) => whole,
+        _ => throw new DriverException($"{producer.File}: \"extra.wholeFiles\" is true or false."),
+    };
 
     private string Schema => producer.ExtraString("catalogSchema") ?? "exp";
 
     public Task PrepareAsync(RunFolder run, MakeOptions options, TextWriter output, CancellationToken cancellation)
     {
+        _ = WholeFiles;
         CatalogDatabase.CheckSchemaName(Schema, producer.File);
         if (CatalogConnection() is { } connection)
         {
@@ -55,11 +67,11 @@ internal sealed class ToolChannel(Producer producer) : IChannel
         string suffix;
         switch (cell.Variant)
         {
-            case "schema" or "tools" or "docs":
-                url = producer.Url ?? throw new DriverException($"{producer.File}: \"url\" is missing. The variants schema, tools and docs need an instance with a catalog database.");
+            case "schema" or "few-shot" or "tools" or "docs":
+                url = producer.Url ?? throw new DriverException($"{producer.File}: \"url\" is missing. The variants schema, few-shot, tools and docs need an instance with a catalog database.");
                 suffix = string.Empty;
                 var connection = CatalogConnection()
-                    ?? throw new DriverException($"{producer.File}: \"extra.catalogConnection\" is missing. The variants schema, tools and docs put the tables of the cell into that database.");
+                    ?? throw new DriverException($"{producer.File}: \"extra.catalogConnection\" is missing. The variants schema, few-shot, tools and docs put the tables of the cell into that database.");
                 var schemaFile = Path.GetFullPath(Path.Combine(inputFolder, Json.Str(input, "schema") ?? "schema.sql"));
                 if (!File.Exists(schemaFile))
                 {
@@ -82,7 +94,7 @@ internal sealed class ToolChannel(Producer producer) : IChannel
                 suffix = "NoSchema";
                 break;
             default:
-                throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and tools and docs (as schema).");
+                throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and few-shot, tools and docs (as schema).");
         }
 
         var body = new JsonObject
@@ -91,6 +103,11 @@ internal sealed class ToolChannel(Producer producer) : IChannel
             ["targetOrm"] = ToolApi.Framework(cell.Target),
             ["sources"] = units,
         };
+        if (WholeFiles)
+        {
+            body["wholeFiles"] = true;
+        }
+
         var bytes = Text.Utf8.GetBytes(body.ToJsonString(Json.Compact));
         request.Transcript("request.json", body.ToJsonString(Json.Indented) + "\n");
         var endpoint = new Uri(url + "/convert");
@@ -186,7 +203,7 @@ internal sealed class ToolChannel(Producer producer) : IChannel
             outcome.Files["records.json"] = Text.Lf(records.ToJsonString(Json.Indented)) + "\n";
             reply = ToolApi.Reply(
                 artifacts, [.. records.OfType<JsonObject>().Select(ToolApi.Sentence)], version, cell.Target, Schema,
-                AsSchema(cell) ? state : null);
+                AsSchema(cell) ? state : null, WholeFiles);
             outcome.Notes.Add($"catalog {state}; {artifacts.Count} artifacts, {records.Count} records");
 
             var joined = string.Concat(artifacts.Select(artifact => Json.Str(artifact, "content")));
@@ -283,9 +300,9 @@ internal sealed class ToolChannel(Producer producer) : IChannel
     public void Check(AttemptRequest request)
     {
         var cell = request.Cell ?? throw new DriverException($"cells.tsv has no cell {request.CellId} (attempt {request.Attempt}).");
-        if (cell.Variant is not ("schema" or "no-schema" or "tools" or "docs"))
+        if (cell.Variant is not ("schema" or "no-schema" or "few-shot" or "tools" or "docs"))
         {
-            throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and tools and docs (as schema).");
+            throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and few-shot, tools and docs (as schema).");
         }
 
         var (folder, input, _, _, _, _) = Read(request.Run, cell);

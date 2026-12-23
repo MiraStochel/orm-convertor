@@ -1,14 +1,14 @@
-# The database of the judges and the container of the Java judge. Nothing here belongs to the
+# The database of the judges and the containers of the two judges. Nothing here belongs to the
 # tool under comparison or depends on it.
 #
 #   docker compose -f experiments/judge/compose.yml up -d --wait sqlserver
-#   docker compose -f experiments/judge/compose.yml --profile judge build judge-java
-#   experiments/judge/java/judge.sh <input folder> <attempt folder> --target <Framework> --out <verdict file>
+#   docker compose -f experiments/judge/compose.yml --profile judge build
+#   experiments/judge/java/judge.sh or experiments/judge/dotnet/judge.sh <input folder> <attempt folder> --target <Framework> --out <verdict file>
 #
-# sqlserver is one SQL Server for both judges. The .NET judge reaches it from the host through
-# the published port, the Java judge from its container through the network "judge".
-# A reply is untrusted code and the Java judge runs it, so the network "judge" is internal: a
-# container on it reaches the database and nothing else, not the host and not the internet.
+# sqlserver is one SQL Server for both judges, which reach it from their containers through the
+# network "judge". A reply is untrusted code and a judge runs it, so the network "judge" is
+# internal: a container on it reaches the database and nothing else, not the host and not the
+# internet. The port is published for the driver of the tool, which owns the catalog database.
 name: experiments
 
 services:
@@ -66,6 +66,29 @@ services:
       # Verdicts and extracted files go here. judge.sh mounts the folders of its --out and --work
       # arguments itself, under /w, and does not use this mount.
       - ${EXPERIMENTS_OUT:-./java/work}:/out
+    networks:
+      - judge
+    mem_limit: 2g
+    restart: "no"
+
+  judge-dotnet:
+    profiles:
+      - judge
+    build:
+      context: ./dotnet
+    image: experiments-judge-dotnet
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      EXPERIMENTS_SQLSERVER: Server=sqlserver,1433;User ID=sa;Password=${EXPERIMENTS_SA_PASSWORD:-Experiments_123};TrustServerCertificate=true
+      EXPERIMENTS_QUERY_TIMEOUT: ${EXPERIMENTS_QUERY_TIMEOUT:-120}
+      EXPERIMENTS_KEEP_SCHEMA: ${EXPERIMENTS_KEEP_SCHEMA:-0}
+      EXPERIMENTS_JUDGE_PARALLEL: ${EXPERIMENTS_JUDGE_PARALLEL:-2}
+    volumes:
+      # Inputs and attempts are read from the folder experiments/, which the container cannot write.
+      # ../container.sh mounts the folders of --out and --work itself, under /w.
+      - ..:/experiments:ro
     networks:
       - judge
     mem_limit: 2g

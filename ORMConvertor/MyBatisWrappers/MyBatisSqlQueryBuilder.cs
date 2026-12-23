@@ -1,4 +1,5 @@
 using System.Text;
+using AbstractWrappers;
 using AbstractWrappers.Descriptors;
 using Common.Naming;
 using Common.Xml;
@@ -35,6 +36,34 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
     protected override string MethodName => QueryMethodNaming.CamelCase(QueryName, "query");
 
     /// <summary>
+    /// The declaration in its mapper interface (decision 267). Its name is no choice: the
+    /// namespace of the mapper document names it, and that is what MyBatis binds the two by.
+    /// </summary>
+    public override string AsFile(ConversionSource artifact)
+    {
+        if (artifact.ContentType != ConversionContentType.JavaQuery || document is not { } mapper)
+        {
+            return base.AsFile(artifact);
+        }
+
+        var dot = mapper.LastIndexOf('.');
+        var package = dot < 0 ? null : mapper[..dot];
+        return QueryFile.Java(
+            artifact.Content,
+            "public interface",
+            mapper[(dot + 1)..],
+            package,
+            [
+                "org.apache.ibatis.annotations.Param",
+                .. QueryFile.JavaTypes,
+            ],
+            [.. EntityMaps.Select(map => string.IsNullOrEmpty(map.Entity.Namespace) ? map.Entity.Name : $"{map.Entity.Namespace}.{map.Entity.Name}")]);
+    }
+
+    /// <summary>The namespace of the mapper document of the last build.</summary>
+    private string? document;
+
+    /// <summary>
     /// The Java type MyBatis reads the column into (decision 254). A GUID stays a UUID here: the
     /// driver takes a bound UUID, and only the property of the class is a String (decision 210).
     /// </summary>
@@ -69,6 +98,21 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
         // name and leaves a property whose column is named otherwise null without a word
         // (decision 212). A type derived from the table has no mapper of the conversion to
         // point at, and keeps the resultType.
+        // MyBatis reads the name of a column as a path when it fills a map: at a dot it nests a
+        // map, so the row carries no value under the name, and at a bracket it looks for a list
+        // and fails (mybatis/ResultMappingClaimsTest). No row can carry such a name, so the
+        // query is refused as EF Core refuses a name no property can have; where the source is
+        // MyBatis, the nesting is what its own row had (decision 266).
+        if (resultEntity is null && !AliasesAreNestedPaths
+            && ResultColumns().FirstOrDefault(column => column.Name?.IndexOfAny(['.', '[']) >= 0) is { Name: { } path })
+        {
+            Report(
+                AbstractWrappers.Diagnostics.ConversionRecordKind.Failure,
+                $"MyBatis reads the name of the column '{path}' as a path into a nested value and not as a name, so no row can carry the column under it; no artifact was generated.",
+                QueryFeature.Projection);
+            return [];
+        }
+
         // MyBatis hands a row whose every column is NULL over as null in its place in the list,
         // under a map, a result map and a row class alike, unless the configuration of the
         // consumer sets returnInstanceForEmptyRow (mybatis/ColumnTypeClaimsTest, decision 255).
@@ -98,15 +142,16 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
         // method Product - whose own mapper is <package>.<Entity>Mapper: such a name takes the
         // lowest free number from 02 on, the way decision 258 numbers a name the output holds.
         var mapperNamespace = MapperNamespace(package, $"{JavaClass.Capitalize(MethodName)}Mapper");
+        document = mapperNamespace;
 
         var method = $"{returns} {MethodName}({JavaParameters()});";
 
-        var document = new StringBuilder();
-        XmlEmitter.Prolog(document);
-        document.AppendLine("<!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\"");
-        document.AppendLine("        \"https://mybatis.org/dtd/mybatis-3-mapper.dtd\">");
-        XmlEmitter.Open(document, 0, "mapper", [new XmlAttribute("namespace", mapperNamespace)]);
-        XmlEmitter.Open(document, 1, "select",
+        var text = new StringBuilder();
+        XmlEmitter.Prolog(text);
+        text.AppendLine("<!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\"");
+        text.AppendLine("        \"https://mybatis.org/dtd/mybatis-3-mapper.dtd\">");
+        XmlEmitter.Open(text, 0, "mapper", [new XmlAttribute("namespace", mapperNamespace)]);
+        XmlEmitter.Open(text, 1, "select",
         [
             new XmlAttribute("id", MethodName),
 
@@ -118,16 +163,16 @@ public class MyBatisSqlQueryBuilder : TransactSql.AbstractSqlQueryBuilder
 
         foreach (var line in Placeholders(XmlEmitter.EscapeText(sql)).Split('\n'))
         {
-            document.AppendLine($"        {line.TrimEnd()}");
+            text.AppendLine($"        {line.TrimEnd()}");
         }
 
-        XmlEmitter.Close(document, 1, "select");
-        XmlEmitter.Close(document, 0, "mapper", appendLine: false);
+        XmlEmitter.Close(text, 1, "select");
+        XmlEmitter.Close(text, 0, "mapper", appendLine: false);
 
         return
         [
             new() { Content = method, ContentType = ConversionContentType.JavaQuery },
-            new() { Content = document.ToString(), ContentType = ConversionContentType.XML },
+            new() { Content = text.ToString(), ContentType = ConversionContentType.XML },
         ];
     }
 

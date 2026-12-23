@@ -4,6 +4,7 @@
   "input": "matrix/WindowAggregate-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\r\nWITH Averaged AS (\r\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice,\r\n           AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS AveragePrice\r\n    FROM x_c502edef41a_claude_haiku_5_5_api_3.ShopOrderLines AS ol)\r\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\r\nFROM Averaged AS a\r\nWHERE a.UnitPrice > a.AveragePrice",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

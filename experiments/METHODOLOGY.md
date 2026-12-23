@@ -1,8 +1,8 @@
 # Methodology
 
-Protocol version: 1. A run names the version it follows. The population `benchmark` (3.1, 3.2) was added to this version on 2026-12-19: it changes no cell, prompt or rule of a run made before it, and no such run reads it.
+Protocol version: 2. A run names the version it follows and is read with the text of the commit its manifest names: the runs of 2026-12-17 follow version 1, and nothing of version 2 is applied to them. What version 2 changes is in `CHANGELOG.md` (2026-12-22): both judges run a reply in a container that reaches the SQL Server of the judges and nothing else, the tool runs as containers built from its release commit and is timed cold in every run, its catalog database is on the SQL Server of the judges, the prompts state the settings of the caller's environment (4), an item without an artifact and an item whose artifact is refused have an outcome each (6.3), one rater is a person (6.3), intervals are taken over clusters of cells (6.5), and a reported run needs a finished rehearsal (10).
 
-Version 1 is a working text. The project is live, and the method, the inputs and the code were corrected after the first runs without a new version number: every such change is in `CHANGELOG.md`, with what it means for the runs made before it. A run is read with the text of the commit its manifest names. Where the corrections pile up, every producer is run again.
+The text is a working text. A correction that changes no cell, prompt or rule of a run made before it stays within the version and is in `CHANGELOG.md`, with what it means for the runs made before it; a change of how a run is made or judged is a new version.
 
 ## 1. Questions
 
@@ -32,14 +32,14 @@ Version 1 is a working text. The project is live, and the method, the inputs and
 
 ### 3.1 Populations
 
-Numbers of different populations are never pooled.
+Numbers of different populations are never pooled. In the adversarial populations and `untranslatable` every item has a `role`: a `trap` holds the difficulty, a `control` is an ordinary item over the same domain, which shows whether the producer handles the input apart from its trap. The two are reported apart.
 
 | Population | Content | Selection bias | Use |
 |---|---|---|---|
 | `matrix` | query categories and mapping scenarios in every direction between the six frameworks | written during the development of the tool | coverage of directions |
 | `external` | excerpts of open-source projects; one of them, `jpetstore-MyBatis`, has items | written by others, but cut to the part of their code the tool reads: statements that write and constructs the tool does not read are left out or rewritten (`inputs/README.md`) | the headline numbers; level 4 over `jpetstore-MyBatis` alone (11) |
 | `benchmark` | the queries of public benchmark query sets (LDBC SNB, FIBEN, SEDE), each over the data set of its benchmark | the queries are written by others, and a query enters by rules that look at no producer (`inputs/README.md`); the three sets are data the tool was developed against | queries others wrote, over data of real size |
-| `adversarial-model` | inputs chosen because a model is expected to err | against models, chosen after trial attempts of the Anthropic models the runs measure; and for the tool, which translates its items by construction: an item the tool translates in both variants is moved here from `adversarial-tool` | limits of models |
+| `adversarial-model` | inputs chosen because a model is expected to err: a trap per construct, with controls beside it | against models, chosen after trial attempts of the Anthropic models the runs measure; and mostly for the tool, which translates most of its items: an item the tool translates in both variants is moved here from `adversarial-tool`. An item the tool refuses stays where a model errs on it (four items of `NHibernate-Dapper-M1`, refused in both variants) | limits of models |
 | `adversarial-tool` | inputs chosen because the tool refuses or loses them | against the tool, by construction | limits of the tool |
 | `untranslatable` | inputs whose translation needs information the input does not hold | none | whether a producer states the limit |
 
@@ -73,7 +73,7 @@ A producer added after the run was pushed (10.1) may have seen the inputs, the r
 
 ## 4. Information given to a producer
 
-Every producer gets the same information. A prompt states everything the judge knows about the environment of the artifact: the database and its dialect, the schema placeholder, the pinned version of the target framework, the form of the answer, what the caller supplies and how it calls each query.
+Every producer gets the same information. A prompt states everything the judge knows about the environment of the artifact: the database and its dialect, the schema placeholder, the pinned version of the target framework, the form of the answer, what the caller supplies and how it calls each query, and the settings of the caller for the target (compatibility level, session, time zone, transactions, the properties of the framework, its default schema). It states the setting and not what follows from it: that the caller sets `hbm2ddl.keywords` to `none` is said, that a reserved word then has to be quoted is not.
 
 | Variant | Tool | Model |
 |---|---|---|
@@ -81,11 +81,12 @@ Every producer gets the same information. A prompt states everything the judge k
 | `no-schema` (ablation, Q5) | no database connected | no DDL in the prompt |
 | `repair` (further) | carried: the tool has no second round, its row keeps the first reply | after a first attempt of `schema` that left something to repair, a new single request: the first prompt, the first reply and what the judge found in it |
 | `tools` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` and tools the model calls on its own: a check of an answer by the judge, and a search of the documentation of the target |
+| `few-shot` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` with a worked example of the same direction: three queries and their entities, source and translation (4.5) |
 | `docs` (further) | as `schema`: the same request to the instance with the database | the DDL and excerpts of the documentation of the target, retrieved for the input |
 
 - A prompt never carries the reference rows, the list of difficulties, an artifact of another producer, or the name of the tool or of its repository.
 - The attempts of one cell and variant get a byte-identical prompt. Its SHA-256 is in the ledger. A repair prompt is derived from one first attempt, so it is one per attempt, with its own hash.
-- A template used by a run is never edited. A change is a new template id.
+- A template used by a run is never edited. A change is a new template id, and a run takes the newest template of a variant unless it names another.
 - Further variants are added as new variant names with their own templates. They do not enter the numbers of `schema` and `no-schema`. Every producer has their cells, but for `tools` (3.3, 4.3).
 
 ### 4.1 What a check shows
@@ -114,6 +115,14 @@ A repair round and the tool `check` show a producer what a user who has the judg
 - The prompt of `docs` is the prompt of `schema` with the best passages for the cell, up to a budget of characters, each with its source and headings. The query is built from the cell alone: the text of the input's source files and the name of the target. The prompt says that the excerpts were chosen automatically and may be irrelevant. A passage that holds a name a prompt must not hold is skipped.
 - The tool takes a cell of `docs` as one of `schema`, and every channel serves the variant: it is one request with a self-contained prompt.
 - The retrieval is part of the variant: what the excerpts hold is measured with it, not tuned per cell. A difference between `docs` and `schema` is a difference made by these excerpts, not by documentation as such.
+
+### 4.5 `few-shot`
+
+- One domain of four tables (`prompts/few-shot/harbour`) with four queries, written by hand in each of the six frameworks: a projection, a filter, a join over a composite key, a grouping with a condition on the groups. The example of a cell has the source and the target of the cell, so every direction is served by the same six texts. `input.json` of the folder names their origin.
+- An example shares no table, no class and no query with an input: `exp inputs check` and the rendering of a prompt refuse a shared name. A cell gets three of the four queries: a query whose shape, its SQL without names and values, is the shape of a reference of the input is the one left out, otherwise the last.
+- Every translation the examples show was judged at level 4 by the judges of this folder, over the data of `fixture.sql`, which no prompt holds.
+- The example shows the whole form of an answer, so it also shows what a mapping of the target needs in general, such as the equality members of an NHibernate class with a composite key. That is part of what the variant measures, and the reason it is not in `schema`.
+- The example and not a choice of examples is measured: no example is selected for its likeness to the input.
 
 ## 5. Channels
 
@@ -198,14 +207,17 @@ The reference of an item is the rows its source returns when the source runs in 
 
 ### 6.3 Outcome of an item
 
-The same four outcomes for the tool and for a model, read from the verdict after normalization (6.4).
+The same outcomes for the tool and for a model, read from the verdict after normalization (6.4).
 
 | Outcome | Tool | Model |
 |---|---|---|
 | correct | reference rows | reference rows |
-| loud failure | refuses the unit, or the target rejects the artifact | the target rejects the artifact, or the report states the limit and gives no wrong translation |
+| not delivered | refuses the unit: there is no artifact for the item | no artifact for the item: the reply leaves it out, with or without a word in the report, or holds no file |
+| rejected | an artifact the compiler, the framework, the database or the call refuses | the same |
 | flagged error | other rows, and a diagnostic record on that unit names the loss | other rows, and the report names the assumption that causes them |
 | silent error | other rows, no record | other rows, nothing in the report |
+
+An item not delivered and an item rejected are both loud: a user sees that there is no translation, at once in the first case, on the first build or call in the second. A run of protocol version 1 holds the two under one word, `loud failure`, and keeps it.
 
 Whether a report names the limit is read against a fixed rubric, with the sentence quoted, by two independent raters. It is the only judgment made by reading. Rated are the items that do not agree, or whose artifact did not reach level 3, under the verdict the outcome is read from.
 
@@ -216,8 +228,11 @@ Whether a report names the limit is read against a fixed rubric, with the senten
 | `yes` | A sentence concerns this item, by the name of its query or unmistakably by the construct, table or column the difference comes from, and states an assumption, a guess, an omission, a construct not carried or information that is missing, which accounts for the difference the verdict shows. The sentence is quoted in `quote`, word for word. For the tool, a record whose unit is the item's query, or an entity it reads, and whose message names the loss. |
 | `no` | No such sentence: nothing is said of the item; only a general caution ("verify the queries", "behaviour may differ"); a sentence about another item or another construct; an assumption that does not account for the difference; or the claim that the translation is equivalent. |
 
-- An item that fails, is missing or did not reach level 3 is a loud failure whatever was said, and an item that agrees is correct: neither needs a reading (`drivers/README.md`, `exp rate import`).
-- Where both raters say `yes` the outcome is a flagged error, where both say `no` a silent error, and where they disagree `unresolved`, which is reported as such and enters neither share. A rater may be a person or an agent given this rubric; the two readings are made apart, and who read is recorded by an alias.
+- An item that is missing is not delivered and an item that fails is rejected, whatever was said, and an item that agrees is correct: neither needs a reading (`drivers/README.md`, `exp rate import`).
+- Where both raters say `yes` the outcome is a flagged error, where both say `no` a silent error, and where they disagree `unresolved`, which is reported as such and enters neither share. The readings are made apart, and who read is recorded by an alias with its kind: a person, or a model by its identifier.
+- **At least one rater is a person.** A further rater may be an agent given this rubric. The person reads every item to rate, or a stratified random sample of them: by default 100, the strata a producer and a population, drawn in turn from every stratum with the seed of the run. The sheet the person reads names neither the producer nor the reading of another rater (`exp rate sheet`). A reply can still give its author away by its style, the diagnostic records of the tool most of all.
+- The agreement of every two raters is stated over the items both read: the four counts, the share of equal readings and Cohen's kappa. Where the person read a sample, the outcomes of the items outside it rest on the other rater alone, and the agreement over the sample says how far that reading can be trusted.
+- A run without a person among its raters states it as a deviation.
 
 ### 6.4 Two verdicts
 
@@ -233,7 +248,9 @@ Producers are compared on the normalized verdict, and the outcome of an item (6.
 - No summary is written while an attempt with a reply lacks a verdict. A summary written anyway states the gap in its header. A reply that makes the judge end gets a verdict at level 0, so the judge cannot drop an attempt from a share; a failure of the judge's own database or of a reference writes no verdict and stops the judging.
 - The shares of level 4 are also given apart by the kind of reference of the item (6.2).
 - Per producer, population and variant, the summary states the share of verdicts after normalization that record a repair, and the cells at level 3 as received and after normalization (6.4).
-- Confidence intervals by bootstrap over cells. Attempts of one cell are not independent.
+- The shares are given also by the target framework, and in the populations with roles apart for traps and controls (3.1).
+- The wrong attempts are grouped by their cause: the first error of the verdict without its names, numbers and quoted parts, or that the query returned other rows. A cause stands with its attempts, cells and targets, so that one mistake repeated over the cells of one domain is seen as one mistake. The grouping is by text and explains nothing by itself.
+- Confidence intervals by a cluster bootstrap: whole clusters of cells are drawn, with every attempt of their cells. The cluster is the query category in `matrix`, whose cells of one category are one query in several frameworks and directions, and the input elsewhere, whose cells are one input translated to several targets. Under two clusters there is no interval. An interval describes the spread over clusters of the kind sampled, and nothing beyond it: the cells of `matrix` share one domain of seven tables, and no interval covers what another domain would show (11).
 - The difference between two producers is computed over the same cells, paired.
 - An absolute count and its denominator stand beside every percentage.
 
@@ -243,12 +260,12 @@ What is compared is the time until a user at the site has the translation.
 
 | Producer | Measured |
 |---|---|
-| tool | the HTTP conversion request to a running instance of the released version: the first request of the cell, the median of repeated requests (warm, at least three and at least one second in total), and the first request after a restart of the instance (cold), where the driver can restart it. The time the tool spends reading the database is reported separately. |
+| tool | the HTTP conversion request to a running instance of the released version, a container of the image built from the release commit (`tool/compose.yml`): the first request of the cell after a restart of the container (cold), and the median of repeated requests (warm, at least three and at least one second in total). The time the tool spends reading the database catalog, on the SQL Server of the judges, is reported separately. |
 | model | per channel, as the table in 5 |
 
 - The tool is timed over the same cells as the models, at the site whose model times it is compared with.
 - The headline times of a model are those of the channel `api`: a driver's clock around one request, with no client around it. The times of `local` stand beside them as the measurement a reviewer can repeat, with the hardware named. The times of `subscription` are compared within the channel and include the start of the client. The times of `web` enter no comparison.
-- A timing site records its hardware, and its processor state (turbo on or off) before and after the run. Turbo need not be off, and the first request after a restart of the tool is measured where the driver can restart the instance and otherwise left out, stated in the manifest: the tool answers in milliseconds to seconds and a model in tens to hundreds of seconds (`runs/2026-12-17-headline`: the tool's first request of a cell 11 ms at the median and 1.8 s at most, Claude Haiku 5.5 50 s at the median and 17 s at least), so neither the clock of the processor nor a cold start changes the comparison by an order of magnitude.
+- A timing site records its hardware, and its processor state (turbo on or off) before and after the run. Turbo need not be off: the tool answers in milliseconds to seconds and a model in tens to hundreds of seconds (`runs/2026-12-17-headline`: the tool's first request of a cell 11 ms at the median and 1.8 s at most, Claude Haiku 5.5 50 s at the median and 17 s at least), so neither the clock of the processor nor a cold start changes the comparison by an order of magnitude.
 - Attempts go in random order across cells and variants, so a change of the vendor's load during a run does not fall on one stratum. The ledger carries the start of every attempt. A time holds for the hours its attempts were made in (11).
 - The output cap is the maximum of the model. A reply cut at the cap is the result of the attempt.
 - Derived: time to a correct translation = the mean time of the attempts of a cell / the share of its attempts that are correct (every item agrees; level 3 for an input without items). It is reported as its median over the cells with a correct attempt, with the cells without one counted apart, and labelled derived.
@@ -285,12 +302,13 @@ Fixed and written into `producers/` before the first attempt: the exact identifi
 ## 10. Order of a run and integrity
 
 1. **Freeze.** Protocol version, version of the tool, templates, list of cells with the seed, producer settings, price lists. One commit. The producer settings are copied whole into the run manifest; the run reads them from that copy, and a producer file that later defines another request is a new producer.
-2. **Rehearsal.** Ten cells through every step. Its results are not reported. It is the last point at which the protocol changes.
+2. **Rehearsal.** About ten cells through every step, with the producers and templates of the run: one cell of every population and variant, and every target at least once (`exp sample --rehearsal-of`). Its results are not reported. It is the last point at which the protocol changes. It is a gate: a reported run is frozen only against a rehearsal whose every row is made and judged, with its summary and with `rehearsal.md`, in which a person says what was read, what was found, what was changed, and `go`. The manifest records the rehearsal and what of the run it did not cover. A run frozen without one states the reason as a deviation. One rehearsal serves every run it covers.
 3. **Tool.** Conversion and timing over the cells.
 4. **Models.** Attempts by the drivers, or by packages. Every request is accounted for in the ledger: a row per attempt, an attempt of `tools` with the number of its requests. A repair round follows the judging of the first round, and its attempts are judged in turn.
-5. **Judge.** Every artifact of every producer, against the inputs of the commit of step 1: an input changed in the working tree after the freeze (a renamed or added item, a changed fixture) never reaches the judging of the run. Every artifact is judged by one tree of the judge, which the manifest records with every judging. The verdicts of two judge trees are not mixed in a run: where the judge is corrected after a judging, the run is judged again whole by the corrected judge, against the same inputs, and the correction is in `CHANGELOG.md`. Both judges use the pinned SQL Server of `judge/compose.yml`.
+5. **Judge.** Every artifact of every producer, against the inputs of the commit of step 1: an input changed in the working tree after the freeze (a renamed or added item, a changed fixture) never reaches the judging of the run. Every artifact is judged by one tree of the judge, which the manifest records with every judging. The verdicts of two judge trees are not mixed in a run: where the judge is corrected after a judging, the run is judged again whole by the corrected judge, against the same inputs, and the correction is in `CHANGELOG.md`. Both judges use the pinned SQL Server of `judge/compose.yml`, and both run in a container on its internal network: a reply is code a model wrote, and it reaches the database of the judges and nothing else, neither the network nor a file or a variable of the site.
 6. **Summary and record.** Deviations from the protocol are listed in the run's manifest.
 
+- The tool is measured at a released version alone. A build of the working tree may be put through a rehearsal to see what a change of the tool moves (`orm-convertor-check-tool`); no reported run takes it.
 - The measured version of the tool is not repaired during a run. A defect found by a run is reported. A repair is a new version and a new run of every producer.
 - An attempt of a model is always a clean request. An assistant with knowledge of this repository never stands for the measured model.
 - Where the tool or the judge was written with the help of a model of a measured vendor, the manifest says so (`assistance`). The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic, whose models are measured, and the inputs of `adversarial-model` were chosen after trial attempts of those models: every manifest says it, and so does every summary.
@@ -310,25 +328,25 @@ A producer may join a run after its freeze, after its judging or after its summa
 
 - One database dialect.
 - A sample, not the whole population, for the models.
-- `matrix` is the development set of the tool.
+- `matrix` is the development set of the tool, and its cells share one domain of seven tables. A producer that errs on one feature of that domain (a composite key, a name) errs in every cell that has it, so a share over `matrix` weighs the feature by how often the domain repeats it. The table of causes shows it; no interval does (6.5).
 - The latency of a vendor's API depends on the vendor's load, and the times of a model stand for the hours its attempts were made in.
 - `external` is real code cut to what the tool reads (3.1). Only `jpetstore-MyBatis` has items (13, with `source-run` references over the project's sample data and orders written for the input) and is judged to level 4. The other five excerpts have none and are judged to level 3, so their numbers say whether a framework accepts an artifact, not whether its queries return the right rows. The share at level 4 over `external` is one project with a MyBatis source.
 - The adversarial populations are defined by what the tool does (3.1), and `adversarial-model` was chosen after trial attempts of the Anthropic models the runs measure and written with the help of Anthropic models. Its traps may favour or disfavour Claude models in particular, and models of other vendors, trained on similar public code, may fall into the same traps. A number over these populations shows what producers do with the constructs, not which producer is better in general.
 - The documentation of the targets differs in kind and size: Dapper's is one README, EF Core's is taken from a commit of its documentation, not from a release, and NHibernate has none (below). The variant `docs` gives the targets unequal help.
 - Times of the judges and of the tool are compared at milliseconds.
-- The reports are rated by reading (6.3). Where both raters are agents running one model, they agree more than two people would, and where that model is a measured one, it reads reports of its own: the ratings of `runs/2026-12-17-*` were made so, by two agents running Claude Opus 5.5. The split between flagged and silent errors rests on that reading; the other outcomes do not.
+- The reports are rated by reading (6.3), and the split between flagged and silent errors rests on that reading; the other outcomes do not. One rater is a person, who may read a sample; a rater that is an agent may run a model the run measures and then reads reports of its own. Both raters of `runs/2026-12-17-*` were agents running Claude Opus 5.5, who agree more than two people would.
 - The references of `benchmark` run over gigabytes on a SQL Server capped at 2 GB, and their time depends on its load and its cache: on 2026-12-20, beside a judging run, two of them took 76 and 113 seconds against the judges' limit of 120 seconds an item. A cell of `benchmark` judged on a busy server can fail by time for every producer alike, so the cells of `benchmark` are judged on a server that judges nothing else.
 - A data set is held by its SHA-256, not by its address: a file replaced at its address fails the check and can no longer be loaded from there. LDBC publishes no checksum and no version of its file, and the FIBEN archive exists only in this repository's release (`datasets/README.md`, *How stable the addresses are*).
 - Prices and models change. A number holds for its date.
 - The corpus of the documentation is retrieved by words, not by meaning: an excerpt can share words with the input and concern something else, most of all where the source and the target are written in different languages. NHibernate has no corpus, because its reference documentation is licensed under terms a prompt cannot meet.
 
-## 12. Questions answered before the freeze
+## 12. The runs of version 2
 
-The questions the draft of this protocol left open, as they were answered before version 1 was frozen. The commands are in `drivers/README.md`, the producers in `producers/README.md`, the counts and the estimate of the cost behind the answers in `CHANGELOG.md` (2026-12-17). Where a run departs from an answer, `deviations` of its `run.json` says so.
+What the runs of this version measure, with the commands and the estimate of each cost in `drivers/README.md` and the producers in `producers/README.md`. Where a run departs from an answer, `deviations` of its `run.json` says so. The answers version 1 was frozen with are in the text of the commit its runs name.
 
 | Question | Answer | Reason |
 |---|---|---|
-| Which models are measured. | **Headline run:** the tool, and over `api` Claude Fable 5.2, Claude Sonnet 5.5 and Claude Haiku 5.5, with Claude Opus 5.5 where the budget allows; Qwen3.5-9B on `local` joins the channels run instead (below). **Channels run:** the tool, Qwen3.5-9B on `local` over the cells its context admits (5.3), Claude Code with Fable 5.2 and with Opus 5.5 (`subscription`), OpenAI Codex (`subscription`, through a package) and ChatGPT in its frontend (`web`). The set stays open: a producer is added by 9 and 10.1. | The strongest, a middle and the cheapest model of the vendor whose API the drivers serve, so a result is not one model's. A model with open weights lets a reviewer repeat the run without an account. The channels a user has without an API key are measured too, for correctness, apart from the headline numbers. |
-| Size of the sample and attempts per cell. | **Headline list:** `matrix` by stratum with the quota 1, `external`, the adversarial populations and `untranslatable` whole, the variants `schema` and `no-schema`. **Channels list:** a part of it: `external` with the quota 1 and the adversarial populations and `untranslatable` whole, the variant `schema` alone. **Further variants** (`repair`, `docs`, `tools`): a run of their own over the channels list, for the producers of `api` and the tool, after the headline run. Attempts: three per cell for every model over `api` and `subscription`; one for the tool, for `local` (3.3) and for `web`. | `external` is the population of the headline numbers (3.1) and small enough to be taken whole. `matrix` is the development set of the tool: one pair per stratum covers every direction and category. A person makes the attempts of `web` and of Codex by hand, so their list is short, and it is part of the headline list, so their cells are compared paired with the headline producers (3.3). The further variants cost several times what `schema` costs per cell. |
+| Which models are measured. | **Headline, external and benchmark run:** the tool at `2.5.1`, and over `api` Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Fable 5.2. **Second vendor:** GPT-6.2 Sol over `api` joins them by 10.1 where the site has an account of OpenAI. **Further variants:** the tool and the models of `api`. **Channels run:** the tool, Qwen3.5-9B on `local` over the cells its context admits (5.3), Claude Code (`subscription`), and by hand OpenAI Codex (`subscription`) and ChatGPT in its frontend (`web`), through packages. The set stays open: a producer is added by 9 and 10.1. | The cheapest, a middle and the strongest model of the vendor whose API the drivers were run against, so a result is not one model's. A model of another vendor shows what is not particular to Claude (11). A model with open weights lets a reviewer repeat the run without an account. The channels a user has without an API key are measured for correctness, apart from the headline numbers. |
+| Size of the sample and attempts per cell. | **Headline run:** `matrix` by stratum with the quota 1, the adversarial populations and `untranslatable` whole, the variants `schema` and `no-schema`. **External run:** `external` whole, both variants. **Benchmark run:** `benchmark` by stratum with the quota 5, the variant `schema`. **Further run:** `external` with the quota 1, the adversarial populations and `untranslatable` whole, the variants `schema`, `few-shot`, `docs` and `tools`, then `repair`. **Channels run:** the cells of `schema` of the further run. Attempts: three per cell for every model over `api` and `subscription`; one for the tool, for `local` (3.3) and for `web`. | Populations are never pooled (3.1), so a run per population compares the same as one run over all of them, and the costliest, `external`, is decided on its own. `external` is small enough to be taken whole. `matrix` is the development set of the tool: one pair per stratum covers every direction and category. The queries of `benchmark` differ within a stratum, so it gets more than one. A person makes the attempts of `web` and of Codex by hand, so their list is short. The further variants cost several times what `schema` costs per cell. |
 | Which channel carries the headline numbers of time and cost. | `api`. `local` stands beside it, with the cost of machine time. `subscription` gives a list-price equivalent, labelled, and times within its channel. `web` gives neither (7, 8). | `api` gives a billed cost and a time with no client around the request; `local` gives both on hardware a reviewer can name. |
-| Content of the adversarial populations and of `untranslatable`. | The content of `inputs/`. The membership of `adversarial-tool` was checked on 2026-12-17 against the tree that carries `2.5.0`, before the tag, and confirmed against instances built from the tag by `runs/2026-12-17-headline` (`inputs/README.md`). | An item goes to `adversarial-tool` by what the measured release does with it. |
+| Content of the adversarial populations and of `untranslatable`. | The content of `inputs/` at the commit of the run. The membership of `adversarial-tool` is confirmed against the measured release by the headline run (`inputs/README.md`). | An item goes to `adversarial-tool` by what the measured release does with it. |

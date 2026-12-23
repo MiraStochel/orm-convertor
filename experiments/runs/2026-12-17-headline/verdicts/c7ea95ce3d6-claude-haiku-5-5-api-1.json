@@ -4,6 +4,7 @@
   "input": "external/ambari-EclipseLink",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "AlertCurrentEntity.java",

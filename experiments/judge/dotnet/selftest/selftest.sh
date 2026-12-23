@@ -2,25 +2,35 @@
 # Self-test of the .NET judge: runs every row of expected.tsv through the judge and fails when
 # the level reached, the verdict, the number of repairs or the status of an item differs.
 #
-#   bash selftest.sh            build the judge, then run every row
-#   NO_BUILD=1 bash selftest.sh run the judge as it was built
+#   bash selftest.sh
 #
 # Then every row again in one batch (--batch), with lines that test the batch itself.
 #
-# The values of ../../values-parity.tsv are checked first. The database is the one
-# EXPERIMENTS_SQLSERVER names (default: the server of ../../compose.yml on port 1450). The
-# verdicts and the extracted files are written to out/ beside this script, which git ignores.
+# Started from the host, the script runs itself again inside the image of the judge (the service
+# judge-dotnet of ../../compose.yml, built on the first run), on the network of the SQL Server of
+# the judges, with out/ beside this script mounted writable. The values of ../../values-parity.tsv
+# are checked first. The verdicts and the extracted files are written to out/, which git ignores.
 set -u
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$here" || exit 1
 
-if [ "${NO_BUILD:-0}" != "1" ]; then
-  dotnet build ../Judge/Judge.csproj --configuration Release --nologo --verbosity quiet || exit 1
+if [ "${JUDGE_IN_CONTAINER:-0}" != "1" ]; then
+  mkdir -p out
+  out="$(pwd -P)/out"
+  compose="$(cd ../.. && pwd -P)/compose.yml"
+  user=()
+  case "$(uname -s)" in
+    MINGW* | MSYS* | CYGWIN*) out="$(cygpath -m "$out")"; compose="$(cygpath -m "$compose")" ;;
+    *) user=(--user "$(id -u):$(id -g)") ;;
+  esac
+  MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" exec docker compose -f "$compose" --profile judge run --rm -T \
+    ${user[@]+"${user[@]}"} -v "$out:/experiments/judge/dotnet/selftest/out" -w /experiments/judge/dotnet/selftest \
+    --entrypoint bash judge-dotnet selftest.sh < /dev/null
 fi
 
-judge=../Judge/bin/Release/net10.0/Judge.dll
-rm -rf out
+judge=/judge/Judge.dll
+rm -rf out/* out/.[!.]* 2> /dev/null
 mkdir -p out/verdicts out/work
 
 parity_failed=0
@@ -146,6 +156,17 @@ if grep -q 'the judge ended on this reply' out/verdicts/dapper-type-load.json 2>
   check "a reply whose types do not load: a verdict at level 0 that says so" ok
 else
   check "a reply whose types do not load: a verdict at level 0 that says so" "the verdict does not say the judge ended on the reply"
+fi
+# errors_of <verdict file>: its errors on one line.
+errors_of() {
+  tr -d '\r\n' < "$1" 2> /dev/null | sed 's/^.*"errors": //; s/"notes": .*$//'
+}
+if errors_of out/verdicts/nhibernate-not-accepted-no-items.json | grep -q 'Could not find a getter for property' \
+  && errors_of out/verdicts/efcore-not-accepted-no-items.json | grep -q 'building the EF Core model: .*primary key' \
+  && errors_of out/verdicts/nhibernate-not-accepted.json | grep -q 'Could not find a getter for property'; then
+  check "a refused mapping: the reason in errors, with items and without" ok
+else
+  check "a refused mapping: the reason in errors, with items and without" "errors of the verdict do not hold the reason of the framework"
 fi
 if grep -q 'the fixture changed during this item' out/verdicts/dapper-mutates.json 2> /dev/null \
   && [ "$(grep -c 'the fixture changed during this item' out/verdicts/dapper-mutates.json)" -eq 1 ]; then

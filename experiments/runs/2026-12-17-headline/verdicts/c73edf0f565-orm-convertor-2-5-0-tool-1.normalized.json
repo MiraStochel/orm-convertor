@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -164,7 +165,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId AS orderId, o.Total AS total\nFROM x_c73edf0f565_orm_convertor_2_5_0_tool_1_n.Orders AS o\nWHERE o.PlacedAt >= @since",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -176,7 +177,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.OrderId AS orderId, o_customer.Name AS customerName\nFROM x_c73edf0f565_orm_convertor_2_5_0_tool_1_n.Orders AS o\nINNER JOIN x_c73edf0f565_orm_convertor_2_5_0_tool_1_n.Customers o_customer ON o.CustomerId = o_customer.CustomerId\nWHERE o.PlacedAt = @placedAt",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

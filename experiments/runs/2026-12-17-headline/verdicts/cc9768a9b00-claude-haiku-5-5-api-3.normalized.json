@@ -4,6 +4,7 @@
   "input": "matrix/CorrelatedExistsOverThreeColumns-NHibernate",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId],\n       ol.[Description], ol.[Quantity], ol.[UnitPrice]\nFROM [x_cc9768a9b00_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS ol\nWHERE EXISTS (\n    SELECT 1\n    FROM [x_cc9768a9b00_claude_haiku_5_5_api_3_n].[ShopOrderLineAllocations] AS a\n    WHERE a.[CompanyId] = ol.[CompanyId]\n      AND a.[OrderId] = ol.[OrderId]\n      AND a.[LineNumber] = ol.[LineNumber]\n)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

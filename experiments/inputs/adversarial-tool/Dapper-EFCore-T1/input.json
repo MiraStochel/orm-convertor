@@ -33,6 +33,7 @@
   "items": [
     {
       "name": "FindOrderCountsWithSubtotals",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -46,6 +47,7 @@
     },
     {
       "name": "FindProductsMatching_1",
+      "role": "trap",
       "query": "FindProductsMatching",
       "args": {
         "pattern": "%a%"
@@ -61,6 +63,7 @@
     },
     {
       "name": "FindProductsMatching_2",
+      "role": "trap",
       "query": "FindProductsMatching",
       "args": {
         "pattern": "w%"
@@ -76,6 +79,7 @@
     },
     {
       "name": "FindUpperHalfByPrice",
+      "role": "trap",
       "args": {},
       "ordered": true,
       "fields": [
@@ -89,6 +93,7 @@
     },
     {
       "name": "FindRunningQuantities",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -104,6 +109,7 @@
     },
     {
       "name": "FindPreviousOrderDates",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -119,6 +125,7 @@
     },
     {
       "name": "FindPriceQuartiles",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -132,6 +139,7 @@
     },
     {
       "name": "FindCustomerLabels",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -144,6 +152,7 @@
     },
     {
       "name": "FindLatestOrderPerCompany",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -157,6 +166,7 @@
     },
     {
       "name": "FindMonthEnds",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -170,6 +180,7 @@
     },
     {
       "name": "FindOrdersOfCustomer",
+      "role": "control",
       "args": {
         "customerId": 1
       },

@@ -4,6 +4,7 @@
   "input": "matrix/CorrelatedExistsOverThreeColumns-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": null,
   "files": [],
   "reached": 0,
   "verdict": "unreadable",

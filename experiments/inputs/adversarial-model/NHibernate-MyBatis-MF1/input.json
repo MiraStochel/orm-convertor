@@ -25,6 +25,7 @@
   "items": [
     {
       "name": "FindCardNumbers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -37,6 +38,7 @@
     },
     {
       "name": "FindNicknames",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

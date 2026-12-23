@@ -53,6 +53,42 @@ public sealed class OpenAiTests : IDisposable
         ["extra"] = new JsonObject { ["cache_prompt"] = false },
     };
 
+    /// <summary>The file of a reasoning model of the vendor: the cap goes out as max_completion_tokens, no temperature, the cache option as it stands, and no cell of tools.</summary>
+    [Fact]
+    public async Task The_output_cap_goes_out_under_the_field_the_file_names()
+    {
+        await using var server = await StubServer.StartAsync(async (_, response) => await StubServer.EventsAsync(response, Chunk("reply"), Chunk(finish: "stop"), UsageChunk, "[DONE]"));
+        var folder = new DirectoryInfo(AppContext.BaseDirectory);
+        while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "producers", "gpt-6-2-sol-api.json")))
+        {
+            folder = folder.Parent;
+        }
+
+        Assert.SkipWhen(folder is null, "producers/gpt-6-2-sol-api.json was not found above the test program.");
+        var settings = JsonNode.Parse(File.ReadAllText(Path.Combine(folder!.FullName, "producers", "gpt-6-2-sol-api.json")))!.AsObject();
+        settings["url"] = server.Url + "/v1";
+        settings["apiKeyVariable"] = KeyVariable;
+        run.Producer("gpt-6-2-sol-api", settings);
+        run.Cell("c0000000021", "gpt-6-2-sol-api", "prompt\n");
+
+        var (exit, output, error) = await run.MakeAsync("gpt-6-2-sol-api");
+
+        Assert.True(exit == 0, output + error);
+        var body = Assert.Single(server.Requests).Json;
+        Assert.Equal(["max_completion_tokens", "messages", "model", "prompt_cache_options", "reasoning_effort", "stream", "stream_options"], body.AsObject().Select(pair => pair.Key).Order(StringComparer.Ordinal));
+        Assert.Equal(128000, body["max_completion_tokens"]!.GetValue<int>());
+        Assert.Equal("explicit", body["prompt_cache_options"]!["mode"]!.GetValue<string>());
+
+        run.Cell("c0000000022", "gpt-6-2-sol-api", "prompt\n", variant: "tools");
+        (exit, _, error) = await run.MakeAsync("gpt-6-2-sol-api");
+        Assert.Equal(2, exit);
+        Assert.Contains("takes no tools over its protocol (servesTools)", error);
+        Assert.Single(server.Requests);
+
+        settings["extra"]!["outputCapField"] = "max";
+        Assert.Throws<DriverException>(() => new Channels.OpenAiChannel(Producer.Parse(settings, "file", "gpt-6-2-sol-api")).CheckSettings());
+    }
+
     [Fact]
     public async Task A_streamed_reply_fills_the_row_and_the_reply_file()
     {

@@ -4,6 +4,7 @@
   "input": "matrix/CrossJoinWithTheConditionInWhere-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.Description,so1_0.CustomerId from x_c593e0cb237_claude_haiku_5_5_api_3.ShopOrderLines sol1_0,x_c593e0cb237_claude_haiku_5_5_api_3.ShopOrders so1_0 where so1_0.CompanyId=sol1_0.CompanyId and so1_0.OrderId=sol1_0.OrderId and so1_0.CustomerId>0",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

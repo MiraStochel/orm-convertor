@@ -36,35 +36,74 @@ The steps are those of [`../METHODOLOGY.md`](../METHODOLOGY.md), section 10. Pat
 
 ### 1. Freeze
 
-The runs `METHODOLOGY.md` 12 recommends, with the producers of `producers/` (the seed and the dates are examples):
+The runs of `METHODOLOGY.md` 12 in their order. The dates are examples; the seed is that of the runs of version 1, so a stratum whose inputs did not change keeps its draw. Every command was run into `work/` on 2026-12-22 up to the first request to a model.
 
 ```sh
 exp inputs check
 exp corpus fetch
+tool=orm-convertor-2-5-1-tool
+models=claude-haiku-5-5-api,claude-sonnet-5-5-api,claude-fable-5-2-api
 
-# Headline run: matrix one pair per stratum, every other population whole, both main variants.
-exp sample --inputs inputs --populations matrix --all external,adversarial-model,adversarial-tool,untranslatable \
+# The lists of cells.
+exp sample --populations matrix --all adversarial-model,adversarial-tool,untranslatable \
   --targets all --variants schema,no-schema --quota 1 --seed 20261218 --out work/headline.tsv
-exp run init runs/2026-12-18-headline --cells work/headline.tsv --protocol 1 --attempts 3 \
-  --producers orm-convertor-2-5-0-tool,claude-fable-5-2-api,claude-sonnet-5-5-api,claude-haiku-5-5-api,claude-opus-5-5-api,qwen3-5-9b-local \
-  --attempts-of orm-convertor-2-5-0-tool=1,qwen3-5-9b-local=1
+exp sample --all external --targets all --variants schema,no-schema --seed 20261218 --out work/external.tsv
+exp sample --populations benchmark --targets all --variants schema --quota 5 --seed 20261218 --out work/benchmark.tsv
+exp sample --populations external --all adversarial-model,adversarial-tool,untranslatable \
+  --targets all --variants schema,few-shot,docs,tools --quota 1 --seed 20261218 --out work/further.tsv
 
-# Channels run: a part of the headline list, the variant schema alone.
-exp sample --inputs inputs --populations external --all adversarial-model,adversarial-tool,untranslatable \
+# 1. Rehearsal of the first three runs: made, judged and summarized as below, then rehearsal.md is filled by hand.
+exp sample --rehearsal-of work/headline.tsv,work/external.tsv,work/benchmark.tsv --out work/rehearsal.tsv
+exp run init runs/2026-12-24-rehearsal --cells work/rehearsal.tsv --protocol 2 --attempts 1 --producers $tool,$models --as-rehearsal
+
+# 2. Headline run.
+exp run init runs/2026-12-26-headline --cells work/headline.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/2026-12-24-rehearsal
+
+# 3. External run: the open-source excerpts, jpetstore-MyBatis with its items among them.
+exp run init runs/2026-12-27-external --cells work/external.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/2026-12-24-rehearsal
+
+# 4. Benchmark run: needs the data sets (datasets/load.sh); judged while the server judges nothing else.
+exp run init runs/2026-12-28-benchmark --cells work/benchmark.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/2026-12-24-rehearsal
+
+# 5. Further variants, with a rehearsal of their own; exp repair after the first round is judged (5a).
+exp sample --rehearsal-of work/further.tsv --out work/rehearsal-further.tsv
+exp run init runs/2026-12-29-rehearsal-further --cells work/rehearsal-further.tsv --protocol 2 --attempts 1 --producers $tool,$models --as-rehearsal
+exp run init runs/2026-12-30-further --cells work/further.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/2026-12-29-rehearsal-further
+
+# 6. Channels run: the cells of schema of the further run.
+exp sample --populations external --all adversarial-model,adversarial-tool,untranslatable \
   --targets all --variants schema --quota 1 --seed 20261218 --out work/channels.tsv
-exp run init runs/2026-12-18-channels --cells work/channels.tsv --protocol 1 --attempts 3 \
-  --producers orm-convertor-2-5-0-tool,claude-fable-5-2-subscription,claude-opus-5-5-subscription,codex-subscription,chatgpt-web \
-  --attempts-of orm-convertor-2-5-0-tool=1,chatgpt-web=1
+exp run init runs/2026-12-31-channels --cells work/channels.tsv --protocol 2 --attempts 3 \
+  --producers $tool,qwen3-5-9b-local-64k,claude-fable-5-2-subscription,claude-opus-5-5-subscription,codex-subscription,chatgpt-web \
+  --attempts-of $tool=1,qwen3-5-9b-local-64k=1,chatgpt-web=1 --rehearsal <a rehearsal with these producers>
 
-# Further variants: the channels list under schema, docs and tools, then exp repair after the first round.
-exp sample --inputs inputs --populations external --all adversarial-model,adversarial-tool,untranslatable \
-  --targets all --variants schema,docs,tools --quota 1 --seed 20261218 --out work/further.tsv
-exp run init runs/2026-12-18-further --cells work/further.tsv --protocol 1 --attempts 3 \
-  --producers orm-convertor-2-5-0-tool,claude-fable-5-2-api,claude-sonnet-5-5-api,claude-haiku-5-5-api \
-  --attempts-of orm-convertor-2-5-0-tool=1
+# A second vendor, to any of the runs, after a rehearsal of its own.
+exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --attempts 3
 ```
 
-The lists go to `work/`, which git does not hold: `exp run init` copies the cells into the run (`cells.tsv`) and the strata beside them into `sampling` of `run.json`. With one seed the three lists share their cells: a stratum keeps its draw whatever the other strata, so the pairs `external` gives with the quota 1 are pairs of the whole of it. `claude-opus-5-5-api` stays out of a run the budget does not cover, and joins it later by `exp run add-producer`.
+The inputs of a run are those of its commit, so the inputs are committed before `exp run init` (`treeClean` of `run.json`). The lists go to `work/`, which git does not hold: `exp run init` copies the cells into the run (`cells.tsv`) and the strata beside them into `sampling` of `run.json`. With one seed the lists share their cells: a stratum keeps its draw whatever the other strata, so the pairs `external` gives with the quota 1 are pairs of the whole of it.
+
+**What the runs cost.** An estimate in USD at the prices of the producer files, not a measurement:
+
+| Run | Cells | Attempts of a model | Haiku 5.5 | Sonnet 5.5 | Fable 5.2 | Hours of requests one after another, Haiku / Sonnet |
+|---|---|---|---|---|---|---|
+| rehearsal | 11 | 11 | 0.1 | 2 | 7 | under 1 |
+| headline | 528 | 1 584 | 11 | 93 | 374 | 21 / 13 |
+| external | 60 | 180 | 13 | 94 | 375 | 10 / 12 |
+| benchmark | 90 | 270 | 2 | 15 | 60 | 3 / 2 |
+| rehearsal of the further variants | 16 | 16 | 0.4 | 3 | 12 | under 1 |
+| further, first round | 159 | 477 | 12 | 90 | 360 | 13 / 12 |
+| further, `repair`, at most | 42 | 126 | 3 | 23 | 93 | 3 / 3 |
+| together | | | 42 | 320 | 1 281 | |
+
+- The basis is the ledgers of version 1, by population: Claude Haiku 5.5 wrote 17 800 output tokens an attempt over the headline list (12 400 over `matrix`, 60 000 over `external`, 15 000 to 19 200 over the others) and Claude Sonnet 5.5 15 300 over the channels list (43 600 over `external`, 4 800 to 7 200 over the others). The average of a list is made by its share of `external`, so each population is estimated on its own. The input is the rendered prompts at 2.5 characters a token, as both ledgers give.
+- Not measured, and assumed: Sonnet 5.5 over `matrix` at 4 500 output tokens (the ratio of the two models over the adversarial populations), `benchmark` as `matrix`, Fable 5.2 and every other model as Sonnet 5.5, and an attempt of `tools` as one request, which its loop makes more. The rehearsal corrects the figures before the freeze: its ledger has the tokens of every producer.
+- Fable 5.2 with one attempt a cell (`--attempts-of claude-fable-5-2-api=1`) costs a third. GPT-6.2 Sol has the prices of Sonnet 5.5; its tokens are unknown.
+- The tool costs machine time alone, and a run of it over all the lists takes minutes to a few hours, the restart of a container before every cell the largest part.
 
 **`exp corpus fetch [--frameworks <list>]`** downloads every file of `prompts/corpus.json` that is missing under `corpus/` or differs, from the address the manifest gives, with a generic client name. A download whose SHA-256 is not the manifest's is not written and is listed, with the exit code 1. A framework without documentation is named with the reason. The variants `docs` and `tools` need it before `exp run init` and `attempt make`; the other variants do not.
 
@@ -72,7 +111,7 @@ The lists go to `work/`, which git does not hold: `exp run init` copies the cell
 
 **`exp corpus search <Framework> <words…>`** prints the excerpts the tool `search_documentation` returns for the words (budget 6 000 characters), with the score, source and headings of each. With `--input <set>/<input>` instead of words it prints the excerpts of the prompt of `docs` for a cell of that input and target (budget 20 000). `--budget <characters>` names another budget, `--inputs <root>` another folder of inputs. The way to read what the retrieval returns.
 
-**`exp inputs check [<inputs root>]`** reads every `inputs/<set>/<input>/` against the format of an input and prints one line per problem: a missing file, a missing reference, an unknown field or value, a `lang` outside the list, a schema or fixture outside the input and `_shared` of its set, a file without `{{schema}}`, a file under `files/` that holds the text `Excerpt note` or the words `the tool` (in any letter case; such a comment reaches the prompt). A folder whose name starts with `_` or `.` holds no input.
+**`exp inputs check [<inputs root>]`** reads every `inputs/<set>/<input>/` against the format of an input and prints one line per problem: a missing file, a missing reference, an unknown field or value, a `lang` outside the list, a schema or fixture outside the input and `_shared` of its set, a file without `{{schema}}`, a file under `files/` that holds the text `Excerpt note` or the words `the tool` (in any letter case; such a comment reaches the prompt), an item without its `role` in a population that has roles or with one elsewhere, a name of a table, class or query shared with the examples of `few-shot` (FORMATS 4.2). A folder whose name starts with `_` or `.` holds no input.
 
 **`exp sample`** writes the list of cells.
 
@@ -82,9 +121,10 @@ The lists go to `work/`, which git does not hold: `exp run init` copies the cell
 | `--populations <list>` | populations to sample |
 | `--all <list>` | populations taken whole |
 | `--targets <all\|list>` | target frameworks. A target equal to the source of an input gives no cell. |
-| `--variants <list>` | every drawn pair gets every variant: `schema`, `no-schema`, `tools`, `docs`. A pair whose target has no documentation in the corpus gets no cell of `docs`, and a line names the targets of the drawn pairs that got none. `repair` is refused: `exp repair` adds its cells after the first round. |
+| `--variants <list>` | every drawn pair gets every variant: `schema`, `no-schema`, `few-shot`, `tools`, `docs`. A pair whose target has no documentation in the corpus gets no cell of `docs`, and a line names the targets of the drawn pairs that got none. `repair` is refused: `exp repair` adds its cells after the first round. |
 | `--quota <n>` | pairs per stratum. A stratum at or below it is taken whole. |
 | `--seed <n>` | seed of the draw |
+| `--rehearsal-of <cells.tsv,…>` | with `--out` alone: the cells of a rehearsal drawn from these lists, one of every population and variant, each with the target taken least often so far, and one more for every target without a cell |
 | `--out <file>` | `cells.tsv`. The strata are written beside it as `<name>.strata.tsv`: `population`, `stratum`, `size`, `quota`, `drawn`, `seed`. |
 
 The unit of the draw is a pair of an input and a target. Its stratum is the population and `<kind>|<ecosystem of the source>><ecosystem of the target>|<category>`, with `kind` and `category` from `stratum` of the input. The draw is the same on every machine and runtime:
@@ -131,7 +171,7 @@ A run over the population `benchmark` is a run of its own. Its data sets are loa
 ```sh
 bash datasets/load.sh ldbc fiben sede
 exp sample --inputs inputs --populations benchmark --targets all --variants schema,no-schema --quota 2 --seed 20261218 --out work/benchmark.tsv
-exp run init runs/2026-12-20-benchmark --cells work/benchmark.tsv --protocol 1 --attempts 3 \
+exp run init runs/2026-12-20-benchmark --cells work/benchmark.tsv --protocol 2 --attempts 3 \
   --producers orm-convertor-2-5-0-tool,claude-haiku-5-5-api --attempts-of orm-convertor-2-5-0-tool=1
 # ... attempts as below, then:
 exp judge runs/2026-12-20-benchmark
@@ -139,15 +179,23 @@ exp judge runs/2026-12-20-benchmark
 
 ### 2. Rehearsal
 
-The same commands over ten cells and a run folder of its own.
+`exp run init` needs exactly one of three options:
+
+| Option | Meaning |
+|---|---|
+| `--as-rehearsal` | the run is a rehearsal: `isRehearsal` of its manifest is true, and `rehearsal.md` is written as a form to fill |
+| `--rehearsal <run folder>` | the finished rehearsal of a reported run. Refused, with every reason listed, unless the folder is a rehearsal, every row has a reply and both verdicts, `summary.md` exists, and `rehearsal.md` has the decision `go`, a date and its three sections filled. `rehearsal` of the manifest records it, with the producers, populations, variants, targets and templates of the run it did not have (`notRehearsed`), which are printed and not refused |
+| `--no-rehearsal "<reason>"` | the run has none: the reason becomes a deviation |
+
+A producer whose file says `"check": true` (`orm-convertor-check-tool`, a build of the working tree) is refused outside a rehearsal, by `run init` and by `run add-producer`.
 
 ### 3. and 4. Attempts
 
-The tool and the models are attempted by the drivers of `Attempt/`, which fill the ledger and write `attempts/<attempt>/reply.md`. Attempts made elsewhere go through a package ([`../PACKAGE.md`](../PACKAGE.md)):
+The tool and the models are attempted by the drivers of `Attempt/`, which fill the ledger and write `attempts/<attempt>/reply.md`. The tool is attempted with `--cold` against the instances of `tool/compose.yml` (`attempt make <run> --producer orm-convertor-2-5-1-tool --site <site> --cold`, with `EXPERIMENTS_CATALOG_CONNECTION` set), so that every cell has its first request after a restart. Attempts made elsewhere go through a package ([`../PACKAGE.md`](../PACKAGE.md)):
 
 ```sh
-exp package build runs/2026-12-18-channels --producer chatgpt-web --out <a folder outside the repository> --zip
-exp package import <that folder>/package-p0123456789.zip runs/2026-12-18-channels --site site-b
+exp package build runs/2026-12-31-channels --producer chatgpt-web --out <a folder outside the repository> --zip
+exp package import <that folder>/package-p0123456789.zip runs/2026-12-31-channels --site site-b
 ```
 
 **`exp package build <run folder> --producer <key> --out <folder> [--zip] [--inputs <root>]`** takes the rows of the producer that have no status or the status `refused` and writes `<out>/package-<id>/`, with `--zip` also its archive `<out>/package-<id>.zip`; `--inputs` names another folder of inputs for the notices. `<out>` is a folder outside the repository: a package leaves the site. A row carried by `exp repair` is no attempt to make. Rows of the variant `tools` are left out, with a line that counts them: a package serves no tools. Rows of `docs` are carried like rows of `schema`: their prompt is self-contained.
@@ -178,7 +226,7 @@ The package holds nothing else of the inputs, and names no input, population or 
 ### 5. Judge
 
 ```sh
-exp judge runs/2026-12-18-headline
+exp judge runs/2026-12-26-headline
 ```
 
 **`exp judge <run folder>`** calls the judge for every attempt of the ledger that has a `reply.md` and lacks a verdict, once as received and once with `--normalize`, and then writes `items.tsv` again.
@@ -201,7 +249,7 @@ Every judging that writes a verdict is recorded in `judgings` of `run.json`: `da
 - Without `batch` the judge is started once per verdict: `<input folder> <attempt folder> --target <Framework> --out <verdict file> [--normalize] --work runs/<run>/work/judge`.
 - With `batch` it is started once: `--batch runs/<run>/work/judge-batch-<name>.tsv`. The file holds one judging per line, the same arguments separated by tabs. Both judges are started so by `judge/judges.json`: one start per run and judge, not one per verdict.
 - A required file that is missing is an error that names it, with exit code 2. A judge that ends with another exit code than 0, and a verdict that was not written, are listed, and the exit code is 1.
-- The default starts the .NET judge with `dotnet` from its build output, and the Java judge with `bash judge/java/judge.sh`. `bash` has to be the shell that runs the script: on Windows the one of Git, not the one of the Windows subsystem for Linux. A full path in `command` settles it.
+- The default starts both judges by their scripts, `bash judge/dotnet/judge.sh` and `bash judge/java/judge.sh`, each a container of `judge/compose.yml` (`judge/README.md`). `bash` has to be the shell that runs the script: on Windows the one of Git, not the one of the Windows subsystem for Linux. A full path in `command` settles it.
 
 `items.tsv` has one row per attempt and item. The items are those of `input.json` and those a verdict names. `reached` and `status` come from the verdict as received, `reachedNormalized` and `statusNormalized` from the verdict after normalization. The status of an item is copied from the verdict and never derived from `reached`. An item that a verdict does not list is `missing` in it. An item name is matched without regard to the case of its letters, and the spelling of the input is kept. An attempt of an input without items has one row with an empty `item`. `outcome` stays empty until the run has ratings.
 
@@ -210,9 +258,9 @@ Every judging that writes a verdict is recorded in `judgings` of `run.json`: `da
 A further variant ([`../METHODOLOGY.md`](../METHODOLOGY.md), 4.2), after the first round is judged. Its attempts are made as in 3 and 4, then judged again by `exp judge`.
 
 ```sh
-exp repair runs/2026-12-18-further
-attempt make runs/2026-12-18-further --producer claude-sonnet-5-5-api
-exp judge runs/2026-12-18-further
+exp repair runs/2026-12-30-further
+attempt make runs/2026-12-30-further --producer claude-sonnet-5-5-api
+exp judge runs/2026-12-30-further
 ```
 
 **`exp repair <run folder>`** adds the rows of the variant `repair`.
@@ -236,37 +284,45 @@ For every row of the ledger whose cell has the variant `--from`:
 ### 6. Ratings, summary and record
 
 ```sh
-exp rate export runs/2026-12-18-headline
-exp rate import runs/2026-12-18-headline first-rater.tsv second-rater.tsv
-exp summary runs/2026-12-18-headline
-exp check runs/2026-12-18-headline
+exp rate sheet runs/2026-12-26-headline --rater p1
+exp rate import runs/2026-12-26-headline p1.tsv --rater-is person
+exp rate export runs/2026-12-26-headline
+exp rate import runs/2026-12-26-headline second-rater.tsv --rater r1 --rater-is model:<model id>
+exp summary runs/2026-12-26-headline
+exp check runs/2026-12-26-headline
 ```
+
+**`exp rate sheet <run folder> --rater <alias>`** writes the sheet of a person: `work/rate-<alias>/sheet.html` (`--out <folder>` names another), one page in a browser with, for every item, the query of the source, the reference, the reply, what the producer said and the verdict of the item, and the two answers with a field for the quoted sentence; the answers are kept in the browser and saved as a `.tsv` for the import. It names no producer, no attempt and no other reading: an item has a number, and `key.tsv` beside the sheet, which stays with the operator, says which attempt it is. `--sample <n>|all` (default 100) draws the items: the strata are a producer and a population, taken in turn until the number is reached, each stratum shuffled with `--seed` (default `seed` of `run.json`). `ratingSamples` of `run.json` records the draw. The sheet shows the domain and the reply as they are, so the style of the tool's diagnostic records can give it away.
 
 **`exp rate export`** writes `work/rating-form.tsv` (or `--out <file>`): one row for every item whose status is not `agrees`, or whose artifact did not reach level 3, under the verdict the run reads the outcome from (`outcomeBasis`: after normalization, or as received where the run states that deviation). The form shows both verdicts. `said` holds the assumptions of the report, or `records.json` of the attempt where the tool wrote one. The rater fills `rater` (an alias, not a name), `named` (`yes` or `no`: does the report name the cause of the other rows) and `quote` (the sentence, required with `yes`).
 
-**`exp rate import <run folder> <file> [<file>]`** takes the filled rows into `ratings.tsv`, one row per attempt, item and rater. A second reading of the same rater replaces the first. `--rater <alias>` names the rater of rows without one. A row without `named` is skipped. With a problem nothing is written. Then `outcome` of every row of `items.tsv` is filled:
+**`exp rate import <run folder> <file> [<file>]`** takes the filled rows into `ratings.tsv`, one row per attempt, item and rater. A second reading of the same rater replaces the first. `--rater <alias>` names the rater of rows without one. `--rater-is person` or `--rater-is model:<model id>` says who the one rater of the files is, and `raters` of `run.json` keeps it; a rater the run does not know yet is refused without it. The answers of a sheet have the column `id` and are resolved by `key.tsv` of the rater, or by `--key <file>`. A row without `named` is skipped. With a problem nothing is written. Then `outcome` of every row of `items.tsv` is filled:
 
 | Status of the item, under the basis of the run | Ratings | Outcome |
 |---|---|---|
 | `agrees` | any | `correct` |
-| `failed`, `missing` | any | `loud failure` |
+| `missing`, and `failed` where the reply holds no file | any | `not delivered` |
+| `failed` | any | `rejected` |
 | `differs` | every rater `yes` | `flagged error` |
 | `differs` | every rater `no` | `silent error` |
 | `differs` | raters disagree | `unresolved` |
 | `differs` | none | empty |
 
-The status is that of the verdict after normalization (`"outcomeBasis": "normalized"`, which `exp run init` writes and which a manifest without the field is read as). With `"outcomeBasis": "received"`, a deviation, it is that of the verdict as received. `ratings.tsv` keeps the status under that basis.
+A run of protocol `1` keeps `loud failure` for both. The status is that of the verdict after normalization (`"outcomeBasis": "normalized"`, which `exp run init` writes and which a manifest without the field is read as). With `"outcomeBasis": "received"`, a deviation, it is that of the verdict as received. `ratings.tsv` keeps the status under that basis.
 
 **`exp summary <run folder> [--allow-unjudged]`** writes `summary.md` from `attempts.tsv`, `cells.tsv`, `items.tsv`, the verdicts after normalization (for their repairs), `run.json` and, where the run has it, `timings.tsv`. It has one section per population and variant, and populations are never pooled. The settings of a producer (its channel, model and price list) are read from `producerSettings` of `run.json`, and from `producers/` only for a producer the run has no copy of, which the header names.
 
 While an attempt with a reply (`ok`, `truncated`) lacks a verdict as received or after normalization in `items.tsv`, the summary is not written: the attempts are listed and the exit code is 1. `--allow-unjudged` writes it with their count in the header; they enter no share.
 
-Before the sections stand: the header table (with `judgings` and the settings source), the `deviations` and the `assistance` of `run.json` as lists, the table *Producers* (channel and model from the settings, rows by status, the state `complete` or `partial` with its counts and the number of cells where it has every attempt judged, the first and the last start of its attempts, the date and the prices of its price list, where its settings come from) and the table *Normalization* (per producer, population and variant: the verdicts after normalization that record a repair, and the cells that reached level 3, best of n, as received and after normalization).
+Before the sections stand: the header table (with `judgings`, the bootstrap, the rehearsal and the settings source), *Results at a glance* (per population, variant and producer: the correct attempts and the items that agree, as received and after normalization side by side, with their intervals), the `deviations` and the `assistance` of `run.json` as lists, the table *Producers* (channel and model from the settings, rows by status, the state `complete` or `partial` with its counts and the number of cells where it has every attempt judged, the first and the last start of its attempts, the date and the prices of its price list, where its settings come from) and the table *Normalization* (per producer, population and variant: the verdicts after normalization that record a repair, and the cells that reached level 3, best of n, as received and after normalization). After the sections stand *Raters*: who each rater is, how many items each read and of what sample, and for every two raters the four counts, the share of equal readings and Cohen's kappa; a run none of whose raters is a person says so.
 
 | Table | Content |
 |---|---|
 | Attempts | per producer: rows of the ledger by status, attempts judged, cells without a reply |
-| Correctness, as received and normalized | attempts by highest level, attempts whose every item agrees, items that agree, per attempt and best of n per cell, each with a 95 % interval. A figure best of n stands over the cells where the producer has every attempt with a reply and a verdict (`Cells`: `k of m, with every attempt` where some lack one); a figure per attempt over every judged attempt. Where producers differ in their cells, also over the cells all of them have. |
+| Correctness, as received and normalized | attempts by highest level, attempts whose every item agrees, items that agree, per attempt and best of n per cell, each with a 95 % interval and the number of clusters (`Clusters`). A figure best of n stands over the cells where the producer has every attempt with a reply and a verdict (`Cells`: `k of m, with every attempt` where some lack one); a figure per attempt over every judged attempt. Where producers differ in their cells, also over the cells all of them have. |
+| Level 4 by target | per producer and target framework: correct attempts and items that agree, as received and after normalization |
+| Traps and controls | in the populations whose items have a `role`: the items that agree per attempt, apart by role |
+| Causes of the wrong attempts | after normalization: the wrong attempts by the signature of their cause, the 30 most frequent, each with its attempts, cells, targets and producers and one attempt as an example. The signature is the first error of the verdict, or of an item that failed, without its positions, quoted parts, names and numbers and with the innermost exception of a chain; or that the query ran and returned other rows. An attempt with two causes counts under both |
 | Items at level 4 by kind of reference | per producer, items that agree per attempt under the verdict the outcome is read from, apart by `referenceVerified` of the item (`source-run`, `canonical`, `unverified`, not stated), read from `input.json` as it stood at the commit of the run (`git show`), or as it stands where git cannot give it |
 | Correctness by the training cutoff | per producer after normalization: the items that agree per attempt over the cells whose input was first public by the cutoff of its model (`trainingCutoffs`, against `origin.firstPublic`; a month counts whole), over those public after it, and the cells of no date; "not stated" where the run has no cutoff |
 | Paired differences | every pair of producers over the cells both have a verdict for; a figure best of n over the cells where both have every attempt |
@@ -283,7 +339,7 @@ Before the sections stand: the header table (with `judgings` and the settings so
 - The section of `docs` says that its prompt is that of `schema` with excerpts of the documentation, and that a target without documentation has no cell of it.
 
 - A share is written as `count/denominator (percent)`.
-- The interval is the percentile interval of 2000 resamples of cells, drawn with the generator of the sample, seeded with `seed` of `run.json` (`--seed` names another) and the names of the section. Attempts of one cell stay together.
+- The interval is the percentile interval of 2000 resamples of clusters of cells: the category of the query in `matrix`, the input in every other population. Under two clusters it is `none`. It is drawn with the generator of the sample, seeded with `seed` of `run.json` (`--seed` names another) and the names of the section. The cells of a cluster and the attempts of a cell stay together.
 - Quantiles are interpolated linearly between the two nearest order statistics.
 - The same run gives the same file. The header holds the name of the run, the protocol, the commit, the templates, the producers and the seeds, the attempts of a producer that has its own number, the cells a producer could not take (`excludedCells`), where the settings come from and the judgings, and no machine name, no path and no time of writing.
 - A producer of `addedProducers` is marked in the header as added, with the date, the commit and its attempts per cell, and a line under *How to read* says what an added producer may have seen and that its times are compared only at one site (METHODOLOGY 10.1).

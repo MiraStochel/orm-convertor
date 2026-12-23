@@ -4,6 +4,7 @@
   "input": "matrix/AggregateOverTheWholeResult-Dapper",
   "target": "EFCore",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

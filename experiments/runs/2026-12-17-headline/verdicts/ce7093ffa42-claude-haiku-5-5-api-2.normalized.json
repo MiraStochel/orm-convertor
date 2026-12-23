@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -77,7 +78,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId], AVG(CAST([s].[Quantity] AS float)) AS [AverageQuantity]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
     },
     {
@@ -113,7 +114,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING AVG(CAST([s].[Quantity] AS float)) > 5.0E0",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_2_n].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_ce7093ffa42_claude_haiku_5_5_api_2_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL AND ([s0].[Name] <> N'Tools' OR [s0].[Name] IS NULL)",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -177,7 +178,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_2_n].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

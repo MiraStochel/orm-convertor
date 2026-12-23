@@ -113,12 +113,23 @@ public abstract partial class AbstractQueryBuilder
 
         var bare = table.Split('.').LastOrDefault() ?? table;
 
-        return EntityMaps.FirstOrDefault(m =>
+        // A table the tool itself paired with the entity is no stated mapping (decision 264).
+        return EntityMaps.FirstOrDefault(m => !m.TableIsConvention &&
                    string.Equals($"{m.Schema}.{m.Table}", table, StringComparison.OrdinalIgnoreCase))
-               ?? EntityMaps.FirstOrDefault(m =>
+               ?? EntityMaps.FirstOrDefault(m => !m.TableIsConvention &&
                    string.Equals(m.Table, bare, StringComparison.OrdinalIgnoreCase))
                ?? EntityMaps.FirstOrDefault(m =>
                    string.Equals(m.Entity.Name, bare, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// Whether the entity was paired with the table by the tool (decision 264): the record of
+    /// the pairing says so once, and the name of the entity is not derived a second time.
+    /// </summary>
+    protected bool IsPairedByConvention(string table)
+    {
+        var bare = table.Split('.').LastOrDefault() ?? table;
+        return EntityMaps.Any(m => m.TableIsConvention && string.Equals(m.Table, bare, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
@@ -265,6 +276,26 @@ public abstract partial class AbstractQueryBuilder
     /// target whose methods are not PascalCase.
     /// </summary>
     protected virtual string MethodName => QueryMethodNaming.PascalCase(QueryName, "Query");
+
+    /// <summary>
+    /// The usings of the target's framework the file of a generated C# method opens with
+    /// (decision 267), beside those of the base library.
+    /// </summary>
+    protected virtual IReadOnlyList<string> FileUsings => [];
+
+    /// <summary>
+    /// The query method as a whole file, for a caller that asked for one (decision 267): the
+    /// namespace of the entities, the usings and a class around the method. An artifact that is
+    /// no method - the text of the query, a mapper document - is a whole already and stays.
+    /// </summary>
+    public virtual string AsFile(ConversionSource artifact)
+        => artifact.ContentType is ConversionContentType.CSharpQuery or ConversionContentType.CSharpLinqQuery
+            ? QueryFile.CSharp(
+                artifact.Content,
+                QueryFile.TypeName(MethodName, artifact.ContentType == ConversionContentType.CSharpQuery ? "Query" : "LinqQuery", EntityMaps.Select(map => map.Entity.Name)),
+                ["System", "System.Collections.Generic", "System.Linq", .. FileUsings],
+                [.. EntityMaps.Select(map => map.Entity.Namespace)])
+            : artifact.Content;
 
     protected void Report(
         ConversionRecordKind kind,
@@ -3825,6 +3856,28 @@ public abstract partial class AbstractQueryBuilder
     public IReadOnlyList<QueryRelationDemand> RelationDemand => relationDemand;
 
     private readonly List<QueryRelationDemand> relationDemand = [];
+
+    /// <summary>
+    /// Whether an alias with a dot is, in the framework the query comes from, a path the row is
+    /// nested along rather than the name of a column - MyBatis's own automatic mapping
+    /// (decision 266). Set by the parser that read the query.
+    /// </summary>
+    public bool AliasesAreNestedPaths { get; set; }
+
+    /// <summary>
+    /// The tables the query reads as its text names them, once each and in the order of the
+    /// text, without the intermediate results it defines (decision 264). Read by the
+    /// orchestration before the entities are generated.
+    /// </summary>
+    public IReadOnlyList<string> TablesNamed()
+    {
+        var defined = definitions.Select(definition => definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        // The walk takes the last instruction first; reversed, the names follow the text.
+        return [.. QueryTables.Of(Enumerable.Reverse<QueryInstruction>([.. definitions, .. instructions]))
+            .Where(table => !defined.Contains(table))
+            .Distinct(StringComparer.OrdinalIgnoreCase)];
+    }
 
     /// <summary>Records that the query navigates a relation without foreign key columns (decision 262).</summary>
     public void DemandRelation(EntityMap owner, Relation relation, EntityMap target)

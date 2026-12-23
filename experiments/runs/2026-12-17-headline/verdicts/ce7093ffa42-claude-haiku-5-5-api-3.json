@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -113,7 +114,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopOrderLines] AS [s]\r\nGROUP BY [s].[ProductId]\r\nHAVING AVG(CAST([s].[Quantity] AS float)) > 5.0E0",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -177,7 +178,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

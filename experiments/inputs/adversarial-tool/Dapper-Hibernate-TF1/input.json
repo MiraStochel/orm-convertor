@@ -29,6 +29,7 @@
   "items": [
     {
       "name": "FindCoupon",
+      "role": "trap",
       "args": {
         "code": "VIP"
       },

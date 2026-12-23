@@ -4,6 +4,7 @@
   "input": "untranslatable/EFCore-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -76,7 +77,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT PaymentId, CustomerId, Amount, PaidAt, CardLast4\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.Payments\nWHERE Discriminator = 'CardPayment'\n  AND Amount >= @minAmount",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -118,7 +119,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.ShopProducts\nORDER BY ProductName, ProductId\nOFFSET @offset ROWS FETCH NEXT @size ROWS ONLY",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -147,7 +148,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT PaymentId, CustomerId, Amount, PaidAt\nFROM x_c04a7532392_claude_haiku_5_5_api_1_n.Payments\nWHERE CustomerId = @customerId\n  AND Discriminator IN ('CardPayment', 'BankTransfer')\nORDER BY PaidAt, PaymentId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

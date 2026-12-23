@@ -4,6 +4,7 @@
   "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (3) p.ProductName AS ProductName, COUNT(*) AS Lines\nFROM x_c995aedbad9_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nINNER JOIN x_c995aedbad9_orm_convertor_2_5_0_tool_1_n.ShopProducts p ON p.ProductId = ol.ProductId\nGROUP BY p.ProductId, p.ProductName\nORDER BY Lines DESC, p.ProductId ASC",
-      "seconds": 0.14,
+      "seconds": 0.07,
       "notes": []
     }
   ]

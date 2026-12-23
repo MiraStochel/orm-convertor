@@ -26,6 +26,7 @@
   "items": [
     {
       "name": "FindOrdersSince",
+      "role": "trap",
       "args": {
         "since": "2025-03-01T00:00:00"
       },
@@ -43,6 +44,7 @@
     },
     {
       "name": "FindOrderLines",
+      "role": "control",
       "args": {
         "companyId": 1,
         "orderId": 1
@@ -62,6 +64,7 @@
     },
     {
       "name": "FindCustomerByEmail",
+      "role": "trap",
       "args": {
         "email": "bob@example.com"
       },
@@ -77,6 +80,7 @@
     },
     {
       "name": "FindCustomerNames",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [
@@ -89,6 +93,7 @@
     },
     {
       "name": "FindProductsAbovePrice",
+      "role": "control",
       "args": {
         "minPrice": 100
       },
@@ -106,6 +111,7 @@
     },
     {
       "name": "FindClearanceProducts",
+      "role": "trap",
       "args": {
         "maxPrice": 10
       },

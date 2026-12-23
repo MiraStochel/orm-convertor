@@ -27,6 +27,7 @@
   "items": [
     {
       "name": "FindOrdersOfGroup",
+      "role": "trap",
       "args": {
         "groupName": "Staff"
       },
@@ -41,6 +42,7 @@
     },
     {
       "name": "FindSettingValue",
+      "role": "trap",
       "args": {
         "key": "lang"
       },
@@ -55,6 +57,7 @@
     },
     {
       "name": "FindLineAmounts",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -67,6 +70,7 @@
     },
     {
       "name": "FindProductVersions",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

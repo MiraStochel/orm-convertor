@@ -4,6 +4,7 @@
   "input": "matrix/CaseNestedInAnElseInAProjection-EclipseLink",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.LineNumber,case when sol1_0.Quantity>10 then 'bulk' else case when sol1_0.Quantity>5 then 'several' else 'single' end end from x_cd7c1817d93_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0",
-      "seconds": 0.49,
+      "seconds": 0.48,
       "notes": []
     }
   ]

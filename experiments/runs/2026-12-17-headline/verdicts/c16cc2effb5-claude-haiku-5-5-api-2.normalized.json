@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M1",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Country.java",
@@ -141,7 +142,7 @@
       "extraRows": [],
       "error": "IllegalArgumentException: org.hibernate.query.SyntaxException: At 3:45 and token 'T00', mismatched input 'T00' expecting INTEGER_LITERA [select i.InvoiceId, i.Total\nfrom Invoice i\nwhere i.IssuedAt >= local datetime 2025-01-01T00:00:00\n  and i.PaidAt is null\n] ---> SyntaxException: At 3:45 and token 'T00', mismatched input 'T00' expecting INTEGER_LITERA [select i.InvoiceId, i.Total\nfrom Invoice i\nwhere i.IssuedAt >= local datetime 2025-01-01T00:00:00\n  and i.PaidAt is null\n]",
       "sql": null,
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is spelled FindOpenInvoicesOf2025"]
     },
     {
@@ -153,7 +154,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS [Invoice],\n       DATEDIFF(day, i.IssuedAt, i.PaidAt) AS [Days to pay],\n       CASE WHEN i.PaidAt IS NULL THEN 'no' ELSE 'yes' END AS [Paid]\nFROM [x_c16cc2effb5_claude_haiku_5_5_api_2_n].[Invoice] AS i",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["the method is spelled FindInvoiceAges"]
     },
     {

@@ -4,6 +4,7 @@
   "input": "matrix/CountOverDistinctValues-EFCore",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [ProductId], COUNT(DISTINCT [OrderId]) AS [Orders]\nFROM [x_c83187f3ca8_claude_haiku_5_5_api_1_n].[ShopOrderLines]\nGROUP BY [ProductId]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

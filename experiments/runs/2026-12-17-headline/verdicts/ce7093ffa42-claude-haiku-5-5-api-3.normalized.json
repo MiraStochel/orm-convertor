@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s].[Name]\r\nFROM [x_ce7093ffa42_claude_haiku_5_5_api_3_n].[ShopDepartments] AS [s]\r\nLEFT JOIN [x_ce7093ffa42_claude_haiku_5_5_api_3_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\r\nWHERE [s0].[DepartmentId] IS NOT NULL AND ([s0].[Name] <> N'Tools' OR [s0].[Name] IS NULL)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

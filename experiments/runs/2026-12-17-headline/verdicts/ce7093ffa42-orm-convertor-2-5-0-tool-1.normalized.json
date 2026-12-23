@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -98,7 +99,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s]\r\nINNER JOIN [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
-      "seconds": 0.07,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -122,7 +123,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[ProductId], (\r\n    SELECT MAX([s2].[c])\r\n    FROM (\r\n        SELECT COALESCE(SUM([s1].[Quantity]), 0) AS [c]\r\n        FROM (\r\n            SELECT [s0].[Quantity], 1 AS [Key]\r\n            FROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopOrderLines] AS [s0]\r\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10\r\n        ) AS [s1]\r\n        GROUP BY [s1].[Key]\r\n    ) AS [s2]) AS [BulkQuantity]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopProducts] AS [s]",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -146,7 +147,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CustomerId], CASE\r\n    WHEN [s].[Notes] IS NULL THEN NULL\r\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\r\nEND AS [Label]\r\nFROM [x_ce7093ffa42_orm_convertor_2_5_0_tool_1_n].[ShopCustomers] AS [s]",
-      "seconds": 0.04,
+      "seconds": 0.02,
       "notes": []
     },
     {

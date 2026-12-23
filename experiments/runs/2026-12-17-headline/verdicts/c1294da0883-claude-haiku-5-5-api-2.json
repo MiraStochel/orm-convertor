@@ -4,6 +4,7 @@
   "input": "matrix/DistinctProjection-Dapper",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT ProductId FROM x_c1294da0883_claude_haiku_5_5_api_2.ShopOrderLines",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

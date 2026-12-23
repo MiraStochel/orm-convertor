@@ -25,6 +25,7 @@
   "items": [
     {
       "name": "FindOrderCounts",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -37,6 +38,7 @@
     },
     {
       "name": "FindOpenOrderTotals",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

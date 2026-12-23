@@ -34,6 +34,7 @@
   "items": [
     {
       "name": "FindBuyers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -47,6 +48,7 @@
     },
     {
       "name": "FindCustomersInCity",
+      "role": "trap",
       "args": {
         "city": "Brno"
       },
@@ -61,6 +63,7 @@
     },
     {
       "name": "FindInvoicesWithCustomer",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -73,6 +76,7 @@
     },
     {
       "name": "FindProductsTagged",
+      "role": "trap",
       "args": {
         "tag": "eco"
       },
@@ -87,6 +91,7 @@
     },
     {
       "name": "FindProductsAbovePrice",
+      "role": "trap",
       "args": {
         "minPrice": 100
       },

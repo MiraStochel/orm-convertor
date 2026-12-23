@@ -27,6 +27,7 @@
   "items": [
     {
       "name": "FindProductVersions",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -39,6 +40,7 @@
     },
     {
       "name": "FindUserByKey",
+      "role": "trap",
       "args": {
         "key": "k-200"
       },
@@ -53,6 +55,7 @@
     },
     {
       "name": "FindItemCodes",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -65,6 +68,7 @@
     },
     {
       "name": "FindNicknames",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

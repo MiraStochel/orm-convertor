@@ -4,6 +4,7 @@
   "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "CSharpQuery.cs",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\r\nFROM x_ce1a0b41d0c_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\r\nLEFT JOIN x_ce1a0b41d0c_orm_convertor_2_5_0_tool_1_n.ShopOrderLines ol ON ol.ProductId = p.ProductId AND ol.Quantity > 5",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

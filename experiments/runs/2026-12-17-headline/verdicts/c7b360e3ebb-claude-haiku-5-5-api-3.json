@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, YEAR(o.PlacedAt) AS PlacedYear, COUNT(*) AS Orders\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3.ShopOrders AS o\r\nGROUP BY ROLLUP (o.CompanyId, YEAR(o.PlacedAt))\r\n",
-      "seconds": 0.03,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -121,7 +122,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(100) = N'w%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_c7b360e3ebb_claude_haiku_5_5_api_3].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -133,7 +134,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (50) PERCENT p.ProductId, p.ProductName, p.UnitPrice\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0\r\nORDER BY p.UnitPrice DESC\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.Quantity,\r\n       SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId\r\n                              ORDER BY ol.LineNumber\r\n                              ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningQuantity\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3.ShopOrderLines AS ol\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -169,7 +170,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId, p.UnitPrice,\r\n       NTILE(4) OVER (ORDER BY p.UnitPrice, p.ProductId) AS Quartile\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3.ShopProducts AS p\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -181,7 +182,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId, CONCAT_WS(N' - ', c.Name, c.Notes) AS Label\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3.ShopCustomers AS c\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -193,7 +194,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT pv.CustomerId, pv.[1] AS LatestInCompany1, pv.[2] AS LatestInCompany2\r\nFROM (SELECT o.CustomerId, o.CompanyId, o.PlacedAt\r\n      FROM x_c7b360e3ebb_claude_haiku_5_5_api_3.ShopOrders AS o) AS src\r\nPIVOT (MAX(src.PlacedAt) FOR src.CompanyId IN ([1], [2])) AS pv\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -205,7 +206,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, o.OrderId, EOMONTH(o.PlacedAt) AS MonthEnd\r\nFROM x_c7b360e3ebb_claude_haiku_5_5_api_3.ShopOrders AS o\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -217,7 +218,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @customerId int = 1;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\r\nFROM [x_c7b360e3ebb_claude_haiku_5_5_api_3].[ShopOrders] AS [s]\r\nWHERE [s].[CustomerId] = @customerId",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     }
   ]

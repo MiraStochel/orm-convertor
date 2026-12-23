@@ -29,6 +29,7 @@
   "items": [
     {
       "name": "FindCustomersInCity",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -41,6 +42,7 @@
     },
     {
       "name": "FindOrderStatusLabels",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -53,6 +55,7 @@
     },
     {
       "name": "FindPaymentsSince",
+      "role": "trap",
       "args": {
         "since": "2025-03-31T10:20:30.127"
       },
@@ -67,6 +70,7 @@
     },
     {
       "name": "FindPayersAt",
+      "role": "trap",
       "args": {
         "receivedAt": "2025-04-02T08:15:00.997"
       },
@@ -82,6 +86,7 @@
     },
     {
       "name": "FindLargestOrders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -94,6 +99,7 @@
     },
     {
       "name": "FindTopSpenders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -107,6 +113,7 @@
     },
     {
       "name": "FindCustomerOrderCounts",
+      "role": "control",
       "args": {},
       "ordered": false,
       "fields": [

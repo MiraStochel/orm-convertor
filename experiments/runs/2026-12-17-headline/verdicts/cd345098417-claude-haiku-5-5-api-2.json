@@ -4,6 +4,7 @@
   "input": "matrix/QuantifiedComparisonOverAny-EclipseLink",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT d.DepartmentId AS DepartmentId,\n           d.ParentDepartmentId AS ParentDepartmentId,\n           d.Name AS Name\n    FROM x_cd345098417_claude_haiku_5_5_api_2.ShopDepartments d\n    WHERE d.ParentDepartmentId < ANY (\n      SELECT c.DepartmentId\n      FROM x_cd345098417_claude_haiku_5_5_api_2.ShopDepartments c\n      WHERE c.ParentDepartmentId = d.DepartmentId\n    )",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

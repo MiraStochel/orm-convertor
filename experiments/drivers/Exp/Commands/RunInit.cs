@@ -11,9 +11,9 @@ internal static class RunInit
 {
     public static readonly Command Command = new(
         "run init",
-        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> [--attempts-of <key=n,…>] [--inputs <root>] [--templates <variant=template,…>] [--outcome-basis normalized|received] [--skip-producer-check]",
-        ["cells", "producers", "attempts", "attempts-of", "protocol", "inputs", "templates", "outcome-basis"],
-        ["skip-producer-check"],
+        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> (--rehearsal <run folder> | --as-rehearsal | --no-rehearsal <reason>) [--attempts-of <key=n,…>] [--inputs <root>] [--templates <variant=template,…>] [--outcome-basis normalized|received] [--skip-producer-check]",
+        ["cells", "producers", "attempts", "attempts-of", "protocol", "inputs", "templates", "outcome-basis", "rehearsal", "no-rehearsal"],
+        ["skip-producer-check", "as-rehearsal"],
         Run);
 
     private static int Run(Arguments arguments, Context context)
@@ -23,6 +23,25 @@ internal static class RunInit
         if (File.Exists(run.Manifest))
         {
             throw new ExpException($"{run.Name}: the run exists. A run is not initialized twice.");
+        }
+
+        // A reported run follows a rehearsal, or states that it had none (METHODOLOGY 11).
+        var asRehearsal = arguments.Flag("as-rehearsal");
+        var withoutRehearsal = arguments.Option("no-rehearsal");
+        var rehearsal = arguments.Option("rehearsal") is { } named ? new RunFolder(named) : null;
+        if ((asRehearsal ? 1 : 0) + (withoutRehearsal is null ? 0 : 1) + (rehearsal is null ? 0 : 1) != 1)
+        {
+            throw new ExpException("Name one of --rehearsal <run folder> (the rehearsal of this run), --as-rehearsal (this run is a rehearsal) and --no-rehearsal \"<reason>\" (a deviation).");
+        }
+
+        if (withoutRehearsal is not null && string.IsNullOrWhiteSpace(withoutRehearsal))
+        {
+            throw new ExpException("--no-rehearsal needs the reason: it is written as a deviation.");
+        }
+
+        if (rehearsal is not null && Rehearsal.Problems(rehearsal) is { Count: > 0 } problems)
+        {
+            throw new ExpException($"{rehearsal.Name} is no finished rehearsal: {string.Join(" ", problems)}");
         }
 
         var cellsFile = arguments.Required("cells");
@@ -52,6 +71,7 @@ internal static class RunInit
             }
         }
 
+        ProducerFile.RefuseChecks(layout, producers, asRehearsal);
         var attempts = arguments.Integer("attempts");
         if (attempts < 1)
         {
@@ -61,7 +81,7 @@ internal static class RunInit
         // A producer may make another number of attempts than the run, the same for every cell (METHODOLOGY 3.3).
         var attemptsOf = AttemptsOf(arguments.List("attempts-of"), producers);
 
-        var templates = cells.Select(cell => cell.Variant).Distinct(StringComparer.Ordinal).ToDictionary(variant => variant, variant => variant + "-1", StringComparer.Ordinal);
+        var templates = cells.Select(cell => cell.Variant).Distinct(StringComparer.Ordinal).ToDictionary(variant => variant, _ => string.Empty, StringComparer.Ordinal);
         foreach (var pair in arguments.List("templates"))
         {
             var parts = pair.Split('=', 2);
@@ -71,6 +91,12 @@ internal static class RunInit
             }
 
             templates[parts[0]] = parts[1];
+        }
+
+        // Without a name a variant takes its newest template.
+        foreach (var variant in templates.Keys.Where(variant => templates[variant].Length == 0).ToList())
+        {
+            templates[variant] = Template.Newest(layout, variant);
         }
 
         // Producers are compared on the verdict after normalization (METHODOLOGY 6.4). The verdict as
@@ -94,6 +120,7 @@ internal static class RunInit
             ["created"] = context.Date,
             ["commit"] = commit,
             ["treeClean"] = clean,
+            ["isRehearsal"] = asRehearsal,
             ["templates"] = new JsonObject(templates.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)pair.Value))),
             ["attemptsPerCell"] = attempts,
         };
@@ -109,6 +136,12 @@ internal static class RunInit
         if (!Path.IsPathRooted(recorded))
         {
             manifest["inputs"] = recorded;
+        }
+
+        var notRehearsed = rehearsal is null ? [] : Rehearsal.NotRehearsed(rehearsal, producers, cells, templates);
+        if (rehearsal is not null)
+        {
+            manifest["rehearsal"] = Rehearsal.Entry(layout, rehearsal, notRehearsed);
         }
 
         manifest["seed"] = null;
@@ -151,9 +184,18 @@ internal static class RunInit
         manifest["assistance"] = new JsonArray(Assistance);
         manifest["sites"] = new JsonArray();
         manifest["environment"] = new JsonArray();
-        manifest["deviations"] = basis == Items.BasisReceived
-            ? new JsonArray("The outcome of an item is read from the verdict as received, not from the verdict after normalization (METHODOLOGY 6.4).")
-            : new JsonArray();
+        var deviations = new JsonArray();
+        if (basis == Items.BasisReceived)
+        {
+            deviations.Add("The outcome of an item is read from the verdict as received, not from the verdict after normalization (METHODOLOGY 6.4).");
+        }
+
+        if (withoutRehearsal is not null)
+        {
+            deviations.Add($"The run had no rehearsal (METHODOLOGY 11): {withoutRehearsal.Trim()}");
+        }
+
+        manifest["deviations"] = deviations;
 
         var ledger = new Tsv(Ledger.Columns);
         var plans = producers.Select(producer => RowPlan.Of(layout, producer, attemptsOf.GetValueOrDefault(producer, attempts))).ToList();
@@ -168,6 +210,17 @@ internal static class RunInit
 
         ledger.Write(run.LedgerFile);
         run.WriteManifest(manifest);
+        if (asRehearsal)
+        {
+            Text.Write(Path.Combine(run.Folder, Rehearsal.FileName), Rehearsal.Form(run.Name));
+            context.Out.WriteLine($"This run is a rehearsal. {Rehearsal.FileName} is its form: fill it once the run is made, judged and summarized.");
+        }
+
+        if (notRehearsed.Count > 0)
+        {
+            context.Out.WriteLine($"Not in the rehearsal {rehearsal!.Name}: {string.Join(", ", notRehearsed)}. It is recorded in run.json.");
+        }
+
         context.Out.WriteLine($"{run.Name}: {cells.Count} cells, {producers.Length} producers, {ledger.Rows.Count} rows in the ledger.");
         if (cells.Any(cell => cell.Variant == Renderer.Docs))
         {
@@ -302,7 +355,7 @@ internal static class RunInit
 
     /// <summary>The line that says a producer got no rows of `tools`.</summary>
     internal static string ToolsLine(string producer, string? protocol, int cells) =>
-        $"{producer}: no rows of the variant {Renderer.Tools} for {cells} cells. Its protocol {protocol} does not serve the variant: the driver's tools cannot be given to a client or to a person. The variant compares the producers that have its cells.";
+        $"{producer}: no rows of the variant {Renderer.Tools} for {cells} cells. {(protocol is not null && ProducerFile.ToolsProtocols.Contains(protocol, StringComparer.Ordinal) ? "Its file says that the model takes no tools over its protocol (servesTools)." : $"Its protocol {protocol} does not serve the variant: the driver's tools cannot be given to a client or to a person.")} The variant compares the producers that have its cells.";
 
     /// <summary>The pairs of `--attempts-of`: a producer of the run and its number of attempts per cell.</summary>
     internal static Dictionary<string, int> AttemptsOf(string[] pairs, IReadOnlyCollection<string> producers)

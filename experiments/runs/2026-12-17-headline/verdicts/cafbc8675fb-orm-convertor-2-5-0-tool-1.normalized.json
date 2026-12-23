@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithAnEscapedWildcard-MyBatis",
   "target": "EclipseLink",
   "normalized": true,
+  "server": null,
   "files": [],
   "reached": 0,
   "verdict": "unreadable",

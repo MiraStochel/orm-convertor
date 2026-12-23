@@ -820,10 +820,13 @@ public sealed class JpqlQueryVisitor(
         return null;
     }
 
-    /// <summary>The scale of a column as the mapping behind its alias states it; null for anything else.</summary>
+    /// <summary>The scale of a value as T-SQL gives it (decision 265): a column's as the mapping behind its alias states it, an operation's from both sides; null where a part states none.</summary>
     private int? LeafScale(QueryOperand operand)
-        => operand is { IsColumn: true, IsAggregate: false, Table: { } alias } && entities.TryGetValue(alias, out var map)
-            ? ColumnMember.TypedBy(map, operand.Property!)?.Scale
+        => operand.IsColumn ? MappingOf(operand)?.Scale : SqlDecimalType.Of(operand, MappingOf)?.Scale;
+
+    private PropertyMap? MappingOf(QueryOperand column)
+        => column is { IsAggregate: false, Table: { } alias } && entities.TryGetValue(alias, out var map)
+            ? ColumnMember.TypedBy(map, column.Property!)
             : null;
 
     /// <summary>The keys of a window or of a list aggregate, each with its direction (decision 113).</summary>
@@ -930,6 +933,7 @@ public sealed class JpqlQueryVisitor(
         ScalarType.DateTimeOffset => $"{{ts '{constant.Text.Replace(" +", "+", StringComparison.Ordinal).Replace(" -", "-", StringComparison.Ordinal)}'}}",
         ScalarType.Duration => $"'{constant.Text}'",
         ScalarType.Bool => constant.Text.ToLowerInvariant(),
+        ScalarType.Double or ScalarType.Float => ConstantSpelling.FloatingPoint(constant.Text),
         _ => constant.Text,
     };
 }

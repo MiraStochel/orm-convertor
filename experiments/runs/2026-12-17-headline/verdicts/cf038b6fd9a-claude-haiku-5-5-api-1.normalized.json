@@ -4,6 +4,7 @@
   "input": "matrix/PaginationWithBoundCounts-Dapper",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -29,7 +30,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @p int = 2;\r\nDECLARE @p1 int = 3;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\r\nFROM [x_cf038b6fd9a_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [s]\r\nORDER BY [s].[LineNumber]\r\nOFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     }
   ]

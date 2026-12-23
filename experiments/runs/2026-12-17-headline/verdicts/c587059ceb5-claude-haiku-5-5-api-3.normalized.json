@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -99,7 +100,7 @@
       ],
       "error": null,
       "sql": "select customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c587059ceb5_claude_haiku_5_5_api_3_n.Customers customer0_ inner join x_c587059ceb5_claude_haiku_5_5_api_3_n.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId where invoices1_.Total>=1000",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -168,7 +169,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS invoiceId, DATEDIFF(WEEK, i.IssuedAt, i.PaidAt) AS weeksToPay FROM x_c587059ceb5_claude_haiku_5_5_api_3_n.Invoices AS i WHERE i.PaidAt IS NOT NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

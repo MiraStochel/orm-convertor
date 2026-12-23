@@ -4,6 +4,7 @@
   "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.[Description] AS [Text], o.[CustomerId] AS [CustomerId]\nFROM [x_ce4947da5d8_claude_haiku_5_5_api_1].[ShopOrderLines] AS ol, [x_ce4947da5d8_claude_haiku_5_5_api_1].[ShopOrders] AS o\nWHERE o.[CompanyId] = ol.[CompanyId] AND o.[OrderId] = ol.[OrderId] AND o.[CustomerId] > 0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

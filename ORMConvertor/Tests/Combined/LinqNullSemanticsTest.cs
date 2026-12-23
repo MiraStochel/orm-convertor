@@ -66,6 +66,11 @@ public class LinqNullSemanticsTest(TestSchemaFixture fixture)
         { "NOT IN over a subquery with a NULL", "SELECT d.DepartmentId AS DepartmentId FROM {{schema}}.ShopDepartments AS d WHERE d.DepartmentId NOT IN (SELECT e.ParentDepartmentId FROM {{schema}}.ShopDepartments AS e)", [] },
         { "NOT IN over a subquery without one", "SELECT d.DepartmentId AS DepartmentId FROM {{schema}}.ShopDepartments AS d WHERE d.DepartmentId NOT IN (SELECT e.ParentDepartmentId FROM {{schema}}.ShopDepartments AS e WHERE e.DepartmentId IN (2, 3, 4))", ["4", "5", "6", "7", "8", "9"] },
         { "inequality on the optional side of a left join", "SELECT p.ProductId AS ProductId FROM {{schema}}.ShopProducts AS p LEFT JOIN {{schema}}.ShopProductLinks AS l ON l.FromProductId = p.ProductId WHERE l.ToProductId <> 5", ["1", "2", "3", "3"] },
+
+        // A join on more than equalities is a correlated SelectMany, from which EF Core leaves out
+        // the null test of the outer value (EFCoreCorrelatedJoinNullTestProviderTest).
+        { "equality of nullable values in a left join on more than keys", "SELECT d.DepartmentId AS DepartmentId FROM {{schema}}.ShopDepartments AS d LEFT JOIN {{schema}}.ShopDepartments AS e ON e.ParentDepartmentId = d.ParentDepartmentId AND e.DepartmentId > d.DepartmentId WHERE e.DepartmentId IS NULL", ["1", "3", "4", "5", "6", "7", "8", "9"] },
+        { "inequality of nullable values in a left join", "SELECT d.DepartmentId AS DepartmentId FROM {{schema}}.ShopDepartments AS d LEFT JOIN {{schema}}.ShopDepartments AS e ON e.ParentDepartmentId <> d.ParentDepartmentId AND e.DepartmentId > d.DepartmentId WHERE e.DepartmentId IS NULL", ["1", "7", "9"] },
     };
 
     [Theory]

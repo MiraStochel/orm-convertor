@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithABoundPrefix-NHibernate",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n    FROM x_c315b5702c4_claude_haiku_5_5_api_2.ShopProducts AS p\n    WHERE p.ProductName LIKE CONCAT(?, '%')",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

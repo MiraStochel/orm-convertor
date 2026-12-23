@@ -27,6 +27,7 @@
   "items": [
     {
       "name": "FindOrderBuyers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -39,6 +40,7 @@
     },
     {
       "name": "FindOrdersPaidBy",
+      "role": "trap",
       "args": {
         "name": "Alice"
       },
@@ -53,6 +55,7 @@
     },
     {
       "name": "FindOrdersShippedTo",
+      "role": "trap",
       "args": {
         "city": "Brno"
       },
@@ -67,6 +70,7 @@
     },
     {
       "name": "FindCustomerLabels",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

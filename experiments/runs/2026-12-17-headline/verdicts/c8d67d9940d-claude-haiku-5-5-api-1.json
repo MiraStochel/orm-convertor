@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EFCore-M1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -100,7 +101,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\r\nFROM [x_c8d67d9940d_claude_haiku_5_5_api_1].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -112,7 +113,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId,\r\n       p.ProductName AS ProductName,\r\n       (SELECT STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC)\r\n        FROM x_c8d67d9940d_claude_haiku_5_5_api_1.ShopOrderLines AS ol\r\n        WHERE ol.ProductId = p.ProductId AND ol.Quantity > 2) AS Descriptions\r\nFROM x_c8d67d9940d_claude_haiku_5_5_api_1.ShopProducts AS p\r\nWHERE p.UnitPrice > 20\r\n",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": []
     },
     {
@@ -130,7 +131,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[Name], COALESCE(SUM([s].[ParentDepartmentId]), 0) AS [ParentSum]\r\nFROM [x_c8d67d9940d_claude_haiku_5_5_api_1].[ShopDepartments] AS [s]\r\nGROUP BY [s].[Name]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -170,7 +171,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[ProductId]\r\nFROM [x_c8d67d9940d_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductId] >= (\r\n    SELECT COALESCE(SUM([s0].[LinkId]), 0)\r\n    FROM [x_c8d67d9940d_claude_haiku_5_5_api_1].[ShopProductLinks] AS [s0]\r\n    WHERE [s0].[FromProductId] = [s].[ProductId])",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -190,7 +191,7 @@
       ],
       "error": null,
       "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [DisplayName]\r\nFROM [x_c8d67d9940d_claude_haiku_5_5_api_1].[ShopCustomers] AS [s]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

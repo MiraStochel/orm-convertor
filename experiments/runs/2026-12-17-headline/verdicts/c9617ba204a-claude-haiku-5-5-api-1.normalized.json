@@ -4,6 +4,7 @@
   "input": "matrix/SubqueryAsTheRightSideOfIn-EclipseLink",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT [ol].[CompanyId], [ol].[OrderId], [ol].[LineNumber], [ol].[ProductId],\n       [ol].[Description], [ol].[Quantity], [ol].[UnitPrice]\nFROM [x_c9617ba204a_claude_haiku_5_5_api_1_n].[ShopOrderLines] AS [ol]\nWHERE [ol].[ProductId] IN (\n    SELECT [p].[ProductId]\n    FROM [x_c9617ba204a_claude_haiku_5_5_api_1_n].[ShopProducts] AS [p]\n    WHERE [p].[UnitPrice] > 100)",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

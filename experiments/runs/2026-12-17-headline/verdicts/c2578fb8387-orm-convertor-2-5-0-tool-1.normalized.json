@@ -4,6 +4,7 @@
   "input": "matrix/InOverASetOperation-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "CSharpQuery.cs",
@@ -32,7 +33,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductName, p.UnitPrice\r\nFROM x_c2578fb8387_orm_convertor_2_5_0_tool_1_n.ShopProducts AS p\r\nWHERE p.ProductId IN (SELECT ol.ProductId FROM x_c2578fb8387_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol WHERE ol.Quantity > 5 UNION SELECT l.ToProductId FROM x_c2578fb8387_orm_convertor_2_5_0_tool_1_n.ShopProductLinks AS l WHERE l.FromProductId = 4)",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

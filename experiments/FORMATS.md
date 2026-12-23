@@ -38,6 +38,7 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
   "items": [
     {
       "name": "FindCheapProducts",
+      "role": "trap | control",
       "query": "FindCheapProducts",
       "args": { "maxPrice": 100 },
       "ordered": false,
@@ -60,6 +61,7 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 - An item's `name` is the name of the query. The target method has the same name; a Java target writes its first letter in lower case. A prompt states it, so it never names the difficulty of the item: the one item of a `matrix` input is `FindResult` in every input.
 - A source file carries no comment that names the tool, the difficulty or a change made to an excerpt; `exp inputs check` reports `Excerpt note` and the words `the tool`.
 - `query` is optional. It names the query an item calls where that is not the item's name: several items call one query with other arguments, each under a name of its own and with a reference of its own. A prompt describes the query once. An argument that is `null` in one of the calls is described by the type it has in another and as one that may be null.
+- `role` is stated by every item of `adversarial-model`, `adversarial-tool` and `untranslatable`, and by no other: `trap` where the item holds what the input is chosen for, `control` where it holds a construct every producer is expected to translate and shows that the traps beside it are judged. A summary reports the two apart. No prompt and no package states it.
 - `targets` is optional. It lists the targets the input is made for, and a list of cells takes the input for those targets alone. Without it the input serves every target but its source.
 - `args` values: number, string, boolean, `null`, array. A string of the form `2024-01-31T00:00:00` is a moment, a string of the form of a GUID is a GUID.
 - A reference binds its parameters by these rules, the same in both judges: a whole number is `int` (or `bigint` when it does not fit), another number `decimal`, a moment string `datetime2`, a GUID string `uniqueidentifier`, a boolean `bit`, any other string `nvarchar`. An array is written `IN @name` in the reference and the judge expands it to one parameter per element.
@@ -74,24 +76,30 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 
 - `cell` is an opaque identifier: `c` and the first ten hexadecimal digits of the SHA-256 of `<set>/<input>|<target>|<variant>`.
 - `input` is `<set>/<input>`.
-- `variant` is `schema` or `no-schema`, or a further variant of `METHODOLOGY.md` 4: `tools` and `docs`, drawn like the two (`docs` only for a target the corpus has documentation of, 4.1), and `repair`, whose cells `exp repair` adds after the first round (same input and target, variant `repair`).
+- `variant` is `schema` or `no-schema`, or a further variant of `METHODOLOGY.md` 4: `few-shot`, `tools` and `docs`, drawn like the two (`docs` only for a target the corpus has documentation of, 4.1), and `repair`, whose cells `exp repair` adds after the first round (same input and target, variant `repair`).
 
 ## 4. A prompt and a template
 
-`prompts/<template>.md`. Lines before the first section are a note. Sections: `=== prompt ===` and `=== shape <Framework> ===`. Slots, filled by the renderer: `{{SOURCE}}`, `{{SOURCE_VERSION}}`, `{{TARGET}}`, `{{TARGET_VERSION}}`, `{{DIALECT}}`, `{{SHAPE}}`, `{{ROLES}}`, `{{CALL}}`, `{{DATABASE}}`, `{{INPUT}}`, `{{DOCUMENTATION}}`. `{{schema}}` in lower case is no slot: it stays in the prompt and in the reply, and the judge replaces it.
+`prompts/<template>.md`. Lines before the first section are a note. Sections: `=== prompt ===`, `=== shape <Framework> ===`, and in a template with `{{ENVIRONMENT}}` also `=== environment ===` and `=== environment <Framework> ===`. Slots, filled by the renderer: `{{SOURCE}}`, `{{SOURCE_VERSION}}`, `{{TARGET}}`, `{{TARGET_VERSION}}`, `{{DIALECT}}`, `{{SHAPE}}`, `{{ROLES}}`, `{{CALL}}`, `{{ENVIRONMENT}}`, `{{DATABASE}}`, `{{INPUT}}`, `{{DOCUMENTATION}}`, `{{EXAMPLES}}`. `{{schema}}` in lower case is no slot: it stays in the prompt and in the reply, and the judge replaces it.
 
 - `{{INPUT}}`: for every file of the input, `FILE: <file>` and a fenced block with the tag `lang`.
-- `{{DATABASE}}`: `schema.sql` as one `sql` block. A variant is served by the template the run names for it: a template of `schema` has the slot, a template of `no-schema` has none. `tools-1` and `docs-1` have it.
+- `{{DATABASE}}`: `schema.sql` as one `sql` block. A variant is served by the template the run names for it: a template of `schema` has the slot, a template of `no-schema` has none. The templates of `few-shot`, `tools` and `docs` have it.
+- `{{ENVIRONMENT}}`: the settings of the caller for every target, then those of the target: what the hosts of the judges set (8), one sentence per setting.
+- `{{EXAMPLES}}`: the worked example of the direction of the cell (4.2). Only a template of `few-shot` has the slot.
 - `{{DOCUMENTATION}}`: the excerpts of the documentation of the target retrieved for the cell (4.1), at most 20 000 characters. Only a template of `docs` has the slot, and it has `{{DATABASE}}` too.
 - `{{CALL}}`: the text of `call` for the target, or the generated description: the first parameter by target, then for every item its name, its parameters by name and the fields the caller reads.
 - A rendered prompt is UTF-8 with LF. Its SHA-256 is computed over those bytes.
+
+The name of a template is `<variant>-<number>`. Without `--templates` a run takes the highest number of each variant.
 
 | Template | Variant | Content |
 |---|---|---|
 | `schema-1` | `schema` | the task with the DDL |
 | `no-schema-1` | `no-schema` | the same without the DDL |
-| `tools-1` | `tools` | `schema-1` with a section naming the tools of the request (`check`, `search_documentation`), and its rules and form of the answer speaking of the final answer |
-| `docs-1` | `docs` | `schema-1` with a section "Documentation of the target" holding `{{DOCUMENTATION}}`: excerpts of the documentation of the target at its pinned version, chosen automatically, possibly irrelevant, part of the message and no source consulted |
+| `schema-2`, `no-schema-2` | `schema`, `no-schema` | the same as `-1` with a section "The environment of the caller" (`{{ENVIRONMENT}}`) |
+| `few-shot-1` | `few-shot` | `schema-2` with a section "Examples" (`{{EXAMPLES}}`) before the database |
+| `tools-1` | `tools` | `schema-2` with a section naming the tools of the request (`check`, `search_documentation`), and its rules and form of the answer speaking of the final answer |
+| `docs-1` | `docs` | `schema-2` with a section "Documentation of the target" holding `{{DOCUMENTATION}}`: excerpts of the documentation of the target at its pinned version, chosen automatically, possibly irrelevant, part of the message and no source consulted |
 | `repair-1` | `repair` | one section `=== prompt ===` with the slots `{{FIRST_PROMPT}}`, `{{FIRST_REPLY}}` and `{{FEEDBACK}}` alone |
 
 A repair template is rendered per attempt, not per cell. `{{FIRST_PROMPT}}` is the prompt of the first attempt and `{{FIRST_REPLY}}` its reply as received, each as one fenced block with the tag `markdown` whose fence is longer than the longest run of backticks in it (trailing white space cut). `{{FEEDBACK}}` is the feedback of the first attempt's verdict after normalization (6.4).
@@ -137,6 +145,15 @@ A repair template is rendered per attempt, not per cell. `{{FIRST_PROMPT}}` is t
 
 **Excerpts.** The passages are taken in the order of the ranking, at most one of a section (a source and a heading path), until the next would pass the budget: 20 000 characters for a prompt of `docs`, 6 000 for a result of `search_documentation`. A passage that holds a name of `prompts/forbidden.txt` is skipped; `exp run init` prints how many were. Each excerpt is written `### Excerpt <n>: <path> - <headings>`, an empty line and its text, and excerpts are separated by an empty line. Where no passage matches, the slot says so.
 
+### 4.2 The examples of `few-shot`
+
+`prompts/few-shot/<domain>/` is a folder in the form of an input (2), without `source` and `files`: `input.json` with `origin` and the items, `schema.sql`, `fixture.sql` and the references. `prompts/few-shot/<Framework>/reply.md` is its hand-written translation in the form of a reply (5): one or more files of entities and mappings, and the files of each query, whose names begin with the name of the query.
+
+- The judge takes it as it stands: `<input folder>` is the domain, `<attempt folder>` the folder of the framework. Every item agrees under both verdicts.
+- The text of the slot, for a cell from S to T: the DDL of the domain, the files of S under `FILE: <name>` without a role and without the files that repeat a query as text (`HqlQuery`, `JpqlQuery`, `SqlQuery`), and the reply of T with its report; both without the files of the query left out.
+- Three of the four queries are shown. The skeleton of a query is its T-SQL without comments and aliases, with every name as `I`, every constant and parameter as `V` and a list of names as one; keywords, operators and aggregates stay. The queries are taken in the order of `input.json` and one whose skeleton is that of a reference of the input is passed over; where none is, the last is left out.
+- The names of the tables, classes and queries of the examples stand in no source file, schema or reference of an input. `exp inputs check` lists a shared name, and the renderer refuses the cell.
+
 ## 5. A reply
 
 One Markdown document. For every file a line `FILE: <name> | <role>` and one fenced block with the whole file. After the last file a line `REPORT:` and one `json` block.
@@ -151,7 +168,7 @@ One Markdown document. For every file a line `FILE: <name> | <role>` and one fen
 
 The report: `{ "model", "toolsUsed": [], "sourcesConsulted": [], "contextUsed": [], "assumptions": [] }`. A reader tolerates emphasis, `#`, `>` and backticks around a `FILE:` line, fences of three or more backticks or tildes, and CRLF. Text outside the blocks is not code.
 
-The reply of the tool has the same form. Its driver writes it from the conversion response, with the diagnostic records of the tool in `records.json` beside it. The tool returns no file names: the driver names a file after its entity or its role. The role is the tool's kind of artifact. The driver repairs nothing: a query method keeps the name the tool gave it, and a bare method stays bare.
+The reply of the tool has the same form. Its driver writes it from the conversion response, with the diagnostic records of the tool in `records.json` beside it. The tool returns no file names: the driver names a file after its entity, a query that is a whole file after its public type (`extra.wholeFiles`, 7), and any other after its role. The role is the tool's kind of artifact. The driver repairs nothing: a query method keeps the name the tool gave it, and a bare method of a release that returns no whole files stays bare.
 
 ## 6. A run
 
@@ -159,7 +176,7 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 
 | File | Content |
 |---|---|
-| `run.json` | manifest: `protocol`, `created`, `commit` (the commit whose inputs define the task of the run: the drivers read them from git, not from the working tree), `treeClean`, `templates`, `attemptsPerCell`, `attemptsOf` (a producer's own number of attempts per cell, where the run names one), `producers` (keys of `producers/`), `addedProducers` (one entry per producer added after the freeze: `producer`, `date`, `commit` and `treeClean` of the folder at the addition, `attempts`; `METHODOLOGY.md` 10.1), `assistance` (sentences on the help of a model of a measured vendor in the tool, the judges, the drivers and the inputs, `METHODOLOGY.md` 10), `producerSettings` (per producer key, its file of `producers/` copied whole by `exp run init` or `exp run add-producer`: the settings the run reads, never the file as it stands later), `judgings` (one entry per judging that wrote a verdict: `date`, `judgeTree`, the git tree of `judge/` at HEAD or `null` without git, `judgeUncommitted`, whether `judge/` had changes not committed, `verdicts`, how many were written, and optionally `note`), `trainingCutoffs` (per producer the training cutoff of its model from its file, `null` where it states none; for a producer of `manual` the import writes the one the operator states), `excludedCells` (per producer whose file has `maxPromptCharacters`: the bound and the cells whose prompt is longer, which got no row), `inputs`, `seed` and `sampling` (the strata of the draw), `sites`, `environment` (readings before and after), `deviations`, `outcomeBasis`: the verdict the outcome of an item is read from and the items are rated by, `normalized` (the verdict after normalization, `METHODOLOGY.md` 6.4; a manifest without the field is read so) or `received` (a deviation, listed in `deviations`), `repair` (`from`, `template`) once the run has a repair round, and `corpus` (`manifest`, `sha256` of `prompts/corpus.json` as 4.1 computes it, `frameworks` with documentation) where a cell is of `docs` or `tools` |
+| `run.json` | manifest: `protocol`, `created`, `commit` (the commit whose inputs define the task of the run: the drivers read them from git, not from the working tree), `treeClean`, `templates`, `attemptsPerCell`, `attemptsOf` (a producer's own number of attempts per cell, where the run names one), `producers` (keys of `producers/`), `addedProducers` (one entry per producer added after the freeze: `producer`, `date`, `commit` and `treeClean` of the folder at the addition, `attempts`; `METHODOLOGY.md` 10.1), `assistance` (sentences on the help of a model of a measured vendor in the tool, the judges, the drivers and the inputs, `METHODOLOGY.md` 10), `producerSettings` (per producer key, its file of `producers/` copied whole by `exp run init` or `exp run add-producer`: the settings the run reads, never the file as it stands later), `judgings` (one entry per judging that wrote a verdict: `date`, `judgeTree`, the git tree of `judge/` at HEAD or `null` without git, `judgeUncommitted`, whether `judge/` had changes not committed, `verdicts`, how many were written, and optionally `note`), `trainingCutoffs` (per producer the training cutoff of its model from its file, `null` where it states none; for a producer of `manual` the import writes the one the operator states), `excludedCells` (per producer whose file has `maxPromptCharacters`: the bound and the cells whose prompt is longer, which got no row), `inputs`, `seed` and `sampling` (the strata of the draw), `sites`, `environment` (readings before and after), `deviations`, `isRehearsal` (whether the run was frozen with `--as-rehearsal`), `rehearsal` (of a reported run: `run`, `date`, `decision`, the `sha256` of its `rehearsal.md`, and `notRehearsed`, the producers, populations, variants, targets and templates of the run the rehearsal did not have), `raters` (per alias `{ "kind": "person" }` or `{ "kind": "model", "model": "<id>" }`), `ratingSamples` (per sheet: `rater`, `date`, `seed`, `of`, `drawn`, `strata`), `outcomeBasis`: the verdict the outcome of an item is read from and the items are rated by, `normalized` (the verdict after normalization, `METHODOLOGY.md` 6.4; a manifest without the field is read so) or `received` (a deviation, listed in `deviations`), `repair` (`from`, `template`) once the run has a repair round, and `corpus` (`manifest`, `sha256` of `prompts/corpus.json` as 4.1 computes it, `frameworks` with documentation) where a cell is of `docs` or `tools` |
 | `cells.tsv` | the cells of the run |
 | `prompts/<cell>.md` | the rendered prompt of each cell |
 | `prompts/<attempt>.md` | the prompt of a repair attempt, derived from its first attempt |
@@ -174,8 +191,9 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 | `timings.tsv` | the tool's conversion times: `cell`, `attempt`, `firstMs`, `warmMedianMs`, `warmRuns`, `catalogReadMs`, `inputBytes`, `coldMs` |
 | `ratings.tsv` | readings of the reports against the rubric: `attempt`, `item`, `status` (of the item under `outcomeBasis`), `rater`, `named`, `quote` |
 | `summary.md` | generated |
+| `rehearsal.md` | of a rehearsal: the form `exp run init --as-rehearsal` writes and a person fills. Rows `Decision` (`go` or `no-go`) and `Date` (`yyyy-mm-dd`), sections *What was read*, *What was found*, *What was changed* |
 
-Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs, and `work/inputs-<12 characters of the commit>/`, the folder of inputs of the commit of the run, taken out of git (`git archive`) by the first command that needs it and reused after: a judge, the repair round, the rendering of the prompts, a package and the attempts of the tool read it. The working tree's `inputs/` serves only a run without a commit or where git cannot give it, and the command says so. `--inputs` names another folder.
+Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs, `rate-<alias>/` (the sheet of a rater, `sheet.html`, and `key.tsv` with `id`, `attempt`, `item`, which the rater does not get), and `work/inputs-<12 characters of the commit>/`, the folder of inputs of the commit of the run, taken out of git (`git archive`) by the first command that needs it and reused after: a judge, the repair round, the rendering of the prompts, a package and the attempts of the tool read it. The working tree's `inputs/` serves only a run without a commit or where git cannot give it, and the command says so. `--inputs` names another folder.
 
 ### 6.1 The ledger
 
@@ -217,6 +235,7 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 - `reached` is the highest level the artifact reached as a whole: 0 unreadable, 1 read, 2 compiled, 3 mapping accepted. A query the framework refuses to build is that item's `failed`, not a lower `reached`.
 - An item is at level 4 when its status is `agrees`. The status of an item is never inferred from `reached`: where the whole does not compile, a query file that compiles beside the entity files alone is still run.
 - Every item carries every field, `null` where there is no value.
+- `errors` holds the reason of every verdict but `ran`: why the reply holds no file, the parse and compiler diagnostics, and for `not accepted` the whole chain of exceptions of the framework, down to the innermost. It does so whether or not the input has items, whose `error` then repeats the reason. In a verdict written before 2026-12-22 the reason of `not accepted` stands on the items alone, and is missing where the input has none.
 - `server` is `SERVERPROPERTY('ProductVersion')` of the SQL Server the items ran on, or `null` where the judging touched no database.
 - A reply the judge ends on has `reached` 0, `verdict` `unreadable`, the sentence `the judge ended on this reply: <reason>` in `errors`, and every item `failed` with that sentence.
 - An item that changed the fixture carries the note `the fixture changed during this item (<tables>)…`; the fixture is loaded again before the next item.
@@ -225,7 +244,7 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 
 ### 6.3 Items
 
-`items.tsv`: `attempt`, `cell`, `producer`, `input`, `target`, `variant`, `population`, `item`, `reached`, `status`, `reachedNormalized`, `statusNormalized`, `outcome`. `outcome` is `correct`, `loud failure`, `flagged error` or `silent error`, `unresolved` where two raters disagree, and empty until the report is rated. It is read from `statusNormalized`, or from `status` where `outcomeBasis` is `received` (6).
+`items.tsv`: `attempt`, `cell`, `producer`, `input`, `target`, `variant`, `population`, `item`, `reached`, `status`, `reachedNormalized`, `statusNormalized`, `outcome`. `outcome` is `correct`, `not delivered`, `rejected`, `flagged error` or `silent error` (in a run of protocol `1`, `loud failure` for the second and the third), `unresolved` where two raters disagree, and empty until the report is rated. It is read from `statusNormalized`, or from `status` where `outcomeBasis` is `received` (6).
 
 ### 6.4 The feedback and the turns
 
@@ -279,6 +298,7 @@ Queries:
   "protocol": "openai | anthropic | client | manual | orm-convertor-http",
   "url": "…", "model": "…", "version": "…", "trainingCutoff": "2026-06",
   "temperature": 0, "maxTokens": 0, "effort": "…", "seed": null, "maxPromptCharacters": 0,
+  "servesTools": true, "check": false,
   "apiKeyVariable": "NAME_OF_AN_ENVIRONMENT_VARIABLE",
   "prices": { "date": "…", "source": "…", "usdPerMillionIn": 0, "usdPerMillionOut": 0,
               "above": { "inputTokens": 0, "usdPerMillionIn": 0, "usdPerMillionOut": 0 } },
@@ -287,7 +307,7 @@ Queries:
 }
 ```
 
-`key` is the key of the producer, the name of the file. An API key is never in the file. A field that does not apply is left out. `trainingCutoff` is a month or a day as the vendor states it. `maxPromptCharacters` is the longest rendered prompt the producer takes. `prices.above` is an optional higher tier: a request whose input tokens are above `inputTokens` is priced at its prices as a whole, each request on its own. `note` is free text no program reads; a file of `manual` holds the operator's rules in it. The fields of `extra` per protocol are in `producers/README.md`. Among them, for `openai` and `anthropic`, `extra.maxToolCalls`: the bound of tool calls of one attempt of the variant `tools`, default 10, never sent to the model.
+`key` is the key of the producer, the name of the file. An API key is never in the file. A field that does not apply is left out. `trainingCutoff` is a month or a day as the vendor states it. `maxPromptCharacters` is the longest rendered prompt the producer takes. `servesTools`: `false` for a model whose vendor gives it no tool calls over the protocol; it then gets no cell of `tools`. `check`: `true` for a build that is no released version; the producer then takes part in rehearsals alone. `prices.above` is an optional higher tier: a request whose input tokens are above `inputTokens` is priced at its prices as a whole, each request on its own. `note` is free text no program reads; a file of `manual` holds the operator's rules in it. The fields of `extra` per protocol are in `producers/README.md`. Among them, for `openai` and `anthropic`, `extra.maxToolCalls`: the bound of tool calls of one attempt of the variant `tools`, default 10, never sent to the model.
 
 ## 8. The judge
 
@@ -308,4 +328,4 @@ judge <input folder> <attempt folder> --target <Framework> --out <verdict file> 
 - Exit code 0 when a verdict was written, whatever it says. 1 when none could be written: a defective input, no `reply.md`, the database not reachable. 2 for a wrong command line. A reply that makes the judge end gets a verdict (exit code 0); exit code 1 is reserved for the judge's own failures.
 - As received, a file is used only when its name has the extension of its role (`.cs`, `.java`, `.xml`, `.hql`, `.jpql`, `.sql`). Giving it that extension is a repair of normalization.
 
-What a prompt states about the judge, because it is the environment of the artifact: the first parameter of a query method per target, the implicit using directives the caller supplies (`System`, `System.Collections.Generic`, `System.Linq`) and that every other directive or import stands in the file, the language version (C# 14 with nullable enabled, Java 25), which packages the compilation references, and that a file's name carries the extension of its role.
+What a prompt states about the judge, because it is the environment of the artifact: the first parameter of a query method per target, the implicit using directives the caller supplies (`System`, `System.Collections.Generic`, `System.Linq`) and that every other directive or import stands in the file, the language version (C# 14 with nullable enabled, Java 25), which packages the compilation references, that a file's name carries the extension of its role, and the settings of the framework and of the database a translation can depend on (the dialect and the platform, naming, quoting of keywords, schema generation, the collation), as the judge's host sets them.

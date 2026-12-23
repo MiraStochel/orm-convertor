@@ -4,6 +4,7 @@
   "input": "matrix/BestRowPerGroup-MyBatis",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "with Ranked (ProductId,LineNumber,Quantity,RowNumber) as (select sol1_0.ProductId,sol1_0.LineNumber,sol1_0.Quantity,row_number() over(partition by sol1_0.ProductId order by sol1_0.Quantity desc,sol1_0.LineNumber) from x_cacebb67387_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0) select r1_0.ProductId,r1_0.LineNumber,r1_0.Quantity from Ranked r1_0 where r1_0.RowNumber=1",
-      "seconds": 0.44,
+      "seconds": 0.42,
       "notes": []
     }
   ]

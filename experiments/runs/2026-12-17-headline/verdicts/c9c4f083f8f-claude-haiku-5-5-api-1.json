@@ -4,6 +4,7 @@
   "input": "matrix/ScalarParameter-EFCore",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice]\n    FROM [x_c9c4f083f8f_claude_haiku_5_5_api_1].[ShopOrderLines]\n    WHERE [Quantity] >= ?",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": []
     }
   ]

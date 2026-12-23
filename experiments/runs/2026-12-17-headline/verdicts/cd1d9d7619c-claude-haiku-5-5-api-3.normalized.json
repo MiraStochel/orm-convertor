@@ -4,6 +4,7 @@
   "input": "matrix/DateArithmetic-EFCore",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopEntities.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.[CompanyId] AS [CompanyId],\r\n       o.[OrderId] AS [OrderId],\r\n       DATEADD(day, 30, o.[PlacedAt]) AS [DueAt],\r\n       DATEDIFF(hour, CAST('2025-01-01T00:00:00' AS DATETIME2(3)), o.[PlacedAt]) AS [HoursFromNewYear]\r\nFROM [x_cd1d9d7619c_claude_haiku_5_5_api_3_n].[ShopOrders] AS o\r\nWHERE DATEDIFF(day, o.[PlacedAt], CAST('2025-03-01T00:00:00' AS DATETIME2(3))) > 0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

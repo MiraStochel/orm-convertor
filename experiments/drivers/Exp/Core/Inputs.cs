@@ -15,7 +15,8 @@ internal sealed record InputItem(
     IReadOnlyList<string> Fields,
     string Returns,
     string Reference,
-    string ReferenceVerified);
+    string ReferenceVerified,
+    string Role = "");
 
 /// <summary>One input: `inputs/&lt;set&gt;/&lt;input&gt;/` with its `input.json`.</summary>
 internal sealed class Input
@@ -73,7 +74,13 @@ internal static partial class Inputs
 
     private static readonly string[] Fields = ["id", "population", "source", "stratum", "origin", "schema", "fixture", "files", "call", "targets", "items"];
 
-    private static readonly string[] ItemFields = ["name", "query", "args", "ordered", "fields", "returns", "reference", "referenceVerified"];
+    private static readonly string[] ItemFields = ["name", "query", "args", "ordered", "fields", "returns", "reference", "referenceVerified", "role"];
+
+    /// <summary>An item made to fail (`trap`) and an item beside it that is made to succeed (`control`).</summary>
+    public static readonly string[] Roles = ["trap", "control"];
+
+    /// <summary>The populations whose items carry a `role`.</summary>
+    public static readonly string[] WithRoles = ["adversarial-model", "adversarial-tool", "untranslatable"];
 
     private const string SchemaPlaceholder = "{{schema}}";
 
@@ -136,6 +143,17 @@ internal static partial class Inputs
             }
         }
     }
+
+    /// <summary>
+    /// The items whose `role` does not fit the population: none in a population that has roles, or one
+    /// in a population that has none. A problem `exp inputs check` reports; an input frozen before the
+    /// field existed is still read.
+    /// </summary>
+    public static IEnumerable<string> RoleProblems(Input input) => input.Items
+        .Where(item => WithRoles.Contains(input.Population) == (item.Role.Length == 0))
+        .Select(item => item.Role.Length == 0
+            ? $"{input.Key}: item {item.Name} states no `role`, which an item of the population {input.Population} has ({string.Join(" or ", Roles)})."
+            : $"{input.Key}: item {item.Name} states a `role`, which the population {input.Population} does not have.");
 
     /// <summary>One input, which must be free of problems.</summary>
     public static Input Load(string root, string key, Frameworks frameworks)
@@ -499,8 +517,14 @@ internal static partial class Inputs
                 Problem($"item {name}: `referenceVerified` is '{verified}'. Known: {string.Join(", ", Verified)}.");
             }
 
+            var role = String(entry, "role", $"items[{name}].", required: false);
+            if (role is not null && !Roles.Contains(role))
+            {
+                Problem($"item {name}: `role` is '{role}'. Known: {string.Join(", ", Roles)}.");
+            }
+
             return problems.Count == before
-                ? new InputItem(name, query ?? name, args, ordered, fields, returns!, reference!, verified!)
+                ? new InputItem(name, query ?? name, args, ordered, fields, returns!, reference!, verified!, role ?? string.Empty)
                 : null;
         }
     }

@@ -1445,6 +1445,10 @@ public abstract class JpqlQueryParser(
                     }
                 }
 
+                var exponent = Exponent(source, i);
+                i += exponent;
+                column += exponent;
+
                 read.Add(new Token(TokenKind.Number, source[start..i], startLine, startColumn));
                 continue;
             }
@@ -3288,8 +3292,8 @@ public abstract class JpqlQueryParser(
 
             ConditionNode pair = new LogicalCondition(LogicalOperator.And,
             [
-                new ComparisonCondition(left, ComparisonOperator.GreaterThanOrEqual, low),
-                new ComparisonCondition(left, ComparisonOperator.LessThanOrEqual, high),
+                new ComparisonCondition(left, ComparisonOperator.GreaterThanOrEqual, Compared(low)),
+                new ComparisonCondition(left, ComparisonOperator.LessThanOrEqual, Compared(high)),
             ]);
 
             return notPrefixed ? new NotCondition(pair) : pair;
@@ -3343,7 +3347,7 @@ public abstract class JpqlQueryParser(
 
         return TryReadEntityComparison(left, op.Value, right, out var entityComparison)
             ? entityComparison
-            : new ComparisonCondition(left, op.Value, right);
+            : new ComparisonCondition(Compared(left), op.Value, Compared(right));
     }
 
     /// <summary>
@@ -3527,7 +3531,7 @@ public abstract class JpqlQueryParser(
         }
         while (TryConsumeSymbol(","));
 
-        return carried && values.Count > 0 ? QueryOperand.ValueList(values) : null;
+        return carried && values.Count > 0 ? QueryOperand.ValueList([.. values.Select(Compared)]) : null;
     }
 
     private ComparisonOperator? ParseComparisonOperator()
@@ -4368,12 +4372,12 @@ public abstract class JpqlQueryParser(
         // (decision 260). Into another size the conversion changes the value's type and stays
         // refused below.
         if (sized
-            && value is { IsConstant: true, IsAggregate: false, Constant: { Type: ScalarType.Decimal } number }
+            && value is { IsConstant: true, IsAggregate: false, Constant: { Type: ScalarType.Decimal or ScalarType.Double } number }
             && type.Split('(')[0].ToLowerInvariant() is "bigdecimal" or "decimal"
             && JpaDecimalLiteral.TypeOf(number.Text) is { } own
             && own.Precision == decimalPrecision && own.Scale == decimalScale)
         {
-            return value;
+            return QueryOperand.Value(QueryConstant.Of(number.Text, ScalarType.Decimal));
         }
 
         if (value is not null && RestoredAverage(value, type, (int?)decimalScale) is { } restored)
@@ -4701,7 +4705,7 @@ public abstract class JpqlQueryParser(
             return null;
         }
 
-        return QueryOperand.Computed(QueryExpression.Call(function, arguments));
+        return QueryOperand.Computed(QueryExpression.Call(function, function == QueryFunction.Coalesce ? [.. arguments.Select(Compared)] : arguments));
     }
 
     /// <summary>
@@ -4748,7 +4752,7 @@ public abstract class JpqlQueryParser(
                 continue;
             }
 
-            branches.Add(new CaseBranch(when, then));
+            branches.Add(new CaseBranch(when, Compared(then)));
         }
 
         QueryOperand? otherwise = null;
@@ -4762,6 +4766,7 @@ public abstract class JpqlQueryParser(
             {
                 otherwise = ParseOperand();
                 carried &= otherwise is not null && IsLeaf(otherwise);
+                otherwise = otherwise is null ? null : Compared(otherwise);
             }
         }
 
@@ -4874,8 +4879,50 @@ public abstract class JpqlQueryParser(
         return false;
     }
 
-    private static QueryConstant NumberConstant(string text)
-        => text.Contains('.') ? QueryConstant.Of(text, ScalarType.Decimal) : QueryConstant.Of(text, ScalarType.Int);
+    private QueryConstant NumberConstant(string text) => ConstantSpelling.Number(text, FractionalLiteral);
+
+    /// <summary>
+    /// What a number with a fraction and no exponent is in the source's implementation
+    /// (decision 265): a decimal where the implementation writes it into the SQL as it stands,
+    /// so that the server computes a decimal.
+    /// </summary>
+    protected virtual ScalarType FractionalLiteral => ScalarType.Decimal;
+
+    /// <summary>
+    /// A number with a fraction as a side of a comparison, an argument of COALESCE or a branch
+    /// of CASE: the number itself, a decimal, whatever the implementation binds it as - it is
+    /// compared or chosen, not computed with, so its value does not depend on it, and beside a
+    /// decimal column the two are one type. The scalar of
+    /// <see cref="FractionalLiteral"/> is for a number something is computed with.
+    /// </summary>
+    private static QueryOperand Compared(QueryOperand side)
+        => side is { IsConstant: true, IsAggregate: false, Constant: { Type: ScalarType.Double } number } && JpaDecimalLiteral.TypeOf(number.Text) is not null
+            ? QueryOperand.Value(QueryConstant.Of(number.Text, ScalarType.Decimal))
+            : side;
+
+    /// <summary>The length of the exponent that starts at the place, or zero where none does.</summary>
+    private static int Exponent(string source, int start)
+    {
+        var i = start;
+        if (i >= source.Length || source[i] is not ('e' or 'E'))
+        {
+            return 0;
+        }
+
+        i++;
+        if (i < source.Length && source[i] is '+' or '-')
+        {
+            i++;
+        }
+
+        var digits = i;
+        while (i < source.Length && char.IsAsciiDigit(source[i]))
+        {
+            i++;
+        }
+
+        return i == digits ? 0 : i - start;
+    }
 
     private static bool IsAggregate(string name)
         => name.ToUpperInvariant() is "COUNT" or "SUM" or "MIN" or "MAX" or "AVG";

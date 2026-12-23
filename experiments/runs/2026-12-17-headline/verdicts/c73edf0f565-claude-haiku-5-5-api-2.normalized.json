@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-Dapper-M1",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -98,7 +99,7 @@
       ],
       "error": null,
       "sql": "\nSELECT c.CustomerId, c.Name, c.City\nFROM x_c73edf0f565_claude_haiku_5_5_api_2_n.Customers AS c\nINNER JOIN x_c73edf0f565_claude_haiku_5_5_api_2_n.Orders AS o ON o.CustomerId = c.CustomerId\nWHERE o.Total < 500",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -124,7 +125,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT o.OrderId AS orderId, o.Total AS total\nFROM x_c73edf0f565_claude_haiku_5_5_api_2_n.Orders AS o\nWHERE o.PlacedAt >= @since",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -136,7 +137,7 @@
       "extraRows": [],
       "error": null,
       "sql": "\nSELECT o.OrderId AS orderId, c.Name AS customerName\nFROM x_c73edf0f565_claude_haiku_5_5_api_2_n.Orders AS o\nINNER JOIN x_c73edf0f565_claude_haiku_5_5_api_2_n.Customers AS c ON c.CustomerId = o.CustomerId\nWHERE o.PlacedAt = @placedAt",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

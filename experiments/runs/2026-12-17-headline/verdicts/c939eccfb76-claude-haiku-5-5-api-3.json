@@ -4,6 +4,7 @@
   "input": "matrix/CastInAConcatenation-Hibernate",
   "target": "Dapper",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId,\n       CONCAT(N'#', CAST(p.ProductId AS NVARCHAR(20)), N' ', p.ProductName) AS Label\nFROM x_c939eccfb76_claude_haiku_5_5_api_3.ShopProducts AS p\nWHERE CAST(p.UnitPrice AS INT) > 100",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

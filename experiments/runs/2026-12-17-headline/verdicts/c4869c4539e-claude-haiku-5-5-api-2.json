@@ -4,6 +4,7 @@
   "input": "matrix/AggregationGroupingAndHaving-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.ProductId as col_0_0_, sum(shoporderl0_.Quantity) as col_1_0_, count(*) as col_2_0_ from x_c4869c4539e_claude_haiku_5_5_api_2.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId having sum(shoporderl0_.Quantity)>10",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     }
   ]

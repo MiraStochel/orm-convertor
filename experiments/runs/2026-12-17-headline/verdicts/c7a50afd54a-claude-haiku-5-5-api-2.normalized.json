@@ -4,6 +4,7 @@
   "input": "matrix/OrderingByAnAggregate-NHibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "Shop.cs",

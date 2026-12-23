@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-MF1",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -81,7 +82,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopcard1_.CardNumber as col_1_0_ from x_c4a24a38f11_claude_haiku_5_5_api_1.ShopCustomers shopcustom0_ inner join x_c4a24a38f11_claude_haiku_5_5_api_1.ShopCards shopcard1_ on shopcustom0_.CustomerId=shopcard1_.CustomerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -93,7 +94,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopcustom0_.Name as col_0_0_, shopprofil1_.Nickname as col_1_0_ from x_c4a24a38f11_claude_haiku_5_5_api_1.ShopCustomers shopcustom0_ inner join x_c4a24a38f11_claude_haiku_5_5_api_1.ShopProfiles shopprofil1_ on shopcustom0_.CustomerId=shopprofil1_.CustomerId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

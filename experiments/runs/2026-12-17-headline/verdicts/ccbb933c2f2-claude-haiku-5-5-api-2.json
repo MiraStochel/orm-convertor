@@ -4,6 +4,7 @@
   "input": "external/jpetstore-MyBatis",
   "target": "Dapper",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Account.cs",

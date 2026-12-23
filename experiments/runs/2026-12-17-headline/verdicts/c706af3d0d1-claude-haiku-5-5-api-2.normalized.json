@@ -4,6 +4,7 @@
   "input": "matrix/WindowAggregate-Hibernate",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Averaged AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice,\n           CAST(AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS DECIMAL(38,6)) AS AveragePrice\n    FROM x_c706af3d0d1_claude_haiku_5_5_api_2_n.ShopOrderLines ol)\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\nFROM Averaged a\nWHERE a.UnitPrice > a.AveragePrice",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -123,7 +124,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.EventId,e1_0.Capacity,e1_0.IsCancelled,e1_0.StartsAt,e1_0.Title,e1_0.VenueId from x_ca38f9ba0a7_claude_haiku_5_5_api_1.Events e1_0 join x_ca38f9ba0a7_claude_haiku_5_5_api_1.Tickets t1_0 on t1_0.EventId=e1_0.EventId where t1_0.Seats>=4",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled FindEventsWithGroupBookings"]
     },
     {
@@ -159,7 +160,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select e1_0.VenueId,cast(count_big(e1_0.EventId) as int) from x_ca38f9ba0a7_claude_haiku_5_5_api_1.Events e1_0 where e1_0.IsCancelled=? group by e1_0.VenueId",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["the method is spelled CountOpenEventsByVenue"]
     },
     {
@@ -171,7 +172,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT e.EventId, x.TicketId\nFROM x_ca38f9ba0a7_claude_haiku_5_5_api_1.Events AS e\nCROSS APPLY (\n    SELECT TOP (1) t.TicketId\n    FROM x_ca38f9ba0a7_claude_haiku_5_5_api_1.Tickets AS t\n    WHERE t.EventId = e.EventId\n    ORDER BY t.SoldAt, t.TicketId\n) AS x",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": ["the method is spelled FindFirstSalePerEvent"]
     }
   ]

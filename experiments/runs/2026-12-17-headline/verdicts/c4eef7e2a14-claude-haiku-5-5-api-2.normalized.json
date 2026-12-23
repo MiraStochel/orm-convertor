@@ -4,6 +4,7 @@
   "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.Description,so1_0.CustomerId from x_c4eef7e2a14_claude_haiku_5_5_api_2_n.ShopOrderLines sol1_0,x_c4eef7e2a14_claude_haiku_5_5_api_2_n.ShopOrders so1_0 where so1_0.CompanyId=sol1_0.CompanyId and so1_0.OrderId=sol1_0.OrderId and so1_0.CustomerId>0",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

@@ -4,6 +4,7 @@
   "input": "external/jpetstore-MyBatis",
   "target": "EclipseLink",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Account.java",

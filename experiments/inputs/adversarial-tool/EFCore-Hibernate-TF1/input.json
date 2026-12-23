@@ -26,6 +26,7 @@
   "items": [
     {
       "name": "FindShippedOrders",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -38,6 +39,7 @@
     },
     {
       "name": "FindBuyerNames",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -50,6 +52,7 @@
     },
     {
       "name": "FindNicknames",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

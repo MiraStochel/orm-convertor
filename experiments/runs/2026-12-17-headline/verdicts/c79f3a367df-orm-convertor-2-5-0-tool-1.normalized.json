@@ -4,6 +4,7 @@
   "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -88,7 +89,7 @@
       "extraRows": [],
       "error": null,
       "sql": "WITH Walk AS (\n            SELECT l.ToProductId AS ProductId, ',1,' + CAST(l.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\n            FROM x_c79f3a367df_orm_convertor_2_5_0_tool_1_n.ShopProductLinks AS l\n            WHERE l.FromProductId = 1\n        \n            UNION ALL\n        \n            SELECT n.ToProductId AS ProductId, w.Path + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',' AS Path\n            FROM Walk AS w\n            INNER JOIN x_c79f3a367df_orm_convertor_2_5_0_tool_1_n.ShopProductLinks n ON n.FromProductId = w.ProductId\n            WHERE NOT (w.Path LIKE '%,' + CAST(n.ToProductId AS NVARCHAR(MAX)) + ',%')\n        )\n        SELECT DISTINCT w.ProductId AS ProductId\n        FROM Walk AS w\n        OPTION (MAXRECURSION 10)",
-      "seconds": 0.02,
+      "seconds": 0.03,
       "notes": ["the method is QueryMapper.query, the only query of the reply for the only item of the input"]
     }
   ]

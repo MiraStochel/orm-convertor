@@ -559,6 +559,7 @@ public static class CatalogCompletion
             }
 
             var column = image.FindColumn(pm.ColumnName ?? pm.Property.Name);
+            pm.InCatalog = column is not null;
 
             if (column is null)
             {

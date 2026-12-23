@@ -4,6 +4,7 @@
   "input": "external/jpetstore-MyBatis",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Category.cs",

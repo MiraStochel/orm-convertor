@@ -4,6 +4,7 @@
   "input": "matrix/CaseNestedInAnElseInAProjection-NHibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",

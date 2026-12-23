@@ -4,6 +4,7 @@
   "input": "matrix/InOverASetOperation-Dapper",
   "target": "MyBatis",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -57,7 +58,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductName, p.UnitPrice FROM x_cc9074b335d_claude_haiku_5_5_api_3.ShopProducts AS p\n    WHERE p.ProductId IN (SELECT ol.ProductId FROM x_cc9074b335d_claude_haiku_5_5_api_3.ShopOrderLines AS ol WHERE ol.Quantity > 5\n                          UNION\n                          SELECT l.ToProductId FROM x_cc9074b335d_claude_haiku_5_5_api_3.ShopProductLinks AS l WHERE l.FromProductId = 4)",
-      "seconds": 0.04,
+      "seconds": 0.03,
       "notes": []
     }
   ]

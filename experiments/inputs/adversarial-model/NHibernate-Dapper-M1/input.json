@@ -32,6 +32,7 @@
   "items": [
     {
       "name": "FindDepartmentsNotUnderTools",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -43,6 +44,7 @@
     },
     {
       "name": "FindLineTotals",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -55,6 +57,7 @@
     },
     {
       "name": "FindDepartmentsNotUnder",
+      "role": "trap",
       "args": {
         "parentName": "Garden"
       },
@@ -69,6 +72,7 @@
     },
     {
       "name": "FindOrderTotals",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -82,6 +86,7 @@
     },
     {
       "name": "FindDepartmentsBesideBranch",
+      "role": "trap",
       "args": {
         "departmentId": 1
       },
@@ -96,6 +101,7 @@
     },
     {
       "name": "FindTopLineValues",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -108,6 +114,7 @@
     },
     {
       "name": "FindDepartmentsWithOtherGrandparent",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -120,6 +127,7 @@
     },
     {
       "name": "FindInstallments",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

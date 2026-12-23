@@ -141,6 +141,17 @@ public class JpqlDecimalLiteralTest
             StringComparison.Ordinal);
     }
 
+    /// <summary>The average of an operation keeps the scale T-SQL gives it, over six places as well (decision 265).</summary>
+    [Theory]
+    [InlineData("AVG(d.Up * 0.1234567)", 7)]
+    [InlineData("AVG(d.Up * 1.0 / d.Down)", 12)]
+    [InlineData("AVG(d.Up * 1.0)", 6)]
+    public void TheAverageOfAnOperationKeepsItsScale(string average, int scale)
+    {
+        Assert.Contains($"as BigDecimal(38,{scale})) as A", Text(Sql(ORMEnum.Hibernate, $"SELECT {average} AS A FROM Items AS d")), StringComparison.Ordinal);
+        Assert.Contains($"as DECIMAL(38,{scale})) as A", Text(Sql(ORMEnum.EclipseLink, $"SELECT {average} AS A FROM Items AS d")), StringComparison.Ordinal);
+    }
+
     /// <summary>A whole number and a floating-point literal are computed by the server in the type the source computes them in, and stay as they are.</summary>
     [Theory]
     [InlineData(ORMEnum.Hibernate)]

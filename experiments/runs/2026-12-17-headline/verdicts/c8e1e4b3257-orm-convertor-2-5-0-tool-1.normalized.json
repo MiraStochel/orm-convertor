@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-MyBatis-MF1",
   "target": "MyBatis",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -74,7 +75,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.Name, k.CardNumber\n        FROM x_c8e1e4b3257_orm_convertor_2_5_0_tool_1_n.ShopCustomers AS c\n        INNER JOIN x_c8e1e4b3257_orm_convertor_2_5_0_tool_1_n.ShopCards k ON k.OwnerId = c.CustomerId",
-      "seconds": 0.11,
+      "seconds": 0.09,
       "notes": []
     },
     {
@@ -86,7 +87,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.Name, p.Nickname\n        FROM x_c8e1e4b3257_orm_convertor_2_5_0_tool_1_n.ShopCustomers AS c\n        INNER JOIN x_c8e1e4b3257_orm_convertor_2_5_0_tool_1_n.ShopProfiles p ON p.ProfileId = c.CustomerId",
-      "seconds": 0.04,
+      "seconds": 0.03,
       "notes": []
     }
   ]

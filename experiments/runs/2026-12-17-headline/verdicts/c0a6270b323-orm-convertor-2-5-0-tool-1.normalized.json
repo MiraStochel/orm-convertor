@@ -4,6 +4,7 @@
   "input": "matrix/CoalesceInAFilter-EFCore",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CustomerId, Name, Notes FROM x_c0a6270b323_orm_convertor_2_5_0_tool_1_n.ShopCustomers WHERE (COALESCE(Notes, ?) = ?)\n\tbind => [none, none]",
-      "seconds": 0.18,
+      "seconds": 0.16,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

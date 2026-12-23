@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -130,7 +131,7 @@
       ],
       "error": null,
       "sql": "select customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c97d2616a48_claude_haiku_5_5_api_1_n.Customers customer0_, x_c97d2616a48_claude_haiku_5_5_api_1_n.Invoices invoice1_ where invoice1_.CustomerId=customer0_.CustomerId and invoice1_.Total<500",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -156,7 +157,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) WITH TIES i.InvoiceId AS invoiceId, i.Total AS total\r\nFROM [x_c97d2616a48_claude_haiku_5_5_api_1_n].[Invoices] AS i\r\nORDER BY i.Total DESC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -168,7 +169,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT i.InvoiceId AS invoiceId, DATEDIFF(week, i.IssuedAt, i.PaidAt) AS weeksToPay\r\nFROM [x_c97d2616a48_claude_haiku_5_5_api_1_n].[Invoices] AS i\r\nWHERE i.PaidAt IS NOT NULL",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -180,7 +181,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, count(invoices1_.InvoiceId) as col_1_0_ from x_c97d2616a48_claude_haiku_5_5_api_1_n.Customers customer0_ left outer join x_c97d2616a48_claude_haiku_5_5_api_1_n.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId group by customer0_.CustomerId",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     }
   ]

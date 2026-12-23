@@ -4,6 +4,7 @@
   "input": "matrix/CorrelatedExistsWithAJoin-MyBatis",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\r\nFROM [x_c8f980e538c_claude_haiku_5_5_api_2_n].[ShopOrderLines] AS [s]\r\nWHERE EXISTS (\r\n    SELECT 1\r\n    FROM [x_c8f980e538c_claude_haiku_5_5_api_2_n].[ShopOrderLineAllocations] AS [s0]\r\n    WHERE [s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] = [s].[OrderId] AND [s0].[LineNumber] = [s].[LineNumber] AND EXISTS (\r\n        SELECT 1\r\n        FROM [x_c8f980e538c_claude_haiku_5_5_api_2_n].[ShopOrders] AS [s1]\r\n        WHERE [s1].[CompanyId] = [s0].[CompanyId] AND [s1].[OrderId] = [s0].[OrderId] AND [s1].[CustomerId] > 1))",
-      "seconds": 0.07,
+      "seconds": 0.06,
       "notes": []
     }
   ]

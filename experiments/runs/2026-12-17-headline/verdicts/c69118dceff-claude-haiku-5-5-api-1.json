@@ -4,6 +4,7 @@
   "input": "matrix/DistinctProjection-MyBatis",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT DISTINCT [s].[ProductId]\r\nFROM [x_c69118dceff_claude_haiku_5_5_api_1].[ShopOrderLines] AS [s]",
-      "seconds": 0.05,
+      "seconds": 0.01,
       "notes": []
     }
   ]

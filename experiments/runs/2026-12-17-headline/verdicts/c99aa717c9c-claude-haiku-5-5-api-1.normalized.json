@@ -4,6 +4,7 @@
   "input": "matrix/JoinOverTwoColumns-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -37,7 +38,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.Description as col_0_0_, shoporder1_.CustomerId as col_1_0_ from x_c99aa717c9c_claude_haiku_5_5_api_1_n.ShopOrderLines shoporderl0_, x_c99aa717c9c_claude_haiku_5_5_api_1_n.ShopOrders shoporder1_ where shoporder1_.CompanyId=shoporderl0_.CompanyId and shoporder1_.OrderId=shoporderl0_.OrderId and shoporder1_.CustomerId>0",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     }
   ]

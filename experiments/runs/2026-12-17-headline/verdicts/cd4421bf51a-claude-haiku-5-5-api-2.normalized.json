@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Shop.cs",
@@ -97,7 +98,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, YEAR(o.PlacedAt) AS PlacedYear, COUNT(*) AS Orders\r\nFROM x_cd4421bf51a_claude_haiku_5_5_api_2_n.ShopOrders AS o\r\nGROUP BY ROLLUP (o.CompanyId, YEAR(o.PlacedAt))\r\n",
-      "seconds": 0.03,
+      "seconds": 0.04,
       "notes": []
     },
     {
@@ -109,7 +110,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(4000) = N'%a%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_cd4421bf51a_claude_haiku_5_5_api_2_n].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -133,7 +134,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (50) PERCENT p.ProductId, p.ProductName, p.UnitPrice\r\nFROM x_cd4421bf51a_claude_haiku_5_5_api_2_n.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0\r\nORDER BY p.UnitPrice DESC\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -205,7 +206,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT o.CompanyId, o.OrderId, EOMONTH(o.PlacedAt) AS MonthEnd\r\nFROM x_cd4421bf51a_claude_haiku_5_5_api_2_n.ShopOrders AS o\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {

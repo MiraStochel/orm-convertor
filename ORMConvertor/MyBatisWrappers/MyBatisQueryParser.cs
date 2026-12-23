@@ -24,6 +24,8 @@ public abstract class MyBatisQueryParser(Func<AbstractQueryBuilder> queryBuilder
 {
     protected readonly MyBatisReadingContext context = context;
 
+    public bool TablesAreNamedByQueriesAlone => true;
+
     /// <summary>
     /// The limits this parser reads its input under (decision 092). The orchestration sets
     /// them on every parser it creates; one constructed by hand - in a test - runs under the
@@ -50,6 +52,7 @@ public abstract class MyBatisQueryParser(Func<AbstractQueryBuilder> queryBuilder
     protected AbstractQueryBuilder Named(string? id, string namespaceName)
     {
         var builder = queryBuilders();
+        builder.AliasesAreNestedPaths = true;
         builder.QueryName = id;
         builder.QueryNameStated = !string.IsNullOrWhiteSpace(id);
         builder.QueryNameScope = string.IsNullOrEmpty(namespaceName) ? null : namespaceName;

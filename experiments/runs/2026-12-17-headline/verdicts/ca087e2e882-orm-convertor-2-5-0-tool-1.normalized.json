@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M2",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Customer.cs",
@@ -194,7 +195,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select customer0_.CustomerId as col_0_0_, count(order1_.OrderId) as col_1_0_ from x_ca087e2e882_orm_convertor_2_5_0_tool_1_n.Customers customer0_ left outer join x_ca087e2e882_orm_convertor_2_5_0_tool_1_n.Orders order1_ on  (order1_.CustomerId=customer0_.CustomerId) group by customer0_.CustomerId",
-      "seconds": 0.03,
+      "seconds": 0.05,
       "notes": ["2 methods are named FindCustomerOrderCounts; the one in a file of role CSharpQuery (FindCustomerOrderCountsQuery) is run"]
     }
   ]

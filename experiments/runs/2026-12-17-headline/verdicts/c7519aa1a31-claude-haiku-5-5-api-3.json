@@ -4,6 +4,7 @@
   "input": "external/chinook-Dapper",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "Album.java",

@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-NHibernate-M1",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -166,7 +167,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_, (select count(*) from x_c6d8d6b2f96_orm_convertor_2_5_0_tool_1_n.ShopOrderLines shoporderl1_ where shoporderl1_.ProductId=shopproduc0_.ProductId) as col_2_0_ from x_c6d8d6b2f96_orm_convertor_2_5_0_tool_1_n.ShopProducts shopproduc0_",
-      "seconds": 0.4,
+      "seconds": 0.48,
       "notes": ["2 methods are named FindProductLineCounts; the one in a file of role CSharpQuery (FindProductLineCountsQuery) is run"]
     },
     {
@@ -178,7 +179,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.LineNumber as col_0_0_, cast(shoporderl0_.Quantity*shoporderl0_.UnitPrice as DECIMAL(29, 10)) as col_1_0_ from x_c6d8d6b2f96_orm_convertor_2_5_0_tool_1_n.ShopOrderLines shoporderl0_",
-      "seconds": 0.05,
+      "seconds": 0.07,
       "notes": ["2 methods are named FindLineTotals; the one in a file of role CSharpQuery (FindLineTotalsQuery) is run"]
     },
     {
@@ -238,7 +239,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc0_.ProductId as col_0_0_, cast(shopproduc0_.UnitPrice+5 as DECIMAL(29, 10)) as col_1_0_ from x_c6d8d6b2f96_orm_convertor_2_5_0_tool_1_n.ShopProducts shopproduc0_",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": ["2 methods are named FindPricesWithHandlingFee; the one in a file of role CSharpQuery (FindPricesWithHandlingFeeQuery) is run"]
     }
   ]

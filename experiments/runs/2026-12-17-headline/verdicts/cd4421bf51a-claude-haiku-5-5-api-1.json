@@ -4,6 +4,7 @@
   "input": "adversarial-tool/Dapper-EFCore-T1",
   "target": "EFCore",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -133,7 +134,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @pattern nvarchar(4000) = N'w%';\r\n\r\nSELECT [s].[ProductId], [s].[ProductName]\r\nFROM [x_cd4421bf51a_claude_haiku_5_5_api_1].[ShopProducts] AS [s]\r\nWHERE [s].[ProductName] COLLATE Latin1_General_CS_AS LIKE @pattern",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -145,7 +146,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (50) PERCENT p.ProductId, p.ProductName, p.UnitPrice\r\nFROM x_cd4421bf51a_claude_haiku_5_5_api_1.ShopProducts AS p\r\nWHERE p.IsDiscontinued = 0\r\nORDER BY p.UnitPrice DESC\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.Quantity,\r\n       SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId\r\n                              ORDER BY ol.LineNumber\r\n                              ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningQuantity\r\nFROM x_cd4421bf51a_claude_haiku_5_5_api_1.ShopOrderLines AS ol\r\n",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -193,7 +194,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT c.CustomerId, CONCAT_WS(N' - ', c.Name, c.Notes) AS Label\r\nFROM x_cd4421bf51a_claude_haiku_5_5_api_1.ShopCustomers AS c\r\n",
-      "seconds": 0.02,
+      "seconds": 0.01,
       "notes": []
     },
     {

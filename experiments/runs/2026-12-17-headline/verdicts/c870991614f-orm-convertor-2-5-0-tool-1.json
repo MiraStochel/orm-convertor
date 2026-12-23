@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithABoundPrefix-EFCore",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

@@ -29,3 +29,5 @@ dapper-unreadable	Shop-EFCore	Dapper	received	0	unreadable	0	FindOuterJoinWithAF
 dapper-unreadable	Shop-EFCore	Dapper	normalized	0	unreadable	0	FindOuterJoinWithAFilterInOn=failed;FindOrdersPlacedSince=failed
 dapper-mutates	Shop-EFCore	Dapper	received	3	ran	0	FindOuterJoinWithAFilterInOn=agrees;FindOrdersPlacedSince=agrees
 dapper-type-load	Shop-EFCore	Dapper	received	0	unreadable	0	FindOuterJoinWithAFilterInOn=failed;FindOrdersPlacedSince=failed
+nhibernate-not-accepted-no-items	Shop-NoItems	NHibernate	received	2	not accepted	0	-
+efcore-not-accepted-no-items	Shop-NoItems	EFCore	received	2	not accepted	0	-

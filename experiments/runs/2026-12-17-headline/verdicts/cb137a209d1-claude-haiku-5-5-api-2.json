@@ -4,6 +4,7 @@
   "input": "matrix/Filtering-EclipseLink",
   "target": "NHibernate",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -61,7 +62,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shoporderl0_.CompanyId as companyid1_2_, shoporderl0_.OrderId as orderid2_2_, shoporderl0_.LineNumber as linenumber3_2_, shoporderl0_.ProductId as productid4_2_, shoporderl0_.Description as description5_2_, shoporderl0_.Quantity as quantity6_2_, shoporderl0_.UnitPrice as unitprice7_2_ from x_cb137a209d1_claude_haiku_5_5_api_2.ShopOrderLines shoporderl0_ where (shoporderl0_.Quantity>5 or shoporderl0_.UnitPrice>=100.5) and (shoporderl0_.Description is not null) and shoporderl0_.ProductId<>3",
-      "seconds": 0.03,
+      "seconds": 0.01,
       "notes": []
     }
   ]

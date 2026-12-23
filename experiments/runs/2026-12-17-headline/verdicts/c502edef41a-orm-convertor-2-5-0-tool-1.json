@@ -4,6 +4,7 @@
   "input": "matrix/WindowAggregate-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

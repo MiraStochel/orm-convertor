@@ -22,6 +22,8 @@ public class EFCoreLinqQueryBuilder : AbstractLinqQueryBuilder
 {
     public override TargetFrameworkDescriptor Descriptor => EFCoreDescriptor.Instance;
 
+    protected override IReadOnlyList<string> FileUsings => ["Microsoft.EntityFrameworkCore"];
+
     /// <summary>What LINQ does not speak goes out as native SQL through SqlQuery or FromSql (decision 113).</summary>
     protected override AbstractQueryBuilder NativeSqlBuilder() => new EFCoreNativeSqlQueryBuilder();
 

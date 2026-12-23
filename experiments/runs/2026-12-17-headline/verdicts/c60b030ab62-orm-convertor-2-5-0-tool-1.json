@@ -4,6 +4,7 @@
   "input": "matrix/JoinOverTwoColumns-MyBatis",
   "target": "Hibernate",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "JavaQuery.java",

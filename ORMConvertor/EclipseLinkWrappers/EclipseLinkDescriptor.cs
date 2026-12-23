@@ -98,6 +98,7 @@ public static class EclipseLinkDescriptor
         // hint to a query whose grouping key carries a literal, and that query alone (the
         // Java suite measures it over the category GroupingByAnExpression).
         BindsLiterals: true,
+        QueryImports: ["org.eclipse.persistence.config.HintValues", "org.eclipse.persistence.config.QueryHints"],
         InlineLiteralsCall: ".setHint(QueryHints.BIND_PARAMETERS, HintValues.FALSE)",
 
         // Measured against 5.0.0 when a foreign key column without an attribute began to be

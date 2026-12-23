@@ -159,7 +159,7 @@ REPORT:
     "ShopContext calls ApplyConfigurationsFromAssembly; the input holds only ShopProductConfiguration, so the configurations of ShopCustomer and Payment are not known.",
     "FindCardPayments: the discriminator value of CardPayment is configured outside the input; it is a parameter (cardDiscriminator), not a guess.",
     "FindCustomersByName: the column of ShopCustomer.Name is not stated in the input; ShopCustomers has both Name and DisplayName. Name is assumed by convention, which a configuration not in the input may override.",
-    "FindProductPage: Page() of Shop.Infrastructure is not in the input; its paging (first page 0 or 1) is unknown, so the method is not translated.",
+    "FindProductPage: Page() of Shop.Infrastructure is not in the input; what it skips and takes (whether the first page is 0 or 1, whether it reads a row more than the page) is unknown, so the method is not translated.",
     "FindPremiumProducts: PricingPolicy.PremiumThreshold is not in the input; it is a parameter."
   ]
 }

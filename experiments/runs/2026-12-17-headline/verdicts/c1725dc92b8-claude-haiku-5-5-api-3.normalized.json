@@ -4,6 +4,7 @@
   "input": "matrix/LikeWithAnEscapedWildcard-Hibernate",
   "target": "EFCore",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.cs",

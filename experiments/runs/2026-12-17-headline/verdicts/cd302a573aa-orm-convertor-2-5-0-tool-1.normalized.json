@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-Hibernate-M2",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "JavaQuery.java",
@@ -86,7 +87,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT m.MemberId, m.FullName\nFROM x_cd302a573aa_orm_convertor_2_5_0_tool_1_n.Members AS m\nWHERE m.City = N'Plzeň'",
-      "seconds": 0.08,
+      "seconds": 0.11,
       "notes": []
     },
     {
@@ -112,7 +113,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (3) WITH TIES t.TicketId, t.Seats\nFROM x_cd302a573aa_orm_convertor_2_5_0_tool_1_n.Tickets AS t\nORDER BY t.Seats DESC",
-      "seconds": 0.01,
+      "seconds": 0.05,
       "notes": []
     },
     {

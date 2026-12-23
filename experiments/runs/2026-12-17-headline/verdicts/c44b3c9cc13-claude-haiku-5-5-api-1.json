@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M2",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "Venue.java",
@@ -88,7 +89,7 @@
       ],
       "error": null,
       "sql": "SELECT t1.EventId, t1.IsCancelled, t1.Capacity, t1.StartsAt, t1.Title, t1.VenueId FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Tickets t0, x_c44b3c9cc13_claude_haiku_5_5_api_1.Events t1 WHERE ((t0.Seats >= ?) AND (t0.EventId = t1.EventId))\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Venues WHERE (VenueId = ?)\n\tbind => [2]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Venues WHERE (VenueId = ?)\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Venues WHERE (VenueId = ?)\n\tbind => [1]",
-      "seconds": 0.03,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -100,7 +101,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.TicketId, t1.MemberId FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Tickets t0 LEFT OUTER JOIN x_c44b3c9cc13_claude_haiku_5_5_api_1.Members t1 ON (t1.MemberId = t0.MemberId)",
-      "seconds": 0.02,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -112,7 +113,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.MemberId, t0.City, t0.FullName FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Tickets t1 LEFT OUTER JOIN x_c44b3c9cc13_claude_haiku_5_5_api_1.Members t0 ON (t0.MemberId = t1.MemberId) WHERE (t1.Seats >= ?)\n\tbind => [2]",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": ["a row is null and the item states 2 fields"]
     },
     {
@@ -127,7 +128,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT TOP (2) [u].[Label]\nFROM (\n    SELECT [v].[Name] AS [Label]\n    FROM [x_c44b3c9cc13_claude_haiku_5_5_api_1].[Venues] AS [v]\n    WHERE [v].[City] = N'Brno'\n    UNION ALL\n    SELECT [e].[Title] AS [Label]\n    FROM [x_c44b3c9cc13_claude_haiku_5_5_api_1].[Events] AS [e]\n    WHERE [e].[Capacity] >= 500\n) AS [u]\nORDER BY [u].[Label] DESC",
-      "seconds": 0.01,
+      "seconds": 0.07,
       "notes": []
     },
     {
@@ -139,7 +140,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.TicketId, t1.FullName FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Tickets t0 LEFT OUTER JOIN x_c44b3c9cc13_claude_haiku_5_5_api_1.Members t1 ON (t1.MemberId = t0.MemberId)",
-      "seconds": 0.01,
+      "seconds": 0.05,
       "notes": []
     },
     {
@@ -155,7 +156,7 @@
       ],
       "error": null,
       "sql": "SELECT t0.EventId, AVG(t1.Seats) FROM x_c44b3c9cc13_claude_haiku_5_5_api_1.Events t0, x_c44b3c9cc13_claude_haiku_5_5_api_1.Tickets t1 WHERE (t1.EventId = t0.EventId) GROUP BY t0.EventId",
-      "seconds": 0.01,
+      "seconds": 0.03,
       "notes": []
     }
   ]

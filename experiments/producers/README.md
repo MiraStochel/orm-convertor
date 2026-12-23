@@ -7,7 +7,7 @@ One file per producer: `producers/<key>.json`. The file fixes the settings of th
 - A field that does not apply is left out.
 - A price list is part of the file: prices per million tokens, the date, and the address they were read from.
 - [`examples/`](examples/) holds one file per protocol a driver serves, with placeholder values, and two of `openai` (`api` and `local`). An example is no producer of a run. A file of `manual` is in the form of `chatgpt-web.json`.
-- A key is `<vendor or model>-<channel>`: `claude-opus-5-5-api`, `chatgpt-web`. The tool's key carries its release: `orm-convertor-2-5-0-tool`.
+- A key is `<vendor or model>-<channel>`: `claude-opus-5-5-api`, `chatgpt-web`. The tool's key carries its release: `orm-convertor-2-5-1-tool`.
 
 ## The producers
 
@@ -15,18 +15,22 @@ Every method tried before this method has a file: the channels of the runs [`PRE
 
 | Key | Channel | Protocol | Model | Tried before |
 |---|---|---|---|---|
-| [`orm-convertor-2-5-0-tool`](orm-convertor-2-5-0-tool.json) | `tool` | `orm-convertor-http` | the tool, release `2.5.0` | the rehearsals of this folder ran the driver against instances of the working tree, never of a release |
+| [`orm-convertor-2-5-1-tool`](orm-convertor-2-5-1-tool.json) | `tool` | `orm-convertor-http` | the tool, release `2.5.1`, its queries as whole files (`extra.wholeFiles`) | no |
+| [`orm-convertor-check-tool`](orm-convertor-check-tool.json) | `tool` | `orm-convertor-http` | the tool built from the working tree by `tool/check.compose.yml`: for a check in a rehearsal, never a measured version | no |
+| [`orm-convertor-2-5-0-tool`](orm-convertor-2-5-0-tool.json) | `tool` | `orm-convertor-http` | the tool, release `2.5.0`: the producer of the runs of version 1 | in the three runs of version 1 |
 | [`claude-fable-5-2-api`](claude-fable-5-2-api.json) | `api` | `anthropic` | `claude-fable-5-2` | the channel `api` with Claude Fable 5.1 (2026-11-05), through the vendor's endpoint compatible with OpenAI. Fable 5.2 not tried |
 | [`claude-opus-5-5-api`](claude-opus-5-5-api.json) | `api` | `anthropic` | `claude-opus-5-5` | not over the API; through Claude Code, below |
 | [`claude-sonnet-5-5-api`](claude-sonnet-5-5-api.json) | `api` | `anthropic` | `claude-sonnet-5-5` | no |
 | [`claude-haiku-5-5-api`](claude-haiku-5-5-api.json) | `api` | `anthropic` | `claude-haiku-5-5` | no |
+| [`gpt-6-2-sol-api`](gpt-6-2-sol-api.json) | `api` | `openai` | `gpt-6.2-sol` | no: no request was sent with the file |
 | [`qwen3-5-9b-local`](qwen3-5-9b-local.json) | `local` | `openai` | Qwen3.5-9B, Q4_K_M, on llama.cpp | the pilot (2026-11-01), on the same server and weight file |
+| [`qwen3-5-9b-local-64k`](qwen3-5-9b-local-64k.json) | `local` | `openai` | the same, with twice the context and the cap | `qwen3-5-9b-local` in `runs/2026-12-17-channels` |
 | [`claude-fable-5-2-subscription`](claude-fable-5-2-subscription.json) | `subscription` | `client` | `claude-fable-5-2` in Claude Code | Claude Code with Claude Fable 5.1 (2026-11-03), the requests captured as here |
 | [`claude-opus-5-5-subscription`](claude-opus-5-5-subscription.json) | `subscription` | `client` | `claude-opus-5-5` in Claude Code | Claude Code with Claude Opus 5.5 (2026-11-06) |
 | [`codex-subscription`](codex-subscription.json) | `subscription` | `manual` | what OpenAI Codex names | tried by hand, with no record in git (`PRELIMINARY.md`). No driver of this folder ran it |
 | [`chatgpt-web`](chatgpt-web.json) | `web` | `manual` | what the ChatGPT frontend names | by hand in the free tier (2026-10-26), with no record in git (`PRELIMINARY.md`) |
 
-The model files of `api` take their values from the vendor's documentation of 2026-12-17: the model ids and their output maximum from [the overview of the models](https://platform.claude.com/docs/en/about-claude/models/overview), the training data cutoff from the overview of the models, the levels of `effort` from [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), the prices from [Pricing](https://platform.claude.com/docs/en/about-claude/pricing).
+The files of the Anthropic models of `api` take their values from the vendor's documentation of 2026-12-17: the model ids and their output maximum from [the overview of the models](https://platform.claude.com/docs/en/about-claude/models/overview), the training data cutoff from the overview of the models, the levels of `effort` from [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), the prices from [Pricing](https://platform.claude.com/docs/en/about-claude/pricing).
 
 | Setting | Value | Reason |
 |---|---|---|
@@ -37,40 +41,64 @@ The model files of `api` take their values from the vendor's documentation of 20
 | `temperature` | left out | the API version `2026-10-21` rejects it on every model; the run records the default |
 | `prices` | Fable 5.2 8 / 40, Opus 5.5 4 / 20, Sonnet 5.5 2 / 10, Haiku 5.5 0.10 / 0.50 USD per million tokens in / out | Haiku 5.5 is priced by the length of the prompt: 0.50 / 2.50 for a prompt of more than 100 000 tokens, which the file holds as the tier `prices.above`. The longest prompt of a cell of 2026-12-17 has about 70 000 tokens by the estimate of four characters per token, but a request of the loop of `tools` carries the turns before it |
 
+### The second vendor
+
+`gpt-6-2-sol-api` is a model of OpenAI, so that a result over the models of one vendor can be told from a result over models (METHODOLOGY 11, 12). Its values were read on 2026-12-22 from the vendor's documentation (`developers.openai.com/api/docs`):
+
+| Setting | Value | Source and reason |
+|---|---|---|
+| `model` | `gpt-6.2-sol` | [the page of the model](https://developers.openai.com/api/docs/models/gpt-6.2-sol): Chat Completions with streaming, 1 050 000 tokens of context. The one model of the vendor at the price of Claude Sonnet 5.5 |
+| `maxTokens`, `extra.outputCapField` | 128 000 as `max_completion_tokens` | the page of the model; reasoning models reject `max_tokens`, and the cap holds the reasoning too |
+| `effort` | `high` | as for every model of a vendor that takes it (METHODOLOGY 9); the default is `medium` |
+| `temperature` | left out | the vendor's guide of the model says to omit it |
+| `trainingCutoff` | `2026-06-01` | the page of the model |
+| `prices` | 2 / 10 USD per million tokens in / out, 4 / 15 for a request above 272 000 input tokens | [Pricing](https://developers.openai.com/api/docs/pricing) |
+| `extra.prompt_cache_options` | `{ "mode": "explicit" }` | [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching): without a breakpoint the request uses no cache, so no cache write is billed at a higher rate |
+| `servesTools` | `false` | the vendor offers this model tool calls over its Responses API alone, which no driver serves |
+
 ### The machine rate
 
-`orm-convertor-2-5-0-tool` and `qwen3-5-9b-local` carry `machine`: 30 W and 0.2 USD per kWh. The cost of a conversion and of a local attempt is machine time × that rate ([`METHODOLOGY.md`](../METHODOLOGY.md), 8), about 0.0000017 USD a second.
+The files of the tool and both files of Qwen3.5-9B carry `machine`: 30 W and 0.2 USD per kWh. The cost of a conversion and of a local attempt is machine time × that rate ([`METHODOLOGY.md`](../METHODOLOGY.md), 8), about 0.0000017 USD a second.
 
 - 0.2 USD per kWh is the price of electricity at the site (5 CZK per kWh).
-- 30 W is an estimate of the draw of the measuring machine under load, a notebook with a processor of 15 W, not a measurement. The cost it gives is an order of magnitude.
+- 30 W is an upper bound of the draw of the measuring machine under load, a notebook with a processor of 15 W. Measured on 2026-12-22 by the energy counters of the processor (RAPL, `\Energy Meter(RAPL_Package0_PKG)\Energy` of Windows), windows of 11 s on mains power: 12.5 to 12.8 W while the tool converts one input after another (about 230 conversions a second), 12.1 to 12.3 W with four threads busy, 6.5 W in the one window without other load. The counters see the processor alone; the memory, the disk, the display and the loss of the charger are not measured, and the rate leaves 17 W for them. The rate stays at 30 W, so the cost of the tool and of the local model is overstated rather than understated, by a factor of 2.4 at most, and stays comparable between the runs.
 - The runs of 2026-12-17 were made before the block was set: their rows of the tool have no cost, and their `deviations` name it.
 
 ### The local server
 
-`qwen3-5-9b-local` needs a server the site starts before the first attempt. Its settings go into `environment` of the run manifest (METHODOLOGY 5.3), with the hardware and the processor state.
+`qwen3-5-9b-local` and `qwen3-5-9b-local-64k` need a server the site starts before the first attempt. Both run the same model with the same sampling and differ in the server's context, the output cap, the bound of a prompt and the time bound of a request. The settings of the server go into `environment` of the run manifest (METHODOLOGY 5.3), with the hardware and the processor state.
 
 | Part | Value |
 |---|---|
 | weights | `Qwen3.5-9B-Q4_K_M.gguf` of `unsloth/Qwen3.5-9B-GGUF` (a quantization of `Qwen/Qwen3.5-9B`, Apache 2.0), 5 680 522 464 bytes, SHA-256 `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8`. The file is not in git |
 | server | `ghcr.io/ggml-org/llama.cpp:server` at `sha256:e67d88af487390098c76d7982b1761484339fa147b7e41d3c64ae1318759f78b` (build `b12030-a91eab67d`), on the CPU |
-| flags | `-c 32768 -t 4 --load-mode none --jinja`, and no flag of sampling: the request carries every setting of the file (temperature, `top_p`, `top_k`, `min_p`, `presence_penalty`, `repeat_penalty`, the seed, the cap, `chat_template_kwargs` with thinking off). The settings are the model card's for its non-thinking mode (Best Practices of `Qwen/Qwen3.5-9B`, read 2026-12-20). Thinking is off and the cap is 8 192 tokens so that a run ends in about a night: on this processor the model reads about 13 tokens a second and writes about 3 (the pilot of 2026-11-01), and with thinking an attempt writes tens of thousands of tokens; the pilot's replies never needed 4 000. `presence_penalty` 1.5 is the card's means against endless repetition, which ran 12 of the pilot's 39 attempts to the cap. The context of 32 768 tokens leaves 24 576 for the prompt, at 3.5 characters a token 86 000 characters (`maxPromptCharacters`): the server's tokenizer counted 3.57 to 4.23 characters a token over the 42 prompts of the channels list, so the bound admits 36 of them, every cell of the adversarial populations and of `untranslatable` and 4 of the 10 of `external`, the longest with 21 029 tokens. The rehearsal of 2026-12-20 measured the rest (*The rehearsal of the local server*, below). |
-| address | `http://127.0.0.1:8080/v1`, the file's `url` |
+| sampling | no flag: the request carries every setting of the file (temperature, `top_p`, `top_k`, `min_p`, `presence_penalty`, `repeat_penalty`, the seed, the cap, `chat_template_kwargs` with thinking off), the settings the model card gives for its non-thinking mode (Best Practices of `Qwen/Qwen3.5-9B`, read 2026-12-20). Thinking stays off so that a run ends in a day or two: with thinking an attempt writes tens of thousands of tokens |
+| flags of `qwen3-5-9b-local` | `-c 32768 -t 4 --load-mode none --jinja` |
+| flags of `qwen3-5-9b-local-64k` | `-c 65536 -t 4 --load-mode none --jinja --cache-ram 0`. `--cache-ram 0` turns off the server's own cache of earlier prompts, 8 GiB by default in this build, which `cache_prompt: false` of the request does not turn off and which grows the memory of the container past the limit of the VM; the cache serves only a prompt sent again, so the flag changes no reply |
+| address | `http://127.0.0.1:8080/v1`, the files' `url` |
 
-#### The rehearsal of the local server
+| Setting | `qwen3-5-9b-local` | `qwen3-5-9b-local-64k` |
+|---|---|---|
+| context of the server | 32 768 tokens | 65 536 tokens |
+| `maxTokens` | 8 192 | 16 384 |
+| `maxPromptCharacters` | 86 000: 24 576 tokens at 3.5 characters a token; 36 of the 42 cells of the channels list | 172 000: 49 152 tokens at 3.5 characters a token; 40 of the 42 |
+| `extra.timeoutSeconds` | 7 200 | 28 800, so that the cap and not the clock ends an attempt |
+| a run of the channels list | 16.5 hours (2026-12-21) | about two days, estimated from the speeds below |
 
-On 2026-12-20, before the producer's first attempt of `runs/2026-12-17-channels`, with the flags above, over scratch runs of cells of the channels list (three attempts made to the end over two cells, a fourth stopped; not kept):
+#### What the settings rest on
+
+Measured on the site's machine (Intel Core i7-1065G7, the Docker VM with 4 processors and 11.7 GiB, turbo on) from 2026-12-20 to 2026-12-22, with this server and weight file:
 
 | Measured | Value |
 |---|---|
-| memory of the container | 6.6 GiB after the model is loaded, 7.5 GiB at most with 19 687 tokens in the context, of the 11.7 GiB of the Docker VM |
-| tokens of the longest admitted prompt | 21 029 by the server's tokenizer (`cb706197e76`, 75 102 characters), with the chat template and thinking off; with the cap 29 221 of the 32 768 |
-| identity | the two attempts of `c1d438ba7aa` gave byte-identical replies (3 631 tokens in, 2 691 out), on two different slots of the server |
-| replies cut at the cap | one of the two cells: the excerpt `chinook-EFCore` to NHibernate wrote its files and the start of its report in about 6 200 tokens and then repeated the lines of its `assumptions` to the cap of 8 192, as in the pilot; `presence_penalty` 1.5 does not prevent it |
-| speed, turbo on | reading 15 to 18 tokens a second, writing 2.1 to 2.9 (the more context, the slower); an attempt took 18 minutes with a short prompt and a short reply and 79 minutes with 11 496 tokens in and the cap reached |
+| memory of the container | the model and its buffers about 5.6 GiB, the context about 1 GiB per 32 768 tokens: 6.6 GiB loaded at `-c 32768`, 7.6 GiB at `-c 65536`, 9.6 GiB at `-c 131072`; `-c 262144` does not load. Up to about 1 GiB more while the model writes. Without `--cache-ram 0` the memory grows with every request to the limit of the VM, and the kernel ends the server |
+| tokens of a prompt | the server's tokenizer, with the chat template and thinking off, counts 3.57 to 4.23 characters a token over the 42 prompts of the channels list: 1.7 to 4.9 thousand tokens for the cells of the adversarial populations and of `untranslatable`, 13 to 37 thousand for 8 cells of `external`, 67 thousand for the two of `cofoundry-EFCore` |
+| length of a complete reply | replies of this model that end before the cap: 600 to 7 000 tokens. Replies of Claude Sonnet 5.5 and Claude Opus 5.5 to the cells of `external` (characters / 4): 6 to 23 thousand tokens, 14 to 36 thousand for `cofoundry-EFCore` |
+| speed | reading about 15 tokens a second up to 5 thousand tokens of prompt, 11 at 21 thousand; writing about 0.30 s a token plus 0.017 ms for every token already in the context, so 3.3 tokens a second after a short prompt and 1.5 after one of 21 thousand. The longest prompt `qwen3-5-9b-local-64k` admits, with a reply at its cap, takes about 5.5 hours |
+| identity | two attempts of one cell gave byte-identical replies (3 631 tokens in, 2 691 out), on two slots of the server: one attempt per cell |
+| replies that loop | of the 36 attempts of `qwen3-5-9b-local` in `runs/2026-12-17-channels`, two repeated the assumptions of their report after their files until the cap; `presence_penalty` 1.5 does not prevent it |
 
-By these speeds the 36 cells take about a day and a half, not the 13 hours estimated from the pilot: the replies that loop to the cap take the most of it.
-
-In the run of 2026-12-21 (`runs/2026-12-17-channels`) the 36 attempts took 16.5 hours. The memory of the container grew with every request up to the 11.7 GiB of the VM, and the kernel ended the server three times: this build of the server keeps the states of earlier prompts in a cache of its own of up to 8 GiB (`--cache-ram`, default 8192 MiB), which `cache_prompt: false` of the request does not turn off. A server started for a later run adds `--cache-ram 0`; the cache only serves a prompt sent again, so the flag changes no reply.
+The cells of `cofoundry-EFCore` stay out of both: their prompt with a complete reply needs about 100 000 tokens of context, and an attempt would take 10 to 22 hours.
 
 The variant `tools` over this server was not tried. Whether the server streams tool calls in the form the driver reads is checked in a rehearsal before a run gives it cells of `tools`.
 
@@ -82,13 +110,12 @@ A value that could not be read from an official source or measured is not in a f
 |---|---|---|
 | `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. The files hold the context of Claude Code 2.1.353, measured on 2026-12-19; another version of the client is measured again |
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
-| the memory the server takes, the tokens of the longest prompt, the identity of two attempts, the share of replies that loop to the cap | rehearsal of `qwen3-5-9b-local`, run manifest | measured on 2026-12-20 (*The rehearsal of the local server*, above); the share of loops of a run is in its ledger |
-| `trainingCutoff` | `qwen3-5-9b-local` | its vendor states none; the summary says "not stated" |
-| `extra.stopCommand`, `startCommand` and their `NoSchema` pair | `orm-convertor-2-5-0-tool` | commands of the site; without them `--cold` is refused |
+| the memory the server takes, the tokens of the longest prompt, the identity of two attempts, the share of replies that loop to the cap | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k`, run manifest | measured from 2026-12-20 to 2026-12-22 (*What the settings rest on*, above); the share of loops of a run is in its ledger |
+| `trainingCutoff` | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k` | its vendor states none; the summary says "not stated" |
 | `maxTokens` | the files of `api` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |
 | the prices | the files of `api` | a price holds for its date. They are read again on the day of the attempts (METHODOLOGY 8) |
 | the retention of the organization | `claude-fable-5-2-*` | Fable 5.2 requires a retention of 30 days; an organization under zero data retention gets an error |
-| the environment variables | the site | `ANTHROPIC_API_KEY`, `EXPERIMENTS_CLIENT_FOLDER`, `EXPERIMENTS_CATALOG_CONNECTION` |
+| the environment variables | the site | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `EXPERIMENTS_TOOL_COMMIT`, `EXPERIMENTS_CLIENT_FOLDER`, `EXPERIMENTS_CATALOG_CONNECTION` |
 | the model and its effort | ledger of `codex-subscription` and `chatgpt-web` | named by the client or the frontend at the time of the attempt |
 | the training cutoff | `environment.json` of the package of `codex-subscription` and `chatgpt-web` | that of the model the client or the frontend names, where its vendor states one; the import writes it into `trainingCutoffs` of `run.json` |
 
@@ -117,6 +144,8 @@ A producer can be added before the freeze, and after it with `exp run add-produc
 | `version` | version or date of the model. For the tool: its released version |
 | `trainingCutoff` | the training cutoff of the model as its vendor states it: a month `2026-06` or a day `2026-06-30`. Left out where none is stated. `exp run init` copies it into `trainingCutoffs` of `run.json`, and the summary splits correctness by it (METHODOLOGY 3.4) |
 | `maxPromptCharacters` | the longest rendered prompt the producer takes, in characters. `exp run init` and `exp run add-producer` give it no row of a cell whose prompt is longer and list the cell in `excludedCells` of `run.json` (METHODOLOGY 3.3) |
+| `servesTools` | `false`: the vendor gives the model no tool calls over the protocol, so the producer gets no cell of `tools`. Default `true` |
+| `check` | `true`: a build that is no released version. `exp run init` and `exp run add-producer` take the producer into a rehearsal alone |
 | `prices` | `date`, `source`, `usdPerMillionIn`, `usdPerMillionOut`, and optionally `above`: `{ "inputTokens", "usdPerMillionIn", "usdPerMillionOut" }`, the prices of a request whose input tokens are above `inputTokens`, applied to that request as a whole. An attempt of `tools` prices each of its requests on its own |
 | `machine` | `watts`, `usdPerKwh`: power draw of the site's machine and its price of electricity |
 | `extra` | settings of the protocol, below |
@@ -128,6 +157,7 @@ A producer can be added before the freeze, and after it with `exp run add-produc
 | `url` | base address of the endpoint, up to and without `/chat/completions`: `https://…/v1`, `http://127.0.0.1:8080/v1` |
 | `apiKeyVariable` | environment variable with the key. Left out for a local server without one |
 | `temperature`, `maxTokens`, `seed`, `effort` | sent as `temperature`, `max_tokens`, `seed`, `reasoning_effort` where set |
+| `extra.outputCapField` | the field that carries `maxTokens`: `max_tokens` (default) or `max_completion_tokens` |
 | `prices` | channel `api`: the cost is tokens × prices |
 | `machine` | channel `local`: the cost is machine time × machine rate |
 | `extra.<field>` | any other field is merged into the request body: `"cache_prompt": false` |
@@ -182,13 +212,14 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 
 | Field | Meaning |
 |---|---|
-| `url` | instance for the variants `schema`, `tools` and `docs` (the tool takes a cell of either as one of `schema`), with the path base: `http://localhost:5072/orm` |
+| `url` | instance for the variants `schema`, `few-shot`, `tools` and `docs` (the tool takes a cell of the last three as one of `schema`), with the path base: `http://localhost:5072/orm` |
 | `version` | released version of the tool. The driver refuses an instance that reports another |
 | `machine` | the cost of a conversion is its time × the machine rate |
 | `extra.urlNoSchema` | instance for the variant `no-schema`, started without a catalog connection |
 | `extra.catalogConnection` | ADO.NET connection string of the database the first instance reads its catalog from. It names the database. The driver drops and creates tables in it. The driver refuses a string with a password |
 | `extra.catalogConnectionVariable` | instead: the environment variable that holds the connection string, for a server that needs a password |
 | `extra.catalogSchema` | default `exp`. A plain identifier that no input uses as a schema name |
+| `extra.wholeFiles` | `true` asks the tool for every query of C# or Java as a whole source file, with its namespace or package, its imports and a type around the method. The interface has the field from the release `2.5.1`; left out, it is not sent, as in the runs of `2.5.0` |
 | `extra.warmRepeats` | default: until at least 3 requests and 1 s |
 | `extra.stopCommand`, `extra.startCommand`, `extra.readyUrl` | for `--cold`, instance of `url` |
 | `extra.stopCommandNoSchema`, `extra.startCommandNoSchema`, `extra.readyUrlNoSchema` | for `--cold`, instance of `urlNoSchema` |
@@ -196,11 +227,11 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 | `extra.readyTimeoutSeconds` | for `--cold`: the longest the instance may take after its start command to answer the ready address. Default 120 |
 | `extra.timeoutSeconds` | per request. Default 600 |
 
-**The build of the instances.** The tool reports in `toolVersion` its version number alone (`2.5.0`), not the commit it was built from, so the driver cannot tell a build of the release tag from a build of a later tree that carries the same number. A run measures a released version ([`METHODOLOGY.md`](../METHODOLOGY.md), 9 and 10), so before the first attempt the operator:
+**The build of the instances.** The two instances are containers of one image, which [`../tool/compose.yml`](../tool/compose.yml) builds from the release commit of the public repository, by the Dockerfile that commit ships: nothing of the working tree goes into it. `EXPERIMENTS_TOOL_COMMIT` names the commit in full and has no default, `EXPERIMENTS_TOOL_VERSION` the release (default `2.5.1`); the pair of `2.5.0` is in the head of the file. The tool reports in `toolVersion` its version number alone (`2.5.1`), so the build, not a check at run time, ties the instances to the release. Before the first attempt the operator:
 
-1. checks out the tag the producer file names (`git worktree add <folder> <version>`) and publishes the application from that checkout (`dotnet publish <folder>/ORMConvertor/ORMConvertorAPI/ORMConvertorAPI.csproj -c Release -o <publish folder>`);
-2. starts both instances from that publish folder, the one of `url` with the catalog connection and the one of `urlNoSchema` without it;
-3. reads the informational version of the published `ORMConvertorAPI.dll`, which carries `+<commit>` after the number (PowerShell: `(Get-Item <publish folder>/ORMConvertorAPI.dll).VersionInfo.ProductVersion`), and checks that the commit is the one the tag names (`git rev-list -n 1 <version>`);
-4. writes that commit into `sites` of `run.json`, beside the site.
+1. starts the SQL Server of the judges and creates the catalog database ([`../README.md`](../README.md), *Setting up a machine*);
+2. builds and starts the instances: `export EXPERIMENTS_TOOL_COMMIT=$(git rev-parse 2.5.1^0)`, once the tag is in the public repository, then `docker compose -f tool/compose.yml up -d --build --wait`. `tool-schema` reads its catalog from `ExperimentsCatalog` over the network of the judges' server, `tool-no-schema` has no catalog connection;
+3. writes into `sites` of `run.json` the commit of the build and the id of the image (`docker image inspect -f {{.Id}} experiments-tool:2.5.1`).
 
-An instance started from the working tree, or with `dotnet run`, is no measured version, whatever it reports.
+The driver restarts a container with `docker stop` and `docker start` for `--cold` (the commands of the producer file). An instance started from the working tree, or with `dotnet run`, is no measured version, whatever it reports. To see before a release what a change of the tool moves, [`../tool/check.compose.yml`](../tool/check.compose.yml) builds the working tree under names and ports of its own (5082 and 5083), and the producer `orm-convertor-check-tool` attempts it in a rehearsal alone. It writes into the same catalog schema as the producers of the releases, so one of them runs at a time. The runs of protocol version 1 timed instances published on the host from a checkout of the tag, with the catalog on SQL Server LocalDB; their `run.json` says so.
+

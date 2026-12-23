@@ -4,6 +4,7 @@
   "input": "external/keycloak-Hibernate",
   "target": "EclipseLink",
   "normalized": true,
+  "server": null,
   "files": [
     {
       "name": "ClientAttributeEntity.java",

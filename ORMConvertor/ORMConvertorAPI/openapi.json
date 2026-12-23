@@ -3,7 +3,7 @@
   "info": {
     "title": "ORMConvertor",
     "description": "The REST interface of ORMConvertor, a tool that translates entities, mappings and queries between Dapper, NHibernate, EF Core, Hibernate, EclipseLink and MyBatis.\n\nPaths are relative to the path base `/orm`. Enums travel as numbers, in requests and in responses; the schema of every enum lists its values with their names, and `GET /required-content` names every framework beside its number. A request the tool refuses answers `400` with RFC 9457 problem details whose `detail` says what to change; a body that is not JSON of the request's shape gets an empty `400` from the framework.",
-    "version": "2.5.0"
+    "version": "2.5.1"
   },
   "servers": [
     {
@@ -1099,6 +1099,11 @@
                 "$ref": "#/components/schemas/SourceSqlDialect"
               }
             ]
+          },
+          "wholeFiles": {
+            "type": "boolean",
+            "description": "Whether a query comes as a whole source file rather than as a bare method, optional (decision 267). Omitted or `false`, the artifact is the method, for the caller to put into a class of its own; `true` puts around it the namespace of the entities, the imports and a type named after the method - for MyBatis the mapper interface its document names -, so that the artifact compiles beside the entities as it is.",
+            "default": false
           }
         },
         "description": "One conversion: the direction and the input units. Everything else a conversion depends on - the catalog connection, the parse limits - is a fact of the instance and is not taken from the request (decisions 030 and 092)."

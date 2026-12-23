@@ -165,6 +165,17 @@ class DecimalLiteralClaimsTest {
                 jpql("select d.up * 1.5E6, function('SQL_VARIANT_PROPERTY', d.up * 1.5E6, 'BaseType') from ElDecimalLiteral d where d.id = 3", false));
     }
 
+    /** Every spelling of a number with a fraction is a float on the server (decision 265), the one with an exponent among them; so is a whole number written with one. */
+    @Test
+    void aNumberWithAFractionOrAnExponentIsAFloatOnTheServer() {
+        for (String number : List.of("1.5", "1.5d", "1.5f", "1.5E0")) {
+            assertEquals(List.of("float:String"), jpql("select function('SQL_VARIANT_PROPERTY', d.up * " + number + ", 'BaseType') from ElDecimalLiteral d where d.id = 3", false), number);
+            assertEquals(List.of("2.1666666666666665:Double"), jpql("select avg(d.score + " + number + ") from ElDecimalLiteral d where d.owner = 1", false), number);
+        }
+        assertEquals(List.of("0:Integer"), jpql("select d.up / 2 from ElDecimalLiteral d where d.id = 1", false));
+        assertEquals(List.of("0.5:Double"), jpql("select d.up / 2E0 from ElDecimalLiteral d where d.id = 1", false));
+    }
+
     /** The rejected alternative: the whole value converted into a decimal rounds the floating-point value where the source cuts the decimal off. */
     @Test
     void theWholeValueConvertedRoundsWhereTheSourceCutsOff() {

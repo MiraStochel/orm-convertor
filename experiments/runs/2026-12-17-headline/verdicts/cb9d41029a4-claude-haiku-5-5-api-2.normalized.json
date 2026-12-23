@@ -4,6 +4,7 @@
   "input": "adversarial-model/Hibernate-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -157,7 +158,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT t0.ProductId, t0.ProductName FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopProducts t0, x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId, t0.ProductName HAVING (? < COUNT(DISTINCT(t0.UnitPrice)))\n\tbind => [1]",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": []
     },
     {
@@ -169,7 +170,7 @@
       "extraRows": [],
       "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopOrderLines\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near the keyword 'ELSE'.\nError Code: 156\nCall: SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]\nQuery: ReportQuery(referenceClass=ShopOrderLine sql=\"SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopOrderLines\") ---> SQLServerException: Incorrect syntax near the keyword 'ELSE'.",
       "sql": "SELECT LineNumber, CASE  ELSE CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END END FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -201,7 +202,7 @@
       ],
       "error": null,
       "sql": "SELECT CarrierId, Code FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopCarriers",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -245,7 +246,7 @@
       "extraRows": [],
       "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Type String is not a defined system type.\nError Code: 243\nCall: SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopProducts\n\tbind => [ #]\nQuery: ReportQuery(referenceClass=ShopProduct sql=\"SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopProducts\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Type String is not a defined system type.\nError Code: 243\nCall: SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopProducts\n\tbind => [ #]\nQuery: ReportQuery(referenceClass=ShopProduct sql=\"SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopProducts\") ---> SQLServerException: Type String is not a defined system type.",
       "sql": "SELECT ProductId, ((ProductName + ?) + CAST(ProductId AS String)) FROM x_cb9d41029a4_claude_haiku_5_5_api_2_n.ShopProducts\n\tbind => [ #]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

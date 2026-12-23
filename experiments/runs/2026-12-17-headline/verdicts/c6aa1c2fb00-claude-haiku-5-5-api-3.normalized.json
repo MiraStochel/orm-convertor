@@ -4,6 +4,7 @@
   "input": "matrix/InListWithABoundValue-MyBatis",
   "target": "EFCore",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -53,7 +54,7 @@
       "extraRows": [],
       "error": null,
       "sql": "DECLARE @productIds1 int = 1;\r\nDECLARE @productIds2 int = 2;\r\nDECLARE @productIds3 int = 5;\r\n\r\nSELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\r\nFROM [x_c6aa1c2fb00_claude_haiku_5_5_api_3_n].[ShopOrderLines] AS [s]\r\nWHERE [s].[ProductId] IN (@productIds1, @productIds2, @productIds3)",
-      "seconds": 0.04,
+      "seconds": 0.05,
       "notes": []
     }
   ]

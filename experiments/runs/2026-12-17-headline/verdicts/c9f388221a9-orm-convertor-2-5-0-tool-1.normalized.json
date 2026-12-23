@@ -4,6 +4,7 @@
   "input": "matrix/CollectionParameter-EFCore",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.CompanyId,sol1_0.LineNumber,sol1_0.OrderId,sol1_0.Description,sol1_0.ProductId,sol1_0.Quantity,sol1_0.UnitPrice from x_c9f388221a9_orm_convertor_2_5_0_tool_1_n.ShopOrderLines sol1_0 where sol1_0.ProductId in (?,?)",
-      "seconds": 0.49,
+      "seconds": 0.48,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

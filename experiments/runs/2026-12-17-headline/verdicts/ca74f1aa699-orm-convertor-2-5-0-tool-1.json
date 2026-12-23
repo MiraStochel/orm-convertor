@@ -4,6 +4,7 @@
   "input": "adversarial-model/NHibernate-MyBatis-MF1",
   "target": "MyBatis",
   "normalized": false,
+  "server": null,
   "files": [
     {
       "name": "ShopCustomer.java",

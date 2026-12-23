@@ -1,5 +1,6 @@
 using System.Globalization;
 using Model.AbstractRepresentation.Enums;
+using Model.QueryInstructions.Conditions;
 
 namespace AbstractWrappers;
 
@@ -89,6 +90,30 @@ public static class ConstantSpelling
         => scalar == ScalarType.DateTime && text.Length > 10 && text[10] == ' '
             ? string.Concat(text.AsSpan(0, 10), "T", text.AsSpan(11))
             : text;
+
+    /// <summary>
+    /// A floating-point constant as T-SQL and JPQL write it (decision 265): with an exponent,
+    /// which is what makes SQL Server read a number as a float. Without one <c>1.5</c> is a
+    /// decimal and <c>2</c> - the text C#'s <c>2.0</c> carries - a whole number, over which a
+    /// quotient is cut off. A text that is no plain number is left as it is.
+    /// </summary>
+    public static string FloatingPoint(string text)
+    {
+        var number = text.Trim();
+        return number.Length > 0
+            && number.Any(char.IsAsciiDigit)
+            && number.All(c => char.IsAsciiDigit(c) || c is '.' or '-' or '+')
+                ? number + "E0"
+                : text;
+    }
+
+    /// <summary>
+    /// The constant a number of HQL or JPQL is: with an exponent a floating-point number, with a
+    /// fraction the scalar the language gives one, else a whole number.
+    /// </summary>
+    public static QueryConstant Number(string text, ScalarType fractional)
+        => text.IndexOfAny(['e', 'E']) >= 0 ? QueryConstant.Of(text, ScalarType.Double)
+            : QueryConstant.Of(text, text.Contains('.') ? fractional : ScalarType.Int);
 
     public static string? Moment(string text)
         => DateTime.TryParseExact(text, MomentForms, CultureInfo.InvariantCulture, DateTimeStyles.None, out var moment)

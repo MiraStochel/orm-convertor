@@ -30,6 +30,7 @@
   "items": [
     {
       "name": "FindShipmentCarriers",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -42,6 +43,7 @@
     },
     {
       "name": "FindPurchasesInState",
+      "role": "trap",
       "args": {
         "state": "SHIPPED"
       },
@@ -57,6 +59,7 @@
     },
     {
       "name": "FindClients",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [
@@ -69,6 +72,7 @@
     },
     {
       "name": "FindShipmentPurchases",
+      "role": "trap",
       "args": {},
       "ordered": false,
       "fields": [

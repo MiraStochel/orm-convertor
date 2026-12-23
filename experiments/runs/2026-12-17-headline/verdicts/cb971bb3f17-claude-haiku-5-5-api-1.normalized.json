@@ -4,6 +4,7 @@
   "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-Dapper",
   "target": "Hibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select sol1_0.CompanyId,sol1_0.LineNumber,sol1_0.OrderId,sol1_0.Description,sol1_0.ProductId,sol1_0.Quantity,sol1_0.UnitPrice from x_cb971bb3f17_claude_haiku_5_5_api_1_n.ShopOrderLines sol1_0 where sol1_0.Quantity>1 and sol1_0.ProductId in (select spl1_0.ToProductId from x_cb971bb3f17_claude_haiku_5_5_api_1_n.ShopProductLinks spl1_0 where spl1_0.FromProductId=3 or spl1_0.FromProductId in (select spl2_0.ToProductId from x_cb971bb3f17_claude_haiku_5_5_api_1_n.ShopProductLinks spl2_0 where spl2_0.FromProductId=3))",
-      "seconds": 0.05,
+      "seconds": 0.04,
       "notes": []
     }
   ]

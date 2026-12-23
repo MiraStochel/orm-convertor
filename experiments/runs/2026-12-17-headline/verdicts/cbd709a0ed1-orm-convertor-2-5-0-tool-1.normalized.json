@@ -4,6 +4,7 @@
   "input": "untranslatable/NHibernate-Dapper-U2",
   "target": "Dapper",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -113,7 +114,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_cbd709a0ed1_orm_convertor_2_5_0_tool_1_n.Payments AS p\nWHERE p.OrderId = @orderId",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -139,7 +140,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT *\nFROM x_cbd709a0ed1_orm_convertor_2_5_0_tool_1_n.ShopOrders AS o\nWHERE o.CustomerId = @customerId\nORDER BY o.PlacedAt ASC",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

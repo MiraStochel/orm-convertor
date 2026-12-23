@@ -4,6 +4,7 @@
   "input": "adversarial-model/Dapper-EclipseLink-M1",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -153,7 +154,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName\nFROM x_c745bec1e5f_claude_haiku_5_5_api_2_n.ShopProducts AS p\nINNER JOIN x_c745bec1e5f_claude_haiku_5_5_api_2_n.ShopOrderLines AS ol ON ol.ProductId = p.ProductId\nGROUP BY p.ProductId, p.ProductName\nHAVING 1 < COUNT(DISTINCT ol.UnitPrice)",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     },
     {
@@ -165,7 +166,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c745bec1e5f_claude_haiku_5_5_api_2_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {
@@ -197,7 +198,7 @@
       ],
       "error": null,
       "sql": "SELECT CarrierId, Code, Name FROM x_c745bec1e5f_claude_haiku_5_5_api_2_n.ShopCarriers",
-      "seconds": 0,
+      "seconds": 0.01,
       "notes": []
     },
     {

@@ -4,6 +4,7 @@
   "input": "matrix/GroupingByAnExpression-MyBatis",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT YEAR(o.PlacedAt) AS PlacedYear, o.CompanyId AS CompanyId, CASE WHEN o.CustomerId = 1 THEN 1 ELSE 0 END AS KeyAccount, COUNT(*) AS OrderCount\nFROM x_c72f79fa1c8_claude_haiku_5_5_api_3.ShopOrders AS o\nWHERE o.CustomerId > 0\nGROUP BY YEAR(o.PlacedAt), o.CompanyId, CASE WHEN o.CustomerId = 1 THEN 1 ELSE 0 END",
-      "seconds": 0.01,
+      "seconds": 0,
       "notes": []
     }
   ]

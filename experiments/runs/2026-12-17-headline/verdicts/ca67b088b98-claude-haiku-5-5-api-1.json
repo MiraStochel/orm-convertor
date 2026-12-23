@@ -4,6 +4,7 @@
   "input": "matrix/CoalesceInAFilter-MyBatis",
   "target": "EclipseLink",
   "normalized": false,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -69,7 +70,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT CustomerId, Name, Notes FROM x_ca67b088b98_claude_haiku_5_5_api_1.ShopCustomers WHERE (COALESCE(Notes, ?) = ?)\n\tbind => [none, none]",
-      "seconds": 0.21,
+      "seconds": 0.19,
       "notes": []
     }
   ]

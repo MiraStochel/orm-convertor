@@ -4,6 +4,7 @@
   "input": "matrix/AverageInFloatingPoint-EFCore",
   "target": "EclipseLink",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.java",
@@ -60,7 +61,7 @@
       "extraRows": [],
       "error": null,
       "sql": "SELECT ol.ProductId AS ProductId, AVG(CAST(ol.Quantity AS FLOAT)) AS AverageQuantity\nFROM x_c1745f01e95_orm_convertor_2_5_0_tool_1_n.ShopOrderLines AS ol\nGROUP BY ol.ProductId",
-      "seconds": 0.03,
+      "seconds": 0.02,
       "notes": ["the method is JavaQuery.query, the only query of the reply for the only item of the input"]
     }
   ]

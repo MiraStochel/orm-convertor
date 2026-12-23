@@ -4,6 +4,7 @@
   "input": "matrix/ScalarSubquery-Dapper",
   "target": "NHibernate",
   "normalized": false,
+  "server": null,
   "files": [],
   "reached": 0,
   "verdict": "unreadable",

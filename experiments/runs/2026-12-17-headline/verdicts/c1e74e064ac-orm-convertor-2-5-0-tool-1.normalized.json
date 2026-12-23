@@ -4,6 +4,7 @@
   "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-Dapper",
   "target": "NHibernate",
   "normalized": true,
+  "server": "16.0.4305.5",
   "files": [
     {
       "name": "ShopCustomer.cs",
@@ -94,7 +95,7 @@
       "extraRows": [],
       "error": null,
       "sql": "select shopproduc1_.ProductName as col_0_0_, count(*) as col_1_0_ from x_c1e74e064ac_orm_convertor_2_5_0_tool_1_n.ShopOrderLines shoporderl0_ inner join x_c1e74e064ac_orm_convertor_2_5_0_tool_1_n.ShopProducts shopproduc1_ on  (shopproduc1_.ProductId=shoporderl0_.ProductId) group by shopproduc1_.ProductId , shopproduc1_.ProductName order by col_1_0_ desc, shopproduc1_.ProductId asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
-      "seconds": 0.01,
+      "seconds": 0.02,
       "notes": ["2 methods are named FindOrderingByAnUnprojectedKeyUnderASlice; the one in a file of role CSharpQuery (FindOrderingByAnUnprojectedKeyUnderASliceQuery) is run"]
     }
   ]
