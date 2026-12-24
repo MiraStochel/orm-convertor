@@ -1,0 +1,45 @@
+{
+  "attempt": "c98e52f3c47-orm-convertor-2-5-1-tool-1",
+  "cell": "c98e52f3c47",
+  "input": "benchmark/ldbc-is4-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs4Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs4",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT m.CreationDate AS MessageCreationDate, COALESCE(m.Content, m.ImageFile) AS MessageContent\n        FROM x_c98e52f3c47_orm_convertor_2_5_1_tool_1.Message AS m\n        WHERE m.Id = ?",
+      "seconds": 0.06,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "attempt": "c9c1ced38db-orm-convertor-2-5-1-tool-1",
+  "cell": "c9c1ced38db",
+  "input": "benchmark/fiben-q182-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben182Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben182",
+      "status": "agrees",
+      "expected": 159997,
+      "actual": 159997,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName, oSecuritiesTransaction.HASTYPE AS oSecuritiesTransaction_hasType, oSecuritiesTransaction.HASSETTLEMENTDATE AS oSecuritiesTransaction_hasSettlementDate\n        FROM x_c9c1ced38db_orm_convertor_2_5_1_tool_1.SECURITIESTRANSACTION AS oSecuritiesTransaction\n        INNER JOIN x_c9c1ced38db_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oListedSecurity ON oSecuritiesTransaction.REFERSTO = oListedSecurity.LISTEDSECURITYID\n        INNER JOIN x_c9c1ced38db_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT oFinancialServiceAccount ON oSecuritiesTransaction.ISFACILITATEDBY = oFinancialServiceAccount.FINANCIALSERVICEACCOUNTID\n        INNER JOIN x_c9c1ced38db_orm_convertor_2_5_1_tool_1.PERSON oPerson ON oFinancialServiceAccount.ISMANAGEDBY = oPerson.PERSONID\n        WHERE oSecuritiesTransaction.HASTYPE = '1' AND oSecuritiesTransaction.HASSETTLEMENTDATE >= '2015-01-01T00:00:00' AND oSecuritiesTransaction.HASSETTLEMENTDATE <= '2018-12-31T23:59:00' AND oListedSecurity.HASTICKERSYMBOL IN (SELECT oInnerListedSecurity.HASTICKERSYMBOL AS oInnerListedSecurity_hasTickerSymbol FROM x_c9c1ced38db_orm_convertor_2_5_1_tool_1.SECURITIESTRANSACTION AS oInnerSecuritiesTransaction INNER JOIN x_c9c1ced38db_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO = oInnerListedSecurity.LISTEDSECURITYID INNER JOIN x_c9c1ced38db_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT oInnerFinancialServiceAccount ON oInnerSecuritiesTransaction.ISFACILITATEDBY = oInnerFinancialServiceAccount.FINANCIALSERVICEACCOUNTID INNER JOIN x_c9c1ced38db_orm_convertor_2_5_1_tool_1.PERSON oInnerPerson ON oInnerFinancialServiceAccount.ISMANAGEDBY = oInnerPerson.PERSONID WHERE oInnerSecuritiesTransaction.HASTYPE = '2' AND oInnerSecuritiesTransaction.HASSETTLEMENTDATE >= '2015-01-01T00:00:00' AND oInnerSecuritiesTransaction.HASSETTLEMENTDATE <= '2018-12-31T23:59:00' AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME)",
+      "seconds": 3.84,
+      "notes": []
+    }
+  ]
+}

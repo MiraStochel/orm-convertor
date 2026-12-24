@@ -1,0 +1,21 @@
+cell	input	target	variant	population	stratum
+c1cb52437c8	external/ambari-EclipseLink	EFCore	schema	external	case study|java>dotnet|ambari
+c7ea95ce3d6	external/ambari-EclipseLink	MyBatis	schema	external	case study|java>java|ambari
+ca57f6f8acd	external/ambari-EclipseLink	NHibernate	schema	external	case study|java>dotnet|ambari
+ccdd35f8309	external/chinook-Dapper	EFCore	schema	external	case study|dotnet>dotnet|chinook
+c371f244274	external/chinook-Dapper	Hibernate	schema	external	case study|dotnet>java|chinook
+cea819e11b9	external/chinook-Dapper	MyBatis	schema	external	case study|dotnet>java|chinook
+cca36e87de0	external/chinook-Dapper	NHibernate	schema	external	case study|dotnet>dotnet|chinook
+ce25aaa6182	external/chinook-EFCore	Dapper	schema	external	case study|dotnet>dotnet|chinook
+c2524653de0	external/chinook-EFCore	EclipseLink	schema	external	case study|dotnet>java|chinook
+c3d0101ff1f	external/chinook-EFCore	Hibernate	schema	external	case study|dotnet>java|chinook
+c731477b188	external/chinook-EFCore	MyBatis	schema	external	case study|dotnet>java|chinook
+cf47e35625f	external/cofoundry-EFCore	Hibernate	schema	external	case study|dotnet>java|cofoundry
+cf8fa523c96	external/cofoundry-EFCore	MyBatis	schema	external	case study|dotnet>java|cofoundry
+cb2f0f56aed	external/cofoundry-EFCore	NHibernate	schema	external	case study|dotnet>dotnet|cofoundry
+ccbb933c2f2	external/jpetstore-MyBatis	Dapper	schema	external	case study|java>dotnet|jpetstore
+c63c994efce	external/jpetstore-MyBatis	EFCore	schema	external	case study|java>dotnet|jpetstore
+cbbed772bc3	external/jpetstore-MyBatis	EclipseLink	schema	external	case study|java>java|jpetstore
+cc30e0502ec	external/keycloak-Hibernate	Dapper	schema	external	case study|java>dotnet|keycloak
+c09dd61bc48	external/keycloak-Hibernate	EFCore	schema	external	case study|java>dotnet|keycloak
+cb4c1cfec02	external/keycloak-Hibernate	EclipseLink	schema	external	case study|java>java|keycloak

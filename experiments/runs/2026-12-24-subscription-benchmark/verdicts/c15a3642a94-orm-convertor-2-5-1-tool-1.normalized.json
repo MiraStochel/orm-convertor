@@ -1,0 +1,73 @@
+{
+  "attempt": "c15a3642a94-orm-convertor-2-5-1-tool-1",
+  "cell": "c15a3642a94",
+  "input": "benchmark/fiben-q215-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben215Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Fiben215LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben215",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sum(holding0_.HASCOUNT) as col_0_0_, person3_.HASPERSONNAME as col_1_0_ from x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.HOLDING holding0_ inner join x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.LISTEDSECURITY listedsecu1_ on  (holding0_.REFERSTO=listedsecu1_.LISTEDSECURITYID) inner join x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.FINANCIALSERVICEACCOUNT financials2_ on  (holding0_.ISHELDBY=financials2_.FINANCIALSERVICEACCOUNTID) inner join x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.PERSON person3_ on  (financials2_.ISOWNEDBY=person3_.PERSONID) where listedsecu1_.HASLEGALNAME='Alphabet Inc.' group by person3_.HASPERSONNAME having sum(holding0_.HASCOUNT)<(select sum(holding4_.HASCOUNT) from x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.HOLDING holding4_ inner join x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.LISTEDSECURITY listedsecu5_ on  (holding4_.REFERSTO=listedsecu5_.LISTEDSECURITYID) inner join x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.FINANCIALSERVICEACCOUNT financials6_ on  (holding4_.ISHELDBY=financials6_.FINANCIALSERVICEACCOUNTID) inner join x_c15a3642a94_orm_convertor_2_5_1_tool_1_n.PERSON person7_ on  (financials6_.ISOWNEDBY=person7_.PERSONID) where listedsecu5_.HASTICKERSYMBOL='MSFT' and person3_.HASPERSONNAME=person7_.HASPERSONNAME)",
+      "seconds": 0.19,
+      "notes": ["2 methods are named Fiben215; the one in a file of role CSharpQuery (Fiben215Query) is run"]
+    }
+  ]
+}

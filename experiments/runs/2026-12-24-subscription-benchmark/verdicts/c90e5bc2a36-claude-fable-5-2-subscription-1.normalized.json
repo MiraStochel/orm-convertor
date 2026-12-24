@@ -1,0 +1,65 @@
+{
+  "attempt": "c90e5bc2a36-claude-fable-5-2-subscription-1",
+  "cell": "c90e5bc2a36",
+  "input": "benchmark/ldbc-bi3-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Forum.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi3Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi3Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi3",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (20) f.Id AS ForumId, f.Title AS ForumTitle, f.CreationDate AS ForumCreationDate,\n           f.ModeratorPersonId AS PersonId, COUNT(DISTINCT m.Id) AS MessageCount\n    FROM x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.Place AS co\n    JOIN x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.Place AS ci ON ci.PartOfPlaceId = co.Id\n    JOIN x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.Person AS p ON p.LocationCityId = ci.Id\n    JOIN x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.Forum AS f ON f.ModeratorPersonId = p.Id\n    JOIN x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.Message AS m ON m.ContainerForumId = f.Id\n    JOIN x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.Message_hasTag_Tag AS mt ON mt.MessageId = m.Id\n    JOIN x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.Tag AS t ON t.Id = mt.TagId\n    JOIN x_c90e5bc2a36_claude_fable_5_2_subscription_1_n.TagClass AS tc ON tc.Id = t.TypeTagClassId\n    WHERE co.Name = ? AND tc.Name = ?\n    GROUP BY f.Id, f.Title, f.CreationDate, f.ModeratorPersonId\n    ORDER BY MessageCount DESC, f.Id ASC",
+      "seconds": 0.41,
+      "notes": []
+    }
+  ]
+}

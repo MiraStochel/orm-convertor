@@ -1,0 +1,57 @@
+{
+  "attempt": "ca63aee0ea8-claude-fable-5-2-subscription-1",
+  "cell": "ca63aee0ea8",
+  "input": "benchmark/fiben-q199-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "COUNTRY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "POSTALADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben199.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben199.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: ADDRESS, AUTONOMOUSAGENT, COUNTRY, PERSON, POSTALADDRESS"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben199",
+      "status": "failed",
+      "expected": 49825,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'POSTALADDRESS' has no attribute 'POSTALADDRESSID' [select oPerson.HASPERSONNAME as oPerson_hasPersonName, oCountry.HASNUMERICCOUNTRYCODE as oCountry_hasNumericCountryCode, oCountry.HASNAME as oCountry_hasName from PERSON oPerson inner join COUNTRY oCountry on oPerson.HASCITIZENSHIP = oCountry.COUNTRYID where oCountry.HASNAME not in (select oInnerCountry.HASNAME from ADDRESS oInnerAddress inner join POSTALADDRESS oInnerPostalAddress on oInnerAddress.POSTALADDRESS = oInnerPostalAddress.POSTALADDRESSID inner join AUTONOMOUSAGENT oInnerAutonomousAgent on oInnerAddress.ISINDEXTO = oInnerAutonomousAgent.AUTONOMOUSAGENTID inner join PERSON oInnerPerson on oInnerAutonomousAgent.AUTONOMOUSAGENTID = oInnerPerson.PERSONID inner join COUNTRY oInnerCountry on oInnerPostalAddress.HASCOUNTRY = oInnerCountry.COUNTRYID where oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME)] ---> UnknownPathException: Terminal path 'POSTALADDRESS' has no attribute 'POSTALADDRESSID' [select oPerson.HASPERSONNAME as oPerson_hasPersonName, oCountry.HASNUMERICCOUNTRYCODE as oCountry_hasNumericCountryCode, oCountry.HASNAME as oCountry_hasName from PERSON oPerson inner join COUNTRY oCountry on oPerson.HASCITIZENSHIP = oCountry.COUNTRYID where oCountry.HASNAME not in (select oInnerCountry.HASNAME from ADDRESS oInnerAddress inner join POSTALADDRESS oInnerPostalAddress on oInnerAddress.POSTALADDRESS = oInnerPostalAddress.POSTALADDRESSID inner join AUTONOMOUSAGENT oInnerAutonomousAgent on oInnerAddress.ISINDEXTO = oInnerAutonomousAgent.AUTONOMOUSAGENTID inner join PERSON oInnerPerson on oInnerAutonomousAgent.AUTONOMOUSAGENTID = oInnerPerson.PERSONID inner join COUNTRY oInnerCountry on oInnerPostalAddress.HASCOUNTRY = oInnerCountry.COUNTRYID where oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME)] ---> TerminalPathException: Terminal path 'POSTALADDRESS' has no attribute 'POSTALADDRESSID'",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

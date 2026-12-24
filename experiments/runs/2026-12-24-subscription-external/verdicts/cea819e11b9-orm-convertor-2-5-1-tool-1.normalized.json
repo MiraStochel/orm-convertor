@@ -1,0 +1,408 @@
+{
+  "attempt": "cea819e11b9-orm-convertor-2-5-1-tool-1",
+  "cell": "cea819e11b9",
+  "input": "external/chinook-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Album.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML2.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByArtistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML3.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML4.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML5.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll03Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML6.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById03Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML7.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetBySupportRepIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML8.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll04Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML9.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById04Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML10.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetReportsToMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML11.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetDirectReportsMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML12.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll05Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML13.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById05Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML14.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll06Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML15.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById06Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML16.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByInvoiceIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML17.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByTrackIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML18.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll07Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML19.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById07Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML20.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByCustomerIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML21.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll08Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML22.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById08Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML23.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll09Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML24.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById09Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML25.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetTrackByPlaylistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML26.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByTrackId02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML27.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll10Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML28.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByPlaylistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML29.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByTrackId03Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML30.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAll11Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML31.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetById10Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML32.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByInvoiceId02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML33.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByPlaylistId02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML34.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByArtistId02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML35.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByAlbumIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML36.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByGenreIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML37.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetByMediaTypeIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML38.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

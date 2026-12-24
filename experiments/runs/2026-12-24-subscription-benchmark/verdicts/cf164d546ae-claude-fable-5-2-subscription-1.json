@@ -1,0 +1,57 @@
+{
+  "attempt": "cf164d546ae-claude-fable-5-2-subscription-1",
+  "cell": "cf164d546ae",
+  "input": "benchmark/fiben-q160-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben160.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben160.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben160",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select cast(count(person0_.HASPERSONNAME) as INT) as col_0_0_ from x_cf164d546ae_claude_fable_5_2_subscription_1.PERSON person0_ where person0_.HASPERSONNAME in (select person4_.HASPERSONNAME from x_cf164d546ae_claude_fable_5_2_subscription_1.HOLDING holding1_, x_cf164d546ae_claude_fable_5_2_subscription_1.LISTEDSECURITY listedsecu2_, x_cf164d546ae_claude_fable_5_2_subscription_1.FINANCIALSERVICEACCOUNT financials3_, x_cf164d546ae_claude_fable_5_2_subscription_1.PERSON person4_ where holding1_.REFERSTO=listedsecu2_.LISTEDSECURITYID and holding1_.ISHELDBY=financials3_.FINANCIALSERVICEACCOUNTID and financials3_.ISOWNEDBY=person4_.PERSONID group by person4_.HASPERSONNAME , listedsecu2_.HASTICKERSYMBOL , listedsecu2_.HASLEGALNAME having sum(holding1_.HASCOUNT)>1000.0)",
+      "seconds": 1.36,
+      "notes": []
+    }
+  ]
+}

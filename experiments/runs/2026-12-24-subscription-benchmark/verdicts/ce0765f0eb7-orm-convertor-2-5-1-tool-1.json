@@ -1,0 +1,77 @@
+{
+  "attempt": "ce0765f0eb7-orm-convertor-2-5-1-tool-1",
+  "cell": "ce0765f0eb7",
+  "input": "benchmark/fiben-q224-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CORPORATION.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EXPENSE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "EXPENSE.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben224Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben224",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oElementOfFinancialStatement.HASMETRICYEARFISCAL AS oEXPENSE_hasMetricYearFiscal, oElementOfFinancialStatement.HASMETRICVALUE AS oEXPENSE_hasMetricValue, oElementOfFinancialStatement.HASMETRICSTARTQUARTER AS oElementOfFinancialStatement_hasMetricStartQuarter, oCorporation.HASLEGALNAME AS oCorporation_hasLegalName\n        FROM x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.EXPENSE AS oEXPENSE\n        INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.ELEMENTOFFINANCIALSTATEMENT oElementOfFinancialStatement ON oEXPENSE.EXPENSEID = oElementOfFinancialStatement.ELEMENTOFFINANCIALSTATEMENTID\n        INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON oElementOfFinancialStatement.ELEMENTOFFINANCIALSTATEMENTID = ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n        INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF = FinancialReport1.FINANCIALREPORTID\n        INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY = oCorporation.CORPORATIONID\n        WHERE oElementOfFinancialStatement.APPLICABLEPERIOD = 'yearly' AND oElementOfFinancialStatement.HASMETRICYEARFISCAL >= 2019 AND oElementOfFinancialStatement.HASMETRICYEARFISCAL <= 2019 AND oElementOfFinancialStatement.HASMETRICYEARFISCAL > (SELECT AVG(innerElementOfFinancialStatement1.HASMETRICVALUE) AS innerAggResult1 FROM x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.EXPENSE AS oInnerEXPENSE INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.ELEMENTOFFINANCIALSTATEMENT innerElementOfFinancialStatement1 ON oInnerEXPENSE.EXPENSEID = innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.ELEMENTSOFFINANCIALREPORT innerElementsOfFinancialReport1 ON innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID = innerElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.FINANCIALREPORT innerFinancialReport1 ON innerElementsOfFinancialReport1.ISMEMBEROF = innerFinancialReport1.FINANCIALREPORTID INNER JOIN x_ce0765f0eb7_orm_convertor_2_5_1_tool_1.CORPORATION oInnerCorporation ON innerFinancialReport1.ISPROVIDEDBY = oInnerCorporation.CORPORATIONID WHERE innerElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly' AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2017 AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2019 AND oCorporation.HASLEGALNAME = oInnerCorporation.HASLEGALNAME)",
+      "seconds": 0.7,
+      "notes": []
+    }
+  ]
+}

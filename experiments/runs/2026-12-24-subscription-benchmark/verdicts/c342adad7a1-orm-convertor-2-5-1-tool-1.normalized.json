@@ -1,0 +1,97 @@
+{
+  "attempt": "c342adad7a1-orm-convertor-2-5-1-tool-1",
+  "cell": "c342adad7a1",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TagClass.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "TagClass.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi10Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "LdbcBi10LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person0_.Id as col_0_0_, tag5_.Name as col_1_0_, count(distinct message3_.Id) as col_2_0_ from x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person person0_ inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Place place1_ on  (place1_.Id=person0_.LocationCityId) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Place place2_ on  (place2_.Id=place1_.PartOfPlaceId) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Message message3_ on  (message3_.CreatorPersonId=person0_.Id) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag message_ha4_ on  (message_ha4_.MessageId=message3_.Id) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Tag tag5_ on  (tag5_.Id=message_ha4_.TagId) where place2_.Name=? and person0_.Id<>? and (person0_.Id in (select person_kno8_.Person2Id from x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno6_ inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno7_ on  (person_kno7_.Person1Id=person_kno6_.Person2Id) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno8_ on  (person_kno8_.Person1Id=person_kno7_.Person2Id) where person_kno6_.Person1Id=?) or person0_.Id in (select person_kno12_.Person2Id from x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno9_ inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno10_ on  (person_kno10_.Person1Id=person_kno9_.Person2Id) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno11_ on  (person_kno11_.Person1Id=person_kno10_.Person2Id) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno12_ on  (person_kno12_.Person1Id=person_kno11_.Person2Id) where person_kno9_.Person1Id=?)) and (person0_.Id not in  (select person_kno13_.Person2Id from x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno13_ where person_kno13_.Person1Id=?)) and (person0_.Id not in  (select person_kno15_.Person2Id from x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno14_ inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno15_ on  (person_kno15_.Person1Id=person_kno14_.Person2Id) where person_kno14_.Person1Id=?)) and (exists (select message_ha16_.TagId from x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag message_ha16_ inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.Tag tag17_ on  (tag17_.Id=message_ha16_.TagId) inner join x_c342adad7a1_orm_convertor_2_5_1_tool_1_n.TagClass tagclass18_ on  (tagclass18_.Id=tag17_.TypeTagClassId) where message_ha16_.MessageId=message3_.Id and tagclass18_.Name=?)) group by person0_.Id , tag5_.Name order by col_2_0_ desc, tag5_.Name asc, person0_.Id asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 1.01,
+      "notes": ["2 methods are named LdbcBi10; the one in a file of role CSharpQuery (LdbcBi10Query) is run"]
+    }
+  ]
+}

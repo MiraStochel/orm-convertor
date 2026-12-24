@@ -1,0 +1,45 @@
+{
+  "attempt": "c49facf52fe-claude-fable-5-2-subscription-1",
+  "cell": "c49facf52fe",
+  "input": "benchmark/ldbc-is1-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs1.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs1.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person0_.FirstName as col_0_0_, person0_.LastName as col_1_0_, person0_.Birthday as col_2_0_, person0_.LocationIp as col_3_0_, person0_.BrowserUsed as col_4_0_, person0_.LocationCityId as col_5_0_, person0_.Gender as col_6_0_, person0_.CreationDate as col_7_0_ from x_c49facf52fe_claude_fable_5_2_subscription_1.Person person0_ where person0_.Id=?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

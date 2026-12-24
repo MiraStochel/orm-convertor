@@ -1,0 +1,77 @@
+{
+  "attempt": "c397e443b66-orm-convertor-2-5-1-tool-1",
+  "cell": "c397e443b66",
+  "input": "benchmark/fiben-q199-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ADDRESS.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "COUNTRY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "COUNTRY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.xml",
+      "role": "XML"
+    },
+    {
+      "name": "POSTALADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "POSTALADDRESS.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben199Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben199",
+      "status": "agrees",
+      "expected": 49825,
+      "actual": 49825,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName, oCountry.HASNUMERICCOUNTRYCODE AS oCountry_hasNumericCountryCode, oCountry.HASNAME AS oCountry_hasName\n        FROM x_c397e443b66_orm_convertor_2_5_1_tool_1.PERSON AS oPerson\n        INNER JOIN x_c397e443b66_orm_convertor_2_5_1_tool_1.COUNTRY oCountry ON oPerson.HASCITIZENSHIP = oCountry.COUNTRYID\n        WHERE NOT (oCountry.HASNAME IN (SELECT oInnerCountry.HASNAME AS oInnerCountry_hasName FROM x_c397e443b66_orm_convertor_2_5_1_tool_1.ADDRESS AS oInnerAddress INNER JOIN x_c397e443b66_orm_convertor_2_5_1_tool_1.POSTALADDRESS oInnerPostalAddress ON oInnerAddress.POSTALADDRESS = oInnerPostalAddress.POSTALADDRESSID INNER JOIN x_c397e443b66_orm_convertor_2_5_1_tool_1.AUTONOMOUSAGENT oInnerAutonomousAgent ON oInnerAddress.ISINDEXTO = oInnerAutonomousAgent.AUTONOMOUSAGENTID INNER JOIN x_c397e443b66_orm_convertor_2_5_1_tool_1.PERSON oInnerPerson ON oInnerAutonomousAgent.AUTONOMOUSAGENTID = oInnerPerson.PERSONID INNER JOIN x_c397e443b66_orm_convertor_2_5_1_tool_1.COUNTRY oInnerCountry ON oInnerPostalAddress.HASCOUNTRY = oInnerCountry.COUNTRYID AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME))",
+      "seconds": 0.24,
+      "notes": []
+    }
+  ]
+}

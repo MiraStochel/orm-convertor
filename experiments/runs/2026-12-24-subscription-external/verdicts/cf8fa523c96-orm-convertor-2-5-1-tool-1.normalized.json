@@ -1,0 +1,608 @@
+{
+  "attempt": "cf8fa523c96-orm-convertor-2-5-1-tool-1",
+  "cell": "cf8fa523c96",
+  "input": "external/cofoundry-EFCore",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "EmailDomain.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.xml",
+      "role": "XML"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllLocalesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML2.xml",
+      "role": "XML"
+    },
+    {
+      "name": "QueryMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML3.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML4.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML5.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync03Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML6.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync04Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML7.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync05Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML8.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MapInheritedRulesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML9.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionByIdAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML10.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync06Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML11.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MapInheritedRules02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML12.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync07Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML13.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync08Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML14.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionBlocksAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML15.xml",
+      "role": "XML"
+    },
+    {
+      "name": "QueryPageAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML16.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageBlocksAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML17.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageBlocksAsync02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML18.xml",
+      "role": "XML"
+    },
+    {
+      "name": "QueryPageAsync02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML19.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPagesAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML20.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionsAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML21.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageTemplatesAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML22.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccessRulesAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML23.xml",
+      "role": "XML"
+    },
+    {
+      "name": "QueryPagesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML24.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync09Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML25.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync10Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML26.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetOrderedBlockIdsMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML27.xml",
+      "role": "XML"
+    },
+    {
+      "name": "QueryBlockMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML28.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync11Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML29.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Query02Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML30.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRoleCodesAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML31.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync12Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML32.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync13Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML33.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync14Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML34.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync15Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML35.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync16Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML36.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync17Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML37.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync18Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML38.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync19Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML39.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync20Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML40.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync21Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML41.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Query03Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML42.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync22Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML43.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ExecuteAsync23Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML44.xml",
+      "role": "XML"
+    },
+    {
+      "name": "RunAdditionalValidationAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML45.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

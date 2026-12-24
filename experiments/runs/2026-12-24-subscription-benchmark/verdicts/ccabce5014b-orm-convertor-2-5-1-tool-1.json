@@ -1,0 +1,69 @@
+{
+  "attempt": "ccabce5014b-orm-convertor-2-5-1-tool-1",
+  "cell": "ccabce5014b",
+  "input": "benchmark/fiben-q115-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben115Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben115",
+      "status": "agrees",
+      "expected": 1010,
+      "actual": 1010,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName, oSecuritiesTransaction.HASTYPE AS oSecuritiesTransaction_hasType, oSecuritiesTransaction.HASSETTLEMENTDATE AS oSecuritiesTransaction_hasSettlementDate, oSecuritiesTransaction.HASCOUNT AS oSecuritiesTransaction_hasCount\n        FROM x_ccabce5014b_orm_convertor_2_5_1_tool_1.SECURITIESTRANSACTION AS oSecuritiesTransaction\n        INNER JOIN x_ccabce5014b_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oListedSecurity ON oSecuritiesTransaction.REFERSTO = oListedSecurity.LISTEDSECURITYID\n        INNER JOIN x_ccabce5014b_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oSecuritiesTransaction.ISFACILITATEDBY = FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n        INNER JOIN x_ccabce5014b_orm_convertor_2_5_1_tool_1.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY = oPerson.PERSONID\n        WHERE oSecuritiesTransaction.HASTYPE = '1' AND oListedSecurity.HASLEGALNAME IN (SELECT oInnerListedSecurity.HASLEGALNAME AS oInnerListedSecurity_hasLegalName FROM x_ccabce5014b_orm_convertor_2_5_1_tool_1.SECURITIESTRANSACTION AS oInnerSecuritiesTransaction INNER JOIN x_ccabce5014b_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO = oInnerListedSecurity.LISTEDSECURITYID INNER JOIN x_ccabce5014b_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT innerFinancialServiceAccount1 ON oInnerSecuritiesTransaction.ISFACILITATEDBY = innerFinancialServiceAccount1.FINANCIALSERVICEACCOUNTID INNER JOIN x_ccabce5014b_orm_convertor_2_5_1_tool_1.PERSON oInnerPerson ON innerFinancialServiceAccount1.ISOWNEDBY = oInnerPerson.PERSONID WHERE oInnerSecuritiesTransaction.HASTYPE = '1' AND oInnerPerson.HASPERSONNAME = 'Koji Lucas')",
+      "seconds": 0.14,
+      "notes": []
+    }
+  ]
+}

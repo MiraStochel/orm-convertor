@@ -1,0 +1,45 @@
+{
+  "attempt": "cf2ac832d1e-claude-fable-5-2-subscription-1",
+  "cell": "cf2ac832d1e",
+  "input": "benchmark/ldbc-bi11-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcBi11.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi11",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @country nvarchar(256) = N'India';\nDECLARE @startYear int = 2010;\nDECLARE @startMonth int = 6;\nDECLARE @startDay int = 1;\nDECLARE @startHour int = 0;\nDECLARE @startMinute int = 0;\nDECLARE @startSecond int = 0;\nDECLARE @startMillisecond int = 0;\nDECLARE @endYear int = 2011;\nDECLARE @endMonth int = 6;\nDECLARE @endDay int = 1;\nDECLARE @endHour int = 0;\nDECLARE @endMinute int = 0;\nDECLARE @endSecond int = 0;\nDECLARE @endMillisecond int = 0;\n\nSELECT (\n    SELECT COUNT(*)\n    FROM [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Person_knows_Person] AS [p1]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Person_knows_Person] AS [p2] ON [p1].[Person2Id] = [p2].[Person1Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Person_knows_Person] AS [p3] ON [p2].[Person2Id] = [p3].[Person1Id] AND [p1].[Person1Id] = [p3].[Person2Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Person] AS [p4] ON [p1].[Person1Id] = [p4].[Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Person] AS [p5] ON [p2].[Person1Id] = [p5].[Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Person] AS [p6] ON [p3].[Person1Id] = [p6].[Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Place] AS [p7] ON [p4].[LocationCityId] = [p7].[Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Place] AS [p8] ON [p5].[LocationCityId] = [p8].[Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Place] AS [p9] ON [p6].[LocationCityId] = [p9].[Id]\n    INNER JOIN [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Place] AS [p10] ON [p7].[PartOfPlaceId] = [p10].[Id]\n    WHERE [p10].[Name] = @country AND [p8].[PartOfPlaceId] = [p10].[Id] AND [p9].[PartOfPlaceId] = [p10].[Id] AND [p4].[Id] < [p5].[Id] AND [p5].[Id] < [p6].[Id] AND [p1].[CreationDate] >= DATETIMEFROMPARTS(@startYear, @startMonth, @startDay, @startHour, @startMinute, @startSecond, @startMillisecond) AND [p1].[CreationDate] <= DATETIMEFROMPARTS(@endYear, @endMonth, @endDay, @endHour, @endMinute, @endSecond, @endMillisecond) AND [p2].[CreationDate] >= DATETIMEFROMPARTS(@startYear, @startMonth, @startDay, @startHour, @startMinute, @startSecond, @startMillisecond) AND [p2].[CreationDate] <= DATETIMEFROMPARTS(@endYear, @endMonth, @endDay, @endHour, @endMinute, @endSecond, @endMillisecond) AND [p3].[CreationDate] >= DATETIMEFROMPARTS(@startYear, @startMonth, @startDay, @startHour, @startMinute, @startSecond, @startMillisecond) AND [p3].[CreationDate] <= DATETIMEFROMPARTS(@endYear, @endMonth, @endDay, @endHour, @endMinute, @endSecond, @endMillisecond)) AS [TriangleCount]\nFROM (\n    SELECT 1 AS empty\n) AS [e]\nLEFT JOIN (\n    SELECT 1 AS empty\n    FROM [x_cf2ac832d1e_claude_fable_5_2_subscription_1].[Place] AS [p]\n    WHERE 0 = 1\n) AS [p0] ON 1 = 1",
+      "seconds": 2.56,
+      "notes": []
+    }
+  ]
+}

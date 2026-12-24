@@ -1,0 +1,85 @@
+{
+  "attempt": "cccd4e46c14-orm-convertor-2-5-1-tool-1",
+  "cell": "cccd4e46c14",
+  "input": "benchmark/fiben-q233-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CORPORATION.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.xml",
+      "role": "XML"
+    },
+    {
+      "name": "REVENUE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "REVENUE.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben233Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben233",
+      "status": "agrees",
+      "expected": 739,
+      "actual": 739,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oIndustrySectorClassifier.HASFORMALNAME AS oIndustrySectorClassifier_hasFormalName, oCorporation.HASLEGALNAME AS oCorporation_hasLegalName, ElementOfFinancialStatement1.HASMETRICVALUE AS oRevenue_hasMetricValue\n        FROM x_cccd4e46c14_orm_convertor_2_5_1_tool_1.REVENUE AS oRevenue\n        INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.ELEMENTOFFINANCIALSTATEMENT ElementOfFinancialStatement1 ON oRevenue.REVENUEID = ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n        INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID = ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n        INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF = FinancialReport1.FINANCIALREPORTID\n        INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY = oCorporation.CORPORATIONID\n        INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.INDUSTRYSECTORCLASSIFIER oIndustrySectorClassifier ON oCorporation.ISCLASSIFIEDBY = oIndustrySectorClassifier.INDUSTRYSECTORCLASSIFIERID\n        WHERE ElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly' AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2018 AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2018 AND ElementOfFinancialStatement1.HASMETRICVALUE < (SELECT AVG(innerElementOfFinancialStatement1.HASMETRICVALUE) AS innerAggResult1 FROM x_cccd4e46c14_orm_convertor_2_5_1_tool_1.REVENUE AS oInnerRevenue INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.ELEMENTOFFINANCIALSTATEMENT innerElementOfFinancialStatement1 ON oInnerRevenue.REVENUEID = innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.ELEMENTSOFFINANCIALREPORT innerElementsOfFinancialReport1 ON innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID = innerElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.FINANCIALREPORT innerFinancialReport1 ON innerElementsOfFinancialReport1.ISMEMBEROF = innerFinancialReport1.FINANCIALREPORTID INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.CORPORATION oInnerCorporation ON innerFinancialReport1.ISPROVIDEDBY = oInnerCorporation.CORPORATIONID INNER JOIN x_cccd4e46c14_orm_convertor_2_5_1_tool_1.INDUSTRYSECTORCLASSIFIER oInnerIndustrySectorClassifier ON oInnerCorporation.ISCLASSIFIEDBY = oInnerIndustrySectorClassifier.INDUSTRYSECTORCLASSIFIERID WHERE oIndustrySectorClassifier.HASFORMALNAME = oInnerIndustrySectorClassifier.HASFORMALNAME AND innerElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly' AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2017 AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2017)",
+      "seconds": 0.57,
+      "notes": []
+    }
+  ]
+}

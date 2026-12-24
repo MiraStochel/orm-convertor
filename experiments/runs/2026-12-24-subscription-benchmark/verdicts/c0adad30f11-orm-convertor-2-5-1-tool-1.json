@@ -1,0 +1,77 @@
+{
+  "attempt": "c0adad30f11-orm-convertor-2-5-1-tool-1",
+  "cell": "c0adad30f11",
+  "input": "benchmark/fiben-q158-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "HOLDING.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben158Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben158",
+      "status": "agrees",
+      "expected": 1489,
+      "actual": 1489,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SUM(oHolding.HASCOUNT) AS AggResult1, oPerson.HASPERSONNAME AS oPerson_hasPersonName\n        FROM x_c0adad30f11_orm_convertor_2_5_1_tool_1.HOLDING AS oHolding\n        INNER JOIN x_c0adad30f11_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY = FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n        INNER JOIN x_c0adad30f11_orm_convertor_2_5_1_tool_1.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY = oPerson.PERSONID\n        INNER JOIN x_c0adad30f11_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO = oListedSecurity.LISTEDSECURITYID\n        WHERE oListedSecurity.HASLEGALNAME = 'Citigroup Inc.'\n        GROUP BY oPerson.HASPERSONNAME\n        HAVING SUM(oHolding.HASCOUNT) < (SELECT SUM(oInnerSecuritiesTransaction.HASCOUNT) AS AggResult1 FROM x_c0adad30f11_orm_convertor_2_5_1_tool_1.SECURITIESTRANSACTION AS oInnerSecuritiesTransaction INNER JOIN x_c0adad30f11_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oInnerSecuritiesTransaction.ISFACILITATEDBY = FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID INNER JOIN x_c0adad30f11_orm_convertor_2_5_1_tool_1.PERSON oInnerPerson ON FinancialServiceAccount1.ISOWNEDBY = oInnerPerson.PERSONID INNER JOIN x_c0adad30f11_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO = oInnerListedSecurity.LISTEDSECURITYID WHERE oInnerPerson.HASPERSONNAME = 'Aad Heyker')",
+      "seconds": 0.09,
+      "notes": []
+    }
+  ]
+}

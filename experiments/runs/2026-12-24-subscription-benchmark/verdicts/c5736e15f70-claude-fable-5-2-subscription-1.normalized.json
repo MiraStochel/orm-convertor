@@ -1,0 +1,61 @@
+{
+  "attempt": "c5736e15f70-claude-fable-5-2-subscription-1",
+  "cell": "c5736e15f70",
+  "input": "benchmark/fiben-q168-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "REVENUE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben168.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben168.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben168",
+      "status": "agrees",
+      "expected": 1581,
+      "actual": 1581,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select max(elementoff1_.HASMETRICVALUE) as col_0_0_, corporatio4_.HASLEGALNAME as col_1_0_ from x_c5736e15f70_claude_fable_5_2_subscription_1_n.REVENUE revenue0_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.ELEMENTOFFINANCIALSTATEMENT elementoff1_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.ELEMENTSOFFINANCIALREPORT elementsof2_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.FINANCIALREPORT financialr3_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.CORPORATION corporatio4_ where revenue0_.REVENUEID=elementoff1_.ELEMENTOFFINANCIALSTATEMENTID and elementoff1_.ELEMENTOFFINANCIALSTATEMENTID=elementsof2_.ELEMENTSOFFINANCIALREPORTID and elementsof2_.ISMEMBEROF=financialr3_.FINANCIALREPORTID and financialr3_.ISPROVIDEDBY=corporatio4_.CORPORATIONID and elementoff1_.APPLICABLEPERIOD='yearly' and elementoff1_.HASMETRICYEARFISCAL>=2016 and elementoff1_.HASMETRICYEARFISCAL<=2019 group by corporatio4_.HASLEGALNAME having max(elementoff1_.HASMETRICVALUE)<(select min(elementoff6_.HASMETRICVALUE) from x_c5736e15f70_claude_fable_5_2_subscription_1_n.REVENUE revenue5_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.ELEMENTOFFINANCIALSTATEMENT elementoff6_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.ELEMENTSOFFINANCIALREPORT elementsof7_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.FINANCIALREPORT financialr8_, x_c5736e15f70_claude_fable_5_2_subscription_1_n.CORPORATION corporatio9_ where revenue5_.REVENUEID=elementoff6_.ELEMENTOFFINANCIALSTATEMENTID and elementoff6_.ELEMENTOFFINANCIALSTATEMENTID=elementsof7_.ELEMENTSOFFINANCIALREPORTID and elementsof7_.ISMEMBEROF=financialr8_.FINANCIALREPORTID and financialr8_.ISPROVIDEDBY=corporatio9_.CORPORATIONID and elementoff6_.APPLICABLEPERIOD='yearly' and corporatio9_.HASLEGALNAME='Broadcom' and elementoff6_.HASMETRICYEARFISCAL>=2018 and elementoff6_.HASMETRICYEARFISCAL<=2019)",
+      "seconds": 0.66,
+      "notes": []
+    }
+  ]
+}

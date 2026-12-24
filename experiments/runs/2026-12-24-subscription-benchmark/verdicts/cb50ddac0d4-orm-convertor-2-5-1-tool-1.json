@@ -1,0 +1,77 @@
+{
+  "attempt": "cb50ddac0d4-orm-convertor-2-5-1-tool-1",
+  "cell": "cb50ddac0d4",
+  "input": "benchmark/fiben-q135-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "REVENUE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "REVENUE.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben135Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben135",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select count(corporatio0_.HASLEGALNAME) as col_0_0_ from x_cb50ddac0d4_orm_convertor_2_5_1_tool_1.CORPORATION corporatio0_ where corporatio0_.HASLEGALNAME in (select corporatio5_.HASLEGALNAME from x_cb50ddac0d4_orm_convertor_2_5_1_tool_1.REVENUE revenue1_ inner join x_cb50ddac0d4_orm_convertor_2_5_1_tool_1.ELEMENTOFFINANCIALSTATEMENT elementoff2_ on  (revenue1_.REVENUEID=elementoff2_.ELEMENTOFFINANCIALSTATEMENTID) inner join x_cb50ddac0d4_orm_convertor_2_5_1_tool_1.ELEMENTSOFFINANCIALREPORT elementsof3_ on  (elementoff2_.ELEMENTOFFINANCIALSTATEMENTID=elementsof3_.ELEMENTSOFFINANCIALREPORTID) inner join x_cb50ddac0d4_orm_convertor_2_5_1_tool_1.FINANCIALREPORT financialr4_ on  (elementsof3_.ISMEMBEROF=financialr4_.FINANCIALREPORTID) inner join x_cb50ddac0d4_orm_convertor_2_5_1_tool_1.CORPORATION corporatio5_ on  (financialr4_.ISPROVIDEDBY=corporatio5_.CORPORATIONID) where elementoff2_.APPLICABLEPERIOD='yearly' and elementoff2_.HASMETRICYEARFISCAL>=2016 and elementoff2_.HASMETRICYEARFISCAL<=2016 group by corporatio5_.HASLEGALNAME having avg(elementoff2_.HASMETRICVALUE)>cast(1000000 as FLOAT(53)))",
+      "seconds": 0.24,
+      "notes": []
+    }
+  ]
+}

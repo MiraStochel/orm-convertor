@@ -1,0 +1,45 @@
+{
+  "attempt": "c5a3fa44907-claude-fable-5-2-subscription-1",
+  "cell": "c5a3fa44907",
+  "input": "benchmark/fiben-q3-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben3.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben3",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CAST([s].[Value] AS int) AS [AggResult1]\nFROM (\n    SELECT COUNT(oListedSecurity.HASLEGALNAME) AS [Value]\n    FROM [x_c5a3fa44907_claude_fable_5_2_subscription_1_n].[LISTEDSECURITY] oListedSecurity\n    INNER JOIN [x_c5a3fa44907_claude_fable_5_2_subscription_1_n].[MONETARYAMOUNT] oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE=oMonetaryAmount.MONETARYAMOUNTID\n    WHERE oMonetaryAmount.HASAMOUNT<=1\n) AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

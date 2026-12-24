@@ -1,0 +1,57 @@
+{
+  "attempt": "c397e443b66-claude-fable-5-2-subscription-1",
+  "cell": "c397e443b66",
+  "input": "benchmark/fiben-q199-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "COUNTRY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "POSTALADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben199Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben199Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben199",
+      "status": "agrees",
+      "expected": 49825,
+      "actual": 49825,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName, oCountry.HASNUMERICCOUNTRYCODE AS oCountry_hasNumericCountryCode, oCountry.HASNAME AS oCountry_hasName\n        FROM x_c397e443b66_claude_fable_5_2_subscription_1.PERSON oPerson\n        INNER JOIN x_c397e443b66_claude_fable_5_2_subscription_1.COUNTRY oCountry ON oPerson.HASCITIZENSHIP=oCountry.COUNTRYID\n        WHERE oCountry.HASNAME NOT IN (\n            SELECT oInnerCountry.HASNAME AS oInnerCountry_hasName\n            FROM x_c397e443b66_claude_fable_5_2_subscription_1.ADDRESS oInnerAddress\n            INNER JOIN x_c397e443b66_claude_fable_5_2_subscription_1.POSTALADDRESS oInnerPostalAddress ON oInnerAddress.POSTALADDRESS=oInnerPostalAddress.POSTALADDRESSID\n            INNER JOIN x_c397e443b66_claude_fable_5_2_subscription_1.AUTONOMOUSAGENT oInnerAutonomousAgent ON oInnerAddress.ISINDEXTO=oInnerAutonomousAgent.AUTONOMOUSAGENTID\n            INNER JOIN x_c397e443b66_claude_fable_5_2_subscription_1.PERSON oInnerPerson ON oInnerAutonomousAgent.AUTONOMOUSAGENTID=oInnerPerson.PERSONID\n            INNER JOIN x_c397e443b66_claude_fable_5_2_subscription_1.COUNTRY oInnerCountry ON oInnerPostalAddress.HASCOUNTRY=oInnerCountry.COUNTRYID\n              AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n        )",
+      "seconds": 0.28,
+      "notes": []
+    }
+  ]
+}

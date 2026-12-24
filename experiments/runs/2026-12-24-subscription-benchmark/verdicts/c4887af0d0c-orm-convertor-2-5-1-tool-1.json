@@ -1,0 +1,37 @@
+{
+  "attempt": "c4887af0d0c-orm-convertor-2-5-1-tool-1",
+  "cell": "c4887af0d0c",
+  "input": "benchmark/sede-s185132-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sede185132Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede185132",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[Score], COUNT(CASE\n    WHEN [p].[Score] IS NOT NULL THEN 1\nEND) AS [count]\nFROM [x_c4887af0d0c_orm_convertor_2_5_1_tool_1].[Posts] AS [p]\nWHERE [p].[ClosedDate] IS NOT NULL AND [p].[Score] >= -10 AND [p].[Score] <= 10\nGROUP BY [p].[Score]\nORDER BY [p].[Score]",
+      "seconds": 1.41,
+      "notes": []
+    }
+  ]
+}

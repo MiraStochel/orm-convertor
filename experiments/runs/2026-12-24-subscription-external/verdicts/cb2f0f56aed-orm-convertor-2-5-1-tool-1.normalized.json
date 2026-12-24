@@ -1,0 +1,788 @@
+{
+  "attempt": "cb2f0f56aed-orm-convertor-2-5-1-tool-1",
+  "cell": "cb2f0f56aed",
+  "input": "external/cofoundry-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EmailDomain.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserArea.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUserAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllLocalesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllLocalesLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "QueryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "QueryLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync03LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync04Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync04LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync05Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery8.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync05LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "MapInheritedRulesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery9.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "MapInheritedRulesLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageVersionByIdAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery10.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionByIdAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync06Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery11.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync06LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "MapInheritedRules02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery12.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "MapInheritedRules02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync07Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery13.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync07LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync08Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery14.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync08LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageVersionBlocksAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery15.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlocksAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "QueryPageAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery16.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "QueryPageAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageBlocksAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery17.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageBlocksAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageBlocksAsync02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery18.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageBlocksAsync02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "QueryPageAsync02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery19.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "QueryPageAsync02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPagesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery20.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPagesAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageVersionsAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery21.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionsAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageTemplatesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery22.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageTemplatesAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAccessRulesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery23.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAccessRulesAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "QueryPagesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery24.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "QueryPagesLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync09Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery25.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync09LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync10Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery26.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync10LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetOrderedBlockIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery27.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrderedBlockIdsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "QueryBlockQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery28.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "QueryBlockLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync11Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery29.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync11LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "Query02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery30.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Query02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetRoleCodesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery31.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRoleCodesAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync12Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery32.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync12LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync13Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery33.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync13LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync14Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery34.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync14LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync15Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery35.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync15LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync16Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery36.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync16LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync17Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery37.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync17LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync18Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery38.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync18LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync19Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery39.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync19LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync20Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery40.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync20LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync21Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery41.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync21LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "Query03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery42.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Query03LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync22Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery43.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync22LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "ExecuteAsync23Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery44.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ExecuteAsync23LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "RunAdditionalValidationAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery45.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "RunAdditionalValidationAsyncLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

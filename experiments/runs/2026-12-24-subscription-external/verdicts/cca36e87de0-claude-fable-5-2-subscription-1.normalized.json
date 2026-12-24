@@ -1,0 +1,408 @@
+{
+  "attempt": "cca36e87de0-claude-fable-5-2-subscription-1",
+  "cell": "cca36e87de0",
+  "input": "external/chinook-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Album.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Artist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Employee.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Genre.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaType.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Playlist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrack.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Track.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlbumRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlbumRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlbumRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlbumRepository_GetByArtistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlbumRepository_GetByArtistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ArtistRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ArtistRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ArtistRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ArtistRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CustomerRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CustomerRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CustomerRepository_GetBySupportRepId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerRepository_GetBySupportRepId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetReportsTo.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetReportsTo.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetDirectReports.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeRepository_GetDirectReports.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GenreRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GenreRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GenreRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GenreRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByInvoiceId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByInvoiceId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineRepository_GetByTrackId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetByCustomerId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceRepository_GetByCustomerId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaTypeRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetTrackByPlaylistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetTrackByPlaylistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistRepository_GetByTrackId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByPlaylistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByPlaylistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository_GetByTrackId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByInvoiceId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetByInvoiceId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByPlaylistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetByPlaylistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByArtistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetByArtistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByAlbumId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetByAlbumId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByGenreId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetByGenreId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository_GetByMediaTypeId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository_GetByMediaTypeId.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

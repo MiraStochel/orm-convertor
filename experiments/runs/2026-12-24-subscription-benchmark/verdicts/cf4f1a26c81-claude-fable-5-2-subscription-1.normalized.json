@@ -1,0 +1,53 @@
+{
+  "attempt": "cf4f1a26c81-claude-fable-5-2-subscription-1",
+  "cell": "cf4f1a26c81",
+  "input": "benchmark/fiben-q211-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben211Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben211Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben211",
+      "status": "agrees",
+      "expected": 36,
+      "actual": 36,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SUM(oHolding.HASCOUNT) AS AggResult1, oPerson.HASPERSONNAME AS oPerson_hasPersonName\nFROM x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.HOLDING oHolding\nINNER JOIN x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO=oListedSecurity.LISTEDSECURITYID\nINNER JOIN x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.PERSON oPerson ON FinancialServiceAccount1.ISMANAGEDBY=oPerson.PERSONID\nWHERE oListedSecurity.HASLEGALNAME = 'International Business Machines Corporation'\nGROUP BY oPerson.HASPERSONNAME\nHAVING SUM(oHolding.HASCOUNT) > (\n    SELECT SUM(oInnerHolding.HASCOUNT)\n    FROM x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.HOLDING oInnerHolding\n    INNER JOIN x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.LISTEDSECURITY oInnerListedSecurity ON oInnerHolding.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    INNER JOIN x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.FINANCIALSERVICEACCOUNT innerFinancialServiceAccount1 ON oInnerHolding.ISHELDBY=innerFinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_cf4f1a26c81_claude_fable_5_2_subscription_1_n.PERSON oInnerPerson ON innerFinancialServiceAccount1.ISMANAGEDBY=oInnerPerson.PERSONID\n    WHERE oInnerListedSecurity.HASTICKERSYMBOL = 'MSFT'\n      AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n)",
+      "seconds": 0.16,
+      "notes": []
+    }
+  ]
+}

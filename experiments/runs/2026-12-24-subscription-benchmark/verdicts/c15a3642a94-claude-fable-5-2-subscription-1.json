@@ -1,0 +1,57 @@
+{
+  "attempt": "c15a3642a94-claude-fable-5-2-subscription-1",
+  "cell": "c15a3642a94",
+  "input": "benchmark/fiben-q215-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben215.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben215.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben215",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sum(holding0_.HASCOUNT) as col_0_0_, person3_.HASPERSONNAME as col_1_0_ from x_c15a3642a94_claude_fable_5_2_subscription_1.HOLDING holding0_, x_c15a3642a94_claude_fable_5_2_subscription_1.LISTEDSECURITY listedsecu1_, x_c15a3642a94_claude_fable_5_2_subscription_1.FINANCIALSERVICEACCOUNT financials2_, x_c15a3642a94_claude_fable_5_2_subscription_1.PERSON person3_ where holding0_.REFERSTO=listedsecu1_.LISTEDSECURITYID and holding0_.ISHELDBY=financials2_.FINANCIALSERVICEACCOUNTID and financials2_.ISOWNEDBY=person3_.PERSONID and listedsecu1_.HASLEGALNAME='Alphabet Inc.' group by person3_.HASPERSONNAME having sum(holding0_.HASCOUNT)<(select sum(holding4_.HASCOUNT) from x_c15a3642a94_claude_fable_5_2_subscription_1.HOLDING holding4_, x_c15a3642a94_claude_fable_5_2_subscription_1.LISTEDSECURITY listedsecu5_, x_c15a3642a94_claude_fable_5_2_subscription_1.FINANCIALSERVICEACCOUNT financials6_, x_c15a3642a94_claude_fable_5_2_subscription_1.PERSON person7_ where holding4_.REFERSTO=listedsecu5_.LISTEDSECURITYID and holding4_.ISHELDBY=financials6_.FINANCIALSERVICEACCOUNTID and financials6_.ISOWNEDBY=person7_.PERSONID and listedsecu5_.HASTICKERSYMBOL='MSFT' and person3_.HASPERSONNAME=person7_.HASPERSONNAME)",
+      "seconds": 0.19,
+      "notes": []
+    }
+  ]
+}

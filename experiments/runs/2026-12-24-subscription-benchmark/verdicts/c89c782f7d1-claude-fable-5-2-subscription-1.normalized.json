@@ -1,0 +1,57 @@
+{
+  "attempt": "c89c782f7d1-claude-fable-5-2-subscription-1",
+  "cell": "c89c782f7d1",
+  "input": "benchmark/fiben-q82-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "POSTALADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben82.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben82.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben82",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select cast(count(postaladdr0_.HASSTATE) as INT) as col_0_0_ from x_c89c782f7d1_claude_fable_5_2_subscription_1_n.POSTALADDRESS postaladdr0_, x_c89c782f7d1_claude_fable_5_2_subscription_1_n.ADDRESS address1_, x_c89c782f7d1_claude_fable_5_2_subscription_1_n.AUTONOMOUSAGENT autonomous2_, x_c89c782f7d1_claude_fable_5_2_subscription_1_n.PERSON person3_ where postaladdr0_.POSTALADDRESSID=address1_.POSTALADDRESS and address1_.ISINDEXTO=autonomous2_.AUTONOMOUSAGENTID and autonomous2_.AUTONOMOUSAGENTID=person3_.PERSONID and person3_.HASFIRSTNAME='Luis' and person3_.HASLASTNAME='Statz'",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

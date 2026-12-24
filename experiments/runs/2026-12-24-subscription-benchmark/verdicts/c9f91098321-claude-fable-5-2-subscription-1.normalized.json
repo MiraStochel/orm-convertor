@@ -1,0 +1,45 @@
+{
+  "attempt": "c9f91098321-claude-fable-5-2-subscription-1",
+  "cell": "c9f91098321",
+  "input": "benchmark/ldbc-is5-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIs5Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs5Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs5",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.Id AS PersonId, p.FirstName, p.LastName\n    FROM x_c9f91098321_claude_fable_5_2_subscription_1_n.Message AS m\n    JOIN x_c9f91098321_claude_fable_5_2_subscription_1_n.Person AS p ON p.Id = m.CreatorPersonId\n    WHERE m.Id = ?",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

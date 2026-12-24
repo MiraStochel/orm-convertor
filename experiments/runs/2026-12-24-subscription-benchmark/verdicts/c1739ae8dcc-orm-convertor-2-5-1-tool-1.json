@@ -1,0 +1,105 @@
+{
+  "attempt": "c1739ae8dcc-orm-convertor-2-5-1-tool-1",
+  "cell": "c1739ae8dcc",
+  "input": "benchmark/fiben-q201-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CONTRACT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CONTRACTPARTY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACTPARTY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben201Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Fiben201LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben201",
+      "status": "agrees",
+      "expected": 534460,
+      "actual": 534460,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person2_.HASPERSONNAME as col_0_0_, listedsecu3_.HASTICKERSYMBOL as col_1_0_, listedsecu3_.HASLEGALNAME as col_2_0_, holding0_.HASCOUNT as col_3_0_, holding0_.HASDESCRIPTION as col_4_0_ from x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.HOLDING holding0_ inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT financials1_ on  (holding0_.ISHELDBY=financials1_.FINANCIALSERVICEACCOUNTID) inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.PERSON person2_ on  (financials1_.ISOWNEDBY=person2_.PERSONID) inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.LISTEDSECURITY listedsecu3_ on  (holding0_.REFERSTO=listedsecu3_.LISTEDSECURITYID) inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.SECURITY security4_ on  (listedsecu3_.LISTEDSECURITYID=security4_.SECURITYID) inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.CORPORATION corporatio5_ on  (security4_.ISPROVIDEDBY=corporatio5_.CORPORATIONID and (corporatio5_.HASLEGALNAME not in  (select corporatio8_.HASLEGALNAME from x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.CONTRACT contract6_ inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.CONTRACTPARTY contractpa7_ on  (contract6_.HASCONTRACTPARTY=contractpa7_.CONTRACTPARTYID) inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.CORPORATION corporatio8_ on  (contract6_.ISMANAGEDBY=corporatio8_.CORPORATIONID) inner join x_c1739ae8dcc_orm_convertor_2_5_1_tool_1.PERSON person9_ on  (contractpa7_.CONTRACTPARTYID=person9_.PERSONID) where person9_.HASPERSONNAME=person2_.HASPERSONNAME)))",
+      "seconds": 2.01,
+      "notes": ["2 methods are named Fiben201; the one in a file of role CSharpQuery (Fiben201Query) is run"]
+    }
+  ]
+}

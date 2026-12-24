@@ -1,0 +1,53 @@
+{
+  "attempt": "ccabce5014b-claude-fable-5-2-subscription-1",
+  "cell": "ccabce5014b",
+  "input": "benchmark/fiben-q115-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben115Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben115Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben115",
+      "status": "agrees",
+      "expected": 1010,
+      "actual": 1010,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName,oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName, oSecuritiesTransaction.HASTYPE AS oSecuritiesTransaction_hasType, oSecuritiesTransaction.HASSETTLEMENTDATE AS oSecuritiesTransaction_hasSettlementDate, oSecuritiesTransaction.HASCOUNT AS oSecuritiesTransaction_hasCount\nFROM x_ccabce5014b_claude_fable_5_2_subscription_1.SECURITIESTRANSACTION oSecuritiesTransaction\nINNER JOIN x_ccabce5014b_claude_fable_5_2_subscription_1.LISTEDSECURITY oListedSecurity ON oSecuritiesTransaction.REFERSTO=oListedSecurity.LISTEDSECURITYID\nINNER JOIN x_ccabce5014b_claude_fable_5_2_subscription_1.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oSecuritiesTransaction.ISFACILITATEDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_ccabce5014b_claude_fable_5_2_subscription_1.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY=oPerson.PERSONID\nWHERE oSecuritiesTransaction.HASTYPE = '1'\n  AND oListedSecurity.HASLEGALNAME IN (\n    SELECT oInnerListedSecurity.HASLEGALNAME AS oInnerListedSecurity_hasLegalName\n    FROM x_ccabce5014b_claude_fable_5_2_subscription_1.SECURITIESTRANSACTION oInnerSecuritiesTransaction\n    INNER JOIN x_ccabce5014b_claude_fable_5_2_subscription_1.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    INNER JOIN x_ccabce5014b_claude_fable_5_2_subscription_1.FINANCIALSERVICEACCOUNT innerFinancialServiceAccount1 ON oInnerSecuritiesTransaction.ISFACILITATEDBY=innerFinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_ccabce5014b_claude_fable_5_2_subscription_1.PERSON oInnerPerson ON innerFinancialServiceAccount1.ISOWNEDBY=oInnerPerson.PERSONID\n    WHERE oInnerSecuritiesTransaction.HASTYPE = '1'\n      AND oInnerPerson.HASPERSONNAME = 'Koji Lucas'\n)",
+      "seconds": 0.12,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "attempt": "ca57f6f8acd-orm-convertor-2-5-1-tool-1",
+  "cell": "ca57f6f8acd",
+  "input": "external/ambari-EclipseLink",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertCurrentEntity.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertGroupEntity.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertTargetEntity.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "alert_grouping.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_grouping.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "alert_group_target.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_group_target.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindAllLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByClusterLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByDefinitionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByDefinitionIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostAndNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostAndNameLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByNameAndNoHostQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByNameAndNoHostLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostComponentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostComponentLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery8.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery9.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceNameLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindDisabledQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery10.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindDisabledLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery11.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery12.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllInClusterLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllEnabledInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery13.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllEnabledInClusterLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery14.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByNameLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery15.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceAndComponentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery16.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceAndComponentLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery17.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByIdsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindBySourceTypeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery18.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindBySourceTypeLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery19.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery20.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllInClusterLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByNameInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery21.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByNameInClusterLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindServiceDefaultGroupQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery22.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindServiceDefaultGroupLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery23.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByIdsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery24.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery25.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterWithStateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery26.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterWithStateLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBetweenDatesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery27.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBetweenDatesLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBeforeDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery28.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBeforeDateLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllIdsInClusterBeforeDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery29.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllIdsInClusterBeforeDateLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterAfterDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery30.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterAfterDateLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindHistoryIdsByDefinitionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery31.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindHistoryIdsByDefinitionIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery32.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindAllLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByStateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery33.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByStateLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByUuidQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery34.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByUuidLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByHistoryIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery35.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByHistoryIdsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery36.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllGlobalQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery37.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllGlobalLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery38.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByNameLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery39.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByIdsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

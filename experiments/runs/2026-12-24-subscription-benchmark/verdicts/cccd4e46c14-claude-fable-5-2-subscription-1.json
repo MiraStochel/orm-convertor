@@ -1,0 +1,61 @@
+{
+  "attempt": "cccd4e46c14-claude-fable-5-2-subscription-1",
+  "cell": "cccd4e46c14",
+  "input": "benchmark/fiben-q233-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "REVENUE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben233Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben233Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben233",
+      "status": "agrees",
+      "expected": 739,
+      "actual": 739,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oIndustrySectorClassifier.HASFORMALNAME AS oIndustrySectorClassifier_hasFormalName, oCorporation.HASLEGALNAME AS oCorporation_hasLegalName, ElementOfFinancialStatement1.HASMETRICVALUE AS oRevenue_hasMetricValue\nFROM x_cccd4e46c14_claude_fable_5_2_subscription_1.REVENUE oRevenue\nINNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.ELEMENTOFFINANCIALSTATEMENT ElementOfFinancialStatement1 ON oRevenue.REVENUEID=ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\nINNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\nINNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF=FinancialReport1.FINANCIALREPORTID\nINNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY=oCorporation.CORPORATIONID\nINNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.INDUSTRYSECTORCLASSIFIER oIndustrySectorClassifier ON oCorporation.ISCLASSIFIEDBY=oIndustrySectorClassifier.INDUSTRYSECTORCLASSIFIERID\nWHERE ElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n  AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2018\n  AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2018\n  AND ElementOfFinancialStatement1.HASMETRICVALUE < (\n    SELECT AVG(innerElementOfFinancialStatement1.HASMETRICVALUE) AS innerAggResult1\n    FROM x_cccd4e46c14_claude_fable_5_2_subscription_1.REVENUE oInnerRevenue\n    INNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.ELEMENTOFFINANCIALSTATEMENT innerElementOfFinancialStatement1 ON oInnerRevenue.REVENUEID=innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n    INNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.ELEMENTSOFFINANCIALREPORT innerElementsOfFinancialReport1 ON innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=innerElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n    INNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.FINANCIALREPORT innerFinancialReport1 ON innerElementsOfFinancialReport1.ISMEMBEROF=innerFinancialReport1.FINANCIALREPORTID\n    INNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.CORPORATION oInnerCorporation ON innerFinancialReport1.ISPROVIDEDBY=oInnerCorporation.CORPORATIONID\n    INNER JOIN x_cccd4e46c14_claude_fable_5_2_subscription_1.INDUSTRYSECTORCLASSIFIER oInnerIndustrySectorClassifier ON oInnerCorporation.ISCLASSIFIEDBY=oInnerIndustrySectorClassifier.INDUSTRYSECTORCLASSIFIERID\n    WHERE oIndustrySectorClassifier.HASFORMALNAME = oInnerIndustrySectorClassifier.HASFORMALNAME\n      AND innerElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2017\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2017\n)",
+      "seconds": 0.47,
+      "notes": []
+    }
+  ]
+}

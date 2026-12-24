@@ -1,0 +1,53 @@
+{
+  "attempt": "c7b9565a10f-claude-fable-5-2-subscription-1",
+  "cell": "c7b9565a10f",
+  "input": "benchmark/ldbc-ic5-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Forum.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Forum_hasMember_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc5.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Forum, Forum_hasMember_Person, Message, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc5",
+      "status": "failed",
+      "expected": 20,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: An exception occurred while creating a query in EntityManager: \nException Description: Syntax error parsing [SELECT f.Title AS ForumTitle, COUNT(DISTINCT m.Id) AS PostCount FROM Forum_hasMember_Person fm LEFT JOIN Message m ON m.ContainerForumId = fm.ForumId AND m.CreatorPersonId = fm.PersonId AND m.ParentMessageId IS NULL JOIN Forum f ON f.Id = fm.ForumId WHERE fm.JoinDate > :minDate AND fm.PersonId <> :personId AND fm.PersonId IN (SELECT k2.Person2Id FROM Person_knows_Person k2 WHERE k2.Person1Id = :personId OR k2.Person1Id IN (SELECT k1.Person2Id FROM Person_knows_Person k1 WHERE k1.Person1Id = :personId)) GROUP BY f.Id, f.Title ORDER BY PostCount DESC, f.Id ASC]. \n[190, 249] The right expression is not a valid expression. (SELECT f.Title AS ForumTitle, COUNT(DISTINCT m.Id) AS PostCount FROM Forum_hasMember_Person fm LEFT JOIN Message m ON m.ContainerForumId = fm.ForumId AND m.CreatorPersonId = fm.PersonId AND  [ m.ContainerForumId = fm.ForumId AND m.CreatorPersonId = fm.PersonId AND m.ParentMessageId IS NULL JOIN Forum f ON f.Id = fm.ForumId ] ... ---> JPQLException: Exception Description: Syntax error parsing [SELECT f.Title AS ForumTitle, COUNT(DISTINCT m.Id) AS PostCount FROM Forum_hasMember_Person fm LEFT JOIN Message m ON m.ContainerForumId = fm.ForumId AND m.CreatorPersonId = fm.PersonId AND m.ParentMessageId IS NULL JOIN Forum f ON f.Id = fm.ForumId WHERE fm.JoinDate > :minDate AND fm.PersonId <> :personId AND fm.PersonId IN (SELECT k2.Person2Id FROM Person_knows_Person k2 WHERE k2.Person1Id = :personId OR k2.Person1Id IN (SELECT k1.Person2Id FROM Person_knows_Person k1 WHERE k1.Person1Id = :personId)) GROUP BY f.Id, f.Title ORDER BY PostCount DESC, f.Id ASC]. \n[190, 249] The right expression is not a valid expression. (SELECT f.Title AS ForumTitle, COUNT(DISTINCT m.Id) AS PostCount FROM Forum_hasMember_Person fm LEFT JOIN Message m ON m.ContainerForumId = fm.ForumId AND m.CreatorPersonId = fm.PersonId AND  [ m.ContainerForumId = fm.ForumId AND m.CreatorPersonId = fm.PersonId AND m.ParentMessageId IS NULL JOIN Forum f ON f.Id = fm.ForumId ] ...",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "attempt": "cd76886e84f-claude-fable-5-2-subscription-1",
+  "cell": "cd76886e84f",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi10Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi10Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (100) e.Id AS ExpertCandidatePersonId, t.Name AS TagName, COUNT(DISTINCT m.Id) AS MessageCount\nFROM x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person AS e\nJOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Place AS ci ON ci.Id = e.LocationCityId\nJOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Place AS co ON co.Id = ci.PartOfPlaceId\nJOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Message AS m ON m.CreatorPersonId = e.Id\nJOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Message_hasTag_Tag AS mt ON mt.MessageId = m.Id\nJOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Tag AS t ON t.Id = mt.TagId\nWHERE co.Name = ?\n  AND e.Id <> ?\n  AND (e.Id IN (SELECT k3.Person2Id FROM x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k1\n                JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k2 ON k2.Person1Id = k1.Person2Id\n                JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k3 ON k3.Person1Id = k2.Person2Id\n                WHERE k1.Person1Id = ?)\n       OR e.Id IN (SELECT k4.Person2Id FROM x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k1\n                   JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k2 ON k2.Person1Id = k1.Person2Id\n                   JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k3 ON k3.Person1Id = k2.Person2Id\n                   JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k4 ON k4.Person1Id = k3.Person2Id\n                   WHERE k1.Person1Id = ?))\n  AND e.Id NOT IN (SELECT k1.Person2Id FROM x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k1 WHERE k1.Person1Id = ?)\n  AND e.Id NOT IN (SELECT k2.Person2Id FROM x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k1\n                   JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Person_knows_Person AS k2 ON k2.Person1Id = k1.Person2Id\n                   WHERE k1.Person1Id = ?)\n  AND EXISTS (\n      SELECT ct.TagId FROM x_cd76886e84f_claude_fable_5_2_subscription_1_n.Message_hasTag_Tag AS ct\n      JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.Tag AS ctt ON ctt.Id = ct.TagId\n      JOIN x_cd76886e84f_claude_fable_5_2_subscription_1_n.TagClass AS tc ON tc.Id = ctt.TypeTagClassId\n      WHERE ct.MessageId = m.Id AND tc.Name = ?)\nGROUP BY e.Id, t.Name\nORDER BY MessageCount DESC, t.Name ASC, e.Id ASC",
+      "seconds": 1.03,
+      "notes": []
+    }
+  ]
+}

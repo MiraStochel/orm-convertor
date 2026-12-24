@@ -1,0 +1,49 @@
+{
+  "attempt": "c8db13dbbc2-claude-fable-5-2-subscription-1",
+  "cell": "c8db13dbbc2",
+  "input": "benchmark/fiben-q52-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben52.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben52.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben52",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sum(securities0_.HASCOUNT) as col_0_0_, listedsecu1_.HASTICKERSYMBOL as col_1_0_, listedsecu1_.HASLEGALNAME as col_2_0_ from x_c8db13dbbc2_claude_fable_5_2_subscription_1.SECURITIESTRANSACTION securities0_, x_c8db13dbbc2_claude_fable_5_2_subscription_1.LISTEDSECURITY listedsecu1_ where securities0_.REFERSTO=listedsecu1_.LISTEDSECURITYID and securities0_.HASTYPE='1' and listedsecu1_.HASLEGALNAME='International Business Machines Corporation' and securities0_.HASSETTLEMENTDATE>='2016-01-01 00:00:00.000' and securities0_.HASSETTLEMENTDATE<='2016-12-31 23:59:00.000' group by listedsecu1_.HASTICKERSYMBOL , listedsecu1_.HASLEGALNAME",
+      "seconds": 0.05,
+      "notes": []
+    }
+  ]
+}

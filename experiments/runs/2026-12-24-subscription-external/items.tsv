@@ -1,0 +1,113 @@
+attempt	cell	producer	input	target	variant	population	item	reached	status	reachedNormalized	statusNormalized	outcome
+c1cb52437c8-orm-convertor-2-5-1-tool-1	c1cb52437c8	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	EFCore	schema	external		3		3		
+c1cb52437c8-claude-fable-5-2-subscription-1	c1cb52437c8	claude-fable-5-2-subscription	external/ambari-EclipseLink	EFCore	schema	external		2		2		
+c7ea95ce3d6-orm-convertor-2-5-1-tool-1	c7ea95ce3d6	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+c7ea95ce3d6-claude-fable-5-2-subscription-1	c7ea95ce3d6	claude-fable-5-2-subscription	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+ca57f6f8acd-orm-convertor-2-5-1-tool-1	ca57f6f8acd	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	NHibernate	schema	external		3		3		
+ca57f6f8acd-claude-fable-5-2-subscription-1	ca57f6f8acd	claude-fable-5-2-subscription	external/ambari-EclipseLink	NHibernate	schema	external		3		3		
+ccdd35f8309-orm-convertor-2-5-1-tool-1	ccdd35f8309	orm-convertor-2-5-1-tool	external/chinook-Dapper	EFCore	schema	external		3		3		
+ccdd35f8309-claude-fable-5-2-subscription-1	ccdd35f8309	claude-fable-5-2-subscription	external/chinook-Dapper	EFCore	schema	external		3		3		
+c371f244274-orm-convertor-2-5-1-tool-1	c371f244274	orm-convertor-2-5-1-tool	external/chinook-Dapper	Hibernate	schema	external		3		3		
+c371f244274-claude-fable-5-2-subscription-1	c371f244274	claude-fable-5-2-subscription	external/chinook-Dapper	Hibernate	schema	external		3		3		
+cea819e11b9-orm-convertor-2-5-1-tool-1	cea819e11b9	orm-convertor-2-5-1-tool	external/chinook-Dapper	MyBatis	schema	external		3		3		
+cea819e11b9-claude-fable-5-2-subscription-1	cea819e11b9	claude-fable-5-2-subscription	external/chinook-Dapper	MyBatis	schema	external		3		3		
+cca36e87de0-orm-convertor-2-5-1-tool-1	cca36e87de0	orm-convertor-2-5-1-tool	external/chinook-Dapper	NHibernate	schema	external		3		3		
+cca36e87de0-claude-fable-5-2-subscription-1	cca36e87de0	claude-fable-5-2-subscription	external/chinook-Dapper	NHibernate	schema	external		3		3		
+ce25aaa6182-orm-convertor-2-5-1-tool-1	ce25aaa6182	orm-convertor-2-5-1-tool	external/chinook-EFCore	Dapper	schema	external		3		3		
+ce25aaa6182-claude-fable-5-2-subscription-1	ce25aaa6182	claude-fable-5-2-subscription	external/chinook-EFCore	Dapper	schema	external		3		3		
+c2524653de0-orm-convertor-2-5-1-tool-1	c2524653de0	orm-convertor-2-5-1-tool	external/chinook-EFCore	EclipseLink	schema	external		3		3		
+c2524653de0-claude-fable-5-2-subscription-1	c2524653de0	claude-fable-5-2-subscription	external/chinook-EFCore	EclipseLink	schema	external		3		3		
+c3d0101ff1f-orm-convertor-2-5-1-tool-1	c3d0101ff1f	orm-convertor-2-5-1-tool	external/chinook-EFCore	Hibernate	schema	external		3		3		
+c3d0101ff1f-claude-fable-5-2-subscription-1	c3d0101ff1f	claude-fable-5-2-subscription	external/chinook-EFCore	Hibernate	schema	external		3		3		
+c731477b188-orm-convertor-2-5-1-tool-1	c731477b188	orm-convertor-2-5-1-tool	external/chinook-EFCore	MyBatis	schema	external		3		3		
+c731477b188-claude-fable-5-2-subscription-1	c731477b188	claude-fable-5-2-subscription	external/chinook-EFCore	MyBatis	schema	external		3		3		
+cf47e35625f-orm-convertor-2-5-1-tool-1	cf47e35625f	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	Hibernate	schema	external		3		3		
+cf47e35625f-claude-fable-5-2-subscription-1	cf47e35625f	claude-fable-5-2-subscription	external/cofoundry-EFCore	Hibernate	schema	external		3		3		
+cf8fa523c96-orm-convertor-2-5-1-tool-1	cf8fa523c96	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+cf8fa523c96-claude-fable-5-2-subscription-1	cf8fa523c96	claude-fable-5-2-subscription	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+cb2f0f56aed-orm-convertor-2-5-1-tool-1	cb2f0f56aed	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	NHibernate	schema	external		3		3		
+cb2f0f56aed-claude-fable-5-2-subscription-1	cb2f0f56aed	claude-fable-5-2-subscription	external/cofoundry-EFCore	NHibernate	schema	external		3		3		
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-fable-5-2-subscription-1	ccbb933c2f2	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-fable-5-2-subscription-1	c63c994efce	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-fable-5-2-subscription-1	cbbed772bc3	claude-fable-5-2-subscription	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cc30e0502ec-orm-convertor-2-5-1-tool-1	cc30e0502ec	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	Dapper	schema	external		3		3		
+cc30e0502ec-claude-fable-5-2-subscription-1	cc30e0502ec	claude-fable-5-2-subscription	external/keycloak-Hibernate	Dapper	schema	external		3		3		
+c09dd61bc48-orm-convertor-2-5-1-tool-1	c09dd61bc48	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	EFCore	schema	external		3		3		
+c09dd61bc48-claude-fable-5-2-subscription-1	c09dd61bc48	claude-fable-5-2-subscription	external/keycloak-Hibernate	EFCore	schema	external		3		3		
+cb4c1cfec02-orm-convertor-2-5-1-tool-1	cb4c1cfec02	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	EclipseLink	schema	external		3		3		
+cb4c1cfec02-claude-fable-5-2-subscription-1	cb4c1cfec02	claude-fable-5-2-subscription	external/keycloak-Hibernate	EclipseLink	schema	external		3		3		

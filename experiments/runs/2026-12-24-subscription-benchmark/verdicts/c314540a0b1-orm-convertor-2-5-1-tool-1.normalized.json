@@ -1,0 +1,45 @@
+{
+  "attempt": "c314540a0b1-orm-convertor-2-5-1-tool-1",
+  "cell": "c314540a0b1",
+  "input": "benchmark/sede-s691445-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Posts.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Users.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Users.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede691445",
+      "status": "missing",
+      "expected": 692,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no mapper interface method"]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "attempt": "cd76886e84f-orm-convertor-2-5-1-tool-1",
+  "cell": "cd76886e84f",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi10Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (100) e.Id AS ExpertCandidatePersonId, t.Name AS TagName, COUNT(DISTINCT m.Id) AS MessageCount\n        FROM x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person AS e\n        INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Place ci ON ci.Id = e.LocationCityId\n        INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Place co ON co.Id = ci.PartOfPlaceId\n        INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Message m ON m.CreatorPersonId = e.Id\n        INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag mt ON mt.MessageId = m.Id\n        INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Tag t ON t.Id = mt.TagId\n        WHERE co.Name = ? AND e.Id <> ? AND (e.Id IN (SELECT k3.Person2Id FROM x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person AS k1 INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person k2 ON k2.Person1Id = k1.Person2Id INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person k3 ON k3.Person1Id = k2.Person2Id WHERE k1.Person1Id = ?) OR e.Id IN (SELECT k4.Person2Id FROM x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person AS k1 INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person k2 ON k2.Person1Id = k1.Person2Id INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person k3 ON k3.Person1Id = k2.Person2Id INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person k4 ON k4.Person1Id = k3.Person2Id WHERE k1.Person1Id = ?)) AND NOT (e.Id IN (SELECT k1.Person2Id FROM x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person AS k1 WHERE k1.Person1Id = ?)) AND NOT (e.Id IN (SELECT k2.Person2Id FROM x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person AS k1 INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Person_knows_Person k2 ON k2.Person1Id = k1.Person2Id WHERE k1.Person1Id = ?)) AND EXISTS (SELECT ct.TagId FROM x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag AS ct INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.Tag ctt ON ctt.Id = ct.TagId INNER JOIN x_cd76886e84f_orm_convertor_2_5_1_tool_1_n.TagClass tc ON tc.Id = ctt.TypeTagClassId WHERE ct.MessageId = m.Id AND tc.Name = ?)\n        GROUP BY e.Id, t.Name\n        ORDER BY MessageCount DESC, t.Name ASC, e.Id ASC",
+      "seconds": 0.89,
+      "notes": []
+    }
+  ]
+}

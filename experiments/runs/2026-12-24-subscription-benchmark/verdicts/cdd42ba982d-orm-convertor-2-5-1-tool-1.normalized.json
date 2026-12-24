@@ -1,0 +1,49 @@
+{
+  "attempt": "cdd42ba982d-orm-convertor-2-5-1-tool-1",
+  "cell": "cdd42ba982d",
+  "input": "benchmark/ldbc-ic7-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_likes_Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcIc7Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc7",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @p int = 20;\nDECLARE @personId bigint = CAST(4398046513938 AS bigint);\n\nSELECT TOP(@p) [p0].[Id] AS [PersonId], [p0].[FirstName] AS [PersonFirstName], [p0].[LastName] AS [PersonLastName], [p].[CreationDate] AS [LikeCreationDate], [m].[Id] AS [MessageId], COALESCE([m].[Content], [m].[ImageFile]) AS [MessageContent], DATEDIFF(minute, [m].[CreationDate], [p].[CreationDate]) - CASE\n    WHEN DATEADD(minute, CAST(CAST(DATEDIFF(minute, [m].[CreationDate], [p].[CreationDate]) AS float) AS int), [m].[CreationDate]) > [p].[CreationDate] THEN 1\n    ELSE 0\nEND AS [MinutesLatency], CASE\n    WHEN [p1].[Person1Id] IS NULL THEN 1\n    ELSE 0\nEND AS [IsNew]\nFROM [x_cdd42ba982d_orm_convertor_2_5_1_tool_1_n].[Message] AS [m]\nINNER JOIN [x_cdd42ba982d_orm_convertor_2_5_1_tool_1_n].[Person_likes_Message] AS [p] ON [m].[Id] = [p].[MessageId]\nINNER JOIN [x_cdd42ba982d_orm_convertor_2_5_1_tool_1_n].[Person] AS [p0] ON [p].[PersonId] = [p0].[Id]\nLEFT JOIN [x_cdd42ba982d_orm_convertor_2_5_1_tool_1_n].[Person_knows_Person] AS [p1] ON [m].[CreatorPersonId] = [p1].[Person1Id] AND [p0].[Id] = [p1].[Person2Id]\nWHERE [m].[CreatorPersonId] = @personId AND NOT EXISTS (\n    SELECT 1\n    FROM [x_cdd42ba982d_orm_convertor_2_5_1_tool_1_n].[Person_likes_Message] AS [p2]\n    INNER JOIN [x_cdd42ba982d_orm_convertor_2_5_1_tool_1_n].[Message] AS [m0] ON [p2].[MessageId] = [m0].[Id]\n    WHERE [p2].[PersonId] = [p].[PersonId] AND [m0].[CreatorPersonId] = @personId AND ([p2].[CreationDate] > [p].[CreationDate] OR ([p2].[CreationDate] = [p].[CreationDate] AND [p2].[MessageId] < [p].[MessageId])))\nORDER BY [p].[CreationDate] DESC, [p0].[Id]",
+      "seconds": 0.8,
+      "notes": []
+    }
+  ]
+}

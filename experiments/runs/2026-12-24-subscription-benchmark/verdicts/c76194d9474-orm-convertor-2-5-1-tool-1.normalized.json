@@ -1,0 +1,61 @@
+{
+  "attempt": "c76194d9474-orm-convertor-2-5-1-tool-1",
+  "cell": "c76194d9474",
+  "input": "benchmark/ldbc-bi7-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi7Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi7",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (100) rt.Name AS RelatedTagName, COUNT(DISTINCT c.Id) AS ReplyCount\n        FROM x_c76194d9474_orm_convertor_2_5_1_tool_1_n.Tag AS t\n        INNER JOIN x_c76194d9474_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag mt ON mt.TagId = t.Id\n        INNER JOIN x_c76194d9474_orm_convertor_2_5_1_tool_1_n.Message c ON c.ParentMessageId = mt.MessageId\n        INNER JOIN x_c76194d9474_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag ct ON ct.MessageId = c.Id\n        INNER JOIN x_c76194d9474_orm_convertor_2_5_1_tool_1_n.Tag rt ON rt.Id = ct.TagId\n        WHERE t.Name = ? AND NOT (EXISTS (SELECT own.TagId FROM x_c76194d9474_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag AS own WHERE own.MessageId = c.Id AND own.TagId = t.Id))\n        GROUP BY rt.Name\n        ORDER BY ReplyCount DESC, rt.Name ASC",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

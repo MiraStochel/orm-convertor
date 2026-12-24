@@ -1,0 +1,53 @@
+{
+  "attempt": "c3aa2067b1d-claude-fable-5-2-subscription-1",
+  "cell": "c3aa2067b1d",
+  "input": "benchmark/fiben-q186-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben186.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben186.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, LISTEDSECURITY, PERSON, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben186",
+      "status": "agrees",
+      "expected": 42,
+      "actual": 42,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select s1_0.HASTYPE,f1_0.HASACCOUNTNUMBER,l1_0.HASTICKERSYMBOL,l1_0.HASLEGALNAME,p1_0.HASPERSONNAME from x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.SECURITIESTRANSACTION s1_0 join x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.FINANCIALSERVICEACCOUNT f1_0 on s1_0.ISFACILITATEDBY=f1_0.FINANCIALSERVICEACCOUNTID join x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.PERSON p1_0 on f1_0.ISMANAGEDBY=p1_0.PERSONID join x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.LISTEDSECURITY l1_0 on s1_0.REFERSTO=l1_0.LISTEDSECURITYID where s1_0.HASTYPE='1' and l1_0.HASLEGALNAME='International Business Machines Corporation' and f1_0.HASACCOUNTNUMBER not in (select f1_0.HASACCOUNTNUMBER from x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.SECURITIESTRANSACTION s2_0 join x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.FINANCIALSERVICEACCOUNT f2_0 on s2_0.ISFACILITATEDBY=f2_0.FINANCIALSERVICEACCOUNTID join x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.PERSON p2_0 on f2_0.ISMANAGEDBY=p2_0.PERSONID join x_c3aa2067b1d_claude_fable_5_2_subscription_1_n.LISTEDSECURITY l2_0 on s2_0.REFERSTO=l2_0.LISTEDSECURITYID where s2_0.HASTYPE='2' and p1_0.HASPERSONNAME=p2_0.HASPERSONNAME and l1_0.HASTICKERSYMBOL=l2_0.HASTICKERSYMBOL)",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "attempt": "c0ea54c137d-orm-convertor-2-5-1-tool-1",
+  "cell": "c0ea54c137d",
+  "input": "benchmark/fiben-q148-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben148Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben148",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MIN(oMonetaryAmount.HASAMOUNT) AS AggResult1, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_HASTICKERSYMBOL\n        FROM x_c0ea54c137d_orm_convertor_2_5_1_tool_1.LISTEDSECURITY AS oListedSecurity\n        INNER JOIN x_c0ea54c137d_orm_convertor_2_5_1_tool_1.MONETARYAMOUNT oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE = oMonetaryAmount.MONETARYAMOUNTID\n        GROUP BY oListedSecurity.HASTICKERSYMBOL\n        HAVING MIN(oMonetaryAmount.HASAMOUNT) = (SELECT MIN(oInnerMonetaryAmount.HASAMOUNT) FROM x_c0ea54c137d_orm_convertor_2_5_1_tool_1.LISTEDSECURITY AS oInnerListedSecurity INNER JOIN x_c0ea54c137d_orm_convertor_2_5_1_tool_1.MONETARYAMOUNT oInnerMonetaryAmount ON oInnerListedSecurity.HASLASTTRADEDVALUE = oInnerMonetaryAmount.MONETARYAMOUNTID)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "attempt": "c0ae1ea23ff-orm-convertor-2-5-1-tool-1",
+  "cell": "c0ae1ea23ff",
+  "input": "benchmark/ldbc-ic6-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc6Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "LdbcIc6LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc6",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select tag4_.Name as col_0_0_, count(distinct message0_.Id) as col_1_0_ from x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Message message0_ inner join x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Message_hasTag_Tag message_ha1_ on  (message_ha1_.MessageId=message0_.Id) inner join x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Tag tag2_ on  (tag2_.Id=message_ha1_.TagId) inner join x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Message_hasTag_Tag message_ha3_ on  (message_ha3_.MessageId=message0_.Id) inner join x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Tag tag4_ on  (tag4_.Id=message_ha3_.TagId) where tag2_.Name=? and tag4_.Id<>tag2_.Id and (message0_.ParentMessageId is null) and message0_.CreatorPersonId<>? and (message0_.CreatorPersonId in (select person_kno5_.Person2Id from x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Person_knows_Person person_kno5_ where person_kno5_.Person1Id=?) or message0_.CreatorPersonId in (select person_kno7_.Person2Id from x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Person_knows_Person person_kno6_ inner join x_c0ae1ea23ff_orm_convertor_2_5_1_tool_1.Person_knows_Person person_kno7_ on  (person_kno7_.Person1Id=person_kno6_.Person2Id) where person_kno6_.Person1Id=?)) group by tag4_.Name order by col_1_0_ desc, tag4_.Name asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 1.22,
+      "notes": ["2 methods are named LdbcIc6; the one in a file of role CSharpQuery (LdbcIc6Query) is run"]
+    }
+  ]
+}

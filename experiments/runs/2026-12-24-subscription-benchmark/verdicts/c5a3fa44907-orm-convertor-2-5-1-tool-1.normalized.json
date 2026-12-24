@@ -1,0 +1,41 @@
+{
+  "attempt": "c5a3fa44907-orm-convertor-2-5-1-tool-1",
+  "cell": "c5a3fa44907",
+  "input": "benchmark/fiben-q3-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben3Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben3",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ISNULL([s0].[AggResult1], 0) AS [AggResult1]\nFROM (\n    SELECT 1 AS empty\n) AS [e]\nLEFT JOIN (\n    SELECT COUNT(CASE\n        WHEN [s].[HASLEGALNAME] IS NOT NULL THEN 1\n    END) AS [AggResult1]\n    FROM (\n        SELECT [l].[HASLEGALNAME], 1 AS [Key]\n        FROM [x_c5a3fa44907_orm_convertor_2_5_1_tool_1_n].[LISTEDSECURITY] AS [l]\n        INNER JOIN [x_c5a3fa44907_orm_convertor_2_5_1_tool_1_n].[MONETARYAMOUNT] AS [m] ON [l].[HASLASTTRADEDVALUE] = [m].[MONETARYAMOUNTID]\n        WHERE [m].[HASAMOUNT] <= 1.0E0\n    ) AS [s]\n    GROUP BY [s].[Key]\n) AS [s0] ON 1 = 1",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "c9e3346666f-orm-convertor-2-5-1-tool-1",
+  "cell": "c9e3346666f",
+  "input": "benchmark/sede-s41506-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "PostHistory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede41506Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: PostHistory, Posts"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede41506",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "with TotalAnswers (Count_) as (select cast(count_big(p1_0.Id) as float(53)) from x_c9e3346666f_orm_convertor_2_5_1_tool_1_n.Posts p1_0 where p1_0.PostTypeId=2 and p1_0.CommunityOwnedDate is null),a (PostId,Authors) as (select ph1_0.PostId,count_big(distinct ph1_0.UserId) from x_c9e3346666f_orm_convertor_2_5_1_tool_1_n.PostHistory ph1_0 where ph1_0.PostHistoryTypeId=5 or ph1_0.PostHistoryTypeId=2 group by ph1_0.PostId) select a1_0.Authors,count_big(*),round(((count_big(*)/(select TotalAnswers1_0.Count_ from TotalAnswers TotalAnswers1_0))*100),1) from a a1_0 join x_c9e3346666f_orm_convertor_2_5_1_tool_1_n.Posts p2_0 on p2_0.Id=a1_0.PostId where p2_0.PostTypeId=2 and p2_0.CommunityOwnedDate is null group by a1_0.Authors order by 1",
+      "seconds": 3.03,
+      "notes": []
+    }
+  ]
+}

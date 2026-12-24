@@ -1,0 +1,53 @@
+{
+  "attempt": "cbc3c1064e5-orm-convertor-2-5-1-tool-1",
+  "cell": "cbc3c1064e5",
+  "input": "benchmark/fiben-q161-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben161Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, HOLDING, LISTEDSECURITY, PERSON"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben161",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(t0.HASPERSONNAME) FROM x_cbc3c1064e5_orm_convertor_2_5_1_tool_1_n.PERSON t0 WHERE t0.HASPERSONNAME IN (SELECT t1.HASPERSONNAME FROM x_cbc3c1064e5_orm_convertor_2_5_1_tool_1_n.HOLDING t4, x_cbc3c1064e5_orm_convertor_2_5_1_tool_1_n.FINANCIALSERVICEACCOUNT t3, x_cbc3c1064e5_orm_convertor_2_5_1_tool_1_n.LISTEDSECURITY t2, x_cbc3c1064e5_orm_convertor_2_5_1_tool_1_n.PERSON t1 WHERE (((t4.REFERSTO = t2.LISTEDSECURITYID) AND (t4.ISHELDBY = t3.FINANCIALSERVICEACCOUNTID)) AND (t3.ISOWNEDBY = t1.PERSONID)) GROUP BY t1.HASPERSONNAME, t2.HASTICKERSYMBOL, t2.HASLEGALNAME HAVING (SUM(t4.HASCOUNT) < CAST(? AS DECIMAL(4,1))))\n\tbind => [100.0]",
+      "seconds": 0.97,
+      "notes": []
+    }
+  ]
+}

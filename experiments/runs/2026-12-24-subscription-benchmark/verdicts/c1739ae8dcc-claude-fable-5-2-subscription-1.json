@@ -1,0 +1,73 @@
+{
+  "attempt": "c1739ae8dcc-claude-fable-5-2-subscription-1",
+  "cell": "c1739ae8dcc",
+  "input": "benchmark/fiben-q201-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CONTRACT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACTPARTY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben201.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben201.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the judge ended on this reply: OutOfMemoryException: Exception of type 'System.OutOfMemoryException' was thrown."],
+  "notes": ["the judge ended on this reply; the verdict is set to level 0 and every item to failed"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben201",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the judge ended on this reply: OutOfMemoryException: Exception of type 'System.OutOfMemoryException' was thrown.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

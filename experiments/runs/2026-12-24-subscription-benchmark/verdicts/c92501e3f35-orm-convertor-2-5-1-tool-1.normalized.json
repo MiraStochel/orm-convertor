@@ -1,0 +1,57 @@
+{
+  "attempt": "c92501e3f35-orm-convertor-2-5-1-tool-1",
+  "cell": "c92501e3f35",
+  "input": "benchmark/fiben-q103-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben103Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Fiben103LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben103",
+      "status": "agrees",
+      "expected": 504,
+      "actual": 504,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select corporatio0_.HASLEGALNAME as col_0_0_, industryse1_.HASNUMERICCODE as col_1_0_, industryse1_.HASUNIQUEIDENTIFIER as col_2_0_, industryse1_.HASFORMALNAME as col_3_0_, industryse1_.HASDESCRIPTION as col_4_0_ from x_c92501e3f35_orm_convertor_2_5_1_tool_1_n.CORPORATION corporatio0_ inner join x_c92501e3f35_orm_convertor_2_5_1_tool_1_n.INDUSTRYSECTORCLASSIFIER industryse1_ on  (corporatio0_.ISCLASSIFIEDBY=industryse1_.INDUSTRYSECTORCLASSIFIERID) where industryse1_.HASFORMALNAME in ('Mining' , 'Services')",
+      "seconds": 0.29,
+      "notes": ["2 methods are named Fiben103; the one in a file of role CSharpQuery (Fiben103Query) is run"]
+    }
+  ]
+}

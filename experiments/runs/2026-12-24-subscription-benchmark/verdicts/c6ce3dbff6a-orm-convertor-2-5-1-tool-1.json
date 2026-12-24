@@ -1,0 +1,73 @@
+{
+  "attempt": "c6ce3dbff6a-orm-convertor-2-5-1-tool-1",
+  "cell": "c6ce3dbff6a",
+  "input": "benchmark/fiben-q182-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben182Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Fiben182LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben182",
+      "status": "agrees",
+      "expected": 159997,
+      "actual": 159997,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person3_.HASPERSONNAME as col_0_0_, listedsecu1_.HASTICKERSYMBOL as col_1_0_, listedsecu1_.HASLEGALNAME as col_2_0_, securities0_.HASTYPE as col_3_0_, securities0_.HASSETTLEMENTDATE as col_4_0_ from x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.SECURITIESTRANSACTION securities0_ inner join x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.LISTEDSECURITY listedsecu1_ on  (securities0_.REFERSTO=listedsecu1_.LISTEDSECURITYID) inner join x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT financials2_ on  (securities0_.ISFACILITATEDBY=financials2_.FINANCIALSERVICEACCOUNTID) inner join x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.PERSON person3_ on  (financials2_.ISMANAGEDBY=person3_.PERSONID) where securities0_.HASTYPE='1' and securities0_.HASSETTLEMENTDATE>='2015-01-01T00:00:00' and securities0_.HASSETTLEMENTDATE<='2018-12-31T23:59:00' and (listedsecu1_.HASTICKERSYMBOL in (select listedsecu5_.HASTICKERSYMBOL from x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.SECURITIESTRANSACTION securities4_ inner join x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.LISTEDSECURITY listedsecu5_ on  (securities4_.REFERSTO=listedsecu5_.LISTEDSECURITYID) inner join x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT financials6_ on  (securities4_.ISFACILITATEDBY=financials6_.FINANCIALSERVICEACCOUNTID) inner join x_c6ce3dbff6a_orm_convertor_2_5_1_tool_1.PERSON person7_ on  (financials6_.ISMANAGEDBY=person7_.PERSONID) where securities4_.HASTYPE='2' and securities4_.HASSETTLEMENTDATE>='2015-01-01T00:00:00' and securities4_.HASSETTLEMENTDATE<='2018-12-31T23:59:00' and person3_.HASPERSONNAME=person7_.HASPERSONNAME))",
+      "seconds": 7.19,
+      "notes": ["2 methods are named Fiben182; the one in a file of role CSharpQuery (Fiben182Query) is run"]
+    }
+  ]
+}

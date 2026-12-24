@@ -1,0 +1,57 @@
+{
+  "attempt": "ccb1046f934-claude-fable-5-2-subscription-1",
+  "cell": "ccb1046f934",
+  "input": "benchmark/fiben-q169-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "REVENUE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben169Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben169Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben169",
+      "status": "agrees",
+      "expected": 1435,
+      "actual": 1435,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT AVG(ElementOfFinancialStatement1.HASMETRICVALUE) AS AggResult1, oCorporation.HASLEGALNAME\nFROM x_ccb1046f934_claude_fable_5_2_subscription_1_n.REVENUE oRevenue\nINNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.ELEMENTOFFINANCIALSTATEMENT ElementOfFinancialStatement1 ON oRevenue.REVENUEID=ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\nINNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\nINNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF=FinancialReport1.FINANCIALREPORTID\nINNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY=oCorporation.CORPORATIONID\nWHERE ElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n  AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2016\n  AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2020\nGROUP BY oCorporation.HASLEGALNAME\nHAVING AVG(ElementOfFinancialStatement1.HASMETRICVALUE) < (\n    SELECT AVG(innerElementOfFinancialStatement1.HASMETRICVALUE) AS oInnerAggResult1\n    FROM x_ccb1046f934_claude_fable_5_2_subscription_1_n.REVENUE oInnerRevenue\n    INNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.ELEMENTOFFINANCIALSTATEMENT innerElementOfFinancialStatement1 ON oInnerRevenue.REVENUEID=innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n    INNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.ELEMENTSOFFINANCIALREPORT innerElementsOfFinancialReport1 ON innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=innerElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n    INNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.FINANCIALREPORT innerFinancialReport1 ON innerElementsOfFinancialReport1.ISMEMBEROF=innerFinancialReport1.FINANCIALREPORTID\n    INNER JOIN x_ccb1046f934_claude_fable_5_2_subscription_1_n.CORPORATION oInnerCorporation ON innerFinancialReport1.ISPROVIDEDBY=oInnerCorporation.CORPORATIONID\n    WHERE innerElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n      AND oInnerCorporation.HASLEGALNAME = 'Adobe'\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2020\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2018\n)",
+      "seconds": 0.42,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "attempt": "c1739ae8dcc-claude-fable-5-2-subscription-1",
+  "cell": "c1739ae8dcc",
+  "input": "benchmark/fiben-q201-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CONTRACT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACTPARTY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben201.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben201.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben201",
+      "status": "agrees",
+      "expected": 534460,
+      "actual": 534460,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person2_.HASPERSONNAME as col_0_0_, listedsecu3_.HASTICKERSYMBOL as col_1_0_, listedsecu3_.HASLEGALNAME as col_2_0_, holding0_.HASCOUNT as col_3_0_, holding0_.HASDESCRIPTION as col_4_0_ from x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.HOLDING holding0_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.FINANCIALSERVICEACCOUNT financials1_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.PERSON person2_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.LISTEDSECURITY listedsecu3_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.SECURITY security4_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.CORPORATION corporatio5_ where holding0_.ISHELDBY=financials1_.FINANCIALSERVICEACCOUNTID and financials1_.ISOWNEDBY=person2_.PERSONID and holding0_.REFERSTO=listedsecu3_.LISTEDSECURITYID and listedsecu3_.LISTEDSECURITYID=security4_.SECURITYID and security4_.ISPROVIDEDBY=corporatio5_.CORPORATIONID and (corporatio5_.HASLEGALNAME not in  (select corporatio8_.HASLEGALNAME from x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.CONTRACT contract6_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.CONTRACTPARTY contractpa7_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.CORPORATION corporatio8_, x_c1739ae8dcc_claude_fable_5_2_subscription_1_n.PERSON person9_ where contract6_.HASCONTRACTPARTY=contractpa7_.CONTRACTPARTYID and contract6_.ISMANAGEDBY=corporatio8_.CORPORATIONID and contractpa7_.CONTRACTPARTYID=person9_.PERSONID and person9_.HASPERSONNAME=person2_.HASPERSONNAME))",
+      "seconds": 2.38,
+      "notes": []
+    }
+  ]
+}

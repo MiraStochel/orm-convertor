@@ -1,0 +1,45 @@
+{
+  "attempt": "c171f07b54d-orm-convertor-2-5-1-tool-1",
+  "cell": "c171f07b54d",
+  "input": "benchmark/ldbc-is7-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcIs7Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs7",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @messageId bigint = CAST(1374390048303 AS bigint);\n\nSELECT [m0].[Id] AS [CommentId], [m0].[Content] AS [CommentContent], [m0].[CreationDate] AS [CommentCreationDate], [p].[Id] AS [ReplyAuthorId], [p].[FirstName] AS [ReplyAuthorFirstName], [p].[LastName] AS [ReplyAuthorLastName], CASE\n    WHEN EXISTS (\n        SELECT 1\n        FROM [x_c171f07b54d_orm_convertor_2_5_1_tool_1].[Person_knows_Person] AS [p0]\n        WHERE [p0].[Person1Id] = [m].[CreatorPersonId] AND [p0].[Person2Id] = [m0].[CreatorPersonId]) THEN 1\n    ELSE 0\nEND AS [ReplyAuthorKnowsOriginalMessageAuthor]\nFROM [x_c171f07b54d_orm_convertor_2_5_1_tool_1].[Message] AS [m]\nINNER JOIN [x_c171f07b54d_orm_convertor_2_5_1_tool_1].[Message] AS [m0] ON [m].[Id] = [m0].[ParentMessageId]\nINNER JOIN [x_c171f07b54d_orm_convertor_2_5_1_tool_1].[Person] AS [p] ON [m0].[CreatorPersonId] = [p].[Id]\nWHERE [m].[Id] = @messageId\nORDER BY [m0].[CreationDate] DESC, [p].[Id]",
+      "seconds": 0.05,
+      "notes": []
+    }
+  ]
+}

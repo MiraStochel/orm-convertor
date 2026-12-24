@@ -1,0 +1,37 @@
+{
+  "attempt": "c4887af0d0c-claude-fable-5-2-subscription-1",
+  "cell": "c4887af0d0c",
+  "input": "benchmark/sede-s185132-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sede185132.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede185132",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[Score], COUNT(*) AS [count]\nFROM [x_c4887af0d0c_claude_fable_5_2_subscription_1_n].[Posts] AS [p]\nWHERE [p].[ClosedDate] IS NOT NULL AND [p].[Score] >= -10 AND [p].[Score] <= 10\nGROUP BY [p].[Score]\nORDER BY [p].[Score]",
+      "seconds": 0.87,
+      "notes": []
+    }
+  ]
+}

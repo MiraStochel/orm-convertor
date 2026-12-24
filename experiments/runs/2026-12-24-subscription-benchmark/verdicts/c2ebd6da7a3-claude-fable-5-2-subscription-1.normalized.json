@@ -1,0 +1,53 @@
+{
+  "attempt": "c2ebd6da7a3-claude-fable-5-2-subscription-1",
+  "cell": "c2ebd6da7a3",
+  "input": "benchmark/ldbc-ic7-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_likes_Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc7.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Message, Person, Person_knows_Person, Person_likes_Message"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc7",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (20) p1_0.Id,p1_0.FirstName,p1_0.LastName,pm1_0.CreationDate,m1_0.Id,coalesce(m1_0.Content,m1_0.ImageFile),cast((datediff_big(minute,m1_0.CreationDate,pm1_0.CreationDate)-case when dateadd(minute,datediff_big(minute,m1_0.CreationDate,pm1_0.CreationDate),m1_0.CreationDate)>pm1_0.CreationDate then 1 else 0 end) as int),case when pp1_0.Person1Id is null then 1 else 0 end from x_c2ebd6da7a3_claude_fable_5_2_subscription_1_n.Message m1_0 join x_c2ebd6da7a3_claude_fable_5_2_subscription_1_n.Person_likes_Message pm1_0 on pm1_0.MessageId=m1_0.Id join x_c2ebd6da7a3_claude_fable_5_2_subscription_1_n.Person p1_0 on p1_0.Id=pm1_0.PersonId left join x_c2ebd6da7a3_claude_fable_5_2_subscription_1_n.Person_knows_Person pp1_0 on pp1_0.Person1Id=m1_0.CreatorPersonId and pp1_0.Person2Id=p1_0.Id where m1_0.CreatorPersonId=? and not exists(select pm2_0.MessageId from x_c2ebd6da7a3_claude_fable_5_2_subscription_1_n.Person_likes_Message pm2_0 join x_c2ebd6da7a3_claude_fable_5_2_subscription_1_n.Message m2_0 on m2_0.Id=pm2_0.MessageId where pm2_0.PersonId=pm1_0.PersonId and m2_0.CreatorPersonId=? and (pm2_0.CreationDate>pm1_0.CreationDate or (pm2_0.CreationDate=pm1_0.CreationDate and pm2_0.MessageId<pm1_0.MessageId))) order by pm1_0.CreationDate desc,p1_0.Id",
+      "seconds": 0.17,
+      "notes": []
+    }
+  ]
+}

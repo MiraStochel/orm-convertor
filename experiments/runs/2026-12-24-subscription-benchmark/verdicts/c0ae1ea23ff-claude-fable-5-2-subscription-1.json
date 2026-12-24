@@ -1,0 +1,57 @@
+{
+  "attempt": "c0ae1ea23ff-claude-fable-5-2-subscription-1",
+  "cell": "c0ae1ea23ff",
+  "input": "benchmark/ldbc-ic6-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIc6.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc6",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select tag4_.Name as col_0_0_, cast(count(distinct message0_.Id) as INT) as col_1_0_ from x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Message message0_, x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Message_hasTag_Tag message_ha1_, x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Tag tag2_, x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Message_hasTag_Tag message_ha3_, x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Tag tag4_ where message_ha1_.MessageId=message0_.Id and tag2_.Id=message_ha1_.TagId and message_ha3_.MessageId=message0_.Id and tag4_.Id=message_ha3_.TagId and tag2_.Name=? and tag4_.Id<>tag2_.Id and (message0_.ParentMessageId is null) and message0_.CreatorPersonId<>? and (message0_.CreatorPersonId in (select person_kno5_.Person2Id from x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Person_knows_Person person_kno5_ where person_kno5_.Person1Id=?) or message0_.CreatorPersonId in (select person_kno7_.Person2Id from x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Person_knows_Person person_kno6_, x_c0ae1ea23ff_claude_fable_5_2_subscription_1.Person_knows_Person person_kno7_ where person_kno7_.Person1Id=person_kno6_.Person2Id and person_kno6_.Person1Id=?)) group by tag4_.Name order by count(distinct message0_.Id) desc, tag4_.Name asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 1.03,
+      "notes": []
+    }
+  ]
+}

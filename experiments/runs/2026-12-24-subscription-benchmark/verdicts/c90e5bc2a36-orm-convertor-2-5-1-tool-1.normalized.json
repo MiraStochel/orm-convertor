@@ -1,0 +1,93 @@
+{
+  "attempt": "c90e5bc2a36-orm-convertor-2-5-1-tool-1",
+  "cell": "c90e5bc2a36",
+  "input": "benchmark/ldbc-bi3-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Forum.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Forum.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi3Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi3",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (20) f.Id AS ForumId, f.Title AS ForumTitle, f.CreationDate AS ForumCreationDate, f.ModeratorPersonId AS PersonId, COUNT(DISTINCT m.Id) AS MessageCount\n        FROM x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.Place AS co\n        INNER JOIN x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.Place ci ON ci.PartOfPlaceId = co.Id\n        INNER JOIN x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.Person p ON p.LocationCityId = ci.Id\n        INNER JOIN x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.Forum f ON f.ModeratorPersonId = p.Id\n        INNER JOIN x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.Message m ON m.ContainerForumId = f.Id\n        INNER JOIN x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.Message_hasTag_Tag mt ON mt.MessageId = m.Id\n        INNER JOIN x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.Tag t ON t.Id = mt.TagId\n        INNER JOIN x_c90e5bc2a36_orm_convertor_2_5_1_tool_1_n.TagClass tc ON tc.Id = t.TypeTagClassId\n        WHERE co.Name = ? AND tc.Name = ?\n        GROUP BY f.Id, f.Title, f.CreationDate, f.ModeratorPersonId\n        ORDER BY MessageCount DESC, f.Id ASC",
+      "seconds": 0.44,
+      "notes": []
+    }
+  ]
+}

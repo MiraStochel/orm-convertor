@@ -1,0 +1,49 @@
+{
+  "attempt": "cf087b082f0-orm-convertor-2-5-1-tool-1",
+  "cell": "cf087b082f0",
+  "input": "benchmark/fiben-q115-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben115Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben115",
+      "status": "agrees",
+      "expected": 1010,
+      "actual": 1010,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[HASPERSONNAME] AS [oPerson_hasPersonName], [l].[HASTICKERSYMBOL] AS [oListedSecurity_hasTickerSymbol], [l].[HASLEGALNAME] AS [oListedSecurity_hasLegalName], [s].[HASTYPE] AS [oSecuritiesTransaction_hasType], [s].[HASSETTLEMENTDATE] AS [oSecuritiesTransaction_hasSettlementDate], [s].[HASCOUNT] AS [oSecuritiesTransaction_hasCount]\nFROM [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[SECURITIESTRANSACTION] AS [s]\nINNER JOIN [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[LISTEDSECURITY] AS [l] ON [s].[REFERSTO] = [l].[LISTEDSECURITYID]\nINNER JOIN [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[FINANCIALSERVICEACCOUNT] AS [f] ON [s].[ISFACILITATEDBY] = [f].[FINANCIALSERVICEACCOUNTID]\nINNER JOIN [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[PERSON] AS [p] ON [f].[ISOWNEDBY] = [p].[PERSONID]\nWHERE [s].[HASTYPE] = N'1' AND EXISTS (\n    SELECT 1\n    FROM [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[SECURITIESTRANSACTION] AS [s0]\n    INNER JOIN [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[LISTEDSECURITY] AS [l0] ON [s0].[REFERSTO] = [l0].[LISTEDSECURITYID]\n    INNER JOIN [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[FINANCIALSERVICEACCOUNT] AS [f0] ON [s0].[ISFACILITATEDBY] = [f0].[FINANCIALSERVICEACCOUNTID]\n    INNER JOIN [x_cf087b082f0_orm_convertor_2_5_1_tool_1].[PERSON] AS [p0] ON [f0].[ISOWNEDBY] = [p0].[PERSONID]\n    WHERE [s0].[HASTYPE] = N'1' AND [p0].[HASPERSONNAME] = N'Koji Lucas' AND ([l0].[HASLEGALNAME] = [l].[HASLEGALNAME] OR ([l0].[HASLEGALNAME] IS NULL AND [l].[HASLEGALNAME] IS NULL))) AND [l].[HASLEGALNAME] IS NOT NULL",
+      "seconds": 0.65,
+      "notes": []
+    }
+  ]
+}

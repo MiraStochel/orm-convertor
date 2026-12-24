@@ -1,0 +1,212 @@
+{
+  "attempt": "ccdd35f8309-orm-convertor-2-5-1-tool-1",
+  "cell": "ccdd35f8309",
+  "input": "external/chinook-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByArtistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetBySupportRepIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll04Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById04Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetReportsToQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetDirectReportsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll05Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById05Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll06Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById06Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByInvoiceIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByTrackIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll07Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById07Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByCustomerIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll08Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById08Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll09Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById09Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetTrackByPlaylistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByTrackId02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll10Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByPlaylistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByTrackId03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAll11Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetById10Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByInvoiceId02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByPlaylistId02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByArtistId02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByAlbumIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByGenreIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetByMediaTypeIdQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

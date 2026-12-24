@@ -1,0 +1,57 @@
+{
+  "attempt": "c56c41ae637-claude-fable-5-2-subscription-1",
+  "cell": "c56c41ae637",
+  "input": "benchmark/ldbc-bi13-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_likes_Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi13.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi13",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Zombie AS (\n    SELECT zp.Id AS ZombieId\n    FROM x_c56c41ae637_claude_fable_5_2_subscription_1_n.Person AS zp\n    JOIN x_c56c41ae637_claude_fable_5_2_subscription_1_n.Place AS zci ON zci.Id = zp.LocationCityId\n    JOIN x_c56c41ae637_claude_fable_5_2_subscription_1_n.Place AS zco ON zco.Id = zci.PartOfPlaceId\n    LEFT JOIN x_c56c41ae637_claude_fable_5_2_subscription_1_n.Message AS zm ON zm.CreatorPersonId = zp.Id AND zm.CreationDate < ?\n    WHERE zco.Name = ? AND zp.CreationDate < ?\n    GROUP BY zp.Id, zp.CreationDate\n    HAVING COUNT(zm.Id) < (YEAR(?) - YEAR(zp.CreationDate)) * 12 + MONTH(?) - MONTH(zp.CreationDate) + 1),\nZombieLikes AS (\n    SELECT z.ZombieId AS ZombieId, COUNT(liker.Id) AS TotalLikeCount, COUNT(lz.ZombieId) AS ZombieLikeCount\n    FROM Zombie AS z\n    LEFT JOIN x_c56c41ae637_claude_fable_5_2_subscription_1_n.Message AS m ON m.CreatorPersonId = z.ZombieId\n    LEFT JOIN x_c56c41ae637_claude_fable_5_2_subscription_1_n.Person_likes_Message AS l ON l.MessageId = m.Id\n    LEFT JOIN x_c56c41ae637_claude_fable_5_2_subscription_1_n.Person AS liker ON liker.Id = l.PersonId AND liker.CreationDate < ?\n    LEFT JOIN Zombie AS lz ON lz.ZombieId = liker.Id\n    GROUP BY z.ZombieId)\nSELECT TOP (100) zl.ZombieId AS ZombieId, zl.ZombieLikeCount AS ZombieLikeCount, zl.TotalLikeCount AS TotalLikeCount,\n       CASE WHEN zl.TotalLikeCount = 0 THEN 0.0 ELSE 1.0 * zl.ZombieLikeCount / zl.TotalLikeCount END AS ZombieScore\nFROM ZombieLikes AS zl\nORDER BY ZombieScore DESC, zl.ZombieId ASC",
+      "seconds": 0.36,
+      "notes": []
+    }
+  ]
+}

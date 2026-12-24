@@ -1,0 +1,63 @@
+{
+  "attempt": "ce0ee8365cf-claude-fable-5-2-subscription-1",
+  "cell": "ce0ee8365cf",
+  "input": "benchmark/fiben-q137-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EXPENSE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben137.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben137.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not determine type for: Fiben.AnsiStringFixedLength, Attempt_x_ce0ee8365cf_claude_fable_5_2_subscription_1, for columns: NHibernate.Mapping.Column(ISCOMPUTED)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben137",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: Fiben.AnsiStringFixedLength, Attempt_x_ce0ee8365cf_claude_fable_5_2_subscription_1, for columns: NHibernate.Mapping.Column(ISCOMPUTED)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

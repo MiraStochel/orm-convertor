@@ -1,0 +1,57 @@
+{
+  "attempt": "c8db13dbbc2-orm-convertor-2-5-1-tool-1",
+  "cell": "c8db13dbbc2",
+  "input": "benchmark/fiben-q52-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben52Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Fiben52LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben52",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sum(securities0_.HASCOUNT) as col_0_0_, listedsecu1_.HASTICKERSYMBOL as col_1_0_, listedsecu1_.HASLEGALNAME as col_2_0_ from x_c8db13dbbc2_orm_convertor_2_5_1_tool_1_n.SECURITIESTRANSACTION securities0_ inner join x_c8db13dbbc2_orm_convertor_2_5_1_tool_1_n.LISTEDSECURITY listedsecu1_ on  (securities0_.REFERSTO=listedsecu1_.LISTEDSECURITYID) where securities0_.HASTYPE='1' and listedsecu1_.HASLEGALNAME='International Business Machines Corporation' and securities0_.HASSETTLEMENTDATE>='2016-01-01T00:00:00' and securities0_.HASSETTLEMENTDATE<='2016-12-31T23:59:00' group by listedsecu1_.HASTICKERSYMBOL , listedsecu1_.HASLEGALNAME",
+      "seconds": 0.04,
+      "notes": ["2 methods are named Fiben52; the one in a file of role CSharpQuery (Fiben52Query) is run"]
+    }
+  ]
+}

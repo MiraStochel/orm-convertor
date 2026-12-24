@@ -1,0 +1,69 @@
+{
+  "attempt": "ca9fbda7cfe-orm-convertor-2-5-1-tool-1",
+  "cell": "ca9fbda7cfe",
+  "input": "benchmark/fiben-q46-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALMARKET.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALMARKET.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben46Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben46",
+      "status": "agrees",
+      "expected": 1548,
+      "actual": 1548,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MIN(oMonetaryAmount.HASAMOUNT) AS AggResult1, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName\n        FROM x_ca9fbda7cfe_orm_convertor_2_5_1_tool_1_n.LISTEDSECURITY AS oListedSecurity\n        INNER JOIN x_ca9fbda7cfe_orm_convertor_2_5_1_tool_1_n.MONETARYAMOUNT oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE = oMonetaryAmount.MONETARYAMOUNTID\n        INNER JOIN x_ca9fbda7cfe_orm_convertor_2_5_1_tool_1_n.SECURITY Security1 ON oListedSecurity.LISTEDSECURITYID = Security1.SECURITYID\n        INNER JOIN x_ca9fbda7cfe_orm_convertor_2_5_1_tool_1_n.FINANCIALMARKET oFinancialMarket ON Security1.ISTRADEDON = oFinancialMarket.FINANCIALMARKETID\n        WHERE oFinancialMarket.HASNAME = 'NYSE'\n        GROUP BY oListedSecurity.HASLEGALNAME",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

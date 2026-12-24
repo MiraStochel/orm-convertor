@@ -1,0 +1,57 @@
+{
+  "attempt": "c899afe075a-orm-convertor-2-5-1-tool-1",
+  "cell": "c899afe075a",
+  "input": "benchmark/fiben-q224-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "EXPENSE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben224Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: CORPORATION, ELEMENTOFFINANCIALSTATEMENT, ELEMENTSOFFINANCIALREPORT, EXPENSE, FINANCIALREPORT"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben224",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e2_0.HASMETRICYEARFISCAL,e2_0.HASMETRICVALUE,e2_0.HASMETRICSTARTQUARTER,c1_0.HASLEGALNAME from x_c899afe075a_orm_convertor_2_5_1_tool_1.EXPENSE e1_0 join x_c899afe075a_orm_convertor_2_5_1_tool_1.ELEMENTOFFINANCIALSTATEMENT e2_0 on e1_0.EXPENSEID=e2_0.ELEMENTOFFINANCIALSTATEMENTID join x_c899afe075a_orm_convertor_2_5_1_tool_1.ELEMENTSOFFINANCIALREPORT e3_0 on e2_0.ELEMENTOFFINANCIALSTATEMENTID=e3_0.ELEMENTSOFFINANCIALREPORTID join x_c899afe075a_orm_convertor_2_5_1_tool_1.FINANCIALREPORT f1_0 on e3_0.ISMEMBEROF=f1_0.FINANCIALREPORTID join x_c899afe075a_orm_convertor_2_5_1_tool_1.CORPORATION c1_0 on f1_0.ISPROVIDEDBY=c1_0.CORPORATIONID where e2_0.APPLICABLEPERIOD='yearly' and e2_0.HASMETRICYEARFISCAL>=2019 and e2_0.HASMETRICYEARFISCAL<=2019 and e2_0.HASMETRICYEARFISCAL>(select avg(e5_0.HASMETRICVALUE) from x_c899afe075a_orm_convertor_2_5_1_tool_1.EXPENSE e4_0 join x_c899afe075a_orm_convertor_2_5_1_tool_1.ELEMENTOFFINANCIALSTATEMENT e5_0 on e4_0.EXPENSEID=e5_0.ELEMENTOFFINANCIALSTATEMENTID join x_c899afe075a_orm_convertor_2_5_1_tool_1.ELEMENTSOFFINANCIALREPORT e6_0 on e5_0.ELEMENTOFFINANCIALSTATEMENTID=e6_0.ELEMENTSOFFINANCIALREPORTID join x_c899afe075a_orm_convertor_2_5_1_tool_1.FINANCIALREPORT f2_0 on e6_0.ISMEMBEROF=f2_0.FINANCIALREPORTID join x_c899afe075a_orm_convertor_2_5_1_tool_1.CORPORATION c2_0 on f2_0.ISPROVIDEDBY=c2_0.CORPORATIONID where e5_0.APPLICABLEPERIOD='yearly' and e5_0.HASMETRICYEARFISCAL>=2017 and e5_0.HASMETRICYEARFISCAL<=2019 and c1_0.HASLEGALNAME=c2_0.HASLEGALNAME)",
+      "seconds": 0.68,
+      "notes": []
+    }
+  ]
+}

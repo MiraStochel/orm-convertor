@@ -1,0 +1,45 @@
+{
+  "attempt": "caa6159ca2e-claude-fable-5-2-subscription-1",
+  "cell": "caa6159ca2e",
+  "input": "benchmark/ldbc-is3-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIs3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIs3.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Person, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs3",
+      "status": "agrees",
+      "expected": 80,
+      "actual": 80,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Id, t0.FirstName, t0.LastName, t1.CreationDate FROM x_caa6159ca2e_claude_fable_5_2_subscription_1.Person t0, x_caa6159ca2e_claude_fable_5_2_subscription_1.Person_knows_Person t1 WHERE ((t0.Id = t1.Person2Id) AND (t1.Person1Id = ?)) ORDER BY t1.CreationDate DESC, t0.Id ASC\n\tbind => [4398046513938]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "attempt": "c63c994efce-claude-fable-5-2-subscription-1",
+  "cell": "c63c994efce",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Signon.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Profile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BannerData.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Inventory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderStatus.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @username nvarchar(80) = N'j2ee';\n\nSELECT [s].[username] AS [Username], [a].[email] AS [Email], [a].[firstname] AS [FirstName], [a].[lastname] AS [LastName], [a].[status] AS [Status], [a].[addr1] AS [Address1], [a].[addr2] AS [Address2], [a].[city] AS [City], [a].[state] AS [State], [a].[zip] AS [Zip], [a].[country] AS [Country], [a].[phone] AS [Phone], [p].[langpref] AS [LanguagePreference], [p].[favcategory] AS [FavouriteCategoryId], CAST(COALESCE([p].[mylistopt], 0) ^ 0 AS bit) AS [ListOption], CAST(COALESCE([p].[banneropt], 0) ^ 0 AS bit) AS [BannerOption], [b].[bannername] AS [BannerName]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[account] AS [a]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[signon] AS [s] ON [a].[userid] = [s].[username]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[profile] AS [p] ON [a].[userid] = [p].[userid]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[bannerdata] AS [b] ON [p].[favcategory] = [b].[favcategory]\nWHERE [a].[userid] = @username",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @username nvarchar(80) = N'ACID';\nDECLARE @password nvarchar(25) = N'ACID';\n\nSELECT [s].[username] AS [Username], [a].[email] AS [Email], [a].[firstname] AS [FirstName], [a].[lastname] AS [LastName], [a].[status] AS [Status], [a].[addr1] AS [Address1], [a].[addr2] AS [Address2], [a].[city] AS [City], [a].[state] AS [State], [a].[zip] AS [Zip], [a].[country] AS [Country], [a].[phone] AS [Phone], [p].[langpref] AS [LanguagePreference], [p].[favcategory] AS [FavouriteCategoryId], CAST(COALESCE([p].[mylistopt], 0) ^ 0 AS bit) AS [ListOption], CAST(COALESCE([p].[banneropt], 0) ^ 0 AS bit) AS [BannerOption], [b].[bannername] AS [BannerName]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[account] AS [a]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[signon] AS [s] ON [a].[userid] = [s].[username]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[profile] AS [p] ON [a].[userid] = [p].[userid]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[bannerdata] AS [b] ON [p].[favcategory] = [b].[favcategory]\nWHERE [a].[userid] = @username AND [s].[password] = @password",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @categoryId nvarchar(10) = N'REPTILES';\n\nSELECT [c].[catid], [c].[descn], [c].[name]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[category] AS [c]\nWHERE [c].[catid] = @categoryId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[catid], [c].[descn], [c].[name]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[category] AS [c]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @productId nvarchar(10) = N'K9-RT-02';\n\nSELECT [i].[itemid] AS [ItemId], [i].[listprice] AS [ListPrice], [i].[unitcost] AS [UnitCost], COALESCE([i].[supplier], 0) AS [SupplierId], [i].[productid] AS [ProductId], [p].[name] AS [Name], [p].[descn] AS [Description], [p].[category] AS [CategoryId], [i].[status] AS [Status], [i].[attr1] AS [Attribute1], [i].[attr2] AS [Attribute2], [i].[attr3] AS [Attribute3], [i].[attr4] AS [Attribute4], [i].[attr5] AS [Attribute5]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[item] AS [i]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[product] AS [p] ON [i].[productid] = [p].[productid]\nWHERE [i].[productid] = @productId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @itemId nvarchar(10) = N'EST-14';\n\nSELECT [i].[itemid] AS [ItemId], [i].[listprice] AS [ListPrice], [i].[unitcost] AS [UnitCost], COALESCE([i].[supplier], 0) AS [SupplierId], [i].[productid] AS [ProductId], [p].[name] AS [Name], [p].[descn] AS [Description], [p].[category] AS [CategoryId], [i].[status] AS [Status], [i].[attr1] AS [Attribute1], [i].[attr2] AS [Attribute2], [i].[attr3] AS [Attribute3], [i].[attr4] AS [Attribute4], [i].[attr5] AS [Attribute5], [i0].[qty] AS [Quantity]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[item] AS [i]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[inventory] AS [i0] ON [i].[itemid] = [i0].[itemid]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[product] AS [p] ON [i].[productid] = [p].[productid]\nWHERE [i].[itemid] = @itemId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @itemId nvarchar(10) = N'EST-14';\n\nSELECT [i].[qty] AS [Value]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[inventory] AS [i]\nWHERE [i].[itemid] = @itemId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @orderId int = 1000;\n\nSELECT [l].[orderid], [l].[linenum], [l].[itemid], [l].[quantity], [l].[unitprice]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[lineitem] AS [l]\nWHERE [l].[orderid] = @orderId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @orderId int = 1001;\n\nSELECT [o].[billaddr1] AS [BillAddress1], [o].[billaddr2] AS [BillAddress2], [o].[billcity] AS [BillCity], [o].[billcountry] AS [BillCountry], [o].[billstate] AS [BillState], [o].[billtofirstname] AS [BillToFirstName], [o].[billtolastname] AS [BillToLastName], [o].[billzip] AS [BillZip], [o].[shipaddr1] AS [ShipAddress1], [o].[shipaddr2] AS [ShipAddress2], [o].[shipcity] AS [ShipCity], [o].[shipcountry] AS [ShipCountry], [o].[shipstate] AS [ShipState], [o].[shiptofirstname] AS [ShipToFirstName], [o].[shiptolastname] AS [ShipToLastName], [o].[shipzip] AS [ShipZip], [o].[cardtype] AS [CardType], [o].[courier] AS [Courier], [o].[creditcard] AS [CreditCard], [o].[exprdate] AS [ExpiryDate], [o].[locale] AS [Locale], [o].[orderdate] AS [OrderDate], [o].[orderid] AS [OrderId], [o].[totalprice] AS [TotalPrice], [o].[userid] AS [Username], [o0].[status] AS [Status]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[orders] AS [o]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[orderstatus] AS [o0] ON [o].[orderid] = [o0].[orderid]\nWHERE [o].[orderid] = @orderId",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @username nvarchar(80) = N'j2ee';\n\nSELECT [o].[billaddr1] AS [BillAddress1], [o].[billaddr2] AS [BillAddress2], [o].[billcity] AS [BillCity], [o].[billcountry] AS [BillCountry], [o].[billstate] AS [BillState], [o].[billtofirstname] AS [BillToFirstName], [o].[billtolastname] AS [BillToLastName], [o].[billzip] AS [BillZip], [o].[shipaddr1] AS [ShipAddress1], [o].[shipaddr2] AS [ShipAddress2], [o].[shipcity] AS [ShipCity], [o].[shipcountry] AS [ShipCountry], [o].[shipstate] AS [ShipState], [o].[shiptofirstname] AS [ShipToFirstName], [o].[shiptolastname] AS [ShipToLastName], [o].[shipzip] AS [ShipZip], [o].[cardtype] AS [CardType], [o].[courier] AS [Courier], [o].[creditcard] AS [CreditCard], [o].[exprdate] AS [ExpiryDate], [o].[locale] AS [Locale], [o].[orderdate] AS [OrderDate], [o].[orderid] AS [OrderId], [o].[totalprice] AS [TotalPrice], [o].[userid] AS [Username], [o0].[status] AS [Status]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[orders] AS [o]\nINNER JOIN [x_c63c994efce_claude_fable_5_2_subscription_1_n].[orderstatus] AS [o0] ON [o].[orderid] = [o0].[orderid]\nWHERE [o].[userid] = @username\nORDER BY [o].[orderdate]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @productId nvarchar(10) = N'AV-CB-01';\n\nSELECT [p].[productid], [p].[category], [p].[descn], [p].[name]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[product] AS [p]\nWHERE [p].[productid] = @productId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @categoryId nvarchar(10) = N'DOGS';\n\nSELECT [p].[productid], [p].[category], [p].[descn], [p].[name]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[product] AS [p]\nWHERE [p].[category] = @categoryId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @keywords nvarchar(80) = N'%fish%';\n\nSELECT [p].[productid], [p].[category], [p].[descn], [p].[name]\nFROM [x_c63c994efce_claude_fable_5_2_subscription_1_n].[product] AS [p]\nWHERE LOWER([p].[name]) LIKE @keywords",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

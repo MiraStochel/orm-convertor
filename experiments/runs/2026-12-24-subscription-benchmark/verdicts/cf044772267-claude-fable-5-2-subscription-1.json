@@ -1,0 +1,45 @@
+{
+  "attempt": "cf044772267-claude-fable-5-2-subscription-1",
+  "cell": "cf044772267",
+  "input": "benchmark/fiben-q22-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben22.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben22.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: FINANCIALSERVICEACCOUNT, PERSON"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben22",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (1) cast(count_big(f1_0.HASACCOUNTNUMBER) as int),p1_0.HASPERSONNAME from x_cf044772267_claude_fable_5_2_subscription_1.FINANCIALSERVICEACCOUNT f1_0 join x_cf044772267_claude_fable_5_2_subscription_1.PERSON p1_0 on f1_0.ISOWNEDBY=p1_0.PERSONID group by p1_0.HASPERSONNAME order by count_big(f1_0.HASACCOUNTNUMBER) desc,p1_0.HASPERSONNAME",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

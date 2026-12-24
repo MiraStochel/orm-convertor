@@ -1,0 +1,408 @@
+{
+  "attempt": "ccbb933c2f2-orm-convertor-2-5-1-tool-1",
+  "cell": "ccbb933c2f2",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetAccountByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPasswordQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategoryListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetItemListByProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetItemQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProductListByCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "SearchProductListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetSequenceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery5.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery6.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery7.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery8.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery9.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery10.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery11.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery12.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery13.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery14.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [
+          "j2ee",
+          "yourname@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "DOGS",
+          true,
+          true,
+          "<image src=\"/jpetstore/images/banner_dogs.gif\">"
+        ]
+      ],
+      "extraRows": [
+        [
+          "j2ee",
+          "yourname@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "DOGS",
+          1,
+          1,
+          "<image src=\"/jpetstore/images/banner_dogs.gif\">"
+        ]
+      ],
+      "error": null,
+      "sql": "SELECT SIGNON.USERNAME, ACCOUNT.EMAIL, ACCOUNT.FIRSTNAME, ACCOUNT.LASTNAME, ACCOUNT.STATUS, ACCOUNT.ADDR1 AS address1, ACCOUNT.ADDR2 AS address2, ACCOUNT.CITY, ACCOUNT.STATE, ACCOUNT.ZIP, ACCOUNT.COUNTRY, ACCOUNT.PHONE, PROFILE.LANGPREF AS languagePreference, PROFILE.FAVCATEGORY AS favouriteCategoryId, PROFILE.MYLISTOPT AS listOption, PROFILE.BANNEROPT AS bannerOption, BANNERDATA.BANNERNAME\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ACCOUNT AS ACCOUNT\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.SIGNON SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.PROFILE PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.BANNERDATA BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = @username",
+      "seconds": 0.05,
+      "notes": ["listOption: the reference gives bool (Boolean), the query integer (Int32)", "bannerOption: the reference gives bool (Boolean), the query integer (Int32)"]
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [
+          "ACID",
+          "acid@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "CATS",
+          true,
+          true,
+          "<image src=\"/jpetstore/images/banner_cats.gif\">"
+        ]
+      ],
+      "extraRows": [
+        [
+          "ACID",
+          "acid@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "CATS",
+          1,
+          1,
+          "<image src=\"/jpetstore/images/banner_cats.gif\">"
+        ]
+      ],
+      "error": null,
+      "sql": "SELECT SIGNON.USERNAME, ACCOUNT.EMAIL, ACCOUNT.FIRSTNAME, ACCOUNT.LASTNAME, ACCOUNT.STATUS, ACCOUNT.ADDR1 AS address1, ACCOUNT.ADDR2 AS address2, ACCOUNT.CITY, ACCOUNT.STATE, ACCOUNT.ZIP, ACCOUNT.COUNTRY, ACCOUNT.PHONE, PROFILE.LANGPREF AS languagePreference, PROFILE.FAVCATEGORY AS favouriteCategoryId, PROFILE.MYLISTOPT AS listOption, PROFILE.BANNEROPT AS bannerOption, BANNERDATA.BANNERNAME\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ACCOUNT AS ACCOUNT\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.SIGNON SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.PROFILE PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.BANNERDATA BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = @username AND SIGNON.PASSWORD = @password",
+      "seconds": 0.01,
+      "notes": ["listOption: the reference gives bool (Boolean), the query integer (Int32)", "bannerOption: the reference gives bool (Boolean), the query integer (Int32)"]
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CATEGORY.CATID AS categoryId, CATEGORY.NAME, CATEGORY.DESCN AS description\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.CATEGORY AS CATEGORY\nWHERE CATEGORY.CATID = @categoryId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CATEGORY.CATID AS categoryId, CATEGORY.NAME, CATEGORY.DESCN AS description\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.CATEGORY AS CATEGORY",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID, I.LISTPRICE, I.UNITCOST, SUPPLIER AS supplierId, I.PRODUCTID AS [product.productId], P.NAME AS [product.name], P.DESCN AS [product.description], P.CATEGORY AS [product.categoryId], I.STATUS, ATTR1 AS attribute1, ATTR2 AS attribute2, ATTR3 AS attribute3, ATTR4 AS attribute4, ATTR5 AS attribute5\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ITEM AS I\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.PRODUCT P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.PRODUCTID = @productId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID, LISTPRICE, UNITCOST, SUPPLIER AS supplierId, I.PRODUCTID AS [product.productId], NAME AS [product.name], P.DESCN AS [product.description], P.CATEGORY AS [product.categoryId], STATUS, ATTR1 AS attribute1, ATTR2 AS attribute2, ATTR3 AS attribute3, ATTR4 AS attribute4, ATTR5 AS attribute5, QTY AS quantity\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ITEM AS I\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.INVENTORY V ON I.ITEMID = V.ITEMID\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.PRODUCT P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.ITEMID = @itemId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT INVENTORY.QTY AS value\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.INVENTORY AS INVENTORY\nWHERE INVENTORY.ITEMID = @itemId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT LINEITEM.ORDERID, LINEITEM.LINENUM AS lineNumber, LINEITEM.ITEMID, LINEITEM.QUANTITY, LINEITEM.UNITPRICE\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.LINEITEM AS LINEITEM\nWHERE LINEITEM.ORDERID = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT BILLADDR1 AS billAddress1, BILLADDR2 AS billAddress2, BILLCITY, BILLCOUNTRY, BILLSTATE, BILLTOFIRSTNAME, BILLTOLASTNAME, BILLZIP, SHIPADDR1 AS shipAddress1, SHIPADDR2 AS shipAddress2, SHIPCITY, SHIPCOUNTRY, SHIPSTATE, SHIPTOFIRSTNAME, SHIPTOLASTNAME, SHIPZIP, CARDTYPE, COURIER, CREDITCARD, EXPRDATE AS expiryDate, LOCALE, ORDERDATE, ORDERS.ORDERID, TOTALPRICE, USERID AS username, STATUS\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ORDERS AS ORDERS\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ORDERSTATUS ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.ORDERID = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT BILLADDR1 AS billAddress1, BILLADDR2 AS billAddress2, BILLCITY, BILLCOUNTRY, BILLSTATE, BILLTOFIRSTNAME, BILLTOLASTNAME, BILLZIP, SHIPADDR1 AS shipAddress1, SHIPADDR2 AS shipAddress2, SHIPCITY, SHIPCOUNTRY, SHIPSTATE, SHIPTOFIRSTNAME, SHIPTOLASTNAME, SHIPZIP, CARDTYPE, COURIER, CREDITCARD, EXPRDATE AS expiryDate, LOCALE, ORDERDATE, ORDERS.ORDERID, TOTALPRICE, USERID AS username, STATUS\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ORDERS AS ORDERS\nINNER JOIN x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.ORDERSTATUS ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.USERID = @username\nORDER BY ORDERDATE ASC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PRODUCT.PRODUCTID, PRODUCT.NAME, PRODUCT.DESCN AS description, PRODUCT.CATEGORY AS categoryId\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.PRODUCT AS PRODUCT\nWHERE PRODUCT.PRODUCTID = @productId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PRODUCT.PRODUCTID, PRODUCT.NAME, PRODUCT.DESCN AS description, PRODUCT.CATEGORY AS categoryId\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.PRODUCT AS PRODUCT\nWHERE PRODUCT.CATEGORY = @categoryId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PRODUCT.PRODUCTID, PRODUCT.NAME, PRODUCT.DESCN AS description, PRODUCT.CATEGORY AS categoryId\nFROM x_ccbb933c2f2_orm_convertor_2_5_1_tool_1.PRODUCT AS PRODUCT\nWHERE LOWER(PRODUCT.name) LIKE @keywords",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

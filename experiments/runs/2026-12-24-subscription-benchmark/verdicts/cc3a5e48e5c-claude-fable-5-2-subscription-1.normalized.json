@@ -1,0 +1,49 @@
+{
+  "attempt": "cc3a5e48e5c-claude-fable-5-2-subscription-1",
+  "cell": "cc3a5e48e5c",
+  "input": "benchmark/fiben-q117-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben117.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben117",
+      "status": "agrees",
+      "expected": 51,
+      "actual": 51,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @settlementFrom datetime2 = '2016-01-01T00:00:00.0000000';\nDECLARE @settlementTo datetime2 = '2016-12-31T23:59:00.0000000';\n\nSELECT [p].[HASPERSONNAME] AS [oPerson_hasPersonName], [l].[HASTICKERSYMBOL] AS [oListedSecurity_hasTickerSymbol], [l].[HASLEGALNAME] AS [oListedSecurity_hasLegalName], [s].[HASTYPE] AS [oSecuritiesTransaction_hasType], [s].[HASSETTLEMENTDATE] AS [oSecuritiesTransaction_hasSettlementDate], [s].[HASCOUNT] AS [oSecuritiesTransaction_hasCount]\nFROM [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[SECURITIESTRANSACTION] AS [s]\nINNER JOIN [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[LISTEDSECURITY] AS [l] ON [s].[REFERSTO] = [l].[LISTEDSECURITYID]\nINNER JOIN [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[FINANCIALSERVICEACCOUNT] AS [f] ON [s].[ISFACILITATEDBY] = [f].[FINANCIALSERVICEACCOUNTID]\nINNER JOIN [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[PERSON] AS [p] ON [f].[ISOWNEDBY] = [p].[PERSONID]\nWHERE [s].[HASTYPE] = N'2' AND [s].[HASSETTLEMENTDATE] >= @settlementFrom AND [s].[HASSETTLEMENTDATE] <= @settlementTo AND [l].[HASLEGALNAME] IS NOT NULL AND [l].[HASLEGALNAME] IN (\n    SELECT [l0].[HASLEGALNAME]\n    FROM [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[SECURITIESTRANSACTION] AS [s0]\n    INNER JOIN [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[LISTEDSECURITY] AS [l0] ON [s0].[REFERSTO] = [l0].[LISTEDSECURITYID]\n    INNER JOIN [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[FINANCIALSERVICEACCOUNT] AS [f0] ON [s0].[ISFACILITATEDBY] = [f0].[FINANCIALSERVICEACCOUNTID]\n    INNER JOIN [x_cc3a5e48e5c_claude_fable_5_2_subscription_1_n].[PERSON] AS [p0] ON [f0].[ISOWNEDBY] = [p0].[PERSONID]\n    WHERE [s0].[HASTYPE] = N'2' AND [p0].[HASPERSONNAME] = N'Koji Lucas' AND [s0].[HASSETTLEMENTDATE] >= @settlementFrom AND [s0].[HASSETTLEMENTDATE] <= @settlementTo\n)",
+      "seconds": 0.21,
+      "notes": []
+    }
+  ]
+}

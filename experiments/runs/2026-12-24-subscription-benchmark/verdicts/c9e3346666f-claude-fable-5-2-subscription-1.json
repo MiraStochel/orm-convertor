@@ -1,0 +1,45 @@
+{
+  "attempt": "c9e3346666f-claude-fable-5-2-subscription-1",
+  "cell": "c9e3346666f",
+  "input": "benchmark/sede-s41506-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "PostHistory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede41506.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Sede41506.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: PostHistory, Posts"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede41506",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select a1_0.Authors,cast(count_big(*) as int),round(((count_big(*)/(select cast(count_big(*) as float(53)) from x_c9e3346666f_claude_fable_5_2_subscription_1.Posts p2_0 where p2_0.PostTypeId=2 and p2_0.CommunityOwnedDate is null))*100),1) from x_c9e3346666f_claude_fable_5_2_subscription_1.Posts p1_0 join (select ph1_0.PostId,cast(count_big(distinct ph1_0.UserId) as int) from x_c9e3346666f_claude_fable_5_2_subscription_1.PostHistory ph1_0 where ph1_0.PostHistoryTypeId=5 or ph1_0.PostHistoryTypeId=2 group by ph1_0.PostId) a1_0(PostId,Authors) on a1_0.PostId=p1_0.Id where p1_0.PostTypeId=2 and p1_0.CommunityOwnedDate is null group by a1_0.Authors order by a1_0.Authors",
+      "seconds": 3.14,
+      "notes": []
+    }
+  ]
+}

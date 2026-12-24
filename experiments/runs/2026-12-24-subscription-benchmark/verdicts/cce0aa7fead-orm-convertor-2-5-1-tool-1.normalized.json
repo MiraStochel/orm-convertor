@@ -1,0 +1,65 @@
+{
+  "attempt": "cce0aa7fead-orm-convertor-2-5-1-tool-1",
+  "cell": "cce0aa7fead",
+  "input": "benchmark/sede-s1083024-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PostTags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PostTags.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tags.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede1083024Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "Sede1083024LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede1083024",
+      "status": "failed",
+      "expected": 523,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SemanticException: Path expected for join! [select Posts.Id, Tags.TagName\nfrom Posts Posts\n    cross join PostTags PostTags\n    cross join Tags Tags\nwhere Posts.Id in (select Posts.Id from Posts Posts cross join PostTags PostTags cross join Tags Tags where Posts.Id = PostTags.PostId and PostTags.TagId = Tags.Id and (Tags.TagName like '%devops%' or Tags.TagName like '%cloud%')) and Posts.Id = PostTags.PostId and PostTags.TagId = Tags.Id\norder by Posts.Id asc, Tags.TagName asc]",
+      "sql": null,
+      "seconds": 0.2,
+      "notes": ["2 methods are named Sede1083024; the one in a file of role CSharpQuery (Sede1083024Query) is run"]
+    }
+  ]
+}

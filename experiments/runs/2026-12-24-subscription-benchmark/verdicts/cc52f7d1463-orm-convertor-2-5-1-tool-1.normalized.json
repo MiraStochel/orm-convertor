@@ -1,0 +1,65 @@
+{
+  "attempt": "cc52f7d1463-orm-convertor-2-5-1-tool-1",
+  "cell": "cc52f7d1463",
+  "input": "benchmark/ldbc-ic9-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc9Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "LdbcIc9LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc9",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person1_.Id as col_0_0_, person1_.FirstName as col_1_0_, person1_.LastName as col_2_0_, message0_.Id as col_3_0_, coalesce(message0_.Content, message0_.ImageFile) as col_4_0_, message0_.CreationDate as col_5_0_ from x_cc52f7d1463_orm_convertor_2_5_1_tool_1_n.Message message0_ inner join x_cc52f7d1463_orm_convertor_2_5_1_tool_1_n.Person person1_ on  (person1_.Id=message0_.CreatorPersonId) where message0_.CreationDate<? and person1_.Id<>? and (person1_.Id in (select person_kno2_.Person2Id from x_cc52f7d1463_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno2_ where person_kno2_.Person1Id=?) or person1_.Id in (select person_kno4_.Person2Id from x_cc52f7d1463_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno3_ inner join x_cc52f7d1463_orm_convertor_2_5_1_tool_1_n.Person_knows_Person person_kno4_ on  (person_kno4_.Person1Id=person_kno3_.Person2Id) where person_kno3_.Person1Id=?)) order by message0_.CreationDate desc, message0_.Id asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 2.14,
+      "notes": ["2 methods are named LdbcIc9; the one in a file of role CSharpQuery (LdbcIc9Query) is run"]
+    }
+  ]
+}

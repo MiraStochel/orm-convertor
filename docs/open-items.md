@@ -30,6 +30,7 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [`DATEPART` a `DATETIMEFROMPARTS` mimo slovník](#datepart-a-datetimefromparts-jsou-mimo-slovník-výrazů-a-katalog-mezí-je-nejmenuje) | Užitečné | práce | F10, F11 |
 | [Typ řádku výběru MyBatisu](#typ-řádku-na-který-mybatis-výběr-mapuje-dotaz-nenese) | Užitečné | rozhodnutí | F8, F10, T1 |
 | [Vlastnost nad sloupcem, který v tabulce není](#vlastnost-bez-nalezeného-sloupce-jde-do-mapování-pod-svým-jménem) | Užitečné | rozhodnutí | F6, F8, F11 |
+| [Cíl joinu HQL téhož jména jako alias dotazu kolem](#cíl-joinu-hql-téhož-jména-jako-alias-dotazu-kolem-vyjde-bez-jmenného-prostoru) | Užitečné | práce | F10, F11 |
 
 ---
 
@@ -158,18 +159,25 @@ Dotaz, který seskupuje podle `datepart(year, creationdate)` a promítá `dateti
 Je třeba ověřit, zda totéž platí pro ostatní cíle a zda mez plyne z existujícího rozhodnutí; pokud ano, doplnit řádek do záporné poloviny `subset.md`, pokud ne, rozhodnout, zda `DATEPART` nést (rok a měsíc slovník datových částí zná).
 
 #### Typ řádku, na který MyBatis výběr mapuje, dotaz nenese
-*Rozhodnutí. Mez v [`subset.md`](./subset.md#23-jednotka-a-předání-dotazu) 2.3; netypovaný řádek projekce je rozh. [104](./decisions/104-a-projection-into-a-sql-target-materializes-as-an-untyped-row.md). Vstup [`jpetstore-MyBatis`](../experiments/inputs/external/jpetstore-MyBatis/), cíle Hibernate a NHibernate. Požadavky F8, F10, T1.*
+*Rozhodnutí. Mez v [`subset.md`](./subset.md#23-jednotka-a-předání-dotazu) 2.3; netypovaný řádek projekce je rozh. [104](./decisions/104-a-projection-into-a-sql-target-materializes-as-an-untyped-row.md). Vstup [`jpetstore-MyBatis`](../experiments/inputs/external/jpetstore-MyBatis/), cíle Dapper, NHibernate, Hibernate a EclipseLink. Požadavky F8, F10, T1.*
 
-`resultType` a `resultMap` příkazu parser zahodí se záznamem `Loss` a projekce vyjde jako netypovaný řádek. Hodnoty jsou všechny, tvar ne: sloupec `int` nad vlastností `boolean` vrátí `1` místo `true` (`getAccountByUsername`, `getAccountByUsernameAndPassword`) a tečkované aliasy (`"product.productId"`) přidají sloupce místo vnořeného objektu (`getItem`, `getItemListByProduct`). Zdroj řádek mapuje na třídu, konzument překladu dostane `Object[]`.
+`resultType` a `resultMap` příkazu parser zahodí se záznamem `Loss` a projekce vyjde jako netypovaný řádek. Hodnoty jsou všechny, tvar ne: sloupec `int` nad vlastností `boolean` vrátí `1` místo `true` (`getAccountByUsername`, `getAccountByUsernameAndPassword`) a tečkované aliasy (`"product.productId"`) přidají sloupce místo vnořeného objektu (`getItem`, `getItemListByProduct`). Zdroj řádek mapuje na třídu, konzument překladu dostane `Object[]`, v Dapperu `dynamic` z `Query` bez typu. Hodnotu `1` místo `true` vrací všechny čtyři cíle; sloupce navíc Hibernate, NHibernate a EclipseLink, řádek Dapperu se s referenčním shoduje.
 
-Je třeba rozhodnout, zda dotaz typ řádku ponese a cíl podle něj řádek naplní, nebo aspoň převede hodnotu na typ vlastnosti, a zda záznam `Loss`, který slibuje tytéž řádky, na změnu typu hodnoty stačí. Předtím změřit ostatní cíle a volání `Query<T>` Dapperu.
+Je třeba rozhodnout, zda dotaz typ řádku ponese a cíl podle něj řádek naplní, nebo aspoň převede hodnotu na typ vlastnosti, a zda záznam `Loss`, který slibuje tytéž řádky, na změnu typu hodnoty stačí. Předtím změřit volání `Query<T>` Dapperu. Do EF Core se tyto čtyři dotazy nedostanou, třída řádku je odmítne ([položka níž](#vlastnost-bez-nalezeného-sloupce-jde-do-mapování-pod-svým-jménem)).
 
 #### Vlastnost bez nalezeného sloupce jde do mapování pod svým jménem
 *Rozhodnutí. Které aliasy MyBatisu sloupec tvrdí, určuje rozh. [181](./decisions/181-an-alias-in-a-mybatis-select-with-a-result-type-states-the-column-of-the-property.md), mez je v [`subset.md`](./subset.md#22-mapování) 2.2; doplnění z katalogu v [`architecture.md`](./architecture.md) §5.2. Vstup [`jpetstore-MyBatis`](../experiments/inputs/external/jpetstore-MyBatis/), cíle Hibernate a NHibernate. Požadavky F6, F8, F11.*
 
-`SUPPLIER AS supplierId` a `ATTR1 AS attribute1` stojí nad nekvalifikovaným sloupcem dvou a více tabulek, `QTY AS quantity` nad sloupcem jiné tabulky, takže alias sloupec netvrdí a katalog ho podle jména nenajde. Vlastnost pak vyjde nad sloupcem svého jména (`supplierId`, `attribute1`, `quantity`), který tabulka nemá. Nástroj to hlásí jako `Incompleteness` a framework mapování přijme, ale načtení entity `Item` skončí na serveru chybou „Invalid column name".
+`SUPPLIER AS supplierId` a `ATTR1 AS attribute1` stojí nad nekvalifikovaným sloupcem dvou a více tabulek, `QTY AS quantity` nad sloupcem jiné tabulky, takže alias sloupec netvrdí a katalog ho podle jména nenajde. Vlastnost pak vyjde nad sloupcem svého jména (`supplierId`, `attribute1`, `quantity`), který tabulka nemá. Nástroj to hlásí jako `Incompleteness` a framework mapování přijme, ale načtení entity `Item` skončí na serveru chybou „Invalid column name". Sloupec výsledku pod takovým aliasem nemá typ, takže do EF Core dotaz nevyjde: třída řádku `SqlQuery` ho odmítne s `Failure` ([`subset.md`](./subset.md#211-úniková-cesta-a-nativní-sql) 2.11) — `getItem`, `getItemListByProduct`, `getOrder` a `getOrdersByUsername`; z téhož důvodu a podle téže meze `getAccountByUsername`, `getAccountByUsernameAndPassword` a `getInventoryQuantity`, které čtou sloupec tabulky bez entity (`SIGNON`, `INVENTORY`).
 
 Je třeba rozhodnout dvě věci: zda nekvalifikovaný sloupec pod aliasem přiřadí tabulce katalog, když ho má jediná z tabulek `FROM`, a co s vlastností, jejíž sloupec katalog v tabulce prokazatelně nenašel — nechat ji namapovanou, nebo ji z mapování vypustit se záznamem.
+
+#### Cíl joinu HQL téhož jména jako alias dotazu kolem vyjde bez jmenného prostoru
+*Práce; nejdřív změřit. Pravidlo zápisu jmen HQL je v [`architecture.md`](./architecture.md) §5 (*Jména entit, ne tabulky*), mez v [`subset.md`](./subset.md#211-úniková-cesta-a-nativní-sql) 2.11, fakt providera drží `NHibernate/NHibernateHqlProviderTest`. Vstup [`sede-s1083024-Dapper`](../experiments/inputs/benchmark/sede-s1083024-Dapper/), cíl NHibernate. Požadavky F10, F11.*
+
+Dotaz, který čte tutéž tabulku bez aliasu v dotazu i v jeho poddotazu (`FROM Posts, PostTags, Tags WHERE Posts.Id IN (SELECT Posts.Id FROM Posts, PostTags, Tags …)`), vyjde do HQL s `cross join PostTags PostTags` v obou. V poddotazu je alias `PostTags` dotazu kolem v rozsahu, NHibernate 5.7.0 čte cíl joinu jako cestu z něj a dotaz odmítne („Path expected for join!"). Nástroj žádný záznam nevydá a artefakt neprojde třetí úrovní. `NHibernateHqlQueryVisitor` kvalifikuje cíl joinu jmenným prostorem jen proti aliasu jiného klíče, než má join sám, a alias dotazu kolem má klíč týž.
+
+Je třeba změřit testem providera, zda NHibernate odmítá jen join poddotazu, nebo i join, jehož vlastní alias se hláskuje jako entita, a cíl kvalifikovat i tam (bez jmenného prostoru nativní SQL s `Fallback`, jako u ostatních poloh).
 
 ## Mimo rozsah
 

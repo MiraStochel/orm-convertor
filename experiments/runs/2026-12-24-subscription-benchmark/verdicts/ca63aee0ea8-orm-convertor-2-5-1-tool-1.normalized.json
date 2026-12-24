@@ -1,0 +1,57 @@
+{
+  "attempt": "ca63aee0ea8-orm-convertor-2-5-1-tool-1",
+  "cell": "ca63aee0ea8",
+  "input": "benchmark/fiben-q199-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "COUNTRY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "POSTALADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben199Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: ADDRESS, AUTONOMOUSAGENT, COUNTRY, PERSON, POSTALADDRESS"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben199",
+      "status": "agrees",
+      "expected": 49825,
+      "actual": 49825,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select p1_0.HASPERSONNAME,c1_0.HASNUMERICCOUNTRYCODE,c1_0.HASNAME from x_ca63aee0ea8_orm_convertor_2_5_1_tool_1_n.PERSON p1_0 join x_ca63aee0ea8_orm_convertor_2_5_1_tool_1_n.COUNTRY c1_0 on p1_0.HASCITIZENSHIP=c1_0.COUNTRYID where not((c1_0.HASNAME in (select c2_0.HASNAME from x_ca63aee0ea8_orm_convertor_2_5_1_tool_1_n.ADDRESS a1_0 join x_ca63aee0ea8_orm_convertor_2_5_1_tool_1_n.POSTALADDRESS p2_0 on a1_0.POSTALADDRESS=p2_0.POSTALADDRESSID join x_ca63aee0ea8_orm_convertor_2_5_1_tool_1_n.AUTONOMOUSAGENT a2_0 on a1_0.ISINDEXTO=a2_0.AUTONOMOUSAGENTID join x_ca63aee0ea8_orm_convertor_2_5_1_tool_1_n.PERSON p3_0 on a2_0.AUTONOMOUSAGENTID=p3_0.PERSONID join x_ca63aee0ea8_orm_convertor_2_5_1_tool_1_n.COUNTRY c2_0 on (p2_0.HASCOUNTRY=c2_0.COUNTRYID and p1_0.HASPERSONNAME=p3_0.HASPERSONNAME))))",
+      "seconds": 0.17,
+      "notes": []
+    }
+  ]
+}

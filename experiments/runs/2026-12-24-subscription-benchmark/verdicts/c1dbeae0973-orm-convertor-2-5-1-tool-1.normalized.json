@@ -1,0 +1,77 @@
+{
+  "attempt": "c1dbeae0973-orm-convertor-2-5-1-tool-1",
+  "cell": "c1dbeae0973",
+  "input": "benchmark/fiben-q166-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CORPORATION.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "REVENUE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "REVENUE.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben166Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben166",
+      "status": "agrees",
+      "expected": 332,
+      "actual": 332,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MIN(ElementOfFinancialStatement1.HASMETRICVALUE) AS AggResult1, oCorporation.HASLEGALNAME\n        FROM x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.REVENUE AS oRevenue\n        INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.ELEMENTOFFINANCIALSTATEMENT ElementOfFinancialStatement1 ON oRevenue.REVENUEID = ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n        INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID = ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n        INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF = FinancialReport1.FINANCIALREPORTID\n        INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY = oCorporation.CORPORATIONID\n        WHERE ElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly' AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2016 AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2019\n        GROUP BY oCorporation.HASLEGALNAME\n        HAVING MIN(ElementOfFinancialStatement1.HASMETRICVALUE) > (SELECT AVG(innerElementOfFinancialStatement1.HASMETRICVALUE) AS innerAggResult1 FROM x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.REVENUE AS oInnerRevenue INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.ELEMENTOFFINANCIALSTATEMENT innerElementOfFinancialStatement1 ON oInnerRevenue.REVENUEID = innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.ELEMENTSOFFINANCIALREPORT innerElementsOfFinancialReport1 ON innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID = innerElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.FINANCIALREPORT innerFinancialReport1 ON innerElementsOfFinancialReport1.ISMEMBEROF = innerFinancialReport1.FINANCIALREPORTID INNER JOIN x_c1dbeae0973_orm_convertor_2_5_1_tool_1_n.CORPORATION oInnerCorporation ON innerFinancialReport1.ISPROVIDEDBY = oInnerCorporation.CORPORATIONID WHERE innerElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly' AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2015 AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2015)",
+      "seconds": 0.26,
+      "notes": []
+    }
+  ]
+}

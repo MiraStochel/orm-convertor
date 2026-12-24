@@ -1,0 +1,49 @@
+{
+  "attempt": "cb76b83886f-orm-convertor-2-5-1-tool-1",
+  "cell": "cb76b83886f",
+  "input": "benchmark/fiben-q215-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben215Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben215",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CASE\n    WHEN COUNT(CASE\n        WHEN [h].[HASCOUNT] IS NOT NULL THEN 1\n    END) > 0 THEN COALESCE(SUM([h].[HASCOUNT]), 0.0E0)\nEND AS [AggResult1], [p].[HASPERSONNAME] AS [oPerson_hasPersonName]\nFROM [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[HOLDING] AS [h]\nINNER JOIN [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[LISTEDSECURITY] AS [l] ON [h].[REFERSTO] = [l].[LISTEDSECURITYID]\nINNER JOIN [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[FINANCIALSERVICEACCOUNT] AS [f] ON [h].[ISHELDBY] = [f].[FINANCIALSERVICEACCOUNTID]\nINNER JOIN [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[PERSON] AS [p] ON [f].[ISOWNEDBY] = [p].[PERSONID]\nWHERE [l].[HASLEGALNAME] = N'Alphabet Inc.'\nGROUP BY [p].[HASPERSONNAME]\nHAVING CASE\n    WHEN COUNT(CASE\n        WHEN [h].[HASCOUNT] IS NOT NULL THEN 1\n    END) > 0 THEN COALESCE(SUM([h].[HASCOUNT]), 0.0E0)\nEND < (\n    SELECT MAX([s0].[c])\n    FROM (\n        SELECT CASE\n            WHEN COUNT(CASE\n                WHEN [s].[HASCOUNT] IS NOT NULL THEN 1\n            END) > 0 THEN COALESCE(SUM([s].[HASCOUNT]), 0.0E0)\n        END AS [c]\n        FROM (\n            SELECT [h0].[HASCOUNT], 1 AS [Key]\n            FROM [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[HOLDING] AS [h0]\n            INNER JOIN [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[LISTEDSECURITY] AS [l0] ON [h0].[REFERSTO] = [l0].[LISTEDSECURITYID]\n            INNER JOIN [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[FINANCIALSERVICEACCOUNT] AS [f0] ON [h0].[ISHELDBY] = [f0].[FINANCIALSERVICEACCOUNTID]\n            INNER JOIN [x_cb76b83886f_orm_convertor_2_5_1_tool_1_n].[PERSON] AS [p0] ON [f0].[ISOWNEDBY] = [p0].[PERSONID]\n            WHERE [l0].[HASTICKERSYMBOL] = N'MSFT' AND ([p].[HASPERSONNAME] = [p0].[HASPERSONNAME] OR ([p].[HASPERSONNAME] IS NULL AND [p0].[HASPERSONNAME] IS NULL)) AND [p].[HASPERSONNAME] IS NOT NULL\n        ) AS [s]\n        GROUP BY [s].[Key]\n    ) AS [s0])",
+      "seconds": 0.23,
+      "notes": []
+    }
+  ]
+}

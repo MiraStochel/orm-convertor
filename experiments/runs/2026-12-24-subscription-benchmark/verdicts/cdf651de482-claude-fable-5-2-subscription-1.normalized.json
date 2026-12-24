@@ -1,0 +1,77 @@
+{
+  "attempt": "cdf651de482-claude-fable-5-2-subscription-1",
+  "cell": "cdf651de482",
+  "input": "benchmark/fiben-q130-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACTPARTY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "COUNTRY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EMAILADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "POSTALADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "VIRTUALADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben130.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben130",
+      "status": "agrees",
+      "expected": 49320,
+      "actual": 49320,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [e].[HASVALUE]\nFROM [x_cdf651de482_claude_fable_5_2_subscription_1_n].[POSTALADDRESS] AS [p]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[COUNTRY] AS [c] ON [p].[HASCOUNTRY] = [c].[COUNTRYID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[PERSON] AS [p0] ON [c].[COUNTRYID] = [p0].[HASPLACEOFBIRTH]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[AUTONOMOUSAGENT] AS [a] ON [p0].[PERSONID] = [a].[AUTONOMOUSAGENTID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[ADDRESS] AS [a0] ON [a].[AUTONOMOUSAGENTID] = [a0].[ISINDEXTO]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[VIRTUALADDRESS] AS [v] ON [a0].[VIRTUALADDRESS] = [v].[VIRTUALADDRESSID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[EMAILADDRESS] AS [e] ON [v].[VIRTUALADDRESSID] = [e].[EMAILADDRESSID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[FINANCIALSERVICEACCOUNT] AS [f] ON [p0].[PERSONID] = [f].[ISOWNEDBY]\nWHERE [p].[HASSTATE] = N'Texas'\nUNION\nSELECT [e0].[HASVALUE]\nFROM [x_cdf651de482_claude_fable_5_2_subscription_1_n].[EMAILADDRESS] AS [e0]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[VIRTUALADDRESS] AS [v0] ON [e0].[EMAILADDRESSID] = [v0].[VIRTUALADDRESSID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[ADDRESS] AS [a1] ON [v0].[VIRTUALADDRESSID] = [a1].[VIRTUALADDRESS]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[AUTONOMOUSAGENT] AS [a2] ON [a1].[ISINDEXTO] = [a2].[AUTONOMOUSAGENTID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[CORPORATION] AS [c0] ON [a2].[AUTONOMOUSAGENTID] = [c0].[CORPORATIONID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[CONTRACT] AS [c1] ON [c0].[CORPORATIONID] = [c1].[ISMANAGEDBY]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[CONTRACTPARTY] AS [c2] ON [c1].[HASCONTRACTPARTY] = [c2].[CONTRACTPARTYID]\nINNER JOIN [x_cdf651de482_claude_fable_5_2_subscription_1_n].[PERSON] AS [p1] ON [c2].[CONTRACTPARTYID] = [p1].[PERSONID]\nWHERE [c0].[HASLEGALNAME] = N'Alphabet Inc.' AND [c1].[HASEFFECTIVEDATE] >= '2011-01-01T00:00:00.000000' AND [c1].[HASEFFECTIVEDATE] <= '2100-12-31T00:00:00.000000'",
+      "seconds": 0.39,
+      "notes": []
+    }
+  ]
+}

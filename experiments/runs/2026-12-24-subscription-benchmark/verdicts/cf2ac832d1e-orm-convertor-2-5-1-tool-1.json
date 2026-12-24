@@ -1,0 +1,45 @@
+{
+  "attempt": "cf2ac832d1e-orm-convertor-2-5-1-tool-1",
+  "cell": "cf2ac832d1e",
+  "input": "benchmark/ldbc-bi11-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcBi11Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi11",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @country nvarchar(256) = N'India';\nDECLARE @startDate datetime2 = '2010-06-01T00:00:00.0000000';\nDECLARE @endDate datetime2 = '2011-06-01T00:00:00.0000000';\n\nSELECT ISNULL([s0].[TriangleCount], 0) AS [TriangleCount]\nFROM (\n    SELECT 1 AS empty\n) AS [e]\nLEFT JOIN (\n    SELECT COUNT(*) AS [TriangleCount]\n    FROM (\n        SELECT 1 AS [Key]\n        FROM [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Person_knows_Person] AS [p]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Person_knows_Person] AS [p0] ON [p].[Person2Id] = [p0].[Person1Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Person_knows_Person] AS [p1] ON [p0].[Person2Id] = [p1].[Person1Id] AND [p].[Person1Id] = [p1].[Person2Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Person] AS [p2] ON [p].[Person1Id] = [p2].[Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Person] AS [p3] ON [p0].[Person1Id] = [p3].[Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Person] AS [p4] ON [p1].[Person1Id] = [p4].[Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Place] AS [p5] ON [p2].[LocationCityId] = [p5].[Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Place] AS [p6] ON [p3].[LocationCityId] = [p6].[Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Place] AS [p7] ON [p4].[LocationCityId] = [p7].[Id]\n        INNER JOIN [x_cf2ac832d1e_orm_convertor_2_5_1_tool_1].[Place] AS [p8] ON [p5].[PartOfPlaceId] = [p8].[Id]\n        WHERE [p8].[Name] = @country AND [p6].[PartOfPlaceId] = [p8].[Id] AND [p7].[PartOfPlaceId] = [p8].[Id] AND [p2].[Id] < [p3].[Id] AND [p3].[Id] < [p4].[Id] AND [p].[CreationDate] >= @startDate AND [p].[CreationDate] <= @endDate AND [p0].[CreationDate] >= @startDate AND [p0].[CreationDate] <= @endDate AND [p1].[CreationDate] >= @startDate AND [p1].[CreationDate] <= @endDate\n    ) AS [s]\n    GROUP BY [s].[Key]\n) AS [s0] ON 1 = 1",
+      "seconds": 2.53,
+      "notes": []
+    }
+  ]
+}

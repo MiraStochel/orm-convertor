@@ -1,0 +1,91 @@
+cell	input	target	variant	population	stratum
+c92501e3f35	benchmark/fiben-q103-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c9ab9a78c7b	benchmark/fiben-q11-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+cdbd1052e14	benchmark/fiben-q113-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cb54865377d	benchmark/fiben-q113-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cf087b082f0	benchmark/fiben-q115-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+ccabce5014b	benchmark/fiben-q115-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+ca27fe00123	benchmark/fiben-q116-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cc3a5e48e5c	benchmark/fiben-q117-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+cd0d0d46943	benchmark/fiben-q117-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+c33e1d50e26	benchmark/fiben-q118-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+c7813aa75b5	benchmark/fiben-q124-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+cdf651de482	benchmark/fiben-q130-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+cb50ddac0d4	benchmark/fiben-q135-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+ca616871e92	benchmark/fiben-q137-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+ce0ee8365cf	benchmark/fiben-q137-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+c0ea54c137d	benchmark/fiben-q148-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c0adad30f11	benchmark/fiben-q158-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+cf164d546ae	benchmark/fiben-q160-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+cbc3c1064e5	benchmark/fiben-q161-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c1dbeae0973	benchmark/fiben-q166-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c5736e15f70	benchmark/fiben-q168-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+ccb1046f934	benchmark/fiben-q169-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c9c1ced38db	benchmark/fiben-q182-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c6ce3dbff6a	benchmark/fiben-q182-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+cc47bd53089	benchmark/fiben-q184-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c05325a1bae	benchmark/fiben-q185-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c3aa2067b1d	benchmark/fiben-q186-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c4900f12f10	benchmark/fiben-q186-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+ca63aee0ea8	benchmark/fiben-q199-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c397e443b66	benchmark/fiben-q199-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c1739ae8dcc	benchmark/fiben-q201-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c2289a5497d	benchmark/fiben-q204-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c064be91a68	benchmark/fiben-q211-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+cf4f1a26c81	benchmark/fiben-q211-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+cb76b83886f	benchmark/fiben-q215-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c15a3642a94	benchmark/fiben-q215-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+cf044772267	benchmark/fiben-q22-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c899afe075a	benchmark/fiben-q224-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+ce0765f0eb7	benchmark/fiben-q224-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c37f122d7e2	benchmark/fiben-q232-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+cccd4e46c14	benchmark/fiben-q233-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c82f876442a	benchmark/fiben-q235-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c11bf5d91d7	benchmark/fiben-q235-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c5a3fa44907	benchmark/fiben-q3-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+ca9fbda7cfe	benchmark/fiben-q46-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c8db13dbbc2	benchmark/fiben-q52-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c9a21dc9438	benchmark/fiben-q65-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c89c782f7d1	benchmark/fiben-q82-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c3766300594	benchmark/fiben-q84-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c090f1c36d7	benchmark/fiben-q98-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c04662c06ba	benchmark/ldbc-bi10-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+cd76886e84f	benchmark/ldbc-bi10-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c342adad7a1	benchmark/ldbc-bi10-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+cf2ac832d1e	benchmark/ldbc-bi11-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c56c41ae637	benchmark/ldbc-bi13-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c14252c72a9	benchmark/ldbc-bi18-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c90e5bc2a36	benchmark/ldbc-bi3-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c76194d9474	benchmark/ldbc-bi7-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c9b59a292e9	benchmark/ldbc-bi8-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+cb80356ac52	benchmark/ldbc-bi9-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c82e68f525a	benchmark/ldbc-ic13-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c7d204a2ad5	benchmark/ldbc-ic14-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+c95d9f79db4	benchmark/ldbc-ic2-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c7b9565a10f	benchmark/ldbc-ic5-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+ce513c23e1a	benchmark/ldbc-ic6-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c0ae1ea23ff	benchmark/ldbc-ic6-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+cdd42ba982d	benchmark/ldbc-ic7-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+c2ebd6da7a3	benchmark/ldbc-ic7-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c1c340d3b7c	benchmark/ldbc-ic8-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+cc52f7d1463	benchmark/ldbc-ic9-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+c74e5e9761a	benchmark/ldbc-is1-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c49facf52fe	benchmark/ldbc-is1-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c221bea3447	benchmark/ldbc-is2-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+ce39d42021f	benchmark/ldbc-is2-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+caa6159ca2e	benchmark/ldbc-is3-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+cb029519da2	benchmark/ldbc-is4-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c98e52f3c47	benchmark/ldbc-is4-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c9f91098321	benchmark/ldbc-is5-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c171f07b54d	benchmark/ldbc-is7-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c11dd1541e4	benchmark/ldbc-is7-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+cce0aa7fead	benchmark/sede-s1083024-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c2e1eccf07d	benchmark/sede-s1159016-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|SEDE
+c4887af0d0c	benchmark/sede-s185132-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c4cb42f8f90	benchmark/sede-s271666-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|SEDE
+c30bfeb381d	benchmark/sede-s401887-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c9e3346666f	benchmark/sede-s41506-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|SEDE
+c75460ef856	benchmark/sede-s64855-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c0c5a0e7de3	benchmark/sede-s664978-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c314540a0b1	benchmark/sede-s691445-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|SEDE
+ca1bbc4e54c	benchmark/sede-s954670-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|SEDE

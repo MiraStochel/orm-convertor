@@ -1,0 +1,45 @@
+{
+  "attempt": "cb80356ac52-claude-fable-5-2-subscription-1",
+  "cell": "cb80356ac52",
+  "input": "benchmark/ldbc-bi9-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcBi9.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Message, Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi9",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (100) p1_0.Id,p1_0.FirstName,p1_0.LastName,count_big(distinct m1_0.Id),count_big(distinct m2_0.Id) from x_cb80356ac52_claude_fable_5_2_subscription_1_n.Person p1_0 join x_cb80356ac52_claude_fable_5_2_subscription_1_n.Message m1_0 on m1_0.CreatorPersonId=p1_0.Id join x_cb80356ac52_claude_fable_5_2_subscription_1_n.Message m2_0 on m2_0.RootPostId=m1_0.Id where m1_0.ParentMessageId is null and m1_0.CreationDate>=? and m1_0.CreationDate<=? and m2_0.CreationDate>=? and m2_0.CreationDate<=? group by p1_0.Id,p1_0.FirstName,p1_0.LastName order by 5 desc,p1_0.Id",
+      "seconds": 0.48,
+      "notes": []
+    }
+  ]
+}

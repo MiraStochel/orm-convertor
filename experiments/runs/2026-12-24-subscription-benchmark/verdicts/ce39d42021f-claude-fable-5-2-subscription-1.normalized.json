@@ -1,0 +1,49 @@
+{
+  "attempt": "ce39d42021f-claude-fable-5-2-subscription-1",
+  "cell": "ce39d42021f",
+  "input": "benchmark/ldbc-is2-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs2.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs2",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select message0_.[Id] as col_0_0_, coalesce(message0_.[Content], message0_.[ImageFile]) as col_1_0_, message0_.[CreationDate] as col_2_0_, message1_.[Id] as col_3_0_, person2_.[Id] as col_4_0_, person2_.[FirstName] as col_5_0_, person2_.[LastName] as col_6_0_ from x_ce39d42021f_claude_fable_5_2_subscription_1_n.[Message] message0_, x_ce39d42021f_claude_fable_5_2_subscription_1_n.[Message] message1_, x_ce39d42021f_claude_fable_5_2_subscription_1_n.[Person] person2_ where message1_.[Id]=message0_.[RootPostId] and person2_.[Id]=message1_.[CreatorPersonId] and message0_.[CreatorPersonId]=? order by message0_.[CreationDate] desc, message0_.[Id] desc OFFSET 0 ROWS FETCH FIRST 10 ROWS ONLY",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

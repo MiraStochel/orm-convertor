@@ -1,0 +1,49 @@
+{
+  "attempt": "c92501e3f35-claude-fable-5-2-subscription-1",
+  "cell": "c92501e3f35",
+  "input": "benchmark/fiben-q103-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben103.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben103.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben103",
+      "status": "agrees",
+      "expected": 504,
+      "actual": 504,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select corporatio0_.HASLEGALNAME as col_0_0_, industryse1_.HASNUMERICCODE as col_1_0_, industryse1_.HASUNIQUEIDENTIFIER as col_2_0_, industryse1_.HASFORMALNAME as col_3_0_, industryse1_.HASDESCRIPTION as col_4_0_ from x_c92501e3f35_claude_fable_5_2_subscription_1_n.CORPORATION corporatio0_, x_c92501e3f35_claude_fable_5_2_subscription_1_n.INDUSTRYSECTORCLASSIFIER industryse1_ where corporatio0_.ISCLASSIFIEDBY=industryse1_.INDUSTRYSECTORCLASSIFIERID and (industryse1_.HASFORMALNAME in ('Mining' , 'Services'))",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

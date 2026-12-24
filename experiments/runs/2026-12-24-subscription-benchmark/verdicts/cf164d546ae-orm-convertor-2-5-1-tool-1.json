@@ -1,0 +1,69 @@
+{
+  "attempt": "cf164d546ae-orm-convertor-2-5-1-tool-1",
+  "cell": "cf164d546ae",
+  "input": "benchmark/fiben-q160-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben160Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben160",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select count(person0_.HASPERSONNAME) as col_0_0_ from x_cf164d546ae_orm_convertor_2_5_1_tool_1.PERSON person0_ where person0_.HASPERSONNAME in (select person4_.HASPERSONNAME from x_cf164d546ae_orm_convertor_2_5_1_tool_1.HOLDING holding1_ inner join x_cf164d546ae_orm_convertor_2_5_1_tool_1.LISTEDSECURITY listedsecu2_ on  (holding1_.REFERSTO=listedsecu2_.LISTEDSECURITYID) inner join x_cf164d546ae_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT financials3_ on  (holding1_.ISHELDBY=financials3_.FINANCIALSERVICEACCOUNTID) inner join x_cf164d546ae_orm_convertor_2_5_1_tool_1.PERSON person4_ on  (financials3_.ISOWNEDBY=person4_.PERSONID) group by person4_.HASPERSONNAME , listedsecu2_.HASTICKERSYMBOL , listedsecu2_.HASLEGALNAME having sum(holding1_.HASCOUNT)>1000.0)",
+      "seconds": 1.39,
+      "notes": []
+    }
+  ]
+}

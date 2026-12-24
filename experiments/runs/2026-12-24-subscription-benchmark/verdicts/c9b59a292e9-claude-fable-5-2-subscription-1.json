@@ -1,0 +1,57 @@
+{
+  "attempt": "c9b59a292e9-claude-fable-5-2-subscription-1",
+  "cell": "c9b59a292e9",
+  "input": "benchmark/ldbc-bi8-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_hasInterest_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcBi8.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi8",
+      "status": "agrees",
+      "expected": 47,
+      "actual": 47,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @p int = 100;\nDECLARE @tag nvarchar(256) = N'Sammy_Sosa';\nDECLARE @startDate datetime2 = '2011-01-01T00:00:00.0000000';\nDECLARE @endDate datetime2 = '2011-06-01T00:00:00.0000000';\n\nSELECT TOP(@p) [s].[PersonId], [s].[Score], ISNULL(SUM([s0].[Score]), 0) AS [FriendsScore]\nFROM (\n    SELECT [p].[Id] AS [PersonId], CASE\n        WHEN [p0].[PersonId] IS NULL THEN 0\n        ELSE 100\n    END + COUNT(DISTINCT (CASE\n        WHEN [m1].[MessageId] IS NOT NULL THEN [m1].[MessageId]\n    END)) AS [Score]\n    FROM [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Person] AS [p]\n    CROSS JOIN (\n        SELECT [t].[Id]\n        FROM [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Tag] AS [t]\n        WHERE [t].[Name] = @tag\n    ) AS [t0]\n    LEFT JOIN [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Person_hasInterest_Tag] AS [p0] ON [p].[Id] = [p0].[PersonId] AND [t0].[Id] = [p0].[TagId]\n    LEFT JOIN (\n        SELECT [m].[Id], [m].[CreatorPersonId]\n        FROM [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Message] AS [m]\n        WHERE [m].[CreationDate] > @startDate AND [m].[CreationDate] < @endDate\n    ) AS [m0] ON [p].[Id] = [m0].[CreatorPersonId]\n    LEFT JOIN [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Message_hasTag_Tag] AS [m1] ON [m0].[Id] = [m1].[MessageId] AND [t0].[Id] = [m1].[TagId]\n    WHERE [p0].[PersonId] IS NOT NULL OR [m1].[MessageId] IS NOT NULL\n    GROUP BY [p].[Id], [p0].[PersonId]\n) AS [s]\nLEFT JOIN [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Person_knows_Person] AS [p1] ON [s].[PersonId] = [p1].[Person1Id]\nLEFT JOIN (\n    SELECT [p2].[Id] AS [PersonId], CASE\n        WHEN [p3].[PersonId] IS NULL THEN 0\n        ELSE 100\n    END + COUNT(DISTINCT (CASE\n        WHEN [m4].[MessageId] IS NOT NULL THEN [m4].[MessageId]\n    END)) AS [Score]\n    FROM [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Person] AS [p2]\n    CROSS JOIN (\n        SELECT [t1].[Id]\n        FROM [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Tag] AS [t1]\n        WHERE [t1].[Name] = @tag\n    ) AS [t2]\n    LEFT JOIN [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Person_hasInterest_Tag] AS [p3] ON [p2].[Id] = [p3].[PersonId] AND [t2].[Id] = [p3].[TagId]\n    LEFT JOIN (\n        SELECT [m2].[Id], [m2].[CreatorPersonId]\n        FROM [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Message] AS [m2]\n        WHERE [m2].[CreationDate] > @startDate AND [m2].[CreationDate] < @endDate\n    ) AS [m3] ON [p2].[Id] = [m3].[CreatorPersonId]\n    LEFT JOIN [x_c9b59a292e9_claude_fable_5_2_subscription_1].[Message_hasTag_Tag] AS [m4] ON [m3].[Id] = [m4].[MessageId] AND [t2].[Id] = [m4].[TagId]\n    WHERE [p3].[PersonId] IS NOT NULL OR [m4].[MessageId] IS NOT NULL\n    GROUP BY [p2].[Id], [p3].[PersonId]\n) AS [s0] ON [p1].[Person2Id] = [s0].[PersonId]\nGROUP BY [s].[PersonId], [s].[Score]\nORDER BY [s].[Score] + ISNULL(SUM([s0].[Score]), 0) DESC, [s].[PersonId]",
+      "seconds": 1.77,
+      "notes": []
+    }
+  ]
+}

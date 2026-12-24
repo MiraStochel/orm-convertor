@@ -1,0 +1,69 @@
+{
+  "attempt": "cf4f1a26c81-orm-convertor-2-5-1-tool-1",
+  "cell": "cf4f1a26c81",
+  "input": "benchmark/fiben-q211-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "HOLDING.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben211Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben211",
+      "status": "agrees",
+      "expected": 36,
+      "actual": 36,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SUM(oHolding.HASCOUNT) AS AggResult1, oPerson.HASPERSONNAME AS oPerson_hasPersonName\n        FROM x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.HOLDING AS oHolding\n        INNER JOIN x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO = oListedSecurity.LISTEDSECURITYID\n        INNER JOIN x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY = FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n        INNER JOIN x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.PERSON oPerson ON FinancialServiceAccount1.ISMANAGEDBY = oPerson.PERSONID\n        WHERE oListedSecurity.HASLEGALNAME = 'International Business Machines Corporation'\n        GROUP BY oPerson.HASPERSONNAME\n        HAVING SUM(oHolding.HASCOUNT) > (SELECT SUM(oInnerHolding.HASCOUNT) FROM x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.HOLDING AS oInnerHolding INNER JOIN x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.LISTEDSECURITY oInnerListedSecurity ON oInnerHolding.REFERSTO = oInnerListedSecurity.LISTEDSECURITYID INNER JOIN x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.FINANCIALSERVICEACCOUNT innerFinancialServiceAccount1 ON oInnerHolding.ISHELDBY = innerFinancialServiceAccount1.FINANCIALSERVICEACCOUNTID INNER JOIN x_cf4f1a26c81_orm_convertor_2_5_1_tool_1.PERSON oInnerPerson ON innerFinancialServiceAccount1.ISMANAGEDBY = oInnerPerson.PERSONID WHERE oInnerListedSecurity.HASTICKERSYMBOL = 'MSFT' AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME)",
+      "seconds": 0.18,
+      "notes": []
+    }
+  ]
+}

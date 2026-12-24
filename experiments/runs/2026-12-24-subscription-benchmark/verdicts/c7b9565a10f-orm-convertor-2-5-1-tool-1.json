@@ -1,0 +1,53 @@
+{
+  "attempt": "c7b9565a10f-orm-convertor-2-5-1-tool-1",
+  "cell": "c7b9565a10f",
+  "input": "benchmark/ldbc-ic5-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Forum.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Forum_hasMember_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc5Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Forum, Forum_hasMember_Person, Message, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc5",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Title, COUNT(DISTINCT(t1.Id)) FROM x_c7b9565a10f_orm_convertor_2_5_1_tool_1.Forum_hasMember_Person t2 LEFT OUTER JOIN x_c7b9565a10f_orm_convertor_2_5_1_tool_1.Message t1 ON (((t1.ContainerForumId = t2.ForumId) AND (t1.CreatorPersonId = t2.PersonId)) AND (t1.ParentMessageId IS NULL)), x_c7b9565a10f_orm_convertor_2_5_1_tool_1.Forum t0 WHERE ((((t2.JoinDate > ?) AND (t2.PersonId <> ?)) AND t2.PersonId IN (SELECT t3.Person2Id FROM x_c7b9565a10f_orm_convertor_2_5_1_tool_1.Person_knows_Person t3 WHERE ((t3.Person1Id = ?) OR t3.Person1Id IN (SELECT t4.Person2Id FROM x_c7b9565a10f_orm_convertor_2_5_1_tool_1.Person_knows_Person t4 WHERE (t4.Person1Id = ?))))) AND (t0.Id = t2.ForumId)) GROUP BY t0.Id, t0.Title ORDER BY COUNT(DISTINCT(t1.Id)) DESC, t0.Id ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [2012-06-01T00:00, 4398046513938, 4398046513938, 4398046513938, 0, 20]",
+      "seconds": 2.8,
+      "notes": []
+    }
+  ]
+}

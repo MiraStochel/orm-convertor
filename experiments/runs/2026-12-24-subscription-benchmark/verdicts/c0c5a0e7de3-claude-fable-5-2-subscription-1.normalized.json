@@ -1,0 +1,45 @@
+{
+  "attempt": "c0c5a0e7de3-claude-fable-5-2-subscription-1",
+  "cell": "c0c5a0e7de3",
+  "input": "benchmark/sede-s664978-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Users.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Users.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede664978.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede664978.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede664978",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select cast(count(*) as INT) as col_0_0_ from x_c0c5a0e7de3_claude_fable_5_2_subscription_1_n.Users users0_ where users0_.Reputation=1",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

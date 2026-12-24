@@ -1,0 +1,61 @@
+{
+  "attempt": "ce513c23e1a-claude-fable-5-2-subscription-1",
+  "cell": "ce513c23e1a",
+  "input": "benchmark/ldbc-ic6-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_TagId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc6.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Message, Message_hasTag_Tag, Person_knows_Person, Tag"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc6",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (10) t2_0.Name,count_big(distinct m1_0.Id) from x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Message m1_0 join x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Message_hasTag_Tag mtt1_0 on mtt1_0.MessageId=m1_0.Id join x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Tag t1_0 on t1_0.Id=mtt1_0.TagId join x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Message_hasTag_Tag mtt2_0 on mtt2_0.MessageId=m1_0.Id join x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Tag t2_0 on t2_0.Id=mtt2_0.TagId where t1_0.Name=? and t2_0.Id<>t1_0.Id and m1_0.ParentMessageId is null and m1_0.CreatorPersonId<>? and (m1_0.CreatorPersonId in (select pp1_0.Person2Id from x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Person_knows_Person pp1_0 where pp1_0.Person1Id=?) or m1_0.CreatorPersonId in (select pp3_0.Person2Id from x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Person_knows_Person pp2_0 join x_ce513c23e1a_claude_fable_5_2_subscription_1_n.Person_knows_Person pp3_0 on pp3_0.Person1Id=pp2_0.Person2Id where pp2_0.Person1Id=?)) group by t2_0.Name order by 2 desc,t2_0.Name",
+      "seconds": 0.35,
+      "notes": []
+    }
+  ]
+}

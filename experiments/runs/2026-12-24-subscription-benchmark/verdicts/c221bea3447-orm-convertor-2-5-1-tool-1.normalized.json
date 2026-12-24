@@ -1,0 +1,45 @@
+{
+  "attempt": "c221bea3447-orm-convertor-2-5-1-tool-1",
+  "cell": "c221bea3447",
+  "input": "benchmark/ldbc-is2-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIs2Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Message, Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs2",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Id, COALESCE(t0.Content, t0.ImageFile), t0.CreationDate, t1.Id, t2.Id, t2.FirstName, t2.LastName FROM x_c221bea3447_orm_convertor_2_5_1_tool_1_n.Message t0, x_c221bea3447_orm_convertor_2_5_1_tool_1_n.Person t2, x_c221bea3447_orm_convertor_2_5_1_tool_1_n.Message t1 WHERE ((t0.CreatorPersonId = ?) AND ((t1.Id = t0.RootPostId) AND (t2.Id = t1.CreatorPersonId))) ORDER BY t0.CreationDate DESC, t0.Id DESC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [4398046513938, 0, 10]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

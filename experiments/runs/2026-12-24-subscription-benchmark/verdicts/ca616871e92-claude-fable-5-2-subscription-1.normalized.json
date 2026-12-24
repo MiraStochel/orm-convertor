@@ -1,0 +1,53 @@
+{
+  "attempt": "ca616871e92-claude-fable-5-2-subscription-1",
+  "cell": "ca616871e92",
+  "input": "benchmark/fiben-q137-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EXPENSE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben137.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben137",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ISNULL([c2].[c], 0) AS [AggResult1]\nFROM (\n    SELECT 1 AS empty\n) AS [e2]\nLEFT JOIN (\n    SELECT COUNT(*) AS [c]\n    FROM (\n        SELECT 1 AS [Key]\n        FROM [x_ca616871e92_claude_fable_5_2_subscription_1_n].[CORPORATION] AS [c]\n        WHERE [c].[HASLEGALNAME] IS NOT NULL AND [c].[HASLEGALNAME] IN (\n            SELECT [c0].[HASLEGALNAME]\n            FROM [x_ca616871e92_claude_fable_5_2_subscription_1_n].[EXPENSE] AS [e]\n            INNER JOIN [x_ca616871e92_claude_fable_5_2_subscription_1_n].[ELEMENTOFFINANCIALSTATEMENT] AS [e0] ON [e].[EXPENSEID] = [e0].[ELEMENTOFFINANCIALSTATEMENTID]\n            INNER JOIN [x_ca616871e92_claude_fable_5_2_subscription_1_n].[ELEMENTSOFFINANCIALREPORT] AS [e1] ON [e0].[ELEMENTOFFINANCIALSTATEMENTID] = [e1].[ELEMENTSOFFINANCIALREPORTID]\n            INNER JOIN [x_ca616871e92_claude_fable_5_2_subscription_1_n].[FINANCIALREPORT] AS [f] ON [e1].[ISMEMBEROF] = [f].[FINANCIALREPORTID]\n            INNER JOIN [x_ca616871e92_claude_fable_5_2_subscription_1_n].[CORPORATION] AS [c0] ON [f].[ISPROVIDEDBY] = [c0].[CORPORATIONID]\n            WHERE [e0].[APPLICABLEPERIOD] = N'yearly' AND [e0].[HASMETRICYEARFISCAL] >= CAST(2015 AS bigint) AND [e0].[HASMETRICYEARFISCAL] <= CAST(2015 AS bigint)\n            GROUP BY [c0].[HASLEGALNAME]\n            HAVING AVG([e0].[HASMETRICVALUE]) > 100000.0E0\n        )\n    ) AS [c1]\n    GROUP BY [c1].[Key]\n) AS [c2] ON 1 = 1",
+      "seconds": 0.24,
+      "notes": []
+    }
+  ]
+}

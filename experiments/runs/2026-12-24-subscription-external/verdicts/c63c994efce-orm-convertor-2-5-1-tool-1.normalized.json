@@ -1,0 +1,243 @@
+{
+  "attempt": "c63c994efce-orm-convertor-2-5-1-tool-1",
+  "cell": "c63c994efce",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequenceQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: GetCategoryQuery.GetCategory, GetCategoryListQuery.GetCategoryList, GetLineItemsByOrderIdQuery.GetLineItemsByOrderId, GetProductQuery.GetProduct, GetProductListByCategoryQuery.GetProductListByCategory, SearchProductListQuery.SearchProductList, GetSequenceQuery.GetSequence"
+      ]
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: GetCategoryQuery.GetCategory, GetCategoryListQuery.GetCategoryList, GetLineItemsByOrderIdQuery.GetLineItemsByOrderId, GetProductQuery.GetProduct, GetProductListByCategoryQuery.GetProductListByCategory, SearchProductListQuery.SearchProductList, GetSequenceQuery.GetSequence"
+      ]
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @categoryId varchar(10) = 'REPTILES';\n\nSELECT [c].[CATID] AS [categoryId], [c].[name], [c].[DESCN] AS [description]\nFROM [x_c63c994efce_orm_convertor_2_5_1_tool_1_n].[category] AS [c]\nWHERE [c].[CATID] = @categoryId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[CATID] AS [categoryId], [c].[name], [c].[DESCN] AS [description]\nFROM [x_c63c994efce_orm_convertor_2_5_1_tool_1_n].[category] AS [c]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "missing",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: GetCategoryQuery.GetCategory, GetCategoryListQuery.GetCategoryList, GetLineItemsByOrderIdQuery.GetLineItemsByOrderId, GetProductQuery.GetProduct, GetProductListByCategoryQuery.GetProductListByCategory, SearchProductListQuery.SearchProductList, GetSequenceQuery.GetSequence"
+      ]
+    },
+    {
+      "name": "GetItem",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: GetCategoryQuery.GetCategory, GetCategoryListQuery.GetCategoryList, GetLineItemsByOrderIdQuery.GetLineItemsByOrderId, GetProductQuery.GetProduct, GetProductListByCategoryQuery.GetProductListByCategory, SearchProductListQuery.SearchProductList, GetSequenceQuery.GetSequence"
+      ]
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: GetCategoryQuery.GetCategory, GetCategoryListQuery.GetCategoryList, GetLineItemsByOrderIdQuery.GetLineItemsByOrderId, GetProductQuery.GetProduct, GetProductListByCategoryQuery.GetProductListByCategory, SearchProductListQuery.SearchProductList, GetSequenceQuery.GetSequence"
+      ]
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @orderId int = 1000;\n\nSELECT [l].[orderid] AS [orderId], [l].[LINENUM] AS [lineNumber], [l].[itemid] AS [itemId], [l].[quantity], [l].[unitprice] AS [unitPrice]\nFROM [x_c63c994efce_orm_convertor_2_5_1_tool_1_n].[lineitem] AS [l]\nWHERE [l].[orderid] = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: GetCategoryQuery.GetCategory, GetCategoryListQuery.GetCategoryList, GetLineItemsByOrderIdQuery.GetLineItemsByOrderId, GetProductQuery.GetProduct, GetProductListByCategoryQuery.GetProductListByCategory, SearchProductListQuery.SearchProductList, GetSequenceQuery.GetSequence"
+      ]
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: GetCategoryQuery.GetCategory, GetCategoryListQuery.GetCategoryList, GetLineItemsByOrderIdQuery.GetLineItemsByOrderId, GetProductQuery.GetProduct, GetProductListByCategoryQuery.GetProductListByCategory, SearchProductListQuery.SearchProductList, GetSequenceQuery.GetSequence"
+      ]
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @productId varchar(10) = 'AV-CB-01';\n\nSELECT [p].[productid] AS [productId], [p].[name], [p].[DESCN] AS [description], [p].[CATEGORY] AS [categoryId]\nFROM [x_c63c994efce_orm_convertor_2_5_1_tool_1_n].[product] AS [p]\nWHERE [p].[productid] = @productId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @categoryId varchar(10) = 'DOGS';\n\nSELECT [p].[productid] AS [productId], [p].[name], [p].[DESCN] AS [description], [p].[CATEGORY] AS [categoryId]\nFROM [x_c63c994efce_orm_convertor_2_5_1_tool_1_n].[product] AS [p]\nWHERE [p].[CATEGORY] = @categoryId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @keywords varchar(80) = '%fish%';\n\nSELECT [p].[productid] AS [productId], [p].[name], [p].[DESCN] AS [description], [p].[CATEGORY] AS [categoryId]\nFROM [x_c63c994efce_orm_convertor_2_5_1_tool_1_n].[product] AS [p]\nWHERE LOWER([p].[name]) LIKE @keywords",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

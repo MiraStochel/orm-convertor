@@ -1,0 +1,69 @@
+{
+  "attempt": "cb54865377d-orm-convertor-2-5-1-tool-1",
+  "cell": "cb54865377d",
+  "input": "benchmark/fiben-q113-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALMARKET.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALMARKET.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITY.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben113Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben113",
+      "status": "agrees",
+      "expected": 2021,
+      "actual": 2021,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oMonetaryAmount.HASAMOUNT AS oMonetaryAmount_hasAmount, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName\n        FROM x_cb54865377d_orm_convertor_2_5_1_tool_1.LISTEDSECURITY AS oListedSecurity\n        INNER JOIN x_cb54865377d_orm_convertor_2_5_1_tool_1.MONETARYAMOUNT oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE = oMonetaryAmount.MONETARYAMOUNTID\n        WHERE oMonetaryAmount.HASAMOUNT > (SELECT oInnerMonetaryAmount.HASAMOUNT AS oInnerMonetaryAmount_hasAmount FROM x_cb54865377d_orm_convertor_2_5_1_tool_1.LISTEDSECURITY AS oInnerListedSecurity INNER JOIN x_cb54865377d_orm_convertor_2_5_1_tool_1.MONETARYAMOUNT oInnerMonetaryAmount ON oInnerListedSecurity.HASLASTTRADEDVALUE = oInnerMonetaryAmount.MONETARYAMOUNTID INNER JOIN x_cb54865377d_orm_convertor_2_5_1_tool_1.SECURITY oInnerSecurity ON oInnerListedSecurity.LISTEDSECURITYID = oInnerSecurity.SECURITYID INNER JOIN x_cb54865377d_orm_convertor_2_5_1_tool_1.FINANCIALMARKET oInnerFinancialMarket ON oInnerSecurity.ISTRADEDON = oInnerFinancialMarket.FINANCIALMARKETID WHERE oInnerListedSecurity.HASTICKERSYMBOL = 'ADBE')",
+      "seconds": 0.12,
+      "notes": []
+    }
+  ]
+}

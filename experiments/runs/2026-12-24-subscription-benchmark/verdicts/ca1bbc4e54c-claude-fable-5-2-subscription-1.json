@@ -1,0 +1,41 @@
+{
+  "attempt": "ca1bbc4e54c-claude-fable-5-2-subscription-1",
+  "cell": "ca1bbc4e54c",
+  "input": "benchmark/sede-s954670-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede954670.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Sede954670.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 1 classes: Posts"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede954670",
+      "status": "agrees",
+      "expected": 22,
+      "actual": 22,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT OwnerUserId, OwnerDisplayName, Id FROM x_ca1bbc4e54c_claude_fable_5_2_subscription_1.Posts WHERE ((OwnerUserId = ?) AND (PostTypeId = ?))\n\tbind => [1192, 1]",
+      "seconds": 0.39,
+      "notes": []
+    }
+  ]
+}
