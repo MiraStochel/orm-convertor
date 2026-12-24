@@ -1,0 +1,524 @@
+{
+  "attempt": "c66d1b3a549-orm-convertor-2-5-1-tool-1",
+  "cell": "c66d1b3a549",
+  "input": "external/chinook-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Album.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByArtistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByArtistIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll03LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById03LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetBySupportRepIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery8.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetBySupportRepIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll04Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery9.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll04LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById04Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery10.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById04LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetReportsToQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery11.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetReportsToLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetDirectReportsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery12.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetDirectReportsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll05Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery13.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll05LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById05Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery14.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById05LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll06Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery15.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll06LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById06Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery16.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById06LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByInvoiceIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery17.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByInvoiceIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByTrackIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery18.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByTrackIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll07Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery19.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll07LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById07Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery20.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById07LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByEmployeeIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery21.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByEmployeeIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByCustomerIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery22.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByCustomerIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll08Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery23.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll08LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById08Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery24.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById08LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll09Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery25.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll09LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById09Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery26.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById09LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByTrackId02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery27.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByTrackId02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAll10Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery28.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAll10LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetById10Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery29.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetById10LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByAlbumIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery30.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByAlbumIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByGenreIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery31.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByGenreIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByMediaTypeIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery32.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByMediaTypeIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByPlaylistIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery33.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByPlaylistIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByArtistId02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery34.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByArtistId02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetByInvoiceId02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery35.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetByInvoiceId02LinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

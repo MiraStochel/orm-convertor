@@ -1,0 +1,85 @@
+{
+  "attempt": "c17eb47e7eb-claude-fable-5-2-subscription-1",
+  "cell": "c17eb47e7eb",
+  "input": "adversarial-tool/EFCore-Dapper-TF1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderBuyers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPaidBy.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersShippedTo.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[OrderId] AS [OrderId], c.[Name] AS [BuyerName]\nFROM [x_c17eb47e7eb_claude_fable_5_2_subscription_1].[Orders] AS o\nLEFT JOIN [x_c17eb47e7eb_claude_fable_5_2_subscription_1].[Customers] AS c ON o.[BuyerCustomerId] = c.[CustomerId]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[OrderId] AS [OrderId], o.[Total] AS [Total]\nFROM [x_c17eb47e7eb_claude_fable_5_2_subscription_1].[Orders] AS o\nINNER JOIN [x_c17eb47e7eb_claude_fable_5_2_subscription_1].[Customers] AS c ON o.[PayerCustomerId] = c.[CustomerId]\nWHERE c.[Name] = @name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[OrderId] AS [OrderId], o.[ShipTo_Street] AS [Street]\nFROM [x_c17eb47e7eb_claude_fable_5_2_subscription_1].[Orders] AS o\nWHERE o.[ShipTo_City] = @city\n   OR (o.[ShipTo_City] IS NULL AND @city IS NULL)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId] AS [CustomerId],\n       c.[Name] + N' (' + COALESCE(c.[City], N'') + N')' AS [Label]\nFROM [x_c17eb47e7eb_claude_fable_5_2_subscription_1].[Customers] AS c",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

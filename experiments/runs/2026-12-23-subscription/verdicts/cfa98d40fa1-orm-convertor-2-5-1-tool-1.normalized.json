@@ -1,0 +1,41 @@
+{
+  "attempt": "cfa98d40fa1-orm-convertor-2-5-1-tool-1",
+  "cell": "cfa98d40fa1",
+  "input": "adversarial-tool/Dapper-Hibernate-TF1",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCoupon.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCouponQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 1 classes: ShopCoupon"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCoupon",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sc1_0.Code,sc1_0.Discount from x_cfa98d40fa1_orm_convertor_2_5_1_tool_1_n.ShopCoupons sc1_0 where sc1_0.Code=?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

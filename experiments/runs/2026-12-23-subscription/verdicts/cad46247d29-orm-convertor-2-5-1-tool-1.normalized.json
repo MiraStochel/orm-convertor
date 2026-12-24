@@ -1,0 +1,173 @@
+{
+  "attempt": "cad46247d29-orm-convertor-2-5-1-tool-1",
+  "cell": "cad46247d29",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentParentsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBulkQuantitiesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBusyProductsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabelsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderToolsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverageQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByNameQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopDepartments] AS [s]\nINNER JOIN [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], CAST(AVG(CAST([s].[Quantity] AS float)) AS int) AS [AverageQuantity]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], (\n    SELECT MAX([s2].[c])\n    FROM (\n        SELECT COALESCE(SUM([s1].[Quantity]), 0) AS [c]\n        FROM (\n            SELECT [s0].[Quantity], 1 AS [Key]\n            FROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopOrderLines] AS [s0]\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10\n        ) AS [s1]\n        GROUP BY [s1].[Key]\n    ) AS [s2]) AS [BulkQuantity]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopProducts] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]\nHAVING CAST(AVG(CAST([s].[Quantity] AS float)) AS int) > 5",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\n    WHEN [s].[Notes] IS NULL THEN NULL\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND AS [Label]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopDepartments] AS [s]\nINNER JOIN [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\nWHERE [s0].[Name] <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[LineNumber], [s].[Quantity]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopOrderLines] AS [s]\nWHERE [s].[Quantity] >= CAST((\n    SELECT AVG(CAST([s0].[Quantity] AS float))\n    FROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopOrderLines] AS [s0]) AS int)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[Name], CASE\n    WHEN COUNT(CASE\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\n    END) > 0 THEN COALESCE(SUM([s].[ParentDepartmentId]), 0)\nEND AS [ParentSum]\nFROM [x_cad46247d29_orm_convertor_2_5_1_tool_1_n].[ShopDepartments] AS [s]\nGROUP BY [s].[Name]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

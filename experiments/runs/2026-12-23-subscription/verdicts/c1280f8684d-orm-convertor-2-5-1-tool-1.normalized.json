@@ -1,0 +1,362 @@
+{
+  "attempt": "c1280f8684d-orm-convertor-2-5-1-tool-1",
+  "cell": "c1280f8684d",
+  "input": "external/ambari-EclipseLink",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertGroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertTargetEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "alert_grouping.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "alert_group_target.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertCurrentEntityFindAllQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByClusterQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByDefinitionIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostAndNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByNameAndNoHostQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostComponentQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery7.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery8.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery9.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindDisabledQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery10.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery11.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllInClusterQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery12.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllEnabledInClusterQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery13.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery14.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery15.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceAndComponentQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery16.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery17.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindBySourceTypeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery18.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery19.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllInClusterQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery20.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByNameInClusterQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery21.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindServiceDefaultGroupQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery22.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery23.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery24.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery25.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterWithStateQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery26.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBetweenDatesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery27.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBeforeDateQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery28.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllIdsInClusterBeforeDateQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery29.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterAfterDateQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery30.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindHistoryIdsByDefinitionIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery31.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindAllQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery32.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByStateQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery33.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByUuidQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery34.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByHistoryIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery35.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery36.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllGlobalQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery37.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery38.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery39.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "the persistence unit lists 8 classes: AlertCurrentEntity, AlertDefinitionEntity, AlertGroupEntity, AlertHistoryEntity, AlertNoticeEntity, AlertTargetEntity, alert_group_target, alert_grouping"
+  ],
+  "repairs": [],
+  "items": []
+}

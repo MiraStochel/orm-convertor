@@ -1,0 +1,199 @@
+{
+  "attempt": "cf944a67163-orm-convertor-2-5-1-tool-1",
+  "cell": "cf944a67163",
+  "input": "adversarial-tool/Dapper-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindRunningQuantitiesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPreviousOrderDatesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPriceQuartilesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabelsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindMonthEndsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomerQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "status": "missing",
+      "expected": 8,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds, FindOrdersOfCustomerQuery.FindOrdersOfCustomer"
+      ]
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds, FindOrdersOfCustomerQuery.FindOrdersOfCustomer"
+      ]
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "missing",
+      "expected": 0,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds, FindOrdersOfCustomerQuery.FindOrdersOfCustomer"
+      ]
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds, FindOrdersOfCustomerQuery.FindOrdersOfCustomer"
+      ]
+    },
+    {
+      "name": "FindRunningQuantities",
+      "status": "differs",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Quantity]\nFROM [x_cf944a67163_orm_convertor_2_5_1_tool_1].[ShopOrderLines] AS [s]",
+      "seconds": 0.01,
+      "notes": ["the row type <anonymous> has no member \"RunningQuantity\"; it has CompanyId, OrderId, LineNumber, Quantity"]
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[PlacedAt]\nFROM [x_cf944a67163_orm_convertor_2_5_1_tool_1].[ShopOrders] AS [s]",
+      "seconds": 0.01,
+      "notes": ["the row type <anonymous> has no member \"PreviousPlacedAt\"; it has CompanyId, OrderId, CustomerId, PlacedAt"]
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[UnitPrice]\nFROM [x_cf944a67163_orm_convertor_2_5_1_tool_1].[ShopProducts] AS [s]",
+      "seconds": 0.01,
+      "notes": ["the row type <anonymous> has no member \"Quartile\"; it has ProductId, UnitPrice"]
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId]\nFROM [x_cf944a67163_orm_convertor_2_5_1_tool_1].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": ["the row type <anonymous> has no member \"Label\"; it has CustomerId"]
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "status": "missing",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindRunningQuantitiesQuery.FindRunningQuantities, FindPreviousOrderDatesQuery.FindPreviousOrderDates, FindPriceQuartilesQuery.FindPriceQuartiles, FindCustomerLabelsQuery.FindCustomerLabels, FindMonthEndsQuery.FindMonthEnds, FindOrdersOfCustomerQuery.FindOrdersOfCustomer"
+      ]
+    },
+    {
+      "name": "FindMonthEnds",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CompanyId], [s].[OrderId]\nFROM [x_cf944a67163_orm_convertor_2_5_1_tool_1].[ShopOrders] AS [s]",
+      "seconds": 0.01,
+      "notes": ["the row type <anonymous> has no member \"MonthEnd\"; it has CompanyId, OrderId"]
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @customerId int = 1;\n\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[PlacedAt], [s].[IsCancelled]\nFROM [x_cf944a67163_orm_convertor_2_5_1_tool_1].[ShopOrders] AS [s]\nWHERE [s].[CustomerId] = @customerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

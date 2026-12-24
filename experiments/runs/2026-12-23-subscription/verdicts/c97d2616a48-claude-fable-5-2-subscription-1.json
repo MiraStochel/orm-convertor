@@ -1,0 +1,188 @@
+{
+  "attempt": "c97d2616a48-claude-fable-5-2-subscription-1",
+  "cell": "c97d2616a48",
+  "input": "adversarial-model/Hibernate-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLargestInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestInvoices.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeInvoices",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Alena Nováková"]
+      ],
+      "error": null,
+      "sql": "select customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c97d2616a48_claude_fable_5_2_subscription_1.Customers customer0_ inner join x_c97d2616a48_claude_fable_5_2_subscription_1.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId where invoices1_.Total>=1000",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "differs",
+      "expected": 3,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Anvil", 120.00],
+        [2, "Bracket", 4.50],
+        [3, "Chisel", 18.00],
+        [3, "Chisel", 18.00]
+      ],
+      "error": null,
+      "sql": "select product1_.ProductId as productid1_1_, product1_.Name as name2_1_, product1_.UnitPrice as unitprice3_1_ from x_c97d2616a48_claude_fable_5_2_subscription_1.InvoiceLines invoicelin0_ inner join x_c97d2616a48_claude_fable_5_2_subscription_1.Products product1_ on invoicelin0_.ProductId=product1_.ProductId where invoicelin0_.Quantity>=5",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Cyril Dvořák"]
+      ],
+      "error": null,
+      "sql": "select customer1_.CustomerId as customerid1_0_, customer1_.Name as name2_0_ from x_c97d2616a48_claude_fable_5_2_subscription_1.Invoices invoice0_ inner join x_c97d2616a48_claude_fable_5_2_subscription_1.Customers customer1_ on invoice0_.CustomerId=customer1_.CustomerId where invoice0_.Total<500",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Cyril Dvořák"]
+      ],
+      "error": null,
+      "sql": "select customer2_.CustomerId as customerid1_0_, customer2_.Name as name2_0_ from x_c97d2616a48_claude_fable_5_2_subscription_1.InvoiceLines invoicelin0_ inner join x_c97d2616a48_claude_fable_5_2_subscription_1.Invoices invoice1_ on invoicelin0_.InvoiceId=invoice1_.InvoiceId inner join x_c97d2616a48_claude_fable_5_2_subscription_1.Customers customer2_ on invoice1_.CustomerId=customer2_.CustomerId inner join x_c97d2616a48_claude_fable_5_2_subscription_1.Products product3_ on invoicelin0_.ProductId=product3_.ProductId where product3_.Name='Chisel'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLargestInvoices",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (2) WITH TIES i.[InvoiceId] AS [invoiceId], i.[Total] AS [total] FROM [x_c97d2616a48_claude_fable_5_2_subscription_1].[Invoices] i ORDER BY i.[Total] DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindWeeksToPayment",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.[InvoiceId] AS [invoiceId], DATEDIFF_BIG(week, i.[IssuedAt], i.[PaidAt]) AS [weeksToPay] FROM [x_c97d2616a48_claude_fable_5_2_subscription_1].[Invoices] i WHERE i.[PaidAt] IS NOT NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select customer0_.CustomerId as col_0_0_, count(invoices1_.InvoiceId) as col_1_0_ from x_c97d2616a48_claude_fable_5_2_subscription_1.Customers customer0_ left outer join x_c97d2616a48_claude_fable_5_2_subscription_1.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId group by customer0_.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

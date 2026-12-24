@@ -1,0 +1,159 @@
+{
+  "attempt": "c44b3c9cc13-claude-fable-5-2-subscription-1",
+  "cell": "c44b3c9cc13",
+  "input": "adversarial-model/Hibernate-EclipseLink-M2",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindTicketHolders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketHolders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindRegularBuyers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindRegularBuyers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindFeaturedNames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFeaturedNames.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTicketBuyers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketBuyers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindAverageSeats.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAverageSeats.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Event, Member, Ticket, Venue"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "differs",
+      "expected": 3,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [
+        [2, "Rock Legends", 1200],
+        [2, "Rock Legends", 1200]
+      ],
+      "error": null,
+      "sql": "SELECT t0.EventId, t0.IsCancelled, t0.Capacity, t0.StartsAt, t0.Title, t0.VenueId FROM x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Events t0, x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Tickets t1 WHERE ((t1.Seats >= ?) AND (t0.EventId = t1.EventId))\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Venues WHERE (VenueId = ?)\n\tbind => [2]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Venues WHERE (VenueId = ?)\n\tbind => [4]\n;\nSELECT VenueId, City, Name FROM x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Venues WHERE (VenueId = ?)\n\tbind => [1]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "findTicketHolders",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.TicketId, t1.MemberId FROM x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Tickets t0 LEFT OUTER JOIN x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Members t1 ON (t1.MemberId = t0.MemberId)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findRegularBuyers",
+      "status": "differs",
+      "expected": 5,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Jana Dvořáková"],
+        [5, "Tomáš Král"]
+      ],
+      "error": null,
+      "sql": "SELECT t0.MemberId, t0.City, t0.FullName FROM x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Members t0, x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Tickets t1 WHERE ((t1.Seats >= ?) AND (t0.MemberId = t1.MemberId))\n\tbind => [2]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findFeaturedNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT v.[Name] AS [name] FROM [x_c44b3c9cc13_claude_fable_5_2_subscription_1_n].[Venues] AS v WHERE v.[City] = N'Brno' UNION ALL SELECT g.[Title] FROM (SELECT TOP (2) e.[Title] FROM [x_c44b3c9cc13_claude_fable_5_2_subscription_1_n].[Events] AS e WHERE e.[Capacity] >= 500 ORDER BY e.[Title] DESC) AS g",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findTicketBuyers",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.TicketId, t1.FullName FROM x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Tickets t0 LEFT OUTER JOIN x_c44b3c9cc13_claude_fable_5_2_subscription_1_n.Members t1 ON (t1.MemberId = t0.MemberId)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findAverageSeats",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.[EventId] AS [eventId], AVG(CAST(t.[Seats] AS float)) AS [averageSeats] FROM [x_c44b3c9cc13_claude_fable_5_2_subscription_1_n].[Events] AS e INNER JOIN [x_c44b3c9cc13_claude_fable_5_2_subscription_1_n].[Tickets] AS t ON t.[EventId] = e.[EventId] GROUP BY e.[EventId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

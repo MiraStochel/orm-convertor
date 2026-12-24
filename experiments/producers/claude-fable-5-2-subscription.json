@@ -52,6 +52,6 @@
     "stopAfterAttempts": 20,
     "pauseSecondsBetweenAttempts": 5,
     "stopAtUtilization": 0.95,
-    "stopAtUtilizationOf": { "five_hour": 0.9 }
+    "stopAtUtilizationOf": { "five_hour": 0.85 }
   }
 }

@@ -1,0 +1,15 @@
+{
+  "attempt": "c7cdb966375-claude-fable-5-2-subscription-1",
+  "cell": "c7cdb966375",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

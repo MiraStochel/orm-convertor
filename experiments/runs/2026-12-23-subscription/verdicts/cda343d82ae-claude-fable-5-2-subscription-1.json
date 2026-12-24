@@ -1,0 +1,196 @@
+{
+  "attempt": "cda343d82ae-claude-fable-5-2-subscription-1",
+  "cell": "cda343d82ae",
+  "input": "external/ambari-EclipseLink",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertGroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertTargetEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertCurrentEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByDefinitionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostAndNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByNameAndNoHostQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostComponentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindDisabledQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllEnabledInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceAndComponentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindBySourceTypeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByNameInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindServiceDefaultGroupQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterWithStateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBetweenDatesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBeforeDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllIdsInClusterBeforeDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterAfterDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindHistoryIdsByDefinitionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByStateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByUuidQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByHistoryIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllGlobalQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

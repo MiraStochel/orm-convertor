@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using System.Text.Json.Nodes;
 using Experiments.Drivers;
 
@@ -341,6 +342,74 @@ public class VersionTwoTests
         Assert.Contains("| `m1` | a model, rater-model | 2 | 0 | 2 | not recorded as a sample |", summary);
         Assert.Contains("| `m1`, `p1` | 2 | 0 | 1 | 0 | 1 | 1/2 (50.0 %) | 0.00 |", summary);
         Assert.DoesNotContain("No rater is recorded as a person", summary);
+    }
+
+    [Fact]
+    public void TheTextSheetHoldsTheSameItemsAndIsAnsweredInTheFile()
+    {
+        using var workspace = new Workspace();
+        var run = Judged(workspace, """{ "reached": 3, "files": [ { "name": "A.cs" } ], "items": [ { "name": "FindCheapProducts", "status": "agrees" }, { "name": "CountProducts", "status": "differs", "expected": 1, "actual": 2, "missingRows": [], "extraRows": [[7, "<b>"]], "sql": "SELECT 1 FROM x_c8dca64efe7_model_a_1_n.T" } ] }""");
+        Assert.Equal(0, workspace.Exp("rate", "sheet", run.Folder, "--rater", "p1", "--inputs", workspace.PathOf("inputs")));
+        var folder = Path.Combine(run.Work, "rate-p1");
+        var file = Path.Combine(folder, "sheet.txt");
+        var sheet = File.ReadAllText(file);
+        Assert.StartsWith("Rating sheet of p1, 2 items\n", sheet);
+        Assert.DoesNotContain("model-a", sheet);
+        Assert.DoesNotContain("model_a", sheet);
+        Assert.DoesNotContain("%%", sheet);
+        Assert.Contains("ITEM 2 of 2\n", sheet);
+        Assert.Contains("\n--- What the reply says: its report ---\n REPORT:\n", sheet);
+        Assert.Contains("Names are trimmed by (hidden).", sheet);
+        Assert.Contains("\n   [7,\"<b>\"]\n", sheet);
+        Assert.Contains("\n SELECT 1 FROM {{schema}}.T\n", sheet);
+
+        // What the page shows closed stands once: the second item of the same input and reply names the first.
+        var second = sheet[sheet.IndexOf("ITEM 2 of 2\n", StringComparison.Ordinal)..];
+        Assert.Contains("\n--- What the reply says: its report ---\n REPORT:\n", second);
+        Assert.Contains("\n--- The input ---\n (the same as under ITEM 1)\n", second);
+        Assert.Contains("\n--- The tables ---\n (the same as under ITEM 1)\n", second);
+        Assert.Contains("\n--- The files of the reply ---\n (the same as under ITEM 1)\n", second);
+        Assert.Equal(3, Regex.Matches(sheet, "the same as under ITEM").Count);
+
+        // Every part of the page is a part of the text, in the order of the page.
+        var page = File.ReadAllText(Path.Combine(folder, "sheet.html"));
+        var titles = Regex.Matches(page, "<summary>(.*?)</summary>").Select(match => match.Groups[1].Value).ToList();
+        Assert.Equal(12, titles.Count);
+        Assert.Equal(titles, Regex.Matches(sheet, "(?m)^--- (.*) ---$").Select(match => match.Groups[1].Value));
+
+        // An empty sheet answers nothing. A filled one is taken like the answers of the page, by the key.
+        Assert.DoesNotContain(RateSheet.TextAnswers(file)!.Rows, row => row["named"].Length > 0);
+        Assert.Null(RateSheet.TextAnswers(Path.Combine(folder, "key.tsv")));
+        var filled = workspace.PathOf("filled.txt");
+        File.WriteAllText(filled, sheet
+            .Replace("ANSWER 1 (yes or no):", "ANSWER 1 (yes or no): Yes", StringComparison.Ordinal)
+            .Replace("for yes):\n\n" + new string('=', 80) + "\nITEM 2", "for yes):\r\nNames are trimmed\r\nby (hidden).\r\n\r\n" + new string('=', 80) + "\r\nITEM 2", StringComparison.Ordinal)
+            .Replace("ANSWER 2 (yes or no):", "ANSWER 2 (yes or no):\nno", StringComparison.Ordinal));
+        Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, filled, "--rater-is", "person"));
+        var key = Tsv.Read(Path.Combine(folder, "key.tsv"));
+        var ratings = Tsv.Read(run.RatingsFile);
+        Assert.Equal(key.Rows.Select(row => (row["attempt"], "p1")), ratings.Rows.Select(row => (row["attempt"], row["rater"])));
+        Assert.Equal([("yes", "Names are trimmed by (hidden)."), ("no", "")], ratings.Rows.Select(row => (row["named"], row["quote"])));
+
+        // An answer that is neither yes nor no is a problem of the import, and nothing is written.
+        File.WriteAllText(filled, sheet.Replace("ANSWER 1 (yes or no):", "ANSWER 1 (yes or no): maybe", StringComparison.Ordinal));
+        Assert.Equal(1, workspace.Exp("rate", "import", run.Folder, filled));
+        Assert.Contains("filled.txt, row 1: `named` is yes or no.", workspace.Out.ToString());
+    }
+
+    /// <summary>The page and the text sheet state one rubric: every paragraph of the page stands in the text, but for the sentence on the browser.</summary>
+    [Fact]
+    public void BothSheetsStateTheSameRubric()
+    {
+        var layout = OfRepository();
+        var page = Text.Read(layout.Template("rate-sheet.html"));
+        var text = Text.Read(layout.Template("rate-sheet.txt"));
+        var rubric = page[page.IndexOf("</h1>", StringComparison.Ordinal)..page.IndexOf("%%ITEMS%%", StringComparison.Ordinal)];
+        var paragraphs = Regex.Matches(rubric, "<(p|li)>(.*?)</(p|li)>").Select(match =>
+            (match.Groups[1].Value == "li" ? "- " : string.Empty) + System.Net.WebUtility.HtmlDecode(Regex.Replace(match.Groups[2].Value, "<[^>]+>", string.Empty))
+                .Replace(" The answers stay in this browser until you save them, so you can stop and go on later.", string.Empty, StringComparison.Ordinal)).ToList();
+        Assert.Equal(4, paragraphs.Count);
+        Assert.All(paragraphs, paragraph => Assert.Contains("\n" + paragraph + "\n", text));
     }
 
     [Fact]

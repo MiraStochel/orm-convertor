@@ -1,0 +1,120 @@
+{
+  "attempt": "c281b5da252-claude-fable-5-2-subscription-1",
+  "cell": "c281b5da252",
+  "input": "untranslatable/NHibernate-Dapper-U1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrdersSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClearanceProducts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersSince",
+      "status": "differs",
+      "expected": 1,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [1, 2, 2, "2025-03-05T14:30:00.000", false],
+        [1, 3, 1, "2025-04-20T08:15:00.000", true]
+      ],
+      "error": null,
+      "sql": "SELECT o.[CompanyId] AS [CompanyId], o.[OrderId] AS [OrderId], o.[CustomerId] AS [CustomerId], o.[PlacedAt] AS [PlacedAt], o.[IsCancelled] AS [IsCancelled] FROM [x_c281b5da252_claude_fable_5_2_subscription_1].[ShopOrders] o WHERE o.[PlacedAt] >= @since",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderLines",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT l.[CompanyId] AS [CompanyId], l.[OrderId] AS [OrderId], l.[LineNumber] AS [LineNumber], l.[ProductId] AS [ProductId], l.[Quantity] AS [Quantity], l.[UnitPrice] AS [UnitPrice] FROM [x_c281b5da252_claude_fable_5_2_subscription_1].[ShopOrderLines] l WHERE l.[CompanyId] = @companyId AND l.[OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerByEmail",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: FindCustomerByEmail cannot be translated: the column Email is mapped with Shop.Infrastructure.EncryptedStringType, whose implementation was not supplied.",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerNames",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId] AS [CustomerId], c.[Name] AS [Name] FROM [x_c281b5da252_claude_fable_5_2_subscription_1].[ShopCustomers] c",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId], p.[ProductName] AS [ProductName], p.[Sku] AS [Sku], p.[UnitPrice] AS [UnitPrice], p.[IsDiscontinued] AS [IsDiscontinued] FROM [x_c281b5da252_claude_fable_5_2_subscription_1].[ShopProducts] p WHERE p.[UnitPrice] > @minPrice",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindClearanceProducts",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: FindClearanceProducts cannot be translated: the named query 'ShopProduct.Clearance' is not defined in the supplied input.",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

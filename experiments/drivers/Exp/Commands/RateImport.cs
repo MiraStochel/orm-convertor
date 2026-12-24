@@ -1,8 +1,8 @@
 namespace Experiments.Drivers;
 
 /// <summary>
-/// `exp rate import`: takes the filled forms of the raters (of `exp rate export` or of the page of `exp rate sheet`) into `ratings.tsv` and fills
-/// the outcome of every item in `items.tsv`. Two raters who disagree leave the item unresolved.
+/// `exp rate import`: takes the filled forms of the raters (of `exp rate export`, of the page of `exp rate sheet` or its text sheet, filled)
+/// into `ratings.tsv` and fills the outcome of every item in `items.tsv`. Two raters who disagree leave the item unresolved.
 /// </summary>
 internal static class RateImport
 {
@@ -30,7 +30,7 @@ internal static class RateImport
         var taken = 0;
         foreach (var file in arguments.Positional.Skip(1))
         {
-            var form = Tsv.Read(file);
+            var form = RateSheet.TextAnswers(file) ?? Tsv.Read(file);
             var name = Path.GetFileName(file);
             if (form.Has("id"))
             {

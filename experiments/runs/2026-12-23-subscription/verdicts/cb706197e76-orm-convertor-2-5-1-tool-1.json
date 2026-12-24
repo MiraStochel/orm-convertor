@@ -1,0 +1,441 @@
+{
+  "attempt": "cb706197e76-orm-convertor-2-5-1-tool-1",
+  "cell": "cb706197e76",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPasswordQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetCategoryListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryListLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetItemListByProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetItemQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetOrderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetProductListByCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategoryLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "SearchProductListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductListLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetSequenceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetSequenceLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [
+          "j2ee",
+          "yourname@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "DOGS",
+          true,
+          true,
+          "<image src=\"/jpetstore/images/banner_dogs.gif\">"
+        ]
+      ],
+      "extraRows": [
+        [
+          "j2ee",
+          "yourname@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "DOGS",
+          1,
+          1,
+          "<image src=\"/jpetstore/images/banner_dogs.gif\">"
+        ]
+      ],
+      "error": null,
+      "sql": "SELECT SIGNON.USERNAME, ACCOUNT.EMAIL, ACCOUNT.FIRSTNAME, ACCOUNT.LASTNAME, ACCOUNT.STATUS, ACCOUNT.ADDR1 AS address1, ACCOUNT.ADDR2 AS address2, ACCOUNT.CITY, ACCOUNT.STATE, ACCOUNT.ZIP, ACCOUNT.COUNTRY, ACCOUNT.PHONE, PROFILE.LANGPREF AS languagePreference, PROFILE.FAVCATEGORY AS favouriteCategoryId, PROFILE.MYLISTOPT AS listOption, PROFILE.BANNEROPT AS bannerOption, BANNERDATA.BANNERNAME\nFROM x_cb706197e76_orm_convertor_2_5_1_tool_1.ACCOUNT AS ACCOUNT\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.SIGNON SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.PROFILE PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.BANNERDATA BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = ?",
+      "seconds": 0.05,
+      "notes": ["listOption: the reference gives bool (Boolean), the query integer (Int32)", "bannerOption: the reference gives bool (Boolean), the query integer (Int32)"]
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [
+        [
+          "ACID",
+          "acid@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "CATS",
+          true,
+          true,
+          "<image src=\"/jpetstore/images/banner_cats.gif\">"
+        ]
+      ],
+      "extraRows": [
+        [
+          "ACID",
+          "acid@yourdomain.com",
+          "ABC",
+          "XYX",
+          "OK",
+          "901 San Antonio Road",
+          "MS UCUP02-206",
+          "Palo Alto",
+          "CA",
+          "94303",
+          "USA",
+          "555-555-5555",
+          "english",
+          "CATS",
+          1,
+          1,
+          "<image src=\"/jpetstore/images/banner_cats.gif\">"
+        ]
+      ],
+      "error": null,
+      "sql": "SELECT SIGNON.USERNAME, ACCOUNT.EMAIL, ACCOUNT.FIRSTNAME, ACCOUNT.LASTNAME, ACCOUNT.STATUS, ACCOUNT.ADDR1 AS address1, ACCOUNT.ADDR2 AS address2, ACCOUNT.CITY, ACCOUNT.STATE, ACCOUNT.ZIP, ACCOUNT.COUNTRY, ACCOUNT.PHONE, PROFILE.LANGPREF AS languagePreference, PROFILE.FAVCATEGORY AS favouriteCategoryId, PROFILE.MYLISTOPT AS listOption, PROFILE.BANNEROPT AS bannerOption, BANNERDATA.BANNERNAME\nFROM x_cb706197e76_orm_convertor_2_5_1_tool_1.ACCOUNT AS ACCOUNT\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.SIGNON SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.PROFILE PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.BANNERDATA BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = ? AND SIGNON.PASSWORD = ?",
+      "seconds": 0.01,
+      "notes": ["listOption: the reference gives bool (Boolean), the query integer (Int32)", "bannerOption: the reference gives bool (Boolean), the query integer (Int32)"]
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.CATID as col_0_0_, category0_.name as col_1_0_, category0_.DESCN as col_2_0_ from x_cb706197e76_orm_convertor_2_5_1_tool_1.category category0_ where category0_.CATID=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetCategory; the one in a file of role CSharpQuery (GetCategoryQuery) is run"]
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.CATID as col_0_0_, category0_.name as col_1_0_, category0_.DESCN as col_2_0_ from x_cb706197e76_orm_convertor_2_5_1_tool_1.category category0_",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetCategoryList; the one in a file of role CSharpQuery (GetCategoryListQuery) is run"]
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID, I.LISTPRICE, I.UNITCOST, SUPPLIER AS supplierId, I.PRODUCTID AS [product.productId], P.NAME AS [product.name], P.DESCN AS [product.description], P.CATEGORY AS [product.categoryId], I.STATUS, ATTR1 AS attribute1, ATTR2 AS attribute2, ATTR3 AS attribute3, ATTR4 AS attribute4, ATTR5 AS attribute5\nFROM x_cb706197e76_orm_convertor_2_5_1_tool_1.ITEM AS I\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.PRODUCT P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.PRODUCTID = ?",
+      "seconds": 0.01,
+      "notes": ["a row came back with 14 values and the item states 10 fields"]
+    },
+    {
+      "name": "GetItem",
+      "status": "differs",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID, I.LISTPRICE, I.UNITCOST, SUPPLIER AS supplierId, I.PRODUCTID AS [product.productId], P.NAME AS [product.name], P.DESCN AS [product.description], P.CATEGORY AS [product.categoryId], I.STATUS, ATTR1 AS attribute1, ATTR2 AS attribute2, ATTR3 AS attribute3, ATTR4 AS attribute4, ATTR5 AS attribute5, QTY AS quantity\nFROM x_cb706197e76_orm_convertor_2_5_1_tool_1.ITEM AS I\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.INVENTORY V ON I.ITEMID = V.ITEMID\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.PRODUCT P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.ITEMID = ?",
+      "seconds": 0.01,
+      "notes": ["a row came back with 15 values and the item states 11 fields"]
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT INVENTORY.QTY AS value\nFROM x_cb706197e76_orm_convertor_2_5_1_tool_1.INVENTORY AS INVENTORY\nWHERE INVENTORY.ITEMID = ?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select lineitem0_.orderid as col_0_0_, lineitem0_.LINENUM as col_1_0_, lineitem0_.itemid as col_2_0_, lineitem0_.quantity as col_3_0_, lineitem0_.unitprice as col_4_0_ from x_cb706197e76_orm_convertor_2_5_1_tool_1.lineitem lineitem0_ where lineitem0_.orderid=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetLineItemsByOrderId; the one in a file of role CSharpQuery (GetLineItemsByOrderIdQuery) is run"]
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT BILLADDR1 AS billAddress1, BILLADDR2 AS billAddress2, ORDERS.BILLCITY, ORDERS.BILLCOUNTRY, ORDERS.BILLSTATE, ORDERS.BILLTOFIRSTNAME, ORDERS.BILLTOLASTNAME, ORDERS.BILLZIP, SHIPADDR1 AS shipAddress1, SHIPADDR2 AS shipAddress2, ORDERS.SHIPCITY, ORDERS.SHIPCOUNTRY, ORDERS.SHIPSTATE, ORDERS.SHIPTOFIRSTNAME, ORDERS.SHIPTOLASTNAME, ORDERS.SHIPZIP, ORDERS.CARDTYPE, ORDERS.COURIER, ORDERS.CREDITCARD, EXPRDATE AS expiryDate, ORDERS.LOCALE, ORDERS.ORDERDATE, ORDERS.ORDERID, ORDERS.TOTALPRICE, USERID AS username, STATUS\nFROM x_cb706197e76_orm_convertor_2_5_1_tool_1.ORDERS AS ORDERS\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.ORDERSTATUS ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.ORDERID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT BILLADDR1 AS billAddress1, BILLADDR2 AS billAddress2, ORDERS.BILLCITY, ORDERS.BILLCOUNTRY, ORDERS.BILLSTATE, ORDERS.BILLTOFIRSTNAME, ORDERS.BILLTOLASTNAME, ORDERS.BILLZIP, SHIPADDR1 AS shipAddress1, SHIPADDR2 AS shipAddress2, ORDERS.SHIPCITY, ORDERS.SHIPCOUNTRY, ORDERS.SHIPSTATE, ORDERS.SHIPTOFIRSTNAME, ORDERS.SHIPTOLASTNAME, ORDERS.SHIPZIP, ORDERS.CARDTYPE, ORDERS.COURIER, ORDERS.CREDITCARD, EXPRDATE AS expiryDate, ORDERS.LOCALE, ORDERS.ORDERDATE, ORDERS.ORDERID, ORDERS.TOTALPRICE, USERID AS username, STATUS\nFROM x_cb706197e76_orm_convertor_2_5_1_tool_1.ORDERS AS ORDERS\nINNER JOIN x_cb706197e76_orm_convertor_2_5_1_tool_1.ORDERSTATUS ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.USERID = ?\nORDER BY ORDERS.ORDERDATE ASC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as col_0_0_, product0_.name as col_1_0_, product0_.DESCN as col_2_0_, product0_.CATEGORY as col_3_0_ from x_cb706197e76_orm_convertor_2_5_1_tool_1.product product0_ where product0_.productid=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetProduct; the one in a file of role CSharpQuery (GetProductQuery) is run"]
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as col_0_0_, product0_.name as col_1_0_, product0_.DESCN as col_2_0_, product0_.CATEGORY as col_3_0_ from x_cb706197e76_orm_convertor_2_5_1_tool_1.product product0_ where product0_.CATEGORY=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetProductListByCategory; the one in a file of role CSharpQuery (GetProductListByCategoryQuery) is run"]
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as col_0_0_, product0_.name as col_1_0_, product0_.DESCN as col_2_0_, product0_.CATEGORY as col_3_0_ from x_cb706197e76_orm_convertor_2_5_1_tool_1.product product0_ where lower(product0_.name) like ?",
+      "seconds": 0.04,
+      "notes": ["2 methods are named SearchProductList; the one in a file of role CSharpQuery (SearchProductListQuery) is run"]
+    }
+  ]
+}

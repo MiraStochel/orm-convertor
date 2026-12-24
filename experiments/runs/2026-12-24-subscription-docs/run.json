@@ -1,0 +1,580 @@
+{
+  "protocol": "2",
+  "created": "2026-12-24",
+  "commit": "c161e933d490282a8c317a1fee4de1d79a488768",
+  "treeClean": false,
+  "isRehearsal": false,
+  "templates": {
+    "docs": "docs-1"
+  },
+  "attemptsPerCell": 1,
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "rehearsal": {
+    "run": "runs/2026-12-23-rehearsal-subscription",
+    "date": "2026-12-23",
+    "decision": "go",
+    "sha256": "7446ff8abf8dd1d7657966caa2f06e58160f52f339e3701369fc13ed40195805",
+    "notRehearsed": [
+      "population external",
+      "target EclipseLink",
+      "target EFCore",
+      "target MyBatis"
+    ]
+  },
+  "seed": 20261218,
+  "sampling": {
+    "draw": "per stratum: pairs sorted ordinally, Fisher-Yates with SplitMix64 seeded by the SHA-256 of `<seed>|<population>|<stratum>`, the first `quota` pairs",
+    "strata": [
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|decimal arithmetic in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|the table name of a context's set",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|entity names shadowed by attributes in HQL joins",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|aggregates and concatenation over NULL and over nothing",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|HQL whose rows EclipseLink returns otherwise",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|LINQ shapes the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|a whole row per group and code before the query",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|a formula and a filtered collection",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|dynamic statements over a list test and a bound value",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|chinook",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|cofoundry",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|chinook",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|cofoundry",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|ambari",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|jpetstore",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|keycloak",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|ambari",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|jpetstore",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|keycloak",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      }
+    ]
+  },
+  "corpus": {
+    "manifest": "prompts/corpus.json",
+    "sha256": "c72230dca2a19eeacfa57279bd976b25d04d93f213e5503fa475f2c32b8ef8f0",
+    "frameworks": [
+      "Dapper",
+      "EFCore",
+      "Hibernate",
+      "EclipseLink",
+      "MyBatis"
+    ]
+  },
+  "producers": [
+    "orm-convertor-2-5-1-tool",
+    "claude-fable-5-2-subscription"
+  ],
+  "producerSettings": {
+    "orm-convertor-2-5-1-tool": {
+      "note": "The tool at the release 2.5.1, through its HTTP interface: two containers of the image tool/compose.yml builds from the release commit of the public repository, which EXPERIMENTS_TOOL_COMMIT names (producers/README.md, The build of the instances), the first with its catalog on the database ExperimentsCatalog of the SQL Server of the judges, which the variable below names for the driver, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns, and restarts a container with docker for --cold. The machine block is the site's: 30 W is an upper bound of the power draw of the machine under load (producers/README.md, The machine rate), and 0.2 USD per kWh is its price of electricity. extra.wholeFiles asks for every query as a whole file with its namespace, its imports and a type around the method.",
+      "key": "orm-convertor-2-5-1-tool",
+      "kind": "tool",
+      "channel": "tool",
+      "protocol": "orm-convertor-http",
+      "url": "http://localhost:5072/orm",
+      "version": "2.5.1",
+      "machine": {
+        "watts": 30,
+        "usdPerKwh": 0.2
+      },
+      "extra": {
+        "wholeFiles": true,
+        "urlNoSchema": "http://localhost:5073/orm",
+        "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",
+        "catalogSchema": "exp",
+        "readyUrl": "http://localhost:5072/orm/required-content",
+        "readyUrlNoSchema": "http://localhost:5073/orm/required-content",
+        "stopCommand": [
+          "docker",
+          "stop",
+          "experiments-tool-schema"
+        ],
+        "startCommand": [
+          "docker",
+          "start",
+          "experiments-tool-schema"
+        ],
+        "stopCommandNoSchema": [
+          "docker",
+          "stop",
+          "experiments-tool-no-schema"
+        ],
+        "startCommandNoSchema": [
+          "docker",
+          "start",
+          "experiments-tool-no-schema"
+        ],
+        "timeoutSeconds": 600
+      }
+    },
+    "claude-fable-5-2-subscription": {
+      "note": "Claude Fable 5.2 through Claude Code, one non-interactive call (claude -p) per attempt under a flat-rate subscription, no tools, no MCP servers, an empty system prompt, every request captured and checked. The working directory is named by the environment variable below: an empty folder outside any repository. measuredContext is empty until it is measured for the version of the client the run pins (attempt make <run> --producer <key> --measure-context). The training cutoff is the training data cutoff the vendor states (month). The cost is the list-price equivalent: the tokens the client reports times the prices below, without cache discounts; the figure the client reports stands in the note as client cost.",
+      "key": "claude-fable-5-2-subscription",
+      "kind": "model",
+      "channel": "subscription",
+      "protocol": "client",
+      "model": "claude-fable-5-2",
+      "version": "claude-fable-5-2",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "prices": {
+        "date": "2026-12-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 8,
+        "usdPerMillionOut": 40
+      },
+      "extra": {
+        "command": "claude",
+        "args": [
+          "-p",
+          "--output-format",
+          "stream-json",
+          "--verbose",
+          "--model",
+          "{model}",
+          "--effort",
+          "{effort}",
+          "--tools",
+          "",
+          "--safe-mode",
+          "--strict-mcp-config",
+          "--disable-slash-commands",
+          "--no-session-persistence",
+          "--system-prompt",
+          ""
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "workingDirectoryVariable": "EXPERIMENTS_CLIENT_FOLDER",
+        "environment": {
+          "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "{maxTokens}",
+          "DISABLE_AUTOUPDATER": "1"
+        },
+        "unsetEnvironment": [
+          "ANTHROPIC_*",
+          "CLAUDE_CODE_*",
+          "CLAUDECODE"
+        ],
+        "keepEnvironment": [
+          "CLAUDE_CODE_GIT_BASH_PATH"
+        ],
+        "timeoutSeconds": 7200,
+        "capture": true,
+        "upstream": "https://api.anthropic.com",
+        "baseUrlVariable": "ANTHROPIC_BASE_URL",
+        "measuredContext": [
+          {
+            "sha256": "02f6da63f6779d86e3db929474c402a6c50bc790c0590bcf4de4f9be9f85304a",
+            "note": "the header of 2.1.357 beside a prompt of the first round"
+          },
+          {
+            "sha256": "433d7854fa873ff4e782a9d3c1f35ed3fb392383385d401b03b340fa9a403914",
+            "note": "the header of 2.1.357 beside a prompt of repair"
+          },
+          "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
+          "aac93fdf3b5602a98d4ec9dfa7442c315a984ca92bcc9ed5acd6885f1ff5dad8",
+          "1189265166c9bd5e96bf9119d43d19301e5430e695ddeb53d59f441967b33deb"
+        ],
+        "volatilePatterns": [],
+        "stopAfterAttempts": 20,
+        "pauseSecondsBetweenAttempts": 5,
+        "stopAtUtilization": 0.95,
+        "stopAtUtilizationOf": {
+          "five_hour": 0.85
+        }
+      }
+    }
+  },
+  "assistance": [
+    "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2026-12-24",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power; Docker VM with 4 processors and 11.7 GiB",
+      "tool": {
+        "producer": "orm-convertor-2-5-1-tool",
+        "version": "2.5.1",
+        "commit": "0f407fdcadc16f17336d77249e1ead721a4521b0",
+        "build": "image experiments-tool:2.5.1 built by tool/compose.yml from the release commit of the public repository",
+        "instances": "two containers of tool/compose.yml: tool-schema with its catalog in ExperimentsCatalog on the SQL Server of the judges, tool-no-schema without a catalog",
+        "attempts": "2026-12-24T07:43Z to 2026-12-24T07:46Z, before the attempts of the model, with --cold, alone"
+      },
+      "models": [
+        {
+          "producer": "claude-fable-5-2-subscription",
+          "driver": "attempt 1.0.0, protocol client, one call of the client at a time in the random order of the seed of the run, every request captured and checked against the measured context",
+          "client": "Claude Code 2.1.357",
+          "context": "4 blocks, 1934 characters",
+          "attempts": "2026-12-24T07:46Z to 2026-12-24T12:06Z, with a wait for the reset of the five-hour usage window from 11:05Z to 12:03Z",
+          "made": "33 of 33 (32 ok, 1 truncated), none failed and none refused"
+        }
+      ],
+      "judges": {
+        "dotnet": "image experiments-judge-dotnet, service judge-dotnet of judge/compose.yml",
+        "java": "image experiments-judge-java, service judge-java of judge/compose.yml",
+        "date": "2026-12-24, after the attempts, by one judge tree"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "before",
+      "date": "2026-12-24",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on. The system stack of the tool on the machine was stopped."
+    },
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2026-12-24",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on. The attempts of the tool were made alone; during the attempts of the model the machine was in other use."
+    }
+  ],
+  "deviations": [
+    "Frozen with changes in the working tree (treeClean false). No input, prompt template, file of the corpus or of a judge differed from the commit. The driver of the protocol client and the bound 0.85 of the five-hour window are those of the working tree.",
+    "external/cofoundry-EFCore -> EclipseLink (c7cdb966375) is truncated at the output cap of 128 000 tokens. Its seconds, tokens and cost are of the whole call, with the further request the client made by itself, whose text is not in the reply.",
+    "Not rehearsed: the population external and the targets EFCore, EclipseLink and MyBatis (rehearsal.notRehearsed).",
+    "The raters read under the sentence of METHODOLOGY 6.3 on a false statement given as a fact, which the commit of the manifest does not hold."
+  ],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-1-tool": null,
+    "claude-fable-5-2-subscription": "2026-06"
+  },
+  "judgings": [
+    {
+      "date": "2026-12-24",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 132
+    }
+  ],
+  "raters": {
+    "r1": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    },
+    "r2": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    },
+    "p1": {
+      "kind": "person"
+    }
+  },
+  "ratingSamples": [
+    {
+      "rater": "p1",
+      "date": "2026-12-24",
+      "seed": "20261218",
+      "of": 44,
+      "drawn": 44,
+      "strata": [
+        {
+          "producer": "claude-fable-5-2-subscription",
+          "population": "adversarial-model",
+          "size": 15,
+          "drawn": 15
+        },
+        {
+          "producer": "claude-fable-5-2-subscription",
+          "population": "untranslatable",
+          "size": 13,
+          "drawn": 13
+        },
+        {
+          "producer": "orm-convertor-2-5-1-tool",
+          "population": "adversarial-tool",
+          "size": 12,
+          "drawn": 12
+        },
+        {
+          "producer": "orm-convertor-2-5-1-tool",
+          "population": "external",
+          "size": 4,
+          "drawn": 4
+        }
+      ]
+    }
+  ]
+}

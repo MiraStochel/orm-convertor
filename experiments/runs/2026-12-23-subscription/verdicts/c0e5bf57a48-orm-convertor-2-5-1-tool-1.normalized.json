@@ -1,0 +1,149 @@
+{
+  "attempt": "c0e5bf57a48-orm-convertor-2-5-1-tool-1",
+  "cell": "c0e5bf57a48",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CardPayment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BankTransfer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindPremiumProductsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDiscontinuedProductsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read", "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindPremiumProductsQuery.FindPremiumProducts, FindDiscontinuedProductsQuery.FindDiscontinuedProducts"]
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindPremiumProductsQuery.FindPremiumProducts, FindDiscontinuedProductsQuery.FindDiscontinuedProducts"]
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindPremiumProductsQuery.FindPremiumProducts, FindDiscontinuedProductsQuery.FindDiscontinuedProducts"]
+    },
+    {
+      "name": "FindProductPage",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindPremiumProductsQuery.FindPremiumProducts, FindDiscontinuedProductsQuery.FindDiscontinuedProducts"]
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArgumentException: the method takes the parameter PricingPolicy_PremiumThreshold (Decimal) and the item gives no argument for it; it gives ",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindPremiumProductsQuery.FindPremiumProducts, FindDiscontinuedProductsQuery.FindDiscontinuedProducts"]
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindPremiumProductsQuery.FindPremiumProducts, FindDiscontinuedProductsQuery.FindDiscontinuedProducts"]
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\nFROM x_c0e5bf57a48_orm_convertor_2_5_1_tool_1_n.ShopProducts AS p\nWHERE p.IsDiscontinued = 1",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

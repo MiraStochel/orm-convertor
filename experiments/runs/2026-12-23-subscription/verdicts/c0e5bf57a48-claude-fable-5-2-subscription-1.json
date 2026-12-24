@@ -1,0 +1,154 @@
+{
+  "attempt": "c0e5bf57a48-claude-fable-5-2-subscription-1",
+  "cell": "c0e5bf57a48",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByName.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductPage.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPremiumProducts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerIdsByEmail.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDiscontinuedProducts.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 120.00, "2025-01-10T09:00:00.000", "4242"],
+        [4, 3, 560.00, "2025-02-20T08:15:00.000", "0005"],
+        [7, 4, 310.00, "2025-04-02T09:10:00.000", null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT p.PaymentId, p.CustomerId, p.Amount, p.PaidAt, p.CardLast4\n            FROM [x_c0e5bf57a48_claude_fable_5_2_subscription_1].[Payments] AS p\n            WHERE p.Discriminator = N'CardPayment'\n              AND p.Amount >= CAST(@minAmount AS DECIMAL(18,2))",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId, c.DisplayName AS Name, c.Email\n            FROM [x_c0e5bf57a48_claude_fable_5_2_subscription_1].[ShopCustomers] AS c\n            WHERE c.DisplayName = @name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId, c.DisplayName AS Name, c.Email\n            FROM [x_c0e5bf57a48_claude_fable_5_2_subscription_1].[ShopCustomers] AS c\n            WHERE c.DisplayName = @name",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "differs",
+      "expected": 3,
+      "actual": 2,
+      "missingRows": [
+        [2, "W_Bolt", "SKU-W2", 15.5000, false]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n            FROM [x_c0e5bf57a48_claude_fable_5_2_subscription_1].[ShopProducts] AS p\n            ORDER BY p.ProductName, p.ProductId\n            OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "differs",
+      "expected": 2,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Widget", "SKU-W1", 120.0000, false],
+        [7, "Caliper", "SKU-C7", 410.0000, false]
+      ],
+      "error": null,
+      "sql": "\n            SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n            FROM [x_c0e5bf57a48_claude_fable_5_2_subscription_1].[ShopProducts] AS p\n            WHERE p.IsDiscontinued = 0\n              AND p.UnitPrice >= CAST(@premiumThreshold AS DECIMAL(18,4))",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "InvalidOperationException: Unable to materialize a Payment: unknown discriminator value 'M31'.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId AS CustomerId\n            FROM [x_c0e5bf57a48_claude_fable_5_2_subscription_1].[ShopCustomers] AS c\n            WHERE c.Email LIKE @domain ESCAPE N'\\'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n            FROM [x_c0e5bf57a48_claude_fable_5_2_subscription_1].[ShopProducts] AS p\n            WHERE p.IsDiscontinued = 1",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

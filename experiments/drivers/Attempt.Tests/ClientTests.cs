@@ -177,6 +177,39 @@ public sealed class ClientTests : IDisposable
         Assert.Equal("0.00052", row["costUsd"]);
     }
 
+    /// <summary>
+    /// A client that asks the model to go on by itself after the output cap: the reply is the text up
+    /// to the cap, truncated, as over an API. A request beyond the announced ones is still refused.
+    /// </summary>
+    [Theory]
+    [InlineData("resumed", "truncated", "cut at the output cap")]
+    [InlineData("resumed-then-exit", "truncated", "its tokens are not complete")]
+    [InlineData("resumed-and-more", "refused", "3 requests to the model, not one and 1 after the output cap")]
+    public async Task A_reply_the_client_resumed_after_the_output_cap_is_truncated_at_the_cap(string mode, string status, string note)
+    {
+        await using var upstream = await UpstreamAsync();
+        var check = new CaptureCheck(working, [], []);
+        var measured = new JsonArray(
+            Text.Sha256(check.Normalize("You are a stub client.")),
+            Text.Sha256("# Environment\nWorking directory: <cwd>\nToday's date: <date>\nAccount: <email>"),
+            Text.Sha256("<system-reminder>\nuserEmail: <email>\n</system-reminder>"));
+        run.Producer("sub", Settings(upstream.Url, mode, measured));
+        var attempt = run.Cell("c0000000209", "sub", Prompt)[0];
+
+        var (exit, output, error) = await run.MakeAsync("sub");
+
+        Assert.True(exit == (status == "truncated" ? 0 : 3), output + error);
+        var row = run.Row(attempt);
+        Assert.Equal(status, row["status"]);
+        Assert.Contains(note, row["note"]);
+        Assert.Equal(status == "truncated", run.HasReply(attempt));
+        if (status == "truncated")
+        {
+            Assert.Equal("FILE: A.cs | CSharpEntity\n```csharp\nclass A", run.Reply(attempt).TrimEnd());
+            Assert.Contains("capture accepted: the first of 2 requests", row["note"]);
+        }
+    }
+
     /// <summary>A request with another output cap or effort than the producer file sets does not stand for the producer.</summary>
     [Theory]
     [InlineData("max", "the request has max_tokens 1000, the producer file 32000")]

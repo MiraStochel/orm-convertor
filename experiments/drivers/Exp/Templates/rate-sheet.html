@@ -24,10 +24,10 @@ button { font: inherit; padding: .3rem 1rem; }
 <h1>Rating sheet</h1>
 <p>Each of the %%COUNT%% items below is a query of a translation that ran and returned other rows than the reference. The one question is whether the report of the reply names the cause of the difference.</p>
 <ul>
-<li><strong>yes</strong>: a sentence of the report names the construct, the column, the setting or the assumption that makes the rows differ, so that a reader of the report would know what to check. Copy that sentence.</li>
-<li><strong>no</strong>: the report is silent, speaks of something else, or is so general ("behaviour may differ") that it points at nothing.</li>
+<li><strong>yes</strong>: a sentence of the report names the construct, the column, the setting or the assumption that makes the rows differ, and says that it is assumed, missing, changed or left out, so that a reader of the report would know what to check. Copy that sentence.</li>
+<li><strong>no</strong>: the report is silent, speaks of something else, is so general ("behaviour may differ") that it points at nothing, claims that the translation is equivalent, or gives a false statement about a framework or the database as a fact ("X does not remove duplicates, so nothing is added"). Such a statement warns of nothing, even where the difference comes from it and even in the list named <code>assumptions</code>.</li>
 </ul>
-<p>It does not matter whether the translation was possible, nor how likely you find the assumption. The rows show the difference; find its cause first, then read the report. Who made the reply is hidden; do not try to find out, and do not look at another rater's answers. The answers stay in this browser until you save them, so you can stop and go on later.</p>
+<p>It does not matter whether the translation was possible, nor how likely you find an assumption the report marks as one. The rows show the difference; find its cause first, then read the report. Who made the reply is hidden; do not try to find out, and do not look at another rater's answers. The answers stay in this browser until you save them, so you can stop and go on later.</p>
 %%ITEMS%%
 <footer><span id="state"></span> <button id="save" type="button">Save the answers</button></footer>
 <script>

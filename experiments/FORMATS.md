@@ -193,7 +193,7 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 | `summary.md` | generated |
 | `rehearsal.md` | of a rehearsal: the form `exp run init --as-rehearsal` writes and a person fills. Rows `Decision` (`go` or `no-go`) and `Date` (`yyyy-mm-dd`), sections *What was read*, *What was found*, *What was changed* |
 
-Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs, `rate-<alias>/` (the sheet of a rater, `sheet.html`, and `key.tsv` with `id`, `attempt`, `item`, which the rater does not get), and `work/inputs-<12 characters of the commit>/`, the folder of inputs of the commit of the run, taken out of git (`git archive`) by the first command that needs it and reused after: a judge, the repair round, the rendering of the prompts, a package and the attempts of the tool read it. The working tree's `inputs/` serves only a run without a commit or where git cannot give it, and the command says so. `--inputs` names another folder.
+Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs, `rate-<alias>/` (the sheet of a rater as a page, `sheet.html`, and in plain text, `sheet.txt`, and `key.tsv` with `id`, `attempt`, `item`, which the rater does not get), and `work/inputs-<12 characters of the commit>/`, the folder of inputs of the commit of the run, taken out of git (`git archive`) by the first command that needs it and reused after: a judge, the repair round, the rendering of the prompts, a package and the attempts of the tool read it. The working tree's `inputs/` serves only a run without a commit or where git cannot give it, and the command says so. `--inputs` names another folder.
 
 ### 6.1 The ledger
 

@@ -1,0 +1,186 @@
+{
+  "attempt": "c59180cd987-orm-convertor-2-5-1-tool-1",
+  "cell": "c59180cd987",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderToolsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranchQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId\nFROM x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments AS d\nINNER JOIN x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nWHERE d_Parent.Name <> 'Tools' OR d_Parent.Name IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "missing",
+      "expected": 10,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindDepartmentsNotUnderToolsQuery.FindDepartmentsNotUnderTools, FindDepartmentsNotUnderQuery.FindDepartmentsNotUnder, FindDepartmentsBesideBranchQuery.FindDepartmentsBesideBranch, FindDepartmentsWithOtherGrandparentQuery.FindDepartmentsWithOtherGrandparent"
+      ]
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments AS d\nINNER JOIN x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nWHERE d_Parent.Name <> @parentName OR d_Parent.Name IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "missing",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindDepartmentsNotUnderToolsQuery.FindDepartmentsNotUnderTools, FindDepartmentsNotUnderQuery.FindDepartmentsNotUnder, FindDepartmentsBesideBranchQuery.FindDepartmentsBesideBranch, FindDepartmentsWithOtherGrandparentQuery.FindDepartmentsWithOtherGrandparent"
+      ]
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments AS d\nINNER JOIN x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nWHERE d_Parent.ParentDepartmentId <> @departmentId OR d_Parent.ParentDepartmentId IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "missing",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindDepartmentsNotUnderToolsQuery.FindDepartmentsNotUnderTools, FindDepartmentsNotUnderQuery.FindDepartmentsNotUnder, FindDepartmentsBesideBranchQuery.FindDepartmentsBesideBranch, FindDepartmentsWithOtherGrandparentQuery.FindDepartmentsWithOtherGrandparent"
+      ]
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments AS d\nINNER JOIN x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nINNER JOIN x_c59180cd987_orm_convertor_2_5_1_tool_1_n.ShopDepartments d_Parent_Parent ON d_Parent.ParentDepartmentId = d_Parent_Parent.DepartmentId\nWHERE d_Parent_Parent.Name <> 'Tools' OR d_Parent_Parent.Name IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "missing",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindDepartmentsNotUnderToolsQuery.FindDepartmentsNotUnderTools, FindDepartmentsNotUnderQuery.FindDepartmentsNotUnder, FindDepartmentsBesideBranchQuery.FindDepartmentsBesideBranch, FindDepartmentsWithOtherGrandparentQuery.FindDepartmentsWithOtherGrandparent"
+      ]
+    }
+  ]
+}

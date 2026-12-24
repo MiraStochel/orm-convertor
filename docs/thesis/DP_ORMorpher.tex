@@ -420,6 +420,11 @@ increases the probability of getting a reviewer who will like the thesis.}
 %%% TODO items: remove before submitting :)
 \newcommand{\xxx}[1]{\textcolor{red!}{#1}}
 
+%%% Label of a passage for which an artificial intelligence tool was used
+%%% (Dean's Directive 26/2023, Art. 4(1)). The tools and what they were used
+%%% for are stated in the Declaration of AI Usage.
+\newcommand{\ailabel}[1]{\footnote{#1 See the Declaration of AI Usage.}}
+
 %%% Detailed settings of bibliography
 
 \ifx\citet\undefined\else
@@ -676,10 +681,299 @@ Klíčová slova:
 \chapter{Motivation}
 
 \xxx{Nástroj funguje offline a deterministicky. Zde napsat related work, vyjít z poznámek recenzentů. Obecné úvahy o tom, jak LLM umí generovat kód.} An~example citation: \cite{Andel07}
+\xxx{jeden příklad použít jako demonstraci vesměs všeho skrz celou práci}
 
-\section{Title of the first subchapter of the first chapter}
+\section{Related work}
+\xxx{Oboňová, Čorovčák, Abrahám, další viz report a články}
 
-\section{Title of the second subchapter of the first chapter}
+%%% Titles, authors, years and arXiv numbers against
+%%% arXiv metadata; figures against the abstracts of the current arXiv versions
+%%% or, for BIRD, Spider 2.0, Jin et al., Pan et al., the two OpenAI posts and
+%%% both leaderboards, against the full pages; Dialect-SQL against the
+%%% proceedings. All read on 2026-12-23. Read again on 2026-12-24: FIBEN, the
+%%% metrics of Spider, TransCoder and CodeXGLUE, both leaderboards, all venues.
+
+\section{How Large Language Models Are Evaluated on Queries and Code}
+\label{sec:llm-evaluation}
+
+Comparing a deterministic translator with a large language model (LLM) means
+evaluating the model on a code generation task, and such an evaluation inherits
+the methodological problems of that field. This section surveys how LLMs are
+evaluated where their output is a query or a program.
+example - text-to-SQL, the task closest to ours in subject.%
+\ailabel{The search for the cited literature, was done with a generative AI tool.}
+
+A benchmark consists of four things: a set of tasks, a reference
+for each task, a rule that decides whether an answer agrees with the reference,
+and a protocol that states what the model is given and how many times it may
+try. The literature below shows that each of the four has been a source of
+error.
+
+\subsection{Text-to-SQL Benchmarks}
+\label{sec:llm-evaluation:text2sql}
+
+\paragraph{Spider.}
+WikiSQL~\cite{zhong2017seq2sql}, with 80\,654 questions over 24\,241 tables taken from Wikipedia.
+Each of its queries reads a single table. Spider~\cite{yu2018spider} brought multi-table
+queries: 10\,181 questions and 5\,693 distinct SQL queries over 200 databases
+from 138 domains. Databases are split between the training and the test
+set, so a model is always tested on a schema it has not seen.
+
+Spider scores an answer in two ways: \emph{exact set match} compares the queries clause by clause as sets, without values; \emph{execution accuracy} compares their results.
+The best model of 2018 reached 12.4\,\% exact match~\cite{yu2018spider}. Methods built on GPT-4 are reported at 91.2\,\% execution accuracy~\cite{lei2025spider2}, and the benchmark no longer tells models apart.
+
+\paragraph{BIRD.}
+BIRD~\cite{li2023bird} the databases of Spider are small and clean. 12\,751 pairs of a question and a query over 95 databases of 33.4\,GB in total, from 37 domains.
+Many questions can be answered only with \emph{external knowledge}. Each reference was written by two annotators independently - queries returned different results -> experts decided.
+BIRD reports execution accuracy (EX).
+GPT-4 reaches 54.89\,\% EX on the test set with the external knowledge, against 92.96\,\% of the benchmark's own SQL annotators~\cite{li2023bird}
+December 2026 the best entry of the leaderboard stands at 83.62\,\%~\cite{birdsite}.
+
+\paragraph{Spider~2.0.}
+Spider~2.0~\cite{lei2025spider2} - from questions about a database to the work of a data engineer.
+632 tasks from tutorials, forums and data transformation projects, 213 databases in BigQuery, Snowflake, SQLite, DuckDB, PostgreSQL and ClickHouse.
+On average 743.5 columns per database, 148.3 tokens per reference query (Table~\ref{tab:text2sql-benchmarks}).
+Main setting: the model is an agent - explores the database, reads documentation and project code, runs and corrects queries.
+Spider~2.0-Lite and Spider~2.0-Snow, 547 tasks each: the model gets schema, question and documents, returns one query.
+The authors' agent on o1-preview solved 21.3\,\% of the tasks.
+Older methods: 85--87\,\% on Spider, 56--67\,\% on BIRD, at most 5.68\,\% on Spider~2.0-Lite~\cite{lei2025spider2}.
+Against recited queries: collected queries were rewritten, 84.2\,\% at the surface, 42\,\% in meaning.
+Reference queries are public only for a small part of the tasks~\cite{spider2site}.
+
+\begin{table}[t]
+\centering
+\caption{Three generations of text-to-SQL benchmarks. Sizes are those of the
+test sets, as given by Lei et al.~\cite{lei2025spider2}; tokens are counted by
+whitespace. Spider~2.0 runs on BigQuery, Snowflake, SQLite, DuckDB, PostgreSQL
+and ClickHouse, its Lite setting on the first three.}
+\label{tab:text2sql-benchmarks}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Benchmark & Tasks & Databases & Columns per & Tokens per & Systems \\
+          &       &           & database    & query      &         \\
+\midrule
+Spider (2018)       & 2\,147 & 40  & 27.1  & 18.5  & SQLite \\
+BIRD (2023)         & 1\,789 & 15  & 54.2  & 30.9  & SQLite \\
+Spider 2.0 (2025)   & 632    & 213 & 743.5 & 148.3 & six \\
+Spider 2.0-Lite     & 547    & 158 & 803.6 & 144.5 & three \\
+Spider 2.0-Snow     & 547    & 152 & 812.1 & 161.8 & Snowflake \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Further sets.}
+KaggleDBQA~\cite{lee2021kaggledbqa}: real Web databases, original formatting.
+SEDE~\cite{hazoom2021sede}: 12\,023 pairs of a title and a query, written by users of the Stack Exchange Data Explorer for their own needs.
+FIBEN~\cite{sen2020athena}: 300 questions, 237 distinct queries, financial schema of 152 tables; 170 questions need a nested query.
+BEAVER~\cite{chen2024beaver}: query logs of private data warehouses; best agentic method 10.8\,\%.
+Dr.Spider~\cite{chang2023drspider}: Spider perturbed in 17 ways (databases, questions, queries); the most robust model loses 14.0\,\%.
+BIRD-Critic~\cite{li2025birdcritic}: repair of queries from issues users reported.
+BIRD-Interact~\cite{huo2026birdinteract}: dialogue with a simulated user, each task guarded by executable tests.
+\xxx{Two of these sets, FIBEN and SEDE, are sources of queries in our own
+experiments (Section~??).}
+
+\subsection{What the Text-to-SQL Benchmarks Have Shown about Benchmarks}
+\label{sec:llm-evaluation:reliability}
+
+\paragraph{The comparison rule decides the score.}
+Comparing texts rejects a correct query written differently.
+Comparing results over one database accepts a wrong query that happens to return the same rows.
+Zhong et al.~\cite{zhong2020testsuites}: run both queries over a suite of databases -> exact match of Spider rejects correct answers in 2.5\,\% of cases on average, 8.1\,\% at worst.
+BIRD compares results as \emph{sets}: order and duplicates ignored, said to matter for less than 1\,\% of questions~\cite{li2023bird}.
+Spider~2.0 looks for the reference columns among the predicted ones and states for each task whether order counts~\cite{lei2025spider2}.
+Pourreza and Rafiei~\cite{pourreza2023evaluating}: re-evaluation by hand - questions allow several readings, a perfect score is out of reach, the order of models changes.
+Kim et al.~\cite{kim2024flex}: an LLM as the judge - agreement with experts (Cohen's $\kappa$) rises from 62 to 87.04, rankings change again.
+-> The comparison rule is a part of the method and has to be stated.
+
+\paragraph{References are wrong more often than expected.}
+Wretblad et al.~\cite{wretblad2024noise}: errors in questions and references of BIRD change which method wins.
+Jin et al.~\cite{jin2026annotation}, audit by experts: annotation errors in 263 of 498 examples of BIRD Mini-Dev (52.8\,\%) and 76 of 121 public tasks of Spider~2.0-Snow (62.8\,\%).
+Most frequent error in both: the reference query misreads the data or the schema.
+100 examples of BIRD corrected, 16 systems re-run -> accuracy changes by $-7$\,\% to $+31$\,\% (relative), systems move by up to nine places, weak correlation of the rankings ($r_s = 0.32$).
+Maintainers repair too: BIRD development set in November 2025, Mini-Dev in October 2026~\cite{birdsite}, evaluation suite of Spider~2.0~\cite{spider2site}.
+First validation round of Spider~2.0 found errors in 45\,\% of the examples~\cite{lei2025spider2}.
+-> A reference not checked against an independent source is a hypothesis.
+
+\paragraph{Benchmarks saturate, and late scores are hard to read.}
+Spider: 12.4\,\% exact match in 2018, 91.2\,\% execution accuracy with GPT-4.
+BIRD: best system nine points under the human figure.
+Spider~2.0-Snow: 23.77\,\% in the paper, 96.70\,\% in December 2026~\cite{lei2025spider2,spider2site}; evaluation suite and some examples revised in between.
+A high score can mean a better model, tuning to the benchmark, or exposure to its tasks - the score does not say which (Section~\ref{sec:llm-evaluation:threats}).
+
+\paragraph{The answer that runs and is wrong.}
+Execution accuracy does not say whether anyone would notice the wrong result.
+NL2SQL-BUGs~\cite{liu2025nl2sqlbugs}: 2\,018 annotated pairs of a question and a query; LLMs detect semantic errors with 75.16\,\% accuracy on average.
+TrustSQL~\cite{lee2024trustsql} and EHRSQL~\cite{lee2022ehrsql}: questions that cannot be answered over the schema - does the model abstain? TrustSQL penalizes a wrong answer.
+AMBROSIA~\cite{saparina2024ambrosia}: the same for ambiguous questions.
+-> Two outcomes to separate: a visible failure, and a wrong answer delivered as a right one.
+
+\subsection{Code Generation Benchmarks}
+\label{sec:llm-evaluation:codegen}
+
+The same move, from comparing texts to running programs.
+BLEU and CodeBLEU~\cite{ren2020codebleu} compare a program with a reference text.
+Evtikhiev et al.~\cite{evtikhiev2023bleu}: against human raters, such metrics cannot tell two models apart unless the scores differ by several points.
+HumanEval~\cite{chen2021codex}: 164 problems with unit tests; pass@$k$ = probability that at least one of $k$ samples passes.
+The protocol matters: 28.8\,\% solved with one sample, 70.2\,\% with a hundred.
+Same scheme: MBPP~\cite{austin2021mbpp}, APPS~\cite{hendrycks2021apps}, MultiPL-E~\cite{cassano2023multiple} (18 further languages).
+Code calling real libraries: DS-1000~\cite{lai2023ds1000}, BigCodeBench~\cite{zhuo2025bigcodebench}.
+
+Tests can be too weak.
+EvalPlus~\cite{liu2023evalplus}: 80 times more tests for HumanEval -> pass@$k$ falls by up to 19.3--28.9\,\%, the order of models changes.
+SWE-bench~\cite{jimenez2024swebench}: 2\,294 real issues of 12 Python repositories; a patch is accepted when the tests of the repository pass.
+Aleithan et al.~\cite{aleithan2024swebenchplus}, patches of the leading agent: solution given in the issue or its comments in 32.67\,\%, tests too weak in 31.08\,\% -> without these the resolution rate falls from 12.47\,\% to 3.97\,\%.
+SWE-bench Verified, 500 tasks validated by people - OpenAI stopped reporting it in February 2026: 59.4\,\% of 138 audited tasks had flawed tests or descriptions, all examined models could reproduce parts of the patches or task texts~\cite{openai2026swebench}.
+The recommended replacement was withdrawn in July 2026, about 30\,\% of its tasks estimated broken~\cite{openai2026signal}.
+LiveCodeBench~\cite{jain2025livecodebench} and LiveBench~\cite{white2025livebench}: keep collecting new dated problems -> a model can be tested on what appeared after its training.
+
+\subsection{Code Translation}
+\label{sec:llm-evaluation:translation}
+
+The reference is given: the behaviour of the source program. The question is how to check it.
+CodeXGLUE~\cite{lu2021codexglue}, Java--C\#: BLEU, exact match, CodeBLEU.
+TransCoder~\cite{lachaux2020transcoder}: 852 parallel functions in C++, Java and Python with unit tests; \emph{computational accuracy} = same outputs as the reference for the same inputs.
+AVATAR~\cite{ahmad2023avatar} and CodeTransOcean~\cite{yan2023codetransocean}: more languages; the latter also translates between deep learning frameworks.
+
+Pan et al.~\cite{pan2024lost} - the study closest to ours in its question.
+1\,700 code samples between C, C++, Go, Java and Python; success = compiles, passes runtime checks and existing tests.
+Correct translations: 2.1\,\% to 47.3\,\% across the models.
+\begin{itemize}
+\item Crafted benchmarks flatter the models: GPT-4 82.0\,\% on one benchmark; on two real projects the tests could not even be run.
+\item Failures: 77.8\,\% do not compile, 8.4\,\% fail at runtime, 13.4\,\% return other results. One of the causes: mapping of library calls.
+\item Rule-based translators against GPT-4, no winner: C2Rust 95.0\,\% against 61.0\,\%, CxGo 62.3\,\% against 72.5\,\%, output of JavaToCSharp never compiled. Authors: combine both.
+\end{itemize}
+
+Larger units, harder task:
+ClassEval-T~\cite{xue2024classevalt}: whole classes - much lower accuracy than on single methods.
+RepoTransBench~\cite{wang2024repotransbench}: 1\,897 repositories with test suites, best method 32.8\,\%.
+TransRepo-bench~\cite{zhang2025skeleton}: Java repositories to C\#, each unit test scored separately -> one build failure does not hide the rest.
+TransLibEval~\cite{xue2025translibeval}: code with third-party libraries, as in our task - computational accuracy falls by more than 60\,\%, many wrong references to libraries.
+AlphaTrans~\cite{ibrahimzada2025alphatrans}: program analysis with an LLM, each fragment validated by tests.
+MigrationBench~\cite{liu2025migrationbench}: migration between versions of Java, whole repositories.
+
+SQL dialects:
+PARROT~\cite{zhou2025parrot}: 598 pairs from 38 benchmarks and business services, larger variants over 22 database systems; LLMs under 38.53\,\% on average.
+SQL2SQLBench~\cite{gao2026sql2sqlbench}: equivalence by execution and formal reasoning, rule-based and LLM-based translators side by side.
+CrackSQL~\cite{zhou2025cracksql}: hybrid of both; one motivation - LLMs produce functions the target system does not have.
+
+ORM frameworks:
+Dialect-SQL~\cite{shi2025dialectsql}: an LLM writes SQLAlchemy code instead of SQL, the framework produces the query for SQLite, PostgreSQL, SQL Server, Oracle and MySQL; execution accuracy over BIRD. ``Currently, there is no method to convert SQL queries into ORM code.''
+TransformAgent~\cite{transformagent}: open-source agent, SQL to Django ORM; runs both queries on PostgreSQL and compares the results. 20 queries over Chinook: 13 correct, 17 with errors fed back to the model.
+ScarfBench~\cite{pavuluri2026scarfbench}: agents migrate 34 Java applications between Spring, Jakarta EE and Quarkus, persistence included. Best agent passes 15.3\,\% of tests on single-layer applications, 12.2\,\% on whole ones; 1 of 204 tasks fully equivalent. In its worked example JPA entities stay, only the access to them changes.
+Almeida et al.: upgrade to a newer version of SQLAlchemy. ChatGPT, one application - one of three prompts gave a working result~\cite{almeida2024library}. Agent, ten applications - median 100\,\% of library uses migrated, 39.75\,\% of tests pass~\cite{almeida2025copilot}.
+Hein~\cite{hein2025ast}: Dropwizard to Spring Boot, rewriting rules against an LLM; the LLM replaced data access classes it was told to keep.
+Dente et al.~\cite{dente2026constraint}: agents write backends over a prescribed ORM; about 48\,\% of logic errors are wrong queries or runtime errors of the database or ORM.
+-> We found no benchmark and no evaluation of LLMs on translating entities, mappings and queries between ORM frameworks.
+
+\subsection{Threats Shared by All Three Lines}
+\label{sec:llm-evaluation:threats}
+
+\paragraph{Contamination.}
+The model may have been trained on the tasks or their solutions.
+Golchin and Surdeanu~\cite{golchin2024timetravel}: detection - the model is asked to continue an instance of a named data set.
+Roberts et al.~\cite{roberts2023lensoftime}: pass rate depends on whether the problem was published before the training cutoff and how often it is on GitHub.
+Riddell et al.~\cite{riddell2024quantifying}: large overlap of code benchmarks with open training corpora, better results on the overlap.
+Ranaldi et al.~\cite{ranaldi2024contamination}: GPT-3.5 drops significantly from Spider to a new data set of the same kind.
+Liang et al.~\cite{liang2025illusion}: models name the file to fix from the issue text alone - up to 76\,\% on SWE-bench, at most 53\,\% on other repositories.
+Balloccu et al.~\cite{balloccu2024leak}: evaluating a closed model can hand it the test data - about 4.7 million samples of 263 benchmarks leaked.
+Defences: concealed test set (BIRD), references withheld and queries rewritten (Spider~2.0), private sources (BEAVER), perturbed tasks (DS-1000), dated tasks (LiveCodeBench).
+
+\paragraph{Non-determinism.}
+The same request, different answers.
+Ouyang et al.~\cite{ouyang2025nondeterminism}, ChatGPT: for 47.56\,\% to 75.76\,\% of tasks no two answers behaved alike on the tests; temperature zero reduces it, does not remove it.
+Atil et al.~\cite{atil2024nondeterminism}: up to 15\,\% difference in accuracy between runs configured as deterministic.
+-> One attempt is a sample of size one. State whether the result is a single attempt, a mean, or the best of $n$.
+
+\paragraph{Sensitivity to the prompt.}
+Sclar et al.~\cite{sclar2024sensitivity}: formatting of a few-shot prompt alone - up to 76 accuracy points for one model; the effect carries over only weakly to other models.
+Mizrahi et al.~\cite{mizrahi2024multiprompt}: results from a single instruction template are brittle (6.5 million instances).
+-> The prompt is a part of the measured condition, the same for every system.
+
+\paragraph{Statistics.}
+Miller~\cite{miller2024errorbars}: questions are a sample from a larger population -> standard errors, clustered errors for related questions, paired differences between models.
+Reuel et al.~\cite{reuel2024betterbench}: 24 benchmarks against 46 practices - most report no statistical significance and are hard to replicate.
+Bean et al.~\cite{bean2025construct}: 445 benchmarks - recurring gaps between what is measured and what the score claims to show.
+
+\paragraph{Cost, time and the setting.}
+Kapoor et al.~\cite{kapoor2024agents}: accuracy alone rewards needlessly expensive systems -> report cost, keep holdout sets.
+Gao et al.~\cite{gao2024dailsql}: prompting methods for text-to-SQL compared by tokens and accuracy.
+From one request to interaction: InterCode~\cite{yang2023intercode} returns the result of running the code; further Spider~2.0 and BIRD-Interact.
+Olausson et al.~\cite{olausson2024selfrepair}: with the cost of repair counted, the gain of self-repair is often modest, sometimes none -> a separate condition.
+Zheng et al.~\cite{zheng2023judging}: biases of LLM judges -> validate against people.
+
+\paragraph{Reporting.}
+Sallou et al.~\cite{sallou2024breaking}: threats - closed models, data leakage, irreproducible results.
+Biderman et al.~\cite{biderman2024lessons}: practice from three years of maintaining an evaluation harness.
+Baltes et al.~\cite{baltes2025guidelines}, eight guidelines: declare the use and role of the LLM; report versions, configurations and customizations; document prompts and the system around the model; keep interaction logs; use suitable baselines, benchmarks and metrics; include an open model; validate outputs against people; state limitations.
+
+\subsection{Lessons for an Evaluation of ORM Translation}
+\label{sec:llm-evaluation:lessons}
+
+No benchmark to reuse, but rules to build an evaluation by.
+\xxx{(Chapter~?? states how each of them is met.)}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{L\arabic{enumi}.}
+\renewcommand{\theenumi}{L\arabic{enumi}}
+
+\item\label{les:execution}
+% -> experiments/METHODOLOGY.md 6.1 (verification levels; the verdict is given by running the artifact)
+\textbf{Judge by running, in stages.} Compile against the real target framework,
+run, compare the results. The stage of failure is a result too.
+
+\item\label{les:comparison}
+% -> 6.1 (rows as a multiset, order where the query fixes it, one rule for values), 3.2 (no ties inside a reference)
+\textbf{State the comparison rule.} Sets or multisets, order, values of different
+types - fixed in advance. A task without a unique correct result is repaired or
+left out.
+
+\item\label{les:references}
+% -> 6.2 (source-run / canonical / unverified, reported apart), 3.2 (one hand-written translation per input)
+\textbf{Verify the references, and say how.} More than half of the audited
+examples were wrong. References independent of every evaluated system, the way of
+verification recorded, results reported apart by it.
+
+\item\label{les:real-inputs}
+% -> 3.1 (populations never pooled; matrix vs external vs benchmark, selection bias stated)
+\textbf{Do not let crafted tasks stand for real ones.} Own tasks and tasks from
+projects of others are separate populations, numbers not pooled.
+
+\item\label{les:silent}
+% -> 6.3 (correct / not delivered / rejected / flagged error / silent error), population `untranslatable`
+\textbf{Separate the wrong answer that is seen from the one that is not.} Loud
+failure costs time, silent error costs trust. Include tasks that cannot be solved
+- does the system say so?
+
+\item\label{les:contamination}
+% -> 3.4 (training cutoff, origin.firstPublic, results apart; inputs attempted before they are pushed)
+\textbf{Date the tasks against the models.} Date of publication for each task,
+training cutoff for each model, results before and after it apart. Tasks never
+public are attempted before they are published.
+
+\item\label{les:repetition}
+% -> 3.3 (same number of attempts per cell), 6.5 (per attempt and best of n, cluster bootstrap, paired differences, counts beside percentages)
+\textbf{Repeat, and report the uncertainty.} Several attempts per task; results
+per attempt and as the best of $n$, labelled. Intervals respect groups of related
+tasks, systems compared in pairs over the same tasks.
+
+\item\label{les:conditions}
+% -> 4 (same information for every producer, byte-identical prompts, frozen templates; variants schema / no-schema / repair / tools / few-shot / docs kept apart)
+\textbf{Fix what a system is told, and name every setting.} Same information for
+all, prompt fixed before the first attempt and kept. Feedback, tools, examples and
+documentation are separate conditions.
+
+\item\label{les:cost}
+% -> 7 (time), 8 (cost)
+\textbf{Report time and cost beside correctness,} for every condition - what was
+counted, at which prices.
+
+\item\label{les:reporting}
+% -> 5 (channels), 9 (producers and settings), 10 (order of a run and integrity), 6.3 (one rater is a person), channel `local`
+\textbf{Make the run repeatable by others.} Record versions, settings and dates,
+keep the replies, include an open model, check judgments made by reading against
+a person.
+\end{enumerate}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Chapter 2
@@ -689,6 +983,7 @@ Klíčová slova:
 
 \section{Title of the first subchapter of the second chapter}
 \xxx{co je vstup, co je výstup, use-cases, diagram procesu. Příklad .Net <-> Java}
+\xxx{zde i dál psát v pseudokódu, popsat vše na příkladech, co se vlastně překládá, ...}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Chapter 3
@@ -703,24 +998,43 @@ Klíčová slova:
 %%% Chapter 4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Architecture and Implementation}
+\chapter{ORM analysis}
 
-\xxx{architektura, API}
+\xxx{Tabulky, omezení, změřené věci. Viz Abrahámův popis .NETích. Jak se vztahuje k mezireprezentaci}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Chapter 5
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Discussion}
-\section{Limitations}
-\section{Future work}
-\xxx{Advisorje out of scope}
+\chapter{Architecture and Implementation}
+
+\xxx{architektura, API}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Chapter 6
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{Experimental Evaluation}
+\xxx{stěžejní část, dobře popsat metodiku a důvody, implicitně odpovědět na body recenzí, dobře ukázat opakovatelnost a očekávaný výsledky atd.}
+\section{questions}
+\section{inputs}
+\section{producers table (model, channel, settings, price, date)}
+\section{metric definitions table}
+\section{harness and reproducibility}
+\section{run configuration table}
+\section{results per question}
+\section{results by query category}
+\section{failure taxonomy}
+\section{cost and time}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Chapter 7
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Discussion}
+\section{Limitations}
+\section{Future work}
+\xxx{Advisor je out of scope}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Conclusion
@@ -735,8 +1049,27 @@ Klíčová slova:
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter*{Declaration of AI Usage}
-\addcontentsline{toc}{chapter}{Conclusion}
-\xxx{Prohlášení o použití dle Doporučení o generativní umělé inteligenci v závěrečných pracích https://ai.cuni.cz/AI-81.html}
+\addcontentsline{toc}{chapter}{Declaration of AI Usage}
+\xxx{Prohlášení o použití dle Doporučení o generativní umělé inteligenci v závěrečných pracích https://ai.cuni.cz/AI-81.html, Directive 26/2023 Art. 4}
+
+\xxx{Draft. The wording follows the university's template
+(https://ai.cuni.cz/AIEN-39.html): compare the closing sentence with the text
+its generator gives, fill in the end of the period, and add every other use
+(development of the tool, the experiments, other parts of the text).}
+
+I hereby declare that the following generative AI tools were used in the
+preparation of the submitted thesis in the following ways:
+
+\begin{itemize}
+\item Claude (Anthropic; the models Claude Fable 5.2 and Claude Opus 5.6, used
+through Claude Code), in the period 23 December 2026 -- \xxx{date}, usage
+description: search for literature on the evaluation of large language models for
+Section~\ref{sec:llm-evaluation}, notes on the cited sources, and a check of the
+figures and references. The section is labelled by a footnote at its beginning.
+\end{itemize}
+
+After using these tools, I thoroughly reviewed and edited the content as
+needed, and I accept full responsibility for the resulting form of the thesis.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Bibliography (literature used as a source)

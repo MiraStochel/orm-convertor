@@ -67,7 +67,25 @@ internal sealed class ClientOutput
         || (Json.Str(item, "type") == "system" && Json.Str(item, "subtype") == "thinking_tokens"));
 
     /// <summary>The text of the messages of the assistant the client printed before it was stopped.</summary>
-    public string PartialText => string.Concat(Events
+    public string PartialText => TextOf(Events);
+
+    /// <summary>The first words of the message by which the client asks the model to go on after a reply that reached the output cap.</summary>
+    private const string ResumeOpening = "Output token limit hit";
+
+    /// <summary>
+    /// How many times the client asked the model to go on by itself, because a reply had reached the
+    /// output cap. Claude Code prints each such message as an event of the type <c>user</c> marked
+    /// <c>isSynthetic</c>, and names no stop reason of the reply before it.
+    /// </summary>
+    public int Resumes => Events.Count(IsResume);
+
+    /// <summary>The text of the reply that reached the output cap: what the assistant wrote before the client first asked it to go on.</summary>
+    public string CappedText => TextOf(Events.TakeWhile(item => !IsResume(item)));
+
+    private static bool IsResume(JsonObject item) => Json.Str(item, "type") == "user" && Json.Bool(item, "isSynthetic") == true
+        && (Json.Arr(Json.Obj(item, "message"), "content") ?? []).Any(block => Json.Str(block, "text")?.TrimStart().StartsWith(ResumeOpening, StringComparison.Ordinal) == true);
+
+    private static string TextOf(IEnumerable<JsonObject> events) => string.Concat(events
         .Where(item => Json.Str(item, "type") == "assistant")
         .SelectMany(item => Json.Arr(Json.Obj(item, "message"), "content") ?? [])
         .Where(block => Json.Str(block, "type") == "text")
@@ -288,8 +306,15 @@ internal sealed class ClientChannel(Producer producer) : IChannel
 
         // Failed: no reply, for a cause of the infrastructure. A call the time bound stopped after
         // the output began is a reply cut short: truncated, with the text received.
+        // So is a reply that reached the output cap where the client then asked the model to go on:
+        // the reply is the text up to the cap, as over an API, whatever became of the further request.
         var cut = false;
-        if (exit is null)
+        var resumes = parsed.Resumes;
+        if (resumes > 0)
+        {
+            cut = true;
+        }
+        else if (exit is null)
         {
             if (!parsed.OutputBegan)
             {
@@ -308,7 +333,14 @@ internal sealed class ClientChannel(Producer producer) : IChannel
         }
 
         string? text;
-        if (cut)
+        if (resumes > 0)
+        {
+            text = parsed.CappedText;
+            outcome.Status = AttemptOutcome.Truncated;
+            outcome.Notes.Add($"cut at the output cap: the reply is the text up to it; the client then asked the model to go on ({resumes} further requests), which is left out of the reply; seconds, tokens and cost are of the whole call"
+                + (exit == 0 && parsed.Result is not null ? string.Empty : ", which did not end well, so its tokens are not complete"));
+        }
+        else if (cut)
         {
             text = parsed.PartialText;
             outcome.Status = AttemptOutcome.Truncated;
@@ -326,9 +358,9 @@ internal sealed class ClientChannel(Producer producer) : IChannel
 
         outcome.Reply = text ?? string.Empty;
         var problems = new List<string>();
-        if (Json.Long(parsed.Result, "num_turns") is { } turns && turns != 1)
+        if (Json.Long(parsed.Result, "num_turns") is { } turns && turns != 1 + resumes)
         {
-            problems.Add($"the call took {turns} turns, not one");
+            problems.Add(resumes == 0 ? $"the call took {turns} turns, not one" : $"the call took {turns} turns, not one and {resumes} after the output cap");
         }
 
         var promptText = request.PromptText;
@@ -339,7 +371,7 @@ internal sealed class ClientChannel(Producer producer) : IChannel
         else
         {
             var check = new CaptureCheck(workingDirectory, Measured(), Json.Strings(producer.Extra, "volatilePatterns"));
-            var finding = check.Evaluate(requests, promptText, judgeContext: !measureContext, CaptureExpectation.Of(producer));
+            var finding = check.Evaluate(requests, promptText, judgeContext: !measureContext, CaptureExpectation.Of(producer), resumes);
             outcome.Model = finding.Model ?? outcome.Model;
             problems.AddRange(finding.Problems);
             var size = $"{finding.Context.Count} context blocks, {finding.Context.Sum(block => block.Characters)} characters";
@@ -350,7 +382,7 @@ internal sealed class ClientChannel(Producer producer) : IChannel
             }
             else if (finding.Problems.Count == 0)
             {
-                outcome.Notes.Add($"capture accepted: 1 request, {size}" + (finding.OtherRequests > 0 ? $", {finding.OtherRequests} other requests ({string.Join(", ", finding.Others)}; none to the model)" : string.Empty));
+                outcome.Notes.Add($"capture accepted: {(resumes == 0 ? "1 request" : $"the first of {finding.ModelRequests} requests")}, {size}" + (finding.OtherRequests > 0 ? $", {finding.OtherRequests} other requests ({string.Join(", ", finding.Others)}; none to the model)" : string.Empty));
             }
         }
 

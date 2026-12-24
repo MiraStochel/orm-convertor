@@ -1,0 +1,538 @@
+{
+  "attempt": "ce52419fe2d-orm-convertor-2-5-1-tool-1",
+  "cell": "ce52419fe2d",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetUserAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAllLocalesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "QueryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync04Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync05Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "MapInheritedRulesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionByIdAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync06Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "MapInheritedRules02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync07Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync08Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlocksAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery15.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "QueryPageAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery16.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageBlocksAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery17.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageBlocksAsync02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery18.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "QueryPageAsync02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery19.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPagesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery20.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionsAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery21.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageTemplatesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery22.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccessRulesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery23.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "QueryPagesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery24.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync09Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery25.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync10Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery26.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrderedBlockIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery27.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "QueryBlockQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery28.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync11Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery29.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "Query02Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery30.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetRoleCodesAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery31.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync12Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery32.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync13Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery33.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync14Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery34.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync15Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery35.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync16Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery36.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync17Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery37.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync18Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery38.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync19Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery39.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync20Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery40.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync21Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery41.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "Query03Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery42.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync22Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery43.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ExecuteAsync23Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery44.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "RunAdditionalValidationAsyncQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery45.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery5.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery6.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery7.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery8.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery9.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery10.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery11.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery12.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery13.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery14.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery15.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery16.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery17.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery18.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery19.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery20.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery21.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery22.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery23.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery24.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery25.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery26.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery27.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery28.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery29.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery30.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery31.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery32.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery33.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery34.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery35.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery36.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery37.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery38.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery39.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery40.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery41.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery42.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery43.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery44.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery45.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": []
+}

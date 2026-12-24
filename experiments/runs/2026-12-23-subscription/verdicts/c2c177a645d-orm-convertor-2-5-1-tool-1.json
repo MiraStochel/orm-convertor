@@ -1,0 +1,45 @@
+{
+  "attempt": "c2c177a645d-orm-convertor-2-5-1-tool-1",
+  "cell": "c2c177a645d",
+  "input": "adversarial-model/EFCore-Dapper-MF1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersInCityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name\nFROM x_c2c177a645d_orm_convertor_2_5_1_tool_1.Customers AS c\nWHERE c.City = @city",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

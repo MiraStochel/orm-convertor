@@ -1,0 +1,117 @@
+{
+  "attempt": "ce55b8b00a6-claude-fable-5-2-subscription-1",
+  "cell": "ce55b8b00a6",
+  "input": "untranslatable/NHibernate-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrdersSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClearanceProducts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersSince",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: FindOrdersSince cannot be translated: its rows depend on the session filter 'tenant' (CompanyId = :companyId) of ShopOrder, and the companyId the session sets was not supplied.",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderLines",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT l.[CompanyId] AS [CompanyId], l.[OrderId] AS [OrderId], l.[LineNumber] AS [LineNumber], l.[ProductId] AS [ProductId], l.[Quantity] AS [Quantity], l.[UnitPrice] AS [UnitPrice] FROM [x_ce55b8b00a6_claude_fable_5_2_subscription_1_n].[ShopOrderLines] l WHERE l.[CompanyId] = @companyId AND l.[OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerByEmail",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: FindCustomerByEmail cannot be translated: the column Email is mapped with Shop.Infrastructure.EncryptedStringType, whose implementation was not supplied.",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerNames",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId] AS [CustomerId], c.[Name] AS [Name] FROM [x_ce55b8b00a6_claude_fable_5_2_subscription_1_n].[ShopCustomers] c",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId], p.[ProductName] AS [ProductName], p.[Sku] AS [Sku], p.[UnitPrice] AS [UnitPrice], p.[IsDiscontinued] AS [IsDiscontinued] FROM [x_ce55b8b00a6_claude_fable_5_2_subscription_1_n].[ShopProducts] p WHERE p.[UnitPrice] > @minPrice",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindClearanceProducts",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "NotSupportedException: FindClearanceProducts cannot be translated: the named query 'ShopProduct.Clearance' is not defined in the supplied input.",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "attempt": "c983424a00d-claude-fable-5-2-subscription-1",
+  "cell": "c983424a00d",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s3].[CompanyId], [s3].[OrderId], [s3].[LineNumber], [s3].[Description], [s3].[ProductId], [s3].[Quantity], [s3].[UnitPrice]\nFROM (\n    SELECT [s].[ProductId]\n    FROM [x_c983424a00d_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [s]\n    GROUP BY [s].[ProductId]\n) AS [s1]\nLEFT JOIN (\n    SELECT [s2].[CompanyId], [s2].[OrderId], [s2].[LineNumber], [s2].[Description], [s2].[ProductId], [s2].[Quantity], [s2].[UnitPrice]\n    FROM (\n        SELECT [s0].[CompanyId], [s0].[OrderId], [s0].[LineNumber], [s0].[Description], [s0].[ProductId], [s0].[Quantity], [s0].[UnitPrice], ROW_NUMBER() OVER(PARTITION BY [s0].[ProductId] ORDER BY [s0].[UnitPrice] DESC, [s0].[CompanyId], [s0].[OrderId]) AS [row]\n        FROM [x_c983424a00d_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [s0]\n    ) AS [s2]\n    WHERE [s2].[row] <= 1\n) AS [s3] ON [s1].[ProductId] = [s3].[ProductId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\nFROM [x_c983424a00d_claude_fable_5_2_subscription_1_n].[ShopProducts] AS [s]\nWHERE [s].[ProductName] LIKE @pattern",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

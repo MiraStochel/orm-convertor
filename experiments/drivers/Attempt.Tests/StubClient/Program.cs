@@ -127,7 +127,7 @@ if (!string.IsNullOrEmpty(address))
         http.Send(hello).Dispose();
     }
 
-    for (var i = 0; i < (mode == "two-requests" ? 2 : 1); i++)
+    for (var i = 0; i < (mode is "two-requests" or "resumed" or "resumed-then-exit" ? 2 : mode == "resumed-and-more" ? 3 : 1); i++)
     {
         using var message = new HttpRequestMessage(HttpMethod.Post, address.TrimEnd('/') + "/v1/messages")
         {
@@ -141,12 +141,37 @@ if (!string.IsNullOrEmpty(address))
     }
 }
 
+if (mode.StartsWith("resumed", StringComparison.Ordinal))
+{
+    // The reply reached the output cap and the client asked the model to go on by itself, as Claude Code prints it: no stop reason anywhere.
+    Console.OutputEncoding = utf8;
+    static JsonObject Assistant(string text) => new()
+    {
+        ["type"] = "assistant",
+        ["message"] = new JsonObject { ["stop_reason"] = null, ["content"] = new JsonArray { new JsonObject { ["type"] = "text", ["text"] = text } } },
+    };
+    Console.WriteLine(Assistant("FILE: A.cs | CSharpEntity\n```csharp\nclass A").ToJsonString());
+    Console.WriteLine(new JsonObject
+    {
+        ["type"] = "user",
+        ["isSynthetic"] = true,
+        ["message"] = new JsonObject { ["role"] = "user", ["content"] = new JsonArray { new JsonObject { ["type"] = "text", ["text"] = "Output token limit hit. Resume directly." } } },
+    }.ToJsonString());
+    if (mode == "resumed-then-exit")
+    {
+        return 1;
+    }
+
+    Console.WriteLine(Assistant(" {}\n```\n").ToJsonString());
+    reply = " {}\n```\n";
+}
+
 var result = new JsonObject
 {
     ["type"] = "result",
     ["subtype"] = "success",
     ["is_error"] = false,
-    ["num_turns"] = mode == "two-turns" ? 2 : 1,
+    ["num_turns"] = mode == "two-turns" || mode.StartsWith("resumed", StringComparison.Ordinal) ? 2 : 1,
     ["result"] = reply,
     ["stop_reason"] = mode == "truncated" ? "max_tokens" : "end_turn",
     ["total_cost_usd"] = 0.0125,

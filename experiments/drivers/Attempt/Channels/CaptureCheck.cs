@@ -94,7 +94,12 @@ internal sealed partial class CaptureCheck(string workingDirectory, IEnumerable<
         return result.Trim();
     }
 
-    public CaptureFinding Evaluate(IReadOnlyList<CapturedRequest> requests, string prompt, bool judgeContext, CaptureExpectation? settings = null)
+    /// <summary>
+    /// Checks the one request to the model. <paramref name="resumes"/> is the number of further
+    /// requests the client made by itself after a reply reached the output cap: they are expected,
+    /// and the first request, the only one whose reply is kept, is the one checked.
+    /// </summary>
+    public CaptureFinding Evaluate(IReadOnlyList<CapturedRequest> requests, string prompt, bool judgeContext, CaptureExpectation? settings = null, int resumes = 0)
     {
         var finding = new CaptureFinding();
         var model = requests.Where(request => request.IsModelRequest).ToList();
@@ -111,9 +116,9 @@ internal sealed partial class CaptureCheck(string workingDirectory, IEnumerable<
             }
         }
 
-        if (model.Count != 1)
+        if (model.Count != 1 + resumes)
         {
-            finding.Problems.Add($"the capture saw {model.Count} requests to the model, not one");
+            finding.Problems.Add($"the capture saw {model.Count} requests to the model, not one" + (resumes == 0 ? string.Empty : $" and {resumes} after the output cap"));
             if (model.Count == 0)
             {
                 return finding;

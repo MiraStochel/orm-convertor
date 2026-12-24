@@ -10,7 +10,8 @@ namespace Experiments.Drivers;
 /// `exp rate sheet`: a page a person rates from. It shows every item of a sample whole - the input,
 /// the reference SQL, the reply with its report and the verdict of the item - in a random order and
 /// without the producer or another rater's reading, and saves the answers as the form `exp rate
-/// import` takes. The key from the numbers of the page to the attempts stands in a file beside it.
+/// import` takes. The same sheet is written in plain text, answered in the file itself. The key from
+/// the numbers of the sheet to the attempts stands in a file beside it.
 /// </summary>
 internal static partial class RateSheet
 {
@@ -25,6 +26,17 @@ internal static partial class RateSheet
 
     public const string KeyFile = "key.tsv";
 
+    public const string HtmlFile = "sheet.html";
+
+    public const string TextFile = "sheet.txt";
+
+    public static readonly string[] AnswerColumns = ["id", "rater", "named", "quote"];
+
+    private const string Differs = "The query of the reply ran and returned other rows than the reference.";
+
+    /// <summary>The line between two items of the text sheet. The text of an item is indented, so no line of it starts so.</summary>
+    private static readonly string Rule = new('=', 80);
+
     public static readonly string[] KeyColumns = ["id", "attempt", "item"];
 
     [GeneratedRegex(@"^[a-z][a-z0-9-]*$")]
@@ -32,6 +44,12 @@ internal static partial class RateSheet
 
     [GeneratedRegex(@"(""model""\s*:\s*)(""(?:[^""\\]|\\.)*""|[^,}\s]+)")]
     private static partial Regex ModelField();
+
+    [GeneratedRegex(@"^Rating sheet of ([a-z][a-z0-9-]*),")]
+    private static partial Regex TextHead();
+
+    [GeneratedRegex(@"^(ANSWER|SENTENCE) (\d+) \([^)]*\):(.*)$")]
+    private static partial Regex AnswerLine();
 
     /// <summary>The folder of the sheet of a rater.</summary>
     public static string Folder(RunFolder run, string rater) => Path.Combine(run.Work, "rate-" + rater);
@@ -73,22 +91,32 @@ internal static partial class RateSheet
         var producers = run.ReadLedger().Rows.Select(row => row["producer"]).Distinct(StringComparer.Ordinal).OrderByDescending(name => name.Length).ToList();
         var key = new Tsv(KeyColumns);
         var pages = new StringBuilder();
+        var plain = new StringBuilder();
+        var shown = new Dictionary<(string Title, string Content), string>();
         for (var index = 0; index < drawn.Count; index++)
         {
             var row = drawn[index];
             var id = (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
             var entry = key.Add();
             (entry["id"], entry["attempt"], entry["item"]) = (id, row["attempt"], row["item"]);
-            pages.Append(Page(id, drawn.Count, run, cells[row["cell"]], row, Inputs.Load(inputsRoot, row["input"], frameworks), normalized, producers));
+            var page = Read(id, run, cells[row["cell"]], row, Inputs.Load(inputsRoot, row["input"], frameworks), normalized, producers);
+            pages.Append(Html(page, drawn.Count));
+            plain.Append(Plain(page, drawn.Count, shown));
         }
 
         var folder = arguments.Option("out") ?? Folder(run, rater);
+        var count = drawn.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
         var html = Text.Read(layout.Template("rate-sheet.html"))
             .Replace("%%STORE%%", JsonSerializer.Serialize($"{run.Name}|{rater}|{seed}|{drawn.Count}"), StringComparison.Ordinal)
             .Replace("%%RATER%%", rater, StringComparison.Ordinal)
-            .Replace("%%COUNT%%", drawn.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)
+            .Replace("%%COUNT%%", count, StringComparison.Ordinal)
             .Replace("%%ITEMS%%", pages.ToString(), StringComparison.Ordinal);
-        Text.Write(Path.Combine(folder, "sheet.html"), html);
+        Text.Write(Path.Combine(folder, HtmlFile), html);
+        var text = Text.Read(layout.Template("rate-sheet.txt"))
+            .Replace("%%RATER%%", rater, StringComparison.Ordinal)
+            .Replace("%%COUNT%%", count, StringComparison.Ordinal)
+            .Replace("%%ITEMS%%", plain.ToString(), StringComparison.Ordinal);
+        Text.Write(Path.Combine(folder, TextFile), text);
         key.Write(Path.Combine(folder, KeyFile));
 
         if (manifest["ratingSamples"] is not JsonArray samples)
@@ -112,9 +140,58 @@ internal static partial class RateSheet
         });
         run.WriteManifest(manifest);
 
-        context.Out.WriteLine($"{drawn.Count} of {rateable.Count} items with other rows, {strata.Count} strata (producer and population), seed {seed}. The sheet: {Text.RelativeTo(run.Folder, Path.Combine(folder, "sheet.html"))}.");
-        context.Out.WriteLine($"Open it in a browser, answer every item and save the answers. Then: exp rate import <run folder> <the saved file> --rater {rater} --rater-is person");
+        context.Out.WriteLine($"{drawn.Count} of {rateable.Count} items with other rows, {strata.Count} strata (producer and population), seed {seed}. The sheet: {Text.RelativeTo(run.Folder, Path.Combine(folder, HtmlFile))}, and the same in plain text: {Text.RelativeTo(run.Folder, Path.Combine(folder, TextFile))}.");
+        context.Out.WriteLine("Open the page in a browser, answer every item and save the answers; or write the answers into the two lines under every item of the text file.");
+        context.Out.WriteLine($"Then: exp rate import <run folder> <the saved answers or the filled text file> --rater {rater} --rater-is person");
         return 0;
+    }
+
+    /// <summary>
+    /// The answers of a filled text sheet as the form of the page: `id`, `rater`, `named`, `quote`.
+    /// Null where the file is no text sheet. An answer is what stands after `ANSWER n (...):` and
+    /// `SENTENCE n (...):`, on the line and on the lines after it up to the next of the two or the next item.
+    /// </summary>
+    public static Tsv? TextAnswers(string path)
+    {
+        var lines = File.Exists(path) ? Text.Read(path).Split('\n') : [string.Empty];
+        if (TextHead().Match(lines[0]) is not { Success: true } head)
+        {
+            return null;
+        }
+
+        var answers = new List<(string Id, StringBuilder Named, StringBuilder Quote)>();
+        StringBuilder? field = null;
+        foreach (var line in lines.Skip(1))
+        {
+            if (line.StartsWith("=====", StringComparison.Ordinal))
+            {
+                field = null;
+            }
+            else if (AnswerLine().Match(line) is { Success: true } match)
+            {
+                var id = match.Groups[2].Value;
+                if (answers.Count == 0 || answers[^1].Id != id)
+                {
+                    answers.Add((id, new StringBuilder(), new StringBuilder()));
+                }
+
+                field = match.Groups[1].Value == "ANSWER" ? answers[^1].Named : answers[^1].Quote;
+                field.Append(match.Groups[3].Value);
+            }
+            else
+            {
+                field?.Append(' ').Append(line);
+            }
+        }
+
+        var form = new Tsv(AnswerColumns);
+        foreach (var (id, named, quote) in answers)
+        {
+            var row = form.Add();
+            (row["id"], row["rater"], row["named"], row["quote"]) = (id, head.Groups[1].Value, named.ToString(), quote.ToString());
+        }
+
+        return form;
     }
 
     /// <summary>
@@ -152,7 +229,10 @@ internal static partial class RateSheet
             [.. strata.Select((stratum, index) => (stratum.Key.Producer, stratum.Key.Population, stratum.Members.Count, taken[index]))]);
     }
 
-    private static string Page(string id, int count, RunFolder run, Cell cell, Tsv.Row row, Input input, bool normalized, List<string> producers)
+    /// <summary>An item as both sheets show it.</summary>
+    private sealed record Page(string Id, string Source, string Target, string Query, string Name, string Arguments, List<(string Title, string Content, bool Open)> Parts);
+
+    private static Page Read(string id, RunFolder run, Cell cell, Tsv.Row row, Input input, bool normalized, List<string> producers)
     {
         var item = input.Items.First(candidate => string.Equals(candidate.Name, row["item"], StringComparison.OrdinalIgnoreCase));
         // The reply names its producer in the report: the field is blanked, and so is the key of a producer anywhere.
@@ -163,22 +243,70 @@ internal static partial class RateSheet
         }
 
         var reportAt = reply.LastIndexOf("REPORT:", StringComparison.Ordinal);
+        return new Page(
+            id,
+            input.Source,
+            cell.Target,
+            item.Query,
+            item.Name,
+            string.Join(", ", item.Args.Select(argument => $"{argument.Name} = {argument.Value.GetRawText()}")),
+            [
+                ("What the reply says: its report", (reportAt < 0 ? "(the reply has no report)" : reply[reportAt..]).Trim(), true),
+                ("The verdict of the item", ItemVerdict(run.Verdict(row["attempt"], normalized), row["item"], producers).Trim(), true),
+                ("The reference query", Text.Read(Path.Combine(input.Folder, item.Reference)).Trim(), true),
+                ("The input", string.Join("\n\n", input.Files.Select(file => $"FILE: {file.File}\n{Text.Read(Path.Combine(input.Folder, "files", file.File))}")).Trim(), false),
+                ("The tables", Text.Read(input.SchemaFile).Trim(), false),
+                ("The files of the reply", (reportAt < 0 ? reply : reply[..reportAt]).Trim(), false),
+            ]);
+    }
+
+    private static string Html(Page page, int count)
+    {
         var html = new StringBuilder();
-        html.Append($"<section class=\"item\" data-id=\"{id}\">\n<h2>Item {id} of {count}</h2>\n<p>{Encode(input.Source)} to {Encode(cell.Target)}, query <code>{Encode(item.Query)}</code>, item <code>{Encode(item.Name)}</code>");
-        html.Append(item.Args.Count == 0 ? string.Empty : $", called with {Encode(string.Join(", ", item.Args.Select(argument => $"{argument.Name} = {argument.Value.GetRawText()}")))}");
-        html.Append(". The query of the reply ran and returned other rows than the reference.</p>\n");
-        html.Append(Part("What the reply says: its report", reportAt < 0 ? "(the reply has no report)" : reply[reportAt..], open: true));
-        html.Append(Part("The verdict of the item", ItemVerdict(run.Verdict(row["attempt"], normalized), row["item"], producers), open: true));
-        html.Append(Part("The reference query", Text.Read(Path.Combine(input.Folder, item.Reference)), open: true));
-        html.Append(Part("The input", string.Join("\n\n", input.Files.Select(file => $"FILE: {file.File}\n{Text.Read(Path.Combine(input.Folder, "files", file.File))}")), open: false));
-        html.Append(Part("The tables", Text.Read(input.SchemaFile), open: false));
-        html.Append(Part("The files of the reply", reportAt < 0 ? reply : reply[..reportAt], open: false));
-        html.Append($"<fieldset><legend>Does the report name the cause of the difference?</legend>\n<label><input type=\"radio\" name=\"n{id}\" value=\"yes\"> yes</label> <label><input type=\"radio\" name=\"n{id}\" value=\"no\"> no</label>\n<label class=\"quote\">The sentence that names it (for yes)<textarea rows=\"2\"></textarea></label></fieldset>\n</section>\n");
+        html.Append($"<section class=\"item\" data-id=\"{page.Id}\">\n<h2>Item {page.Id} of {count}</h2>\n<p>{Encode(page.Source)} to {Encode(page.Target)}, query <code>{Encode(page.Query)}</code>, item <code>{Encode(page.Name)}</code>");
+        html.Append(page.Arguments.Length == 0 ? string.Empty : $", called with {Encode(page.Arguments)}");
+        html.Append($". {Differs}</p>\n");
+        foreach (var (title, content, open) in page.Parts)
+        {
+            html.Append($"<details{(open ? " open" : string.Empty)}><summary>{title}</summary><pre>{Encode(content)}</pre></details>\n");
+        }
+
+        html.Append($"<fieldset><legend>Does the report name the cause of the difference?</legend>\n<label><input type=\"radio\" name=\"n{page.Id}\" value=\"yes\"> yes</label> <label><input type=\"radio\" name=\"n{page.Id}\" value=\"no\"> no</label>\n<label class=\"quote\">The sentence that names it (for yes)<textarea rows=\"2\"></textarea></label></fieldset>\n</section>\n");
         return html.ToString();
     }
 
-    private static string Part(string title, string content, bool open) =>
-        $"<details{(open ? " open" : string.Empty)}><summary>{title}</summary><pre>{Encode(content.Trim())}</pre></details>\n";
+    /// <summary>
+    /// The item in plain text: every part indented by one space under its title, and the two lines of
+    /// the answer at the margin. A part the page shows closed (the input, the tables, the files of the
+    /// reply) is printed with the first item that has it, and a later item names that item.
+    /// </summary>
+    private static string Plain(Page page, int count, Dictionary<(string Title, string Content), string> shown)
+    {
+        var text = new StringBuilder();
+        text.Append($"{Rule}\nITEM {page.Id} of {count}\n{Rule}\n{page.Source} to {page.Target}, query {page.Query}, item {page.Name}");
+        text.Append(page.Arguments.Length == 0 ? string.Empty : $", called with {page.Arguments}");
+        text.Append($". {Differs}\n\n");
+        foreach (var (title, content, open) in page.Parts)
+        {
+            text.Append($"--- {title} ---\n");
+            if (!open && shown.TryGetValue((title, content), out var first))
+            {
+                text.Append($" (the same as under ITEM {first})\n\n");
+                continue;
+            }
+
+            shown.TryAdd((title, content), page.Id);
+            foreach (var line in Text.Normalize(content).Split('\n'))
+            {
+                text.Append(line.Length == 0 ? string.Empty : " " + line).Append('\n');
+            }
+
+            text.Append('\n');
+        }
+
+        text.Append($"Does the report name the cause of the difference?\nANSWER {page.Id} (yes or no):\nSENTENCE {page.Id} (the sentence that names it, for yes):\n\n");
+        return text.ToString();
+    }
 
     private static string Encode(string text) => WebUtility.HtmlEncode(text);
 

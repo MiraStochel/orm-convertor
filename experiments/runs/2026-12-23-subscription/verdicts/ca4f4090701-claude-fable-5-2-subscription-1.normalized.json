@@ -1,0 +1,156 @@
+{
+  "attempt": "ca4f4090701-claude-fable-5-2-subscription-1",
+  "cell": "ca4f4090701",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PaymentRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByName.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductPage.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPremiumProducts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerIdsByEmail.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDiscontinuedProducts.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt], [p].[CardLast4]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[Payments] AS [p]\nWHERE [p].[Amount] >= CAST(@minAmount AS DECIMAL(18, 2))\n  AND [p].[Discriminator] IN (\n      SELECT [d].[Discriminator]\n      FROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[Payments] AS [d]\n      GROUP BY [d].[Discriminator]\n      HAVING SUM(CASE WHEN [d].[CardLast4] IS NOT NULL THEN 1 ELSE 0 END)\n           > SUM(CASE WHEN [d].[Iban] IS NOT NULL THEN 1 ELSE 0 END))",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[DisplayName] AS [Name], [s].[Email]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS [s]\nWHERE [s].[DisplayName] = @name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[DisplayName] AS [Name], [s].[Email]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS [s]\nWHERE [s].[DisplayName] = @name",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "differs",
+      "expected": 3,
+      "actual": 2,
+      "missingRows": [
+        [7, "Caliper", "SKU-C7", 410.0000, false],
+        [8, "Lathe", "SKU-L8", 430.0000, false]
+      ],
+      "extraRows": [
+        [3, "Whistle", "SKU-W3", 12.5000, false]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], [s].[Sku], [s].[UnitPrice], [s].[IsDiscontinued]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[ShopProducts] AS [s]\nORDER BY [s].[ProductName], [s].[ProductId]\nOFFSET @offset ROWS FETCH NEXT @size ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [8, "Lathe", "SKU-L8", 430.0000, false]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], [s].[Sku], [s].[UnitPrice], [s].[IsDiscontinued]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[ShopProducts] AS [s]\nWHERE [s].[IsDiscontinued] = CAST(0 AS bit)\n  AND [s].[UnitPrice] >= CAST(@premiumThreshold AS DECIMAL(18, 4))",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[PaymentId], [p].[CustomerId], [p].[Amount], [p].[PaidAt]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[Payments] AS [p]\nWHERE [p].[CustomerId] = @customerId\nORDER BY [p].[PaidAt]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS [s]\nWHERE [s].[Email] LIKE @domain_endswith ESCAPE N'\\'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], [s].[Sku], [s].[UnitPrice], [s].[IsDiscontinued]\nFROM [x_ca4f4090701_claude_fable_5_2_subscription_1_n].[ShopProducts] AS [s]\nWHERE [s].[IsDiscontinued] = CAST(1 AS bit)",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

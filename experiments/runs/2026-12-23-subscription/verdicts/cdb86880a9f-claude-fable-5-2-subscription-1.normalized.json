@@ -1,0 +1,153 @@
+{
+  "attempt": "cdb86880a9f-claude-fable-5-2-subscription-1",
+  "cell": "cdb86880a9f",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\n    WHEN [s].[Notes] IS NULL THEN NULL\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND AS [Label]\nFROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], [s1].[Descriptions]\nFROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopProducts] AS [s]\nLEFT JOIN (\n    SELECT [s0].[ProductId], COALESCE(STRING_AGG([s0].[Description], N'; ') WITHIN GROUP (ORDER BY [s0].[LineNumber]), N'') AS [Descriptions]\n    FROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [s0]\n    WHERE [s0].[Quantity] > 2\n    GROUP BY [s0].[ProductId]\n) AS [s1] ON [s].[ProductId] = [s1].[ProductId]\nWHERE [s].[UnitPrice] > 20.0",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[Name], CASE\n    WHEN COUNT(CASE\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\n    END) > 0 THEN CAST(COALESCE(SUM([s].[ParentDepartmentId]), 0) AS bigint)\nEND AS [ParentSum]\nFROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopDepartments] AS [s]\nGROUP BY [s].[Name]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name]\nFROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS [s]\nWHERE [s].[Notes] IS NOT NULL AND [s].[Name] + N' ' + [s].[Notes] LIKE N'%e%'",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], CASE\n    WHEN COUNT(CASE\n        WHEN [s].[Notes] IS NOT NULL THEN 1\n    END) > 0 THEN COALESCE(STRING_AGG(CASE\n        WHEN [s].[Notes] IS NOT NULL THEN [s].[Notes]\n    END, N'; ') WITHIN GROUP (ORDER BY [s].[AllocationId]), N'')\nEND AS [Notes]\nFROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopOrderLineAllocations] AS [s]\nGROUP BY [s].[CompanyId], [s].[OrderId], [s].[LineNumber]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\nFROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopProducts] AS [s]\nWHERE EXISTS (\n    SELECT 1\n    FROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopProductLinks] AS [s0]\n    WHERE [s0].[FromProductId] = [s].[ProductId]) AND [s].[ProductId] >= (\n    SELECT COALESCE(SUM([s1].[LinkId]), 0)\n    FROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopProductLinks] AS [s1]\n    WHERE [s1].[FromProductId] = [s].[ProductId])",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\n    WHEN [s].[Notes] IS NULL THEN [s].[Name]\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND AS [DisplayName]\nFROM [x_cdb86880a9f_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

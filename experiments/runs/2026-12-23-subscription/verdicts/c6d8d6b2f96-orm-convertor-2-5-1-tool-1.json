@@ -1,0 +1,217 @@
+{
+  "attempt": "c6d8d6b2f96-orm-convertor-2-5-1-tool-1",
+  "cell": "c6d8d6b2f96",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProductLineCountsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductLineCountsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindLineTotalsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineTotalsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindActiveSkusQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindActiveSkusLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindOrderTotalsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderTotalsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindInstallmentsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindInstallmentsLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindTopLineValuesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindTopLineValuesLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFeeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFeeLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_, (select count(*) from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopOrderLines shoporderl1_ where shoporderl1_.ProductId=shopproduc0_.ProductId) as col_2_0_ from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopProducts shopproduc0_",
+      "seconds": 0.39,
+      "notes": ["2 methods are named FindProductLineCounts; the one in a file of role CSharpQuery (FindProductLineCountsQuery) is run"]
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.LineNumber as col_0_0_, cast(shoporderl0_.Quantity*shoporderl0_.UnitPrice as DECIMAL(29, 10)) as col_1_0_ from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopOrderLines shoporderl0_",
+      "seconds": 0.03,
+      "notes": ["2 methods are named FindLineTotals; the one in a file of role CSharpQuery (FindLineTotalsQuery) is run"]
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, rtrim( shopproduc0_.Sku ) as col_1_0_ from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopProducts shopproduc0_ where shopproduc0_.IsDiscontinued=0",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindActiveSkus; the one in a file of role CSharpQuery (FindActiveSkusQuery) is run"]
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as col_0_0_, shoporderl0_.OrderId as col_1_0_, cast(sum(shoporderl0_.Quantity*shoporderl0_.UnitPrice) as DECIMAL(29, 10)) as col_2_0_ from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopOrderLines shoporderl0_ group by shoporderl0_.CompanyId , shoporderl0_.OrderId",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindOrderTotals; the one in a file of role CSharpQuery (FindOrderTotalsQuery) is run"]
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, cast(shopproduc0_.UnitPrice/4 as DECIMAL(29, 10)) as col_1_0_ from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopProducts shopproduc0_ where shopproduc0_.IsDiscontinued=0",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindInstallments; the one in a file of role CSharpQuery (FindInstallmentsQuery) is run"]
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.ProductId as col_0_0_, cast(max(shoporderl0_.Quantity*shoporderl0_.UnitPrice) as DECIMAL(29, 10)) as col_1_0_ from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindTopLineValues; the one in a file of role CSharpQuery (FindTopLineValuesQuery) is run"]
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, cast(shopproduc0_.UnitPrice+5 as DECIMAL(29, 10)) as col_1_0_ from x_c6d8d6b2f96_orm_convertor_2_5_1_tool_1.ShopProducts shopproduc0_",
+      "seconds": 0,
+      "notes": ["2 methods are named FindPricesWithHandlingFee; the one in a file of role CSharpQuery (FindPricesWithHandlingFeeQuery) is run"]
+    }
+  ]
+}

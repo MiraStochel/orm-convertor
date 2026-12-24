@@ -1,0 +1,131 @@
+{
+  "attempt": "cd503e608c6-claude-fable-5-2-subscription-1",
+  "cell": "cd503e608c6",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PaymentRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsForReview.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersInWeek.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOpenOrderCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[PaymentId], p.[OrderId], p.[Amount], p.[CardLast4]\nFROM [x_cd503e608c6_claude_fable_5_2_subscription_1_n].[Payments] AS p\nWHERE p.[PaymentType] = ISNULL(\n        (SELECT TOP (1) c.[PaymentType]\n         FROM [x_cd503e608c6_claude_fable_5_2_subscription_1_n].[Payments] AS c\n         WHERE c.[CardLast4] IS NOT NULL\n         GROUP BY c.[PaymentType]\n         ORDER BY COUNT(*) DESC, c.[PaymentType]),\n        N'Shop.CardPayment')\n  AND p.[Amount] >= @minAmount",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "differs",
+      "expected": 2,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [4, 4, 600.00],
+        [7, 6, 710.00]
+      ],
+      "error": null,
+      "sql": "\nSELECT p.[PaymentId], p.[OrderId], p.[Amount]\nFROM [x_cd503e608c6_claude_fable_5_2_subscription_1_n].[Payments] AS p\nWHERE p.[Amount] >= @limit",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[PaymentId], p.[OrderId], p.[Amount]\nFROM [x_cd503e608c6_claude_fable_5_2_subscription_1_n].[Payments] AS p\nWHERE p.[OrderId] = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [
+        [7, 2, "2025-04-03T10:15:00.000", false],
+        [8, 3, "2024-04-05T16:20:00.000", true]
+      ],
+      "extraRows": [
+        [1, 1, "2024-12-31T10:00:00.000", false],
+        [2, 2, "2025-01-03T09:00:00.000", false],
+        [3, 1, "2025-01-05T18:30:00.000", false]
+      ],
+      "error": null,
+      "sql": "\nSELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_cd503e608c6_claude_fable_5_2_subscription_1_n].[ShopOrders] AS o\nWHERE DATEPART(iso_week, o.[PlacedAt]) = @week",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_cd503e608c6_claude_fable_5_2_subscription_1_n].[ShopOrders] AS o\nWHERE o.[CustomerId] = @customerId\nORDER BY o.[PlacedAt]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.[CustomerId] AS [CustomerId], COUNT_BIG(o.[OrderId]) AS [OpenOrders]\nFROM [x_cd503e608c6_claude_fable_5_2_subscription_1_n].[ShopOrders] AS o\nWHERE o.[IsCancelled] = 0\nGROUP BY o.[CustomerId]",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

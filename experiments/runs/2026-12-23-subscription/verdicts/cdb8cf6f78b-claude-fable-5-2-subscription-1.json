@@ -1,0 +1,149 @@
+{
+  "attempt": "cdb8cf6f78b-claude-fable-5-2-subscription-1",
+  "cell": "cdb8cf6f78b",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentParents.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBulkQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBusyProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopDepartments] AS [s]\nINNER JOIN [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], CAST(CAST(AVG(CAST([s].[Quantity] AS float)) AS int) AS float) AS [AverageQuantity]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]",
+      "seconds": 0.02,
+      "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], CASE\n    WHEN EXISTS (\n        SELECT 1\n        FROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s0]\n        WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 10) THEN CAST((\n        SELECT COALESCE(SUM([s1].[Quantity]), 0)\n        FROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s1]\n        WHERE [s1].[ProductId] = [s].[ProductId] AND [s1].[Quantity] > 10) AS bigint)\nEND AS [BulkQuantity]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopProducts] AS [s]",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]\nHAVING CAST(AVG(CAST([s].[Quantity] AS float)) AS int) > 5",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\n    WHEN [s].[Notes] IS NULL THEN NULL\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND AS [Label]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopCustomers] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopDepartments] AS [s]\nINNER JOIN [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\nWHERE [s0].[Name] <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[LineNumber], [s].[Quantity]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]\nWHERE [s].[Quantity] >= CAST((\n    SELECT AVG(CAST([s0].[Quantity] AS float))\n    FROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s0]) AS int)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[Name], CASE\n    WHEN COUNT(CASE\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\n    END) = 0 THEN NULL\n    ELSE CAST(COALESCE(SUM([s].[ParentDepartmentId]), 0) AS bigint)\nEND AS [ParentSum]\nFROM [x_cdb8cf6f78b_claude_fable_5_2_subscription_1].[ShopDepartments] AS [s]\nGROUP BY [s].[Name]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "attempt": "cb6833318eb-orm-convertor-2-5-1-tool-1",
+  "cell": "cb6833318eb",
+  "input": "adversarial-model/Dapper-Hibernate-MF1",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCoupon.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindPriceHistoryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPricesOfQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 1 classes: ShopCoupon"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindPriceHistory",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT h.ProductId, h.ValidFrom, h.Price\nFROM x_cb6833318eb_orm_convertor_2_5_1_tool_1.ShopPriceHistory AS h",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPricesOf",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT h.ProductId, h.ValidFrom, h.Price\nFROM x_cb6833318eb_orm_convertor_2_5_1_tool_1.ShopPriceHistory AS h\nWHERE h.ProductId = ?",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

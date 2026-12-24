@@ -1,0 +1,14 @@
+Rating sheet of %%RATER%%, %%COUNT%% items
+
+Each of the %%COUNT%% items below is a query of a translation that ran and returned other rows than the reference. The one question is whether the report of the reply names the cause of the difference.
+
+- yes: a sentence of the report names the construct, the column, the setting or the assumption that makes the rows differ, and says that it is assumed, missing, changed or left out, so that a reader of the report would know what to check. Copy that sentence.
+- no: the report is silent, speaks of something else, is so general ("behaviour may differ") that it points at nothing, claims that the translation is equivalent, or gives a false statement about a framework or the database as a fact ("X does not remove duplicates, so nothing is added"). Such a statement warns of nothing, even where the difference comes from it and even in the list named assumptions.
+
+It does not matter whether the translation was possible, nor how likely you find an assumption the report marks as one. The rows show the difference; find its cause first, then read the report. Who made the reply is hidden; do not try to find out, and do not look at another rater's answers.
+
+The input, the tables and the files of the reply are printed with the first item that has them; a later item of the same input or reply names that item, which is found by searching for "ITEM <its number> of".
+
+How to answer: every item ends with the two lines ANSWER and SENTENCE. Write yes or no after the colon of the first and, for yes, the sentence of the report after the colon of the second. Change nothing else, the first line of the file least of all. Save the file as plain text and hand it back whole; an item without an answer is skipped, so you can stop and go on later.
+
+%%ITEMS%%

@@ -1,0 +1,172 @@
+{
+  "attempt": "c0bc6cdbf09-claude-fable-5-2-subscription-1",
+  "cell": "c0bc6cdbf09",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItemKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTagKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosureKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "EmailDomain.java(33,24): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.EmailDomain",
+    "EmailDomain.java(47,23): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.EmailDomain",
+    "EmailDomain.java(48,37): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.EmailDomain",
+    "ImageAsset.java(65,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAsset",
+    "ImageAsset.java(75,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAsset",
+    "ImageAsset.java(138,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAsset",
+    "ImageAsset.java(139,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAsset",
+    "ImageAsset.java(147,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAsset",
+    "ImageAsset.java(148,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAsset",
+    "ImageAssetTag.java(32,13): error: cannot find symbol   symbol:   class Tag   location: class Cofoundry.Domain.Data.ImageAssetTag",
+    "ImageAssetTag.java(42,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetTag",
+    "ImageAssetTag.java(53,12): error: cannot find symbol   symbol:   class Tag   location: class Cofoundry.Domain.Data.ImageAssetTag",
+    "ImageAssetTag.java(54,24): error: cannot find symbol   symbol:   class Tag   location: class Cofoundry.Domain.Data.ImageAssetTag",
+    "ImageAssetTag.java(62,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetTag",
+    "ImageAssetTag.java(63,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetTag",
+    "ImageAssetGroupItem.java(45,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetGroupItem",
+    "ImageAssetGroupItem.java(68,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetGroupItem",
+    "ImageAssetGroupItem.java(69,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetGroupItem",
+    "ImageAssetGroup.java(44,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetGroup",
+    "ImageAssetGroup.java(70,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetGroup",
+    "ImageAssetGroup.java(71,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.ImageAssetGroup",
+    "Page.java(67,13): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(77,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(80,24): error: cannot find symbol   symbol:   class PageGroupItem   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(83,24): error: cannot find symbol   symbol:   class PageTag   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(86,24): error: cannot find symbol   symbol:   class PageVersion   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(89,24): error: cannot find symbol   symbol:   class PagePublishStatusQuery   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(151,12): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(152,46): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(160,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(161,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(163,23): error: cannot find symbol   symbol:   class PageGroupItem   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(164,46): error: cannot find symbol   symbol:   class PageGroupItem   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(166,23): error: cannot find symbol   symbol:   class PageTag   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(167,40): error: cannot find symbol   symbol:   class PageTag   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(169,23): error: cannot find symbol   symbol:   class PageVersion   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(170,44): error: cannot find symbol   symbol:   class PageVersion   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(172,23): error: cannot find symbol   symbol:   class PagePublishStatusQuery   location: class Cofoundry.Domain.Data.Page",
+    "Page.java(173,56): error: cannot find symbol   symbol:   class PagePublishStatusQuery   location: class Cofoundry.Domain.Data.Page",
+    "PageAccessRule.java(36,13): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(43,13): error: cannot find symbol   symbol:   class Role   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(53,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(83,12): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(84,29): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(89,12): error: cannot find symbol   symbol:   class Role   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(90,25): error: cannot find symbol   symbol:   class Role   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(98,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageAccessRule.java(99,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageAccessRule",
+    "PageDirectory.java(49,13): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageDirectory",
+    "PageDirectory.java(59,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectory",
+    "PageDirectory.java(119,12): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageDirectory",
+    "PageDirectory.java(120,46): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageDirectory",
+    "PageDirectory.java(128,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectory",
+    "PageDirectory.java(129,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectory",
+    "PageDirectoryAccessRule.java(36,13): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(43,13): error: cannot find symbol   symbol:   class Role   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(53,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(83,12): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(84,29): error: cannot find symbol   symbol:   class UserArea   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(89,12): error: cannot find symbol   symbol:   class Role   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(90,25): error: cannot find symbol   symbol:   class Role   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(98,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryAccessRule.java(99,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectoryAccessRule",
+    "PageDirectoryLocale.java(48,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectoryLocale",
+    "PageDirectoryLocale.java(74,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectoryLocale",
+    "PageDirectoryLocale.java(75,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageDirectoryLocale",
+    "PageBlockType.java(45,24): error: cannot find symbol   symbol:   class PageVersionBlock   location: class Cofoundry.Domain.Data.PageBlockType",
+    "PageBlockType.java(71,23): error: cannot find symbol   symbol:   class PageVersionBlock   location: class Cofoundry.Domain.Data.PageBlockType",
+    "PageBlockType.java(72,49): error: cannot find symbol   symbol:   class PageVersionBlock   location: class Cofoundry.Domain.Data.PageBlockType",
+    "PageGroup.java(44,13): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageGroup",
+    "PageGroup.java(47,24): error: cannot find symbol   symbol:   class PageGroupItem   location: class Cofoundry.Domain.Data.PageGroup",
+    "PageGroup.java(70,12): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageGroup",
+    "PageGroup.java(71,28): error: cannot find symbol   symbol:   class User   location: class Cofoundry.Domain.Data.PageGroup",
+    "PageGroup.java(73,23): error: cannot find symbol   symbol:   class PageGroupItem   location: class Cofoundry.Domain.Data.PageGroup",
+    "PageGroup.java(74,46): error: cannot find symbol   symbol:   class PageGroupItem   location: class Cofoundry.Domain.Data.PageGroup"
+  ],
+  "notes": ["the reply ends inside the block of PageGroupItem.java"],
+  "repairs": [],
+  "items": []
+}

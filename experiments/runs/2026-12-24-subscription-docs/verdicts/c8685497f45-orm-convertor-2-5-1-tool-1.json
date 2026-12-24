@@ -1,0 +1,65 @@
+{
+  "attempt": "c8685497f45-orm-convertor-2-5-1-tool-1",
+  "cell": "c8685497f45",
+  "input": "adversarial-tool/MyBatis-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindProductsMatchingQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductsByIds_1",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindProductsMatchingQuery.FindProductsMatching"]
+    },
+    {
+      "name": "FindProductsByIds_2",
+      "status": "missing",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindProductsMatchingQuery.FindProductsMatching"]
+    },
+    {
+      "name": "FindProductsMatching",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, "Widget", "SKU-W1", 120.0000, false],
+        [2, "W_Bolt", "SKU-W2", 15.5000, false],
+        [3, "Whistle", "SKU-W3", 12.5000, false]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @pattern nvarchar(100) = N'W_';\n\nSELECT [s].[ProductId], [s].[ProductName], [s].[Sku], [s].[UnitPrice], [s].[IsDiscontinued]\nFROM [x_c8685497f45_orm_convertor_2_5_1_tool_1].[ShopProducts] AS [s]\nWHERE [s].[ProductName] LIKE @pattern",
+      "seconds": 0.47,
+      "notes": ["the parameter pattern takes the argument text by position: the names differ"]
+    }
+  ]
+}

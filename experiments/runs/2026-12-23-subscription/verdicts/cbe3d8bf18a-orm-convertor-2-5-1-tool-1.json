@@ -1,0 +1,89 @@
+{
+  "attempt": "cbe3d8bf18a-orm-convertor-2-5-1-tool-1",
+  "cell": "cbe3d8bf18a",
+  "input": "adversarial-tool/EFCore-Hibernate-TF1",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CustomerProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindShippedOrdersQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindBuyerNamesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknamesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 3 classes: Customer, CustomerProfile, Order"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShippedOrders",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: IllegalArgumentException: the method takes the parameter OrderState_Shipped (int) and the item gives no argument for it; it gives",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindBuyerNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select o1_0.OrderId,c1_0.Name from x_cbe3d8bf18a_orm_convertor_2_5_1_tool_1.Orders o1_0 left join x_cbe3d8bf18a_orm_convertor_2_5_1_tool_1.Customers c1_0 on o1_0.BuyerCustomerId=c1_0.CustomerId",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "differs",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CustomerId from x_cbe3d8bf18a_orm_convertor_2_5_1_tool_1.Customers c1_0",
+      "seconds": 0.01,
+      "notes": ["a row is a single value of type Integer and the item states 2 fields"]
+    }
+  ]
+}

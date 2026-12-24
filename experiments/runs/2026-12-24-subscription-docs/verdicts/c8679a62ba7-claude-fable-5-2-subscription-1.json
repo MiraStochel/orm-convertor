@@ -1,0 +1,73 @@
+{
+  "attempt": "c8679a62ba7-claude-fable-5-2-subscription-1",
+  "cell": "c8679a62ba7",
+  "input": "adversarial-tool/NHibernate-MyBatis-TF1",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindOrderCounts.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrderCounts.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenOrderTotals.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOpenOrderTotals.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n        c.[Name] AS [Name],\n        (SELECT COUNT(*)\n           FROM [x_c8679a62ba7_claude_fable_5_2_subscription_1].[ShopOrders] o\n          WHERE o.[CustomerId] = c.[CustomerId]) AS [OrderCount]\n    FROM [x_c8679a62ba7_claude_fable_5_2_subscription_1].[ShopCustomers] c",
+      "seconds": 0.06,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderTotals",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n        c.[Name] AS [Name],\n        SUM(o.[Amount]) AS [Total]\n    FROM [x_c8679a62ba7_claude_fable_5_2_subscription_1].[ShopCustomers] c\n        INNER JOIN [x_c8679a62ba7_claude_fable_5_2_subscription_1].[ShopOrders] o\n            ON c.[CustomerId] = o.[CustomerId]\n           AND (o.[IsCancelled] = 0)\n    GROUP BY c.[Name]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}
