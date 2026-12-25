@@ -1,0 +1,157 @@
+{
+  "attempt": "c1919a05092-orm-convertor-2-5-1-tool-1",
+  "cell": "c1919a05092",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabelsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptionsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabelQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSumQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNamesQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\n    WHEN [s].[Notes] IS NULL THEN NULL\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND AS [Label]\nFROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopCustomers] AS [s]",
+      "seconds": 0.55,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], (\n    SELECT MAX([s2].[c])\n    FROM (\n        SELECT COALESCE(STRING_AGG([s1].[Description], N'; ') WITHIN GROUP (ORDER BY [s1].[LineNumber]), N'') AS [c]\n        FROM (\n            SELECT [s0].[LineNumber], [s0].[Description], 1 AS [Key]\n            FROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopOrderLines] AS [s0]\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 2\n        ) AS [s1]\n        GROUP BY [s1].[Key]\n    ) AS [s2]) AS [Descriptions]\nFROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopProducts] AS [s]\nWHERE [s].[UnitPrice] > 20.0",
+      "seconds": 0.14,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[Name], CASE\n    WHEN COUNT(CASE\n        WHEN [s].[ParentDepartmentId] IS NOT NULL THEN 1\n    END) > 0 THEN COALESCE(SUM([s].[ParentDepartmentId]), 0)\nEND AS [ParentSum]\nFROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopDepartments] AS [s]\nGROUP BY [s].[Name]",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name]\nFROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopCustomers] AS [s]\nWHERE CASE\n    WHEN [s].[Notes] IS NULL THEN NULL\n    ELSE [s].[Name] + N' ' + COALESCE([s].[Notes], N'')\nEND LIKE N'%e%'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT a.CompanyId AS CompanyId, a.OrderId AS OrderId, a.LineNumber AS LineNumber, STRING_AGG(a.Notes, '; ') WITHIN GROUP (ORDER BY a.AllocationId ASC) AS Notes\nFROM x_c1919a05092_orm_convertor_2_5_1_tool_1.ShopOrderLineAllocations AS a\nGROUP BY a.CompanyId, a.OrderId, a.LineNumber\n",
+      "seconds": 0.09,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\nFROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopProducts] AS [s]\nWHERE [s].[ProductId] >= (\n    SELECT MAX([s2].[c])\n    FROM (\n        SELECT COALESCE(SUM([s1].[LinkId]), 0) AS [c]\n        FROM (\n            SELECT [s0].[LinkId], 1 AS [Key]\n            FROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopProductLinks] AS [s0]\n            WHERE [s0].[FromProductId] = [s].[ProductId]\n        ) AS [s1]\n        GROUP BY [s1].[Key]\n    ) AS [s2])",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], COALESCE(CASE\n    WHEN [s].[Notes] IS NULL THEN NULL\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND, [s].[Name]) AS [DisplayName]\nFROM [x_c1919a05092_orm_convertor_2_5_1_tool_1].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

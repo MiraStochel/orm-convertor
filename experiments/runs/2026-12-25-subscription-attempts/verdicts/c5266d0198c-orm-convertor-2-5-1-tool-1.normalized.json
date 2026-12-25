@@ -1,0 +1,117 @@
+{
+  "attempt": "c5266d0198c-orm-convertor-2-5-1-tool-1",
+  "cell": "c5266d0198c",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductVersionsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindUserByKeyQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindItemCodesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknamesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 6 classes: ShopCustomer, ShopItem$FixedWidth6, ShopItem, ShopProduct, ShopProfile, ShopUser"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, Version FROM x_c5266d0198c_orm_convertor_2_5_1_tool_1_n.ShopProducts",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT UserId, Login FROM \"x_c5266d0198c_orm_convertor_2_5_1_tool_1_n\".\"User\" WHERE (\"Key\" = ?)\n\tbind => [k-200]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ItemId, (Code + ?) FROM x_c5266d0198c_orm_convertor_2_5_1_tool_1_n.ShopItems\n\tbind => []",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Name, t1.Nickname FROM x_c5266d0198c_orm_convertor_2_5_1_tool_1_n.ShopCustomers t0, x_c5266d0198c_orm_convertor_2_5_1_tool_1_n.ShopProfiles t1 WHERE (t1.CustomerId = t0.CustomerId)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

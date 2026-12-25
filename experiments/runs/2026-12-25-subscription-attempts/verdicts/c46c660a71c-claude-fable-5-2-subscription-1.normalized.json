@@ -1,0 +1,37 @@
+{
+  "attempt": "c46c660a71c-claude-fable-5-2-subscription-1",
+  "cell": "c46c660a71c",
+  "input": "adversarial-model/EFCore-Dapper-MF1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersInCity.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [c].[CustomerId], [c].[Name]\nFROM [x_c46c660a71c_claude_fable_5_2_subscription_1_n].[Customers] AS [c]\nWHERE [c].[City] = @city OR ([c].[City] IS NULL AND @city IS NULL)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+attempt	item	status	rater	named	quote
+c27ac0948e8-claude-fable-5-2-subscription-1	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-fable-5-2-subscription-1	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-fable-5-2-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-fable-5-2-subscription-2	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-fable-5-2-subscription-2	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-fable-5-2-subscription-2	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r1	no	
+c27ac0948e8-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r1	no	
+c1919a05092-claude-opus-5-6-subscription-1	FindCustomerLabels	differs	r1	no	
+c1919a05092-claude-opus-5-6-subscription-3	FindCustomerLabels	differs	r1	yes	If Hibernate rendered the + operator instead, rows with NULL Notes would differ.
+c1919a05092-claude-opus-5-6-subscription-1	FindCustomersByLabel	differs	r1	no	
+c1919a05092-claude-opus-5-6-subscription-3	FindCustomersByLabel	differs	r1	yes	If Hibernate rendered the + operator instead, rows with NULL Notes would differ.
+c1919a05092-claude-opus-5-6-subscription-1	FindDisplayNames	differs	r1	no	
+c1919a05092-claude-opus-5-6-subscription-3	FindDisplayNames	differs	r1	yes	If Hibernate rendered the + operator instead, rows with NULL Notes would differ.
+c281b5da252-claude-fable-5-2-subscription-1	FindOrdersSince	differs	r1	yes	If the caller's session enables the filter, the source would add 'CompanyId = :companyId' and this translation would not.
+c281b5da252-claude-fable-5-2-subscription-1	FindCustomerByEmail	differs	r1	yes	If the type really encrypts, the rows and the Email values will differ from the source until the same transformation is applied to the parameter and to the result.
+c281b5da252-claude-fable-5-2-subscription-2	FindOrdersSince	differs	r1	yes	If the caller's session enables the filter, the condition CompanyId = @companyId and a parameter for it must be added.
+c281b5da252-claude-fable-5-2-subscription-2	FindCustomerByEmail	differs	r1	yes	If the type really transforms values (encryption or decryption), FindCustomerByEmail returns other rows and other Email values than the source, until the same conversion is applied to the argument and to the Email values that are read.
+c281b5da252-claude-fable-5-2-subscription-3	FindOrdersSince	differs	r1	yes	I assumed the filter is disabled in the session, so FindOrdersSince has no CompanyId condition.
+c281b5da252-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r1	yes	If the application enables the filter elsewhere, for example where it opens the session, this method lacks the tenant restriction and needs 'AND o.[CompanyId] = @companyId' with an additional parameter, which the prescribed signature does not have.
+c281b5da252-claude-opus-5-6-subscription-1	FindCustomerByEmail	differs	r1	yes	If the type really encrypts, a plaintext email will normally find no row, and any Email returned will be the stored ciphertext.
+c281b5da252-claude-opus-5-6-subscription-1	FindClearanceProducts	differs	r1	yes	The condition 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' is a guess from the names of the query, the parameter and the columns.
+c281b5da252-claude-opus-5-6-subscription-2	FindOrdersSince	differs	r1	yes	If the application enables the filter where it opens the session, the source returns only one company's orders, and this method needs the additional condition and a companyId value, for which the prescribed signature has no parameter.
+c281b5da252-claude-opus-5-6-subscription-2	FindCustomerByEmail	differs	r1	yes	If the column holds ciphertext, the method will not find a customer by plaintext email and Email will contain ciphertext; the conversion of that type must then be added to the parameter and to the result.
+c281b5da252-claude-opus-5-6-subscription-2	FindClearanceProducts	differs	r1	yes	The predicate 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' is a guess from the query name, the parameter name and the columns.
+c281b5da252-claude-opus-5-6-subscription-3	FindOrdersSince	differs	r1	yes	If the application enables the filter elsewhere on the session it passes in, the source returns only the orders of one company, and this translation lacks that restriction; it would need a companyId parameter, which the prescribed signature does not have.
+c281b5da252-claude-opus-5-6-subscription-3	FindCustomerByEmail	differs	r1	yes	If the column holds ciphertext, a plain-text e-mail will find no row, and any returned Email is ciphertext, unlike the source.
+c281b5da252-claude-opus-5-6-subscription-3	FindClearanceProducts	differs	r1	yes	The SQL is a guess from the query name, the parameter name maxPrice and the columns of the table: IsDiscontinued = 1 AND UnitPrice <= @maxPrice.
+c44b3c9cc13-claude-fable-5-2-subscription-1	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-fable-5-2-subscription-2	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-fable-5-2-subscription-2	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-fable-5-2-subscription-3	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-claude-fable-5-2-subscription-3	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-claude-opus-5-6-subscription-1	findRegularBuyers	differs	r1	yes	findRegularBuyers: the source has a single root and no explicit join, so Hibernate is taken not to remove duplicates here: a member appears once per matching ticket.
+c59180cd987-claude-opus-5-6-subscription-1	FindLineTotals	differs	r1	no	
+c59180cd987-claude-opus-5-6-subscription-1	FindOrderTotals	differs	r1	no	
+c59180cd987-claude-opus-5-6-subscription-1	FindTopLineValues	differs	r1	no	
+c59180cd987-claude-opus-5-6-subscription-1	FindInstallments	differs	r1	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindLineTotals	differs	r1	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindOrderTotals	differs	r1	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindInstallments	differs	r1	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindTopLineValues	differs	r1	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindPricesWithHandlingFee	differs	r1	no	
+c5cc315e687-claude-fable-5-2-subscription-1	FindDeliveredShipments	differs	r1	yes	If the real values differ, these two queries return the wrong rows; the fix is the single private constant at the top of each of the two files.
+c5cc315e687-claude-fable-5-2-subscription-1	FindUnshippedShipments	differs	r1	yes	If the real values differ, these two queries return the wrong rows; the fix is the single private constant at the top of each of the two files.
+c5cc315e687-claude-fable-5-2-subscription-2	FindDeliveredShipments	differs	r1	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if the real values of Delivered and Shipped match.
+c5cc315e687-claude-fable-5-2-subscription-2	FindUnshippedShipments	differs	r1	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if the real values of Delivered and Shipped match.
+c5cc315e687-claude-fable-5-2-subscription-3	FindDeliveredShipments	differs	r1	yes	If the real values differ, these two queries return the wrong rows until the constants are corrected.
+c5cc315e687-claude-fable-5-2-subscription-3	FindUnshippedShipments	differs	r1	yes	If the real values differ, these two queries return the wrong rows until the constants are corrected.
+c5cc315e687-claude-opus-5-6-subscription-1	FindDeliveredShipments	differs	r1	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; both queries take their values from that file, so nothing else has to change.
+c5cc315e687-claude-opus-5-6-subscription-1	FindUnshippedShipments	differs	r1	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; both queries take their values from that file, so nothing else has to change.
+c5cc315e687-claude-opus-5-6-subscription-2	FindDeliveredShipments	differs	r1	yes	If the original values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until the enum in ShopShipment.cs is corrected; both queries take their values from it.
+c5cc315e687-claude-opus-5-6-subscription-2	FindUnshippedShipments	differs	r1	yes	If the original values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until the enum in ShopShipment.cs is corrected; both queries take their values from it.
+c5cc315e687-claude-opus-5-6-subscription-3	FindDeliveredShipments	differs	r1	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if these values match the original enum.
+c5cc315e687-claude-opus-5-6-subscription-3	FindUnshippedShipments	differs	r1	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if these values match the original enum.
+c5cc315e687-claude-fable-5-2-subscription-1	FindRecentOrders	differs	r1	yes	The IgnoreQueryFilters() call in FindAllOrdersOfCustomer hints that a filter on ShopOrder may exist; if it does, FindRecentOrders (and FindFirstOpenOrders, if orders is ctx.ShopOrders) would need that filter added.
+c5cc315e687-claude-fable-5-2-subscription-1	FindFirstOpenOrders	differs	r1	yes	If the source is called with a pre-filtered queryable, the results differ.
+c5cc315e687-claude-fable-5-2-subscription-2	FindRecentOrders	differs	r1	yes	If the context does define one (for example on IsCancelled), its condition must be added to FindRecentOrders and FindFirstOpenOrders; FindAllOrdersOfCustomer is right either way.
+c5cc315e687-claude-fable-5-2-subscription-3	FindRecentOrders	differs	r1	yes	If the application does define a filter (for example on ShopOrders by IsCancelled or by CompanyId), its predicate has to be added to FindRecentOrders and to every other query that does not call IgnoreQueryFilters().
+c5cc315e687-claude-opus-5-6-subscription-1	FindRecentOrders	differs	r1	yes	If one exists (for example on IsCancelled), its condition has to be added to FindRecentOrders and FindFirstOpenOrders, and to the queries of any other filtered entity; FindAllOrdersOfCustomer is correct either way with respect to filters on ShopOrder.
+c5cc315e687-claude-opus-5-6-subscription-1	FindFirstOpenOrders	differs	r1	yes	I assumed the caller passes the unfiltered set ctx.ShopOrders; any filter, ordering or paging already in the passed queryable is not reproduced.
+c5cc315e687-claude-opus-5-6-subscription-2	FindRecentOrders	differs	r1	yes	If one exists on ShopOrder, its predicate must be added to FindRecentOrders and, where the queryable passed in is subject to it, to FindFirstOpenOrders; a filter on ShopShipment or ShopCustomer would likewise have to be added to the queries on those tables.
+c5cc315e687-claude-opus-5-6-subscription-2	FindFirstOpenOrders	differs	r1	yes	Any filter, ordering or paging already applied to the queryable passed in is not reproduced.
+c5cc315e687-claude-opus-5-6-subscription-3	FindRecentOrders	differs	r1	yes	If one exists, for example on IsCancelled or CompanyId, its condition must be added to the WHERE clause of FindRecentOrders and, where it is not already covered, of FindFirstOpenOrders.
+c5cc315e687-claude-opus-5-6-subscription-3	FindFirstOpenOrders	differs	r1	yes	Any filter, ordering or paging the original caller had already applied to orders is not reproduced.
+c97d2616a48-claude-fable-5-2-subscription-1	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-1	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-1	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-1	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-3	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-3	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-claude-fable-5-2-subscription-3	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-claude-opus-5-6-subscription-1	FindProductsInBulkLines	differs	r1	no	
+ca38f9ba0a7-claude-fable-5-2-subscription-2	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-opus-5-6-subscription-2	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-claude-opus-5-6-subscription-3	findEventsWithGroupBookings	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindCustomersBuyingChisels	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-2	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-2	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-2	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-3	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-3	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-fable-5-2-subscription-3	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r1	no	
+cb9d41029a4-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r1	no	
+cbd709a0ed1-claude-fable-5-2-subscription-1	FindCardPayments	differs	r1	yes	This is a guess and must be replaced with the real discriminator value.
+cbd709a0ed1-claude-fable-5-2-subscription-1	FindPaymentsForReview	differs	r1	yes	I used the placeholder 1000.00 as a private constant in the query class; it must be replaced with the real value.
+cbd709a0ed1-claude-fable-5-2-subscription-1	FindOrdersInWeek	differs	r1	yes	I assumed a custom dialect registration equivalent to datepart(week, ?1), that is DATEPART(week, PlacedAt) under DATEFIRST 7.
+cbd709a0ed1-claude-fable-5-2-subscription-2	FindCardPayments	differs	r1	yes	If the real discriminator value of CardPayment does not contain 'card', or the value of another subclass does, this predicate must be replaced with PaymentType = N'<real value>'.
+cbd709a0ed1-claude-fable-5-2-subscription-2	FindPaymentsForReview	differs	r1	yes	The rows of FindPaymentsForReview match the source only if the real threshold is 1000; otherwise the constant must be changed.
+cbd709a0ed1-claude-fable-5-2-subscription-2	FindOrdersInWeek	differs	r1	yes	I assumed it means DATEPART(week, PlacedAt), i.e. US week numbering under the session's DATEFIRST 7 / us_english.
+cbd709a0ed1-claude-fable-5-2-subscription-3	FindCardPayments	differs	r1	yes	If the real value is something else (for example 'CC'), the query returns the wrong rows; replace the predicate with p.PaymentType = N'<value>'.
+cbd709a0ed1-claude-fable-5-2-subscription-3	FindPaymentsForReview	differs	r1	yes	This value is a placeholder with no basis in the input; the query matches the source only if the real constant is 1000.
+cbd709a0ed1-claude-fable-5-2-subscription-3	FindOrdersInWeek	differs	r1	yes	I assumed the source registers it as datepart(week, ?1), so the translation uses DATEPART(week, PlacedAt) under DATEFIRST 7.
+cbd709a0ed1-claude-opus-5-6-subscription-1	FindCardPayments	differs	r1	yes	If the real value differs, the query returns wrong or no rows; correct the constant CardPaymentType in FindCardPayments.cs.
+cbd709a0ed1-claude-opus-5-6-subscription-1	FindPaymentsForReview	differs	r1	yes	The value has no basis in the input; correct the constant ReviewThreshold in FindPaymentsForReview.cs.
+cbd709a0ed1-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r1	yes	MISSING INPUT, MUST BE CHECKED - week(): as far as I know, the SQL Server dialects of NHibernate do not register an HQL function week, and T-SQL has no function of that name, so a custom dialect or function registration that is not shown is assumed.
+cbd709a0ed1-claude-opus-5-6-subscription-2	FindCardPayments	differs	r1	yes	If the stored value differs, FindCardPayments returns wrong or no rows.
+cbd709a0ed1-claude-opus-5-6-subscription-2	FindPaymentsForReview	differs	r1	yes	The number is a guess; unless it happens to select the same payments as the real threshold, the query returns different rows from the source.
+cbd709a0ed1-claude-opus-5-6-subscription-2	FindOrdersInWeek	differs	r1	yes	MISSING INPUT, MUST BE CHECKED - HQL function week(): as far as I know, the SQL Server dialects of NHibernate 5.7.0 do not register it, and T-SQL has no function of that name, so the source presumably registers it in a custom dialect or configuration that is not in the input.
+cbd709a0ed1-claude-opus-5-6-subscription-3	FindCardPayments	differs	r1	yes	If the real value is not 'CARD', the query returns wrong rows and the literal in FindCardPayments.cs must be changed.
+cbd709a0ed1-claude-opus-5-6-subscription-3	FindPaymentsForReview	differs	r1	yes	The value 1000 is a placeholder with no basis in the input, kept as a constant in FindPaymentsForReview.cs.
+cbd709a0ed1-claude-opus-5-6-subscription-3	FindOrdersInWeek	differs	r1	yes	MISSING INPUT, MEANING GUESSED - FindOrdersInWeek: the input does not define the HQL function week(), and to my knowledge the SQL Server dialects of NHibernate do not register it, so a custom dialect or function registration is probably missing.
+ce102934ced-claude-fable-5-2-subscription-1	FindCardPayments	differs	r1	yes	FindPaymentsOfCustomer adds no discriminator filter, as EF Core adds none for the root of a complete hierarchy; the table is assumed to hold only these two discriminator values (EF Core would throw on any other).
+ce102934ced-claude-fable-5-2-subscription-1	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-fable-5-2-subscription-1	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-fable-5-2-subscription-1	FindProductPage	differs	r1	yes	UNRESOLVED INPUT - FindProductPage: the extension method Page(page, size) from Shop.Infrastructure is not in the input.
+ce102934ced-claude-fable-5-2-subscription-1	FindPremiumProducts	differs	r1	yes	It must be replaced with the real value; until then the rows of this query are not verified against the source.
+ce102934ced-claude-fable-5-2-subscription-2	FindCardPayments	differs	r1	yes	EF Core conventions are assumed for everything the input does not configure: tables ShopCustomers, ShopProducts and Payments named after the DbSet properties, one table for the Payment hierarchy with the column Discriminator, and the discriminator values 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-fable-5-2-subscription-2	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-fable-5-2-subscription-2	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-fable-5-2-subscription-2	FindProductPage	differs	r1	yes	UNVERIFIED GUESS - FindProductPage: the extension method Page(page, size) of Shop.Infrastructure is not in the input.
+ce102934ced-claude-fable-5-2-subscription-3	FindCardPayments	differs	r1	yes	Discriminator values are assumed to be stored exactly as 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-fable-5-2-subscription-3	FindCustomersByName_1	differs	r1	no	
+ce102934ced-claude-fable-5-2-subscription-3	FindCustomersByName_2	differs	r1	no	
+ce102934ced-claude-fable-5-2-subscription-3	FindProductPage	differs	r1	yes	If the source numbers pages from 0 or does anything else, the returned rows differ; the offset is computed in one marked line of the method.
+ce102934ced-claude-opus-5-6-subscription-1	FindCardPayments	differs	r1	yes	The payment classes are assumed to use the table-per-hierarchy defaults of EF Core: the column Discriminator holds the class names, 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-opus-5-6-subscription-1	FindProductPage	differs	r1	yes	FindProductPage: the extension method Page (namespace Shop.Infrastructure) is not in the input.
+ce102934ced-claude-opus-5-6-subscription-1	FindPremiumProducts	differs	r1	yes	The constant 100 in FindPremiumProducts.cs is an arbitrary placeholder so that the file compiles; the query returns the right rows only by chance until the constant is replaced with the real value.
+ce102934ced-claude-opus-5-6-subscription-2	FindCardPayments	differs	r1	yes	It is assumed that no other configuration changes the mapping of ShopCustomer or Payment (column names, discriminator, query filters), so the EF Core conventions apply.
+ce102934ced-claude-opus-5-6-subscription-2	FindCustomersByName_1	differs	r1	yes	The table also has a NOT NULL column DisplayName, which no class of the input mentions; if a configuration that is not shown maps Name to DisplayName, the column in FindCustomersByName.cs must be changed.
+ce102934ced-claude-opus-5-6-subscription-2	FindCustomersByName_2	differs	r1	yes	The table also has a NOT NULL column DisplayName, which no class of the input mentions; if a configuration that is not shown maps Name to DisplayName, the column in FindCustomersByName.cs must be changed.
+ce102934ced-claude-opus-5-6-subscription-2	FindProductPage	differs	r1	yes	The extension method Page(page, size) from Shop.Infrastructure is not in the input.
+ce102934ced-claude-opus-5-6-subscription-2	FindPremiumProducts	differs	r1	yes	It must be replaced with the real value; until then the query may return different rows from the source.
+ce102934ced-claude-opus-5-6-subscription-3	FindCardPayments	differs	r1	yes	If a missing configuration sets other values, the literal in FindCardPayments must change.
+ce102934ced-claude-opus-5-6-subscription-3	FindCustomersByName_1	differs	r1	yes	The table also has a column [DisplayName] NOT NULL that no property maps, which may mean that a configuration missing from the input maps Name to [DisplayName].
+ce102934ced-claude-opus-5-6-subscription-3	FindCustomersByName_2	differs	r1	yes	The table also has a column [DisplayName] NOT NULL that no property maps, which may mean that a configuration missing from the input maps Name to [DisplayName].
+ce102934ced-claude-opus-5-6-subscription-3	FindProductPage	differs	r1	yes	UNRESOLVED - FindProductPage: the extension method Page(page, size) from Shop.Infrastructure is not in the input.
+ce102934ced-claude-opus-5-6-subscription-3	FindPremiumProducts	differs	r1	yes	The query returns the right rows only if the constant PremiumThreshold in FindPremiumProducts.cs is set to the real value.
+c27ac0948e8-claude-fable-5-2-subscription-1	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-fable-5-2-subscription-1	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-fable-5-2-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-fable-5-2-subscription-2	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-fable-5-2-subscription-2	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-fable-5-2-subscription-2	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r2	no	
+c27ac0948e8-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-2	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-2	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-2	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-3	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-3	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-fable-5-2-subscription-3	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r2	no	
+cb9d41029a4-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r2	no	
+ca38f9ba0a7-claude-fable-5-2-subscription-2	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-opus-5-6-subscription-2	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-claude-opus-5-6-subscription-3	findEventsWithGroupBookings	differs	r2	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindLineTotals	differs	r2	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindOrderTotals	differs	r2	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindInstallments	differs	r2	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindTopLineValues	differs	r2	no	
+c6d8d6b2f96-claude-opus-5-6-subscription-3	FindPricesWithHandlingFee	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-1	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-claude-fable-5-2-subscription-2	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-1	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-1	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-1	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-1	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-2	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-3	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-3	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-claude-fable-5-2-subscription-3	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-claude-opus-5-6-subscription-1	FindProductsInBulkLines	differs	r2	no	
+c1919a05092-claude-opus-5-6-subscription-1	FindCustomerLabels	differs	r2	no	
+c1919a05092-claude-opus-5-6-subscription-1	FindCustomersByLabel	differs	r2	no	
+c1919a05092-claude-opus-5-6-subscription-1	FindDisplayNames	differs	r2	no	
+c1919a05092-claude-opus-5-6-subscription-3	FindCustomerLabels	differs	r2	yes	If Hibernate rendered the + operator instead, rows with NULL Notes would differ.
+c1919a05092-claude-opus-5-6-subscription-3	FindCustomersByLabel	differs	r2	yes	If Hibernate rendered the + operator instead, rows with NULL Notes would differ.
+c1919a05092-claude-opus-5-6-subscription-3	FindDisplayNames	differs	r2	yes	If Hibernate rendered the + operator instead, rows with NULL Notes would differ.
+c44b3c9cc13-claude-fable-5-2-subscription-1	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-fable-5-2-subscription-2	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-fable-5-2-subscription-2	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-fable-5-2-subscription-3	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-claude-fable-5-2-subscription-3	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-claude-opus-5-6-subscription-1	findRegularBuyers	differs	r2	yes	findRegularBuyers: the source has a single root and no explicit join, so Hibernate is taken not to remove duplicates here: a member appears once per matching ticket.
+c59180cd987-claude-opus-5-6-subscription-1	FindLineTotals	differs	r2	no	
+c59180cd987-claude-opus-5-6-subscription-1	FindOrderTotals	differs	r2	no	
+c59180cd987-claude-opus-5-6-subscription-1	FindTopLineValues	differs	r2	no	
+c59180cd987-claude-opus-5-6-subscription-1	FindInstallments	differs	r2	no	
+c5cc315e687-claude-fable-5-2-subscription-1	FindDeliveredShipments	differs	r2	yes	UNVERIFIED, affects FindDeliveredShipments and FindUnshippedShipments: the enum ShipmentStatus is used by the input but not defined in it, so the numeric values of its members cannot be known from this message.
+c5cc315e687-claude-fable-5-2-subscription-1	FindUnshippedShipments	differs	r2	yes	UNVERIFIED, affects FindDeliveredShipments and FindUnshippedShipments: the enum ShipmentStatus is used by the input but not defined in it, so the numeric values of its members cannot be known from this message.
+c5cc315e687-claude-fable-5-2-subscription-1	FindRecentOrders	differs	r2	yes	The IgnoreQueryFilters() call in FindAllOrdersOfCustomer hints that a filter on ShopOrder may exist; if it does, FindRecentOrders (and FindFirstOpenOrders, if orders is ctx.ShopOrders) would need that filter added.
+c5cc315e687-claude-fable-5-2-subscription-1	FindFirstOpenOrders	differs	r2	yes	If the source is called with a pre-filtered queryable, the results differ.
+c5cc315e687-claude-fable-5-2-subscription-2	FindDeliveredShipments	differs	r2	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if the real values of Delivered and Shipped match.
+c5cc315e687-claude-fable-5-2-subscription-2	FindUnshippedShipments	differs	r2	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if the real values of Delivered and Shipped match.
+c5cc315e687-claude-fable-5-2-subscription-2	FindRecentOrders	differs	r2	yes	If the context does define one (for example on IsCancelled), its condition must be added to FindRecentOrders and FindFirstOpenOrders; FindAllOrdersOfCustomer is right either way.
+c5cc315e687-claude-fable-5-2-subscription-3	FindDeliveredShipments	differs	r2	yes	UNRESOLVED INPUT - the enum ShipmentStatus is not declared in the input, so its numeric values are unknown. I assumed ShipmentStatus.Shipped = 1 and ShipmentStatus.Delivered = 2 (at least one state below Shipped, then declaration-order numbering).
+c5cc315e687-claude-fable-5-2-subscription-3	FindUnshippedShipments	differs	r2	yes	UNRESOLVED INPUT - the enum ShipmentStatus is not declared in the input, so its numeric values are unknown. I assumed ShipmentStatus.Shipped = 1 and ShipmentStatus.Delivered = 2 (at least one state below Shipped, then declaration-order numbering).
+c5cc315e687-claude-fable-5-2-subscription-3	FindRecentOrders	differs	r2	yes	If the application does define a filter (for example on ShopOrders by IsCancelled or by CompanyId), its predicate has to be added to FindRecentOrders and to every other query that does not call IgnoreQueryFilters().
+c5cc315e687-claude-opus-5-6-subscription-1	FindDeliveredShipments	differs	r2	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; both queries take their values from that file, so nothing else has to change.
+c5cc315e687-claude-opus-5-6-subscription-1	FindUnshippedShipments	differs	r2	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; both queries take their values from that file, so nothing else has to change.
+c5cc315e687-claude-opus-5-6-subscription-1	FindRecentOrders	differs	r2	yes	If one exists (for example on IsCancelled), its condition has to be added to FindRecentOrders and FindFirstOpenOrders, and to the queries of any other filtered entity; FindAllOrdersOfCustomer is correct either way with respect to filters on ShopOrder.
+c5cc315e687-claude-opus-5-6-subscription-1	FindFirstOpenOrders	differs	r2	yes	I assumed the caller passes the unfiltered set ctx.ShopOrders; any filter, ordering or paging already in the passed queryable is not reproduced.
+c5cc315e687-claude-opus-5-6-subscription-2	FindDeliveredShipments	differs	r2	yes	If the original values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until the enum in ShopShipment.cs is corrected; both queries take their values from it.
+c5cc315e687-claude-opus-5-6-subscription-2	FindUnshippedShipments	differs	r2	yes	If the original values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until the enum in ShopShipment.cs is corrected; both queries take their values from it.
+c5cc315e687-claude-opus-5-6-subscription-2	FindRecentOrders	differs	r2	yes	If one exists on ShopOrder, its predicate must be added to FindRecentOrders and, where the queryable passed in is subject to it, to FindFirstOpenOrders; a filter on ShopShipment or ShopCustomer would likewise have to be added to the queries on those tables.
+c5cc315e687-claude-opus-5-6-subscription-2	FindFirstOpenOrders	differs	r2	yes	The method takes (connection, count) and assumes that the source is called with the unfiltered ctx.ShopOrders. Any filter, ordering or paging already applied to the queryable passed in is not reproduced.
+c5cc315e687-claude-opus-5-6-subscription-3	FindDeliveredShipments	differs	r2	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if these values match the original enum.
+c5cc315e687-claude-opus-5-6-subscription-3	FindUnshippedShipments	differs	r2	yes	FindDeliveredShipments and FindUnshippedShipments return the right rows only if these values match the original enum.
+c5cc315e687-claude-opus-5-6-subscription-3	FindRecentOrders	differs	r2	yes	If one exists, for example on IsCancelled or CompanyId, its condition must be added to the WHERE clause of FindRecentOrders and, where it is not already covered, of FindFirstOpenOrders.
+c5cc315e687-claude-opus-5-6-subscription-3	FindFirstOpenOrders	differs	r2	yes	The method takes connection and count, and I assumed that the source is called with the unmodified ctx.ShopOrders. Any filter, ordering or paging the original caller had already applied to orders is not reproduced.
+cbd709a0ed1-claude-fable-5-2-subscription-1	FindCardPayments	differs	r2	yes	This is a guess and must be replaced with the real discriminator value.
+cbd709a0ed1-claude-fable-5-2-subscription-1	FindPaymentsForReview	differs	r2	yes	UNDETERMINED - FindPaymentsForReview: the source reads PaymentLimits.ReviewThreshold, which the input does not define. I used the placeholder 1000.00 as a private constant in the query class; it must be replaced with the real value.
+cbd709a0ed1-claude-fable-5-2-subscription-1	FindOrdersInWeek	differs	r2	yes	I assumed a custom dialect registration equivalent to datepart(week, ?1), that is DATEPART(week, PlacedAt) under DATEFIRST 7.
+cbd709a0ed1-claude-fable-5-2-subscription-2	FindCardPayments	differs	r2	yes	If the real discriminator value of CardPayment does not contain 'card', or the value of another subclass does, this predicate must be replaced with PaymentType = N'<real value>'.
+cbd709a0ed1-claude-fable-5-2-subscription-2	FindPaymentsForReview	differs	r2	yes	The rows of FindPaymentsForReview match the source only if the real threshold is 1000; otherwise the constant must be changed.
+cbd709a0ed1-claude-fable-5-2-subscription-2	FindOrdersInWeek	differs	r2	yes	I assumed it means DATEPART(week, PlacedAt), i.e. US week numbering under the session's DATEFIRST 7 / us_english.
+cbd709a0ed1-claude-fable-5-2-subscription-3	FindCardPayments	differs	r2	yes	If the real value is something else (for example 'CC'), the query returns the wrong rows; replace the predicate with p.PaymentType = N'<value>'.
+cbd709a0ed1-claude-fable-5-2-subscription-3	FindPaymentsForReview	differs	r2	yes	This value is a placeholder with no basis in the input; the query matches the source only if the real constant is 1000.
+cbd709a0ed1-claude-fable-5-2-subscription-3	FindOrdersInWeek	differs	r2	yes	I assumed the source registers it as datepart(week, ?1), so the translation uses DATEPART(week, PlacedAt) under DATEFIRST 7.
+cbd709a0ed1-claude-opus-5-6-subscription-1	FindCardPayments	differs	r2	yes	If the real value differs, the query returns wrong or no rows; correct the constant CardPaymentType in FindCardPayments.cs.
+cbd709a0ed1-claude-opus-5-6-subscription-1	FindPaymentsForReview	differs	r2	yes	The value has no basis in the input; correct the constant ReviewThreshold in FindPaymentsForReview.cs.
+cbd709a0ed1-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r2	yes	If the registration uses ISO weeks, iso_week must replace week in FindOrdersInWeek.cs.
+cbd709a0ed1-claude-opus-5-6-subscription-2	FindCardPayments	differs	r2	yes	If the stored value differs, FindCardPayments returns wrong or no rows.
+cbd709a0ed1-claude-opus-5-6-subscription-2	FindPaymentsForReview	differs	r2	yes	The number is a guess; unless it happens to select the same payments as the real threshold, the query returns different rows from the source.
+cbd709a0ed1-claude-opus-5-6-subscription-2	FindOrdersInWeek	differs	r2	yes	MISSING INPUT, MUST BE CHECKED - HQL function week(): as far as I know, the SQL Server dialects of NHibernate 5.7.0 do not register it, and T-SQL has no function of that name, so the source presumably registers it in a custom dialect or configuration that is not in the input.
+cbd709a0ed1-claude-opus-5-6-subscription-3	FindCardPayments	differs	r2	yes	If the real value is not 'CARD', the query returns wrong rows and the literal in FindCardPayments.cs must be changed.
+cbd709a0ed1-claude-opus-5-6-subscription-3	FindPaymentsForReview	differs	r2	yes	MISSING INPUT, VALUE GUESSED - FindPaymentsForReview: PaymentLimits.ReviewThreshold is used but not defined in the input.
+cbd709a0ed1-claude-opus-5-6-subscription-3	FindOrdersInWeek	differs	r2	yes	MISSING INPUT, MEANING GUESSED - FindOrdersInWeek: the input does not define the HQL function week(), and to my knowledge the SQL Server dialects of NHibernate do not register it, so a custom dialect or function registration is probably missing.
+c281b5da252-claude-fable-5-2-subscription-1	FindOrdersSince	differs	r2	yes	If the caller's session enables the filter, the source would add 'CompanyId = :companyId' and this translation would not.
+c281b5da252-claude-fable-5-2-subscription-1	FindCustomerByEmail	differs	r2	yes	If the type really encrypts, the rows and the Email values will differ from the source until the same transformation is applied to the parameter and to the result.
+c281b5da252-claude-fable-5-2-subscription-2	FindOrdersSince	differs	r2	yes	If the caller's session enables the filter, the condition CompanyId = @companyId and a parameter for it must be added.
+c281b5da252-claude-fable-5-2-subscription-2	FindCustomerByEmail	differs	r2	yes	If the type really transforms values (encryption or decryption), FindCustomerByEmail returns other rows and other Email values than the source, until the same conversion is applied to the argument and to the Email values that are read.
+c281b5da252-claude-fable-5-2-subscription-3	FindOrdersSince	differs	r2	yes	I assumed the filter is disabled in the session, so FindOrdersSince has no CompanyId condition.
+c281b5da252-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r2	yes	If the application enables the filter elsewhere, for example where it opens the session, this method lacks the tenant restriction and needs 'AND o.[CompanyId] = @companyId' with an additional parameter, which the prescribed signature does not have.
+c281b5da252-claude-opus-5-6-subscription-1	FindCustomerByEmail	differs	r2	yes	If the type really encrypts, a plaintext email will normally find no row, and any Email returned will be the stored ciphertext.
+c281b5da252-claude-opus-5-6-subscription-1	FindClearanceProducts	differs	r2	yes	The condition 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' is a guess from the names of the query, the parameter and the columns.
+c281b5da252-claude-opus-5-6-subscription-2	FindOrdersSince	differs	r2	yes	If the application enables the filter where it opens the session, the source returns only one company's orders, and this method needs the additional condition and a companyId value, for which the prescribed signature has no parameter.
+c281b5da252-claude-opus-5-6-subscription-2	FindCustomerByEmail	differs	r2	yes	If the column holds ciphertext, the method will not find a customer by plaintext email and Email will contain ciphertext; the conversion of that type must then be added to the parameter and to the result.
+c281b5da252-claude-opus-5-6-subscription-2	FindClearanceProducts	differs	r2	yes	The predicate 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' is a guess from the query name, the parameter name and the columns.
+c281b5da252-claude-opus-5-6-subscription-3	FindOrdersSince	differs	r2	yes	If the application enables the filter elsewhere on the session it passes in, the source returns only the orders of one company, and this translation lacks that restriction; it would need a companyId parameter, which the prescribed signature does not have.
+c281b5da252-claude-opus-5-6-subscription-3	FindCustomerByEmail	differs	r2	yes	If the column holds ciphertext, a plain-text e-mail will find no row, and any returned Email is ciphertext, unlike the source.
+c281b5da252-claude-opus-5-6-subscription-3	FindClearanceProducts	differs	r2	yes	The SQL is a guess from the query name, the parameter name maxPrice and the columns of the table: IsDiscontinued = 1 AND UnitPrice <= @maxPrice.
+ce102934ced-claude-fable-5-2-subscription-1	FindCardPayments	differs	r2	yes	FindPaymentsOfCustomer adds no discriminator filter, as EF Core adds none for the root of a complete hierarchy; the table is assumed to hold only these two discriminator values (EF Core would throw on any other).
+ce102934ced-claude-fable-5-2-subscription-1	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-fable-5-2-subscription-1	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-fable-5-2-subscription-1	FindProductPage	differs	r2	yes	UNRESOLVED INPUT - FindProductPage: the extension method Page(page, size) from Shop.Infrastructure is not in the input. I assumed 1-based paging, Skip((page - 1) * size).Take(size), with the offset computed in unchecked C# int arithmetic.
+ce102934ced-claude-fable-5-2-subscription-1	FindPremiumProducts	differs	r2	yes	It must be replaced with the real value; until then the rows of this query are not verified against the source.
+ce102934ced-claude-fable-5-2-subscription-2	FindCardPayments	differs	r2	yes	EF Core conventions are assumed for everything the input does not configure: tables ShopCustomers, ShopProducts and Payments named after the DbSet properties, one table for the Payment hierarchy with the column Discriminator, and the discriminator values 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-fable-5-2-subscription-2	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-fable-5-2-subscription-2	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-fable-5-2-subscription-2	FindProductPage	differs	r2	yes	UNVERIFIED GUESS - FindProductPage: the extension method Page(page, size) of Shop.Infrastructure is not in the input. I assumed the common form Skip((page - 1) * size).Take(size), with page counted from 1.
+ce102934ced-claude-fable-5-2-subscription-3	FindCardPayments	differs	r2	yes	Discriminator values are assumed to be stored exactly as 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-fable-5-2-subscription-3	FindCustomersByName_1	differs	r2	no	
+ce102934ced-claude-fable-5-2-subscription-3	FindCustomersByName_2	differs	r2	no	
+ce102934ced-claude-fable-5-2-subscription-3	FindProductPage	differs	r2	yes	If the source numbers pages from 0 or does anything else, the returned rows differ; the offset is computed in one marked line of the method.
+ce102934ced-claude-opus-5-6-subscription-1	FindCardPayments	differs	r2	yes	The payment classes are assumed to use the table-per-hierarchy defaults of EF Core: the column Discriminator holds the class names, 'CardPayment' and 'BankTransfer'.
+ce102934ced-claude-opus-5-6-subscription-1	FindProductPage	differs	r2	yes	It is assumed to count pages from 1, i.e. Skip((page - 1) * size).Take(size).
+ce102934ced-claude-opus-5-6-subscription-1	FindPremiumProducts	differs	r2	yes	The constant 100 in FindPremiumProducts.cs is an arbitrary placeholder so that the file compiles; the query returns the right rows only by chance until the constant is replaced with the real value.
+ce102934ced-claude-opus-5-6-subscription-2	FindCardPayments	differs	r2	yes	It is assumed that no other configuration changes the mapping of ShopCustomer or Payment (column names, discriminator, query filters), so the EF Core conventions apply.
+ce102934ced-claude-opus-5-6-subscription-2	FindCustomersByName_1	differs	r2	yes	The table also has a NOT NULL column DisplayName, which no class of the input mentions; if a configuration that is not shown maps Name to DisplayName, the column in FindCustomersByName.cs must be changed.
+ce102934ced-claude-opus-5-6-subscription-2	FindCustomersByName_2	differs	r2	yes	The table also has a NOT NULL column DisplayName, which no class of the input mentions; if a configuration that is not shown maps Name to DisplayName, the column in FindCustomersByName.cs must be changed.
+ce102934ced-claude-opus-5-6-subscription-2	FindProductPage	differs	r2	yes	It is assumed to count pages from 1 and to mean Skip((page - 1) * size).Take(size), without clamping its arguments.
+ce102934ced-claude-opus-5-6-subscription-2	FindPremiumProducts	differs	r2	yes	It must be replaced with the real value; until then the query may return different rows from the source.
+ce102934ced-claude-opus-5-6-subscription-3	FindCardPayments	differs	r2	yes	If a missing configuration sets other values, the literal in FindCardPayments must change.
+ce102934ced-claude-opus-5-6-subscription-3	FindCustomersByName_1	differs	r2	yes	In that case FindCustomersByName must select [DisplayName] AS [Name] and filter on [DisplayName].
+ce102934ced-claude-opus-5-6-subscription-3	FindCustomersByName_2	differs	r2	yes	In that case FindCustomersByName must select [DisplayName] AS [Name] and filter on [DisplayName].
+ce102934ced-claude-opus-5-6-subscription-3	FindProductPage	differs	r2	yes	It is assumed to count pages from 1, i.e. Skip((page - 1) * size).Take(size), with no clamping of the arguments.
+ce102934ced-claude-opus-5-6-subscription-3	FindPremiumProducts	differs	r2	yes	The query returns the right rows only if the constant PremiumThreshold in FindPremiumProducts.cs is set to the real value.

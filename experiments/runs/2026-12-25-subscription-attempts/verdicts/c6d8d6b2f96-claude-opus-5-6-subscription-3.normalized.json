@@ -1,0 +1,205 @@
+{
+  "attempt": "c6d8d6b2f96-claude-opus-5-6-subscription-3",
+  "cell": "c6d8d6b2f96",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProductLineCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineCounts.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindActiveSkus.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindActiveSkus.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_, (select cast(count(*) as INT) from x_c6d8d6b2f96_claude_opus_5_6_subscription_3_n.ShopOrderLines shoporderl1_ where shoporderl1_.ProductId=shopproduc0_.ProductId) as col_2_0_ from x_c6d8d6b2f96_claude_opus_5_6_subscription_3_n.ShopProducts shopproduc0_",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "differs",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [
+        [5, 112.5000]
+      ],
+      "extraRows": [
+        [5, 112]
+      ],
+      "error": null,
+      "sql": "select shoporderl0_.LineNumber as col_0_0_, shoporderl0_.Quantity*shoporderl0_.UnitPrice as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_6_subscription_3_n.ShopOrderLines shoporderl0_",
+      "seconds": 0.01,
+      "notes": ["Total: the reference gives decimal (Decimal), the query integer (Int32)"]
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryException: No data type for node: MethodNode ( ( rtrim ( exprList ( shopproduc0_.Sku shopproduc0_.ProductId Sku ) ) ) [select p.ProductId as ProductId, rtrim(p.Sku) as Sku\nfrom ShopProduct p\nwhere p.IsDiscontinued = false]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [1, 3, 112.5000]
+      ],
+      "extraRows": [
+        [1, 3, 112]
+      ],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as col_0_0_, shoporderl0_.OrderId as col_1_0_, sum(shoporderl0_.Quantity*shoporderl0_.UnitPrice) as col_2_0_ from x_c6d8d6b2f96_claude_opus_5_6_subscription_3_n.ShopOrderLines shoporderl0_ group by shoporderl0_.CompanyId , shoporderl0_.OrderId",
+      "seconds": 0,
+      "notes": ["Total: the reference gives decimal (Decimal), the query integer (Int64)"]
+    },
+    {
+      "name": "FindInstallments",
+      "status": "differs",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [
+        [2, 3.875000],
+        [3, 3.125000],
+        [6, 312.625000]
+      ],
+      "extraRows": [
+        [2, 4],
+        [3, 3],
+        [6, 313]
+      ],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.UnitPrice/4 as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_6_subscription_3_n.ShopProducts shopproduc0_ where shopproduc0_.IsDiscontinued=0",
+      "seconds": 0.01,
+      "notes": ["Installment: the reference gives decimal (Decimal), the query integer (Int32)"]
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [3, 112.5000]
+      ],
+      "extraRows": [
+        [3, 112]
+      ],
+      "error": null,
+      "sql": "select shoporderl0_.ProductId as col_0_0_, max(shoporderl0_.Quantity*shoporderl0_.UnitPrice) as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_6_subscription_3_n.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId",
+      "seconds": 0,
+      "notes": ["TopLineValue: the reference gives decimal (Decimal), the query integer (Int32)"]
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [
+        [2, 20.5000],
+        [3, 17.5000],
+        [6, 1255.5000]
+      ],
+      "extraRows": [
+        [2, 20],
+        [3, 18],
+        [6, 1256]
+      ],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.UnitPrice+5 as col_1_0_ from x_c6d8d6b2f96_claude_opus_5_6_subscription_3_n.ShopProducts shopproduc0_",
+      "seconds": 0,
+      "notes": ["PriceWithFee: the reference gives decimal (Decimal), the query integer (Int32)"]
+    }
+  ]
+}

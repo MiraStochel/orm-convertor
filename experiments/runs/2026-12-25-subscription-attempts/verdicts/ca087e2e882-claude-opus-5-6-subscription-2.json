@@ -1,0 +1,173 @@
+{
+  "attempt": "ca087e2e882-claude-opus-5-6-subscription-2",
+  "cell": "ca087e2e882",
+  "input": "adversarial-model/Dapper-NHibernate-M2",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersInCity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersInCity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderStatusLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderStatusLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPaymentsSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsSince.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPayersAt.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPayersAt.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLargestOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestOrders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopSpenders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopSpenders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerOrderCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerOrderCounts.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select customer0_.CustomerId as col_0_0_, customer0_.Name as col_1_0_ from x_ca087e2e882_claude_opus_5_6_subscription_2.Customers customer0_ where customer0_.City=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId,\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\n            WHEN o.Status = 2 THEN N'Vyřízená'\n            ELSE N'Stornovaná' END AS StatusLabel\nFROM x_ca087e2e882_claude_opus_5_6_subscription_2.Orders AS o",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsSince",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.PaymentId AS PaymentId, p.Amount AS Amount\nFROM x_ca087e2e882_claude_opus_5_6_subscription_2.Payments AS p\nWHERE p.ReceivedAt >= CAST(? AS DATETIME)",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPayersAt",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\nFROM x_ca087e2e882_claude_opus_5_6_subscription_2.Payments AS p\nINNER JOIN x_ca087e2e882_claude_opus_5_6_subscription_2.Orders AS o ON o.OrderId = p.OrderId\nINNER JOIN x_ca087e2e882_claude_opus_5_6_subscription_2.Customers AS c ON c.CustomerId = o.CustomerId\nWHERE p.ReceivedAt = CAST(? AS DATETIME)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLargestOrders",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\nFROM x_ca087e2e882_claude_opus_5_6_subscription_2.Orders AS o\nORDER BY o.Total DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopSpenders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\nFROM x_ca087e2e882_claude_opus_5_6_subscription_2.Customers AS c\nINNER JOIN x_ca087e2e882_claude_opus_5_6_subscription_2.Orders AS o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId, c.Name\nORDER BY SUM(o.Total) DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select customer0_.CustomerId as col_0_0_, cast(count(order1_.OrderId) as INT) as col_1_0_ from x_ca087e2e882_claude_opus_5_6_subscription_2.Customers customer0_ left outer join x_ca087e2e882_claude_opus_5_6_subscription_2.Orders order1_ on  (order1_.CustomerId=customer0_.CustomerId) group by customer0_.CustomerId",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

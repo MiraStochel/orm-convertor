@@ -1,0 +1,173 @@
+{
+  "attempt": "c16cc2effb5-claude-opus-5-6-subscription-3",
+  "cell": "c16cc2effb5",
+  "input": "adversarial-model/Dapper-Hibernate-M1",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Country.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Address.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAddressCountries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAddressCountries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerCities.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerCities.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCzechCustomers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCzechCustomers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindInvoiceAges.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindInvoiceAges.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindOpenInvoices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoices.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Address, Country, Customer, Invoice"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select a1_0.AddressId,a1_0.City,c1_0.Name from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Address a1_0 join x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Country c1_0 on c1_0.CountryId=a1_0.Country",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findCustomerCities",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CustomerId,c1_0.Name,a1_0.City from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Customer c1_0 left join x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Address a1_0 on a1_0.AddressId=c1_0.Address",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findRevenueByCountry",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c2_0.Name,sum(i1_0.Total) from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Invoice i1_0 join x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Customer c1_0 on c1_0.CustomerId=i1_0.Customer join x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Address a1_0 on a1_0.AddressId=c1_0.Address join x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Country c2_0 on c2_0.CountryId=a1_0.Country group by c2_0.Name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findCzechCustomers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CustomerId,c1_0.Name from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Customer c1_0 where c1_0.Address in (select a1_0.AddressId from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Address a1_0 join x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Country c2_0 on c2_0.CountryId=a1_0.Country where c2_0.IsoCode='CZ')",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.InvoiceId,i1_0.Total from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Invoice i1_0 where i1_0.IssuedAt>=cast('2025-01-01 00:00:00.000000' as datetime2) and i1_0.PaidAt is null",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findInvoiceAges",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.InvoiceId,cast(datediff_big(day,i1_0.IssuedAt,i1_0.PaidAt) as int),case when i1_0.PaidAt is null then 'no' else 'yes' end from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Invoice i1_0",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findOpenInvoices",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.InvoiceId,c1_0.Name,i1_0.Total from x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Invoice i1_0 join x_c16cc2effb5_claude_opus_5_6_subscription_3_n.Customer c1_0 on c1_0.CustomerId=i1_0.Customer where i1_0.PaidAt is null",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

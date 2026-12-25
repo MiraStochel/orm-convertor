@@ -1,0 +1,245 @@
+{
+  "attempt": "c27ac0948e8-claude-opus-5-6-subscription-2",
+  "cell": "c27ac0948e8",
+  "input": "adversarial-model/Dapper-EclipseLink-M1",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CarrierCodeConverter.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCarrier.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductsWithCheapLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithCheapLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindPremiumOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPremiumOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineVolumes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineVolumes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLabels.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCarriers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCarriers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindTopOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTopOrders.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineAllocations.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineAllocations.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: CarrierCodeConverter, ShopCarrier, ShopCustomer, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "status": "differs",
+      "expected": 4,
+      "actual": 3,
+      "missingRows": [
+        [4, 2]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductId, COUNT(t1.LineNumber) FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopProducts t0, x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId HAVING (MIN(t0.UnitPrice) < ?)\n\tbind => [100]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findPremiumOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [2, 1, 2]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.CompanyId, t0.OrderId, COUNT(t0.LineNumber) FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLines t0, x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopProducts t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.CompanyId, t0.OrderId HAVING (MIN(t0.UnitPrice) >= ?)\n\tbind => [100]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "status": "differs",
+      "expected": 3,
+      "actual": 0,
+      "missingRows": [
+        [1, "Widget"],
+        [4, "Anvil"],
+        [6, "Zither"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.ProductId, t0.ProductName FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopProducts t0, x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLines t1 WHERE (t1.ProductId = t0.ProductId) GROUP BY t0.ProductId, t0.ProductName HAVING (COUNT(DISTINCT(t0.UnitPrice)) > ?)\n\tbind => [1]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findLineVolumes",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT LineNumber, CASE  WHEN (Quantity > ?) THEN ? WHEN (Quantity > ?) THEN ? ELSE ? END FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLines\n\tbind => [10, bulk, 5, several, single]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CustomerId, CASE  WHEN (Notes IS NULL) THEN Name WHEN (LEN(Notes) > ?) THEN (Name + ?) ELSE (((Name + ?) + Notes) + ?) END FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopCustomers\n\tbind => [10,  (see notes),  (, )]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findCarriers",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CarrierId, Code, Name FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopCarriers",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLines",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Name, t1.Description FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopCustomers t0, x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrders t2, x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLines t1 WHERE ((((t1.CompanyId = t2.CompanyId) AND (t1.OrderId = t2.OrderId)) AND (t0.CustomerId = t2.CustomerId)) AND (t1.Quantity > ?))\n\tbind => [8]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findTopOrders",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CompanyId, OrderId, SUM((Quantity * UnitPrice)) FROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLines GROUP BY CompanyId, OrderId ORDER BY SUM((Quantity * UnitPrice)) DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findLineAllocations",
+      "status": "agrees",
+      "expected": 11,
+      "actual": 11,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, p.ProductName AS ProductName, a.AllocationId AS AllocationId\nFROM x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLines AS ol\nINNER JOIN x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopProducts AS p ON p.ProductId = ol.ProductId\nLEFT JOIN x_c27ac0948e8_claude_opus_5_6_subscription_2_n.ShopOrderLineAllocations AS a\n    ON a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber AND p.IsDiscontinued = 0",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

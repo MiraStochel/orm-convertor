@@ -1,0 +1,181 @@
+{
+  "attempt": "cf72725e10b-orm-convertor-2-5-1-tool-1",
+  "cell": "cf72725e10b",
+  "input": "adversarial-model/Hibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsInBulkLinesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChiselsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrdersPlacedSinceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrdersPlacedAtQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderCountsPerCustomerQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery5.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery6.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery7.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT c.*\nFROM x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Customers AS c\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\nWHERE o.Total >= 1000",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT p.*\nFROM x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.OrderLines AS l\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Products p ON l.ProductId = p.ProductId\nWHERE l.Quantity >= 5",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT c.*\nFROM x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Customers AS c\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\nWHERE o.Total < 500",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT c.*\nFROM x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Customers AS c\nCROSS JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.OrderLines l\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Orders l_order ON l.OrderId = l_order.OrderId\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Products l_product ON l.ProductId = l_product.ProductId\nWHERE l_order.CustomerId = c.CustomerId AND l_product.Name = 'Chisel'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS orderId, o.Total AS total\nFROM x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Orders AS o\nWHERE o.PlacedAt >= @since",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS orderId, o_customer.Name AS customerName\nFROM x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Orders AS o\nINNER JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Customers o_customer ON o.CustomerId = o_customer.CustomerId\nWHERE o.PlacedAt = @placedAt",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS customerId, COUNT(o.OrderId) AS orderCount\nFROM x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Customers AS c\nLEFT JOIN x_cf72725e10b_orm_convertor_2_5_1_tool_1_n.Orders o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}
