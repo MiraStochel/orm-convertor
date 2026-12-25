@@ -1,0 +1,65 @@
+{
+  "attempt": "c9d0c1ec16b-claude-opus-5-6-subscription-1",
+  "cell": "c9d0c1ec16b",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatchingQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT r.CompanyId, r.OrderId, r.LineNumber, r.ProductId, r.Description, r.Quantity, r.UnitPrice\n            FROM (\n                SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice,\n                       ROW_NUMBER() OVER (\n                           PARTITION BY ol.ProductId\n                           ORDER BY ol.UnitPrice DESC, ol.CompanyId, ol.OrderId) AS RowNum\n                FROM [x_c9d0c1ec16b_claude_opus_5_6_subscription_1_n].[ShopOrderLines] AS ol\n            ) AS r\n            WHERE r.RowNum <= 1",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n            FROM [x_c9d0c1ec16b_claude_opus_5_6_subscription_1_n].[ShopProducts] AS p\n            WHERE p.ProductName LIKE @pattern",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

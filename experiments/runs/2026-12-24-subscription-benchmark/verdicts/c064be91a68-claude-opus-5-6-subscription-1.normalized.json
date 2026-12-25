@@ -1,0 +1,49 @@
+{
+  "attempt": "c064be91a68-claude-opus-5-6-subscription-1",
+  "cell": "c064be91a68",
+  "input": "benchmark/fiben-q211-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben211.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben211",
+      "status": "agrees",
+      "expected": 36,
+      "actual": 36,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[Total] AS [AggResult1], [s].[Name] AS [oPerson_hasPersonName]\nFROM (\n    SELECT [p].[HASPERSONNAME] AS [Name], COALESCE(SUM([h].[HASCOUNT]), 0.0E0) AS [Total]\n    FROM [x_c064be91a68_claude_opus_5_6_subscription_1_n].[HOLDING] AS [h]\n    INNER JOIN [x_c064be91a68_claude_opus_5_6_subscription_1_n].[LISTEDSECURITY] AS [l] ON [h].[REFERSTO] = [l].[LISTEDSECURITYID]\n    INNER JOIN [x_c064be91a68_claude_opus_5_6_subscription_1_n].[FINANCIALSERVICEACCOUNT] AS [f] ON [h].[ISHELDBY] = [f].[FINANCIALSERVICEACCOUNTID]\n    INNER JOIN [x_c064be91a68_claude_opus_5_6_subscription_1_n].[PERSON] AS [p] ON [f].[ISMANAGEDBY] = [p].[PERSONID]\n    WHERE [l].[HASLEGALNAME] = N'International Business Machines Corporation' AND [h].[HASCOUNT] IS NOT NULL\n    GROUP BY [p].[HASPERSONNAME]\n) AS [s]\nINNER JOIN (\n    SELECT [p0].[HASPERSONNAME] AS [Name], COALESCE(SUM([h0].[HASCOUNT]), 0.0E0) AS [Total]\n    FROM [x_c064be91a68_claude_opus_5_6_subscription_1_n].[HOLDING] AS [h0]\n    INNER JOIN [x_c064be91a68_claude_opus_5_6_subscription_1_n].[LISTEDSECURITY] AS [l0] ON [h0].[REFERSTO] = [l0].[LISTEDSECURITYID]\n    INNER JOIN [x_c064be91a68_claude_opus_5_6_subscription_1_n].[FINANCIALSERVICEACCOUNT] AS [f0] ON [h0].[ISHELDBY] = [f0].[FINANCIALSERVICEACCOUNTID]\n    INNER JOIN [x_c064be91a68_claude_opus_5_6_subscription_1_n].[PERSON] AS [p0] ON [f0].[ISMANAGEDBY] = [p0].[PERSONID]\n    WHERE [l0].[HASTICKERSYMBOL] = N'MSFT' AND [h0].[HASCOUNT] IS NOT NULL\n    GROUP BY [p0].[HASPERSONNAME]\n) AS [s0] ON [s].[Name] = [s0].[Name]\nWHERE [s].[Total] > [s0].[Total]",
+      "seconds": 0.22,
+      "notes": []
+    }
+  ]
+}

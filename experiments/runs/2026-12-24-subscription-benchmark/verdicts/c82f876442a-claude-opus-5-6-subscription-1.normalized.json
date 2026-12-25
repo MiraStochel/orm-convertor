@@ -1,0 +1,53 @@
+{
+  "attempt": "c82f876442a-claude-opus-5-6-subscription-1",
+  "cell": "c82f876442a",
+  "input": "benchmark/fiben-q235-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EXPENSE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben235.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben235",
+      "status": "agrees",
+      "expected": 93,
+      "actual": 93,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [e0].[HASMETRICYEARFISCAL] AS [oEXPENSE_hasMetricYearFiscal], [e0].[HASMETRICVALUE] AS [oEXPENSE_hasMetricValue], [e0].[HASMETRICSTARTQUARTER] AS [oElementOfFinancialStatement_hasMetricStartQuarter], [c].[HASLEGALNAME] AS [oCorporation_hasLegalName]\nFROM [x_c82f876442a_claude_opus_5_6_subscription_1_n].[EXPENSE] AS [e]\nINNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[ELEMENTOFFINANCIALSTATEMENT] AS [e0] ON [e].[EXPENSEID] = [e0].[ELEMENTOFFINANCIALSTATEMENTID]\nINNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[ELEMENTSOFFINANCIALREPORT] AS [e1] ON [e0].[ELEMENTOFFINANCIALSTATEMENTID] = [e1].[ELEMENTSOFFINANCIALREPORTID]\nINNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[FINANCIALREPORT] AS [f] ON [e1].[ISMEMBEROF] = [f].[FINANCIALREPORTID]\nINNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[CORPORATION] AS [c] ON [f].[ISPROVIDEDBY] = [c].[CORPORATIONID]\nWHERE [e0].[APPLICABLEPERIOD] = N'yearly' AND [e0].[HASMETRICYEARFISCAL] >= CAST(2019 AS bigint) AND [e0].[HASMETRICYEARFISCAL] <= CAST(2019 AS bigint) AND [e0].[HASMETRICVALUE] > (\n    SELECT MAX([e3].[HASMETRICVALUE])\n    FROM [x_c82f876442a_claude_opus_5_6_subscription_1_n].[EXPENSE] AS [e2]\n    INNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[ELEMENTOFFINANCIALSTATEMENT] AS [e3] ON [e2].[EXPENSEID] = [e3].[ELEMENTOFFINANCIALSTATEMENTID]\n    INNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[ELEMENTSOFFINANCIALREPORT] AS [e4] ON [e3].[ELEMENTOFFINANCIALSTATEMENTID] = [e4].[ELEMENTSOFFINANCIALREPORTID]\n    INNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[FINANCIALREPORT] AS [f0] ON [e4].[ISMEMBEROF] = [f0].[FINANCIALREPORTID]\n    INNER JOIN [x_c82f876442a_claude_opus_5_6_subscription_1_n].[CORPORATION] AS [c0] ON [f0].[ISPROVIDEDBY] = [c0].[CORPORATIONID]\n    WHERE [e3].[APPLICABLEPERIOD] = N'yearly' AND [e3].[HASMETRICYEARFISCAL] >= CAST(2014 AS bigint) AND [e3].[HASMETRICYEARFISCAL] <= CAST(2018 AS bigint) AND [c0].[HASLEGALNAME] IS NOT NULL AND [c].[HASLEGALNAME] = [c0].[HASLEGALNAME])",
+      "seconds": 2.17,
+      "notes": []
+    }
+  ]
+}

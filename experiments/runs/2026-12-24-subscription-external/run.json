@@ -100,7 +100,8 @@
   },
   "producers": [
     "orm-convertor-2-5-1-tool",
-    "claude-fable-5-2-subscription"
+    "claude-fable-5-2-subscription",
+    "claude-opus-5-6-subscription"
   ],
   "producerSettings": {
     "orm-convertor-2-5-1-tool": {
@@ -223,6 +224,85 @@
           "five_hour": 0.85
         }
       }
+    },
+    "claude-opus-5-6-subscription": {
+      "note": "Claude Opus 5.6 through Claude Code, one non-interactive call (claude -p) per attempt under a flat-rate subscription, no tools, no MCP servers, an empty system prompt, every request captured and checked. The working directory is named by the environment variable below: an empty folder outside any repository. measuredContext is empty until it is measured for the version of the client the run pins (attempt make <run> --producer <key> --measure-context). The training cutoff is the training data cutoff the vendor states (month). The cost is the list-price equivalent: the tokens the client reports times the prices below, without cache discounts; the figure the client reports stands in the note as client cost.",
+      "key": "claude-opus-5-6-subscription",
+      "kind": "model",
+      "channel": "subscription",
+      "protocol": "client",
+      "model": "claude-opus-5-6",
+      "version": "claude-opus-5-6",
+      "trainingCutoff": "2026-10",
+      "maxTokens": 128000,
+      "effort": "high",
+      "prices": {
+        "date": "2026-12-25",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usdPerMillionIn": 4,
+        "usdPerMillionOut": 20
+      },
+      "extra": {
+        "command": "claude",
+        "args": [
+          "-p",
+          "--output-format",
+          "stream-json",
+          "--verbose",
+          "--model",
+          "{model}",
+          "--effort",
+          "{effort}",
+          "--tools",
+          "",
+          "--safe-mode",
+          "--strict-mcp-config",
+          "--disable-slash-commands",
+          "--no-session-persistence",
+          "--system-prompt",
+          ""
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "workingDirectoryVariable": "EXPERIMENTS_CLIENT_FOLDER",
+        "environment": {
+          "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "{maxTokens}",
+          "DISABLE_AUTOUPDATER": "1"
+        },
+        "unsetEnvironment": [
+          "ANTHROPIC_*",
+          "CLAUDE_CODE_*",
+          "CLAUDECODE"
+        ],
+        "keepEnvironment": [
+          "CLAUDE_CODE_GIT_BASH_PATH"
+        ],
+        "timeoutSeconds": 7200,
+        "capture": true,
+        "upstream": "https://api.anthropic.com",
+        "baseUrlVariable": "ANTHROPIC_BASE_URL",
+        "measuredContext": [
+          {
+            "sha256": "02f6da63f6779d86e3db929474c402a6c50bc790c0590bcf4de4f9be9f85304a",
+            "note": "the header of 2.1.357 beside a prompt of the first round"
+          },
+          {
+            "sha256": "433d7854fa873ff4e782a9d3c1f35ed3fb392383385d401b03b340fa9a403914",
+            "note": "the header of 2.1.357 beside a prompt of repair"
+          },
+          "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
+          "aac93fdf3b5602a98d4ec9dfa7442c315a984ca92bcc9ed5acd6885f1ff5dad8",
+          "8fbdcca6eed2a20ba7ef0ab8176a18ffb19f3fb1887911c1a9f849db20b9755f"
+        ],
+        "volatilePatterns": [],
+        "stopAfterAttempts": 20,
+        "pauseSecondsBetweenAttempts": 5,
+        "stopAtUtilization": 0.95,
+        "stopAtUtilizationOf": {
+          "five_hour": 0.85
+        }
+      }
     }
   },
   "assistance": [
@@ -249,12 +329,20 @@
           "context": "4 blocks, 1934 characters",
           "attempts": "2026-12-24T17:37Z to 2026-12-24T22:59Z, with a wait for the reset of the five-hour usage window from 19:47Z to 22:03Z",
           "made": "20 of 20 (20 ok), none failed and none refused"
+        },
+        {
+          "producer": "claude-opus-5-6-subscription",
+          "driver": "attempt 1.0.0, protocol client, one call of the client at a time in the random order of the seed of the run, every request captured and checked against the measured context",
+          "client": "Claude Code 2.1.357",
+          "context": "4 blocks, 1935 characters",
+          "attempts": "2026-12-25T04:47Z to 2026-12-25T06:20Z, no wait for a usage window",
+          "made": "20 of 20 (20 ok), none failed and none refused"
         }
       ],
       "judges": {
         "dotnet": "image experiments-judge-dotnet, service judge-dotnet of judge/compose.yml",
         "java": "image experiments-judge-java, service judge-java of judge/compose.yml",
-        "date": "2026-12-24, after the attempts, by one judge tree"
+        "date": "2026-12-24, after the attempts, by one judge tree; the attempts of claude-opus-5-6-subscription on 2026-12-25, by the same judge tree"
       }
     }
   ],
@@ -274,16 +362,28 @@
       "processorMaxState": "100 %",
       "processorMinState": "5 %",
       "note": "turbo on. The attempts of the tool were made alone; during the attempts of the model the machine was in other use."
+    },
+    {
+      "site": "site-a",
+      "reading": "before",
+      "date": "2026-12-25",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on, read before the attempts of claude-opus-5-6-subscription. The system stack of the tool on the machine was stopped; Whether the machine was in other use during the attempts is not recorded."
     }
   ],
   "deviations": [
     "The 20 cells are the cells of external taken whole in schema (30, the draw of sampling) that runs/2026-12-23-subscription does not hold. That run has the other 10, by the same producers; no input, prompt template or file of a judge differs between the two commits.",
     "Not rehearsed: the population external and the targets EFCore, EclipseLink and MyBatis (rehearsal.notRehearsed).",
-    "The 6 items that returned other rows, all of the tool over external/jpetstore-MyBatis, were read by two raters, agents running Claude Opus 5.6, a model of the measured vendor: 6 yes from both. No person read them."
+    "The 6 items that returned other rows, all of the tool over external/jpetstore-MyBatis, were read by two raters, agents running Claude Opus 5.6, a model of the measured vendor: 6 yes from both. No person read them.",
+    "claude-opus-5-6-subscription was added on 2026-12-25 (addedProducers) with changes in the working tree: its producer file was not committed. Its rehearsal is runs/2026-12-25-rehearsal-subscription-opus, of three cells and one repair; external, benchmark and the targets EFCore, EclipseLink and MyBatis were not rehearsed for it.",
+    "Of the 20 replies of claude-opus-5-6-subscription, 19 name in their report, as context the interface supplied, a note on writing speed or on time estimates. No captured request holds such a text: the context of every request is the four measured blocks. What the vendor adds to a request of this model after the client sent it is not seen by the capture.",
+    "No item of claude-opus-5-6-subscription returned other rows, so none of its items has a reading."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-1-tool": null,
-    "claude-fable-5-2-subscription": "2026-06"
+    "claude-fable-5-2-subscription": "2026-06",
+    "claude-opus-5-6-subscription": "2026-10"
   },
   "judgings": [
     {
@@ -291,6 +391,12 @@
       "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
       "judgeUncommitted": false,
       "verdicts": 80
+    },
+    {
+      "date": "2026-12-25",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 40
     }
   ],
   "raters": {
@@ -302,5 +408,14 @@
       "kind": "model",
       "model": "claude-opus-5-6"
     }
-  }
+  },
+  "addedProducers": [
+    {
+      "producer": "claude-opus-5-6-subscription",
+      "date": "2026-12-25",
+      "commit": "ce06d15408ef5ae20e20ec3e6740bffc7c4707a6",
+      "treeClean": false,
+      "attempts": 1
+    }
+  ]
 }

@@ -1,0 +1,173 @@
+{
+  "attempt": "cb784b67166-claude-opus-5-6-subscription-1",
+  "cell": "cb784b67166",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS d\nINNER JOIN [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[LineNumber] AS [LineNumber],\n       ol.[Quantity] * ol.[UnitPrice] AS [Total]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopOrderLines] AS ol",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS d\nINNER JOIN [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> @parentName\n   OR @parentName IS NULL",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[CompanyId] AS [CompanyId],\n       ol.[OrderId] AS [OrderId],\n       SUM(ol.[Quantity] * ol.[UnitPrice]) AS [Total]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopOrderLines] AS ol\nGROUP BY ol.[CompanyId], ol.[OrderId]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS d\nINNER JOIN [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[ParentDepartmentId] <> @departmentId\n   OR p.[ParentDepartmentId] IS NULL",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[ProductId] AS [ProductId],\n       MAX(ol.[Quantity] * ol.[UnitPrice]) AS [TopLineValue]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopOrderLines] AS ol\nGROUP BY ol.[ProductId]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS d\nINNER JOIN [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nINNER JOIN [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopDepartments] AS g\n    ON g.[DepartmentId] = p.[ParentDepartmentId]\nWHERE g.[Name] <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId],\n       p.[UnitPrice] / 4 AS [Installment]\nFROM [x_cb784b67166_claude_opus_5_6_subscription_1_n].[ShopProducts] AS p",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

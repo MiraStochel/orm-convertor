@@ -1,0 +1,45 @@
+{
+  "attempt": "c75460ef856-claude-opus-5-6-subscription-1",
+  "cell": "c75460ef856",
+  "input": "benchmark/sede-s64855-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede64855.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede64855.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede64855",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select case when posts0_.Body like '%<code>%' then 'yes' else 'no' end as col_0_0_, count(*) as col_1_0_ from x_c75460ef856_claude_opus_5_6_subscription_1_n.Posts posts0_ where posts0_.PostTypeId=1 and posts0_.ViewCount>10 and (posts0_.Score<0 or posts0_.ClosedDate is not null) and posts0_.AnswerCount>0 and posts0_.CreationDate>(select max(posts1_.CreationDate)-30 from x_c75460ef856_claude_opus_5_6_subscription_1_n.Posts posts1_) and  not (exists (select posts2_.Id from x_c75460ef856_claude_opus_5_6_subscription_1_n.Posts posts2_ where posts2_.ParentId=posts0_.Id and posts2_.PostTypeId=2 and (posts2_.Score>0 or posts2_.Id=posts0_.AcceptedAnswerId))) group by case when posts0_.Body like '%<code>%' then 'yes' else 'no' end",
+      "seconds": 2.79,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "attempt": "cadf4588a3a-claude-opus-5-6-subscription-1",
+  "cell": "cadf4588a3a",
+  "input": "adversarial-model/NHibernate-MyBatis-MF1",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindCardNumbers.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name],\n           k.[CardNumber] AS [CardNumber]\n    FROM [x_cadf4588a3a_claude_opus_5_6_subscription_1_n].[ShopCustomers] c\n    INNER JOIN [x_cadf4588a3a_claude_opus_5_6_subscription_1_n].[ShopCards] k ON k.[OwnerId] = c.[CustomerId]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name],\n           p.[Nickname] AS [Nickname]\n    FROM [x_cadf4588a3a_claude_opus_5_6_subscription_1_n].[ShopCustomers] c\n    INNER JOIN [x_cadf4588a3a_claude_opus_5_6_subscription_1_n].[ShopProfiles] p ON p.[ProfileId] = c.[CustomerId]",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

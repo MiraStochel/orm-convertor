@@ -1,0 +1,45 @@
+{
+  "attempt": "c314540a0b1-claude-opus-5-6-subscription-1",
+  "cell": "c314540a0b1",
+  "input": "benchmark/sede-s691445-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Users.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede691445Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede691445Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede691445",
+      "status": "agrees",
+      "expected": 692,
+      "actual": 692,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH\nT as (select\n          CASE\n            WHEN Users.Location LIKE '%,%' THEN LOWER(RTRIM(LTRIM(RIGHT(location, Charindex(',', Reverse(Location))-1))))\n            ELSE LOWER(RTRIM(LTRIM(Location)))\n          END as loc,\n      count(*) as 'count',\n      sum(score) as 'score'\n      from x_c314540a0b1_claude_opus_5_6_subscription_1_n.Posts\n        INNER JOIN x_c314540a0b1_claude_opus_5_6_subscription_1_n.Users ON OwnerUserId = Users.id\n        where Tags like ('%' + ? + '%')\n      group by Location )\nselect loc,\n      sum(count) as total,\n      sum(score) as score,\n\n      CASE\n        when sum(count) = 0 and sum(score) = 0 then 0\n        WHEN sum(count) = 0 and sum(score) > 0 THEN sum(score)\n        when sum(score) = 0 and sum(count) > 0 then 0\n        else sum(score) * 1.0 / sum(count)\n      END as 'degree'\nfrom T group by loc order by score desc",
+      "seconds": 1.12,
+      "notes": ["the key loc is absent from a map row and present in another; read as NULL (MyBatis leaves a NULL column out of a map)"]
+    }
+  ]
+}

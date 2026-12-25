@@ -1,0 +1,53 @@
+{
+  "attempt": "c95d9f79db4-claude-opus-5-6-subscription-1",
+  "cell": "c95d9f79db4",
+  "input": "benchmark/ldbc-ic2-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc2.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 3 classes: Message, Person, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc2",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (20) p1_0.Id,p1_0.FirstName,p1_0.LastName,m1_0.Id,coalesce(m1_0.Content,m1_0.ImageFile),m1_0.CreationDate from x_c95d9f79db4_claude_opus_5_6_subscription_1_n.Person_knows_Person pp1_0 join x_c95d9f79db4_claude_opus_5_6_subscription_1_n.Person p1_0 on p1_0.Id=pp1_0.Person2Id join x_c95d9f79db4_claude_opus_5_6_subscription_1_n.Message m1_0 on m1_0.CreatorPersonId=p1_0.Id where pp1_0.Person1Id=? and m1_0.CreationDate<? order by m1_0.CreationDate desc,m1_0.Id",
+      "seconds": 0.2,
+      "notes": []
+    }
+  ]
+}

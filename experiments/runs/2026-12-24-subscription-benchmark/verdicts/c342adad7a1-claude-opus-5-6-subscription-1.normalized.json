@@ -1,0 +1,69 @@
+{
+  "attempt": "c342adad7a1-claude-opus-5-6-subscription-1",
+  "cell": "c342adad7a1",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "TagClass.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi10.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person0_.Id as col_0_0_, tag5_.Name as col_1_0_, count(distinct message3_.Id) as col_2_0_ from x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person person0_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Place place1_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Place place2_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Message message3_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Message_hasTag_Tag message_ha4_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Tag tag5_ where place1_.Id=person0_.LocationCityId and place2_.Id=place1_.PartOfPlaceId and message3_.CreatorPersonId=person0_.Id and message_ha4_.MessageId=message3_.Id and tag5_.Id=message_ha4_.TagId and place2_.Name=? and person0_.Id<>? and (person0_.Id in (select person_kno8_.Person2Id from x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno6_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno7_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno8_ where person_kno7_.Person1Id=person_kno6_.Person2Id and person_kno8_.Person1Id=person_kno7_.Person2Id and person_kno6_.Person1Id=?) or person0_.Id in (select person_kno12_.Person2Id from x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno9_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno10_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno11_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno12_ where person_kno10_.Person1Id=person_kno9_.Person2Id and person_kno11_.Person1Id=person_kno10_.Person2Id and person_kno12_.Person1Id=person_kno11_.Person2Id and person_kno9_.Person1Id=?)) and (person0_.Id not in  (select person_kno13_.Person2Id from x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno13_ where person_kno13_.Person1Id=?)) and (person0_.Id not in  (select person_kno15_.Person2Id from x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno14_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno15_ where person_kno15_.Person1Id=person_kno14_.Person2Id and person_kno14_.Person1Id=?)) and (exists (select message_ha16_.TagId from x_c342adad7a1_claude_opus_5_6_subscription_1_n.Message_hasTag_Tag message_ha16_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.Tag tag17_, x_c342adad7a1_claude_opus_5_6_subscription_1_n.TagClass tagclass18_ where tag17_.Id=message_ha16_.TagId and tagclass18_.Id=tag17_.TypeTagClassId and message_ha16_.MessageId=message3_.Id and tagclass18_.Name=?)) group by person0_.Id , tag5_.Name order by count(distinct message3_.Id) desc, tag5_.Name asc, person0_.Id asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 3.34,
+      "notes": []
+    }
+  ]
+}

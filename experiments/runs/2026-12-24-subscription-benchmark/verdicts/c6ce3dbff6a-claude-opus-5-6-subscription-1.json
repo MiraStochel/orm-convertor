@@ -1,0 +1,57 @@
+{
+  "attempt": "c6ce3dbff6a-claude-opus-5-6-subscription-1",
+  "cell": "c6ce3dbff6a",
+  "input": "benchmark/fiben-q182-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben182.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben182.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben182",
+      "status": "agrees",
+      "expected": 159997,
+      "actual": 159997,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person3_.HASPERSONNAME as col_0_0_, listedsecu1_.HASTICKERSYMBOL as col_1_0_, listedsecu1_.HASLEGALNAME as col_2_0_, securities0_.HASTYPE as col_3_0_, securities0_.HASSETTLEMENTDATE as col_4_0_ from x_c6ce3dbff6a_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION securities0_, x_c6ce3dbff6a_claude_opus_5_6_subscription_1.LISTEDSECURITY listedsecu1_, x_c6ce3dbff6a_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT financials2_, x_c6ce3dbff6a_claude_opus_5_6_subscription_1.PERSON person3_ where securities0_.REFERSTO=listedsecu1_.LISTEDSECURITYID and securities0_.ISFACILITATEDBY=financials2_.FINANCIALSERVICEACCOUNTID and financials2_.ISMANAGEDBY=person3_.PERSONID and securities0_.HASTYPE='1' and securities0_.HASSETTLEMENTDATE>='2015-01-01 00:00:00.000' and securities0_.HASSETTLEMENTDATE<='2018-12-31 23:59:00.000' and (listedsecu1_.HASTICKERSYMBOL in (select listedsecu5_.HASTICKERSYMBOL from x_c6ce3dbff6a_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION securities4_, x_c6ce3dbff6a_claude_opus_5_6_subscription_1.LISTEDSECURITY listedsecu5_, x_c6ce3dbff6a_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT financials6_, x_c6ce3dbff6a_claude_opus_5_6_subscription_1.PERSON person7_ where securities4_.REFERSTO=listedsecu5_.LISTEDSECURITYID and securities4_.ISFACILITATEDBY=financials6_.FINANCIALSERVICEACCOUNTID and financials6_.ISMANAGEDBY=person7_.PERSONID and securities4_.HASTYPE='2' and securities4_.HASSETTLEMENTDATE>='2015-01-01 00:00:00.000' and securities4_.HASSETTLEMENTDATE<='2018-12-31 23:59:00.000' and person3_.HASPERSONNAME=person7_.HASPERSONNAME))",
+      "seconds": 11.45,
+      "notes": []
+    }
+  ]
+}

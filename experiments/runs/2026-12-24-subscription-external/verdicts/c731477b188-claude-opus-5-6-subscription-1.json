@@ -1,0 +1,340 @@
+{
+  "attempt": "c731477b188-claude-opus-5-6-subscription-1",
+  "cell": "c731477b188",
+  "input": "external/chinook-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlbumRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumRepositoryGetByArtistId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepositoryGetByArtistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ArtistRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ArtistRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CustomerRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CustomerRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerRepositoryGetBySupportRepId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CustomerRepositoryGetBySupportRepId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetReportsTo.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeRepositoryGetReportsTo.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepositoryGetDirectReports.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeRepositoryGetDirectReports.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GenreRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GenreRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetByInvoiceId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetByInvoiceId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetByTrackId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineRepositoryGetByTrackId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetByEmployeeId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceRepositoryGetByEmployeeId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepositoryGetByCustomerId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceRepositoryGetByCustomerId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaTypeRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaTypeRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepositoryGetByTrackId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistRepositoryGetByTrackId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetById.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByAlbumId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetByAlbumId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByGenreId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetByGenreId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByMediaTypeId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetByMediaTypeId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByPlaylistId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetByPlaylistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByArtistId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetByArtistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepositoryGetByInvoiceId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepositoryGetByInvoiceId.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

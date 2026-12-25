@@ -1,0 +1,57 @@
+{
+  "note": "Claude Opus 5.6 through Claude Code, one non-interactive call (claude -p) per attempt under a flat-rate subscription, no tools, no MCP servers, an empty system prompt, every request captured and checked. The working directory is named by the environment variable below: an empty folder outside any repository. measuredContext is empty until it is measured for the version of the client the run pins (attempt make <run> --producer <key> --measure-context). The training cutoff is the training data cutoff the vendor states (month). The cost is the list-price equivalent: the tokens the client reports times the prices below, without cache discounts; the figure the client reports stands in the note as client cost.",
+  "key": "claude-opus-5-6-subscription",
+  "kind": "model",
+  "channel": "subscription",
+  "protocol": "client",
+  "model": "claude-opus-5-6",
+  "version": "claude-opus-5-6",
+  "trainingCutoff": "2026-10",
+  "maxTokens": 128000,
+  "effort": "high",
+  "prices": {
+    "date": "2026-12-25",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "usdPerMillionIn": 4,
+    "usdPerMillionOut": 20
+  },
+  "extra": {
+    "command": "claude",
+    "args": [
+      "-p",
+      "--output-format", "stream-json", "--verbose",
+      "--model", "{model}",
+      "--effort", "{effort}",
+      "--tools", "",
+      "--safe-mode",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--no-session-persistence",
+      "--system-prompt", ""
+    ],
+    "versionArgs": [ "--version" ],
+    "workingDirectoryVariable": "EXPERIMENTS_CLIENT_FOLDER",
+    "environment": {
+      "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "{maxTokens}",
+      "DISABLE_AUTOUPDATER": "1"
+    },
+    "unsetEnvironment": [ "ANTHROPIC_*", "CLAUDE_CODE_*", "CLAUDECODE" ],
+    "keepEnvironment": [ "CLAUDE_CODE_GIT_BASH_PATH" ],
+    "timeoutSeconds": 7200,
+    "capture": true,
+    "upstream": "https://api.anthropic.com",
+    "baseUrlVariable": "ANTHROPIC_BASE_URL",
+    "measuredContext": [
+      { "sha256": "02f6da63f6779d86e3db929474c402a6c50bc790c0590bcf4de4f9be9f85304a", "note": "the header of 2.1.357 beside a prompt of the first round" },
+      { "sha256": "433d7854fa873ff4e782a9d3c1f35ed3fb392383385d401b03b340fa9a403914", "note": "the header of 2.1.357 beside a prompt of repair" },
+      "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
+      "aac93fdf3b5602a98d4ec9dfa7442c315a984ca92bcc9ed5acd6885f1ff5dad8",
+      "8fbdcca6eed2a20ba7ef0ab8176a18ffb19f3fb1887911c1a9f849db20b9755f"
+    ],
+    "volatilePatterns": [],
+    "stopAfterAttempts": 20,
+    "pauseSecondsBetweenAttempts": 5,
+    "stopAtUtilization": 0.95,
+    "stopAtUtilizationOf": { "five_hour": 0.85 }
+  }
+}

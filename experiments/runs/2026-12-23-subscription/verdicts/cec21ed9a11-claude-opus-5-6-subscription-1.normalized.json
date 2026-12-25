@@ -1,0 +1,65 @@
+{
+  "attempt": "cec21ed9a11-claude-opus-5-6-subscription-1",
+  "cell": "cec21ed9a11",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [r].[CompanyId], [r].[OrderId], [r].[LineNumber], [r].[ProductId], [r].[Description], [r].[Quantity], [r].[UnitPrice]\nFROM (\n    SELECT [ol].[CompanyId], [ol].[OrderId], [ol].[LineNumber], [ol].[ProductId], [ol].[Description], [ol].[Quantity], [ol].[UnitPrice],\n        ROW_NUMBER() OVER (\n            PARTITION BY [ol].[ProductId]\n            ORDER BY [ol].[UnitPrice] DESC, [ol].[CompanyId], [ol].[OrderId]) AS [RowNumber]\n    FROM [x_cec21ed9a11_claude_opus_5_6_subscription_1_n].[ShopOrderLines] AS [ol]\n) AS [r]\nWHERE [r].[RowNumber] = 1",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_cec21ed9a11_claude_opus_5_6_subscription_1_n].[ShopProducts] AS [p]\nWHERE [p].[ProductName] LIKE @pattern",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

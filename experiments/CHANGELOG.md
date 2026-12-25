@@ -2,6 +2,19 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry says what changed and why.
 
+## 2026-12-25
+
+- `producers/claude-opus-5-6-subscription.json`: Claude Opus 5.6 through Claude Code, with the settings of `claude-opus-5-5-subscription`, the training cutoff `2026-10` and the price list read on 2026-12-25; `measuredContext` holds the context of Claude Code 2.1.357 beside a request for this model, four blocks of 1935 characters. Reason: the operator's choice of the model for the subscription runs; the vendor lists Claude Opus 5.5 among its legacy models.
+- `runs/2026-12-25-rehearsal-subscription-opus`: the rehearsal of that producer, the three cells and the one repair of `runs/2026-12-23-rehearsal-subscription`, the tool and Claude Opus 5.6, all made and judged; not reported.
+- **Claude Opus 5.6 through Claude Code joined the four subscription runs** by `exp run add-producer` (`METHODOLOGY.md` 10.1), one attempt a cell: 237 requests, all `ok`, none truncated, none failed or refused, every reply judged by the judge tree of the runs; every verdict as received equals the one after normalization. Correct attempts:
+  - `runs/2026-12-23-subscription`, by `external`, `adversarial-model`, `adversarial-tool`, `untranslatable`: `schema` 10 of 10, 13 of 19, 9 of 9, 0 of 4; `few-shot` 10 of 10, 13 of 19, 9 of 9, 0 of 4; `repair` (10 second requests, 32 rows carried) 10 of 10, 19 of 19, 9 of 9, 0 of 4. Of its 59 items with other rows, 46 `yes` and 13 `no`.
+  - `runs/2026-12-24-subscription-docs`: 7 of 7, 11 of 14, 8 of 8, 0 of 4. Of its 21 items with other rows, 14 `yes` and 7 `no`.
+  - `runs/2026-12-24-subscription-external`: 20 of 20, 39 of 39 items; no item with other rows.
+  - `runs/2026-12-24-subscription-benchmark`: 89 of 90, one item rejected (`benchmark/fiben-q199-Dapper` into Hibernate); no item with other rows. The verdict after normalization of `benchmark/fiben-q201-Dapper` into NHibernate is from a judging without a batch, for the cause found on 2026-12-24.
+  - The items with other rows were read by two agents running Claude Opus 5.6, the model the producer measures, with the same readings on all 80; no person read them.
+  - 226 of the 237 reports name, as context the interface supplied, a note on writing speed or on time estimates. No captured request holds such a text; no reply of Claude Fable 5.2 or Claude Opus 5.5 names one. Stated in `deviations` of each run.
+- `drivers/README.md`: the commands of the addition, and its usage as measured: 7.3 hours of requests, 88 USD at the list price, about 6 % of the weekly window of the account. `producers/README.md`: the producer, the source of its values and its measured context.
+
 ## 2026-12-24
 
 - `runs/2026-12-24-subscription-benchmark`: the subscription run of `benchmark`: 90 cells (the quota 5 a stratum, `schema`), one attempt a cell, the tool `2.5.1` and Claude Fable 5.2 through Claude Code. 90 of 90 attempts made, all `ok`; 360 verdicts. Correct attempts after normalization: the tool 87 of 90, Claude Fable 5.2 87 of 90 (86 as received). No item returned other rows: the tool has 2 items not delivered and 1 rejected, the model 3 rejected. Frozen on a clean tree.

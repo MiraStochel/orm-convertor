@@ -1,0 +1,400 @@
+{
+  "attempt": "c08b97cc189-claude-opus-5-6-subscription-1",
+  "cell": "c08b97cc189",
+  "input": "external/keycloak-Hibernate",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Entities.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Entities.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetClientByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAlwaysDisplayInConsoleClientsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAlwaysDisplayInConsoleClients.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindClientIdByClientIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClientIdByClientId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindClientByClientIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClientByClientId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ClientScopeClientMappingIdsByClientQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientScopeClientMappingIdsByClient.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetClientScopeIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientScopeIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetClientScopesByProtocolQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientScopesByProtocol.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CredentialByUserQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CredentialByUser.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUser.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserAndProviderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserAndProvider.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindUserByFederatedIdentityAndRealmQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUserByFederatedIdentityAndRealm.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetGroupAttributesByNameAndValueQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetGroupAttributesByNameAndValue.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetGroupIdsByParentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetGroupIdsByParent.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetChildGroupIdsByParentIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetChildGroupIdsByParentIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GroupHasRoleQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupHasRole.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GroupRoleMappingsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappings.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GroupRoleMappingIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappingIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetClientRolesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientRoles.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetClientRoleIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientRoleIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetClientRoleByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientRoleByName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetClientRoleIdByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientRoleIdByName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchForClientRolesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchForClientRoles.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmRolesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoles.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmRoleIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoleIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmRoleByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoleByName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmRoleIdByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoleIdByName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchForRealmRolesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchForRealmRoles.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRoleIdsFromIdListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleIdsFromIdList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRoleIdsByNameContainingFromIdListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleIdsByNameContainingFromIdList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetChildRolesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetChildRoles.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetChildRolesFromParentIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetChildRolesFromParentIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserConsentByUserAndClientQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentByUserAndClient.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserConsentByUserAndExternalClientQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentByUserAndExternalClient.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserConsentsByUserQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentsByUser.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmUserByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmUserByEmailQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByEmail.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmUserByLastNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByLastName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmUserByFirstLastNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByFirstLastName.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmUserByServiceAccountQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByServiceAccount.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndValueQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndValue.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndLongValueQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndLongValue.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserMemberOfQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserMemberOf.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserGroupMembershipQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserGroupMembership.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserCountInGroupsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserCountInGroups.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserHasRoleQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserHasRole.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserRoleMappingsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserRoleMappings.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "UserRoleMappingIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserRoleMappingIds.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

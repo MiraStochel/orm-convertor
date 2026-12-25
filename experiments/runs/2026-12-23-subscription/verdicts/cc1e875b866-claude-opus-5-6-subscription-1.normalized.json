@@ -1,0 +1,341 @@
+{
+  "attempt": "cc1e875b866-claude-opus-5-6-subscription-1",
+  "cell": "cc1e875b866",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Signon.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Profile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BannerData.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Inventory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Supplier.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderStatus.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "JPetStore.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetSequence.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select signon1_.username as col_0_0_, account0_.email as col_1_0_, account0_.firstname as col_2_0_, account0_.lastname as col_3_0_, account0_.status as col_4_0_, account0_.addr1 as col_5_0_, account0_.addr2 as col_6_0_, account0_.city as col_7_0_, account0_.state as col_8_0_, account0_.zip as col_9_0_, account0_.country as col_10_0_, account0_.phone as col_11_0_, profile2_.langpref as col_12_0_, profile2_.favcategory as col_13_0_, profile2_.mylistopt as col_14_0_, profile2_.banneropt as col_15_0_, bannerdata3_.bannername as col_16_0_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.account account0_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.signon signon1_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.profile profile2_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.bannerdata bannerdata3_ where signon1_.username=account0_.userid and profile2_.userid=account0_.userid and profile2_.favcategory=bannerdata3_.favcategory and account0_.userid=?",
+      "seconds": 0.32,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select signon1_.username as col_0_0_, account0_.email as col_1_0_, account0_.firstname as col_2_0_, account0_.lastname as col_3_0_, account0_.status as col_4_0_, account0_.addr1 as col_5_0_, account0_.addr2 as col_6_0_, account0_.city as col_7_0_, account0_.state as col_8_0_, account0_.zip as col_9_0_, account0_.country as col_10_0_, account0_.phone as col_11_0_, profile2_.langpref as col_12_0_, profile2_.favcategory as col_13_0_, profile2_.mylistopt as col_14_0_, profile2_.banneropt as col_15_0_, bannerdata3_.bannername as col_16_0_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.account account0_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.signon signon1_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.profile profile2_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.bannerdata bannerdata3_ where signon1_.username=account0_.userid and profile2_.userid=account0_.userid and profile2_.favcategory=bannerdata3_.favcategory and account0_.userid=? and signon1_.password=?",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_4_, category0_.name as name2_4_, category0_.descn as descn3_4_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.category category0_ where category0_.catid=?",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_4_, category0_.name as name2_4_, category0_.descn as descn3_4_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.category category0_",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemid as itemid1_6_, product1_.productid as productid1_5_1_, item0_.listprice as listprice2_6_, item0_.unitcost as unitcost3_6_, item0_.supplier as supplier4_6_, item0_.status as status5_6_, item0_.attr1 as attr6_6_, item0_.attr2 as attr7_6_, item0_.attr3 as attr8_6_, item0_.attr4 as attr9_6_, item0_.attr5 as attr10_6_, item0_.productid as productid11_6_, product1_.category as category2_5_1_, product1_.name as name3_5_1_, product1_.descn as descn4_5_1_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.item item0_ inner join x_cc1e875b866_claude_opus_5_6_subscription_1_n.product product1_ on item0_.productid=product1_.productid where item0_.productid=?",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemid as col_0_0_, item0_.listprice as col_1_0_, item0_.unitcost as col_2_0_, item0_.supplier as col_3_0_, product1_.productid as col_4_0_, item0_.status as col_5_0_, item0_.attr1 as col_6_0_, item0_.attr2 as col_7_0_, item0_.attr3 as col_8_0_, item0_.attr4 as col_9_0_, item0_.attr5 as col_10_0_, inventory2_.qty as col_11_0_, product1_.productid as productid1_5_, product1_.category as category2_5_, product1_.name as name3_5_, product1_.descn as descn4_5_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.item item0_ inner join x_cc1e875b866_claude_opus_5_6_subscription_1_n.product product1_ on item0_.productid=product1_.productid, x_cc1e875b866_claude_opus_5_6_subscription_1_n.inventory inventory2_ where inventory2_.itemid=item0_.itemid and item0_.itemid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select inventory0_.qty as col_0_0_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.inventory inventory0_ where inventory0_.itemid=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select lineitem0_.orderid as orderid1_9_, lineitem0_.linenum as linenum2_9_, lineitem0_.itemid as itemid3_9_, lineitem0_.quantity as quantity4_9_, lineitem0_.unitprice as unitprice5_9_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.lineitem lineitem0_ where lineitem0_.orderid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.billaddr1 as col_0_0_, order0_.billaddr2 as col_1_0_, order0_.billcity as col_2_0_, order0_.billcountry as col_3_0_, order0_.billstate as col_4_0_, order0_.billtofirstname as col_5_0_, order0_.billtolastname as col_6_0_, order0_.billzip as col_7_0_, order0_.shipaddr1 as col_8_0_, order0_.shipaddr2 as col_9_0_, order0_.shipcity as col_10_0_, order0_.shipcountry as col_11_0_, order0_.shipstate as col_12_0_, order0_.shiptofirstname as col_13_0_, order0_.shiptolastname as col_14_0_, order0_.shipzip as col_15_0_, order0_.cardtype as col_16_0_, order0_.courier as col_17_0_, order0_.creditcard as col_18_0_, order0_.exprdate as col_19_0_, order0_.locale as col_20_0_, order0_.orderdate as col_21_0_, order0_.orderid as col_22_0_, order0_.totalprice as col_23_0_, order0_.userid as col_24_0_, orderstatu1_.status as col_25_0_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.orders order0_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.orderstatus orderstatu1_ where orderstatu1_.orderid=order0_.orderid and order0_.orderid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.billaddr1 as col_0_0_, order0_.billaddr2 as col_1_0_, order0_.billcity as col_2_0_, order0_.billcountry as col_3_0_, order0_.billstate as col_4_0_, order0_.billtofirstname as col_5_0_, order0_.billtolastname as col_6_0_, order0_.billzip as col_7_0_, order0_.shipaddr1 as col_8_0_, order0_.shipaddr2 as col_9_0_, order0_.shipcity as col_10_0_, order0_.shipcountry as col_11_0_, order0_.shipstate as col_12_0_, order0_.shiptofirstname as col_13_0_, order0_.shiptolastname as col_14_0_, order0_.shipzip as col_15_0_, order0_.cardtype as col_16_0_, order0_.courier as col_17_0_, order0_.creditcard as col_18_0_, order0_.exprdate as col_19_0_, order0_.locale as col_20_0_, order0_.orderdate as col_21_0_, order0_.orderid as col_22_0_, order0_.totalprice as col_23_0_, order0_.userid as col_24_0_, orderstatu1_.status as col_25_0_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.orders order0_, x_cc1e875b866_claude_opus_5_6_subscription_1_n.orderstatus orderstatu1_ where orderstatu1_.orderid=order0_.orderid and order0_.userid=? order by order0_.orderdate",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.category as category2_5_, product0_.name as name3_5_, product0_.descn as descn4_5_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.product product0_ where product0_.productid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.category as category2_5_, product0_.name as name3_5_, product0_.descn as descn4_5_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.product product0_ where product0_.category=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.category as category2_5_, product0_.name as name3_5_, product0_.descn as descn4_5_ from x_cc1e875b866_claude_opus_5_6_subscription_1_n.product product0_ where lower(product0_.name) like ?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "attempt": "ca616871e92-claude-opus-5-6-subscription-1",
+  "cell": "ca616871e92",
+  "input": "benchmark/fiben-q137-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EXPENSE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben137.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben137.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben137",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(oOuterCorporation.HASLEGALNAME) AS AggResult1\nFROM [x_ca616871e92_claude_opus_5_6_subscription_1_n].[CORPORATION] oOuterCorporation\nWHERE oOuterCorporation.HASLEGALNAME IN (\n    SELECT oCorporation.HASLEGALNAME AS oCorporation_hasLegalName\n    FROM [x_ca616871e92_claude_opus_5_6_subscription_1_n].[EXPENSE] oExpense\n    INNER JOIN [x_ca616871e92_claude_opus_5_6_subscription_1_n].[ELEMENTOFFINANCIALSTATEMENT] ElementOfFinancialStatement1 ON oExpense.EXPENSEID = ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n    INNER JOIN [x_ca616871e92_claude_opus_5_6_subscription_1_n].[ELEMENTSOFFINANCIALREPORT] ElementsOfFinancialReport1 ON ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID = ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n    INNER JOIN [x_ca616871e92_claude_opus_5_6_subscription_1_n].[FINANCIALREPORT] FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF = FinancialReport1.FINANCIALREPORTID\n    INNER JOIN [x_ca616871e92_claude_opus_5_6_subscription_1_n].[CORPORATION] oCorporation ON FinancialReport1.ISPROVIDEDBY = oCorporation.CORPORATIONID\n    WHERE ElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n      AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2015\n      AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2015\n    GROUP BY oCorporation.HASLEGALNAME\n    HAVING AVG(ElementOfFinancialStatement1.HASMETRICVALUE) > 1.0E5)\n",
+      "seconds": 0.34,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "attempt": "cf2ac832d1e-claude-opus-5-6-subscription-1",
+  "cell": "cf2ac832d1e",
+  "input": "benchmark/ldbc-bi11-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcBi11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi11.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi11",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @country nvarchar(5) = N'India';\nDECLARE @startDate datetime = '2010-06-01T00:00:00.000';\nDECLARE @endDate datetime = '2011-06-01T00:00:00.000';\n\nSELECT CAST([s].[Value] AS int) AS [TriangleCount]\nFROM (\n    SELECT COUNT(*) AS [Value]\n    FROM [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Person_knows_Person] AS kab\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Person_knows_Person] AS kbc ON kbc.Person1Id = kab.Person2Id\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Person_knows_Person] AS kca ON kca.Person1Id = kbc.Person2Id AND kca.Person2Id = kab.Person1Id\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Person] AS a ON a.Id = kab.Person1Id\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Person] AS b ON b.Id = kbc.Person1Id\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Person] AS c ON c.Id = kca.Person1Id\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Place] AS ca ON ca.Id = a.LocationCityId\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Place] AS cb ON cb.Id = b.LocationCityId\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Place] AS cc ON cc.Id = c.LocationCityId\n    JOIN [x_cf2ac832d1e_claude_opus_5_6_subscription_1].[Place] AS co ON co.Id = ca.PartOfPlaceId\n    WHERE co.Name = @country\n      AND cb.PartOfPlaceId = co.Id AND cc.PartOfPlaceId = co.Id\n      AND a.Id < b.Id AND b.Id < c.Id\n      AND kab.CreationDate >= @startDate AND kab.CreationDate <= @endDate\n      AND kbc.CreationDate >= @startDate AND kbc.CreationDate <= @endDate\n      AND kca.CreationDate >= @startDate AND kca.CreationDate <= @endDate\n) AS [s]",
+      "seconds": 4.84,
+      "notes": []
+    }
+  ]
+}

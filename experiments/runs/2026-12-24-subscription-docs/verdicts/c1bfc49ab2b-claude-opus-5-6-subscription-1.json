@@ -1,0 +1,150 @@
+{
+  "attempt": "c1bfc49ab2b-claude-opus-5-6-subscription-1",
+  "cell": "c1bfc49ab2b",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CardPayment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BankTransfer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PaymentRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsForReview.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersInWeek.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOpenOrderCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 4,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 250.00, "4242"],
+        [3, 3, 45.00, "1111"],
+        [4, 4, 600.00, "0005"],
+        [6, 5, 730.00, null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount], p.[CardLast4]\nFROM [x_c1bfc49ab2b_claude_opus_5_6_subscription_1].[Payments] AS p\nWHERE p.[PaymentType] = N'CARD'\n  AND p.[Amount] >= @minAmount",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [6, 5, 730.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount]\nFROM [x_c1bfc49ab2b_claude_opus_5_6_subscription_1].[Payments] AS p\nWHERE p.[Amount] >= @limit",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[PaymentId], p.[OrderId], p.[Amount]\nFROM [x_c1bfc49ab2b_claude_opus_5_6_subscription_1].[Payments] AS p\nWHERE p.[OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "differs",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [
+        [7, 2, "2025-04-03T10:15:00.000", false],
+        [8, 3, "2024-04-05T16:20:00.000", true]
+      ],
+      "extraRows": [
+        [2, 2, "2025-01-03T09:00:00.000", false],
+        [4, 3, "2023-01-01T11:00:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c1bfc49ab2b_claude_opus_5_6_subscription_1].[ShopOrders] AS o\nWHERE DATEPART(week, o.[PlacedAt]) = @week",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c1bfc49ab2b_claude_opus_5_6_subscription_1].[ShopOrders] AS o\nWHERE o.[CustomerId] = @customerId\nORDER BY o.[PlacedAt]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[CustomerId] AS [CustomerId], COUNT_BIG(o.[OrderId]) AS [OpenOrders]\nFROM [x_c1bfc49ab2b_claude_opus_5_6_subscription_1].[ShopOrders] AS o\nWHERE o.[IsCancelled] = 0\nGROUP BY o.[CustomerId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

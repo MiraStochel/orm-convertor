@@ -1,0 +1,53 @@
+{
+  "attempt": "cb54865377d-claude-opus-5-6-subscription-1",
+  "cell": "cb54865377d",
+  "input": "benchmark/fiben-q113-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALMARKET.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben113Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben113Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben113",
+      "status": "agrees",
+      "expected": 2021,
+      "actual": 2021,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oMonetaryAmount.HASAMOUNT AS oMonetaryAmount_hasAmount, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName\n        FROM x_cb54865377d_claude_opus_5_6_subscription_1_n.LISTEDSECURITY oListedSecurity\n        INNER JOIN x_cb54865377d_claude_opus_5_6_subscription_1_n.MONETARYAMOUNT oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE = oMonetaryAmount.MONETARYAMOUNTID\n        WHERE oMonetaryAmount.HASAMOUNT > (\n            SELECT oInnerMonetaryAmount.HASAMOUNT AS oInnerMonetaryAmount_hasAmount\n            FROM x_cb54865377d_claude_opus_5_6_subscription_1_n.LISTEDSECURITY oInnerListedSecurity\n            INNER JOIN x_cb54865377d_claude_opus_5_6_subscription_1_n.MONETARYAMOUNT oInnerMonetaryAmount ON oInnerListedSecurity.HASLASTTRADEDVALUE = oInnerMonetaryAmount.MONETARYAMOUNTID\n            INNER JOIN x_cb54865377d_claude_opus_5_6_subscription_1_n.SECURITY oInnerSecurity ON oInnerListedSecurity.LISTEDSECURITYID = oInnerSecurity.SECURITYID\n            INNER JOIN x_cb54865377d_claude_opus_5_6_subscription_1_n.FINANCIALMARKET oInnerFinancialMarket ON oInnerSecurity.ISTRADEDON = oInnerFinancialMarket.FINANCIALMARKETID\n            WHERE oInnerListedSecurity.HASTICKERSYMBOL = 'ADBE'\n        )",
+      "seconds": 0.06,
+      "notes": []
+    }
+  ]
+}

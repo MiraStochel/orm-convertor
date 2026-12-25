@@ -1,0 +1,177 @@
+{
+  "attempt": "c84f4c6460f-claude-opus-5-6-subscription-1",
+  "cell": "c84f4c6460f",
+  "input": "adversarial-model/Dapper-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindProductLineCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineCounts.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindActiveSkus.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindActiveSkus.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPricesWithHandlingFee.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductLineCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_, (select count(*) from x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopOrderLines shoporderl1_ where shoporderl1_.ProductId=shopproduc0_.ProductId) as col_2_0_ from x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopProducts shopproduc0_",
+      "seconds": 0.24,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.LineNumber as col_0_0_, shoporderl0_.UnitPrice*shoporderl0_.Quantity as col_1_0_ from x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopOrderLines shoporderl0_",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindActiveSkus",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\nFROM x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopProducts AS p\nWHERE p.IsDiscontinued = 0",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.CompanyId as col_0_0_, shoporderl0_.OrderId as col_1_0_, sum(shoporderl0_.UnitPrice*shoporderl0_.Quantity) as col_2_0_ from x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopOrderLines shoporderl0_ group by shoporderl0_.CompanyId , shoporderl0_.OrderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.UnitPrice/4 as col_1_0_ from x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopProducts shopproduc0_ where shopproduc0_.IsDiscontinued=0",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.ProductId as col_0_0_, max(shoporderl0_.UnitPrice*shoporderl0_.Quantity) as col_1_0_ from x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPricesWithHandlingFee",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.UnitPrice+5 as col_1_0_ from x_c84f4c6460f_claude_opus_5_6_subscription_1_n.ShopProducts shopproduc0_",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "attempt": "c37f122d7e2-claude-opus-5-6-subscription-1",
+  "cell": "c37f122d7e2",
+  "input": "benchmark/fiben-q232-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "REVENUE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben232.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben232",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [i].[HASFORMALNAME] AS [oIndustrySectorClassifier_hasFormalName], [c].[HASLEGALNAME] AS [oCorporation_hasLegalName], [e].[HASMETRICVALUE] AS [oRevenue_hasMetricValue]\nFROM [x_c37f122d7e2_claude_opus_5_6_subscription_1].[REVENUE] AS [r]\nINNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[ELEMENTOFFINANCIALSTATEMENT] AS [e] ON [r].[REVENUEID] = [e].[ELEMENTOFFINANCIALSTATEMENTID]\nINNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[ELEMENTSOFFINANCIALREPORT] AS [e0] ON [e].[ELEMENTOFFINANCIALSTATEMENTID] = [e0].[ELEMENTSOFFINANCIALREPORTID]\nINNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[FINANCIALREPORT] AS [f] ON [e0].[ISMEMBEROF] = [f].[FINANCIALREPORTID]\nINNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[CORPORATION] AS [c] ON [f].[ISPROVIDEDBY] = [c].[CORPORATIONID]\nINNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[INDUSTRYSECTORCLASSIFIER] AS [i] ON [c].[ISCLASSIFIEDBY] = [i].[INDUSTRYSECTORCLASSIFIERID]\nWHERE [e].[APPLICABLEPERIOD] = N'yearly' AND [e].[HASMETRICYEARFISCAL] >= CAST(2019 AS bigint) AND [e].[HASMETRICYEARFISCAL] <= CAST(2019 AS bigint) AND [i].[HASFORMALNAME] = N'Services' AND [e].[HASMETRICVALUE] > (\n    SELECT AVG([e1].[HASMETRICVALUE])\n    FROM [x_c37f122d7e2_claude_opus_5_6_subscription_1].[REVENUE] AS [r0]\n    INNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[ELEMENTOFFINANCIALSTATEMENT] AS [e1] ON [r0].[REVENUEID] = [e1].[ELEMENTOFFINANCIALSTATEMENTID]\n    INNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[ELEMENTSOFFINANCIALREPORT] AS [e2] ON [e1].[ELEMENTOFFINANCIALSTATEMENTID] = [e2].[ELEMENTSOFFINANCIALREPORTID]\n    INNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[FINANCIALREPORT] AS [f0] ON [e2].[ISMEMBEROF] = [f0].[FINANCIALREPORTID]\n    INNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[CORPORATION] AS [c0] ON [f0].[ISPROVIDEDBY] = [c0].[CORPORATIONID]\n    INNER JOIN [x_c37f122d7e2_claude_opus_5_6_subscription_1].[INDUSTRYSECTORCLASSIFIER] AS [i0] ON [c0].[ISCLASSIFIEDBY] = [i0].[INDUSTRYSECTORCLASSIFIERID]\n    WHERE [i0].[HASFORMALNAME] IS NOT NULL AND [i].[HASFORMALNAME] = [i0].[HASFORMALNAME] AND [e1].[APPLICABLEPERIOD] = N'yearly' AND [e1].[HASMETRICYEARFISCAL] >= CAST(2018 AS bigint) AND [e1].[HASMETRICYEARFISCAL] <= CAST(2018 AS bigint))",
+      "seconds": 1.05,
+      "notes": []
+    }
+  ]
+}

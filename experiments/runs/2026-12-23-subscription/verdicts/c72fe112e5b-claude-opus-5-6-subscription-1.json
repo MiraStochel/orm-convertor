@@ -1,0 +1,107 @@
+{
+  "attempt": "c72fe112e5b-claude-opus-5-6-subscription-1",
+  "cell": "c72fe112e5b",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroupQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindSettingValueQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLineAmountsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductVersionsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Could not determine type for: Shop.Binary, Attempt_x_c72fe112e5b_claude_opus_5_6_subscription_1, for columns: NHibernate.Mapping.Column(Version)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Could not determine type for: Shop.Binary, Attempt_x_c72fe112e5b_claude_opus_5_6_subscription_1, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Could not determine type for: Shop.Binary, Attempt_x_c72fe112e5b_claude_opus_5_6_subscription_1, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Could not determine type for: Shop.Binary, Attempt_x_c72fe112e5b_claude_opus_5_6_subscription_1, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Could not determine type for: Shop.Binary, Attempt_x_c72fe112e5b_claude_opus_5_6_subscription_1, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

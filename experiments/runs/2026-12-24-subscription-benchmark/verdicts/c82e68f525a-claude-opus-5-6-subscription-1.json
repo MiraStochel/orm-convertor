@@ -1,0 +1,49 @@
+{
+  "attempt": "c82e68f525a-claude-opus-5-6-subscription-1",
+  "cell": "c82e68f525a",
+  "input": "benchmark/ldbc-ic13-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc13.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Person, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc13",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Step AS (\n    SELECT k.Person1Id AS FromPersonId, k.Person2Id AS ToPersonId, 1 AS Steps\n    FROM x_c82e68f525a_claude_opus_5_6_subscription_1.Person_knows_Person AS k\n    UNION ALL\n    SELECT p.Id AS FromPersonId, p.Id AS ToPersonId, 0 AS Steps\n    FROM x_c82e68f525a_claude_opus_5_6_subscription_1.Person AS p),\nL0 AS (\n    SELECT p.Id AS PersonId, 0 AS Steps\n    FROM x_c82e68f525a_claude_opus_5_6_subscription_1.Person AS p\n    WHERE p.Id = ?),\nL1 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L0 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL2 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L1 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL3 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L2 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL4 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L3 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL5 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L4 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId)\nSELECT COALESCE(l.Steps, -1) AS ShortestPathLength\nFROM x_c82e68f525a_claude_opus_5_6_subscription_1.Person AS p\nLEFT JOIN L5 AS l ON l.PersonId = p.Id\nWHERE p.Id = ?\n\tbind => [4398046513938, 96]",
+      "seconds": 0.2,
+      "notes": []
+    }
+  ]
+}

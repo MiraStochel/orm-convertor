@@ -1,0 +1,57 @@
+{
+  "attempt": "c4900f12f10-claude-opus-5-6-subscription-1",
+  "cell": "c4900f12f10",
+  "input": "benchmark/fiben-q186-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben186.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben186.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben186",
+      "status": "agrees",
+      "expected": 42,
+      "actual": 42,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select securities0_.HASTYPE as col_0_0_, financials1_.HASACCOUNTNUMBER as col_1_0_, listedsecu3_.HASTICKERSYMBOL as col_2_0_, listedsecu3_.HASLEGALNAME as col_3_0_, person2_.HASPERSONNAME as col_4_0_ from x_c4900f12f10_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION securities0_, x_c4900f12f10_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT financials1_, x_c4900f12f10_claude_opus_5_6_subscription_1.PERSON person2_, x_c4900f12f10_claude_opus_5_6_subscription_1.LISTEDSECURITY listedsecu3_ where securities0_.ISFACILITATEDBY=financials1_.FINANCIALSERVICEACCOUNTID and financials1_.ISMANAGEDBY=person2_.PERSONID and securities0_.REFERSTO=listedsecu3_.LISTEDSECURITYID and securities0_.HASTYPE='1' and listedsecu3_.HASLEGALNAME='International Business Machines Corporation' and (financials1_.HASACCOUNTNUMBER not in  (select financials1_.HASACCOUNTNUMBER from x_c4900f12f10_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION securities4_, x_c4900f12f10_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT financials5_, x_c4900f12f10_claude_opus_5_6_subscription_1.PERSON person6_, x_c4900f12f10_claude_opus_5_6_subscription_1.LISTEDSECURITY listedsecu7_ where securities4_.ISFACILITATEDBY=financials5_.FINANCIALSERVICEACCOUNTID and financials5_.ISMANAGEDBY=person6_.PERSONID and securities4_.REFERSTO=listedsecu7_.LISTEDSECURITYID and securities4_.HASTYPE='2' and person2_.HASPERSONNAME=person6_.HASPERSONNAME and listedsecu3_.HASTICKERSYMBOL=listedsecu7_.HASTICKERSYMBOL))",
+      "seconds": 0.27,
+      "notes": []
+    }
+  ]
+}

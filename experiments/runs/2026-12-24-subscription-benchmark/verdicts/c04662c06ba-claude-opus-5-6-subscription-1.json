@@ -1,0 +1,73 @@
+{
+  "attempt": "c04662c06ba-claude-opus-5-6-subscription-1",
+  "cell": "c04662c06ba",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_TagId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcBi10.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: Message, Message_hasTag_Tag, Person, Person_knows_Person, Place, Tag, TagClass"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Id, t1.Name, COUNT(DISTINCT(t2.Id)) FROM x_c04662c06ba_claude_opus_5_6_subscription_1.Message_hasTag_Tag t5, x_c04662c06ba_claude_opus_5_6_subscription_1.Place t4, x_c04662c06ba_claude_opus_5_6_subscription_1.Place t3, x_c04662c06ba_claude_opus_5_6_subscription_1.Message t2, x_c04662c06ba_claude_opus_5_6_subscription_1.Tag t1, x_c04662c06ba_claude_opus_5_6_subscription_1.Person t0 WHERE (((((((((((t3.Id = t0.LocationCityId) AND (t4.Id = t3.PartOfPlaceId)) AND (t2.CreatorPersonId = t0.Id)) AND (t5.MessageId = t2.Id)) AND (t1.Id = t5.TagId)) AND (t4.Name = ?)) AND (t0.Id <> ?)) AND (t0.Id IN (SELECT t6.Person2Id FROM x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t8, x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t7, x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t6 WHERE (((t7.Person1Id = t8.Person2Id) AND (t6.Person1Id = t7.Person2Id)) AND (t8.Person1Id = ?))) OR t0.Id IN (SELECT t9.Person2Id FROM x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t12, x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t11, x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t10, x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t9 WHERE ((((t10.Person1Id = t12.Person2Id) AND (t11.Person1Id = t10.Person2Id)) AND (t9.Person1Id = t11.Person2Id)) AND (t12.Person1Id = ?))))) AND t0.Id NOT IN (SELECT t13.Person2Id FROM x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t13 WHERE (t13.Person1Id = ?))) AND t0.Id NOT IN (SELECT t14.Person2Id FROM x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t15, x_c04662c06ba_claude_opus_5_6_subscription_1.Person_knows_Person t14 WHERE ((t14.Person1Id = t15.Person2Id) AND (t15.Person1Id = ?)))) AND EXISTS (SELECT ? FROM x_c04662c06ba_claude_opus_5_6_subscription_1.Tag t16, x_c04662c06ba_claude_opus_5_6_subscription_1.Message_hasTag_Tag t18, x_c04662c06ba_claude_opus_5_6_subscription_1.TagClass t17 WHERE ((((t16.Id = t18.TagId) AND (t17.Id = t16.TypeTagClassId)) AND (t18.MessageId = t2.Id)) AND (t17.Name = ?)))) GROUP BY t0.Id, t1.Name ORDER BY COUNT(DISTINCT(t2.Id)) DESC, t1.Name ASC, t0.Id ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [China, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 1, MusicalArtist, 0, 100]",
+      "seconds": 2.49,
+      "notes": []
+    }
+  ]
+}

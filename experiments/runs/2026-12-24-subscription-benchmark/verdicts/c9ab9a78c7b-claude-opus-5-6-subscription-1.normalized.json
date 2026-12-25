@@ -1,0 +1,45 @@
+{
+  "attempt": "c9ab9a78c7b-claude-opus-5-6-subscription-1",
+  "cell": "c9ab9a78c7b",
+  "input": "benchmark/fiben-q11-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben11.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: LISTEDSECURITY, MONETARYAMOUNT"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben11",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (?) max(m1_0.HASAMOUNT) from x_c9ab9a78c7b_claude_opus_5_6_subscription_1_n.LISTEDSECURITY l1_0 join x_c9ab9a78c7b_claude_opus_5_6_subscription_1_n.MONETARYAMOUNT m1_0 on l1_0.HASLASTTRADEDVALUE=m1_0.MONETARYAMOUNTID where l1_0.HASTICKERSYMBOL='MSFT' order by 1 desc",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "cae93cabf6c-claude-opus-5-6-subscription-1",
+  "cell": "cae93cabf6c",
+  "input": "adversarial-model/EFCore-Dapper-MF1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Address.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersInCity.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[CustomerId], [c].[Name]\nFROM [x_cae93cabf6c_claude_opus_5_6_subscription_1].[Customers] AS [c]\nWHERE [c].[City] = @city OR ([c].[City] IS NULL AND @city IS NULL)",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

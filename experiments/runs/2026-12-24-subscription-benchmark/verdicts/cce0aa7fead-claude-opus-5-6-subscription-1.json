@@ -1,0 +1,53 @@
+{
+  "attempt": "cce0aa7fead-claude-opus-5-6-subscription-1",
+  "cell": "cce0aa7fead",
+  "input": "benchmark/sede-s1083024-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PostTags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sede.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede1083024.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede1083024.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede1083024",
+      "status": "agrees",
+      "expected": 523,
+      "actual": 523,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select posts0_.Id as col_0_0_, tags2_.TagName as col_1_0_ from x_cce0aa7fead_claude_opus_5_6_subscription_1.Posts posts0_, x_cce0aa7fead_claude_opus_5_6_subscription_1.PostTags posttags1_, x_cce0aa7fead_claude_opus_5_6_subscription_1.Tags tags2_ where (posts0_.Id in (select posts3_.Id from x_cce0aa7fead_claude_opus_5_6_subscription_1.Posts posts3_, x_cce0aa7fead_claude_opus_5_6_subscription_1.PostTags posttags4_, x_cce0aa7fead_claude_opus_5_6_subscription_1.Tags tags5_ where posts3_.Id=posttags4_.PostId and posttags4_.TagId=tags5_.Id and (tags5_.TagName like '%devops%' or tags5_.TagName like '%cloud%'))) and posts0_.Id=posttags1_.PostId and posttags1_.TagId=tags2_.Id order by posts0_.Id, tags2_.TagName",
+      "seconds": 0.69,
+      "notes": []
+    }
+  ]
+}

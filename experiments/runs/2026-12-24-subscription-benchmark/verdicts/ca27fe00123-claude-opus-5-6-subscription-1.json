@@ -1,0 +1,53 @@
+{
+  "attempt": "ca27fe00123-claude-opus-5-6-subscription-1",
+  "cell": "ca27fe00123",
+  "input": "benchmark/fiben-q116-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben116.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben116.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, LISTEDSECURITY, PERSON, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben116",
+      "status": "agrees",
+      "expected": 184,
+      "actual": 184,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.HASPERSONNAME, t1.HASTICKERSYMBOL, t1.HASLEGALNAME, t2.HASTYPE, t2.HASSETTLEMENTDATE, t2.HASCOUNT FROM x_ca27fe00123_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT t3, x_ca27fe00123_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION t2, x_ca27fe00123_claude_opus_5_6_subscription_1.LISTEDSECURITY t1, x_ca27fe00123_claude_opus_5_6_subscription_1.PERSON t0 WHERE (((((((t2.REFERSTO = t1.LISTEDSECURITYID) AND (t2.ISFACILITATEDBY = t3.FINANCIALSERVICEACCOUNTID)) AND (t3.ISOWNEDBY = t0.PERSONID)) AND (t2.HASTYPE = ?)) AND (t2.HASSETTLEMENTDATE >= {ts '2016-01-01 00:00:00.000'})) AND (t2.HASSETTLEMENTDATE <= {ts '2016-12-31 23:59:00.000'})) AND t1.HASLEGALNAME IN (SELECT t4.HASLEGALNAME FROM x_ca27fe00123_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION t7, x_ca27fe00123_claude_opus_5_6_subscription_1.PERSON t6, x_ca27fe00123_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT t5, x_ca27fe00123_claude_opus_5_6_subscription_1.LISTEDSECURITY t4 WHERE (((((((t7.REFERSTO = t4.LISTEDSECURITYID) AND (t7.ISFACILITATEDBY = t5.FINANCIALSERVICEACCOUNTID)) AND (t5.ISOWNEDBY = t6.PERSONID)) AND (t7.HASTYPE = ?)) AND (t6.HASPERSONNAME = ?)) AND (t7.HASSETTLEMENTDATE >= {ts '2016-01-01 00:00:00.000'})) AND (t7.HASSETTLEMENTDATE <= {ts '2016-12-31 23:59:00.000'}))))\n\tbind => [1, 1, Koji Lucas]",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

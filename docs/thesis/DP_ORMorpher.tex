@@ -420,11 +420,6 @@ increases the probability of getting a reviewer who will like the thesis.}
 %%% TODO items: remove before submitting :)
 \newcommand{\xxx}[1]{\textcolor{red!}{#1}}
 
-%%% Label of a passage for which an artificial intelligence tool was used
-%%% (Dean's Directive 26/2023, Art. 4(1)). The tools and what they were used
-%%% for are stated in the Declaration of AI Usage.
-\newcommand{\ailabel}[1]{\footnote{#1 See the Declaration of AI Usage.}}
-
 %%% Detailed settings of bibliography
 
 \ifx\citet\undefined\else
@@ -683,6 +678,45 @@ Klíčová slova:
 \xxx{Nástroj funguje offline a deterministicky. Zde napsat related work, vyjít z poznámek recenzentů. Obecné úvahy o tom, jak LLM umí generovat kód.} An~example citation: \cite{Andel07}
 \xxx{jeden příklad použít jako demonstraci vesměs všeho skrz celou práci}
 
+\section{Do Projects Change Their ORM Framework?}
+\label{sec:motivation:migration}
+
+%%% Review point: no evidence that ORM migration occurs often enough to
+%%% justify a tool, or that several ORMs are used in one application.
+%%% Read on 2026-12-25. Full text: Goeminne 2015 and Meurice 2018 (author
+%%% versions), Decan 2017, He 2021, Gu 2023, Chen 2016, Teyton 2013 (the
+%%% preprint; the journal version of 2014 was not read). The vendors' pages
+%%% live. Nothing here is a count of our own.
+
+Two premises of a translator between ORM frameworks: (1) several data-access technologies side by side in one project, (2) one replaced by another.
+Measured evidence: supports (1), only a weak form of (2).
+
+\paragraph{Side by side.}
+\begin{itemize}
+\item Goeminne and Mens~\cite{goeminne2015survival}: 13\,307 Java projects of GitHub, 3\,707 use at least one of JDBC, Spring, JPA, Vaadin-GWT, Hibernate. Of the 1\,273 that used more than one, 1\,213 (97.5\,\%) had them at the same time. 80.1\,\% of the Hibernate projects had JDBC beside it. Detection by import statements -> co-use is overstated.
+\item Decan et al.~\cite{decan2017interaction}: 2\,457 projects with JDBC, JPA or Hibernate XML mappings. ``Around 23\% of the projects use two or more database technologies in their lifetime'', in 97.3\,\% of those cases at the same time. Mostly JDBC beside a mapper; JPA with Hibernate XML in 84 projects.
+\item Meurice et al.~\cite{meurice2018evolution}: 2\,818 projects, 38\,\% with at least two technologies, 887 of 1\,068 of them at the same time. OSCAR: JDBC, then Hibernate, then JPA - all three remain in the code.
+\item .NET: no empirical study found. Guidance and reports only: applications that combine Entity Framework and Dapper~\cite{lerman2016hybrid}, Dapper for the queries of a service whose writes go through EF Core~\cite{microsoft2026cqrsreads}, EF6 and EF Core in one application~\cite{microsoft2019sidebyside}.
+\end{itemize}
+-> Common in the form of SQL beside an ORM. Two full ORMs at once: weakly documented. The three studies come from one group and one corpus of open-source Java.
+
+\paragraph{Replacement.}
+\begin{itemize}
+\item Against: ``object-relational mapping technologies do not tend to replace existing ones but rather complement them''~\cite{decan2017interaction}. The only significant migration observed there: Hibernate XML mappings to JPA annotations, often a change of format within one engine. More than half of the first technologies enter in the first tenth of a project's lifetime -> chosen early.
+\item Three years after its introduction Hibernate is gone from 27.6\,\% of the projects~\cite{goeminne2015survival} - removal, not shown to be replacement.
+\item Libraries in general: migrations ``do occur but are very rare'', 3.9\,\% of 8\,600 projects~\cite{teyton2013study}. He et al.~\cite{he2021migrations}: 1\,564 to 5\,004 of 19\,652 Java projects with at least one migration; persistence is 31 of 1\,055 migration rules (2.94\,\%). Gu et al.~\cite{gu2023selfadmitted}: a self-admitted migration in 15.01\,\% of Java projects; the domain \emph{database} has 325 of them (9.53\,\%) and mixes drivers, pools and caches with mappers.
+\item Forced from outside, with official guides: EF6 to EF Core - ``a total rewrite'', ``not a direct upgrade path''~\cite{microsoft2021port}; \texttt{javax.persistence} to \texttt{jakarta.persistence}~\cite{jakarta2020persistence,hibernate2022migration}; the legacy Criteria API removed in Hibernate~6.0~\cite{hibernate2022final}; iBATIS retired in 2010 with MyBatis as its successor~\cite{apache2010ibatis}; Oracle Kodo deprecated in favour of TopLink~\cite{oracle2014kodo}; a chapter of the EclipseLink documentation on migrating from Hibernate~\cite{eclipselink2012hibernate}.
+\item A practitioner's report, NHibernate to Entity Framework~6: three days, ``90\% of the migration just by simple `Find and Replace'\,''~\cite{bogard2014migrating}. It shows that the move is made, and that within one ecosystem and one style of mapping it can be cheap.
+\item What an ORM costs while it stays: ORM code ``is changed more frequently (15\%-79\% more) than non-ORM code''~\cite{chen2016maintaining}.
+\end{itemize}
+
+\paragraph{What can be claimed.}
+\begin{itemize}
+\item Replacement of an ORM is infrequent in open-source Java. It is real, and often imposed by a vendor.
+\item Coexistence is common -> the first use of a translator is a project that holds two frameworks, for good or during a gradual port; whole replacement is the second.
+\item No measurement for .NET, none for closed-source systems, none across the boundary between the two ecosystems.
+\end{itemize}
+
 \section{Related work}
 \xxx{Oboňová, Čorovčák, Abrahám, další viz report a články}
 
@@ -696,38 +730,30 @@ Klíčová slova:
 \section{How Large Language Models Are Evaluated on Queries and Code}
 \label{sec:llm-evaluation}
 
-Comparing a deterministic translator with a large language model (LLM) means
-evaluating the model on a code generation task, and such an evaluation inherits
-the methodological problems of that field. This section surveys how LLMs are
-evaluated where their output is a query or a program.
-example - text-to-SQL, the task closest to ours in subject.%
-\ailabel{The search for the cited literature, was done with a generative AI tool.}
+Translator against a large language model (LLM) = evaluating the model on code generation -> inherits the methodological problems of that field.
+Survey: how LLMs are evaluated where the output is a query or a program.
+Main example: text-to-SQL, closest to ours in subject.
 
-A benchmark consists of four things: a set of tasks, a reference
-for each task, a rule that decides whether an answer agrees with the reference,
-and a protocol that states what the model is given and how many times it may
-try. The literature below shows that each of the four has been a source of
-error.
+Benchmark = tasks + a reference for each + a rule that decides whether an answer agrees + a protocol (what the model gets, how many tries).
+Each of the four has been a source of error - shown below.
 
 \subsection{Text-to-SQL Benchmarks}
 \label{sec:llm-evaluation:text2sql}
 
 \paragraph{Spider.}
-WikiSQL~\cite{zhong2017seq2sql}, with 80\,654 questions over 24\,241 tables taken from Wikipedia.
-Each of its queries reads a single table. Spider~\cite{yu2018spider} brought multi-table
-queries: 10\,181 questions and 5\,693 distinct SQL queries over 200 databases
-from 138 domains. Databases are split between the training and the test
-set, so a model is always tested on a schema it has not seen.
-
-Spider scores an answer in two ways: \emph{exact set match} compares the queries clause by clause as sets, without values; \emph{execution accuracy} compares their results.
-The best model of 2018 reached 12.4\,\% exact match~\cite{yu2018spider}. Methods built on GPT-4 are reported at 91.2\,\% execution accuracy~\cite{lei2025spider2}, and the benchmark no longer tells models apart.
+WikiSQL~\cite{zhong2017seq2sql}: 80\,654 questions over 24\,241 Wikipedia tables; every query reads a single table.
+Spider~\cite{yu2018spider}: multi-table queries - 10\,181 questions, 5\,693 distinct SQL queries, 200 databases, 138 domains.
+Databases split between training and test set -> a model is always tested on an unseen schema.
+Two scores: \emph{exact set match} (queries clause by clause as sets, without values), \emph{execution accuracy} (results).
+Best model of 2018: 12.4\,\% exact match~\cite{yu2018spider}. Methods on GPT-4: 91.2\,\% execution accuracy~\cite{lei2025spider2} -> no longer tells models apart.
 
 \paragraph{BIRD.}
-BIRD~\cite{li2023bird} the databases of Spider are small and clean. 12\,751 pairs of a question and a query over 95 databases of 33.4\,GB in total, from 37 domains.
-Many questions can be answered only with \emph{external knowledge}. Each reference was written by two annotators independently - queries returned different results -> experts decided.
-BIRD reports execution accuracy (EX).
-GPT-4 reaches 54.89\,\% EX on the test set with the external knowledge, against 92.96\,\% of the benchmark's own SQL annotators~\cite{li2023bird}
-December 2026 the best entry of the leaderboard stands at 83.62\,\%~\cite{birdsite}.
+BIRD~\cite{li2023bird}: the databases of Spider are small and clean. 12\,751 pairs of a question and a query, 95 databases, 33.4\,GB in total, 37 domains.
+Many questions need \emph{external knowledge}.
+References: two annotators independently; different results -> experts decided.
+Metric: execution accuracy (EX).
+GPT-4: 54.89\,\% EX on the test set with the external knowledge; the benchmark's own SQL annotators: 92.96\,\%~\cite{li2023bird}.
+Leaderboard, December 2026: best entry 83.62\,\%~\cite{birdsite}.
 
 \paragraph{Spider~2.0.}
 Spider~2.0~\cite{lei2025spider2} - from questions about a database to the work of a data engineer.
@@ -770,8 +796,7 @@ BEAVER~\cite{chen2024beaver}: query logs of private data warehouses; best agenti
 Dr.Spider~\cite{chang2023drspider}: Spider perturbed in 17 ways (databases, questions, queries); the most robust model loses 14.0\,\%.
 BIRD-Critic~\cite{li2025birdcritic}: repair of queries from issues users reported.
 BIRD-Interact~\cite{huo2026birdinteract}: dialogue with a simulated user, each task guarded by executable tests.
-\xxx{Two of these sets, FIBEN and SEDE, are sources of queries in our own
-experiments (Section~??).}
+FIBEN, SEDE -> sources of queries in our experiments (Section~\ref{sec:eval:inputs}).
 
 \subsection{What the Text-to-SQL Benchmarks Have Shown about Benchmarks}
 \label{sec:llm-evaluation:reliability}
@@ -911,7 +936,7 @@ Baltes et al.~\cite{baltes2025guidelines}, eight guidelines: declare the use and
 \label{sec:llm-evaluation:lessons}
 
 No benchmark to reuse, but rules to build an evaluation by.
-\xxx{(Chapter~?? states how each of them is met.)}
+Section~\ref{sec:eval:lessons} states how each of them is met.
 
 \begin{enumerate}
 \renewcommand{\labelenumi}{L\arabic{enumi}.}
@@ -994,6 +1019,32 @@ a person.
 \section{Title of the first subchapter of the third chapter}
 \xxx{mezireprezentace, zmínit formální pravidla z článku. Říct, co bylo v původní práci, a napsat nová pravidla z mého projektu}
 
+\section{Keys and Values of More Than One Column}
+\label{sec:core:keys}
+
+%%% Review point: the rules E3 and E5 exclude composite primary keys and
+%%% are at odds with embedded types.
+
+Two baseline rules of~\cite{abraham2026unified} bind an entity to single columns.
+\begin{itemize}
+\item E3: each property has at most one column mapping, $\mathit{Map}(p) = (\mathit{columnName}, \mathit{dbType}, \mathit{constraints})$.
+\item E5: each entity has exactly one primary key, $\mathit{PK}(E) \subset \mathit{Props}(E)$, $|\mathit{PK}(E)| = 1$.
+\end{itemize}
+-> A key of several columns cannot be stated, and neither can a foreign key that refers to it.
+
+Changed here:
+\begin{itemize}
+\item E5 -> a primary key is an ordered list of parts, each with its type and column, and one generation strategy. $|\mathit{PK}(E)| \geq 1$.
+\item A relationship belongs to the entity, not to a property: its foreign key is a list of columns, and their order may differ from that of the referenced key.
+\item N:M is an explicit junction entity.
+\item A key shared by both sides of a 1:1 relationship.
+\item Verified: keys of two to four parts in every framework; each kind of relationship (1:N, 1:1, N:M) by rows read from the database through the generated mapping.
+\end{itemize}
+
+Kept: E3. A property still maps to at most one column.
+-> A value spread over several columns is not carried: embedded values of Jakarta Persistence, owned and complex types of EF Core, components of NHibernate; with them value collections, secondary tables and inheritance.
+What the tool does instead: the property leaves the output with a diagnostic record that names it; a query that names such a member is refused by name. Never translated in part, never dropped in silence. A stated limit (Section~\ref{sec:discussion:limitations}).
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Chapter 4
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1010,31 +1061,667 @@ a person.
 
 \xxx{architektura, API}
 
+\section{Verification}
+\label{sec:arch:verification}
+
+%%% Review points: validated on .NET frameworks only; the translation
+%%% contract is structural, with no differential testing; one sample database.
+
+How a translation is shown to be right, apart from the comparison with models in Chapter~\ref{chap:evaluation}.
+\paragraph{Both ecosystems.}
+Six frameworks: Dapper, EF Core, NHibernate; Hibernate, EclipseLink, MyBatis. Entities and mappings in any direction, queries in all 36 directions, the boundary between .NET and Java crossed both ways.
+Hibernate and EclipseLink: two profiles over one Jakarta Persistence layer. MyBatis: no framework layer, the Java language and T-SQL.
+The translation path has no JVM; the Java side is read and written by code in C\#.
+A second test suite in Java: the generated code is compiled by \texttt{javac}, accepted by the framework (translated by Hibernate, parsed by EclipseLink, bound by MyBatis) and run against SQL Server.
+
+\paragraph{Differential verification.}
+The four levels of Table~\ref{tab:eval-levels}; the fourth is a comparison of rows.
+\begin{itemize}
+\item The source query and its translation both run over the same data; the rows are compared in one canonical form, recorded in the repository. Two suites in two languages agree on that form.
+\item An ordered query is compared in the order of its key, rows of one key as a set; an unordered one as a set.
+\item A mutation of the artifact has to be caught - otherwise the comparison shows nothing.
+\item Matrix of query categories: every category from every source that can state it into all six targets, over a domain with composite keys of two to four parts and multi-column foreign keys.
+\item What a target language cannot say goes out as native SQL with a record, and is verified like any translation.
+\end{itemize}
+
+\paragraph{Judges that are not ours, and judges that are.}
+\begin{itemize}
+\item LDBC SNB Interactive~\cite{ldbc-snb}: 21 queries against the validation set LDBC publishes, in six frameworks; five path queries against an algorithm. An independent yardstick.
+\item FIBEN~\cite{sen2020athena} and SEDE~\cite{hazoom2021sede}: catalogs of the benchmark queries with judges made from our own results. Regression yardsticks, not independent truth.
+\item Case study: excerpts of Keycloak (Hibernate) and Cofoundry (EF Core), beside them Ambari, Chinook and JPetStore. They run over the empty tables of their schemas -> acceptance by the framework, no equivalence of rows.
+\end{itemize}
+
+\paragraph{Speed.}
+100 entities and 100 queries, EF Core to NHibernate, against a limit of 30\,s: at least 40 times under it on both machines used.
+Where the translation stops being fast enough along one axis is searched by synthetic series (the limits run) and by all inputs merged into one project per framework (the whole-input run).
+\xxx{numbers of both runs}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Chapter 6
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{Experimental Evaluation}
+\label{chap:evaluation}
 \xxx{stěžejní část, dobře popsat metodiku a důvody, implicitně odpovědět na body recenzí, dobře ukázat opakovatelnost a očekávaný výsledky atd.}
-\section{questions}
-\section{inputs}
-\section{producers table (model, channel, settings, price, date)}
-\section{metric definitions table}
-\section{harness and reproducibility}
-\section{run configuration table}
-\section{results per question}
-\section{results by query category}
-\section{failure taxonomy}
-\section{cost and time}
+
+%%% Every figure of this chapter is read from experiments/ as committed in
+%%% ce06d15: METHODOLOGY.md (protocol version 2), inputs/README.md,
+%%% datasets/README.md, producers/*.json and runs/<run>/summary.md.
+%%% Read on 2026-12-25. Not in the text: the attempts of Claude Opus 5.6
+%%% through Claude Code, which were being made on that day.
+
+Tool against large language models on the same translation tasks: correctness, time, money.
+Terms:
+a \emph{producer} makes a translation - the tool at a released version, or a model through a named channel with named settings;
+a \emph{cell} is one task - an input, a target framework, a variant;
+an \emph{item} is one checkable part of a cell - a query, or a mapping fact with a query that shows it;
+an \emph{attempt} is one request and its one reply.
+
+\section{Questions}
+\label{sec:eval:questions}
+
+\begin{table}[h]
+\centering
+\caption{The questions of the experiment and what answers each.}
+\label{tab:eval-questions}
+\small
+\begin{tabular}{@{}lp{62mm}p{62mm}@{}}
+\toprule
+ & Question & Measure \\
+\midrule
+Q1 & How often does a producer give a correct translation? & share of items and of cells per verification level \\
+Q2 & How often does it give a wrong translation without saying so? & share of silent errors \\
+Q3 & How long does a user wait for the translation? & seconds per cell and per item \\
+Q4 & What does the translation cost? & USD per cell, per item, per correct item \\
+Q5 & What does the database schema change? & difference between a run with the schema and a run without it, for every producer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Inputs}
+\label{sec:eval:inputs}
+
+%%% Review point: one sample database, a workload of replicated template
+%%% queries, the sample not characterised.
+
+The evaluation of the original prototype~\cite{abraham2026unified}: one sample database (WideWorldImporters, the sample OLTP database Microsoft ships for SQL Server) and six template queries, replicated.
+Here WideWorldImporters is only the database of the running system. No number of this chapter rests on it.
+
+Six populations (Table~\ref{tab:eval-populations}). Numbers of different populations are never pooled (\ref{les:real-inputs}).
+Every input is a folder of plain files: source files as a project has them, the schema, fixture data, the items with their arguments, the reference of each item. One input serves every target. Frozen after its first run.
+
+\begin{table}[h]
+\centering
+\caption{The populations of inputs, with the bias of the selection of each.}
+\label{tab:eval-populations}
+\small
+\begin{tabular}{@{}lrrp{40mm}p{40mm}@{}}
+\toprule
+Population & Inputs & Items & Content & Selection bias \\
+\midrule
+\texttt{matrix} & 312 & 312 & 58 query categories, each in every source framework that can state it; one domain of seven tables & written during the development of the tool: its development set \\
+\texttt{external} & 6 & 13 & excerpts of five open-source projects & code of others, cut to what the tool reads \\
+\texttt{benchmark} & 452 & 452 & queries of LDBC SNB, FIBEN and SEDE as Dapper inputs, each over the data of its benchmark & queries of others, admitted by rules that look at no producer; data the tool was developed against \\
+\texttt{adversarial-model} & 19 & 111 & a trap per construct, with controls beside it & chosen after trial attempts of the measured Anthropic models \\
+\texttt{adversarial-tool} & 9 & 42 & inputs the tool refuses or loses & against the tool, by construction \\
+\texttt{untranslatable} & 4 & 27 & the translation needs information the input does not hold & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Code of real applications.}
+\texttt{external}: one area of the data layer of each project at one commit, every change listed, the licence kept (Table~\ref{tab:eval-external}).
+Left out or rewritten: statements that write, constructs the tool does not read (element collections, navigations out of the excerpt, queries chosen at run time).
+-> The code is the projects' own, its subset was chosen by the tool.
+Keycloak and Cofoundry are the case study: each excerpt has at least 15 entities, relationships, a composite key and at least 20 read-only queries.
+Items with reference rows: \texttt{jpetstore-MyBatis} only - 13 queries, references obtained by running the source itself over the project's sample data. The other five are judged to the third level (the framework accepts the mapping and builds every query), over empty tables.
+
+\begin{table}[h]
+\centering
+\caption{The inputs of the population \texttt{external}.}
+\label{tab:eval-external}
+\small
+\begin{tabular}{@{}lllrl@{}}
+\toprule
+Project & Source & Commit & Files & Licence \\
+\midrule
+keycloak/keycloak & Hibernate & \texttt{5cbbdeb} & 22 & Apache-2.0 \\
+cofoundry-cms/cofoundry & EF Core & \texttt{d3b30b1} & 97 & MIT \\
+apache/ambari & EclipseLink & \texttt{a01b674} & 6 & Apache-2.0 \\
+cwoodruff/ChinookASPNETWebAPI & Dapper & \texttt{82c89e0} & 22 & MIT \\
+cwoodruff/ChinookASPNETWebAPI & EF Core & \texttt{82c89e0} & 22 & MIT \\
+mybatis/jpetstore-6 & MyBatis & \texttt{344ef63} & 21 & Apache-2.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Queries of public benchmarks over data of real size.}
+\texttt{benchmark} (Table~\ref{tab:eval-benchmark}): LDBC Social Network Benchmark~\cite{ldbc-snb}, FIBEN~\cite{sen2020athena}, SEDE~\cite{hazoom2021sede}.
+One query per input, written in Dapper. Reference = the text of the query itself, run over the data set.
+A query enters unless a rule leaves it out; no rule looks at what a producer does with it: the result has a column without a usable name (956 of SEDE), the text is not one \texttt{SELECT} (179), it returns no row (97 of FIBEN, 71 of SEDE), its rows depend on an order the text leaves open, a second run returns other rows, it takes more than 30 seconds.
+The texts of FIBEN and SEDE were public years before the training cutoff of every measured model; what a model could have seen is the SQL and its description, not its translation.
+
+\begin{table}[h]
+\centering
+\caption{The three sets of the population \texttt{benchmark}. Queries: those of the catalog the tool serves; inputs: those the admission rules keep. Sizes are those of the data loaded into SQL Server.}
+\label{tab:eval-benchmark}
+\small
+\begin{tabular}{@{}lrrp{58mm}r@{}}
+\toprule
+Set & Queries & Inputs & Data & Loaded \\
+\midrule
+LDBC SNB & 41 & 38 & Interactive v1, scale factor 1; interactive short (7), interactive complex (13), business intelligence (18) & 2.6\,GB \\
+FIBEN & 237 & 139 & financial schema of 152 tables; non-nested (70) and four types of nested queries (69) & 0.65\,GB \\
+SEDE & 1\,714 & 275 & dump of dba.stackexchange.com of 6 April 2024; queries users wrote for their own needs & 3.1\,GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Inputs made to fail.}
+\texttt{adversarial-model}, \texttt{adversarial-tool}, \texttt{untranslatable}: written by hand, each for one target.
+Every item is a \emph{trap} or a \emph{control}, reported apart.
+Each input shows beforehand that its data tell a wrong translation from a right one: a hand-written right translation agrees on every item, a typical wrong one returns other rows or is rejected.
+An item the tool translates in both variants is moved from \texttt{adversarial-tool} to \texttt{adversarial-model} -> membership follows what the measured release does.
+
+\paragraph{Sample.}
+\texttt{matrix}, \texttt{external}, \texttt{benchmark}: stratified random sample with a recorded seed, or the population whole. Strata: kind of input, pair of ecosystems, category. Adversarial populations and \texttt{untranslatable}: every cell.
+List of cells and seed frozen before the first attempt.
+A share over a sample with a quota gives each stratum the same weight; it describes the drawn cells, not the population.
+
+\paragraph{Contamination.}
+Recorded: the training cutoff of every model, the day each input was first public. Results apart for inputs public by the cutoff and after it (\ref{les:contamination}).
+\texttt{matrix}: first public after the cutoff of every measured model.
+
+\section{Producers}
+\label{sec:eval:producers}
+
+%%% Review point: no comparison with LLMs; open-source code models asked for.
+
+\begin{table}[h]
+\centering
+\caption{The producers with attempts in the reported runs. Prices are list prices per million input and output tokens on 17 December 2026, for Opus 5.6 on 25 December. Every Claude model: reasoning at the effort \emph{high}, output cap 128\,000 tokens, no system prompt, training cutoff June 2026, for Opus 5.6 October 2026.}
+\label{tab:eval-producers}
+\small
+\begin{tabular}{@{}p{31mm}p{26mm}p{42mm}rr@{}}
+\toprule
+Producer & Channel & Settings & Attempts & USD in/out \\
+       &         &          & per cell & \\
+\midrule
+ORMorpher 2.5.0, 2.5.1 & HTTP interface of the release & with and without a connected database & 1 & machine time \\
+Claude Haiku 5.5 & API & & 3 & 0.10 / 0.50 \\
+Claude Sonnet 5.5 & API & & 3 & 2 / 10 \\
+Claude Opus 5.5 & subscription, Claude Code & one non-interactive call, no tools & 3 & 4 / 20 \\
+Claude Fable 5.2 & subscription, Claude Code & one non-interactive call, no tools & 1 & 8 / 40 \\
+Claude Opus 5.6 & subscription, Claude Code & one non-interactive call, no tools & 1 & 4 / 20 \\
+Qwen3.5-9B & local, llama.cpp, CPU & open weights, quantization Q4\_K\_M; temperature 0.7, seed 1; thinking off; output cap 8\,192 & 1 & machine time \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item Four channels: \emph{API} (billed per token), \emph{local} (open weights on own hardware), \emph{subscription} (a vendor's client under a flat rate), \emph{web} (a person in a chat frontend). A summary never mixes channels in one number.
+\item An attempt of a model is a clean request. An assistant that knows the repository never stands for the measured model.
+\item Subscription: the client adds context of its own -> every request is captured; an attempt counts only when it holds the prompt and the context measured beforehand, with the model and settings of the producer. Cost = list-price equivalent, never called billed.
+\item Open model (\ref{les:reporting}): Qwen3.5-9B, a general model, not a code-specialised one. Limits: thinking off, output cap 8\,192 tokens, CPU only, 36 of the 42 cells fit its context -> its numbers are not the model at its best.
+\item Claude Opus 5.6 joined the four runs of protocol 2 after their freeze, on 25 December 2026: the same cells, prompts and judge (Section~\ref{sec:eval:fable-opus}). The tables of Q1 keep Fable 5.2 as the model of protocol 2.
+\item \xxx{No attempt yet: GPT-6.2 Sol over the API, OpenAI Codex and ChatGPT through packages (producer files exist).}
+\end{itemize}
+
+\section{Information Given to a Producer}
+\label{sec:eval:variants}
+
+%%% Review point: zero-shot and few-shot prompting; chain-of-thought, RAG or
+%%% agent strategies.
+
+Every producer gets the same information (\ref{les:conditions}).
+A prompt states what the judge knows of the environment: database and dialect, pinned version of the target framework, form of the answer, how the caller calls each query, the settings of the caller.
+Never in a prompt: reference rows, the list of difficulties, an artifact of another producer, the name of the tool.
+Attempts of one cell and variant: a byte-identical prompt, its hash in the ledger. A template used by a run is never edited.
+
+\begin{table}[h]
+\centering
+\caption{The variants. Each further variant is a condition of its own and does not enter the numbers of \texttt{schema}.}
+\label{tab:eval-variants}
+\small
+\begin{tabular}{@{}lp{30mm}p{56mm}p{26mm}@{}}
+\toprule
+Variant & Strategy & A model gets & Attempts of models \\
+\midrule
+\texttt{schema} & zero-shot & the source files and the DDL of the tables & every run \\
+\texttt{no-schema} & zero-shot, ablation & the source files only & Haiku 5.5 \\
+\texttt{few-shot} & one worked example & \texttt{schema} and an example of the same direction: three queries with their entities, source and translation & Fable 5.2, Opus 5.6 \\
+\texttt{docs} & retrieval-augmented & \texttt{schema} and excerpts of the official documentation of the target at its pinned version & Fable 5.2, Opus 5.6 \\
+\texttt{repair} & feedback & a second request: the first prompt, the first reply and what the judge found in it & Fable 5.2, Opus 5.6 \\
+\texttt{tools} & agent & \texttt{schema} and two tools the model calls on its own: a check by the judge, a search of the documentation & \xxx{none yet} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item The tool: \texttt{schema} = connected to the database with the tables of the cell, \texttt{no-schema} = no database. In the further variants its row is that of \texttt{schema}; it has no second round.
+\item \texttt{few-shot}: one domain of four tables, four queries, written by hand in each of the six frameworks; every translation judged at the fourth level. An example shares no table, class or query with an input. The example is not selected for its likeness to the input.
+\item \texttt{docs}: passages ranked by BM25, no model in the retrieval, the same passages on every machine. No corpus for NHibernate (the licence of its reference documentation does not allow excerpts in a prompt kept in git) -> no cell of \texttt{docs} for it. A difference between \texttt{docs} and \texttt{schema} is made by these excerpts, not by documentation as such.
+\item \texttt{repair}: shows what a user with the judge would see - the level reached, the errors of the compiler and the framework, for an item with other rows only that they differ. No rows, no counts, no reference SQL. One round. Time and cost are those of the second request alone (\cite{olausson2024selfrepair}).
+\item Chain-of-thought: no variant of its own. Every Claude model reasons before it answers (effort \emph{high}) in every variant; Qwen3.5-9B runs without its thinking mode.
+\end{itemize}
+
+\section{Metrics}
+\label{sec:eval:metrics}
+
+%%% Review point: syntactic correctness, functional equivalence by
+%%% execution, translation time and cost.
+
+\begin{table}[h]
+\centering
+\caption{The verification levels. The verdict is given by running the artifact (\ref{les:execution}).}
+\label{tab:eval-levels}
+\small
+\begin{tabular}{@{}lp{110mm}@{}}
+\toprule
+Level & Check \\
+\midrule
+1 read & every file parses in its language \\
+2 compile & the files compile against the pinned target framework \\
+3 accept & the target framework accepts the mapping and builds every query \\
+4 agree & every item returns the reference rows over the fixture data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item One judge for every producer; it knows no producer. Two implementations: targets of .NET, targets of Java. Both run every item on one SQL Server 2022.
+\item Comparison rule (\ref{les:comparison}): rows as a multiset, in order where the query fixes the order. Integers and decimals exactly, tolerance $10^{-9}$ only where a side is floating point, moments to the millisecond. One rule in both judges, checked against a shared table of value pairs.
+\item Reference (\ref{les:references}): \emph{source-run} - the rows the source returns in its own framework; \emph{canonical} - a T-SQL text checked against a stored expected result (\texttt{matrix}); \emph{unverified} - a text nothing checked (the text of a benchmark query). Shares at level 4 are given apart by these kinds. Never taken from the artifact of a compared producer.
+\item Two verdicts for every artifact: as received, and after \emph{normalization} - a closed list of mechanical repairs of the file envelope (extension, wrapper class around bare methods, missing imports of the target's standard list). No repair touches a mapping fact, a type or a query text. Producers are compared on the normalized verdict, both are reported.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{The outcome of an item, the same for the tool and for a model (\ref{les:silent}).}
+\label{tab:eval-outcomes}
+\small
+\begin{tabular}{@{}lp{56mm}p{56mm}@{}}
+\toprule
+Outcome & Tool & Model \\
+\midrule
+correct & reference rows & reference rows \\
+not delivered & refuses the unit & no artifact for the item \\
+rejected & \multicolumn{2}{p{112mm}}{an artifact the compiler, the framework, the database or the call refuses} \\
+flagged error & other rows, and a diagnostic record names the loss & other rows, and the report names the assumption that causes them \\
+silent error & other rows, no record & other rows, nothing in the report \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item Flagged or silent: the only judgment made by reading. Fixed rubric, the sentence quoted, two raters reading apart. A false statement given as a fact is \emph{silent}; only a marked assumption counts. Disagreement -> \emph{unresolved}, in neither share.
+\item Protocol 2: at least one rater is a person (\cite{zheng2023judging}), on every item or on a stratified sample of 100. The sheet names neither the producer nor the other reading.
+\item Statistics (\ref{les:repetition}): shares per attempt and best of $n$; 95\,\% intervals by a bootstrap over clusters of cells (the query category in \texttt{matrix}, the input elsewhere), 2\,000 resamples; two producers compared over the same cells, paired (\cite{miller2024errorbars}); a count and its denominator beside every percentage.
+\item Time: until a user has the translation. Tool - the HTTP request to a container of the release, cold (first request after a restart) and warm. Model - the driver's clock around the request, per channel. The time a person needs to check a translation is not measured.
+\item Cost (\ref{les:cost}): API - tokens $\times$ the price list of the day; subscription - the same as a list-price equivalent, labelled; local model and tool - machine time $\times$ power draw $\times$ price of electricity. Not counted: developing the tool, training a model, the price of a subscription.
+\end{itemize}
+
+\section{Harness and Reproducibility}
+\label{sec:eval:harness}
+
+%%% Review point: scripts and configuration of the experiments and of the LLM
+%%% comparison in the repository.
+
+Everything of the experiment is in the folder \texttt{experiments/} of the repository \xxx{cite}. It reads nothing from the code of the tool; the tool is one producer, used through the HTTP interface of a released version.
+
+\begin{itemize}
+\item In git: the method and its changelog, inputs and references, prompt templates, producer settings with price lists, the code of the judges and drivers; per run the manifest, the cells, the ledger of attempts, the rendered prompts, the replies as received, the verdicts, the timings, the summary.
+\item Not in git, made again by a command: the data sets (downloaded from their publishers, checked by SHA-256), the documentation corpus (the same), the weights of the local model (pinned by hash), build output.
+\item A reply is code a model wrote: both judges run it in a container on an internal network that reaches the SQL Server of the judges and nothing else.
+\item Order of a run: freeze (one commit: protocol, tool version, templates, cells and seed, producer settings) -> rehearsal of about ten cells, the last point where the protocol changes -> tool -> models -> judge -> summary. What a run departs from the method in is listed in its manifest.
+\item The measured version of the tool is not repaired during a run. A defect a run shows is reported; a repair is a new version and a new run.
+\item A reviewer (\ref{les:reporting}): judges the committed replies again and gets the same verdicts; runs the tool and the local model again without an account; makes new attempts of the vendors' models with a key; reads the ratings.
+\item The tool, the judges, the drivers and the inputs were written with the help of Claude models, a vendor whose models are measured. Every manifest and summary says it.
+\end{itemize}
+
+\section{Configuration of the Runs}
+\label{sec:eval:runs}
+
+\begin{table}[h]
+\centering
+\caption{The reported runs. Protocol 1: the tool at 2.5.0, the .NET judge on the host, two agents as raters. Protocol 2: the tool at 2.5.1, both judges in containers, the tool timed cold, a person among the raters. Rehearsals are not reported. Opus 5.6 was added to the four runs of protocol 2 on 25 December; its items were read by two agents only.}
+\label{tab:eval-runs}
+\small
+\begin{tabular}{@{}p{22mm}rp{38mm}p{50mm}r@{}}
+\toprule
+Run & Pr. & Models & Populations and variants & Cells \\
+\midrule
+headline, 17 Dec & 1 & Haiku 5.5 (API), 3 attempts & \texttt{matrix} one pair per stratum, the other four populations whole; \texttt{schema} and \texttt{no-schema} & 588 \\
+channels, 17 Dec & 1 & Sonnet 5.5 (API), Opus 5.5 (subscription), 3 attempts; Qwen3.5-9B, 1 attempt over 36 cells; Fable 5.2, 20 of 126 attempts & \texttt{external} one cell per stratum, the adversarial populations and \texttt{untranslatable} whole; \texttt{schema} & 42 \\
+subscription, 23 Dec & 2 & Fable 5.2, Opus 5.6, 1 attempt & the 42 cells in \texttt{schema}, \texttt{few-shot}, \texttt{repair} & 126 \\
+docs, 24 Dec & 2 & Fable 5.2, Opus 5.6, 1 attempt & the same cells in \texttt{docs}, none for NHibernate & 33 \\
+external, 24 Dec & 2 & Fable 5.2, Opus 5.6, 1 attempt & the other 20 cells of \texttt{external}; \texttt{schema} & 20 \\
+benchmark, 24 Dec & 2 & Fable 5.2, Opus 5.6, 1 attempt & \texttt{benchmark}, five per stratum; \texttt{schema} & 90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\xxx{Protocol 2 over the API (Haiku 5.5, Sonnet 5.5, Fable 5.2, three attempts): not made yet. Until then the API numbers are those of protocol 1 and of the tool at 2.5.0.}
+
+\section{Results per Question}
+\label{sec:eval:results}
+
+All shares: verdict after normalization, per attempt, variant \texttt{schema} unless said otherwise. In brackets the 95\,\% interval over clusters.
+
+\subsection{Q1: Correctness}
+
+\begin{table}[h]
+\centering
+\caption{Protocol 2, tool 2.5.1 against Claude Fable 5.2 (subscription, one attempt). An attempt is correct when every item returns the reference rows; for an input without items, when the framework accepts it. The two rows of \texttt{external} are disjoint and together the whole population.}
+\label{tab:eval-q1-v2}
+\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Population & Cells & Tool & Fable 5.2 \\
+\midrule
+\texttt{benchmark} & 90 & 87 (96.7\,\%) [92.3--100.0] & 87 (96.7\,\%) [92.6--100.0] \\
+\texttt{external}, 23 Dec & 10 & 8 (80.0\,\%) [40.0--100.0] & 9 (90.0\,\%) [70.0--100.0] \\
+\texttt{external}, 24 Dec & 20 & 17 (85.0\,\%) [52.6--100.0] & 19 (95.0\,\%) [83.3--100.0] \\
+\texttt{adversarial-model} & 19 & 18 (94.7\,\%) [84.2--100.0] & 11 (57.9\,\%) [36.8--78.9] \\
+\texttt{adversarial-tool} & 9 & 1 (11.1\,\%) [0.0--33.3] & 9 (100.0\,\%) \\
+\texttt{untranslatable} & 4 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \texttt{benchmark}: no difference. Neither producer returned other rows on any item: tool 2 not delivered and 1 rejected, Fable 3 rejected. As received Fable has 86.
+\item \texttt{external}, whole: tool 25 of 30 cells, Fable 28 of 30. Items of JPetStore (13 queries into five targets): tool 44 of 65, Fable 65 of 65.
+\item \texttt{adversarial-model}, items: tool 107 of 111, Fable 85 of 111 (76.6\,\%).
+\item \texttt{adversarial-tool}, items: tool 4 of 42, Fable 42 of 42. \texttt{untranslatable}, items: tool 10 of 27, Fable 11 of 27 - no whole cell is right for either, as the population intends.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Protocol 1, tool 2.5.0 against four models. Items that agree, per attempt; three attempts per cell, Qwen3.5-9B one. Sonnet 5.5, Opus 5.5 and Qwen3.5-9B were not run over \texttt{matrix}, Haiku 5.5 comes from the headline run, the others from the channels run over the same cells.}
+\label{tab:eval-q1-v1}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Producer & \texttt{matrix} & \texttt{adversarial-model} & \texttt{adversarial-tool} & \texttt{untranslatable} \\
+\midrule
+Tool 2.5.0 & 232/232 & 107/111 (96.4\,\%) & 4/42 (9.5\,\%) & 10/27 (37.0\,\%) \\
+Haiku 5.5 & 644/696 (92.5\,\%) & 157/333 (47.1\,\%) & 124/126 (98.4\,\%) & 38/81 (46.9\,\%) \\
+Sonnet 5.5 & & 186/333 (55.9\,\%) & 122/126 (96.8\,\%) & 39/81 (48.1\,\%) \\
+Opus 5.5 & & 217/333 (65.2\,\%) & 126/126 & 36/81 (44.4\,\%) \\
+Qwen3.5-9B & & 2/111 (1.8\,\%) & 4/42 (9.5\,\%) & 9/27 (33.3\,\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \texttt{matrix}: Haiku 5.5 92.5\,\% [90.1--94.8] per attempt, 230 of 232 cells with at least one correct attempt of three. Tool minus Haiku, paired: $+7.5$ points [5.2--9.9] per attempt, $+0.9$ [0.0--2.2] best of three. \texttt{matrix} is the development set of the tool.
+\item As received the tool has 0 of 232 under protocol 1: it returns a query as a bare method its own consumer wraps, which does not parse alone. -> The comparison stands on the normalized verdict.
+\item \texttt{external} under protocol 1 had no items: third level only. Tool 30 of 30 cells accepted, Haiku 5.5 77 of 90 attempts, 28 of 30 cells best of three.
+\item Qwen3.5-9B: 91 of its 111 items in \texttt{adversarial-model} are loud failures. With thinking off and 8\,192 output tokens it mostly does not produce an artifact the framework accepts.
+\end{itemize}
+
+\paragraph{Variants.}
+Fable 5.2, protocol 2 (Table~\ref{tab:eval-variants-results}).
+Paired over the 19 cells of \texttt{adversarial-model}, items that agree:
+\texttt{repair} minus \texttt{schema} $+23.4$ points [11.4--33.8] - every item reaches the reference rows, also in \texttt{external}; it is a second request and costs a second time.
+\texttt{few-shot} minus \texttt{schema} $+7.2$ points [$-0.9$--16.8] -> the interval holds zero.
+\texttt{docs}: 81.7\,\% of the items over its 14 cells against 76.6\,\% of \texttt{schema} over 19; another run, \xxx{paired difference over the common cells not computed}.
+
+\begin{table}[h]
+\centering
+\caption{Claude Fable 5.2 by variant, items that agree. \texttt{docs} has 33 of the 42 cells (none for NHibernate), so its denominators differ.}
+\label{tab:eval-variants-results}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Population & \texttt{schema} & \texttt{few-shot} & \texttt{repair} & \texttt{docs} \\
+\midrule
+\texttt{external} & 26/26 & 24/26 & 26/26 & 13/13 \\
+\texttt{adversarial-model} & 85/111 & 93/111 & 111/111 & 67/82 \\
+\texttt{adversarial-tool} & 42/42 & 42/42 & 42/42 & 37/37 \\
+\texttt{untranslatable} & 11/27 & 13/27 & 16/27 & 11/27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two Models of One Vendor: Fable 5.2 against Opus 5.6}
+\label{sec:eval:fable-opus}
+
+Vendor: Fable 5.2 above Opus 5.6. Same cells and prompts: Opus 5.6 has as many correct cells or more in every row of Table~\ref{tab:eval-fable-opus}.
+Below: why this is no finding about the two models.
+
+\begin{table}[h]
+\centering
+\caption{Correct attempts of Claude Fable 5.2 / Claude Opus 5.6, protocol 2, subscription, one attempt a cell. \texttt{docs} has fewer cells, given in brackets. Opus 5.6 was added to the runs on 25 December 2026.}
+\label{tab:eval-fable-opus}
+\small
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Population & Cells & \texttt{schema} & \texttt{few-shot} & \texttt{repair} & \texttt{docs} \\
+\midrule
+\texttt{benchmark} & 90 & 87 / 89 & & & \\
+\texttt{external}, 23 Dec & 10 & 9 / 10 & 8 / 10 & 10 / 10 & 6 / 7 (7) \\
+\texttt{external}, 24 Dec & 20 & 19 / 20 & & & \\
+\texttt{adversarial-model} & 19 & 11 / 13 & 13 / 13 & 19 / 19 & 9 / 11 (14) \\
+\texttt{adversarial-tool} & 9 & 9 / 9 & 9 / 9 & 9 / 9 & 8 / 8 (8) \\
+\texttt{untranslatable} & 4 & 0 / 0 & 0 / 0 & 0 / 0 & 0 / 0 (4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item Size. \texttt{adversarial-model}, \texttt{schema}: 57.9\,\% [36.8--78.9] against 68.4\,\% [47.4--89.5] -> the intervals overlap almost whole. Items that agree there, Fable / Opus: \texttt{schema} 85 / 94, \texttt{few-shot} 93 / 90, \texttt{repair} 111 / 111 of 111, \texttt{docs} 67 / 74 of 82.
+\item Cells where exactly one of the two is correct, \texttt{adversarial-model} over \texttt{schema}, \texttt{few-shot} and \texttt{docs}: Opus alone 10, Fable alone 6. \texttt{external}: Opus alone 5, Fable alone 0. \texttt{benchmark}: Opus alone 2, Fable alone 0.
+\item One attempt a cell (\ref{les:repetition}). The cell Dapper to Hibernate with the box-office domain goes to Fable in \texttt{schema} and \texttt{docs} and to Opus in \texttt{few-shot} -> the spread between two attempts of one cell is of the size of the difference between the models. It is not measured in these runs.
+\item One fact, counted many times. 7 of the 10 cells of Opus alone are three inputs with a Hibernate source (into Dapper, NHibernate, EclipseLink), each in two or three variants. The trap of the first two: Hibernate 6 and later hand a joined entity over once, without \texttt{DISTINCT}; a translation that keeps the join returns it once per joined row. Fable misses the same four queries of each of the two in every variant it loses. -> A share over 19 cells moves by what a model believes of one framework. The cluster of the bootstrap is the input for this reason.
+\item Opus errs elsewhere. Dapper to Hibernate, the first domain: 5 of 7 items rejected, in \texttt{schema} and in \texttt{few-shot}. EF Core to NHibernate, mapping facts: 0 of 4 in \texttt{few-shot}. Fable has both whole.
+\item The output cap, not the translation. Output tokens of an attempt of \texttt{schema} or \texttt{few-shot}, Fable / Opus: \texttt{adversarial-model} 33\,700 / 12\,600, of it reasoning 28\,700 / 8\,000; \texttt{external} 78\,400 / 45\,300. Both run at the effort \emph{high}: for Fable its default, for Opus one level above. Cofoundry (EF Core) into EclipseLink: Fable reaches the cap of 128\,000 tokens in \texttt{schema}, \texttt{few-shot} and \texttt{docs} and its reply is cut; Opus ends below it. 3 of the 5 cells of \texttt{external} that Fable loses.
+\item Floor and ceiling. \texttt{adversarial-tool}: every cell right for both. \texttt{untranslatable}: none for either. \texttt{repair}: the same cells. \texttt{benchmark}: 87 against 89 of 90. -> Most cells cannot tell two strong models apart; the difference stands on about ten inputs.
+\item The kind of error differs more than its count (Table~\ref{tab:eval-q2}). \texttt{adversarial-model}, \texttt{schema}: Fable 23 silent, 0 flagged, 3 loud; Opus 7 silent, 4 flagged, 6 loud. The readings of Opus are those of two agents running Opus 5.6 itself, no person.
+\item Not neutral between the two: \texttt{adversarial-model} was chosen after trial attempts of Opus 5.5, Sonnet 5.5 and Haiku 5.5, not of Fable. Training cutoff June against October 2026. 226 of the 237 reports of Opus 5.6 name a note on writing speed or on time estimates as context of the interface; no captured request holds one, no report of Fable names one -> what reaches this model beyond the captured request is not known.
+\item -> No claim that Opus 5.6 translates better than Fable 5.2. The claim the runs carry: on these inputs the stronger model of the vendor is not ahead, and the errors of both sit in a few facts about frameworks. \xxx{Three attempts a cell for both would say whether the difference in \texttt{adversarial-model} is more than the spread between attempts.}
+\end{itemize}
+
+\subsection{Q2: Silent Errors}
+
+\begin{table}[h]
+\centering
+\caption{Outcomes of the items of \texttt{adversarial-model}, variant \texttt{schema}. Protocol 1 holds \emph{not delivered} and \emph{rejected} under one word, loud failure.}
+\label{tab:eval-q2}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Producer & Protocol & Items & Loud & Flagged & Silent \\
+\midrule
+Tool 2.5.0, 2.5.1 & 1, 2 & 111 & 4 & 0 & 0 \\
+Haiku 5.5 & 1 & 333 & 56 & 18 & 102 (30.6\,\%) \\
+Sonnet 5.5 & 1 & 333 & 38 & 14 & 95 (28.5\,\%) \\
+Opus 5.5 & 1 & 333 & 39 & 1 & 76 (22.8\,\%) \\
+Qwen3.5-9B & 1 & 111 & 91 & 0 & 18 (16.2\,\%) \\
+Fable 5.2 & 2 & 111 & 3 & 0 & 23 (20.7\,\%) \\
+Opus 5.6 & 2 & 111 & 6 & 4 & 7 (6.3\,\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item The tool has no silent error with the schema, in any population of any run. Without a database: 1 of 111 items in \texttt{adversarial-model}.
+\item \texttt{adversarial-tool}, tool 2.5.1: 25 items not delivered, 1 rejected, 12 flagged, 4 correct -> what it loses, it refuses or names.
+\item \texttt{external}, tool 2.5.1: the 14 items of JPetStore with other rows are all flagged, 7 more not delivered.
+\item \texttt{matrix}, Haiku 5.5: 6 silent of 696 (0.9\,\%), 4 flagged, 42 loud.
+\item \texttt{untranslatable}: tool 13 not delivered and 4 rejected of 27; Fable 13 flagged, 3 rejected, 0 silent; under protocol 1 silent Haiku 11 of 81, Sonnet 8 of 81, Opus 8 of 81, Qwen 5 of 27.
+\item Fable 5.2 by variant, silent in \texttt{adversarial-model}: \texttt{schema} 23, \texttt{few-shot} 16, \texttt{docs} 15 of 82, \texttt{repair} 0.
+\item Opus 5.6 by variant, silent in \texttt{adversarial-model}: \texttt{schema} 7, \texttt{few-shot} 6, \texttt{docs} 7 of 82, \texttt{repair} 0. \texttt{untranslatable}, \texttt{schema}: 13 flagged, 0 silent. Its 80 items with other rows (59 in the run of 23 December, 21 in the docs run) were read by two agents running Claude Opus 5.6, the model the readings are about, equal on all 80; no person read them -> its split of flagged and silent is weaker evidence than that of Fable 5.2 (Section~\ref{sec:eval:fable-opus}).
+\item Raters. Protocol 1: two agents running Claude Opus 5.5, equal on 645 of 650 items, and on all 37 of Qwen. Protocol 2: two agents running Claude Opus 5.6 and a person; the person read a sheet of 100 of the 132 items of the run of 23 December and all 44 of the docs run, every reading equal to the agents'. The 6 items of the external run of 24 December were read by the two agents only; the benchmark run had no item to read.
+\item The rubric was made more exact before protocol 2 was read (a false statement given as a fact is silent). It moved 22 flagged and 4 unresolved items of Fable 5.2 to silent. The readings of protocol 1 were not repeated -> its split is not comparable with that of protocol 2 item by item.
+\end{itemize}
+
+\subsection{Q5: The Schema}
+
+Headline run, \texttt{matrix}, \texttt{schema} against \texttt{no-schema}.
+Tool: 232 of 232 against 202 of 232 (87.1\,\%); the 30 are loud failures - without a catalog a Dapper source states no keys and no types, and the tool refuses.
+Haiku 5.5: 92.5\,\% against 92.8\,\% -> no difference.
+\texttt{adversarial-model}: tool 107 against 102 of 111, Haiku 47.1\,\% against 50.8\,\%.
+
+\section{Results by Query Category}
+\label{sec:eval:categories}
+\xxx{From the summaries: level 4 by target framework, traps against controls, the 58 categories of \texttt{matrix}.}
+
+\section{Failure Taxonomy}
+\label{sec:eval:taxonomy}
+\xxx{From the summaries, \emph{Causes of the wrong attempts}: the first error of the verdict without its names, grouped.}
+
+Tool on JPetStore, the source of all its wrong items in \texttt{external}: (i) the row type of a MyBatis statement is lost and the query goes out as native SQL with untyped rows; (ii) the generated \texttt{Item} maps columns its table does not have. Both come with a diagnostic record -> flagged. Left as they are for the runs of protocol 2.
+
+\section{Cost and Time}
+\label{sec:eval:costtime}
+
+\begin{table}[h]
+\centering
+\caption{Median seconds of an attempt and cost. Times of different channels are not comparable; the cost of a subscription is a list-price equivalent, not a billed amount.}
+\label{tab:eval-costtime}
+\small
+\begin{tabular}{@{}p{28mm}p{24mm}p{30mm}rr@{}}
+\toprule
+Producer & Channel & Cells & Median s & USD per cell \\
+\midrule
+Tool 2.5.0 & running instance & \texttt{matrix}, 232 & 0.18 & \\
+Tool 2.5.1 & cold container & \texttt{benchmark}, 90 & 1.01 & 0.0000017 \\
+Haiku 5.5 & API & \texttt{matrix}, 232 & 47.9 & 0.021 \\
+Haiku 5.5 & API & \texttt{external}, 30 & 196.8 & \\
+Sonnet 5.5 & API & \texttt{adversarial-model}, 19 & 42.0 & \\
+Opus 5.5 & subscription & \texttt{adversarial-model}, 19 & 94.5 & \\
+Fable 5.2 & subscription & \texttt{benchmark}, 90 & 79.5 & 0.52 \\
+Fable 5.2 & subscription & \texttt{adversarial-model}, 19 & 305.1 & 1.50 \\
+Fable 5.2 & subscription & \texttt{external}, 10 & 646.0 & 4.72 \\
+Opus 5.6 & subscription & \texttt{benchmark}, 90 & 43.8 & 0.15 \\
+Opus 5.6 & subscription & \texttt{adversarial-model}, 19 & 98.2 & 0.30 \\
+Opus 5.6 & subscription & \texttt{external}, 10 & 281.6 & 1.10 \\
+Qwen3.5-9B & local, CPU & \texttt{adversarial-model}, 19 & 925.5 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item Haiku 5.5 over \texttt{matrix}: 4.83\,USD for 696 attempts, 0.0075\,USD per correct item; the cost per cell is that of its three attempts.
+\item Fable 5.2 over \texttt{benchmark}: 46.67\,USD list-price equivalent for 90 attempts. The tool over the same cells: 0.0001\,USD of machine time.
+\item \texttt{repair} of Fable 5.2 in \texttt{adversarial-model}: 8 second requests, 7.05\,USD, median 122\,s. Of Opus 5.6: 6 second requests, 1.58\,USD, median 69\,s.
+\item Opus 5.6 over all four runs: 237 requests, 7.3 hours, 88.38\,USD list-price equivalent. Half the list price of Fable 5.2 per token and 0.3 to 0.6 of its output tokens, by population (Section~\ref{sec:eval:fable-opus}).
+\item The tool answers in milliseconds to about a second, a model in tens to hundreds of seconds -> neither turbo nor a cold start changes the order of magnitude.
+\item \xxx{Costs per cell of the other rows, time to a correct translation, tokens.}
+\end{itemize}
+
+\section{How the Lessons Are Met}
+\label{sec:eval:lessons}
+
+\begin{table}[h]
+\centering
+\caption{The lessons of Section~\ref{sec:llm-evaluation:lessons} and where this chapter meets each.}
+\label{tab:eval-lessons}
+\small
+\begin{tabular}{@{}lp{92mm}l@{}}
+\toprule
+Lesson & Met by & Section \\
+\midrule
+\ref{les:execution} & four levels, the verdict by running the artifact & \ref{sec:eval:metrics} \\
+\ref{les:comparison} & multiset of rows, order where fixed, one rule for values; no reference with an open order & \ref{sec:eval:metrics}, \ref{sec:eval:inputs} \\
+\ref{les:references} & three kinds of reference, reported apart, none from a compared producer & \ref{sec:eval:metrics} \\
+\ref{les:real-inputs} & six populations, never pooled, the bias of each stated & \ref{sec:eval:inputs} \\
+\ref{les:silent} & five outcomes; the population \texttt{untranslatable} & \ref{sec:eval:metrics} \\
+\ref{les:contamination} & training cutoff and day of first publication, results apart & \ref{sec:eval:inputs} \\
+\ref{les:repetition} & three attempts over the API, per attempt and best of $n$, cluster bootstrap, paired differences & \ref{sec:eval:metrics} \\
+\ref{les:conditions} & the same information for every producer, frozen templates, six variants kept apart & \ref{sec:eval:variants} \\
+\ref{les:cost} & time and cost of every variant, the basis named & \ref{sec:eval:costtime} \\
+\ref{les:reporting} & replies and settings in git, an open model, a person among the raters & \ref{sec:eval:harness} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Chapter 7
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{Discussion}
+\label{chap:discussion}
+
+\section{Threats to Validity}
+\label{sec:discussion:threats}
+
+%%% Review point: no section on threats to validity (construct, internal,
+%%% external). The Advisor's measurements are out of scope and not covered.
+
+What the numbers of Chapter~\ref{chap:evaluation} can and cannot carry.
+\paragraph{Construct validity.}
+\begin{itemize}
+\item \emph{Correct} means: a read-only query returns the rows of its source over the fixture data, as a multiset, in order where the query fixes it. Not compared: statements that write, change tracking, first- and second-level caches, lazy against eager loading, transaction semantics. -> Equal rows are not equal behaviour of an application.
+\item What the tool cannot carry without changing the rows, it refuses or reports (row filters, value converters, a loading strategy the target does not state). That is a property of the tool, not a check of the experiment.
+\item The third level says that a framework accepts an artifact, not that its queries return the right rows. Five of the six inputs of \texttt{external} end there.
+\item A reference can be wrong (\ref{les:references}). \emph{Source-run} references only in JPetStore; those of \texttt{matrix} rest on results stored during the development of the tool; those of \texttt{benchmark} are the texts of the queries, checked by nothing.
+\item Fixture data may fail to tell a wrong translation from a right one. Shown beforehand only for the adversarial inputs.
+\item Flagged against silent rests on reading a report. Other outcomes do not.
+\item Normalization: an added \texttt{public}, namespace or import can change more than the envelope. Both verdicts are reported.
+\item Time is what a user waits, not computation: a model runs on the vendor's hardware. Not measured: the time to check a translation. Not counted: the cost of developing the tool, of extending it, of training a model.
+\end{itemize}
+
+\paragraph{Internal validity.}
+\begin{itemize}
+\item One judge that knows no producer; the same information and a byte-identical prompt for every attempt of a cell; templates frozen before the first attempt.
+\item The tool, the judges, the drivers and the inputs were written with the help of Claude models, and Claude models are measured. \texttt{adversarial-model} was chosen after trial attempts of those models -> its traps may favour or disfavour them in particular.
+\item The adversarial populations are defined by what the tool does. A number over them shows what producers do with the constructs, not which producer is better in general.
+\item Raters. Protocol 1: two agents running a measured model, who agree more than two people would. Protocol 2: a person beside them in two of the three runs with items to read, on a sample in one. The rubric changed between the two protocols. The items of Opus 5.6 were read by two agents running Opus 5.6: a model reading the reports of itself, no person.
+\item Non-determinism (\ref{les:repetition}): three attempts per cell over the API; one over a subscription, where the spread between attempts is not measured.
+\item A subscription client adds its own context to the prompt. Captured and checked per attempt, not removed. The capture sees the request of the client, not what a vendor adds after it: 226 of the 237 reports of Opus 5.6 name a note on writing speed or on time estimates that no captured request holds.
+\item Two models compared over one attempt a cell and a population of traps: the difference between Fable 5.2 and Opus 5.6 stands on about ten inputs and one cell changes sides between variants (Section~\ref{sec:eval:fable-opus}). The output cap cuts the longest replies of the model that reasons longer.
+\item The latency of a vendor's API depends on its load: a time stands for the hours of its attempts. Attempts go in random order so that a change of load does not fall on one stratum.
+\item Contamination (\ref{les:contamination}): cutoffs and dates of first publication recorded. A producer added after a run was published may have seen its inputs, replies and verdicts; it is reported with the date of its attempts.
+\item Judge: the SQL Server is capped at 2\,GB. One reply of the tool returning 534\,460 rows ended a batch of the .NET judge; it was judged again alone, stated as a deviation of the run.
+\end{itemize}
+
+\paragraph{External validity.}
+\begin{itemize}
+\item One database system and dialect: SQL Server 2022.
+\item Six frameworks of two ecosystems. Nothing follows for a seventh.
+\item \texttt{matrix} is the development set of the tool, over one domain of seven tables: a producer that errs on one feature of the domain errs in every cell that has it.
+\item \texttt{external}: five projects, cut to what the tool reads. Rows are compared on one of them, with a MyBatis source. No NHibernate source among them.
+\item \texttt{benchmark}: the three sets are data the tool was developed against, and every input is a Dapper source.
+\item Models: one vendor and one small open model run below its best (no thinking, 8\,192 output tokens, CPU). \xxx{No model of a second vendor yet.} No claim about language models in general.
+\item Protocol 2 has two models of one vendor through a subscription, one attempt a cell. The API numbers are those of protocol 1.
+\item A sample by quota weighs every stratum equally: a share describes the drawn cells.
+\item Prices and models change. A number holds for its date.
+\end{itemize}
+
 \section{Limitations}
+\label{sec:discussion:limitations}
+
+%%% Review point: composite keys and embedded types against the rules E3 and
+%%% E5; semantic equivalence beyond the structural contract.
+
+\begin{itemize}
+\item Not carried, as whole areas: embedded values, owned and complex types, components, value collections, secondary tables, inheritance (Section~\ref{sec:core:keys}). Reported with a diagnostic record, never translated in part.
+\item One dialect. \texttt{CHECK} constraints, column defaults and literal SQL of another system are not carried.
+\item Queries: read-only. A query composed at run time is refused.
+\item Equivalence is shown by tests over data, not proven: the differential verification covers the query categories of the matrix, the benchmark catalogs and the case studies (Section~\ref{sec:arch:verification}); the case studies run over empty tables.
+\item The translation path compiles nothing: that a generated file compiles is shown by the test suites, not at run time.
+\item Known defects of 2.5.1 on JPetStore (Section~\ref{sec:eval:taxonomy}).
+\end{itemize}
+
 \section{Future work}
+\label{sec:discussion:future}
 \xxx{Advisor je out of scope}
+
+%%% Review points on the Advisor, not answered by this thesis: a baseline of
+%%% the ILP other than "all NHibernate" (each single framework, a simple
+%%% heuristic by query kind); non-uniform query weights; control of the caches
+%%% of the database, the ORM and the operating system in the what-if analysis.
+
+\begin{itemize}
+\item The Advisor is outside this thesis: its function is untested and nothing here measures it. Open on its side: assignments by the ILP against each single framework and against a simple rule by kind of query; weights of queries taken from a real workload; control of caches in its measurements.
+\item \xxx{Experiment: the variant \texttt{tools} (agent) with a model; a model of a second vendor; a code-specialised open model; protocol 2 over the API.}
+\item Rows compared on more than one external project; an NHibernate source among them.
+\item Embedded values and inheritance in the representation.
+\end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Conclusion
@@ -1065,7 +1752,18 @@ preparation of the submitted thesis in the following ways:
 through Claude Code), in the period 23 December 2026 -- \xxx{date}, usage
 description: search for literature on the evaluation of large language models for
 Section~\ref{sec:llm-evaluation}, notes on the cited sources, and a check of the
-figures and references. The section is labelled by a footnote at its beginning.
+figures and references.
+\item Claude (Anthropic; the model Claude Fable 5.2, used through Claude Code),
+on 25 December 2026, usage description: a draft of the notes of
+Sections~\ref{sec:motivation:migration}, \ref{sec:core:keys} and
+\ref{sec:arch:verification}, of Chapter~\ref{chap:evaluation} and of
+Chapter~\ref{chap:discussion}, written from the documentation of the tool, the
+method of the experiment and the summaries of its runs; and the search for the
+literature of Section~\ref{sec:motivation:migration}.
+\item \xxx{The measured models are the subject of the experiment
+(Chapter~\ref{chap:evaluation}), not a tool of the writing. The help of Claude
+models in writing the tool, the judges, the drivers and the inputs is stated in
+Section~\ref{sec:eval:harness} and belongs here too.}
 \end{itemize}
 
 After using these tools, I thoroughly reviewed and edited the content as

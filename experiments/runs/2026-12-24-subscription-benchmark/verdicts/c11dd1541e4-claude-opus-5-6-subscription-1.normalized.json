@@ -1,0 +1,53 @@
+{
+  "attempt": "c11dd1541e4-claude-opus-5-6-subscription-1",
+  "cell": "c11dd1541e4",
+  "input": "benchmark/ldbc-is7-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs7.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs7",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select message1_.Id as col_0_0_, message1_.Content as col_1_0_, message1_.CreationDate as col_2_0_, person2_.Id as col_3_0_, person2_.FirstName as col_4_0_, person2_.LastName as col_5_0_, case when exists (select person_kno3_.Person1Id from x_c11dd1541e4_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno3_ where person_kno3_.Person1Id=message0_.CreatorPersonId and person_kno3_.Person2Id=message1_.CreatorPersonId) then 1 else 0 end as col_6_0_ from x_c11dd1541e4_claude_opus_5_6_subscription_1_n.Message message0_, x_c11dd1541e4_claude_opus_5_6_subscription_1_n.Message message1_, x_c11dd1541e4_claude_opus_5_6_subscription_1_n.Person person2_ where message1_.ParentMessageId=message0_.Id and person2_.Id=message1_.CreatorPersonId and message0_.Id=? order by message1_.CreationDate desc, person2_.Id asc",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "attempt": "c626e424653-claude-opus-5-6-subscription-1",
+  "cell": "c626e424653",
+  "input": "adversarial-tool/Hibernate-NHibernate-T1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopParty.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopBuyer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopVendor.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopAddress.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopInvoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindBuyers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBuyers.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersInCity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersInCity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindInvoicesWithCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoicesWithCustomer.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsTagged.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsTagged.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBuyers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopbuyer0_.PartyId as col_0_0_, shopbuyer0_.Name as col_1_0_, shopbuyer0_.CreditLimit as col_2_0_ from x_c626e424653_claude_opus_5_6_subscription_1_n.ShopParties shopbuyer0_ where shopbuyer0_.PartyType='B'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.CustomerId as col_0_0_, shopcustom0_.ShipStreet as col_1_0_ from x_c626e424653_claude_opus_5_6_subscription_1_n.ShopCustomers shopcustom0_ where shopcustom0_.ShipCity=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInvoicesWithCustomer",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopinvoic0_.InvoiceId as col_0_0_, shopcustom1_.Name as col_1_0_ from x_c626e424653_claude_opus_5_6_subscription_1_n.ShopInvoices shopinvoic0_ inner join x_c626e424653_claude_opus_5_6_subscription_1_n.ShopCustomers shopcustom1_ on shopinvoic0_.CustomerNumber=shopcustom1_.CustomerNumber",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsTagged",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_ from x_c626e424653_claude_opus_5_6_subscription_1_n.ShopProducts shopproduc0_ inner join x_c626e424653_claude_opus_5_6_subscription_1_n.ShopProductTags tags1_ on shopproduc0_.ProductId=tags1_.ProductId where ( shopproduc0_.IsDiscontinued = 0) and tags1_.Tag=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_ from x_c626e424653_claude_opus_5_6_subscription_1_n.ShopProducts shopproduc0_ where ( shopproduc0_.IsDiscontinued = 0) and shopproduc0_.UnitPrice>?",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "attempt": "c76194d9474-claude-opus-5-6-subscription-1",
+  "cell": "c76194d9474",
+  "input": "benchmark/ldbc-bi7-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi7Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi7Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi7",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (100) rt.Name AS RelatedTagName, COUNT(DISTINCT c.Id) AS ReplyCount\n    FROM x_c76194d9474_claude_opus_5_6_subscription_1_n.Tag AS t\n    JOIN x_c76194d9474_claude_opus_5_6_subscription_1_n.Message_hasTag_Tag AS mt ON mt.TagId = t.Id\n    JOIN x_c76194d9474_claude_opus_5_6_subscription_1_n.Message AS c ON c.ParentMessageId = mt.MessageId\n    JOIN x_c76194d9474_claude_opus_5_6_subscription_1_n.Message_hasTag_Tag AS ct ON ct.MessageId = c.Id\n    JOIN x_c76194d9474_claude_opus_5_6_subscription_1_n.Tag AS rt ON rt.Id = ct.TagId\n    WHERE t.Name = ?\n      AND NOT EXISTS (\n          SELECT own.TagId FROM x_c76194d9474_claude_opus_5_6_subscription_1_n.Message_hasTag_Tag AS own\n          WHERE own.MessageId = c.Id AND own.TagId = t.Id)\n    GROUP BY rt.Name\n    ORDER BY ReplyCount DESC, rt.Name ASC",
+      "seconds": 0.21,
+      "notes": []
+    }
+  ]
+}

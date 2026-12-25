@@ -1,0 +1,57 @@
+{
+  "attempt": "cd0d0d46943-claude-opus-5-6-subscription-1",
+  "cell": "cd0d0d46943",
+  "input": "benchmark/fiben-q117-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben117.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben117.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben117",
+      "status": "agrees",
+      "expected": 51,
+      "actual": 51,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person3_.HASPERSONNAME as col_0_0_, listedsecu1_.HASTICKERSYMBOL as col_1_0_, listedsecu1_.HASLEGALNAME as col_2_0_, securities0_.HASTYPE as col_3_0_, securities0_.HASSETTLEMENTDATE as col_4_0_, securities0_.HASCOUNT as col_5_0_ from x_cd0d0d46943_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION securities0_, x_cd0d0d46943_claude_opus_5_6_subscription_1.LISTEDSECURITY listedsecu1_, x_cd0d0d46943_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT financials2_, x_cd0d0d46943_claude_opus_5_6_subscription_1.PERSON person3_ where securities0_.REFERSTO=listedsecu1_.LISTEDSECURITYID and securities0_.ISFACILITATEDBY=financials2_.FINANCIALSERVICEACCOUNTID and financials2_.ISOWNEDBY=person3_.PERSONID and securities0_.HASTYPE='2' and securities0_.HASSETTLEMENTDATE>='2016-01-01 00:00:00.000' and securities0_.HASSETTLEMENTDATE<='2016-12-31 23:59:00.000' and (listedsecu1_.HASLEGALNAME in (select listedsecu5_.HASLEGALNAME from x_cd0d0d46943_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION securities4_, x_cd0d0d46943_claude_opus_5_6_subscription_1.LISTEDSECURITY listedsecu5_, x_cd0d0d46943_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT financials6_, x_cd0d0d46943_claude_opus_5_6_subscription_1.PERSON person7_ where securities4_.REFERSTO=listedsecu5_.LISTEDSECURITYID and securities4_.ISFACILITATEDBY=financials6_.FINANCIALSERVICEACCOUNTID and financials6_.ISOWNEDBY=person7_.PERSONID and securities4_.HASTYPE='2' and person7_.HASPERSONNAME='Koji Lucas' and securities4_.HASSETTLEMENTDATE>='2016-01-01 00:00:00.000' and securities4_.HASSETTLEMENTDATE<='2016-12-31 23:59:00.000'))",
+      "seconds": 0.4,
+      "notes": []
+    }
+  ]
+}

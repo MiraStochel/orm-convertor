@@ -1,0 +1,133 @@
+{
+  "attempt": "c35ddc3df65-claude-opus-5-6-subscription-1",
+  "cell": "c35ddc3df65",
+  "input": "adversarial-model/Hibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLinesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChiselsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedSinceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedAtQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsPerCustomerQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT DISTINCT c.CustomerId, c.Name, c.City\n            FROM [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Customers] AS c\n            INNER JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Orders] AS o ON o.CustomerId = c.CustomerId\n            WHERE o.Total >= 1000",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT DISTINCT p.ProductId, p.Name, p.UnitPrice\n            FROM [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[OrderLines] AS l\n            INNER JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Products] AS p ON p.ProductId = l.ProductId\n            WHERE l.Quantity >= 5",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT DISTINCT c.CustomerId, c.Name, c.City\n            FROM [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Customers] AS c\n            INNER JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Orders] AS o ON o.CustomerId = c.CustomerId\n            WHERE o.Total < 500",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT DISTINCT c.CustomerId, c.Name, c.City\n            FROM [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Customers] AS c\n            INNER JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Orders] AS o ON o.CustomerId = c.CustomerId\n            INNER JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[OrderLines] AS l ON l.OrderId = o.OrderId\n            INNER JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Products] AS p ON p.ProductId = l.ProductId\n            WHERE p.Name = N'Chisel'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT o.OrderId AS orderId, o.Total AS total\n            FROM [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Orders] AS o\n            WHERE o.PlacedAt >= @since",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT o.OrderId AS orderId, c.Name AS customerName\n            FROM [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Orders] AS o\n            INNER JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Customers] AS c ON c.CustomerId = o.CustomerId\n            WHERE o.PlacedAt = @placedAt",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId AS customerId, COUNT_BIG(o.OrderId) AS orderCount\n            FROM [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Customers] AS c\n            LEFT JOIN [x_c35ddc3df65_claude_opus_5_6_subscription_1_n].[Orders] AS o ON o.CustomerId = c.CustomerId\n            GROUP BY c.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

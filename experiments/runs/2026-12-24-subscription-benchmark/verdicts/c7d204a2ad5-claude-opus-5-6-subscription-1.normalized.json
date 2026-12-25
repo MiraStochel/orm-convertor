@@ -1,0 +1,61 @@
+{
+  "attempt": "c7d204a2ad5-claude-opus-5-6-subscription-1",
+  "cell": "c7d204a2ad5",
+  "input": "benchmark/ldbc-ic14-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIc14.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc14",
+      "status": "agrees",
+      "expected": 39,
+      "actual": 39,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Step AS (\n    SELECT k.Person1Id AS FromPersonId, k.Person2Id AS ToPersonId, 1 AS Steps\n    FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Person_knows_Person AS k\n    UNION ALL\n    SELECT p.Id AS FromPersonId, p.Id AS ToPersonId, 0 AS Steps\n    FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Person AS p),\nT0 AS (\n    SELECT p.Id AS PersonId, 0 AS Steps\n    FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Person AS p\n    WHERE p.Id = ?),\nT1 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(t.Steps + s.Steps) AS Steps\n    FROM T0 AS t\n    JOIN Step AS s ON s.FromPersonId = t.PersonId\n    GROUP BY s.ToPersonId),\nT2 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(t.Steps + s.Steps) AS Steps\n    FROM T1 AS t\n    JOIN Step AS s ON s.FromPersonId = t.PersonId\n    GROUP BY s.ToPersonId),\nT3 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(t.Steps + s.Steps) AS Steps\n    FROM T2 AS t\n    JOIN Step AS s ON s.FromPersonId = t.PersonId\n    GROUP BY s.ToPersonId),\nT4 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(t.Steps + s.Steps) AS Steps\n    FROM T3 AS t\n    JOIN Step AS s ON s.FromPersonId = t.PersonId\n    GROUP BY s.ToPersonId),\nT5 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(t.Steps + s.Steps) AS Steps\n    FROM T4 AS t\n    JOIN Step AS s ON s.FromPersonId = t.PersonId\n    GROUP BY s.ToPersonId),\nP0 AS (\n    SELECT p.Id AS PersonId, t.Steps AS Remaining, p.Id AS Person0Id,\n           CAST(NULL AS BIGINT) AS Person1Id, CAST(NULL AS BIGINT) AS Person2Id, CAST(NULL AS BIGINT) AS Person3Id,\n           CAST(NULL AS BIGINT) AS Person4Id, CAST(NULL AS BIGINT) AS Person5Id\n    FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Person AS p\n    JOIN T5 AS t ON t.PersonId = p.Id\n    WHERE p.Id = ?),\nP1 AS (\n    SELECT s.ToPersonId AS PersonId, t.Steps AS Remaining, p.Person0Id AS Person0Id,\n           CASE WHEN s.Steps = 1 THEN s.ToPersonId ELSE p.Person1Id END AS Person1Id, p.Person2Id AS Person2Id, p.Person3Id AS Person3Id,\n           p.Person4Id AS Person4Id, p.Person5Id AS Person5Id\n    FROM P0 AS p\n    JOIN Step AS s ON s.FromPersonId = p.PersonId AND (s.Steps = 1 OR p.Remaining = 0)\n    JOIN T4 AS t ON t.PersonId = s.ToPersonId AND t.Steps = p.Remaining - s.Steps),\nP2 AS (\n    SELECT s.ToPersonId AS PersonId, t.Steps AS Remaining, p.Person0Id AS Person0Id,\n           p.Person1Id AS Person1Id, CASE WHEN s.Steps = 1 THEN s.ToPersonId ELSE p.Person2Id END AS Person2Id, p.Person3Id AS Person3Id,\n           p.Person4Id AS Person4Id, p.Person5Id AS Person5Id\n    FROM P1 AS p\n    JOIN Step AS s ON s.FromPersonId = p.PersonId AND (s.Steps = 1 OR p.Remaining = 0)\n    JOIN T3 AS t ON t.PersonId = s.ToPersonId AND t.Steps = p.Remaining - s.Steps),\nP3 AS (\n    SELECT s.ToPersonId AS PersonId, t.Steps AS Remaining, p.Person0Id AS Person0Id,\n           p.Person1Id AS Person1Id, p.Person2Id AS Person2Id, CASE WHEN s.Steps = 1 THEN s.ToPersonId ELSE p.Person3Id END AS Person3Id,\n           p.Person4Id AS Person4Id, p.Person5Id AS Person5Id\n    FROM P2 AS p\n    JOIN Step AS s ON s.FromPersonId = p.PersonId AND (s.Steps = 1 OR p.Remaining = 0)\n    JOIN T2 AS t ON t.PersonId = s.ToPersonId AND t.Steps = p.Remaining - s.Steps),\nP4 AS (\n    SELECT s.ToPersonId AS PersonId, t.Steps AS Remaining, p.Person0Id AS Person0Id,\n           p.Person1Id AS Person1Id, p.Person2Id AS Person2Id, p.Person3Id AS Person3Id,\n           CASE WHEN s.Steps = 1 THEN s.ToPersonId ELSE p.Person4Id END AS Person4Id, p.Person5Id AS Person5Id\n    FROM P3 AS p\n    JOIN Step AS s ON s.FromPersonId = p.PersonId AND (s.Steps = 1 OR p.Remaining = 0)\n    JOIN T1 AS t ON t.PersonId = s.ToPersonId AND t.Steps = p.Remaining - s.Steps),\nP5 AS (\n    SELECT s.ToPersonId AS PersonId, t.Steps AS Remaining, p.Person0Id AS Person0Id,\n           p.Person1Id AS Person1Id, p.Person2Id AS Person2Id, p.Person3Id AS Person3Id,\n           p.Person4Id AS Person4Id, CASE WHEN s.Steps = 1 THEN s.ToPersonId ELSE p.Person5Id END AS Person5Id\n    FROM P4 AS p\n    JOIN Step AS s ON s.FromPersonId = p.PersonId AND (s.Steps = 1 OR p.Remaining = 0)\n    JOIN T0 AS t ON t.PersonId = s.ToPersonId AND t.Steps = p.Remaining - s.Steps)\nSELECT CAST(p.Person0Id AS NVARCHAR(MAX))\n           + CASE WHEN p.Person1Id IS NULL THEN '' ELSE ',' + CAST(p.Person1Id AS NVARCHAR(MAX)) END + CASE WHEN p.Person2Id IS NULL THEN '' ELSE ',' + CAST(p.Person2Id AS NVARCHAR(MAX)) END\n           + CASE WHEN p.Person3Id IS NULL THEN '' ELSE ',' + CAST(p.Person3Id AS NVARCHAR(MAX)) END + CASE WHEN p.Person4Id IS NULL THEN '' ELSE ',' + CAST(p.Person4Id AS NVARCHAR(MAX)) END\n           + CASE WHEN p.Person5Id IS NULL THEN '' ELSE ',' + CAST(p.Person5Id AS NVARCHAR(MAX)) END AS PersonIdsInPath,\n       CAST(CASE WHEN p.Person1Id IS NULL THEN 0.0 ELSE\n                COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person0Id AND m.CreatorPersonId = p.Person1Id), 0.0)\n              + COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person1Id AND m.CreatorPersonId = p.Person0Id), 0.0) END\n          + CASE WHEN p.Person2Id IS NULL THEN 0.0 ELSE\n                COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person1Id AND m.CreatorPersonId = p.Person2Id), 0.0)\n              + COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person2Id AND m.CreatorPersonId = p.Person1Id), 0.0) END\n          + CASE WHEN p.Person3Id IS NULL THEN 0.0 ELSE\n                COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person2Id AND m.CreatorPersonId = p.Person3Id), 0.0)\n              + COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person3Id AND m.CreatorPersonId = p.Person2Id), 0.0) END\n          + CASE WHEN p.Person4Id IS NULL THEN 0.0 ELSE\n                COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person3Id AND m.CreatorPersonId = p.Person4Id), 0.0)\n              + COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person4Id AND m.CreatorPersonId = p.Person3Id), 0.0) END\n          + CASE WHEN p.Person5Id IS NULL THEN 0.0 ELSE\n                COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person4Id AND m.CreatorPersonId = p.Person5Id), 0.0)\n              + COALESCE((SELECT SUM(CASE WHEN m.ParentMessageId IS NULL THEN 1.0 ELSE 0.5 END) FROM x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS c JOIN x_c7d204a2ad5_claude_opus_5_6_subscription_1_n.Message AS m ON m.Id = c.ParentMessageId\n                          WHERE c.CreatorPersonId = p.Person5Id AND m.CreatorPersonId = p.Person4Id), 0.0) END AS FLOAT) AS PathWeight\nFROM P5 AS p\nWHERE p.PersonId = ?\nORDER BY PathWeight DESC, PersonIdsInPath ASC",
+      "seconds": 6.22,
+      "notes": []
+    }
+  ]
+}

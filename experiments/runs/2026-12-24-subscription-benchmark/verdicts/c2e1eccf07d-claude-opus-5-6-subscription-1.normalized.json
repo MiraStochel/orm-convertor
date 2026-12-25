@@ -1,0 +1,49 @@
+{
+  "attempt": "c2e1eccf07d-claude-opus-5-6-subscription-1",
+  "cell": "c2e1eccf07d",
+  "input": "benchmark/sede-s1159016-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Users.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Votes.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede1159016.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "sede1159016.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 3 classes: Posts, Users, Votes"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede1159016",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (100) rank() over(order by sum(v1_0.BountyAmount) desc),sum(v1_0.BountyAmount) from x_c2e1eccf07d_claude_opus_5_6_subscription_1_n.Votes v1_0 join x_c2e1eccf07d_claude_opus_5_6_subscription_1_n.Users u1_0 on v1_0.UserId=u1_0.Id left join x_c2e1eccf07d_claude_opus_5_6_subscription_1_n.Posts p1_0 on v1_0.PostId=p1_0.Id where v1_0.VoteTypeId=8 and v1_0.UserId>-1 and u1_0.Reputation>? group by v1_0.UserId,u1_0.Id having count_big(v1_0.BountyAmount)>=? order by sum(v1_0.BountyAmount) desc",
+      "seconds": 0.1,
+      "notes": []
+    }
+  ]
+}

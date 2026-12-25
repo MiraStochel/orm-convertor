@@ -1,0 +1,41 @@
+{
+  "attempt": "c3766300594-claude-opus-5-6-subscription-1",
+  "cell": "c3766300594",
+  "input": "benchmark/fiben-q84-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben84.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben84",
+      "status": "agrees",
+      "expected": 2737,
+      "actual": 2737,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MIN([m].[HASAMOUNT]) AS [AggResult1], [l].[HASTICKERSYMBOL] AS [oListedSecurity_hasTickerSymbol], [l].[HASLEGALNAME] AS [oListedSecurity_hasLegalName]\nFROM [x_c3766300594_claude_opus_5_6_subscription_1].[LISTEDSECURITY] AS [l]\nINNER JOIN [x_c3766300594_claude_opus_5_6_subscription_1].[MONETARYAMOUNT] AS [m] ON [l].[HASLASTTRADEDVALUE] = [m].[MONETARYAMOUNTID]\nGROUP BY [l].[HASTICKERSYMBOL], [l].[HASLEGALNAME]",
+      "seconds": 0.07,
+      "notes": []
+    }
+  ]
+}

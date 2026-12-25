@@ -1,0 +1,53 @@
+{
+  "attempt": "c14252c72a9-claude-opus-5-6-subscription-1",
+  "cell": "c14252c72a9",
+  "input": "benchmark/ldbc-bi18-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person_hasInterest_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi18.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi18",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person_kno2_.Person1Id as col_0_0_, person_kno3_.Person2Id as col_1_0_, count(distinct person_kno2_.Person2Id) as col_2_0_ from x_c14252c72a9_claude_opus_5_6_subscription_1_n.Tag tag0_, x_c14252c72a9_claude_opus_5_6_subscription_1_n.Person_hasInterest_Tag person_has1_, x_c14252c72a9_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno2_, x_c14252c72a9_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno3_, x_c14252c72a9_claude_opus_5_6_subscription_1_n.Person_hasInterest_Tag person_has4_ where person_has1_.TagId=tag0_.Id and person_kno2_.Person1Id=person_has1_.PersonId and person_kno3_.Person1Id=person_kno2_.Person2Id and person_has4_.PersonId=person_kno3_.Person2Id and person_has4_.TagId=tag0_.Id and tag0_.Name=? and person_kno3_.Person2Id<>person_kno2_.Person1Id and  not (exists (select person_kno5_.Person2Id from x_c14252c72a9_claude_opus_5_6_subscription_1_n.Person_knows_Person person_kno5_ where person_kno5_.Person1Id=person_kno2_.Person1Id and person_kno5_.Person2Id=person_kno3_.Person2Id)) group by person_kno2_.Person1Id , person_kno3_.Person2Id order by count(distinct person_kno2_.Person2Id) desc, person_kno2_.Person1Id asc, person_kno3_.Person2Id asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 35.35,
+      "notes": []
+    }
+  ]
+}

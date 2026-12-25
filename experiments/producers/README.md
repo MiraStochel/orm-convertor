@@ -27,6 +27,7 @@ Every method tried before this method has a file: the channels of the runs [`PRE
 | [`qwen3-5-9b-local-64k`](qwen3-5-9b-local-64k.json) | `local` | `openai` | the same, with twice the context and the cap | `qwen3-5-9b-local` in `runs/2026-12-17-channels` |
 | [`claude-fable-5-2-subscription`](claude-fable-5-2-subscription.json) | `subscription` | `client` | `claude-fable-5-2` in Claude Code | Claude Code with Claude Fable 5.1 (2026-11-03), the requests captured as here |
 | [`claude-opus-5-5-subscription`](claude-opus-5-5-subscription.json) | `subscription` | `client` | `claude-opus-5-5` in Claude Code | Claude Code with Claude Opus 5.5 (2026-11-06) |
+| [`claude-opus-5-6-subscription`](claude-opus-5-6-subscription.json) | `subscription` | `client` | `claude-opus-5-6` in Claude Code | no; `claude-opus-5-5-subscription` in `runs/2026-12-17-channels` |
 | [`codex-subscription`](codex-subscription.json) | `subscription` | `manual` | what OpenAI Codex names | tried by hand, with no record in git (`PRELIMINARY.md`). No driver of this folder ran it |
 | [`chatgpt-web`](chatgpt-web.json) | `web` | `manual` | what the ChatGPT frontend names | by hand in the free tier (2026-10-26), with no record in git (`PRELIMINARY.md`) |
 
@@ -39,6 +40,7 @@ The files of the Anthropic models of `api` take their values from the vendor's d
 | `extra.thinking` | `{ "type": "adaptive" }` | the mode each of the four runs when the field is omitted; written so that the request says it. Fable 5.2 and Opus 5.5 reject any other mode |
 | `trainingCutoff` | `2026-06` for every model | the training data cutoff the overview states for each of the four ("Jun 2026"), as a month |
 | `temperature` | left out | the API version `2026-10-21` rejects it on every model; the run records the default |
+| Claude Opus 5.6 (`claude-opus-5-6-subscription`) | `maxTokens` 128000, `effort` `high`, `trainingCutoff` `2026-10`, prices 4 / 20 | read from the same pages on 2026-12-25: the output maximum "128K tokens", the training data cutoff "Oct 2026", the default effort `medium`, so `high` is written as for the others |
 | `prices` | Fable 5.2 8 / 40, Opus 5.5 4 / 20, Sonnet 5.5 2 / 10, Haiku 5.5 0.10 / 0.50 USD per million tokens in / out | Haiku 5.5 is priced by the length of the prompt: 0.50 / 2.50 for a prompt of more than 100 000 tokens, which the file holds as the tier `prices.above`. The longest prompt of a cell of 2026-12-17 has about 70 000 tokens by the estimate of four characters per token, but a request of the loop of `tools` carries the turns before it |
 
 ### The second vendor
@@ -108,13 +110,13 @@ A value that could not be read from an official source or measured is not in a f
 
 | What | Where | Why it is open |
 |---|---|---|
-| `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. `claude-fable-5-2-subscription` holds the context of Claude Code 2.1.357, measured on 2026-12-23, `claude-opus-5-5-subscription` that of 2.1.353, measured on 2026-12-19; another version of the client is measured again: its header names the version, with a suffix that differs between the prompts of the first round and those of `repair`, so an update changes two hashes, and each is measured |
+| `extra.measuredContext` | `claude-*-subscription` | measured for the version of Claude Code the run pins, with `attempt make <run> --producer <key> --measure-context`; its size goes into the manifest. `claude-fable-5-2-subscription` holds the context of Claude Code 2.1.357, measured on 2026-12-23, `claude-opus-5-5-subscription` that of 2.1.353, measured on 2026-12-19, `claude-opus-5-6-subscription` that of 2.1.357, measured on 2026-12-25: the header is the one beside a request for Claude Fable 5.2, the block of the environment names the model and is its own; another version of the client is measured again: its header names the version, with a suffix that differs between the prompts of the first round and those of `repair`, so an update changes two hashes, and each is measured |
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
 | the memory the server takes, the tokens of the longest prompt, the identity of two attempts, the share of replies that loop to the cap | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k`, run manifest | measured from 2026-12-20 to 2026-12-22 (*What the settings rest on*, above); the share of loops of a run is in its ledger |
 | `trainingCutoff` | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k` | its vendor states none; the summary says "not stated" |
 | `maxTokens` | the files of `api` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |
 | the prices | the files of `api` | a price holds for its date. They are read again on the day of the attempts (METHODOLOGY 8) |
-| the retention of the organization | `claude-fable-5-2-*` | Fable 5.2 requires a retention of 30 days; an organization under zero data retention gets an error |
+| the retention of the organization | `claude-fable-5-2-*`, `claude-opus-5-6-subscription` | Fable 5.2 and Opus 5.6 require a retention of 30 days; an organization under zero data retention gets an error |
 | the environment variables | the site | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `EXPERIMENTS_TOOL_COMMIT`, `EXPERIMENTS_CLIENT_FOLDER`, `EXPERIMENTS_CATALOG_CONNECTION` |
 | the model and its effort | ledger of `codex-subscription` and `chatgpt-web` | named by the client or the frontend at the time of the attempt |
 | the training cutoff | `environment.json` of the package of `codex-subscription` and `chatgpt-web` | that of the model the client or the frontend names, where its vendor states one; the import writes it into `trainingCutoffs` of `run.json` |

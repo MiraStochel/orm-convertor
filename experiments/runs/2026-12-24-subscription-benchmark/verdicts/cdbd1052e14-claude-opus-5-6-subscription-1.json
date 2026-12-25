@@ -1,0 +1,53 @@
+{
+  "attempt": "cdbd1052e14-claude-opus-5-6-subscription-1",
+  "cell": "cdbd1052e14",
+  "input": "benchmark/fiben-q113-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALMARKET.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben113.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben113.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALMARKET, LISTEDSECURITY, MONETARYAMOUNT, SECURITY"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben113",
+      "status": "agrees",
+      "expected": 2021,
+      "actual": 2021,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.HASAMOUNT, t1.HASTICKERSYMBOL, t1.HASLEGALNAME FROM x_cdbd1052e14_claude_opus_5_6_subscription_1.MONETARYAMOUNT t0, x_cdbd1052e14_claude_opus_5_6_subscription_1.LISTEDSECURITY t1 WHERE ((t1.HASLASTTRADEDVALUE = t0.MONETARYAMOUNTID) AND (t0.HASAMOUNT > (SELECT t2.HASAMOUNT FROM x_cdbd1052e14_claude_opus_5_6_subscription_1.LISTEDSECURITY t5, x_cdbd1052e14_claude_opus_5_6_subscription_1.FINANCIALMARKET t4, x_cdbd1052e14_claude_opus_5_6_subscription_1.SECURITY t3, x_cdbd1052e14_claude_opus_5_6_subscription_1.MONETARYAMOUNT t2 WHERE ((((t5.HASLASTTRADEDVALUE = t2.MONETARYAMOUNTID) AND (t5.LISTEDSECURITYID = t3.SECURITYID)) AND (t3.ISTRADEDON = t4.FINANCIALMARKETID)) AND (t5.HASTICKERSYMBOL = ?)))))\n\tbind => [ADBE]",
+      "seconds": 0.22,
+      "notes": []
+    }
+  ]
+}

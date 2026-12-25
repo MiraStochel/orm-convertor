@@ -1,0 +1,53 @@
+{
+  "attempt": "c33e1d50e26-claude-opus-5-6-subscription-1",
+  "cell": "c33e1d50e26",
+  "input": "benchmark/fiben-q118-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben118.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben118.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, LISTEDSECURITY, PERSON, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben118",
+      "status": "agrees",
+      "expected": 42,
+      "actual": 42,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select p1_0.HASPERSONNAME,l1_0.HASTICKERSYMBOL,l1_0.HASLEGALNAME,s1_0.HASTYPE,s1_0.HASSETTLEMENTDATE,s1_0.HASCOUNT from x_c33e1d50e26_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION s1_0 join x_c33e1d50e26_claude_opus_5_6_subscription_1.LISTEDSECURITY l1_0 on s1_0.REFERSTO=l1_0.LISTEDSECURITYID join x_c33e1d50e26_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT f1_0 on s1_0.ISFACILITATEDBY=f1_0.FINANCIALSERVICEACCOUNTID join x_c33e1d50e26_claude_opus_5_6_subscription_1.PERSON p1_0 on f1_0.ISOWNEDBY=p1_0.PERSONID where s1_0.HASTYPE='1' and s1_0.HASSETTLEMENTDATE>=cast('2016-01-01 00:00:00.000000' as datetime2) and s1_0.HASSETTLEMENTDATE<=cast('2016-12-31 23:59:00.000000' as datetime2) and l1_0.HASLEGALNAME in (select l2_0.HASLEGALNAME from x_c33e1d50e26_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION s2_0 join x_c33e1d50e26_claude_opus_5_6_subscription_1.LISTEDSECURITY l2_0 on s2_0.REFERSTO=l2_0.LISTEDSECURITYID join x_c33e1d50e26_claude_opus_5_6_subscription_1.FINANCIALSERVICEACCOUNT f2_0 on s2_0.ISFACILITATEDBY=f2_0.FINANCIALSERVICEACCOUNTID join x_c33e1d50e26_claude_opus_5_6_subscription_1.PERSON p2_0 on f2_0.ISOWNEDBY=p2_0.PERSONID where s2_0.HASTYPE='2' and p2_0.HASPERSONNAME='Koji Lucas' and s2_0.HASSETTLEMENTDATE>=cast('2016-01-01 00:00:00.000000' as datetime2) and s2_0.HASSETTLEMENTDATE<=cast('2016-12-31 23:59:00.000000' as datetime2))",
+      "seconds": 0.31,
+      "notes": []
+    }
+  ]
+}

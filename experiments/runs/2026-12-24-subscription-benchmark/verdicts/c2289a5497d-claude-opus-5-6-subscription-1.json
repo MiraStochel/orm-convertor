@@ -1,0 +1,57 @@
+{
+  "attempt": "c2289a5497d-claude-opus-5-6-subscription-1",
+  "cell": "c2289a5497d",
+  "input": "benchmark/fiben-q204-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "REVENUE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben204.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben204.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: CORPORATION, ELEMENTOFFINANCIALSTATEMENT, ELEMENTSOFFINANCIALREPORT, FINANCIALREPORT, REVENUE"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben204",
+      "status": "agrees",
+      "expected": 14,
+      "actual": 14,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.HASMETRICYEARFISCAL,e1_0.HASMETRICVALUE,c1_0.HASLEGALNAME,e1_0.HASMETRICSTARTQUARTER from x_c2289a5497d_claude_opus_5_6_subscription_1.REVENUE r1_0 join x_c2289a5497d_claude_opus_5_6_subscription_1.ELEMENTOFFINANCIALSTATEMENT e1_0 on r1_0.REVENUEID=e1_0.ELEMENTOFFINANCIALSTATEMENTID join x_c2289a5497d_claude_opus_5_6_subscription_1.ELEMENTSOFFINANCIALREPORT e2_0 on e1_0.ELEMENTOFFINANCIALSTATEMENTID=e2_0.ELEMENTSOFFINANCIALREPORTID join x_c2289a5497d_claude_opus_5_6_subscription_1.FINANCIALREPORT f1_0 on e2_0.ISMEMBEROF=f1_0.FINANCIALREPORTID join x_c2289a5497d_claude_opus_5_6_subscription_1.CORPORATION c1_0 on f1_0.ISPROVIDEDBY=c1_0.CORPORATIONID where e1_0.HASMETRICSTARTQUARTER='Q2' and e1_0.APPLICABLEPERIOD='quarterly' and e1_0.APPLICABLEPERIOD='quarterly' and e1_0.HASMETRICYEARFISCAL>=2020 and e1_0.HASMETRICYEARFISCAL<=2020 and e1_0.HASMETRICVALUE<(select e3_0.HASMETRICVALUE from x_c2289a5497d_claude_opus_5_6_subscription_1.REVENUE r2_0 join x_c2289a5497d_claude_opus_5_6_subscription_1.ELEMENTOFFINANCIALSTATEMENT e3_0 on r2_0.REVENUEID=e3_0.ELEMENTOFFINANCIALSTATEMENTID join x_c2289a5497d_claude_opus_5_6_subscription_1.ELEMENTSOFFINANCIALREPORT e4_0 on e3_0.ELEMENTOFFINANCIALSTATEMENTID=e4_0.ELEMENTSOFFINANCIALREPORTID join x_c2289a5497d_claude_opus_5_6_subscription_1.FINANCIALREPORT f2_0 on e4_0.ISMEMBEROF=f2_0.FINANCIALREPORTID join x_c2289a5497d_claude_opus_5_6_subscription_1.CORPORATION c2_0 on f2_0.ISPROVIDEDBY=c2_0.CORPORATIONID where e3_0.HASMETRICSTARTQUARTER='Q1' and e3_0.APPLICABLEPERIOD='quarterly' and e3_0.APPLICABLEPERIOD='quarterly' and e3_0.HASMETRICYEARFISCAL>=2020 and e3_0.HASMETRICYEARFISCAL<=2020 and c1_0.HASLEGALNAME=c2_0.HASLEGALNAME)",
+      "seconds": 1.47,
+      "notes": []
+    }
+  ]
+}

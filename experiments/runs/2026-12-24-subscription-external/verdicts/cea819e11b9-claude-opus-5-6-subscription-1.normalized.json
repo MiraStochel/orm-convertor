@@ -1,0 +1,364 @@
+{
+  "attempt": "cea819e11b9-claude-opus-5-6-subscription-1",
+  "cell": "cea819e11b9",
+  "input": "external/chinook-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlbumGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumGetByArtistIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumGetByArtistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ArtistGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ArtistGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CustomerGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CustomerGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerGetBySupportRepIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CustomerGetBySupportRepIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetReportsToMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeGetReportsToMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetDirectReportsMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeGetDirectReportsMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GenreGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GenreGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetByInvoiceIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineGetByInvoiceIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetByTrackIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineGetByTrackIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceGetByCustomerIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceGetByCustomerIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaTypeGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaTypeGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistGetTrackByPlaylistIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistGetTrackByPlaylistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistGetByTrackIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistGetByTrackIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistTrackGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrackGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistTrackGetByPlaylistIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrackGetByPlaylistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistTrackGetByTrackIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistTrackGetByTrackIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByInvoiceIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetByInvoiceIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByPlaylistIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetByPlaylistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByArtistIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetByArtistIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByAlbumIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetByAlbumIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByGenreIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetByGenreIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByMediaTypeIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackGetByMediaTypeIdMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,53 @@
+{
+  "attempt": "c30bfeb381d-claude-opus-5-6-subscription-1",
+  "cell": "c30bfeb381d",
+  "input": "benchmark/sede-s401887-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Users.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Users.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede401887.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede401887.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede401887",
+      "status": "agrees",
+      "expected": 47629,
+      "actual": 47629,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select posts0_.Id as col_0_0_, posts0_.Title as col_1_0_, posts0_.PostTypeId as col_2_0_, posts0_.CreationDate as col_3_0_, posts0_.ClosedDate as col_4_0_, posts0_.Score as col_5_0_, posts0_.ViewCount as col_6_0_, posts0_.AnswerCount as col_7_0_, posts0_.Tags as col_8_0_, posts0_.OwnerUserId as col_9_0_, posts0_.OwnerDisplayName as col_10_0_, users2_.Location as col_11_0_, users2_.Reputation as col_12_0_, posts1_.Id as col_13_0_, posts1_.Score as col_14_0_, users3_.Id as col_15_0_, users3_.DisplayName as col_16_0_, users3_.Location as col_17_0_, users3_.UpVotes as col_18_0_, users3_.DownVotes as col_19_0_ from x_c30bfeb381d_claude_opus_5_6_subscription_1.Posts posts0_, x_c30bfeb381d_claude_opus_5_6_subscription_1.Posts posts1_, x_c30bfeb381d_claude_opus_5_6_subscription_1.Users users2_, x_c30bfeb381d_claude_opus_5_6_subscription_1.Users users3_ where posts1_.Id=posts0_.AcceptedAnswerId and posts0_.OwnerUserId=users2_.Id and posts1_.OwnerUserId=users3_.Id",
+      "seconds": 6.98,
+      "notes": []
+    }
+  ]
+}

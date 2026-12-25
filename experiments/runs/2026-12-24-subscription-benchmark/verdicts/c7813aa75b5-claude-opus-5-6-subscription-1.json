@@ -1,0 +1,49 @@
+{
+  "attempt": "c7813aa75b5-claude-opus-5-6-subscription-1",
+  "cell": "c7813aa75b5",
+  "input": "benchmark/fiben-q124-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben124.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben124",
+      "status": "agrees",
+      "expected": 97044,
+      "actual": 97044,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[HASPERSONNAME] AS [oPerson_hasPersonName]\nFROM [x_c7813aa75b5_claude_opus_5_6_subscription_1].[PERSON] AS [p]\nINNER JOIN [x_c7813aa75b5_claude_opus_5_6_subscription_1].[FINANCIALSERVICEACCOUNT] AS [f] ON [p].[PERSONID] = [f].[ISOWNEDBY]\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM [x_c7813aa75b5_claude_opus_5_6_subscription_1].[SECURITIESTRANSACTION] AS [s]\n    INNER JOIN [x_c7813aa75b5_claude_opus_5_6_subscription_1].[FINANCIALSERVICEACCOUNT] AS [f0] ON [s].[ISFACILITATEDBY] = [f0].[FINANCIALSERVICEACCOUNTID]\n    INNER JOIN [x_c7813aa75b5_claude_opus_5_6_subscription_1].[PERSON] AS [p0] ON [f0].[ISOWNEDBY] = [p0].[PERSONID]\n    INNER JOIN [x_c7813aa75b5_claude_opus_5_6_subscription_1].[LISTEDSECURITY] AS [l] ON [s].[REFERSTO] = [l].[LISTEDSECURITYID]\n    WHERE [s].[HASTYPE] = N'1' AND [l].[HASLEGALNAME] = N'Alphabet Inc.' AND [s].[HASSETTLEMENTDATE] >= '2016-01-01T00:00:00.000000' AND [s].[HASSETTLEMENTDATE] <= '2019-12-31T23:59:00.000000' AND ([p0].[HASPERSONNAME] IS NULL OR [p].[HASPERSONNAME] IS NULL OR [p0].[HASPERSONNAME] = [p].[HASPERSONNAME]))",
+      "seconds": 3.43,
+      "notes": []
+    }
+  ]
+}

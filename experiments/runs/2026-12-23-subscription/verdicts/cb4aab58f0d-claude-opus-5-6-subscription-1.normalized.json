@@ -1,0 +1,101 @@
+{
+  "attempt": "cb4aab58f0d-claude-opus-5-6-subscription-1",
+  "cell": "cb4aab58f0d",
+  "input": "adversarial-model/Hibernate-EFCore-MF1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopClient.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCarrier.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PurchaseState.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopPurchase.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentCarriers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPurchasesInState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentPurchases.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentCarriers",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ShipmentId], [s0].[Name] AS [CarrierName]\nFROM [x_cb4aab58f0d_claude_opus_5_6_subscription_1_n].[ShopShipments] AS [s]\nINNER JOIN [x_cb4aab58f0d_claude_opus_5_6_subscription_1_n].[ShopCarriers] AS [s0] ON [s].[Carrier_CarrierId] = [s0].[CarrierId]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPurchasesInState",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @state varchar(16) = 'SHIPPED';\n\nSELECT [s].[CompanyId], [s].[PurchaseId], [s].[Total]\nFROM [x_cb4aab58f0d_claude_opus_5_6_subscription_1_n].[ShopPurchases] AS [s]\nWHERE [s].[State] = @state",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindClients",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[ClientId], [c].[Name]\nFROM [x_cb4aab58f0d_claude_opus_5_6_subscription_1_n].[Client] AS [c]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentPurchases",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ShipmentId], [s0].[CompanyId], [s0].[PurchaseId], [s0].[Total]\nFROM [x_cb4aab58f0d_claude_opus_5_6_subscription_1_n].[ShopShipments] AS [s]\nINNER JOIN [x_cb4aab58f0d_claude_opus_5_6_subscription_1_n].[ShopPurchases] AS [s0] ON [s].[CompanyRef] = [s0].[CompanyId] AND [s].[PurchaseRef] = [s0].[PurchaseId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

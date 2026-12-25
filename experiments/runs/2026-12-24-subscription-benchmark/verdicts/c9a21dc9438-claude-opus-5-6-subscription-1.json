@@ -1,0 +1,45 @@
+{
+  "attempt": "c9a21dc9438-claude-opus-5-6-subscription-1",
+  "cell": "c9a21dc9438",
+  "input": "benchmark/fiben-q65-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben65.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben65.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: LISTEDSECURITY, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben65",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sum(s1_0.HASCOUNT),l1_0.HASTICKERSYMBOL,l1_0.HASLEGALNAME from x_c9a21dc9438_claude_opus_5_6_subscription_1.SECURITIESTRANSACTION s1_0 join x_c9a21dc9438_claude_opus_5_6_subscription_1.LISTEDSECURITY l1_0 on s1_0.REFERSTO=l1_0.LISTEDSECURITYID where s1_0.HASTYPE='1' and l1_0.HASLEGALNAME='Microsoft' group by l1_0.HASTICKERSYMBOL,l1_0.HASLEGALNAME",
+      "seconds": 0.11,
+      "notes": []
+    }
+  ]
+}

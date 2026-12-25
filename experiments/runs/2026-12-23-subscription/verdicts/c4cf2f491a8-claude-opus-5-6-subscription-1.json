@@ -1,0 +1,165 @@
+{
+  "attempt": "c4cf2f491a8-claude-opus-5-6-subscription-1",
+  "cell": "c4cf2f491a8",
+  "input": "adversarial-model/Hibernate-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoicesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsInBulkLinesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoicesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChiselsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLargestInvoicesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindWeeksToPaymentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomerQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeInvoices",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c4cf2f491a8_claude_opus_5_6_subscription_1.Customers customer0_ inner join x_c4cf2f491a8_claude_opus_5_6_subscription_1.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId where invoices1_.Total>=1000",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct product1_.ProductId as productid1_1_, product1_.Name as name2_1_, product1_.UnitPrice as unitprice3_1_ from x_c4cf2f491a8_claude_opus_5_6_subscription_1.InvoiceLines invoicelin0_ inner join x_c4cf2f491a8_claude_opus_5_6_subscription_1.Products product1_ on invoicelin0_.ProductId=product1_.ProductId where invoicelin0_.Quantity>=5",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c4cf2f491a8_claude_opus_5_6_subscription_1.Customers customer0_ inner join x_c4cf2f491a8_claude_opus_5_6_subscription_1.Invoices invoice1_ on  (invoice1_.CustomerId=customer0_.CustomerId) where invoice1_.Total<500",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct customer0_.CustomerId as customerid1_0_, customer0_.Name as name2_0_ from x_c4cf2f491a8_claude_opus_5_6_subscription_1.Customers customer0_, x_c4cf2f491a8_claude_opus_5_6_subscription_1.InvoiceLines invoicelin1_ inner join x_c4cf2f491a8_claude_opus_5_6_subscription_1.Invoices invoice2_ on invoicelin1_.InvoiceId=invoice2_.InvoiceId inner join x_c4cf2f491a8_claude_opus_5_6_subscription_1.Products product3_ on invoicelin1_.ProductId=product3_.ProductId where invoice2_.CustomerId=customer0_.CustomerId and product3_.Name='Chisel'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLargestInvoices",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select invoice0_.InvoiceId as col_0_0_, invoice0_.Total as col_1_0_ from x_c4cf2f491a8_claude_opus_5_6_subscription_1.Invoices invoice0_ where (select count(invoice1_.InvoiceId) from x_c4cf2f491a8_claude_opus_5_6_subscription_1.Invoices invoice1_ where invoice1_.Total>invoice0_.Total)<2 order by invoice0_.Total desc",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindWeeksToPayment",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i.[InvoiceId] as invoiceId, datediff_big(week, i.[IssuedAt], i.[PaidAt]) as weeksToPay from [x_c4cf2f491a8_claude_opus_5_6_subscription_1].[Invoices] i where i.[PaidAt] is not null",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select customer0_.CustomerId as col_0_0_, count(invoices1_.InvoiceId) as col_1_0_ from x_c4cf2f491a8_claude_opus_5_6_subscription_1.Customers customer0_ left outer join x_c4cf2f491a8_claude_opus_5_6_subscription_1.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId group by customer0_.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

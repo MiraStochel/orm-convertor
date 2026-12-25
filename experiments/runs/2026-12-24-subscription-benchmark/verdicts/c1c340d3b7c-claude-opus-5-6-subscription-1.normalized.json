@@ -1,0 +1,53 @@
+{
+  "attempt": "c1c340d3b7c-claude-opus-5-6-subscription-1",
+  "cell": "c1c340d3b7c",
+  "input": "benchmark/ldbc-ic8-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIc8.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc8",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select person2_.Id as col_0_0_, person2_.FirstName as col_1_0_, person2_.LastName as col_2_0_, message1_.CreationDate as col_3_0_, message1_.Id as col_4_0_, message1_.Content as col_5_0_ from x_c1c340d3b7c_claude_opus_5_6_subscription_1_n.Message message0_ inner join x_c1c340d3b7c_claude_opus_5_6_subscription_1_n.Message message1_ on  (message1_.ParentMessageId=message0_.Id) inner join x_c1c340d3b7c_claude_opus_5_6_subscription_1_n.Person person2_ on  (person2_.Id=message1_.CreatorPersonId) where message0_.CreatorPersonId=? order by message1_.CreationDate desc, message1_.Id asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 0.05,
+      "notes": []
+    }
+  ]
+}
