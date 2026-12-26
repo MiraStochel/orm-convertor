@@ -1,0 +1,69 @@
+{
+  "attempt": "c635d13cfa1-claude-fable-5-2-subscription-1",
+  "cell": "c635d13cfa1",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-MyBatis",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc1_.ProductName as col_0_0_, cast(count(*) as INT) as col_1_0_ from x_c635d13cfa1_claude_fable_5_2_subscription_1.ShopOrderLines shoporderl0_, x_c635d13cfa1_claude_fable_5_2_subscription_1.ShopProducts shopproduc1_ where shopproduc1_.ProductId=shoporderl0_.ProductId group by shopproduc1_.ProductId , shopproduc1_.ProductName order by col_1_0_ desc, shopproduc1_.ProductId asc OFFSET 0 ROWS FETCH FIRST 3 ROWS ONLY",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

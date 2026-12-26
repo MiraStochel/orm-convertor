@@ -1,0 +1,93 @@
+{
+  "attempt": "c502edef41a-orm-convertor-2-5-1-tool-1",
+  "cell": "c502edef41a",
+  "input": "matrix/WindowAggregate-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Averaged AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice, AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS AveragePrice\n    FROM x_c502edef41a_orm_convertor_2_5_1_tool_1_n.ShopOrderLines AS ol\n)\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\nFROM Averaged AS a\nWHERE a.UnitPrice > a.AveragePrice",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

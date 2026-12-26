@@ -1,0 +1,61 @@
+{
+  "attempt": "c4e93c4551d-claude-fable-5-2-subscription-1",
+  "cell": "c4e93c4551d",
+  "input": "matrix/WindowAggregate-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[LineNumber], [s].[UnitPrice], [s1].[AveragePrice]\nFROM [x_c4e93c4551d_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]\nINNER JOIN (\n    SELECT [s0].[ProductId], AVG([s0].[UnitPrice]) AS [AveragePrice]\n    FROM [x_c4e93c4551d_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s0]\n    GROUP BY [s0].[ProductId]\n) AS [s1] ON [s].[ProductId] = [s1].[ProductId]\nWHERE [s].[UnitPrice] > [s1].[AveragePrice]",
+      "seconds": 0.11,
+      "notes": []
+    }
+  ]
+}

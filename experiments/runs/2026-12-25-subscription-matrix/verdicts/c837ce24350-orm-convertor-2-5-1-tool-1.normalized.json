@@ -1,0 +1,65 @@
+{
+  "attempt": "c837ce24350-orm-convertor-2-5-1-tool-1",
+  "cell": "c837ce24350",
+  "input": "matrix/FunctionInAFilter-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sp1_0.ProductId,sp1_0.IsDiscontinued,sp1_0.ProductName,sp1_0.Sku,sp1_0.UnitPrice from x_c837ce24350_orm_convertor_2_5_1_tool_1_n.ShopProducts sp1_0 where len(sp1_0.ProductName)=6",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

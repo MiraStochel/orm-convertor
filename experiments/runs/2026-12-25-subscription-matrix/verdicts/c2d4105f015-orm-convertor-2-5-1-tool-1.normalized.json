@@ -1,0 +1,65 @@
+{
+  "attempt": "c2d4105f015-orm-convertor-2-5-1-tool-1",
+  "cell": "c2d4105f015",
+  "input": "matrix/CaseInAProjection-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "QueryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, CASE WHEN ol.Quantity > 5 THEN 'bulk' ELSE 'single' END AS Volume\nFROM x_c2d4105f015_orm_convertor_2_5_1_tool_1_n.ShopOrderLines AS ol",
+      "seconds": 0.01,
+      "notes": ["the method is QueryQuery.Query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

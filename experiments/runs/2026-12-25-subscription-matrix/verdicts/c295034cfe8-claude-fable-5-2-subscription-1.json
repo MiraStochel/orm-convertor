@@ -1,0 +1,65 @@
+{
+  "attempt": "c295034cfe8-claude-fable-5-2-subscription-1",
+  "cell": "c295034cfe8",
+  "input": "matrix/PaginationWithBoundCounts-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindResult.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.CompanyId,sol1_0.LineNumber,sol1_0.OrderId,sol1_0.Description,sol1_0.ProductId,sol1_0.Quantity,sol1_0.UnitPrice from x_c295034cfe8_claude_fable_5_2_subscription_1.ShopOrderLines sol1_0 order by sol1_0.LineNumber offset ? rows fetch first ? rows only",
+      "seconds": 0.08,
+      "notes": []
+    }
+  ]
+}

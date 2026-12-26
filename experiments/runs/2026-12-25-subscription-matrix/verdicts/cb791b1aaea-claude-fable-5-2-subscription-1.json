@@ -1,0 +1,65 @@
+{
+  "attempt": "cb791b1aaea-claude-fable-5-2-subscription-1",
+  "cell": "cb791b1aaea",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH [Walk] ([ProductId], [Path]) AS (\n    SELECT l.[ToProductId],\n           CAST(',1,' + CAST(l.[ToProductId] AS varchar(max)) + ',' AS varchar(max))\n    FROM [x_cb791b1aaea_claude_fable_5_2_subscription_1].[ShopProductLinks] AS l\n    WHERE l.[FromProductId] = 1\n    UNION ALL\n    SELECT n.[ToProductId],\n           CAST(w.[Path] + CAST(n.[ToProductId] AS varchar(max)) + ',' AS varchar(max))\n    FROM [Walk] AS w\n    INNER JOIN [x_cb791b1aaea_claude_fable_5_2_subscription_1].[ShopProductLinks] AS n ON n.[FromProductId] = w.[ProductId]\n    WHERE w.[Path] NOT LIKE '%,' + CAST(n.[ToProductId] AS varchar(max)) + ',%'\n)\nSELECT DISTINCT w.[ProductId] AS [ProductId]\nFROM [Walk] AS w\nOPTION (MAXRECURSION 10)\n",
+      "seconds": 0.05,
+      "notes": []
+    }
+  ]
+}

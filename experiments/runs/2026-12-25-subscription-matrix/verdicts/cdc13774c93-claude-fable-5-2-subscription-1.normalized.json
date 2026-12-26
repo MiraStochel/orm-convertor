@@ -1,0 +1,61 @@
+{
+  "attempt": "cdc13774c93-claude-fable-5-2-subscription-1",
+  "cell": "cdc13774c93",
+  "input": "matrix/ConcatenationOverANullableColumn-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\n    WHEN [s].[Notes] IS NULL THEN NULL\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND AS [Label]\nFROM [x_cdc13774c93_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

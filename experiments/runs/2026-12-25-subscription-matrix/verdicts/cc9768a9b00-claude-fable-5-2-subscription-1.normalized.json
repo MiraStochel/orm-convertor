@@ -1,0 +1,37 @@
+{
+  "attempt": "cc9768a9b00-claude-fable-5-2-subscription-1",
+  "cell": "cc9768a9b00",
+  "input": "matrix/CorrelatedExistsOverThreeColumns-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId], ol.[Description], ol.[Quantity], ol.[UnitPrice] FROM [x_cc9768a9b00_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS ol WHERE EXISTS (SELECT a.[AllocationId] FROM [x_cc9768a9b00_claude_fable_5_2_subscription_1_n].[ShopOrderLineAllocations] AS a WHERE a.[CompanyId] = ol.[CompanyId] AND a.[OrderId] = ol.[OrderId] AND a.[LineNumber] = ol.[LineNumber])",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

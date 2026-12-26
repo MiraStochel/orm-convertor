@@ -1,0 +1,37 @@
+{
+  "attempt": "cf038b6fd9a-claude-fable-5-2-subscription-1",
+  "cell": "cf038b6fd9a",
+  "input": "matrix/PaginationWithBoundCounts-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @p int = 2;\nDECLARE @p1 int = 3;\n\nSELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\nFROM [x_cf038b6fd9a_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]\nORDER BY [s].[LineNumber]\nOFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY",
+      "seconds": 0.55,
+      "notes": []
+    }
+  ]
+}

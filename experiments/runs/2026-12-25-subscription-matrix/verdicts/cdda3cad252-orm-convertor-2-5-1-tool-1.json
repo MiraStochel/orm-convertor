@@ -1,0 +1,93 @@
+{
+  "attempt": "cdda3cad252-orm-convertor-2-5-1-tool-1",
+  "cell": "cdda3cad252",
+  "input": "matrix/IntermediateResultReadTwice-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.xml",
+      "role": "XML"
+    },
+    {
+      "name": "QueryMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH lineCount AS (\n            SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n            FROM x_cdda3cad252_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol\n            GROUP BY ol.CompanyId, ol.OrderId\n        )\n        SELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\n        FROM x_cdda3cad252_orm_convertor_2_5_1_tool_1.ShopOrders AS o\n        INNER JOIN lineCount lc ON o.CompanyId = lc.CompanyId AND o.OrderId = lc.OrderId\n        WHERE lc.Lines >= (SELECT MAX(m.Lines) FROM lineCount AS m)",
+      "seconds": 0.02,
+      "notes": ["the method is QueryMapper.query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

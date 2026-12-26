@@ -1,0 +1,37 @@
+{
+  "attempt": "cd3a09ca7bf-claude-fable-5-2-subscription-1",
+  "cell": "cd3a09ca7bf",
+  "input": "matrix/NestedInUnderADisjunctionAsTheRightSideOfIn-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT ol.[CompanyId],\n       ol.[OrderId],\n       ol.[LineNumber],\n       ol.[ProductId],\n       ol.[Description],\n       ol.[Quantity],\n       ol.[UnitPrice]\nFROM [x_cd3a09ca7bf_claude_fable_5_2_subscription_1].[ShopOrderLines] AS ol\nWHERE ol.[Quantity] > 1\n  AND ol.[ProductId] IN (\n        SELECT l2.[ToProductId]\n        FROM [x_cd3a09ca7bf_claude_fable_5_2_subscription_1].[ShopProductLinks] AS l2\n        WHERE l2.[FromProductId] = 3\n           OR l2.[FromProductId] IN (\n                SELECT l1.[ToProductId]\n                FROM [x_cd3a09ca7bf_claude_fable_5_2_subscription_1].[ShopProductLinks] AS l1\n                WHERE l1.[FromProductId] = 3))",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

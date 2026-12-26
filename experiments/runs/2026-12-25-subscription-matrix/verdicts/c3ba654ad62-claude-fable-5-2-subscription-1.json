@@ -1,0 +1,45 @@
+{
+  "attempt": "c3ba654ad62-claude-fable-5-2-subscription-1",
+  "cell": "c3ba654ad62",
+  "input": "matrix/DistinctProjection-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct shoporderl0_.[ProductId] as col_0_0_ from x_c3ba654ad62_claude_fable_5_2_subscription_1.ShopOrderLines shoporderl0_",
+      "seconds": 0.23,
+      "notes": []
+    }
+  ]
+}

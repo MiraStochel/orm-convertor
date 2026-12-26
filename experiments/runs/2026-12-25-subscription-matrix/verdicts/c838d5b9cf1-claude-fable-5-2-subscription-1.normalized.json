@@ -1,0 +1,65 @@
+{
+  "attempt": "c838d5b9cf1-claude-fable-5-2-subscription-1",
+  "cell": "c838d5b9cf1",
+  "input": "matrix/InOverASetOperation-EclipseLink",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductName] AS [ProductName],\n               p.[UnitPrice] AS [UnitPrice]\n        FROM [x_c838d5b9cf1_claude_fable_5_2_subscription_1_n].[ShopProducts] p\n        WHERE p.[ProductId] IN (\n            SELECT ol.[ProductId]\n            FROM [x_c838d5b9cf1_claude_fable_5_2_subscription_1_n].[ShopOrderLines] ol\n            WHERE ol.[Quantity] > 5\n            UNION\n            SELECT l.[ToProductId]\n            FROM [x_c838d5b9cf1_claude_fable_5_2_subscription_1_n].[ShopProductLinks] l\n            WHERE l.[FromProductId] = 4\n        )",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

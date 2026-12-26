@@ -1,0 +1,65 @@
+{
+  "attempt": "c7feaf0a39a-orm-convertor-2-5-1-tool-1",
+  "cell": "c7feaf0a39a",
+  "input": "matrix/CorrelatedExistsOverThreeColumns-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "QueryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.CompanyId, t0.OrderId, t0.LineNumber, t0.Description, t0.ProductId, t0.Quantity, t0.UnitPrice FROM x_c7feaf0a39a_orm_convertor_2_5_1_tool_1.ShopOrderLines t0 WHERE EXISTS (SELECT ? FROM x_c7feaf0a39a_orm_convertor_2_5_1_tool_1.ShopOrderLineAllocations t1 WHERE (((t1.CompanyId = t0.CompanyId) AND (t1.OrderId = t0.OrderId)) AND (t1.LineNumber = t0.LineNumber)))\n\tbind => [1]",
+      "seconds": 0.02,
+      "notes": ["the method is QueryQuery.query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

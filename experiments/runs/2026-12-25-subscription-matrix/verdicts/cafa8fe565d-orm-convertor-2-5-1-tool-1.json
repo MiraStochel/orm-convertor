@@ -1,0 +1,65 @@
+{
+  "attempt": "cafa8fe565d-orm-convertor-2-5-1-tool-1",
+  "cell": "cafa8fe565d",
+  "input": "matrix/CastInAConcatenation-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, '#' + CAST(p.ProductId AS NVARCHAR(MAX)) + ' ' + p.ProductName AS Label\nFROM x_cafa8fe565d_orm_convertor_2_5_1_tool_1.ShopProducts AS p\nWHERE CAST(p.UnitPrice AS INT) > 100",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

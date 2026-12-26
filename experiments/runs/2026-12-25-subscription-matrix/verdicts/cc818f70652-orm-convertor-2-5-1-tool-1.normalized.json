@@ -1,0 +1,61 @@
+{
+  "attempt": "cc818f70652-orm-convertor-2-5-1-tool-1",
+  "cell": "cc818f70652",
+  "input": "matrix/AggregateOverTheWholeResult-EclipseLink",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ISNULL([s1].[Lines], 0) AS [Lines], [s1].[Quantity]\nFROM (\n    SELECT 1 AS empty\n) AS [e]\nLEFT JOIN (\n    SELECT COUNT(*) AS [Lines], COALESCE(SUM([s0].[Quantity]), 0) AS [Quantity]\n    FROM (\n        SELECT [s].[Quantity], 1 AS [Key]\n        FROM [x_cc818f70652_orm_convertor_2_5_1_tool_1_n].[ShopOrderLines] AS [s]\n        WHERE [s].[Quantity] > 5\n    ) AS [s0]\n    GROUP BY [s0].[Key]\n) AS [s1] ON 1 = 1",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

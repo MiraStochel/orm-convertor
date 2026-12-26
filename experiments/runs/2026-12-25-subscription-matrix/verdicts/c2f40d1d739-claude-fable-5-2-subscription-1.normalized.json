@@ -1,0 +1,61 @@
+{
+  "attempt": "c2f40d1d739-claude-fable-5-2-subscription-1",
+  "cell": "c2f40d1d739",
+  "input": "matrix/ListAggregation-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], COALESCE(STRING_AGG([s].[Description], N'; ') WITHIN GROUP (ORDER BY [s].[LineNumber]), N'') AS [Descriptions]\nFROM [x_c2f40d1d739_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [s]\nWHERE [s].[Quantity] > 1\nGROUP BY [s].[ProductId]",
+      "seconds": 0.1,
+      "notes": []
+    }
+  ]
+}

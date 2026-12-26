@@ -1,0 +1,65 @@
+{
+  "attempt": "ccd02c71af3-claude-fable-5-2-subscription-1",
+  "cell": "ccd02c71af3",
+  "input": "matrix/AverageInAProjection-EclipseLink",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindResult.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.ProductId,cast(avg(cast(sol1_0.Quantity as float(53))) as int),cast(avg(sol1_0.UnitPrice) as numeric(38,6)) from x_ccd02c71af3_claude_fable_5_2_subscription_1_n.ShopOrderLines sol1_0 group by sol1_0.ProductId",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

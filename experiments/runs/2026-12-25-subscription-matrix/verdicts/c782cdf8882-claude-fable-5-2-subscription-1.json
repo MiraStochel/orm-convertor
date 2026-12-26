@@ -1,0 +1,69 @@
+{
+  "attempt": "c782cdf8882-claude-fable-5-2-subscription-1",
+  "cell": "c782cdf8882",
+  "input": "matrix/NativeSqlInCode-EclipseLink",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as col_0_0_, shopproduc0_.ProductName as col_1_0_ from x_c782cdf8882_claude_fable_5_2_subscription_1.ShopProducts shopproduc0_ where shopproduc0_.UnitPrice>? order by shopproduc0_.UnitPrice desc, shopproduc0_.ProductId asc",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

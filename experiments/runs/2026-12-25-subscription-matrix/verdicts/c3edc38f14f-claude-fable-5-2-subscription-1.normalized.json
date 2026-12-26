@@ -1,0 +1,65 @@
+{
+  "attempt": "c3edc38f14f-claude-fable-5-2-subscription-1",
+  "cell": "c3edc38f14f",
+  "input": "matrix/LikeWithABoundPrefix-NHibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n      p.[ProductId] AS [ProductId],\n      p.[ProductName] AS [ProductName],\n      p.[Sku] AS [Sku],\n      p.[UnitPrice] AS [UnitPrice],\n      p.[IsDiscontinued] AS [IsDiscontinued]\n    FROM [x_c3edc38f14f_claude_fable_5_2_subscription_1_n].[ShopProducts] p\n    WHERE p.[ProductName] LIKE (? + '%')",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

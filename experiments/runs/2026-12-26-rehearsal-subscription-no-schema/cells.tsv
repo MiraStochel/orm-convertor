@@ -1,0 +1,7 @@
+cell	input	target	variant	population	stratum
+c19ef206974	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+c10362aa531	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+c046c74bf0e	external/chinook-EFCore	MyBatis	no-schema	external	case study|dotnet>java|chinook
+c098bb1e4ba	external/jpetstore-MyBatis	Hibernate	no-schema	external	case study|java>java|jpetstore
+c214a5202ed	external/keycloak-Hibernate	EFCore	no-schema	external	case study|java>dotnet|keycloak
+c04a7532392	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input

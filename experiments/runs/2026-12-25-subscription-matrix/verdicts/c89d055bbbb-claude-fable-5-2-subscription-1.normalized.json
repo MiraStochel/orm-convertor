@@ -1,0 +1,61 @@
+{
+  "attempt": "c89d055bbbb-claude-fable-5-2-subscription-1",
+  "cell": "c89d055bbbb",
+  "input": "matrix/QuantifiedComparisonOverAny-MyBatis",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name], [s].[ParentDepartmentId]\nFROM [x_c89d055bbbb_claude_fable_5_2_subscription_1_n].[ShopDepartments] AS [s]\nWHERE EXISTS (\n    SELECT 1\n    FROM [x_c89d055bbbb_claude_fable_5_2_subscription_1_n].[ShopDepartments] AS [s0]\n    WHERE [s0].[ParentDepartmentId] = [s].[DepartmentId] AND [s].[ParentDepartmentId] < [s0].[DepartmentId])",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

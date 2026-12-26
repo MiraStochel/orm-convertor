@@ -1,0 +1,61 @@
+{
+  "attempt": "cafa8fe565d-claude-fable-5-2-subscription-1",
+  "cell": "cafa8fe565d",
+  "input": "matrix/CastInAConcatenation-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductId] AS [ProductId],\n       ('#' + CAST(p.[ProductId] AS varchar(max)) + ' ' + p.[ProductName]) AS [Label]\nFROM [x_cafa8fe565d_claude_fable_5_2_subscription_1_n].[ShopProducts] AS p\nWHERE CAST(p.[UnitPrice] AS int) > 100",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "c1e74e064ac-claude-fable-5-2-subscription-1",
+  "cell": "c1e74e064ac",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc1_.ProductName as col_0_0_, cast(count(*) as INT) as col_1_0_ from x_c1e74e064ac_claude_fable_5_2_subscription_1_n.ShopOrderLines shoporderl0_, x_c1e74e064ac_claude_fable_5_2_subscription_1_n.ShopProducts shopproduc1_ where shopproduc1_.ProductId=shoporderl0_.ProductId group by shopproduc1_.ProductId , shopproduc1_.ProductName order by count(*) desc, shopproduc1_.ProductId asc OFFSET 0 ROWS FETCH FIRST ? ROWS ONLY",
+      "seconds": 0.32,
+      "notes": []
+    }
+  ]
+}

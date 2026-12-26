@@ -1,0 +1,61 @@
+{
+  "attempt": "c6dc8aa75cf-orm-convertor-2-5-1-tool-1",
+  "cell": "c6dc8aa75cf",
+  "input": "matrix/CountOverDistinctValues-MyBatis",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], COUNT(DISTINCT ([s].[OrderId])) AS [Orders]\nFROM [x_c6dc8aa75cf_orm_convertor_2_5_1_tool_1].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]",
+      "seconds": 0.07,
+      "notes": []
+    }
+  ]
+}

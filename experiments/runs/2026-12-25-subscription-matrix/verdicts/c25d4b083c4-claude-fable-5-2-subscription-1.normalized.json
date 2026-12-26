@@ -1,0 +1,61 @@
+{
+  "attempt": "c25d4b083c4-claude-fable-5-2-subscription-1",
+  "cell": "c25d4b083c4",
+  "input": "matrix/InOverASetOperation-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductName] AS [ProductName],\n       p.[UnitPrice]   AS [UnitPrice]\nFROM [x_c25d4b083c4_claude_fable_5_2_subscription_1_n].[ShopProducts] AS p\nWHERE p.[ProductId] IN (\n    SELECT ol.[ProductId]\n    FROM [x_c25d4b083c4_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS ol\n    WHERE ol.[Quantity] > 5\n    UNION\n    SELECT l.[ToProductId]\n    FROM [x_c25d4b083c4_claude_fable_5_2_subscription_1_n].[ShopProductLinks] AS l\n    WHERE l.[FromProductId] = 4\n);",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

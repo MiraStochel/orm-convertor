@@ -1,0 +1,37 @@
+{
+  "attempt": "c9da8ad91ea-claude-fable-5-2-subscription-1",
+  "cell": "c9da8ad91ea",
+  "input": "matrix/JoinBeyondEqualities-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductName] AS [ProductName],\n       ol.[Description] AS [Description]\nFROM [x_c9da8ad91ea_claude_fable_5_2_subscription_1].[ShopProducts] AS p\nLEFT OUTER JOIN [x_c9da8ad91ea_claude_fable_5_2_subscription_1].[ShopOrderLines] AS ol\n    ON ol.[ProductId] = p.[ProductId]\n   AND ol.[UnitPrice] < p.[UnitPrice]",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

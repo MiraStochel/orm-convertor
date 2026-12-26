@@ -1,0 +1,45 @@
+{
+  "attempt": "c3553b6aaca-claude-fable-5-2-subscription-1",
+  "cell": "c3553b6aaca",
+  "input": "matrix/ListAggregation-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[ProductId] AS [ProductId], COALESCE(STRING_AGG(ol.[Description], N'; ') WITHIN GROUP (ORDER BY ol.[LineNumber]), N'') AS [Descriptions] FROM [x_c3553b6aaca_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS ol WHERE ol.[Quantity] > 1 GROUP BY ol.[ProductId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

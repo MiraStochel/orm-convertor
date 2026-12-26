@@ -1,0 +1,61 @@
+{
+  "attempt": "c0aeb1ae778-orm-convertor-2-5-1-tool-1",
+  "cell": "c0aeb1ae778",
+  "input": "matrix/ScalarParameter-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @minQuantity int = 5;\n\nSELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\nFROM [x_c0aeb1ae778_orm_convertor_2_5_1_tool_1].[ShopOrderLines] AS [s]\nWHERE [s].[Quantity] >= @minQuantity",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

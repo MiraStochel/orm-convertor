@@ -1,0 +1,65 @@
+{
+  "attempt": "cc2891b66d0-claude-fable-5-2-subscription-1",
+  "cell": "cc2891b66d0",
+  "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[CompanyId] AS [CompanyId],\n           ol.[OrderId] AS [OrderId],\n           ol.[LineNumber] AS [LineNumber],\n           ol.[ProductId] AS [ProductId],\n           ol.[Description] AS [Description],\n           ol.[Quantity] AS [Quantity],\n           ol.[UnitPrice] AS [UnitPrice]\n    FROM [x_cc2891b66d0_claude_fable_5_2_subscription_1].[ShopOrderLines] ol\n    WHERE ol.[ProductId] IN (\n        SELECT ol2.[ProductId]\n        FROM [x_cc2891b66d0_claude_fable_5_2_subscription_1].[ShopOrderLines] ol2\n        INNER JOIN [x_cc2891b66d0_claude_fable_5_2_subscription_1].[ShopOrders] o\n            ON o.[CompanyId] = ol2.[CompanyId]\n           AND o.[OrderId] = ol2.[OrderId]\n        WHERE o.[CustomerId] > 1\n    )",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

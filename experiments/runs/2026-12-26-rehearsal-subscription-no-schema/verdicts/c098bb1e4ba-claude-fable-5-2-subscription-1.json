@@ -1,0 +1,317 @@
+{
+  "attempt": "c098bb1e4ba-claude-fable-5-2-subscription-1",
+  "cell": "c098bb1e4ba",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Inventory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetAccountByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAccountByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategoryList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetCategoryList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetItemListByProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItem.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetItem.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrder.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetOrder.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetProductListByCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "SearchProductList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SearchProductList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetSequence.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetSequence.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 8 classes: Account, Category, Inventory, Item, LineItem, Order, Product, Sequence"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select a1_0.USERID,a1_0.ADDR1,a1_0.ADDR2,a1_0.BANNERNAME,a1_0.BANNEROPT,a1_0.CITY,a1_0.COUNTRY,a1_0.EMAIL,a1_0.FAVCATEGORY,a1_0.FIRSTNAME,a1_0.LANGPREF,a1_0.LASTNAME,a1_0.MYLISTOPT,a1_0.PASSWORD,a1_0.PHONE,a1_0.STATE,a1_0.STATUS,a1_0.USERNAME,a1_0.ZIP from ( select\n  ACCOUNT.USERID as USERID,\n  SIGNON.USERNAME as USERNAME,\n  SIGNON.PASSWORD as PASSWORD,\n  ACCOUNT.EMAIL as EMAIL,\n  ACCOUNT.FIRSTNAME as FIRSTNAME,\n  ACCOUNT.LASTNAME as LASTNAME,\n  ACCOUNT.STATUS as STATUS,\n  ACCOUNT.ADDR1 as ADDR1,\n  ACCOUNT.ADDR2 as ADDR2,\n  ACCOUNT.CITY as CITY,\n  ACCOUNT.STATE as STATE,\n  ACCOUNT.ZIP as ZIP,\n  ACCOUNT.COUNTRY as COUNTRY,\n  ACCOUNT.PHONE as PHONE,\n  PROFILE.LANGPREF as LANGPREF,\n  PROFILE.FAVCATEGORY as FAVCATEGORY,\n  coalesce(PROFILE.MYLISTOPT, 0) as MYLISTOPT,\n  coalesce(PROFILE.BANNEROPT, 0) as BANNEROPT,\n  BANNERDATA.BANNERNAME as BANNERNAME\nfrom x_c098bb1e4ba_claude_fable_5_2_subscription_1.ACCOUNT\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.SIGNON on SIGNON.USERNAME = ACCOUNT.USERID\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.PROFILE on PROFILE.USERID = ACCOUNT.USERID\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.BANNERDATA on PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\n ) a1_0 where a1_0.USERID=?",
+      "seconds": 0.42,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select a1_0.USERID,a1_0.ADDR1,a1_0.ADDR2,a1_0.BANNERNAME,a1_0.BANNEROPT,a1_0.CITY,a1_0.COUNTRY,a1_0.EMAIL,a1_0.FAVCATEGORY,a1_0.FIRSTNAME,a1_0.LANGPREF,a1_0.LASTNAME,a1_0.MYLISTOPT,a1_0.PASSWORD,a1_0.PHONE,a1_0.STATE,a1_0.STATUS,a1_0.USERNAME,a1_0.ZIP from ( select\n  ACCOUNT.USERID as USERID,\n  SIGNON.USERNAME as USERNAME,\n  SIGNON.PASSWORD as PASSWORD,\n  ACCOUNT.EMAIL as EMAIL,\n  ACCOUNT.FIRSTNAME as FIRSTNAME,\n  ACCOUNT.LASTNAME as LASTNAME,\n  ACCOUNT.STATUS as STATUS,\n  ACCOUNT.ADDR1 as ADDR1,\n  ACCOUNT.ADDR2 as ADDR2,\n  ACCOUNT.CITY as CITY,\n  ACCOUNT.STATE as STATE,\n  ACCOUNT.ZIP as ZIP,\n  ACCOUNT.COUNTRY as COUNTRY,\n  ACCOUNT.PHONE as PHONE,\n  PROFILE.LANGPREF as LANGPREF,\n  PROFILE.FAVCATEGORY as FAVCATEGORY,\n  coalesce(PROFILE.MYLISTOPT, 0) as MYLISTOPT,\n  coalesce(PROFILE.BANNEROPT, 0) as BANNEROPT,\n  BANNERDATA.BANNERNAME as BANNERNAME\nfrom x_c098bb1e4ba_claude_fable_5_2_subscription_1.ACCOUNT\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.SIGNON on SIGNON.USERNAME = ACCOUNT.USERID\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.PROFILE on PROFILE.USERID = ACCOUNT.USERID\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.BANNERDATA on PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\n ) a1_0 where a1_0.USERID=? and a1_0.PASSWORD=?",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CATID,c1_0.DESCN,c1_0.NAME from x_c098bb1e4ba_claude_fable_5_2_subscription_1.CATEGORY c1_0 where c1_0.CATID=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select c1_0.CATID,c1_0.DESCN,c1_0.NAME from x_c098bb1e4ba_claude_fable_5_2_subscription_1.CATEGORY c1_0",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.ITEMID,i1_0.ATTR1,i1_0.ATTR2,i1_0.ATTR3,i1_0.ATTR4,i1_0.ATTR5,i1_0.LISTPRICE,p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME,i1_0.STATUS,coalesce(i1_0.SUPPLIER, 0),i1_0.UNITCOST,coalesce(i1_1.QTY, 0) from x_c098bb1e4ba_claude_fable_5_2_subscription_1.ITEM i1_0 left join x_c098bb1e4ba_claude_fable_5_2_subscription_1.INVENTORY i1_1 on i1_0.ITEMID=i1_1.ITEMID join x_c098bb1e4ba_claude_fable_5_2_subscription_1.PRODUCT p1_0 on p1_0.PRODUCTID=i1_0.PRODUCTID where p1_0.PRODUCTID=?",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.ITEMID,i1_0.ATTR1,i1_0.ATTR2,i1_0.ATTR3,i1_0.ATTR4,i1_0.ATTR5,i1_0.LISTPRICE,p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME,i1_0.STATUS,coalesce(i1_0.SUPPLIER, 0),i1_0.UNITCOST,coalesce(i1_1.QTY, 0) from x_c098bb1e4ba_claude_fable_5_2_subscription_1.ITEM i1_0 left join x_c098bb1e4ba_claude_fable_5_2_subscription_1.INVENTORY i1_1 on i1_0.ITEMID=i1_1.ITEMID join x_c098bb1e4ba_claude_fable_5_2_subscription_1.PRODUCT p1_0 on p1_0.PRODUCTID=i1_0.PRODUCTID join x_c098bb1e4ba_claude_fable_5_2_subscription_1.INVENTORY i2_0 on i2_0.ITEMID=i1_0.ITEMID where i1_0.ITEMID=?",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select i1_0.QTY from x_c098bb1e4ba_claude_fable_5_2_subscription_1.INVENTORY i1_0 where i1_0.ITEMID=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select li1_0.LINENUM,li1_0.ORDERID,li1_0.ITEMID,coalesce(li1_0.QUANTITY, 0),li1_0.UNITPRICE from x_c098bb1e4ba_claude_fable_5_2_subscription_1.LINEITEM li1_0 where li1_0.ORDERID=?",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select o1_0.ORDERID,o1_0.STATUSLINENUM,o1_0.BILLADDR1,o1_0.BILLADDR2,o1_0.BILLCITY,o1_0.BILLCOUNTRY,o1_0.BILLSTATE,o1_0.BILLTOFIRSTNAME,o1_0.BILLTOLASTNAME,o1_0.BILLZIP,o1_0.CARDTYPE,o1_0.COURIER,o1_0.CREDITCARD,o1_0.EXPRDATE,o1_0.LOCALE,o1_0.ORDERDATE,o1_0.SHIPADDR1,o1_0.SHIPADDR2,o1_0.SHIPCITY,o1_0.SHIPCOUNTRY,o1_0.SHIPSTATE,o1_0.SHIPTOFIRSTNAME,o1_0.SHIPTOLASTNAME,o1_0.SHIPZIP,o1_0.STATUS,o1_0.TOTALPRICE,o1_0.USERID from ( select\n  ORDERS.ORDERID as ORDERID,\n  ORDERSTATUS.LINENUM as STATUSLINENUM,\n  BILLADDR1,\n  BILLADDR2,\n  BILLCITY,\n  BILLCOUNTRY,\n  BILLSTATE,\n  BILLTOFIRSTNAME,\n  BILLTOLASTNAME,\n  BILLZIP,\n  SHIPADDR1,\n  SHIPADDR2,\n  SHIPCITY,\n  SHIPCOUNTRY,\n  SHIPSTATE,\n  SHIPTOFIRSTNAME,\n  SHIPTOLASTNAME,\n  SHIPZIP,\n  CARDTYPE,\n  COURIER,\n  CREDITCARD,\n  EXPRDATE,\n  LOCALE,\n  ORDERDATE,\n  TOTALPRICE,\n  USERID,\n  STATUS\nfrom x_c098bb1e4ba_claude_fable_5_2_subscription_1.ORDERS\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.ORDERSTATUS on ORDERS.ORDERID = ORDERSTATUS.ORDERID\n ) o1_0 where o1_0.ORDERID=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select o1_0.ORDERID,o1_0.STATUSLINENUM,o1_0.BILLADDR1,o1_0.BILLADDR2,o1_0.BILLCITY,o1_0.BILLCOUNTRY,o1_0.BILLSTATE,o1_0.BILLTOFIRSTNAME,o1_0.BILLTOLASTNAME,o1_0.BILLZIP,o1_0.CARDTYPE,o1_0.COURIER,o1_0.CREDITCARD,o1_0.EXPRDATE,o1_0.LOCALE,o1_0.ORDERDATE,o1_0.SHIPADDR1,o1_0.SHIPADDR2,o1_0.SHIPCITY,o1_0.SHIPCOUNTRY,o1_0.SHIPSTATE,o1_0.SHIPTOFIRSTNAME,o1_0.SHIPTOLASTNAME,o1_0.SHIPZIP,o1_0.STATUS,o1_0.TOTALPRICE,o1_0.USERID from ( select\n  ORDERS.ORDERID as ORDERID,\n  ORDERSTATUS.LINENUM as STATUSLINENUM,\n  BILLADDR1,\n  BILLADDR2,\n  BILLCITY,\n  BILLCOUNTRY,\n  BILLSTATE,\n  BILLTOFIRSTNAME,\n  BILLTOLASTNAME,\n  BILLZIP,\n  SHIPADDR1,\n  SHIPADDR2,\n  SHIPCITY,\n  SHIPCOUNTRY,\n  SHIPSTATE,\n  SHIPTOFIRSTNAME,\n  SHIPTOLASTNAME,\n  SHIPZIP,\n  CARDTYPE,\n  COURIER,\n  CREDITCARD,\n  EXPRDATE,\n  LOCALE,\n  ORDERDATE,\n  TOTALPRICE,\n  USERID,\n  STATUS\nfrom x_c098bb1e4ba_claude_fable_5_2_subscription_1.ORDERS\ninner join x_c098bb1e4ba_claude_fable_5_2_subscription_1.ORDERSTATUS on ORDERS.ORDERID = ORDERSTATUS.ORDERID\n ) o1_0 where o1_0.USERID=? order by o1_0.ORDERDATE",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from x_c098bb1e4ba_claude_fable_5_2_subscription_1.PRODUCT p1_0 where p1_0.PRODUCTID=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from x_c098bb1e4ba_claude_fable_5_2_subscription_1.PRODUCT p1_0 where p1_0.CATEGORY=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from x_c098bb1e4ba_claude_fable_5_2_subscription_1.PRODUCT p1_0 where lower(p1_0.NAME) like ?",
+      "seconds": 0.05,
+      "notes": []
+    }
+  ]
+}

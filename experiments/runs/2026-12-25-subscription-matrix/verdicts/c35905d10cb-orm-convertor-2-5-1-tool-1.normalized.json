@@ -1,0 +1,61 @@
+{
+  "attempt": "c35905d10cb-orm-convertor-2-5-1-tool-1",
+  "cell": "c35905d10cb",
+  "input": "matrix/QuantifiedComparisonOverAll-NHibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name], [s].[ParentDepartmentId]\nFROM [x_c35905d10cb_orm_convertor_2_5_1_tool_1_n].[ShopDepartments] AS [s]\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM [x_c35905d10cb_orm_convertor_2_5_1_tool_1_n].[ShopDepartments] AS [s0]\n    WHERE [s0].[DepartmentId] > [s].[DepartmentId] AND CASE\n        WHEN [s].[DepartmentId] < [s0].[ParentDepartmentId] THEN CAST(0 AS bit)\n        ELSE CAST(1 AS bit)\n    END = CAST(1 AS bit))",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

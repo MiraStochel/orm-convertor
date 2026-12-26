@@ -1,0 +1,93 @@
+{
+  "attempt": "cc2891b66d0-orm-convertor-2-5-1-tool-1",
+  "cell": "cc2891b66d0",
+  "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-EclipseLink",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\n        FROM x_cc2891b66d0_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol\n        WHERE ol.ProductId IN (SELECT ol2.ProductId FROM x_cc2891b66d0_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol2 INNER JOIN x_cc2891b66d0_orm_convertor_2_5_1_tool_1.ShopOrders o ON o.CompanyId = ol2.CompanyId AND o.OrderId = ol2.OrderId WHERE o.CustomerId > 1)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

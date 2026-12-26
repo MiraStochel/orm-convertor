@@ -1,0 +1,65 @@
+{
+  "attempt": "cd666c4b5c3-claude-fable-5-2-subscription-1",
+  "cell": "cd666c4b5c3",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Walk ([ProductId], [Path]) AS (\n        SELECT l.[ToProductId] AS [ProductId],\n               CAST(',1,' + CAST(l.[ToProductId] AS varchar(max)) + ',' AS varchar(max)) AS [Path]\n        FROM [x_cd666c4b5c3_claude_fable_5_2_subscription_1].[ShopProductLinks] l\n        WHERE l.[FromProductId] = 1\n        UNION ALL\n        SELECT n.[ToProductId] AS [ProductId],\n               CAST(w.[Path] + CAST(n.[ToProductId] AS varchar(max)) + ',' AS varchar(max)) AS [Path]\n        FROM Walk w\n        JOIN [x_cd666c4b5c3_claude_fable_5_2_subscription_1].[ShopProductLinks] n ON n.[FromProductId] = w.[ProductId]\n        WHERE w.[Path] NOT LIKE '%,' + CAST(n.[ToProductId] AS varchar(max)) + ',%'\n    )\n    SELECT DISTINCT w.[ProductId] AS [ProductId]\n    FROM Walk w\n    OPTION (MAXRECURSION 10)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

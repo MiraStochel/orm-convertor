@@ -1,0 +1,45 @@
+{
+  "attempt": "c5dfcbc92ad-claude-fable-5-2-subscription-1",
+  "cell": "c5dfcbc92ad",
+  "input": "matrix/InOverASetOperation-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductName as col_0_0_, shopproduc0_.UnitPrice as col_1_0_ from x_c5dfcbc92ad_claude_fable_5_2_subscription_1_n.ShopProducts shopproduc0_ where shopproduc0_.ProductId in (select shoporderl1_.ProductId from x_c5dfcbc92ad_claude_fable_5_2_subscription_1_n.ShopOrderLines shoporderl1_ where shoporderl1_.Quantity>5) or shopproduc0_.ProductId in (select shopproduc2_.ToProductId from x_c5dfcbc92ad_claude_fable_5_2_subscription_1_n.ShopProductLinks shopproduc2_ where shopproduc2_.FromProductId=4)",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

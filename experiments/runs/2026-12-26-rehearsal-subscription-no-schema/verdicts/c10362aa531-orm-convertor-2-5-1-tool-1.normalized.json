@@ -1,0 +1,117 @@
+{
+  "attempt": "c10362aa531-orm-convertor-2-5-1-tool-1",
+  "cell": "c10362aa531",
+  "input": "adversarial-tool/Hibernate-NHibernate-T1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopParty.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopParty.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopInvoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopInvoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBuyers",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no public static method that takes the NHibernate handle first"]
+    },
+    {
+      "name": "FindCustomersInCity",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no public static method that takes the NHibernate handle first"]
+    },
+    {
+      "name": "FindInvoicesWithCustomer",
+      "status": "missing",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no public static method that takes the NHibernate handle first"]
+    },
+    {
+      "name": "FindProductsTagged",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no public static method that takes the NHibernate handle first"]
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the reply declares no public static method that takes the NHibernate handle first"]
+    }
+  ]
+}

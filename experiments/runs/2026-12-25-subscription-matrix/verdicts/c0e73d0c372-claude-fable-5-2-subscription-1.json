@@ -1,0 +1,37 @@
+{
+  "attempt": "c0e73d0c372-claude-fable-5-2-subscription-1",
+  "cell": "c0e73d0c372",
+  "input": "matrix/CaseNestedInAnElseInAProjection-NHibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[LineNumber], CASE\n    WHEN [s].[Quantity] > 10 THEN N'bulk'\n    WHEN [s].[Quantity] > 5 THEN N'several'\n    ELSE N'single'\nEND AS [Volume]\nFROM [x_c0e73d0c372_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

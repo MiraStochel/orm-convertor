@@ -1,0 +1,37 @@
+{
+  "attempt": "c76ee8a3bd5-claude-fable-5-2-subscription-1",
+  "cell": "c76ee8a3bd5",
+  "input": "matrix/Filtering-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [ol].[CompanyId],\n       [ol].[OrderId],\n       [ol].[LineNumber],\n       [ol].[ProductId],\n       [ol].[Description],\n       [ol].[Quantity],\n       [ol].[UnitPrice]\nFROM [x_c76ee8a3bd5_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [ol]\nWHERE ([ol].[Quantity] > 5 OR [ol].[UnitPrice] >= 100.5)\n  AND [ol].[Description] IS NOT NULL\n  AND [ol].[ProductId] <> 3",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

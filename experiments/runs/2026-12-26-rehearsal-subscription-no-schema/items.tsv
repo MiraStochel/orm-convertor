@@ -1,0 +1,65 @@
+attempt	cell	producer	input	target	variant	population	item	reached	status	reachedNormalized	statusNormalized	outcome
+c19ef206974-orm-convertor-2-5-1-tool-1	c19ef206974	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindProductVersions	3	agrees	3	agrees	
+c19ef206974-orm-convertor-2-5-1-tool-1	c19ef206974	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindUserByKey	3	agrees	3	agrees	
+c19ef206974-orm-convertor-2-5-1-tool-1	c19ef206974	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindItemCodes	3	agrees	3	agrees	
+c19ef206974-orm-convertor-2-5-1-tool-1	c19ef206974	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindNicknames	3	agrees	3	agrees	
+c19ef206974-claude-fable-5-2-subscription-1	c19ef206974	claude-fable-5-2-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindProductVersions	3	agrees	3	agrees	
+c19ef206974-claude-fable-5-2-subscription-1	c19ef206974	claude-fable-5-2-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindUserByKey	3	agrees	3	agrees	
+c19ef206974-claude-fable-5-2-subscription-1	c19ef206974	claude-fable-5-2-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindItemCodes	3	agrees	3	agrees	
+c19ef206974-claude-fable-5-2-subscription-1	c19ef206974	claude-fable-5-2-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	no-schema	adversarial-model	FindNicknames	3	agrees	3	agrees	
+c10362aa531-orm-convertor-2-5-1-tool-1	c10362aa531	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindBuyers	3	missing	3	missing	
+c10362aa531-orm-convertor-2-5-1-tool-1	c10362aa531	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindCustomersInCity	3	missing	3	missing	
+c10362aa531-orm-convertor-2-5-1-tool-1	c10362aa531	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindInvoicesWithCustomer	3	missing	3	missing	
+c10362aa531-orm-convertor-2-5-1-tool-1	c10362aa531	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindProductsTagged	3	missing	3	missing	
+c10362aa531-orm-convertor-2-5-1-tool-1	c10362aa531	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindProductsAbovePrice	3	missing	3	missing	
+c10362aa531-claude-fable-5-2-subscription-1	c10362aa531	claude-fable-5-2-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindBuyers	3	agrees	3	agrees	
+c10362aa531-claude-fable-5-2-subscription-1	c10362aa531	claude-fable-5-2-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindCustomersInCity	3	agrees	3	agrees	
+c10362aa531-claude-fable-5-2-subscription-1	c10362aa531	claude-fable-5-2-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindInvoicesWithCustomer	3	agrees	3	agrees	
+c10362aa531-claude-fable-5-2-subscription-1	c10362aa531	claude-fable-5-2-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindProductsTagged	3	agrees	3	agrees	
+c10362aa531-claude-fable-5-2-subscription-1	c10362aa531	claude-fable-5-2-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	no-schema	adversarial-tool	FindProductsAbovePrice	3	agrees	3	agrees	
+c046c74bf0e-orm-convertor-2-5-1-tool-1	c046c74bf0e	orm-convertor-2-5-1-tool	external/chinook-EFCore	MyBatis	no-schema	external		3		3		
+c046c74bf0e-claude-fable-5-2-subscription-1	c046c74bf0e	claude-fable-5-2-subscription	external/chinook-EFCore	MyBatis	no-schema	external		3		3		
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsername	3	differs	3	differs	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategory	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItemListByProduct	3	differs	3	differs	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItem	3	differs	3	differs	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrder	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProduct	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategory	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItem	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrder	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProduct	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	
+c098bb1e4ba-claude-fable-5-2-subscription-1	c098bb1e4ba	claude-fable-5-2-subscription	external/jpetstore-MyBatis	Hibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	
+c214a5202ed-orm-convertor-2-5-1-tool-1	c214a5202ed	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	EFCore	no-schema	external		3		3		
+c214a5202ed-claude-fable-5-2-subscription-1	c214a5202ed	claude-fable-5-2-subscription	external/keycloak-Hibernate	EFCore	no-schema	external		3		3		
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCardPayments	3	missing	3	missing	
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCustomersByName_1	3	missing	3	missing	
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCustomersByName_2	3	missing	3	missing	
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindProductPage	3	missing	3	missing	
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindPremiumProducts	3	failed	3	failed	
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindPaymentsOfCustomer	3	missing	3	missing	
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCustomerIdsByEmail	3	missing	3	missing	
+c04a7532392-orm-convertor-2-5-1-tool-1	c04a7532392	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCardPayments	3	differs	3	differs	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCustomersByName_1	3	differs	3	differs	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCustomersByName_2	3	differs	3	differs	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindProductPage	3	differs	3	differs	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindPremiumProducts	3	differs	3	differs	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindPaymentsOfCustomer	3	failed	3	failed	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	
+c04a7532392-claude-fable-5-2-subscription-1	c04a7532392	claude-fable-5-2-subscription	untranslatable/EFCore-Dapper-U2	Dapper	no-schema	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	

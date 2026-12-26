@@ -1,0 +1,45 @@
+{
+  "attempt": "cf09f264e41-claude-fable-5-2-subscription-1",
+  "cell": "cf09f264e41",
+  "input": "matrix/SetOperationChain-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "(\n    SELECT ol.[Description] AS [Text]\n    FROM [x_cf09f264e41_claude_fable_5_2_subscription_1].[ShopOrderLines] AS ol\n    WHERE ol.[Quantity] > 5\n    UNION\n    SELECT p.[ProductName] AS [Text]\n    FROM [x_cf09f264e41_claude_fable_5_2_subscription_1].[ShopProducts] AS p\n    WHERE p.[UnitPrice] > 100.0\n)\nEXCEPT\nSELECT p2.[ProductName] AS [Text]\nFROM [x_cf09f264e41_claude_fable_5_2_subscription_1].[ShopProducts] AS p2\nWHERE p2.[UnitPrice] < 20.0",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

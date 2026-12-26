@@ -1,0 +1,45 @@
+{
+  "attempt": "cb2b6e301c7-claude-fable-5-2-subscription-1",
+  "cell": "cb2b6e301c7",
+  "input": "matrix/FunctionInAFilter-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductId as productid1_1_, shopproduc0_.ProductName as productname2_1_, shopproduc0_.Sku as sku3_1_, shopproduc0_.UnitPrice as unitprice4_1_, shopproduc0_.IsDiscontinued as isdiscontinued5_1_ from x_cb2b6e301c7_claude_fable_5_2_subscription_1.ShopProducts shopproduc0_ where len(shopproduc0_.ProductName)=6",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "attempt": "c83187f3ca8-claude-fable-5-2-subscription-1",
+  "cell": "c83187f3ca8",
+  "input": "matrix/CountOverDistinctValues-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [ol].[ProductId] AS [ProductId],\n       COUNT(DISTINCT [ol].[OrderId]) AS [Orders]\nFROM [x_c83187f3ca8_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [ol]\nGROUP BY [ol].[ProductId]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

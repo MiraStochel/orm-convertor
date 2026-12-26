@@ -1,0 +1,69 @@
+{
+  "attempt": "c5724f4af5d-claude-fable-5-2-subscription-1",
+  "cell": "c5724f4af5d",
+  "input": "matrix/SetOperationChain-EclipseLink",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[Description] AS [Text] FROM x_c5724f4af5d_claude_fable_5_2_subscription_1_n.[ShopOrderLines] ol WHERE ol.[Quantity] > 5 UNION (SELECT p.[ProductName] AS [Text] FROM x_c5724f4af5d_claude_fable_5_2_subscription_1_n.[ShopProducts] p WHERE p.[UnitPrice] > 100) EXCEPT (SELECT p.[ProductName] AS [Text] FROM x_c5724f4af5d_claude_fable_5_2_subscription_1_n.[ShopProducts] p WHERE p.[UnitPrice] < 20)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

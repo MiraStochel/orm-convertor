@@ -1,0 +1,45 @@
+{
+  "attempt": "c463327e5e2-claude-fable-5-2-subscription-1",
+  "cell": "c463327e5e2",
+  "input": "matrix/CoalesceInAFilter-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.[CustomerId] as CustomerId1_0_, shopcustom0_.[Name] as Name2_0_, shopcustom0_.[Notes] as Notes3_0_ from [x_c463327e5e2_claude_fable_5_2_subscription_1_n].[ShopCustomers] shopcustom0_ where coalesce(shopcustom0_.[Notes], 'none')='none'",
+      "seconds": 0.27,
+      "notes": []
+    }
+  ]
+}

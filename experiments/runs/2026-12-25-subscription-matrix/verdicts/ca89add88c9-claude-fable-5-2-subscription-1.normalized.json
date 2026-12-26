@@ -1,0 +1,37 @@
+{
+  "attempt": "ca89add88c9-claude-fable-5-2-subscription-1",
+  "cell": "ca89add88c9",
+  "input": "matrix/SubqueryInAJoinCondition-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductName] AS [ProductName], ol.[Description] AS [Description] FROM [x_ca89add88c9_claude_fable_5_2_subscription_1_n].[ShopProducts] AS p LEFT OUTER JOIN [x_ca89add88c9_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS ol ON ol.[ProductId] = p.[ProductId] AND p.[ProductId] IN (SELECT l.[ProductId] FROM [x_ca89add88c9_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS l WHERE l.[Quantity] > 5)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

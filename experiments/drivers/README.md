@@ -100,6 +100,18 @@ exp sample --all adversarial-model,untranslatable --targets all --variants schem
 exp run init runs/<date>-subscription-attempts --cells work/subscription-attempts.tsv --protocol 2 --attempts 3 \
   --producers $tool,claude-fable-5-2-subscription,claude-opus-5-6-subscription --attempts-of $tool=1 \
   --rehearsal runs/2026-12-23-rehearsal-subscription
+# matrix through Claude Code, one attempt a cell.
+exp sample --populations matrix --targets all --variants schema --quota 1 --seed 20261218 --out work/subscription-matrix.tsv
+exp run init runs/<date>-subscription-matrix --cells work/subscription-matrix.tsv --protocol 2 --attempts 1 \
+  --producers $tool,claude-fable-5-2-subscription --rehearsal runs/2026-12-23-rehearsal-subscription
+# no-schema through Claude Code, one attempt a cell, over the pairs that have schema in the runs above; a rehearsal of its own.
+exp sample --all external,adversarial-model,adversarial-tool,untranslatable --targets all --variants no-schema \
+  --seed 20261218 --out work/subscription-no-schema.tsv
+exp sample --rehearsal-of work/subscription-no-schema.tsv --out work/rehearsal-subscription-no-schema.tsv
+exp run init runs/2026-12-26-rehearsal-subscription-no-schema --cells work/rehearsal-subscription-no-schema.tsv --protocol 2 \
+  --attempts 1 --producers $tool,claude-fable-5-2-subscription --as-rehearsal
+exp run init runs/<date>-subscription-no-schema --cells work/subscription-no-schema.tsv --protocol 2 --attempts 1 \
+  --producers $tool,claude-fable-5-2-subscription --rehearsal runs/2026-12-26-rehearsal-subscription-no-schema
 
 # A second vendor, to any of the runs, after a rehearsal of its own.
 exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --attempts 3
@@ -126,6 +138,7 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 - **Subscription runs of Fable 5.2**, one attempt a cell, measured in `runs/2026-12-23-subscription`: `schema` and `few-shot`, 84 cells, took 8.4 hours of requests and about 36 % of its weekly usage window, 146 USD at the list price. A five-hour window holds about two and a half hours of requests. Its `repair`, 13 second requests, took 0.9 hours, about 3 % and 17 USD. `docs`, 33 cells, measured in `runs/2026-12-24-subscription-docs`: 3.3 hours of requests, about 14 % of the weekly window and 61 USD. `benchmark` in `schema`, 90 cells, measured in `runs/2026-12-24-subscription-benchmark`: 2.6 hours of requests, about 10 % and 47 USD (0.52 USD and 105 seconds a cell). `external` in `schema`, 20 cells, measured in `runs/2026-12-24-subscription-external`: 3.1 hours of requests, about 14 % and 59 USD (2.96 USD and 553 seconds a cell). The shares hold for the plan of that site and include what else the account did in those hours.
 - **Subscription runs of Opus 5.6**, one attempt a cell, measured on 2026-12-25 over the same cells, as a producer added to the four runs: `schema` and `few-shot`, 84 cells, 3.2 hours of requests and 38 USD at the list price; their `repair`, 10 second requests, 0.2 hours and 2 USD; `docs`, 33 cells, 1.3 hours and 16 USD; `benchmark`, 90 cells, 1.2 hours and 13 USD (0.15 USD and 46 seconds a cell); the 20 cells of `external`, 1.5 hours and 19 USD (0.97 USD and 274 seconds a cell). Together 237 requests, 7.3 hours and 88 USD, about 6 % of the weekly usage window of the account, which this model shares with the other use of the account; no call waited for the five-hour window.
 - **Three attempts a cell**, measured in `runs/2026-12-25-subscription-attempts` over the 23 cells of `adversarial-model` and `untranslatable` in `schema`, 69 requests of each model: Fable 5.2 5.9 hours of requests, 96 USD at the list price and about 21 % of its weekly usage window, with one wait of two hours for the five-hour window; Opus 5.6 1.8 hours, 19 USD and about 1 % of the weekly window of the account.
+- **`matrix` in `schema`**, 232 cells, one attempt a cell, measured in `runs/2026-12-25-subscription-matrix`: Fable 5.2 5.9 hours of requests, 111 USD at the list price (0.48 USD and 92 seconds a cell) and about 25 % of its weekly usage window, with one wait of 1.3 hours for the five-hour window.
 - The tool costs machine time alone, and a run of it over all the lists takes minutes to a few hours, the restart of a container before every cell the largest part.
 
 **`exp corpus fetch [--frameworks <list>]`** downloads every file of `prompts/corpus.json` that is missing under `corpus/` or differs, from the address the manifest gives, with a generic client name. A download whose SHA-256 is not the manifest's is not written and is listed, with the exit code 1. A framework without documentation is named with the reason. The variants `docs` and `tools` need it before `exp run init` and `attempt make`; the other variants do not.

@@ -1,0 +1,61 @@
+{
+  "attempt": "ceb26cad2c1-claude-fable-5-2-subscription-1",
+  "cell": "ceb26cad2c1",
+  "input": "matrix/PaginationWithBoundCounts-Hibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select ol1_0.[CompanyId], ol1_0.[OrderId], ol1_0.[LineNumber], ol1_0.[ProductId], ol1_0.[Description], ol1_0.[Quantity], ol1_0.[UnitPrice] from [x_ceb26cad2c1_claude_fable_5_2_subscription_1_n].[ShopOrderLines] ol1_0 order by ol1_0.[LineNumber] offset @skip rows fetch first @take rows only",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

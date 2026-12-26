@@ -1,0 +1,45 @@
+{
+  "attempt": "cfdb0a24190-claude-fable-5-2-subscription-1",
+  "cell": "cfdb0a24190",
+  "input": "matrix/AggregationGroupingAndHaving-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporderl0_.ProductId as col_0_0_, cast(sum(shoporderl0_.Quantity) as INT) as col_1_0_, cast(count(*) as INT) as col_2_0_ from x_cfdb0a24190_claude_fable_5_2_subscription_1_n.ShopOrderLines shoporderl0_ group by shoporderl0_.ProductId having sum(shoporderl0_.Quantity)>10",
+      "seconds": 0.26,
+      "notes": []
+    }
+  ]
+}

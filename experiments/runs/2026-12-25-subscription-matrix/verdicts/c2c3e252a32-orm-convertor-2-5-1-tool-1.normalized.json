@@ -1,0 +1,65 @@
+{
+  "attempt": "c2c3e252a32-orm-convertor-2-5-1-tool-1",
+  "cell": "c2c3e252a32",
+  "input": "matrix/WindowAggregate-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "with Averaged (ProductId,LineNumber,UnitPrice,AveragePrice) as (select sol1_0.ProductId,sol1_0.LineNumber,sol1_0.UnitPrice,cast(avg(sol1_0.UnitPrice) over(partition by sol1_0.ProductId order by (select 0)) as numeric(38,6)) from x_c2c3e252a32_orm_convertor_2_5_1_tool_1_n.ShopOrderLines sol1_0) select a1_0.ProductId,a1_0.LineNumber,a1_0.UnitPrice,a1_0.AveragePrice from Averaged a1_0 where a1_0.UnitPrice>a1_0.AveragePrice",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

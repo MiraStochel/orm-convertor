@@ -1,0 +1,45 @@
+{
+  "attempt": "c5e89a133d8-claude-fable-5-2-subscription-1",
+  "cell": "c5e89a133d8",
+  "input": "matrix/ScalarSubqueryAgainstABoundValue-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporder0_.CompanyId as companyid1_2_, shoporder0_.OrderId as orderid2_2_, shoporder0_.CustomerId as customerid3_2_, shoporder0_.PlacedAt as placedat4_2_, shoporder0_.IsCancelled as iscancelled5_2_ from x_c5e89a133d8_claude_fable_5_2_subscription_1.ShopOrders shoporder0_ where (select count(*) from x_c5e89a133d8_claude_fable_5_2_subscription_1.ShopOrderLines shoporderl1_ where shoporderl1_.CompanyId=shoporder0_.CompanyId and shoporderl1_.OrderId=shoporder0_.OrderId)>=?",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "attempt": "cf03dc066bc-claude-fable-5-2-subscription-1",
+  "cell": "cf03dc066bc",
+  "input": "matrix/ConcatenationOverANullableColumn-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId] AS [CustomerId], (c.[Name] + ' (' + c.[Notes] + ')') AS [Label] FROM [x_cf03dc066bc_claude_fable_5_2_subscription_1_n].[ShopCustomers] AS c",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

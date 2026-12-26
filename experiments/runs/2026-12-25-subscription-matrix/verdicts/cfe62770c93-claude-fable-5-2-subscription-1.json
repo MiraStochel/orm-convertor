@@ -1,0 +1,69 @@
+{
+  "attempt": "cfe62770c93-claude-fable-5-2-subscription-1",
+  "cell": "cfe62770c93",
+  "input": "matrix/LikeWithAnAnchoredPattern-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.[ProductId] as ProductId1_4_, shopproduc0_.[ProductName] as ProductName2_4_, shopproduc0_.[Sku] as Sku3_4_, shopproduc0_.[UnitPrice] as UnitPrice4_4_, shopproduc0_.[IsDiscontinued] as IsDiscontinued5_4_ from [x_cfe62770c93_claude_fable_5_2_subscription_1].[ShopProducts] shopproduc0_ where shopproduc0_.[ProductName] like 'W%'",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

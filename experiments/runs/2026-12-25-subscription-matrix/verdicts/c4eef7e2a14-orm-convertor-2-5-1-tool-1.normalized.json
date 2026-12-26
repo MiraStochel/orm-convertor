@@ -1,0 +1,65 @@
+{
+  "attempt": "c4eef7e2a14-orm-convertor-2-5-1-tool-1",
+  "cell": "c4eef7e2a14",
+  "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.Description,so1_0.CustomerId from x_c4eef7e2a14_orm_convertor_2_5_1_tool_1_n.ShopOrderLines sol1_0,x_c4eef7e2a14_orm_convertor_2_5_1_tool_1_n.ShopOrders so1_0 where so1_0.CompanyId=sol1_0.CompanyId and so1_0.OrderId=sol1_0.OrderId and so1_0.CustomerId>0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

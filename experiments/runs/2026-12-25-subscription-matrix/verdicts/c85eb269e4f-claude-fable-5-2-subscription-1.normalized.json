@@ -1,0 +1,61 @@
+{
+  "attempt": "c85eb269e4f-claude-fable-5-2-subscription-1",
+  "cell": "c85eb269e4f",
+  "input": "matrix/SubqueryInAJoinCondition-EclipseLink",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductName] AS [ProductName],\n       ol.[Description] AS [Description]\nFROM [x_c85eb269e4f_claude_fable_5_2_subscription_1_n].[ShopProducts] AS p\nLEFT OUTER JOIN [x_c85eb269e4f_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS ol\n    ON ol.[ProductId] = p.[ProductId]\n   AND p.[ProductId] IN (\n        SELECT l.[ProductId]\n        FROM [x_c85eb269e4f_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS l\n        WHERE l.[Quantity] > 5\n   );",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

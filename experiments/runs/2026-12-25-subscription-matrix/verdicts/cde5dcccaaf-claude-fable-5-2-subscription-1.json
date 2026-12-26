@@ -1,0 +1,61 @@
+{
+  "attempt": "cde5dcccaaf-claude-fable-5-2-subscription-1",
+  "cell": "cde5dcccaaf",
+  "input": "matrix/CollectionParameter-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT ol.[CompanyId],\n       ol.[OrderId],\n       ol.[LineNumber],\n       ol.[ProductId],\n       ol.[Description],\n       ol.[Quantity],\n       ol.[UnitPrice]\nFROM [x_cde5dcccaaf_claude_fable_5_2_subscription_1].[ShopOrderLines] AS ol\nWHERE ol.[ProductId] IN (SELECT CAST(j.[value] AS INT) FROM OPENJSON(@ids) AS j)",
+      "seconds": 0.05,
+      "notes": []
+    }
+  ]
+}

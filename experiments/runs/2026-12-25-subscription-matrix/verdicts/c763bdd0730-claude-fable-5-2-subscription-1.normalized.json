@@ -1,0 +1,45 @@
+{
+  "attempt": "c763bdd0730-claude-fable-5-2-subscription-1",
+  "cell": "c763bdd0730",
+  "input": "matrix/CollectionParameterOverAnIntermediateResult-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporder0_.CompanyId as col_0_0_, shoporder0_.OrderId as col_1_0_, cast(count(*) as INT) as col_2_0_ from x_c763bdd0730_claude_fable_5_2_subscription_1_n.ShopOrders shoporder0_, x_c763bdd0730_claude_fable_5_2_subscription_1_n.ShopOrderLines shoporderl1_ where shoporderl1_.CompanyId=shoporder0_.CompanyId and shoporderl1_.OrderId=shoporder0_.OrderId and (shoporderl1_.ProductId in (? , ?)) group by shoporder0_.CompanyId , shoporder0_.OrderId",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

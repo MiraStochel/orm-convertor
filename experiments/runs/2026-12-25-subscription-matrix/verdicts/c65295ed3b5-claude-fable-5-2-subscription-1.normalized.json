@@ -1,0 +1,65 @@
+{
+  "attempt": "c65295ed3b5-claude-fable-5-2-subscription-1",
+  "cell": "c65295ed3b5",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindResult.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT t0.ProductId, t0.LineNumber, t0.Quantity FROM x_c65295ed3b5_claude_fable_5_2_subscription_1_n.ShopOrderLines t0 WHERE NOT EXISTS (SELECT ? FROM x_c65295ed3b5_claude_fable_5_2_subscription_1_n.ShopOrderLines t1 WHERE ((t1.ProductId = t0.ProductId) AND ((t1.Quantity > t0.Quantity) OR ((t1.Quantity = t0.Quantity) AND (t1.LineNumber < t0.LineNumber)))))\n\tbind => [1]",
+      "seconds": 0.07,
+      "notes": []
+    }
+  ]
+}

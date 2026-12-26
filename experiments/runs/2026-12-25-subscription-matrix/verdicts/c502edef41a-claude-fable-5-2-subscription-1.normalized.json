@@ -1,0 +1,45 @@
+{
+  "attempt": "c502edef41a-claude-fable-5-2-subscription-1",
+  "cell": "c502edef41a",
+  "input": "matrix/WindowAggregate-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Averaged AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice,\n           AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS AveragePrice\n    FROM x_c502edef41a_claude_fable_5_2_subscription_1_n.ShopOrderLines AS ol)\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\nFROM Averaged AS a\nWHERE a.UnitPrice > a.AveragePrice",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

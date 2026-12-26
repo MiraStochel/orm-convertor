@@ -1,0 +1,37 @@
+{
+  "attempt": "c25553e3ec1-claude-fable-5-2-subscription-1",
+  "cell": "c25553e3ec1",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], MIN([s].[LineNumber]) AS [LineNumber], [s].[Quantity]\nFROM [x_c25553e3ec1_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]\nINNER JOIN (\n    SELECT [s0].[ProductId], MAX([s0].[Quantity]) AS [Quantity]\n    FROM [x_c25553e3ec1_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s0]\n    GROUP BY [s0].[ProductId]\n) AS [s1] ON [s].[ProductId] = [s1].[ProductId] AND [s].[Quantity] = [s1].[Quantity]\nGROUP BY [s].[ProductId], [s].[Quantity]",
+      "seconds": 0.08,
+      "notes": []
+    }
+  ]
+}

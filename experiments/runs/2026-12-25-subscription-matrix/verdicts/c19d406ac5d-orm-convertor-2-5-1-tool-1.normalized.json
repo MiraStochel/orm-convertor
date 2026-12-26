@@ -1,0 +1,65 @@
+{
+  "attempt": "c19d406ac5d-orm-convertor-2-5-1-tool-1",
+  "cell": "c19d406ac5d",
+  "input": "matrix/CorrelatedExistsWithAJoin-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "QueryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.CompanyId, t0.OrderId, t0.LineNumber, t0.Description, t0.ProductId, t0.Quantity, t0.UnitPrice FROM x_c19d406ac5d_orm_convertor_2_5_1_tool_1_n.ShopOrderLines t0 WHERE EXISTS (SELECT ? FROM x_c19d406ac5d_orm_convertor_2_5_1_tool_1_n.ShopOrderLineAllocations t2, x_c19d406ac5d_orm_convertor_2_5_1_tool_1_n.ShopOrders t1 WHERE ((((((t2.CompanyId = t1.CompanyId) AND (t2.OrderId = t1.OrderId)) AND (t2.CompanyId = t0.CompanyId)) AND (t2.OrderId = t0.OrderId)) AND (t2.LineNumber = t0.LineNumber)) AND (t1.CustomerId > ?)))\n\tbind => [1, 1]",
+      "seconds": 0.03,
+      "notes": ["the method is QueryQuery.query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

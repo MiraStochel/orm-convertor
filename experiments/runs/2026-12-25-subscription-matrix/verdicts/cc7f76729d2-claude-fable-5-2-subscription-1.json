@@ -1,0 +1,61 @@
+{
+  "attempt": "cc7f76729d2-claude-fable-5-2-subscription-1",
+  "cell": "cc7f76729d2",
+  "input": "matrix/JoinOverTwoColumns-MyBatis",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultMapper.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.Description AS [Text], o.CustomerId AS [CustomerId]\nFROM [x_cc7f76729d2_claude_fable_5_2_subscription_1].[ShopOrderLines] AS ol\nINNER JOIN [x_cc7f76729d2_claude_fable_5_2_subscription_1].[ShopOrders] AS o ON o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId\nWHERE o.CustomerId > 0",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

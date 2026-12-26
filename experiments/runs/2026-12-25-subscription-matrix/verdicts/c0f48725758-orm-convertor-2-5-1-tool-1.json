@@ -1,0 +1,93 @@
+{
+  "attempt": "c0f48725758-orm-convertor-2-5-1-tool-1",
+  "cell": "c0f48725758",
+  "input": "matrix/RecursiveDescentOfAHierarchy-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH DepartmentTree AS (\n    SELECT d.DepartmentId AS DepartmentId, d.Name AS Name, 0 AS Depth\n    FROM x_c0f48725758_orm_convertor_2_5_1_tool_1.ShopDepartments AS d\n    WHERE d.ParentDepartmentId IS NULL\n\n    UNION ALL\n\n    SELECT c.DepartmentId AS DepartmentId, c.Name AS Name, t.Depth + 1 AS Depth\n    FROM x_c0f48725758_orm_convertor_2_5_1_tool_1.ShopDepartments AS c\n    INNER JOIN DepartmentTree t ON c.ParentDepartmentId = t.DepartmentId\n)\nSELECT t.DepartmentId AS DepartmentId, t.Name AS Name, t.Depth AS Depth\nFROM DepartmentTree AS t\nWHERE t.Depth >= 2",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

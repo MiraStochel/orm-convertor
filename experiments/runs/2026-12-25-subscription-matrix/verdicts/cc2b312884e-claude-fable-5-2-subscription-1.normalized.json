@@ -1,0 +1,61 @@
+{
+  "attempt": "cc2b312884e-claude-fable-5-2-subscription-1",
+  "cell": "cc2b312884e",
+  "input": "matrix/IntermediateResultReadTwice-MyBatis",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultMapper.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nWITH LineCount AS (\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n    FROM [x_cc2b312884e_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS ol\n    GROUP BY ol.CompanyId, ol.OrderId)\nSELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\nFROM [x_cc2b312884e_claude_fable_5_2_subscription_1_n].[ShopOrders] AS o\nJOIN LineCount AS lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId\nWHERE lc.Lines >= (SELECT MAX(m.Lines) FROM LineCount AS m)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "c96b1d3c298-claude-fable-5-2-subscription-1",
+  "cell": "c96b1d3c298",
+  "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopproduc0_.ProductName as col_0_0_, shoporderl1_.Description as col_1_0_ from x_c96b1d3c298_claude_fable_5_2_subscription_1.ShopProducts shopproduc0_ left outer join x_c96b1d3c298_claude_fable_5_2_subscription_1.ShopOrderLines shoporderl1_ on  (shoporderl1_.ProductId=shopproduc0_.ProductId and shoporderl1_.Quantity>5)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

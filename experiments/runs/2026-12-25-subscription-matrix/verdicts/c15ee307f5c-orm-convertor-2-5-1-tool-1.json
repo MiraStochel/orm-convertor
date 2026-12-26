@@ -1,0 +1,61 @@
+{
+  "attempt": "c15ee307f5c-orm-convertor-2-5-1-tool-1",
+  "cell": "c15ee307f5c",
+  "input": "matrix/GroupingByAnExpression-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount], COUNT(*) AS [OrderCount]\nFROM (\n    SELECT [s].[CompanyId], DATEPART(year, [s].[PlacedAt]) AS [PlacedYear], CASE\n        WHEN [s].[CustomerId] = 1 THEN 1\n        ELSE 0\n    END AS [KeyAccount]\n    FROM [x_c15ee307f5c_orm_convertor_2_5_1_tool_1].[ShopOrders] AS [s]\n    WHERE [s].[CustomerId] > 0\n) AS [s0]\nGROUP BY [s0].[PlacedYear], [s0].[CompanyId], [s0].[KeyAccount]",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "attempt": "c6baf481470-claude-fable-5-2-subscription-1",
+  "cell": "c6baf481470",
+  "input": "matrix/LikeWithABoundPrefix-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.ShopOrder+CustomerOrderId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLine+OrderLineId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLineAllocation+OrderLineAllocationId is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @pattern nvarchar(100) = N'W%';\n\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\nFROM [x_c6baf481470_claude_fable_5_2_subscription_1_n].[ShopProducts] AS [s]\nWHERE [s].[ProductName] LIKE @pattern",
+      "seconds": 0.55,
+      "notes": []
+    }
+  ]
+}

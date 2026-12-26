@@ -1,0 +1,65 @@
+{
+  "attempt": "cdda3cad252-claude-fable-5-2-subscription-1",
+  "cell": "cdda3cad252",
+  "input": "matrix/IntermediateResultReadTwice-EFCore",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [o].[CompanyId] AS [CompanyId], [o].[OrderId] AS [OrderId], [lc].[Lines] AS [Lines]\n    FROM [x_cdda3cad252_claude_fable_5_2_subscription_1_n].[ShopOrders] AS [o]\n    INNER JOIN (\n        SELECT [ol].[CompanyId], [ol].[OrderId], COUNT(*) AS [Lines]\n        FROM [x_cdda3cad252_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [ol]\n        GROUP BY [ol].[CompanyId], [ol].[OrderId]\n    ) AS [lc] ON [o].[CompanyId] = [lc].[CompanyId] AND [o].[OrderId] = [lc].[OrderId]\n    WHERE [lc].[Lines] >= (\n        SELECT MAX([m].[Lines])\n        FROM (\n            SELECT COUNT(*) AS [Lines]\n            FROM [x_cdda3cad252_claude_fable_5_2_subscription_1_n].[ShopOrderLines] AS [ol2]\n            GROUP BY [ol2].[CompanyId], [ol2].[OrderId]\n        ) AS [m]\n    )",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

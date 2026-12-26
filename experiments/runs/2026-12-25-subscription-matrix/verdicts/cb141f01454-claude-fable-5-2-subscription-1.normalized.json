@@ -1,0 +1,65 @@
+{
+  "attempt": "cb141f01454-claude-fable-5-2-subscription-1",
+  "cell": "cb141f01454",
+  "input": "matrix/ScalarParameter-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n        ol.[CompanyId]   AS [CompanyId],\n        ol.[OrderId]     AS [OrderId],\n        ol.[LineNumber]  AS [LineNumber],\n        ol.[ProductId]   AS [ProductId],\n        ol.[Description] AS [Description],\n        ol.[Quantity]    AS [Quantity],\n        ol.[UnitPrice]   AS [UnitPrice]\n    FROM [x_cb141f01454_claude_fable_5_2_subscription_1_n].[ShopOrderLines] ol\n    WHERE ol.[Quantity] >= ?",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

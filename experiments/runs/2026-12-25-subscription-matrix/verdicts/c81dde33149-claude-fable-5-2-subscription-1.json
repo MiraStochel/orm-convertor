@@ -1,0 +1,45 @@
+{
+  "attempt": "c81dde33149-claude-fable-5-2-subscription-1",
+  "cell": "c81dde33149",
+  "input": "matrix/SetOperation-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[Description] AS [Text] FROM [x_c81dde33149_claude_fable_5_2_subscription_1].[ShopOrderLines] AS ol WHERE ol.[Quantity] > 5 UNION SELECT p.[ProductName] AS [Text] FROM [x_c81dde33149_claude_fable_5_2_subscription_1].[ShopProducts] AS p WHERE p.[UnitPrice] > 100.0",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

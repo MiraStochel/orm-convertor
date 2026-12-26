@@ -1,0 +1,61 @@
+{
+  "attempt": "c635ef8bd99-claude-fable-5-2-subscription-1",
+  "cell": "c635ef8bd99",
+  "input": "matrix/AggregationGroupingAndHaving-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], CAST(COALESCE(SUM([s].[Quantity]), 0) AS bigint) AS [Total], COUNT_BIG(*) AS [Lines]\nFROM [x_c635ef8bd99_claude_fable_5_2_subscription_1].[ShopOrderLines] AS [s]\nGROUP BY [s].[ProductId]\nHAVING COALESCE(SUM([s].[Quantity]), 0) > 10",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

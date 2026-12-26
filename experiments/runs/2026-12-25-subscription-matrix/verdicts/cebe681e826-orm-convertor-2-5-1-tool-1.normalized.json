@@ -1,0 +1,65 @@
+{
+  "attempt": "cebe681e826-orm-convertor-2-5-1-tool-1",
+  "cell": "cebe681e826",
+  "input": "matrix/CaseOverExistsInAProjection-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResultQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.LineNumber,case when exists(select sola1_0.AllocationId from x_cebe681e826_orm_convertor_2_5_1_tool_1_n.ShopOrderLineAllocations sola1_0 where sola1_0.CompanyId=sol1_0.CompanyId and sola1_0.OrderId=sol1_0.OrderId and sola1_0.LineNumber=sol1_0.LineNumber) then 1 else 0 end from x_cebe681e826_orm_convertor_2_5_1_tool_1_n.ShopOrderLines sol1_0 where sol1_0.Quantity>1",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

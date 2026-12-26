@@ -1,0 +1,68 @@
+{
+  "attempt": "c56a95dd965-orm-convertor-2-5-1-tool-1",
+  "cell": "c56a95dd965",
+  "input": "matrix/NativeSqlInCode-Hibernate",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "QueryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, ProductName FROM x_c56a95dd965_orm_convertor_2_5_1_tool_1_n.ShopProducts WHERE (UnitPrice > ?) ORDER BY UnitPrice DESC, ProductId ASC\n\tbind => [100]",
+      "seconds": 0.01,
+      "notes": [
+        "the method is QueryQuery.query, the only query of the reply for the only item of the input",
+        "the parameter p1 takes the argument minPrice by position: the names differ"
+      ]
+    }
+  ]
+}
