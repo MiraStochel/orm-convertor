@@ -4,6 +4,9 @@ Every change of the method, the inputs, the prompts and the code of this folder.
 
 ## 2026-12-27
 
+- The variant `after-tool` (`prompts/after-tool-1.md`, `METHODOLOGY.md` 4.7, `exp run init --after-tool`, `exp after-tool`): a model completes the translation of the tool where a user of the tool sees that it is not enough. Reason: the two fail in different places, and what they reach as one process was computed only, from attempts made apart.
+- `analyses/2026-12-27-tool-and-model`: two analyses over committed runs, the tool together with a model and three attempts of a model compared with each other. Reason: both need no new attempt and no summary of one run holds them.
+- `producers/claude-fable-5-2-subscription.json` states no bound of the usage window. Reason: the operator's choice.
 - `runs/2026-12-27-subscription-effort`: Claude Opus 5.6 at `low`, `medium` and `max` over `adversarial-model` and `untranslatable`, three attempts a cell, with its `findings.md`. Reason: whether `high`, the effort of every comparison, decides the result.
 - `runs/2026-12-27-subscription-caution`: the variant `caution` over the same cells at `high`, with its `findings.md`. Reason: whether the prompt lowers the silent errors.
 - `README.md` (*State*) and `drivers/README.md`: both runs and their measured usage.

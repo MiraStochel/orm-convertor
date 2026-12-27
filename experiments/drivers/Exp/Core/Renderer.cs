@@ -129,7 +129,19 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
     /// </summary>
     public const string Repair = "repair";
 
-    /// <summary>The slots of a repair template, filled by `exp repair`.</summary>
+    /// <summary>
+    /// The variant in which a model gets the translation of the tool and what a user sees of it. Its
+    /// prompt is derived from the tool's attempt by `exp after-tool` and never rendered from a cell.
+    /// </summary>
+    public const string AfterTool = "after-tool";
+
+    /// <summary>Whether the cells, rows and prompts of the variant are derived from judged attempts, by `exp repair` or `exp after-tool`.</summary>
+    public static bool Derived(string variant) => variant is Repair or AfterTool;
+
+    /// <summary>The command that derives the variant.</summary>
+    public static string DerivedBy(string variant) => variant == AfterTool ? "`exp after-tool`" : "`exp repair`";
+
+    /// <summary>The slots of a template of a derived variant, filled by its command.</summary>
     public static readonly string[] RepairSlots = ["{{FIRST_PROMPT}}", "{{FIRST_REPLY}}", "{{FEEDBACK}}"];
 
     [GeneratedRegex(@"\{\{[A-Z_]+\}\}")]
@@ -166,9 +178,9 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
             throw new ExpException($"The template {template.Id} has the slot {{{{DATABASE}}}}, which the variant {NoSchema} must not fill.");
         }
 
-        if (variant == Repair)
+        if (Derived(variant))
         {
-            throw new ExpException($"The prompt of the variant {Repair} is derived from a first attempt by `exp repair`, not rendered from a cell.");
+            throw new ExpException($"The prompt of the variant {variant} is derived from a first attempt by {DerivedBy(variant)}, not rendered from a cell.");
         }
 
         // The excerpts of the documentation belong to the variant docs alone, which holds the DDL too.
@@ -256,8 +268,8 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
     }
 
     /// <summary>
-    /// The prompt of a repair round, from a repair template: the first prompt and the first reply,
-    /// each as one fenced block, and the feedback of the verdict. Filled in one pass, so a slot name
+    /// The prompt of a derived variant, from its template: the first prompt and the first reply,
+    /// each as one fenced block, and the feedback on that reply. Filled in one pass, so a slot name
     /// inside the first prompt or reply stays as it stands. LF, one line break at the end.
     /// </summary>
     public string RenderRepair(Template template, string firstPrompt, string firstReply, string feedback, string attempt)
@@ -271,13 +283,13 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
 
         var prompt = Slot().Replace(template.Prompt, match => values.TryGetValue(match.Value, out var value)
             ? value
-            : throw new ExpException($"The template {template.Id} has the slot {match.Value}, which a repair template does not fill. Its slots: {string.Join(", ", RepairSlots)}.")) + "\n";
+            : throw new ExpException($"The template {template.Id} has the slot {match.Value}, which the template of a derived variant does not fill. Its slots: {string.Join(", ", RepairSlots)}.")) + "\n";
 
         foreach (var name in forbidden)
         {
             if (prompt.Contains(name, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ExpException($"The repair prompt of {attempt} holds the forbidden name '{name}'.");
+                throw new ExpException($"The derived prompt of {attempt} holds the forbidden name '{name}'.");
             }
         }
 

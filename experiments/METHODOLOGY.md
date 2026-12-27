@@ -84,11 +84,12 @@ Every producer gets the same information. A prompt states everything the judge k
 | `few-shot` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` with a worked example of the same direction: three queries and their entities, source and translation (4.5) |
 | `docs` (further) | as `schema`: the same request to the instance with the database | the DDL and excerpts of the documentation of the target, retrieved for the input |
 | `caution` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` with a section that asks the model to check what it believes of the frameworks and to state what it is not certain of (4.6) |
+| `after-tool` (further) | gives the translation of `schema` the variant starts from | where a user of the tool sees that its translation is not complete, a request with the prompt of `schema`, the reply of the tool and what that user sees; every other cell keeps the translation of the tool (4.7) |
 
-- A prompt never carries the reference rows, the list of difficulties, an artifact of another producer, or the name of the tool or of its repository.
-- The attempts of one cell and variant get a byte-identical prompt. Its SHA-256 is in the ledger. A repair prompt is derived from one first attempt, so it is one per attempt, with its own hash.
+- A prompt never carries the reference rows, the list of difficulties, an artifact of another producer, or the name of the tool or of its repository. The one exception is `after-tool`, whose prompt holds the reply of the tool, under the name of a rule-based program.
+- The attempts of one cell and variant get a byte-identical prompt. Its SHA-256 is in the ledger. A repair prompt is derived from one first attempt, so it is one per attempt, with its own hash. A prompt of `after-tool` is derived from the tool's attempt and is one per cell.
 - A template used by a run is never edited. A change is a new template id, and a run takes the newest template of a variant unless it names another.
-- Further variants are added as new variant names with their own templates. They do not enter the numbers of `schema` and `no-schema`. Every producer has their cells, but for `tools` (3.3, 4.3).
+- Further variants are added as new variant names with their own templates. They do not enter the numbers of `schema` and `no-schema`. Every producer has their cells, but for `tools` (3.3, 4.3) and `after-tool`, whose rows are those of the models the run names for it.
 
 ### 4.1 What a check shows
 
@@ -131,6 +132,15 @@ A repair round and the tool `check` show a producer what a user who has the judg
 - It is the same text in every cell but for the names and versions of the two frameworks. It names no construct and no trap, so it gives no information about an input. It was written after the results of `schema` over the same inputs were known.
 - A gain has two forms, reported apart: more correct items, and silent errors that became flagged errors. A flagged error is still a wrong translation.
 - A prompt that asks for doubt can also raise warnings on correct items. The number of assumptions a report states is therefore given beside the outcomes, for `caution` and for `schema`.
+
+### 4.7 `after-tool`
+
+- The variant measures the tool and a model as one process: the tool translates every cell, and the model completes the cells where that is not enough. Its numbers are those of the two together. They are compared with the tool alone in `schema` of the same run, and with the model alone in `schema` over the same cells.
+- **The rule that sends a cell to the model reads only what a user without a reference sees:** the translation is below level 3, a query is missing or fails when it is called, or the tool has a record `Failure`, or a record `Incompleteness` that names a query. A `Loss` alone sends nothing: the tool writes it for options that change no row as well. That a query returned other rows is known to the judge alone, and neither the rule nor the prompt reads it.
+- The prompt names the queries that are missing, those that fail, with the error, and those the tool has a record `Failure`, `Loss` or `Incompleteness` about, and lists the others as queries that ran and were not compared. It asks the model to leave those as they are.
+- The answer is the whole translation again, so the judge judges one artifact and nothing is merged. An item that was right in the tool's translation and is wrong in the answer is therefore possible, and is counted.
+- A cell the rule does not send is carried: its row keeps the reply of the tool, with no time and no cost. So the variant has the cells and the denominators of `schema`. Time and cost are those of the requests to the model alone.
+- The rule, the models and the template are written into `run.json` before the first attempt of the tool. The rule was written after the results of the tool over the same cells were known, so that it finds every wrong item there does not say how often it does elsewhere.
 
 ## 5. Channels
 

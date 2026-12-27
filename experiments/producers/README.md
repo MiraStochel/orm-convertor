@@ -207,7 +207,7 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 | `extra.baseUrlVariable` | default `ANTHROPIC_BASE_URL` |
 | `extra.measuredContext` | hashes of the context blocks an accepted request may carry, printed by `attempt make … --measure-context` |
 | `extra.volatilePatterns` | regular expressions of further volatile parts of the context |
-| `extra.stopAfterAttempts`, `extra.pauseSecondsBetweenAttempts`, `extra.stopAtUtilization`, `extra.stopAtUtilizationOf` | bounds for a usage window: the most attempts of a call, the pause between two, the share at which a call stops, and that share for a window by its name |
+| `extra.stopAfterAttempts`, `extra.pauseSecondsBetweenAttempts`, `extra.stopAtUtilization`, `extra.stopAtUtilizationOf` | bounds for a usage window: the most attempts of a call, the pause between two, the share at which a call stops, and that share for a window by its name. Without the last two only the limit of the vendor ends a call: the request that meets it is `failed`, and `--retry-failed` makes it again after the reset. `claude-fable-5-2-subscription` states neither |
 
 `measuredContext` holds for one version of the client at one site. A new version of the client is measured again. A client does not serve the variant `tools`: the call stops before it sends anything.
 

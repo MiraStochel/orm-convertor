@@ -66,9 +66,9 @@ internal static class Sample
             throw new ExpException("The option --variants is required.");
         }
 
-        if (variants.Contains(Renderer.Repair))
+        if (variants.FirstOrDefault(Renderer.Derived) is { } derived)
         {
-            throw new ExpException($"The variant {Renderer.Repair} is not sampled: `exp repair` adds its cells after the first round is judged.");
+            throw new ExpException($"The variant {derived} is not sampled: {Renderer.DerivedBy(derived)} adds its cells after the first round is judged.");
         }
 
         var quota = arguments.Integer("quota", whole.Length == populations.Count ? int.MaxValue : null);

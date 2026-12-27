@@ -30,7 +30,7 @@ internal static class Repair
         var layout = Layout.Find(context, run.Folder);
         var manifest = run.ReadManifest();
         var from = arguments.Option("from") ?? Renderer.Schema;
-        if (from is Renderer.Repair or Renderer.Tools)
+        if (Renderer.Derived(from) || from == Renderer.Tools)
         {
             throw new ExpException($"A repair round follows an attempt of one request: --from does not take the variant {from}.");
         }

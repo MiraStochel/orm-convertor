@@ -47,8 +47,8 @@ internal static class PromptsRender
 
     /// <summary>
     /// The prompt of every cell, by cell, and the number of passages of the documentation skipped for a
-    /// forbidden name. A cell of the variant `repair` has none: its prompts are per attempt, derived by
-    /// `exp repair`. The corpus is opened when a prompt needs it.
+    /// forbidden name. A cell of the variants `repair` and `after-tool` has none here: its prompts are derived
+    /// by `exp repair` and `exp after-tool`. The corpus is opened when a prompt needs it.
     /// </summary>
     public static (Dictionary<string, string> Prompts, int SkippedPassages) RenderAll(Layout layout, string inputsRoot, IReadOnlyDictionary<string, string> templates, IReadOnlyList<Cell> cells)
     {
@@ -59,7 +59,7 @@ internal static class PromptsRender
         var loadedTemplates = new Dictionary<string, Template>(StringComparer.Ordinal);
         var loadedInputs = new Dictionary<string, Input>(StringComparer.Ordinal);
         var prompts = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var cell in cells.Where(cell => cell.Variant != Renderer.Repair))
+        foreach (var cell in cells.Where(cell => !Renderer.Derived(cell.Variant)))
         {
             if (!templates.TryGetValue(cell.Variant, out var templateId))
             {
@@ -114,19 +114,19 @@ internal static class PromptsRender
         var changed = new List<string>();
         var updated = 0;
 
-        // A repair prompt is derived from a first attempt and is not rendered again: its hash is verified.
-        var derived = cells.Where(cell => cell.Variant == Renderer.Repair).Select(cell => cell.Id).ToHashSet(StringComparer.Ordinal);
+        // A prompt of `repair` or `after-tool` is derived from a first attempt and is not rendered again: its hash is verified.
+        var derived = cells.Where(cell => Renderer.Derived(cell.Variant)).Select(cell => cell.Id).ToHashSet(StringComparer.Ordinal);
         var broken = new List<string>();
         foreach (var row in ledger.Rows.Where(row => derived.Contains(row["cell"]) && row["promptSha256"].Length > 0))
         {
             var file = run.PromptOf(row);
             if (!File.Exists(file))
             {
-                broken.Add($"{row["attempt"]}: the repair prompt {Path.GetFileName(file)} is missing. It is derived from the first attempt and not rendered again.");
+                broken.Add($"{row["attempt"]}: the derived prompt {Path.GetFileName(file)} is missing. It is derived from the first attempt and not rendered again.");
             }
             else if (Text.Sha256OfTextFile(file) != row["promptSha256"])
             {
-                broken.Add($"{row["attempt"]}: the repair prompt {Path.GetFileName(file)} does not have the hash the ledger holds for it.");
+                broken.Add($"{row["attempt"]}: the derived prompt {Path.GetFileName(file)} does not have the hash the ledger holds for it.");
             }
         }
 
@@ -166,7 +166,7 @@ internal static class PromptsRender
                 context.Out.WriteLine(line);
             }
 
-            context.Out.WriteLine(changed.Count > 0 ? $"{changed.Count} prompts would change. Nothing was written." : $"{broken.Count} repair prompts are not as the ledger records them. Nothing was written.");
+            context.Out.WriteLine(changed.Count > 0 ? $"{changed.Count} prompts would change. Nothing was written." : $"{broken.Count} derived prompts are not as the ledger records them. Nothing was written.");
             return 1;
         }
 
@@ -187,7 +187,7 @@ internal static class PromptsRender
         }
 
         context.Out.WriteLine($"{cells.Count - derived.Count} prompts rendered, {written} written, {updated} hashes of the ledger updated"
-            + (derived.Count > 0 ? $", the repair prompts of {derived.Count} cells verified." : "."));
+            + (derived.Count > 0 ? $", the derived prompts of {derived.Count} cells verified." : "."));
         return 0;
     }
 }

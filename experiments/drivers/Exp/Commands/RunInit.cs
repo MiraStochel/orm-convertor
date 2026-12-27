@@ -11,8 +11,8 @@ internal static class RunInit
 {
     public static readonly Command Command = new(
         "run init",
-        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> (--rehearsal <run folder> | --as-rehearsal | --no-rehearsal <reason>) [--attempts-of <key=n,…>] [--inputs <root>] [--templates <variant=template,…>] [--outcome-basis normalized|received] [--skip-producer-check]",
-        ["cells", "producers", "attempts", "attempts-of", "protocol", "inputs", "templates", "outcome-basis", "rehearsal", "no-rehearsal"],
+        "run init <run folder> --cells <cells.tsv> --producers <key,key…> --attempts <n> --protocol <version> (--rehearsal <run folder> | --as-rehearsal | --no-rehearsal <reason>) [--attempts-of <key=n,…>] [--after-tool <key,key…>] [--inputs <root>] [--templates <variant=template,…>] [--outcome-basis normalized|received] [--skip-producer-check]",
+        ["cells", "producers", "attempts", "attempts-of", "after-tool", "protocol", "inputs", "templates", "outcome-basis", "rehearsal", "no-rehearsal"],
         ["skip-producer-check", "as-rehearsal"],
         Run);
 
@@ -47,15 +47,33 @@ internal static class RunInit
         var cellsFile = arguments.Required("cells");
         var layout = Layout.Find(context, run.Folder, cellsFile);
         var cells = Cell.Read(cellsFile);
-        if (cells.Any(cell => cell.Variant == Renderer.Repair))
+        if (cells.FirstOrDefault(cell => Renderer.Derived(cell.Variant)) is { } derived)
         {
-            throw new ExpException($"{cellsFile} holds cells of the variant {Renderer.Repair}. Its cells and rows are added by `exp repair` after the first round is judged.");
+            throw new ExpException($"{cellsFile} holds cells of the variant {derived.Variant}. Its cells and rows are added by {Renderer.DerivedBy(derived.Variant)} after the first round is judged.");
         }
 
         var producers = arguments.List("producers");
         if (producers.Length == 0)
         {
             throw new ExpException("The option --producers is required.");
+        }
+
+        // The models that complete the translation of the tool get no row of the cells sampled: `exp after-tool` adds theirs.
+        var firsts = producers;
+        var afterTool = arguments.List("after-tool");
+        if (afterTool.Length > 0)
+        {
+            if (firsts.Length != 1 || !IsTool(layout, firsts[0]) || afterTool.Any(model => IsTool(layout, model)))
+            {
+                throw new ExpException("--after-tool takes models, and --producers then names the tool alone: the variant after-tool completes the translation of one tool.");
+            }
+
+            if (cells.All(cell => cell.Variant != Renderer.Schema))
+            {
+                throw new ExpException($"--after-tool needs cells of the variant {Renderer.Schema}: the translation of the tool there is what the models get.");
+            }
+
+            producers = [.. producers, .. afterTool];
         }
 
         if (producers.Distinct(StringComparer.Ordinal).Count() != producers.Length)
@@ -82,6 +100,11 @@ internal static class RunInit
         var attemptsOf = AttemptsOf(arguments.List("attempts-of"), producers);
 
         var templates = cells.Select(cell => cell.Variant).Distinct(StringComparer.Ordinal).ToDictionary(variant => variant, _ => string.Empty, StringComparer.Ordinal);
+        if (afterTool.Length > 0)
+        {
+            templates[Renderer.AfterTool] = string.Empty;
+        }
+
         foreach (var pair in arguments.List("templates"))
         {
             var parts = pair.Split('=', 2);
@@ -128,6 +151,12 @@ internal static class RunInit
         if (attemptsOf.Count > 0)
         {
             manifest["attemptsOf"] = new JsonObject(attemptsOf.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)pair.Value)));
+        }
+
+        if (afterTool.Length > 0)
+        {
+            Template.Load(layout, templates[Renderer.AfterTool]);
+            manifest["afterTool"] = AfterTool.Entry(firsts[0], afterTool.Select(model => KeyValuePair.Create(model, attemptsOf.GetValueOrDefault(model, attempts))));
         }
 
         manifest["outcomeBasis"] = basis;
@@ -198,7 +227,7 @@ internal static class RunInit
         manifest["deviations"] = deviations;
 
         var ledger = new Tsv(Ledger.Columns);
-        var plans = producers.Select(producer => RowPlan.Of(layout, producer, attemptsOf.GetValueOrDefault(producer, attempts))).ToList();
+        var plans = producers.Select(producer => RowPlan.Of(layout, producer, afterTool.Contains(producer, StringComparer.Ordinal) ? 0 : attemptsOf.GetValueOrDefault(producer, attempts))).ToList();
         Record(manifest, layout, plans, AddRows(ledger, cells, plans, cell => prompts[cell.Id]), context.Out);
 
         Directory.CreateDirectory(run.Folder);
@@ -227,10 +256,18 @@ internal static class RunInit
             context.Out.WriteLine($"{skipped} passages of the documentation were skipped because they hold a name of prompts/forbidden.txt.");
         }
 
+        if (afterTool.Length > 0)
+        {
+            context.Out.WriteLine($"{string.Join(", ", afterTool)}: no rows yet. `exp after-tool` adds them once the attempts of {firsts[0]} are made and judged.");
+        }
+
         return 0;
 
         static JsonNode? Whole(string text) => long.TryParse(text, out var number) ? number : text;
     }
+
+    /// <summary>Whether the file of the producer says that it is the tool.</summary>
+    private static bool IsTool(Layout layout, string producer) => ProducerFile.Read(layout, producer)?["kind"]?.ToString() == "tool";
 
     /// <summary>
     /// What the manifest of every run says of the help of a model in the tool and the judges
@@ -272,8 +309,8 @@ internal static class RunInit
     internal sealed record RowsAdded(Dictionary<string, int> SkippedTools, Dictionary<string, List<string>> Excluded);
 
     /// <summary>
-    /// Adds one row per cell, producer and attempt number, cell by cell. A cell of `repair` gets no
-    /// row: `exp repair` adds them. A producer whose protocol does not serve `tools` gets no row of a
+    /// Adds one row per cell, producer and attempt number, cell by cell. A cell of a derived variant gets
+    /// no row: `exp repair` and `exp after-tool` add them. A producer whose protocol does not serve `tools` gets no row of a
     /// cell of `tools`, and a producer with `maxPromptCharacters` no row of a cell whose rendered prompt
     /// is longer (METHODOLOGY 3.3).
     /// </summary>
@@ -281,7 +318,7 @@ internal static class RunInit
     {
         var skipped = plans.ToDictionary(plan => plan.Producer, _ => 0, StringComparer.Ordinal);
         var excluded = plans.ToDictionary(plan => plan.Producer, _ => new List<string>(), StringComparer.Ordinal);
-        foreach (var cell in cells.Where(cell => cell.Variant != Renderer.Repair))
+        foreach (var cell in cells.Where(cell => !Renderer.Derived(cell.Variant)))
         {
             var prompt = promptOf(cell);
             var hash = Text.Sha256(prompt);

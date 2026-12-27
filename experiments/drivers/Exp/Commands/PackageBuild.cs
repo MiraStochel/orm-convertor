@@ -69,7 +69,7 @@ internal static partial class PackageBuild
 
             if (!File.Exists(file))
             {
-                throw new ExpException($"prompts/{name}.md is missing." + (cells[row["cell"]].Variant == Renderer.Repair ? " A repair prompt is derived from the first attempt by `exp repair`." : " `exp prompts render` writes it again."));
+                throw new ExpException($"prompts/{name}.md is missing." + (Renderer.Derived(cells[row["cell"]].Variant) ? $" It is derived from the first attempt by {Renderer.DerivedBy(cells[row["cell"]].Variant)}." : " `exp prompts render` writes it again."));
             }
 
             var text = Text.Read(file);

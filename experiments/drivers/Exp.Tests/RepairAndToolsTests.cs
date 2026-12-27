@@ -194,12 +194,12 @@ public class RepairAndToolsTests
         Assert.Equal(2, workspace.Exp("repair", run.Folder, "--from", "repair"));
         Assert.Equal(2, workspace.Exp("repair", run.Folder, "--producers", "model-z"));
 
-        // `prompts render` renders the cells and verifies the repair prompts, which it never renders.
+        // `prompts render` renders the cells and verifies the derived prompts, which it never renders.
         Assert.Equal(0, workspace.Exp("prompts", "render", run.Folder));
-        Assert.Contains("8 prompts rendered, 0 written, 0 hashes of the ledger updated, the repair prompts of 2 cells verified.", workspace.Out.ToString());
+        Assert.Contains("8 prompts rendered, 0 written, 0 hashes of the ledger updated, the derived prompts of 2 cells verified.", workspace.Out.ToString());
         File.AppendAllText(promptFile, "changed\n");
         Assert.Equal(1, workspace.Exp("prompts", "render", run.Folder));
-        Assert.Contains($"{repairCell}-model-a-1: the repair prompt {repairCell}-model-a-1.md does not have the hash the ledger holds for it.", workspace.Out.ToString());
+        Assert.Contains($"{repairCell}-model-a-1: the derived prompt {repairCell}-model-a-1.md does not have the hash the ledger holds for it.", workspace.Out.ToString());
         File.WriteAllText(promptFile, prompt);
 
         // A package carries the prompt of the attempt under its own name. A carried row is no attempt to make.

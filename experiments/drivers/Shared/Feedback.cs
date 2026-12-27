@@ -53,8 +53,7 @@ internal sealed partial class Feedback
         }
 
         var attempt = Str(verdict["attempt"]) ?? string.Empty;
-        var schemas = attempt.Length == 0 ? [] : new[] { SchemaOf(attempt, true), SchemaOf(attempt, false) };
-        string Clean(string text) => Scrub(text, schemas);
+        string Clean(string text) => Scrub(text, attempt);
 
         var reached = verdict["reached"] is JsonValue level && level.TryGetValue<int>(out var number) ? number : 0;
         var word = Str(verdict["verdict"]) ?? "unknown";
@@ -139,6 +138,9 @@ internal sealed partial class Feedback
         var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(name)))[..8].ToLowerInvariant();
         return name[..91] + "_" + hash;
     }
+
+    /// <summary>A text of a verdict of the attempt as it may be shown: without its schema names and without paths.</summary>
+    internal static string Scrub(string text, string attempt) => Scrub(text, attempt.Length == 0 ? [] : [SchemaOf(attempt, true), SchemaOf(attempt, false)]);
 
     /// <summary>The schema names written back as the placeholder, a path cut to its file name, LF, bounded.</summary>
     private static string Scrub(string text, IReadOnlyList<string> schemas)

@@ -2,7 +2,7 @@
 
 | Folder | Content |
 |---|---|
-| `Exp/` | `exp`, the command line of the pipeline: inputs, cells, run folder, prompts, packages, judging, repair round, ratings, summary, privacy check |
+| `Exp/` | `exp`, the command line of the pipeline: inputs, cells, run folder, prompts, packages, judging, repair round, the variant `after-tool`, ratings, summary, privacy check |
 | `Exp.Tests/` | its tests, over a fixture of two inputs |
 | `Attempt/` | the drivers that make the attempts, one per channel, with the loop of tool calls of the variant `tools`. See [`Attempt/README.md`](Attempt/README.md). |
 | `Attempt.Tests/` | its tests, against stub servers, a stub client and a stub of the judge |
@@ -123,6 +123,13 @@ exp run init runs/<date>-subscription-effort --cells work/subscription-effort.ts
 exp run init runs/<date>-subscription-caution --cells work/subscription-caution.tsv --protocol 2 --attempts 3 \
   --producers $tool,$opus --attempts-of $tool=1 --no-rehearsal "<reason>"
 
+# The variant after-tool: the tool over the cells the subscription runs have in schema, then Fable 5.2 where the tool is not enough.
+exp sample --all external,adversarial-model,adversarial-tool,untranslatable --populations benchmark --quota 5 --targets all --variants schema \
+  --seed 20261218 --out work/subscription-after-tool.tsv
+exp run init runs/<date>-subscription-after-tool --cells work/subscription-after-tool.tsv --protocol 2 --attempts 1 \
+  --producers $tool --after-tool claude-fable-5-2-subscription --no-rehearsal "<reason>"
+exp after-tool runs/<date>-subscription-after-tool   # once the tool's attempts are made and judged; then attempt make and exp judge again
+
 # A second vendor, to any of the runs, after a rehearsal of its own.
 exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --attempts 3
 ```
@@ -169,7 +176,7 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 | `--populations <list>` | populations to sample |
 | `--all <list>` | populations taken whole |
 | `--targets <all\|list>` | target frameworks. A target equal to the source of an input gives no cell. |
-| `--variants <list>` | every drawn pair gets every variant: `schema`, `no-schema`, `few-shot`, `tools`, `docs`, `caution`. A pair whose target has no documentation in the corpus gets no cell of `docs`, and a line names the targets of the drawn pairs that got none. `repair` is refused: `exp repair` adds its cells after the first round. |
+| `--variants <list>` | every drawn pair gets every variant: `schema`, `no-schema`, `few-shot`, `tools`, `docs`, `caution`. A pair whose target has no documentation in the corpus gets no cell of `docs`, and a line names the targets of the drawn pairs that got none. `repair` and `after-tool` are refused: `exp repair` and `exp after-tool` add their cells after the first round. |
 | `--quota <n>` | pairs per stratum. A stratum at or below it is taken whole. |
 | `--seed <n>` | seed of the draw |
 | `--rehearsal-of <cells.tsv,…>` | with `--out` alone: the cells of a rehearsal drawn from these lists, one of every population and variant, each with the target taken least often so far, and one more for every target without a cell |
@@ -192,6 +199,8 @@ The unit of the draw is a pair of an input and a target. Its stratum is the popu
 | `attempts.tsv` | one row per cell, producer and attempt number: `attempt`, `cell`, `prompt` (the file name in `prompts/`), `promptSha256`, `n`, `producer`. The other columns are empty. A producer whose protocol does not serve `tools` (`client`, `manual`) gets no row of a cell of `tools`, and a line names it with the number of such cells: the protocols `openai`, `anthropic` and `orm-convertor-http` serve it, and a producer without a file is given the rows. A producer whose file has `maxPromptCharacters` gets no row of a cell whose rendered prompt has more characters; a line names it with the number of such cells, and `excludedCells` of `run.json` lists them with the bound. |
 
 `--attempts-of <key=n,…>` gives a producer of the call its own number of attempts per cell, the same for every cell: one for the tool, for a model at temperature 0 with a fixed seed and for a person in a frontend (METHODOLOGY 3.3).
+
+`--after-tool <key,…>` names the models of the variant `after-tool` (METHODOLOGY 4.7). `--producers` then names the tool alone, and the list has cells of `schema`. The models become producers of the run without rows, and `run.json` gets `templates.after-tool` and `afterTool` (`from`, `tool`, `models` with their attempts per cell, `rule`). `exp after-tool` adds their rows.
 
 `outcomeBasis` is `normalized`: the outcome of an item is read from the verdict after normalization, the one producers are compared on (METHODOLOGY 6.4). `--outcome-basis received` writes `received` instead and adds the deviation to `deviations`. Every producer needs its file `producers/<key>.json` (`--skip-producer-check` lifts this). The template of a variant is `<variant>-1` unless `--templates schema=schema-2,…` names another. `--inputs <root>` names another folder of inputs. A list of cells with the variant `repair` is refused.
 
@@ -328,6 +337,13 @@ For every row of the ledger whose cell has the variant `--from`:
 4. Otherwise the attempt gets `prompts/<repair attempt>.md`, rendered from the template with the first prompt (checked against its hash), the first reply and the feedback of the normalized verdict (FORMATS 6.4). The row names that file and its hash and waits for `attempt make` or a package. A repair prompt that would hold a name of `prompts/forbidden.txt` is listed and skipped.
 
 `run.json` gets `templates.repair` and `repair` (`from`, `template`). A run has one repair round: another `--from` or template is refused with the exit code 2. The ledger is written under the lock the attempt driver holds, `attempts.tsv.lock`.
+
+**`exp after-tool <run folder> [--inputs <root>]`** adds the cells and rows of the variant `after-tool` (METHODOLOGY 4.7) in a run made with `--after-tool`, after the tool's attempts are judged. For every cell of `schema`:
+
+1. The cell of the same input and target under `after-tool` is added to `cells.tsv`, with the rows of every model the manifest names. A cell that is there already is left as it is.
+2. A cell whose first attempt of the tool is not made, has no reply or is not judged after normalization is listed and skipped, and the exit code is 1. A later call adds it.
+3. Where the rule sends the cell to the model, it gets `prompts/<cell>.md`, rendered from the template with the prompt of `schema`, the reply of the tool and what a user sees of it (FORMATS 6.4), and its rows wait.
+4. Otherwise its rows are carried: the reply and `records.json` of the tool byte for byte, its `model`, `version`, `channel` and `status`, no time, no tokens, no cost, and the note `carried from <attempt>: <reason>`.
 
 ### 6. Ratings, summary and record
 

@@ -76,7 +76,7 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 
 - `cell` is an opaque identifier: `c` and the first ten hexadecimal digits of the SHA-256 of `<set>/<input>|<target>|<variant>`.
 - `input` is `<set>/<input>`.
-- `variant` is `schema` or `no-schema`, or a further variant of `METHODOLOGY.md` 4: `few-shot`, `tools`, `docs` and `caution`, drawn like the two (`docs` only for a target the corpus has documentation of, 4.1), and `repair`, whose cells `exp repair` adds after the first round (same input and target, variant `repair`).
+- `variant` is `schema` or `no-schema`, or a further variant of `METHODOLOGY.md` 4: `few-shot`, `tools`, `docs` and `caution`, drawn like the two (`docs` only for a target the corpus has documentation of, 4.1), and `repair`, whose cells `exp repair` adds after the first round (same input and target, variant `repair`), and `after-tool`, whose cells `exp after-tool` adds once the tool's attempts of `schema` are judged.
 
 ## 4. A prompt and a template
 
@@ -102,8 +102,11 @@ The name of a template is `<variant>-<number>`. Without `--templates` a run take
 | `docs-1` | `docs` | `schema-2` with a section "Documentation of the target" holding `{{DOCUMENTATION}}`: excerpts of the documentation of the target at its pinned version, chosen automatically, possibly irrelevant, part of the message and no source consulted |
 | `caution-1` | `caution` | `schema-2` with a section "Where such a translation fails" before the form of the answer |
 | `repair-1` | `repair` | one section `=== prompt ===` with the slots `{{FIRST_PROMPT}}`, `{{FIRST_REPLY}}` and `{{FEEDBACK}}` alone |
+| `after-tool-1` | `after-tool` | the same section and slots; the first reply is the tool's |
 
 A repair template is rendered per attempt, not per cell. `{{FIRST_PROMPT}}` is the prompt of the first attempt and `{{FIRST_REPLY}}` its reply as received, each as one fenced block with the tag `markdown` whose fence is longer than the longest run of backticks in it (trailing white space cut). `{{FEEDBACK}}` is the feedback of the first attempt's verdict after normalization (6.4).
+
+A template of `after-tool` has the same three slots and is rendered once per cell, into `prompts/<cell>.md`. `{{FIRST_PROMPT}}` is the prompt of the cell in `schema`, `{{FIRST_REPLY}}` the reply of the tool as received, and `{{FEEDBACK}}` what a user of the tool sees (6.4).
 
 ### 4.1 The corpus of the documentation
 
@@ -270,6 +273,8 @@ Queries:
 - At most 50 errors are listed, the rest counted. An error is cut after 4000 characters.
 - An input without items: `Queries: none is run for this task; …`.
 - Something to repair: `reached` below 3, or an item that does not agree.
+
+The feedback of `after-tool` (`drivers/Exp/Core/ToolFindings.cs`) is another text, because its reader has no judge. From the verdict it takes `reached`, the `errors` below level 3, and the items that are `missing` or `failed`, with the error. An item with the status `differs` is written like one that `agrees`. From the report of the tool it takes the records `Failure`, `Loss` and `Incompleteness`, under the query they name.
 
 `attempts/<attempt>/turns.json` of an attempt of `tools`, UTF-8 with LF:
 

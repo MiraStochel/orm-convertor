@@ -60,7 +60,7 @@ internal static class RunAddProducer
 
         // The prompt of a cell is the run's: its file, with the hash every row of the cell records.
         var texts = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var cell in cells.Where(cell => cell.Variant != Renderer.Repair))
+        foreach (var cell in cells.Where(cell => !Renderer.Derived(cell.Variant)))
         {
             var file = run.Prompt(cell.Id);
             if (!File.Exists(file))

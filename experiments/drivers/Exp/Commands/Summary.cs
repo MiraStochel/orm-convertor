@@ -619,7 +619,22 @@ internal static partial class Summary
     /// <summary>What the rows of a further variant stand for.</summary>
     private static void VariantNote(StringBuilder md, string variant, JsonObject manifest, List<Tsv.Row> rows, List<string> producers)
     {
-        if (variant == Renderer.Repair)
+        if (variant == Renderer.AfterTool)
+        {
+            var entry = manifest["afterTool"] as JsonObject;
+            md.Append($"\nAn attempt of the variant `after-tool` completes the translation `{entry?["tool"]}` made of the same input and target under `schema`: its prompt holds the prompt of `schema`, the reply of the tool and what a user sees of it without a reference. ");
+            md.Append($"The model is asked where {entry?["rule"]}. Every other cell keeps the translation of the tool: its row is carried, with no time and no cost. ");
+            md.Append("So the numbers of this section are those of the tool and the model together, and time and cost are those of the requests to the model alone.\n\n");
+            foreach (var producer in producers)
+            {
+                var own = rows.Where(row => row["producer"] == producer).ToList();
+                if (own.Count > 0)
+                {
+                    md.Append($"- `{producer}`: {own.Count} rows, {own.Count(row => !Ledger.Carried(row))} requests, {own.Count(Ledger.Carried)} carried from the tool.\n");
+                }
+            }
+        }
+        else if (variant == Renderer.Repair)
         {
             var from = (manifest["repair"] as JsonObject)?["from"]?.ToString() ?? "not recorded";
             md.Append($"\nA repair attempt is a second request, made after the attempt of the same input, target and number under the variant `{from}`: its prompt holds the first prompt, the first reply and what the judge found in it after normalization. ");
