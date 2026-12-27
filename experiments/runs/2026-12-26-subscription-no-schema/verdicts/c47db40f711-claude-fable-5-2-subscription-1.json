@@ -1,0 +1,256 @@
+{
+  "attempt": "c47db40f711-claude-fable-5-2-subscription-1",
+  "cell": "c47db40f711",
+  "input": "external/cofoundry-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQueryHandler_GetUserAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQueryHandler_GetUserAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesQueryHandler_GetAllLocales.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllActiveLocalesQueryHandler_GetAllLocales.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQueryHandler_Query.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQueryHandler_Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandler_MapInheritedRules.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandler_MapInheritedRules.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDetailsByIdQueryHandler_GetPageVersionByIdAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDetailsByIdQueryHandler_GetPageVersionByIdAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandler_MapInheritedRules.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandler_MapInheritedRules.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQueryHandler_ExecuteAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryTreeQueryHandler_ExecuteAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQueryHandler_GetPageVersionBlocksAsync.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQueryHandler_GetPageVersionBlocksAsync.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQueryHandler_QueryPageAsync.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["GetPageRenderDetailsByIdQueryHandler_QueryPageAsync.xml: XML document structures must start and end within the same entity."],
+  "notes": ["the reply ends inside the block of GetPageRenderDetailsByIdQueryHandler_QueryPageAsync.xml"],
+  "repairs": [],
+  "items": []
+}

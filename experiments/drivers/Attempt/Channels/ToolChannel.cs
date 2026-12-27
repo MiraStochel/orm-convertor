@@ -25,8 +25,8 @@ internal sealed class ToolChannel(Producer producer) : IChannel
 
     public bool ServesTools => true;
 
-    /// <summary>The variants <c>few-shot</c>, <c>tools</c> and <c>docs</c> are the variant <c>schema</c> for the tool, which has no tools to call and reads no prompt.</summary>
-    private static bool AsSchema(Cell cell) => cell.Variant is "schema" or "few-shot" or "tools" or "docs";
+    /// <summary>The variants <c>few-shot</c>, <c>tools</c>, <c>docs</c> and <c>caution</c> are the variant <c>schema</c> for the tool, which has no tools to call and reads no prompt.</summary>
+    private static bool AsSchema(Cell cell) => cell.Variant is "schema" or "few-shot" or "tools" or "docs" or "caution";
 
     /// <summary>
     /// <c>extra.wholeFiles</c>: whether the request asks for queries as whole files (<c>wholeFiles</c> of
@@ -67,11 +67,11 @@ internal sealed class ToolChannel(Producer producer) : IChannel
         string suffix;
         switch (cell.Variant)
         {
-            case "schema" or "few-shot" or "tools" or "docs":
-                url = producer.Url ?? throw new DriverException($"{producer.File}: \"url\" is missing. The variants schema, few-shot, tools and docs need an instance with a catalog database.");
+            case "schema" or "few-shot" or "tools" or "docs" or "caution":
+                url = producer.Url ?? throw new DriverException($"{producer.File}: \"url\" is missing. The variants schema, few-shot, tools, docs and caution need an instance with a catalog database.");
                 suffix = string.Empty;
                 var connection = CatalogConnection()
-                    ?? throw new DriverException($"{producer.File}: \"extra.catalogConnection\" is missing. The variants schema, few-shot, tools and docs put the tables of the cell into that database.");
+                    ?? throw new DriverException($"{producer.File}: \"extra.catalogConnection\" is missing. The variants schema, few-shot, tools, docs and caution put the tables of the cell into that database.");
                 var schemaFile = Path.GetFullPath(Path.Combine(inputFolder, Json.Str(input, "schema") ?? "schema.sql"));
                 if (!File.Exists(schemaFile))
                 {
@@ -94,7 +94,7 @@ internal sealed class ToolChannel(Producer producer) : IChannel
                 suffix = "NoSchema";
                 break;
             default:
-                throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and few-shot, tools and docs (as schema).");
+                throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and few-shot, tools, docs and caution (as schema).");
         }
 
         var body = new JsonObject
@@ -300,9 +300,9 @@ internal sealed class ToolChannel(Producer producer) : IChannel
     public void Check(AttemptRequest request)
     {
         var cell = request.Cell ?? throw new DriverException($"cells.tsv has no cell {request.CellId} (attempt {request.Attempt}).");
-        if (cell.Variant is not ("schema" or "no-schema" or "few-shot" or "tools" or "docs"))
+        if (cell.Variant is not ("schema" or "no-schema" or "few-shot" or "tools" or "docs" or "caution"))
         {
-            throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and few-shot, tools and docs (as schema).");
+            throw new DriverException($"The cell {cell.Id} has the variant \"{cell.Variant}\". The tool takes part in schema, no-schema, and few-shot, tools, docs and caution (as schema).");
         }
 
         var (folder, input, _, _, _, _) = Read(request.Run, cell);

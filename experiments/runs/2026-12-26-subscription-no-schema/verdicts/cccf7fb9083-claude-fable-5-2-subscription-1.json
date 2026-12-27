@@ -1,0 +1,124 @@
+{
+  "attempt": "cccf7fb9083-claude-fable-5-2-subscription-1",
+  "cell": "cccf7fb9083",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["Tag.java(24,29): error: reached end of file while parsing"],
+  "notes": ["the reply ends inside the block of Tag.java"],
+  "repairs": [],
+  "items": []
+}

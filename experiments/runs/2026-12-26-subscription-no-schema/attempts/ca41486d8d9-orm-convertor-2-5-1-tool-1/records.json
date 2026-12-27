@@ -1,0 +1,74 @@
+[
+  {
+    "kind": 4,
+    "framework": 40,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 1,
+    "framework": 40,
+    "artifact": null,
+    "entity": "ShopPriceHistory",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 1,
+    "framework": 40,
+    "artifact": null,
+    "entity": "ShopCoupon",
+    "property": null,
+    "category": 8,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "The target requires PrimaryKey and neither the source nor a catalog supplied it; the entity's artifacts are not generated."
+  },
+  {
+    "kind": 4,
+    "framework": 40,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 12,
+    "unit": "FindCoupon.sql",
+    "query": "FindCoupon",
+    "reason": "No database connection is configured, so the catalog cannot say which entity of the conversion the table 'exp.ShopCoupons' is; the source states no mapping for it, and a parameter compared with one of its columns cannot be typed (decision 105)."
+  },
+  {
+    "kind": 1,
+    "framework": 40,
+    "artifact": 70,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": 12,
+    "unit": "FindCoupon.sql",
+    "query": "FindCoupon",
+    "reason": "The scalar of the parameter 'code' does not follow from what it is compared against, so the generated method cannot type it; no artifact was generated."
+  },
+  {
+    "kind": 1,
+    "framework": 40,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No source unit yielded an entity or a query to generate from; check that each unit's content is written in the language the unit declares."
+  }
+]

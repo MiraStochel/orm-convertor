@@ -35,7 +35,7 @@ public class VersionTwoTests
         var layout = OfRepository();
         var frameworks = Frameworks.Load(layout);
         var renderer = new Renderer(frameworks, layout.Forbidden(), null, () => FewShot.Load(layout));
-        foreach (var variant in new[] { Renderer.Schema, Renderer.NoSchema, Renderer.Examples, Renderer.Tools })
+        foreach (var variant in new[] { Renderer.Schema, Renderer.NoSchema, Renderer.Examples, Renderer.Tools, Renderer.Caution })
         {
             var template = Template.Load(layout, Template.Newest(layout, variant));
             foreach (var target in frameworks.All)

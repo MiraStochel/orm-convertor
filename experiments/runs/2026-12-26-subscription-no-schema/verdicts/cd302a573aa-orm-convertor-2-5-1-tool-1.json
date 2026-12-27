@@ -1,0 +1,145 @@
+{
+  "attempt": "cd302a573aa-orm-convertor-2-5-1-tool-1",
+  "cell": "cd302a573aa",
+  "input": "adversarial-model/Dapper-Hibernate-M2",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindMembersFromPilsenQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLargestBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMayEventsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindFirstSalePerEventQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findTicketsSoldAt",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: CountOpenEventsByVenueQuery.countOpenEventsByVenue, FindFirstSalePerEventQuery.findFirstSalePerEvent, FindLargestBookingsQuery.findLargestBookings, FindMayEventsQuery.findMayEvents, FindMembersFromPilsenQuery.findMembersFromPilsen"
+      ]
+    },
+    {
+      "name": "findMembersFromPilsen",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT m.MemberId, m.FullName\nFROM x_cd302a573aa_orm_convertor_2_5_1_tool_1.Members AS m\nWHERE m.City = N'Plzeň'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "missing",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: CountOpenEventsByVenueQuery.countOpenEventsByVenue, FindFirstSalePerEventQuery.findFirstSalePerEvent, FindLargestBookingsQuery.findLargestBookings, FindMayEventsQuery.findMayEvents, FindMembersFromPilsenQuery.findMembersFromPilsen"
+      ]
+    },
+    {
+      "name": "findLargestBookings",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) WITH TIES t.TicketId, t.Seats\nFROM x_cd302a573aa_orm_convertor_2_5_1_tool_1.Tickets AS t\nORDER BY t.Seats DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findMayEvents",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.EventId, e.Title\nFROM x_cd302a573aa_orm_convertor_2_5_1_tool_1.Events AS e\nWHERE e.StartsAt >= '2025-05-01T00:00:00' AND e.StartsAt < '2025-06-01T00:00:00'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "countOpenEventsByVenue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.VenueId, COUNT(*) AS Events\nFROM x_cd302a573aa_orm_convertor_2_5_1_tool_1.Events AS e\nWHERE e.IsCancelled = 0\nGROUP BY e.VenueId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findFirstSalePerEvent",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH x AS (\n    SELECT t.TicketId AS TicketId, t.EventId AS EventId, ROW_NUMBER() OVER (PARTITION BY t.EventId ORDER BY t.SoldAt ASC, t.TicketId ASC) AS RowNumber\n    FROM x_cd302a573aa_orm_convertor_2_5_1_tool_1.Tickets AS t\n)\nSELECT e.EventId, x.TicketId\nFROM x_cd302a573aa_orm_convertor_2_5_1_tool_1.Events AS e\nINNER JOIN x x ON x.EventId = e.EventId AND x.RowNumber <= 1",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -651,6 +651,10 @@ internal static partial class Summary
         {
             md.Append("\nThe prompt of the variant `few-shot` is the prompt of `schema` with one worked example of the direction: three queries over tables no input has, in the source and in the target framework.\n");
         }
+        else if (variant == Renderer.Caution)
+        {
+            md.Append("\nThe prompt of the variant `caution` is the prompt of `schema` with a section that asks the model to check what it believes of the frameworks and the database, and to state in the report what it is not certain of.\n");
+        }
     }
 
     private static View? ViewOf(Judged? judged, string kind)

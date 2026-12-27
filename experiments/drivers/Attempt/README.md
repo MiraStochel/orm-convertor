@@ -216,7 +216,7 @@ Channel `tool`, kind `tool`. `POST <instance>/convert` of a running instance of 
 
 | Field | Meaning |
 |---|---|
-| `url` | the instance for the variants `schema`, `few-shot`, `tools` and `docs`, with its path base: `http://localhost:5072/orm` |
+| `url` | the instance for the variants `schema`, `few-shot`, `tools`, `docs` and `caution`, with its path base: `http://localhost:5072/orm` |
 | `version` | the released version. The instance must report it |
 | `machine` | `watts`, `usdPerKwh`: the machine rate of the cost |
 | `extra.urlNoSchema` | the instance for the variant `no-schema`: one with no catalog database |
@@ -233,7 +233,7 @@ Channel `tool`, kind `tool`. `POST <instance>/convert` of a running instance of 
 
 **Per cell**
 
-1. Variant `schema`, and `few-shot`, `tools` and `docs`, which the tool takes as `schema` (the same request to the same instance; the tool reads no prompt): in the database of `catalogConnection`, every foreign key of or into the tables of `catalogSchema` and then every table of that schema is dropped, the schema is created where missing, and the input's `schema.sql` is run with `{{schema}}` replaced by the schema's name. Batches are split on lines that hold only `GO`. The connection must name a database that is no system database. Variant `no-schema`: no database work.
+1. Variant `schema`, and `few-shot`, `tools`, `docs` and `caution`, which the tool takes as `schema` (the same request to the same instance; the tool reads no prompt): in the database of `catalogConnection`, every foreign key of or into the tables of `catalogSchema` and then every table of that schema is dropped, the schema is created where missing, and the input's `schema.sql` is run with `{{schema}}` replaced by the schema's name. Batches are split on lines that hold only `GO`. The connection must name a database that is no system database. Variant `no-schema`: no database work.
 2. Request: `sourceOrm` and `targetOrm` as the numbers of the API (`Dapper` 10, `NHibernate` 20, `EFCore` 30, `Hibernate` 40, `EclipseLink` 50, `MyBatis` 60), and one unit per entry of `files` with its name, its content with LF line ends and `{{schema}}` replaced by the schema's name, and its content type. With `extra.wholeFiles` also `wholeFiles: true`.
 3. Content type of a file, from `lang` and the source framework: `csharp` 90, `java` 100, `xml` 30, `sql` 40, `jpql` 80, `hql` 50 for the source `NHibernate` and 80 otherwise. An entry of `files` may carry `contentType` (a name such as `SqlQuery`, or the number), which wins.
 4. The reply, in the form of FORMATS 5: one `FILE: <name> | <role>` block per returned artifact, in the order returned, with the content as returned and the role being the artifact's content type (`CSharpEntity`, `CSharpQuery`, `CSharpLinqQuery`, `XML`, `SqlQuery`, `HqlQuery`, `JavaEntity`, `JavaQuery`, `JpqlQuery`). Then `REPORT:` with `model` = `tool <version>`, `contextUsed` = `database catalog: <state>` for the variants `schema`, `few-shot`, `tools` and `docs`, and `assumptions` = one sentence per diagnostic record: `<Kind> (<entity>.<property>, query <q>, unit <u>, artifact <role>): <reason>`. Nothing is repaired: a query is written as returned, a whole file or a bare method.
@@ -242,7 +242,7 @@ Channel `tool`, kind `tool`. `POST <instance>/convert` of a running instance of 
 7. A conversion the tool refuses is `ok` with a reply that holds no `FILE:` block: an answer with no artifacts, or `400` with a problem document, whose `detail` becomes the assumption `Refused: …`.
 8. With `n` > 1, `note` says whether the reply has the same bytes as the reply of the first attempt of the cell.
 
-**The instance is checked.** The attempt is `refused` when the reported `toolVersion` is not the producer file's `version` (or that version followed by `+…`), when the variant `schema`, `few-shot`, `tools` or `docs` meets the catalog state `NotConfigured` or `Unreachable`, or when the variant `no-schema` meets any state but `NotConfigured`. `version` of the ledger is `toolVersion` as reported. The tool reports its version number without the commit it was built from, so the check cannot tell a build of the release tag from a build of a later tree with the same number: which build answers is the operator's to ensure ([`producers/README.md`](../../producers/README.md)).
+**The instance is checked.** The attempt is `refused` when the reported `toolVersion` is not the producer file's `version` (or that version followed by `+…`), when the variant `schema`, `few-shot`, `tools`, `docs` or `caution` meets the catalog state `NotConfigured` or `Unreachable`, or when the variant `no-schema` meets any state but `NotConfigured`. `version` of the ledger is `toolVersion` as reported. The tool reports its version number without the commit it was built from, so the check cannot tell a build of the release tag from a build of a later tree with the same number: which build answers is the operator's to ensure ([`producers/README.md`](../../producers/README.md)).
 
 **Timing.** The clock runs from just before a conversion request is sent to the last byte of its answer. The database work is outside it.
 
@@ -300,5 +300,5 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 | `openai`, `anthropic` | stub HTTP servers inside the test process that stream events |
 | `client` | `StubClient`, a small console program run through `dotnet`, with the capture proxy in front of a stub server |
 | `orm-convertor-http` | a stub of `/convert` that answers in the shape of the tool's response |
-| database work of the variant `schema`, and cells of `few-shot`, `tools` and `docs` taken as ones of `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |
+| database work of the variant `schema`, and cells of `few-shot`, `tools`, `docs` and `caution` taken as ones of `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |
 | the variant `tools` | the stub servers of both protocols, streaming calls of both tools, a stub of the start of the judge that writes a verdict, and a corpus of two files written by the test. The refusals of `client`, of a judge that is not built, and of a corpus that is missing, changed or not the run's |

@@ -1,0 +1,257 @@
+{
+  "attempt": "c7c06ea8825-claude-fable-5-2-subscription-1",
+  "cell": "c7c06ea8825",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  SIGNON.USERNAME AS [Username],\n  ACCOUNT.EMAIL AS [Email],\n  ACCOUNT.FIRSTNAME AS [FirstName],\n  ACCOUNT.LASTNAME AS [LastName],\n  ACCOUNT.STATUS AS [Status],\n  ACCOUNT.ADDR1 AS [Address1],\n  ACCOUNT.ADDR2 AS [Address2],\n  ACCOUNT.CITY AS [City],\n  ACCOUNT.STATE AS [State],\n  ACCOUNT.ZIP AS [Zip],\n  ACCOUNT.COUNTRY AS [Country],\n  ACCOUNT.PHONE AS [Phone],\n  PROFILE.LANGPREF AS [LanguagePreference],\n  PROFILE.FAVCATEGORY AS [FavouriteCategoryId],\n  CAST(CASE WHEN PROFILE.MYLISTOPT <> 0 THEN 1 ELSE 0 END AS bit) AS [ListOption],\n  CAST(CASE WHEN PROFILE.BANNEROPT <> 0 THEN 1 ELSE 0 END AS bit) AS [BannerOption],\n  BANNERDATA.BANNERNAME AS [BannerName]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ACCOUNT\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = @username",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  SIGNON.USERNAME AS [Username],\n  ACCOUNT.EMAIL AS [Email],\n  ACCOUNT.FIRSTNAME AS [FirstName],\n  ACCOUNT.LASTNAME AS [LastName],\n  ACCOUNT.STATUS AS [Status],\n  ACCOUNT.ADDR1 AS [Address1],\n  ACCOUNT.ADDR2 AS [Address2],\n  ACCOUNT.CITY AS [City],\n  ACCOUNT.STATE AS [State],\n  ACCOUNT.ZIP AS [Zip],\n  ACCOUNT.COUNTRY AS [Country],\n  ACCOUNT.PHONE AS [Phone],\n  PROFILE.LANGPREF AS [LanguagePreference],\n  PROFILE.FAVCATEGORY AS [FavouriteCategoryId],\n  CAST(CASE WHEN PROFILE.MYLISTOPT <> 0 THEN 1 ELSE 0 END AS bit) AS [ListOption],\n  CAST(CASE WHEN PROFILE.BANNEROPT <> 0 THEN 1 ELSE 0 END AS bit) AS [BannerOption],\n  BANNERDATA.BANNERNAME AS [BannerName]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ACCOUNT\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = @username\n  AND SIGNON.PASSWORD = @password",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  CATID AS [CategoryId],\n  NAME AS [Name],\n  DESCN AS [Description]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.CATEGORY\nWHERE CATID = @categoryId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  CATID AS [CategoryId],\n  NAME AS [Name],\n  DESCN AS [Description]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.CATEGORY",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  I.ITEMID AS [ItemId],\n  LISTPRICE AS [ListPrice],\n  UNITCOST AS [UnitCost],\n  SUPPLIER AS [SupplierId],\n  STATUS AS [Status],\n  ATTR1 AS [Attribute1],\n  ATTR2 AS [Attribute2],\n  ATTR3 AS [Attribute3],\n  ATTR4 AS [Attribute4],\n  ATTR5 AS [Attribute5],\n  I.PRODUCTID AS [ProductId],\n  NAME AS [Name],\n  DESCN AS [Description],\n  CATEGORY AS [CategoryId]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ITEM I\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.PRODUCT P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.PRODUCTID = @productId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  I.ITEMID AS [ItemId],\n  LISTPRICE AS [ListPrice],\n  UNITCOST AS [UnitCost],\n  SUPPLIER AS [SupplierId],\n  STATUS AS [Status],\n  ATTR1 AS [Attribute1],\n  ATTR2 AS [Attribute2],\n  ATTR3 AS [Attribute3],\n  ATTR4 AS [Attribute4],\n  ATTR5 AS [Attribute5],\n  QTY AS [Quantity],\n  I.PRODUCTID AS [ProductId],\n  NAME AS [Name],\n  DESCN AS [Description],\n  CATEGORY AS [CategoryId]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ITEM I\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.INVENTORY V ON I.ITEMID = V.ITEMID\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.PRODUCT P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.ITEMID = @itemId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CAST(QTY AS int) AS value\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.INVENTORY\nWHERE ITEMID = @itemId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  ORDERID AS [OrderId],\n  LINENUM AS [LineNumber],\n  ITEMID AS [ItemId],\n  QUANTITY AS [Quantity],\n  UNITPRICE AS [UnitPrice]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.LINEITEM\nWHERE ORDERID = @orderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  BILLADDR1 AS [BillAddress1],\n  BILLADDR2 AS [BillAddress2],\n  BILLCITY AS [BillCity],\n  BILLCOUNTRY AS [BillCountry],\n  BILLSTATE AS [BillState],\n  BILLTOFIRSTNAME AS [BillToFirstName],\n  BILLTOLASTNAME AS [BillToLastName],\n  BILLZIP AS [BillZip],\n  SHIPADDR1 AS [ShipAddress1],\n  SHIPADDR2 AS [ShipAddress2],\n  SHIPCITY AS [ShipCity],\n  SHIPCOUNTRY AS [ShipCountry],\n  SHIPSTATE AS [ShipState],\n  SHIPTOFIRSTNAME AS [ShipToFirstName],\n  SHIPTOLASTNAME AS [ShipToLastName],\n  SHIPZIP AS [ShipZip],\n  CARDTYPE AS [CardType],\n  COURIER AS [Courier],\n  CREDITCARD AS [CreditCard],\n  EXPRDATE AS [ExpiryDate],\n  LOCALE AS [Locale],\n  ORDERDATE AS [OrderDate],\n  ORDERS.ORDERID AS [OrderId],\n  TOTALPRICE AS [TotalPrice],\n  USERID AS [Username],\n  STATUS AS [Status]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ORDERS\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.ORDERID = @orderId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  BILLADDR1 AS [BillAddress1],\n  BILLADDR2 AS [BillAddress2],\n  BILLCITY AS [BillCity],\n  BILLCOUNTRY AS [BillCountry],\n  BILLSTATE AS [BillState],\n  BILLTOFIRSTNAME AS [BillToFirstName],\n  BILLTOLASTNAME AS [BillToLastName],\n  BILLZIP AS [BillZip],\n  SHIPADDR1 AS [ShipAddress1],\n  SHIPADDR2 AS [ShipAddress2],\n  SHIPCITY AS [ShipCity],\n  SHIPCOUNTRY AS [ShipCountry],\n  SHIPSTATE AS [ShipState],\n  SHIPTOFIRSTNAME AS [ShipToFirstName],\n  SHIPTOLASTNAME AS [ShipToLastName],\n  SHIPZIP AS [ShipZip],\n  CARDTYPE AS [CardType],\n  COURIER AS [Courier],\n  CREDITCARD AS [CreditCard],\n  EXPRDATE AS [ExpiryDate],\n  LOCALE AS [Locale],\n  ORDERDATE AS [OrderDate],\n  ORDERS.ORDERID AS [OrderId],\n  TOTALPRICE AS [TotalPrice],\n  USERID AS [Username],\n  STATUS AS [Status]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ORDERS\nINNER JOIN x_c7c06ea8825_claude_fable_5_2_subscription_1_n.ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.USERID = @username\nORDER BY ORDERDATE",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  PRODUCTID AS [ProductId],\n  NAME AS [Name],\n  DESCN AS [Description],\n  CATEGORY AS [CategoryId]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.PRODUCT\nWHERE PRODUCTID = @productId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  PRODUCTID AS [ProductId],\n  NAME AS [Name],\n  DESCN AS [Description],\n  CATEGORY AS [CategoryId]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.PRODUCT\nWHERE CATEGORY = @categoryId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n  PRODUCTID AS [ProductId],\n  NAME AS [Name],\n  DESCN AS [Description],\n  CATEGORY AS [CategoryId]\nFROM x_c7c06ea8825_claude_fable_5_2_subscription_1_n.PRODUCT\nWHERE lower(NAME) LIKE @keywords",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

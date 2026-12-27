@@ -28,6 +28,7 @@ Every method tried before this method has a file: the channels of the runs [`PRE
 | [`claude-fable-5-2-subscription`](claude-fable-5-2-subscription.json) | `subscription` | `client` | `claude-fable-5-2` in Claude Code | Claude Code with Claude Fable 5.1 (2026-11-03), the requests captured as here |
 | [`claude-opus-5-5-subscription`](claude-opus-5-5-subscription.json) | `subscription` | `client` | `claude-opus-5-5` in Claude Code | Claude Code with Claude Opus 5.5 (2026-11-06) |
 | [`claude-opus-5-6-subscription`](claude-opus-5-6-subscription.json) | `subscription` | `client` | `claude-opus-5-6` in Claude Code | no; `claude-opus-5-5-subscription` in `runs/2026-12-17-channels` |
+| [`claude-opus-5-6-subscription-low`](claude-opus-5-6-subscription-low.json), [`-medium`](claude-opus-5-6-subscription-medium.json), [`-max`](claude-opus-5-6-subscription-max.json) | `subscription` | `client` | `claude-opus-5-6` in Claude Code at another effort | no; the settings of `claude-opus-5-6-subscription` but for `effort` |
 | [`codex-subscription`](codex-subscription.json) | `subscription` | `manual` | what OpenAI Codex names | tried by hand, with no record in git (`PRELIMINARY.md`). No driver of this folder ran it |
 | [`chatgpt-web`](chatgpt-web.json) | `web` | `manual` | what the ChatGPT frontend names | by hand in the free tier (2026-10-26), with no record in git (`PRELIMINARY.md`) |
 
@@ -40,7 +41,7 @@ The files of the Anthropic models of `api` take their values from the vendor's d
 | `extra.thinking` | `{ "type": "adaptive" }` | the mode each of the four runs when the field is omitted; written so that the request says it. Fable 5.2 and Opus 5.5 reject any other mode |
 | `trainingCutoff` | `2026-06` for every model | the training data cutoff the overview states for each of the four ("Jun 2026"), as a month |
 | `temperature` | left out | the API version `2026-10-21` rejects it on every model; the run records the default |
-| Claude Opus 5.6 (`claude-opus-5-6-subscription`) | `maxTokens` 128000, `effort` `high`, `trainingCutoff` `2026-10`, prices 4 / 20 | read from the same pages on 2026-12-25: the output maximum "128K tokens", the training data cutoff "Oct 2026", the default effort `medium`, so `high` is written as for the others |
+| Claude Opus 5.6 (`claude-opus-5-6-subscription`) | `maxTokens` 128000, `effort` `high`, `trainingCutoff` `2026-10`, prices 4 / 20 | read from the same pages on 2026-12-25: the output maximum "128K tokens", the training data cutoff "Oct 2026", the default effort `medium`, so `high` is written as for the others. `claude-opus-5-6-subscription-low`, `-medium` and `-max` differ from it in `effort` alone (METHODOLOGY 9) |
 | `prices` | Fable 5.2 8 / 40, Opus 5.5 4 / 20, Sonnet 5.5 2 / 10, Haiku 5.5 0.10 / 0.50 USD per million tokens in / out | Haiku 5.5 is priced by the length of the prompt: 0.50 / 2.50 for a prompt of more than 100 000 tokens, which the file holds as the tier `prices.above`. The longest prompt of a cell of 2026-12-17 has about 70 000 tokens by the estimate of four characters per token, but a request of the loop of `tools` carries the turns before it |
 
 ### The second vendor
@@ -214,7 +215,7 @@ No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver ref
 
 | Field | Meaning |
 |---|---|
-| `url` | instance for the variants `schema`, `few-shot`, `tools` and `docs` (the tool takes a cell of the last three as one of `schema`), with the path base: `http://localhost:5072/orm` |
+| `url` | instance for the variants `schema`, `few-shot`, `tools`, `docs` and `caution` (the tool takes a cell of the last four as one of `schema`), with the path base: `http://localhost:5072/orm` |
 | `version` | released version of the tool. The driver refuses an instance that reports another |
 | `machine` | the cost of a conversion is its time × the machine rate |
 | `extra.urlNoSchema` | instance for the variant `no-schema`, started without a catalog connection |

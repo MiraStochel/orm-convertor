@@ -113,6 +113,16 @@ exp run init runs/2026-12-26-rehearsal-subscription-no-schema --cells work/rehea
 exp run init runs/<date>-subscription-no-schema --cells work/subscription-no-schema.tsv --protocol 2 --attempts 1 \
   --producers $tool,claude-fable-5-2-subscription --rehearsal runs/2026-12-26-rehearsal-subscription-no-schema
 
+# The effort of a model and the variant caution, three attempts a cell, over the cells of the run with three attempts, which holds
+# Opus 5.6 at high in schema for both. Two runs, because every producer of a run gets all of its cells.
+opus=claude-opus-5-6-subscription
+exp sample --all adversarial-model,untranslatable --targets all --variants schema --seed 20261218 --out work/subscription-effort.tsv
+exp sample --all adversarial-model,untranslatable --targets all --variants caution --seed 20261218 --out work/subscription-caution.tsv
+exp run init runs/<date>-subscription-effort --cells work/subscription-effort.tsv --protocol 2 --attempts 3 \
+  --producers $tool,$opus-low,$opus-medium,$opus-max --attempts-of $tool=1 --no-rehearsal "<reason>"
+exp run init runs/<date>-subscription-caution --cells work/subscription-caution.tsv --protocol 2 --attempts 3 \
+  --producers $tool,$opus --attempts-of $tool=1 --no-rehearsal "<reason>"
+
 # A second vendor, to any of the runs, after a rehearsal of its own.
 exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --attempts 3
 ```
@@ -139,6 +149,7 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 - **Subscription runs of Opus 5.6**, one attempt a cell, measured on 2026-12-25 over the same cells, as a producer added to the four runs: `schema` and `few-shot`, 84 cells, 3.2 hours of requests and 38 USD at the list price; their `repair`, 10 second requests, 0.2 hours and 2 USD; `docs`, 33 cells, 1.3 hours and 16 USD; `benchmark`, 90 cells, 1.2 hours and 13 USD (0.15 USD and 46 seconds a cell); the 20 cells of `external`, 1.5 hours and 19 USD (0.97 USD and 274 seconds a cell). Together 237 requests, 7.3 hours and 88 USD, about 6 % of the weekly usage window of the account, which this model shares with the other use of the account; no call waited for the five-hour window.
 - **Three attempts a cell**, measured in `runs/2026-12-25-subscription-attempts` over the 23 cells of `adversarial-model` and `untranslatable` in `schema`, 69 requests of each model: Fable 5.2 5.9 hours of requests, 96 USD at the list price and about 21 % of its weekly usage window, with one wait of two hours for the five-hour window; Opus 5.6 1.8 hours, 19 USD and about 1 % of the weekly window of the account.
 - **`matrix` in `schema`**, 232 cells, one attempt a cell, measured in `runs/2026-12-25-subscription-matrix`: Fable 5.2 5.9 hours of requests, 111 USD at the list price (0.48 USD and 92 seconds a cell) and about 25 % of its weekly usage window, with one wait of 1.3 hours for the five-hour window.
+- **`no-schema`**, the 62 cells of `external`, `adversarial-model`, `adversarial-tool` and `untranslatable`, one attempt a cell, measured in `runs/2026-12-26-subscription-no-schema`: Fable 5.2 7.4 hours of requests, 138 USD at the list price (2.23 USD and 429 seconds a cell) and about 31 % of its weekly usage window, with one wait of an hour for the five-hour window.
 - The tool costs machine time alone, and a run of it over all the lists takes minutes to a few hours, the restart of a container before every cell the largest part.
 
 **`exp corpus fetch [--frameworks <list>]`** downloads every file of `prompts/corpus.json` that is missing under `corpus/` or differs, from the address the manifest gives, with a generic client name. A download whose SHA-256 is not the manifest's is not written and is listed, with the exit code 1. A framework without documentation is named with the reason. The variants `docs` and `tools` need it before `exp run init` and `attempt make`; the other variants do not.
@@ -157,7 +168,7 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 | `--populations <list>` | populations to sample |
 | `--all <list>` | populations taken whole |
 | `--targets <all\|list>` | target frameworks. A target equal to the source of an input gives no cell. |
-| `--variants <list>` | every drawn pair gets every variant: `schema`, `no-schema`, `few-shot`, `tools`, `docs`. A pair whose target has no documentation in the corpus gets no cell of `docs`, and a line names the targets of the drawn pairs that got none. `repair` is refused: `exp repair` adds its cells after the first round. |
+| `--variants <list>` | every drawn pair gets every variant: `schema`, `no-schema`, `few-shot`, `tools`, `docs`, `caution`. A pair whose target has no documentation in the corpus gets no cell of `docs`, and a line names the targets of the drawn pairs that got none. `repair` is refused: `exp repair` adds its cells after the first round. |
 | `--quota <n>` | pairs per stratum. A stratum at or below it is taken whole. |
 | `--seed <n>` | seed of the draw |
 | `--rehearsal-of <cells.tsv,…>` | with `--out` alone: the cells of a rehearsal drawn from these lists, one of every population and variant, each with the target taken least often so far, and one more for every target without a cell |
@@ -197,7 +208,7 @@ Rendering:
 - Every slot of the template is filled in one pass. A slot name inside an inserted text stays as it stands. An unknown slot in a template is an error.
 - A file is read as UTF-8, a byte order mark is dropped, CRLF becomes LF, trailing white space at the end of the file is cut. The fence of a block is longer than the longest run of backticks in its content.
 - `{{CALL}}` is the text of `call` for the target, or is written from the items: the first parameter of the target, then for every item its name (first letter in lower case for a Java target), its arguments with the type their JSON value shows, the fields the caller reads, whether a row is an entity or a projection, and whether the order is compared.
-- A variant is served by the template the run names for it. The template of `schema` has `{{DATABASE}}`, the template of `no-schema` has none. `tools-1` has it. The template of `docs` has `{{DATABASE}}` and `{{DOCUMENTATION}}`, and no other variant has `{{DOCUMENTATION}}`.
+- A variant is served by the template the run names for it. The template of `schema` has `{{DATABASE}}`, the template of `no-schema` has none. `tools-1` and `caution-1` have it. The template of `docs` has `{{DATABASE}}` and `{{DOCUMENTATION}}`, and no other variant has `{{DOCUMENTATION}}`.
 - `{{DOCUMENTATION}}` is filled from the corpus on disk (FORMATS 4.1): `exp run init` and `exp prompts render` stop with the exit code 2 where a file of the target is missing or has another hash, or where the target has no documentation. A passage that holds a name of `prompts/forbidden.txt` is skipped, and `exp run init` prints how many were. `exp prompts render` stops where `prompts/corpus.json` no longer has the SHA-256 the run records.
 - A prompt that holds a name of `prompts/forbidden.txt` is refused. The comparison ignores case.
 - A prompt is written as UTF-8 without a byte order mark, with LF. Its hash is taken over those bytes. A checkout with CRLF gives the same hash, because every reader normalizes before it hashes.

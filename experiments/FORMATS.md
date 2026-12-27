@@ -76,14 +76,14 @@ Six identifiers, used everywhere: `Dapper`, `EFCore`, `NHibernate` (.NET), `Hibe
 
 - `cell` is an opaque identifier: `c` and the first ten hexadecimal digits of the SHA-256 of `<set>/<input>|<target>|<variant>`.
 - `input` is `<set>/<input>`.
-- `variant` is `schema` or `no-schema`, or a further variant of `METHODOLOGY.md` 4: `few-shot`, `tools` and `docs`, drawn like the two (`docs` only for a target the corpus has documentation of, 4.1), and `repair`, whose cells `exp repair` adds after the first round (same input and target, variant `repair`).
+- `variant` is `schema` or `no-schema`, or a further variant of `METHODOLOGY.md` 4: `few-shot`, `tools`, `docs` and `caution`, drawn like the two (`docs` only for a target the corpus has documentation of, 4.1), and `repair`, whose cells `exp repair` adds after the first round (same input and target, variant `repair`).
 
 ## 4. A prompt and a template
 
 `prompts/<template>.md`. Lines before the first section are a note. Sections: `=== prompt ===`, `=== shape <Framework> ===`, and in a template with `{{ENVIRONMENT}}` also `=== environment ===` and `=== environment <Framework> ===`. Slots, filled by the renderer: `{{SOURCE}}`, `{{SOURCE_VERSION}}`, `{{TARGET}}`, `{{TARGET_VERSION}}`, `{{DIALECT}}`, `{{SHAPE}}`, `{{ROLES}}`, `{{CALL}}`, `{{ENVIRONMENT}}`, `{{DATABASE}}`, `{{INPUT}}`, `{{DOCUMENTATION}}`, `{{EXAMPLES}}`. `{{schema}}` in lower case is no slot: it stays in the prompt and in the reply, and the judge replaces it.
 
 - `{{INPUT}}`: for every file of the input, `FILE: <file>` and a fenced block with the tag `lang`.
-- `{{DATABASE}}`: `schema.sql` as one `sql` block. A variant is served by the template the run names for it: a template of `schema` has the slot, a template of `no-schema` has none. The templates of `few-shot`, `tools` and `docs` have it.
+- `{{DATABASE}}`: `schema.sql` as one `sql` block. A variant is served by the template the run names for it: a template of `schema` has the slot, a template of `no-schema` has none. The templates of `few-shot`, `tools`, `docs` and `caution` have it.
 - `{{ENVIRONMENT}}`: the settings of the caller for every target, then those of the target: what the hosts of the judges set (8), one sentence per setting.
 - `{{EXAMPLES}}`: the worked example of the direction of the cell (4.2). Only a template of `few-shot` has the slot.
 - `{{DOCUMENTATION}}`: the excerpts of the documentation of the target retrieved for the cell (4.1), at most 20 000 characters. Only a template of `docs` has the slot, and it has `{{DATABASE}}` too.
@@ -100,6 +100,7 @@ The name of a template is `<variant>-<number>`. Without `--templates` a run take
 | `few-shot-1` | `few-shot` | `schema-2` with a section "Examples" (`{{EXAMPLES}}`) before the database |
 | `tools-1` | `tools` | `schema-2` with a section naming the tools of the request (`check`, `search_documentation`), and its rules and form of the answer speaking of the final answer |
 | `docs-1` | `docs` | `schema-2` with a section "Documentation of the target" holding `{{DOCUMENTATION}}`: excerpts of the documentation of the target at its pinned version, chosen automatically, possibly irrelevant, part of the message and no source consulted |
+| `caution-1` | `caution` | `schema-2` with a section "Where such a translation fails" before the form of the answer |
 | `repair-1` | `repair` | one section `=== prompt ===` with the slots `{{FIRST_PROMPT}}`, `{{FIRST_REPLY}}` and `{{FEEDBACK}}` alone |
 
 A repair template is rendered per attempt, not per cell. `{{FIRST_PROMPT}}` is the prompt of the first attempt and `{{FIRST_REPLY}}` its reply as received, each as one fenced block with the tag `markdown` whose fence is longer than the longest run of backticks in it (trailing white space cut). `{{FEEDBACK}}` is the feedback of the first attempt's verdict after normalization (6.4).
@@ -191,6 +192,7 @@ The reply of the tool has the same form. Its driver writes it from the conversio
 | `timings.tsv` | the tool's conversion times: `cell`, `attempt`, `firstMs`, `warmMedianMs`, `warmRuns`, `catalogReadMs`, `inputBytes`, `coldMs` |
 | `ratings.tsv` | readings of the reports against the rubric: `attempt`, `item`, `status` (of the item under `outcomeBasis`), `rater`, `named`, `quote` |
 | `summary.md` | generated |
+| `findings.md` | optional, written by hand: what the run shows beside its summary, such as a comparison with other runs |
 | `rehearsal.md` | of a rehearsal: the form `exp run init --as-rehearsal` writes and a person fills. Rows `Decision` (`go` or `no-go`) and `Date` (`yyyy-mm-dd`), sections *What was read*, *What was found*, *What was changed* |
 
 Not in git, under `runs/<run>/work/`: files extracted from replies, client transcripts, logs, `rate-<alias>/` (the sheet of a rater as a page, `sheet.html`, and in plain text, `sheet.txt`, and `key.tsv` with `id`, `attempt`, `item`, which the rater does not get), and `work/inputs-<12 characters of the commit>/`, the folder of inputs of the commit of the run, taken out of git (`git archive`) by the first command that needs it and reused after: a judge, the repair round, the rendering of the prompts, a package and the attempts of the tool read it. The working tree's `inputs/` serves only a run without a commit or where git cannot give it, and the command says so. `--inputs` names another folder.

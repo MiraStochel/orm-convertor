@@ -97,8 +97,11 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
     /// <summary>The variant whose prompt holds a worked example of the direction (METHODOLOGY 4).</summary>
     public const string Examples = "few-shot";
 
+    /// <summary>The variant whose prompt asks the model to doubt what it believes of the frameworks (METHODOLOGY 4.6).</summary>
+    public const string Caution = "caution";
+
     /// <summary>The variants whose cells are drawn by `exp sample`.</summary>
-    public static readonly string[] Sampled = [Schema, NoSchema, Examples, Tools, Docs];
+    public static readonly string[] Sampled = [Schema, NoSchema, Examples, Tools, Docs, Caution];
 
     /// <summary>The passages of the documentation left out of the prompts rendered so far because they hold a forbidden name.</summary>
     public int SkippedPassages { get; private set; }
@@ -153,9 +156,9 @@ internal sealed partial class Renderer(Frameworks frameworks, IReadOnlyList<stri
         // A variant is served by the template the run names for it. Two rules guard the main pair:
         // the prompt of `schema` holds the DDL, the prompt of `no-schema` holds none.
         var hasDatabase = template.Prompt.Contains("{{DATABASE}}", StringComparison.Ordinal);
-        if (variant == Schema && !hasDatabase)
+        if (variant is Schema or Caution && !hasDatabase)
         {
-            throw new ExpException($"The template {template.Id} has no slot {{{{DATABASE}}}}, which the variant {Schema} needs.");
+            throw new ExpException($"The template {template.Id} has no slot {{{{DATABASE}}}}, which the variant {variant} needs.");
         }
 
         if (variant == NoSchema && hasDatabase)

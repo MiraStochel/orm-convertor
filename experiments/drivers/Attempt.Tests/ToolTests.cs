@@ -443,10 +443,11 @@ public sealed class ToolTests : IDisposable
             run.Producer("tool", Settings(tool.Url, null, new JsonObject { ["catalogConnection"] = catalog }));
             var attempt = run.Cell("c0000000307", "tool", "unused\n", variant: "schema")[0];
 
-            // For the tool a cell of the variant few-shot, tools or docs is a cell of schema: the same request to the instance with the catalog.
+            // For the tool a cell of the variant few-shot, tools, docs or caution is a cell of schema: the same request to the instance with the catalog.
             var tools = run.Cell("c0000000310", "tool", "unused\n", variant: "tools")[0];
             var examples = run.Cell("c0000000312", "tool", "unused\n", variant: "few-shot")[0];
             var docs = run.Cell("c0000000311", "tool", "unused\n", variant: "docs")[0];
+            var caution = run.Cell("c0000000313", "tool", "unused\n", variant: "caution")[0];
 
             var (exit, output, error) = await run.MakeAsync("tool");
 
@@ -464,13 +465,14 @@ public sealed class ToolTests : IDisposable
             Assert.Contains("Schema = \\\"exp\\\"", tool.Requests[0].Body);
 
             Assert.Equal(run.Reply(attempt), run.Reply(examples));
+            Assert.Equal(run.Reply(attempt), run.Reply(caution));
             var asSchema = run.Row(tools);
             Assert.Equal("ok", asSchema["status"]);
             Assert.Contains("catalog Reached", asSchema["note"]);
             Assert.Contains("\"database catalog: Reached\"", run.Reply(tools));
             Assert.Equal("ok", run.Row(docs)["status"]);
             Assert.Contains("\"database catalog: Reached\"", run.Reply(docs));
-            Assert.Equal(16, tool.Requests.Count);
+            Assert.Equal(20, tool.Requests.Count);
             Assert.All(tool.Requests, request => Assert.Equal(tool.Requests[0].Body, request.Body));
         }
         finally

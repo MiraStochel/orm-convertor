@@ -83,6 +83,7 @@ Every producer gets the same information. A prompt states everything the judge k
 | `tools` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` and tools the model calls on its own: a check of an answer by the judge, and a search of the documentation of the target |
 | `few-shot` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` with a worked example of the same direction: three queries and their entities, source and translation (4.5) |
 | `docs` (further) | as `schema`: the same request to the instance with the database | the DDL and excerpts of the documentation of the target, retrieved for the input |
+| `caution` (further) | as `schema`: the same request to the instance with the database | the prompt of `schema` with a section that asks the model to check what it believes of the frameworks and to state what it is not certain of (4.6) |
 
 - A prompt never carries the reference rows, the list of difficulties, an artifact of another producer, or the name of the tool or of its repository.
 - The attempts of one cell and variant get a byte-identical prompt. Its SHA-256 is in the ledger. A repair prompt is derived from one first attempt, so it is one per attempt, with its own hash.
@@ -123,6 +124,13 @@ A repair round and the tool `check` show a producer what a user who has the judg
 - Every translation the examples show was judged at level 4 by the judges of this folder, over the data of `fixture.sql`, which no prompt holds.
 - The example shows the whole form of an answer, so it also shows what a mapping of the target needs in general, such as the equality members of an NHibernate class with a composite key. That is part of what the variant measures, and the reason it is not in `schema`.
 - The example and not a choice of examples is measured: no example is selected for its likeness to the input.
+
+### 4.6 `caution`
+
+- The section says that the harmful failure is code that runs and returns other rows, asks the model to find what the equality of the rows rests on, to avoid what it is not certain of, and to state the rest as an assumption with its query and its effect on the rows.
+- It is the same text in every cell but for the names and versions of the two frameworks. It names no construct and no trap, so it gives no information about an input. It was written after the results of `schema` over the same inputs were known.
+- A gain has two forms, reported apart: more correct items, and silent errors that became flagged errors. A flagged error is still a wrong translation.
+- A prompt that asks for doubt can also raise warnings on correct items. The number of assumptions a report states is therefore given beside the outcomes, for `caution` and for `schema`.
 
 ## 5. Channels
 
@@ -297,7 +305,7 @@ What is compared is the time until a user at the site has the translation.
 
 Fixed and written into `producers/` before the first attempt: the exact identifier of the model, the channel, the sampling (the settings the vendor recommends for the task where it states them, as for Qwen3.5-9B; otherwise temperature 0 where the model accepts it, otherwise the default, named), the reasoning effort, the output cap, and for the variant `tools` the bound of tool calls. No system prompt, and no tools outside the variant `tools`. The tool is named by its released version.
 
-- One reasoning effort for every model of a vendor that takes it: `high` for the models of Anthropic. A model that does not take a level, or whose reasoning is a mode of its own, runs at its default, named. Qwen3.5-9B runs without its thinking mode, at the settings its model card gives for that mode, so that a run of it ends in about a night on the site's processor (`producers/README.md`, *The local server*): a stated limit of what its numbers say about the model.
+- One reasoning effort for every model of a vendor that takes it: `high` for the models of Anthropic. Another effort of a model is a producer of its own, with its own file and key: it is compared with the same model at `high` over the same cells and enters no comparison between models. A model that does not take a level, or whose reasoning is a mode of its own, runs at its default, named. Qwen3.5-9B runs without its thinking mode, at the settings its model card gives for that mode, so that a run of it ends in about a night on the site's processor (`producers/README.md`, *The local server*): a stated limit of what its numbers say about the model.
 - The set of producers is open. A file is written for a new model, channel or protocol whenever one is to be measured (`producers/README.md`, *Adding a method*), and the producer joins a run before its freeze, or after it by 10.1.
 - A model a person operates (a frontend, a client no driver serves) has a file of the protocol `manual`, with the operator's rules in it. The model identifier and its version are what the frontend or the client names at the time of the attempt, in the ledger.
 
