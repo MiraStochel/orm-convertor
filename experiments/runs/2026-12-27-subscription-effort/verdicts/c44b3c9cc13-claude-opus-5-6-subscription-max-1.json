@@ -1,0 +1,88 @@
+{
+  "attempt": "c44b3c9cc13-claude-opus-5-6-subscription-max-1",
+  "cell": "c44b3c9cc13",
+  "input": "adversarial-model/Hibernate-EclipseLink-M2",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findTicketHolders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findRegularBuyers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findFeaturedNames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findTicketBuyers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findAverageSeats",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

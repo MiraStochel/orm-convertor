@@ -4,6 +4,9 @@ Every change of the method, the inputs, the prompts and the code of this folder.
 
 ## 2026-12-27
 
+- `runs/2026-12-27-subscription-effort`: Claude Opus 5.6 at `low`, `medium` and `max` over `adversarial-model` and `untranslatable`, three attempts a cell, with its `findings.md`. Reason: whether `high`, the effort of every comparison, decides the result.
+- `runs/2026-12-27-subscription-caution`: the variant `caution` over the same cells at `high`, with its `findings.md`. Reason: whether the prompt lowers the silent errors.
+- `README.md` (*State*) and `drivers/README.md`: both runs and their measured usage.
 - The variant `caution` (`prompts/caution-1.md`, `METHODOLOGY.md` 4.6, both drivers): the prompt of `schema` with a request to check and state what the translation rests on. Reason: both models of version 2 make silent errors over `adversarial-model`.
 - `claude-opus-5-6-subscription-low`, `-medium` and `-max`; `METHODOLOGY.md` 9 makes another effort a producer of its own. Reason: every Claude model was measured at `high` alone, while the default of Opus 5.6 is `medium`.
 - `runs/2026-12-26-subscription-no-schema`: `no-schema` over the pairs the subscription runs have in `schema`, one attempt a cell, the tool `2.5.1` and Claude Fable 5.2 through Claude Code. Reason: no run of version 2 had that variant (Q5).

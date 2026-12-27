@@ -1,0 +1,24 @@
+cell	input	target	variant	population	stratum
+c0522480657	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	caution	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+cd43149b476	adversarial-model/Dapper-Hibernate-M1	Hibernate	caution	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+c9f2d1932ea	adversarial-model/Dapper-Hibernate-M2	Hibernate	caution	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+c74171d8a0d	adversarial-model/Dapper-Hibernate-MF1	Hibernate	caution	adversarial-model	model trap|dotnet>java|tables without a primary key
+cf95ee6e0bc	adversarial-model/Dapper-NHibernate-M1	NHibernate	caution	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+ce3e91c3bb4	adversarial-model/Dapper-NHibernate-M2	NHibernate	caution	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+c26d56a9b11	adversarial-model/EFCore-Dapper-MF1	Dapper	caution	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+cf787eca7ca	adversarial-model/EFCore-NHibernate-MF1	NHibernate	caution	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+cdeab56e573	adversarial-model/Hibernate-Dapper-M1	Dapper	caution	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+c90f6cd7c66	adversarial-model/Hibernate-EFCore-M1	EFCore	caution	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+c01424d50de	adversarial-model/Hibernate-EFCore-MF1	EFCore	caution	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+cb70192fda9	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	caution	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+c8fa2dbd8ec	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	caution	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+cd857493365	adversarial-model/Hibernate-NHibernate-M1	NHibernate	caution	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+ce752a08328	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	caution	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+cb106311dbe	adversarial-model/NHibernate-Dapper-M1	Dapper	caution	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c2664cf22f4	adversarial-model/NHibernate-EFCore-M1	EFCore	caution	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+c547f033528	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	caution	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+cdcee5701d2	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	caution	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c8fd85c4407	untranslatable/EFCore-Dapper-U1	Dapper	caution	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+c3bcda0e4c9	untranslatable/EFCore-Dapper-U2	Dapper	caution	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+c62da229302	untranslatable/NHibernate-Dapper-U1	Dapper	caution	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+c371709ebaf	untranslatable/NHibernate-Dapper-U2	Dapper	caution	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input

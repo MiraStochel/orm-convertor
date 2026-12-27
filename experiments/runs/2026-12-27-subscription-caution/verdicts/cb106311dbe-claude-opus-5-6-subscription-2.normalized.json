@@ -1,0 +1,173 @@
+{
+  "attempt": "cb106311dbe-claude-opus-5-6-subscription-2",
+  "cell": "cb106311dbe",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId]\nFROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS d\nINNER JOIN [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> N'Tools'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[LineNumber] AS [LineNumber],\n       CAST(CASE WHEN ABS(v.[Amount] % 1) = 0.5\n                 THEN ROUND(v.[Amount] / 2, 0) * 2\n                 ELSE ROUND(v.[Amount], 0)\n            END AS INT) AS [Total]\nFROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopOrderLines] AS ol\nCROSS APPLY (SELECT ol.[Quantity] * ol.[UnitPrice] AS [Amount]) AS v",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS d\nINNER JOIN [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE p.[Name] <> @parentName",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.[CompanyId] AS [CompanyId],\n       t.[OrderId] AS [OrderId],\n       CAST(CASE WHEN ABS(t.[Amount] % 1) = 0.5\n                 THEN ROUND(t.[Amount] / 2, 0) * 2\n                 ELSE ROUND(t.[Amount], 0)\n            END AS BIGINT) AS [Total]\nFROM (\n    SELECT ol.[CompanyId],\n           ol.[OrderId],\n           SUM(ol.[Quantity] * ol.[UnitPrice]) AS [Amount]\n    FROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopOrderLines] AS ol\n    GROUP BY ol.[CompanyId], ol.[OrderId]\n) AS t",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS d\nINNER JOIN [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nWHERE (p.[ParentDepartmentId] <> @departmentId\n       OR p.[ParentDepartmentId] IS NULL)",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.[ProductId] AS [ProductId],\n       CAST(CASE WHEN ABS(t.[Amount] % 1) = 0.5\n                 THEN ROUND(t.[Amount] / 2, 0) * 2\n                 ELSE ROUND(t.[Amount], 0)\n            END AS INT) AS [TopLineValue]\nFROM (\n    SELECT ol.[ProductId],\n           MAX(ol.[Quantity] * ol.[UnitPrice]) AS [Amount]\n    FROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopOrderLines] AS ol\n    GROUP BY ol.[ProductId]\n) AS t",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId] AS [DepartmentId],\n       d.[Name] AS [Name]\nFROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS d\nINNER JOIN [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS p\n    ON p.[DepartmentId] = d.[ParentDepartmentId]\nINNER JOIN [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopDepartments] AS g\n    ON g.[DepartmentId] = p.[ParentDepartmentId]\nWHERE g.[Name] <> N'Tools'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId],\n       CAST(CASE WHEN ABS(v.[Amount] % 1) = 0.5\n                 THEN ROUND(v.[Amount] / 2, 0) * 2\n                 ELSE ROUND(v.[Amount], 0)\n            END AS INT) AS [Installment]\nFROM [x_cb106311dbe_claude_opus_5_6_subscription_2_n].[ShopProducts] AS p\nCROSS APPLY (SELECT p.[UnitPrice] / 4 AS [Amount]) AS v",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

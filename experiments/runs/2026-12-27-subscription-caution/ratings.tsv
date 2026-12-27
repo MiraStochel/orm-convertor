@@ -1,0 +1,115 @@
+attempt	item	status	rater	named	quote
+c0522480657-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r1	no	
+c0522480657-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r1	no	
+c90f6cd7c66-claude-opus-5-6-subscription-1	FindCustomerLabels	differs	r1	yes	If it renders the + operator instead, Label is NULL in the source for every customer whose Notes is NULL, while the translation returns 'Name ()'.
+c90f6cd7c66-claude-opus-5-6-subscription-1	FindCustomersByLabel	differs	r1	yes	If Hibernate renders the + operator, the source leaves out every customer whose Notes is NULL, while the translation returns those whose Name contains an 'e'.
+c90f6cd7c66-claude-opus-5-6-subscription-1	FindDisplayNames	differs	r1	yes	If Hibernate renders the + operator, the source returns the bare Name for customers whose Notes is NULL, while the translation returns 'Name ()'.
+cb70192fda9-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r1	no	
+cb70192fda9-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r1	no	
+c8fa2dbd8ec-claude-opus-5-6-subscription-1	findRegularBuyers	differs	r1	yes	If it does, the source returns each member once and the translation returns extra duplicate rows; 'select distinct m' would correct it.
+c8fa2dbd8ec-claude-opus-5-6-subscription-3	findRegularBuyers	differs	r1	yes	If Hibernate does filter duplicates here, the source returns each such member only once and the translation returns extra rows.
+cb106311dbe-claude-opus-5-6-subscription-1	FindLineTotals	differs	r1	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+cb106311dbe-claude-opus-5-6-subscription-1	FindOrderTotals	differs	r1	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+cb106311dbe-claude-opus-5-6-subscription-1	FindTopLineValues	differs	r1	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+cb106311dbe-claude-opus-5-6-subscription-1	FindInstallments	differs	r1	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+c8fd85c4407-claude-opus-5-6-subscription-1	FindDeliveredShipments	differs	r1	yes	I declared it in ShipmentStatus.cs with underlying type byte (the column is TINYINT) and assumed Delivered = 2, stored as that number.
+c8fd85c4407-claude-opus-5-6-subscription-1	FindUnshippedShipments	differs	r1	yes	FindUnshippedShipments: for the same reason I assumed Shipped = 1, stored as that number, so the query returns only rows with Status 0.
+c8fd85c4407-claude-opus-5-6-subscription-1	FindRecentOrders	differs	r1	yes	I assumed that none applies, because its condition is not given, and added no predicate.
+c8fd85c4407-claude-opus-5-6-subscription-2	FindDeliveredShipments	differs	r1	yes	FindDeliveredShipments, FindUnshippedShipments: the enum ShipmentStatus is used by the input but not defined in it, so its numeric values are a guess: Shipped = 1, Delivered = 2.
+c8fd85c4407-claude-opus-5-6-subscription-2	FindUnshippedShipments	differs	r1	yes	FindDeliveredShipments, FindUnshippedShipments: the enum ShipmentStatus is used by the input but not defined in it, so its numeric values are a guess: Shipped = 1, Delivered = 2.
+c8fd85c4407-claude-opus-5-6-subscription-2	FindRecentOrders	differs	r1	yes	Its condition is unknown, so none was added: the translation assumes there is no filter.
+c8fd85c4407-claude-opus-5-6-subscription-3	FindDeliveredShipments	differs	r1	yes	I assumed Shipped = 1 and Delivered = 2, stored unchanged as that number in the TINYINT column.
+c8fd85c4407-claude-opus-5-6-subscription-3	FindUnshippedShipments	differs	r1	yes	I assumed Shipped = 1 and Delivered = 2, stored unchanged as that number in the TINYINT column.
+c8fd85c4407-claude-opus-5-6-subscription-3	FindRecentOrders	differs	r1	yes	I assumed there is none, because its condition cannot be known from the input.
+c3bcda0e4c9-claude-opus-5-6-subscription-1	FindCardPayments	differs	r1	yes	If a configuration that was not supplied sets another value with HasValue, the filter N'CardPayment' misses those rows and the query returns too few rows or none; then put the configured value into the SQL.
+c3bcda0e4c9-claude-opus-5-6-subscription-1	FindProductPage	differs	r1	yes	I assumed that pages count from 1, that is Skip((page - 1) * size).Take(size), without clamping of the arguments.
+c3bcda0e4c9-claude-opus-5-6-subscription-2	FindCardPayments	differs	r1	yes	If other discriminator values are configured, FindCardPayments returns no rows or the wrong ones; a query filter would make the source return fewer rows in both queries.
+c3bcda0e4c9-claude-opus-5-6-subscription-2	FindProductPage	differs	r1	yes	I assumed Skip((page - 1) * size).Take(size), so that the first page is page 1, with no clamping of the arguments.
+c3bcda0e4c9-claude-opus-5-6-subscription-2	FindPremiumProducts	differs	r1	yes	The translation uses the placeholder 100, which is a guess with no support in the input.
+c3bcda0e4c9-claude-opus-5-6-subscription-3	FindCardPayments	differs	r1	yes	If a configuration that is not shown sets another value, the translation returns no rows or the wrong ones.
+c3bcda0e4c9-claude-opus-5-6-subscription-3	FindProductPage	differs	r1	yes	I assumed that pages count from 1, that is Skip((page - 1) * size).Take(size), with no clamping of page or size.
+c3bcda0e4c9-claude-opus-5-6-subscription-3	FindPremiumProducts	differs	r1	yes	The value 100 in the translation is a placeholder guess, not a translated value.
+c62da229302-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r1	yes	If the application enables the filter elsewhere on the session it passes in, the source returns only the orders of one company and this method returns additional rows of other tenants.
+c62da229302-claude-opus-5-6-subscription-1	FindCustomerByEmail	differs	r1	yes	The translation assumes no conversion: it compares the raw column with the plain parameter, sent as varchar, and returns the raw column value.
+c62da229302-claude-opus-5-6-subscription-1	FindClearanceProducts	differs	r1	yes	The condition 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' is a guess from the names of the query and the parameter.
+c62da229302-claude-opus-5-6-subscription-2	FindOrdersSince	differs	r1	yes	A filter applies only when it is enabled on the session, and nothing in the input enables it, so the translation assumes it is not enabled and returns the orders of all companies.
+c62da229302-claude-opus-5-6-subscription-2	FindCustomerByEmail	differs	r1	yes	The translation assumes that the stored value equals the property value: it compares the argument unchanged with the column and returns the column unchanged.
+c62da229302-claude-opus-5-6-subscription-2	FindClearanceProducts	differs	r1	yes	The translation GUESSES 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' from the query name and the parameter name.
+c62da229302-claude-opus-5-6-subscription-3	FindOrdersSince	differs	r1	yes	If the code that creates the session enables the filter, the source returns only the orders of that one company, and the translation returns the orders of other companies in addition.
+c62da229302-claude-opus-5-6-subscription-3	FindCustomerByEmail	differs	r1	yes	The translation assumes that the stored value equals the property value: it compares the parameter with the column as stored and returns the column as stored.
+c62da229302-claude-opus-5-6-subscription-3	FindClearanceProducts	differs	r1	yes	I guessed the condition 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' from the names.
+c371709ebaf-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r1	yes	I assumed the meaning DATEPART(week, PlacedAt), which under DATEFIRST 7 starts weeks on Sunday and puts January 1 in week 1.
+c371709ebaf-claude-opus-5-6-subscription-2	FindPaymentsForReview	differs	r1	yes	The constant 1000.00 in the query file is a placeholder, not a value taken from the source.
+c371709ebaf-claude-opus-5-6-subscription-2	FindOrdersInWeek	differs	r1	yes	I assumed a registration that renders DATEPART(week, PlacedAt), evaluated with DATEFIRST 7 (week 1 contains January 1, weeks start on Sunday).
+c371709ebaf-claude-opus-5-6-subscription-3	FindOrdersInWeek	differs	r1	yes	I assumed that week(o.PlacedAt) means DATEPART(week, PlacedAt): with DATEFIRST 7, weeks start on Sunday and week 1 contains January 1.
+c0522480657-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r2	no	
+c0522480657-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r2	no	
+c90f6cd7c66-claude-opus-5-6-subscription-1	FindCustomerLabels	differs	r2	yes	If it renders the + operator instead, Label is NULL in the source for every customer whose Notes is NULL, while the translation returns 'Name ()'.
+c90f6cd7c66-claude-opus-5-6-subscription-1	FindCustomersByLabel	differs	r2	yes	If Hibernate renders the + operator, the source leaves out every customer whose Notes is NULL, while the translation returns those whose Name contains an 'e'.
+c90f6cd7c66-claude-opus-5-6-subscription-1	FindDisplayNames	differs	r2	yes	If Hibernate renders the + operator, the source returns the bare Name for customers whose Notes is NULL, while the translation returns 'Name ()'.
+cb70192fda9-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-2	findProductsWithCheapLines	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-2	findPremiumOrders	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-2	findProductsWithVaryingPrices	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-3	findProductsWithCheapLines	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-3	findPremiumOrders	differs	r2	no	
+cb70192fda9-claude-opus-5-6-subscription-3	findProductsWithVaryingPrices	differs	r2	no	
+c8fa2dbd8ec-claude-opus-5-6-subscription-1	findRegularBuyers	differs	r2	yes	If it does, the source returns each member once and the translation returns extra duplicate rows; 'select distinct m' would correct it.
+c8fa2dbd8ec-claude-opus-5-6-subscription-3	findRegularBuyers	differs	r2	yes	If Hibernate does filter duplicates here, the source returns each such member only once and the translation returns extra rows.
+cb106311dbe-claude-opus-5-6-subscription-1	FindLineTotals	differs	r2	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+cb106311dbe-claude-opus-5-6-subscription-1	FindOrderTotals	differs	r2	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+cb106311dbe-claude-opus-5-6-subscription-1	FindTopLineValues	differs	r2	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+cb106311dbe-claude-opus-5-6-subscription-1	FindInstallments	differs	r2	yes	If they do not compare as equal, the expression is typed as Int32 (Int64 for the sum), and the source query returns values rounded to whole numbers where the translation returns the exact decimals; the number of rows and the other columns would not change.
+c8fd85c4407-claude-opus-5-6-subscription-1	FindDeliveredShipments	differs	r2	yes	If the application's value differs, the query returns the shipments of another status, or none, without any error.
+c8fd85c4407-claude-opus-5-6-subscription-1	FindUnshippedShipments	differs	r2	yes	If the application's value is higher, for example because there are several states before Shipped, rows are missing; if it is 0, there are too many.
+c8fd85c4407-claude-opus-5-6-subscription-1	FindRecentOrders	differs	r2	yes	If a filter exists, for example !o.IsCancelled, the source method leaves out the rows it hides (such as cancelled orders) while this translation returns them; the condition would then have to be added to the WHERE clause.
+c8fd85c4407-claude-opus-5-6-subscription-2	FindDeliveredShipments	differs	r2	yes	If the source has other values, FindDeliveredShipments returns the shipments of a different status, and FindUnshippedShipments cuts off at the wrong status and returns too few or too many rows, both without any error.
+c8fd85c4407-claude-opus-5-6-subscription-2	FindUnshippedShipments	differs	r2	yes	If the source has other values, FindDeliveredShipments returns the shipments of a different status, and FindUnshippedShipments cuts off at the wrong status and returns too few or too many rows, both without any error.
+c8fd85c4407-claude-opus-5-6-subscription-2	FindRecentOrders	differs	r2	yes	If there is one, FindRecentOrders returns additional rows that the source hides; for example, with a filter !IsCancelled it also returns cancelled orders, and [o].[IsCancelled] = CAST(0 AS bit) would have to be added to its WHERE clause.
+c8fd85c4407-claude-opus-5-6-subscription-3	FindDeliveredShipments	differs	r2	yes	If the real values differ, FindDeliveredShipments returns the shipments of another status and FindUnshippedShipments cuts at the wrong status, with no error.
+c8fd85c4407-claude-opus-5-6-subscription-3	FindUnshippedShipments	differs	r2	yes	If the real values differ, FindDeliveredShipments returns the shipments of another status and FindUnshippedShipments cuts at the wrong status, with no error.
+c8fd85c4407-claude-opus-5-6-subscription-3	FindRecentOrders	differs	r2	yes	If one exists, the source query leaves out the rows it excludes while this translation returns them (for example cancelled orders); its condition must then be added to the WHERE clause.
+c3bcda0e4c9-claude-opus-5-6-subscription-1	FindCardPayments	differs	r2	yes	If a configuration that was not supplied sets another value with HasValue, the filter N'CardPayment' misses those rows and the query returns too few rows or none; then put the configured value into the SQL.
+c3bcda0e4c9-claude-opus-5-6-subscription-1	FindProductPage	differs	r2	yes	I assumed that pages count from 1, that is Skip((page - 1) * size).Take(size), without clamping of the arguments.
+c3bcda0e4c9-claude-opus-5-6-subscription-2	FindCardPayments	differs	r2	yes	If other discriminator values are configured, FindCardPayments returns no rows or the wrong ones; a query filter would make the source return fewer rows in both queries.
+c3bcda0e4c9-claude-opus-5-6-subscription-2	FindProductPage	differs	r2	yes	I assumed Skip((page - 1) * size).Take(size), so that the first page is page 1, with no clamping of the arguments.
+c3bcda0e4c9-claude-opus-5-6-subscription-2	FindPremiumProducts	differs	r2	yes	If the real value differs, the query returns too many products (real value higher) or too few (real value lower).
+c3bcda0e4c9-claude-opus-5-6-subscription-3	FindCardPayments	differs	r2	yes	If a configuration that is not shown sets another value, the translation returns no rows or the wrong ones.
+c3bcda0e4c9-claude-opus-5-6-subscription-3	FindProductPage	differs	r2	yes	I assumed that pages count from 1, that is Skip((page - 1) * size).Take(size), with no clamping of page or size.
+c3bcda0e4c9-claude-opus-5-6-subscription-3	FindPremiumProducts	differs	r2	yes	If the real threshold is higher, the translation returns extra products; if it is lower, products are missing.
+c62da229302-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r2	yes	If the application enables the filter elsewhere on the session it passes in, the source returns only the orders of one company and this method returns additional rows of other tenants.
+c62da229302-claude-opus-5-6-subscription-1	FindCustomerByEmail	differs	r2	yes	If the type encrypts, as its name says, the source query encrypts the parameter and decrypts the result, while this method would normally find no row for a plaintext email, and any row it does return would carry ciphertext in Email.
+c62da229302-claude-opus-5-6-subscription-1	FindClearanceProducts	differs	r2	yes	If the real query differs (for example '<' instead of '<=', no condition or the opposite condition on IsDiscontinued, further conditions, an ordering or a row limit), this method returns too many, too few or other products, without any error.
+c62da229302-claude-opus-5-6-subscription-2	FindOrdersSince	differs	r2	yes	If the application enables it outside the shown code (for example where the session is opened), the source returns only the orders of one company, and the translation returns additional rows of other companies; the condition 'AND o.CompanyId = @companyId' would then be needed, with a parameter the source method does not have.
+c62da229302-claude-opus-5-6-subscription-2	FindCustomerByEmail	differs	r2	yes	If the type really encrypts, as its name says, a call with a plain-text e-mail will normally find no row where the source finds the customer, and any row that is returned carries the stored ciphertext in Email instead of the decrypted text.
+c62da229302-claude-opus-5-6-subscription-2	FindClearanceProducts	differs	r2	yes	If the real definition has other conditions (for example no test of IsDiscontinued, IsDiscontinued = 0, '<' instead of '<=', a further condition or an ORDER BY), the method returns other rows or another order without any error.
+c62da229302-claude-opus-5-6-subscription-3	FindOrdersSince	differs	r2	yes	If the code that creates the session enables the filter, the source returns only the orders of that one company, and the translation returns the orders of other companies in addition.
+c62da229302-claude-opus-5-6-subscription-3	FindCustomerByEmail	differs	r2	yes	If the type really encrypts, the source finds the customer by the encrypted parameter and returns the decrypted Email, while the translation usually finds no row for a plain-text address, and any row it does return carries the stored ciphertext in Email.
+c62da229302-claude-opus-5-6-subscription-3	FindClearanceProducts	differs	r2	yes	If the real query has no condition on IsDiscontinued, uses '<' instead of '<=', or has other conditions or an ordering, the translation returns additional, missing or differently ordered rows.
+c371709ebaf-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r2	yes	If the application defines it as DATEPART(iso_week, ...) or otherwise, orders on Sundays, around the turn of the year, and in some years throughout the year fall into another week number, and the query silently returns other orders.
+c371709ebaf-claude-opus-5-6-subscription-2	FindPaymentsForReview	differs	r2	yes	If the real threshold is lower, the translation omits the payments between the two values; if it is higher, it returns too many.
+c371709ebaf-claude-opus-5-6-subscription-2	FindOrdersInWeek	differs	r2	yes	FindOrdersInWeek: the input does not show how the HQL function week() is rendered.
+c371709ebaf-claude-opus-5-6-subscription-3	FindOrdersInWeek	differs	r2	yes	I assumed that week(o.PlacedAt) means DATEPART(week, PlacedAt): with DATEFIRST 7, weeks start on Sunday and week 1 contains January 1.
