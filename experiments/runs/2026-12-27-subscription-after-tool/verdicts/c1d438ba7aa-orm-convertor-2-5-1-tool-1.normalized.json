@@ -1,0 +1,161 @@
+{
+  "attempt": "c1d438ba7aa-orm-convertor-2-5-1-tool-1",
+  "cell": "c1d438ba7aa",
+  "input": "adversarial-model/Hibernate-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopCard.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCard.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProfile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProfile.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderNote.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderNote.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCardNumbersLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindNicknamesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindNicknamesLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindOrderNotesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderNotesLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "FindShipmentOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindShipmentOrdersLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.Name as col_0_0_, shopcard1_.CardNumber as col_1_0_ from x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopCards shopcard1_ on  (shopcard1_.CustomerId=shopcustom0_.CustomerId)",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindCardNumbers; the one in a file of role CSharpQuery (FindCardNumbersQuery) is run"]
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopcustom0_.Name as col_0_0_, shopprofil1_.Nickname as col_1_0_ from x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopCustomers shopcustom0_ inner join x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopProfiles shopprofil1_ on  (shopprofil1_.CustomerId=shopcustom0_.CustomerId)",
+      "seconds": 0,
+      "notes": ["2 methods are named FindNicknames; the one in a file of role CSharpQuery (FindNicknamesQuery) is run"]
+    },
+    {
+      "name": "FindOrderNotes",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporder0_.CompanyId as col_0_0_, shoporder0_.OrderId as col_1_0_, shopordern1_.Text as col_2_0_ from x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopOrders shoporder0_ inner join x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopOrderNotes shopordern1_ on  (shopordern1_.CompanyId=shoporder0_.CompanyId and shopordern1_.OrderId=shoporder0_.OrderId)",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindOrderNotes; the one in a file of role CSharpQuery (FindOrderNotesQuery) is run"]
+    },
+    {
+      "name": "FindShipmentOrders",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shopshipme0_.ShipmentId as col_0_0_, shoporder1_.CompanyId as col_1_0_, shoporder1_.OrderId as col_2_0_, shoporder1_.PlacedBy as col_3_0_ from x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopShipments shopshipme0_ inner join x_c1d438ba7aa_orm_convertor_2_5_1_tool_1_n.ShopOrders shoporder1_ on  ((shopshipme0_.CompanyRef = shoporder1_.CompanyId and shopshipme0_.OrderRef = shoporder1_.OrderId))",
+      "seconds": 0.01,
+      "notes": ["2 methods are named FindShipmentOrders; the one in a file of role CSharpQuery (FindShipmentOrdersQuery) is run"]
+    }
+  ]
+}

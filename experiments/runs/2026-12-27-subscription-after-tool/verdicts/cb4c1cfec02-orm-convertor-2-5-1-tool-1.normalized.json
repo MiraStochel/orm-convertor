@@ -1,0 +1,482 @@
+{
+  "attempt": "cb4c1cfec02-orm-convertor-2-5-1-tool-1",
+  "cell": "cb4c1cfec02",
+  "input": "external/keycloak-Hibernate",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "CredentialEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RoleEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserAttributeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserConsentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetClientByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAlwaysDisplayInConsoleClientsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindClientIdByClientIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindClientByClientIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ClientScopeClientMappingIdsByClientQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetClientScopeIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetClientScopesByProtocolQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery7.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CredentialByUserQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery8.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserAndProviderQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery9.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindUserByFederatedIdentityAndRealmQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery10.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetGroupAttributesByNameAndValueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery11.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetGroupIdsByParentQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery12.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetChildGroupIdsByParentIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery13.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GroupHasRoleQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery14.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GroupRoleMappingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery15.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GroupRoleMappingIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery16.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetClientRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery17.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetClientRoleIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery18.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetClientRoleByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery19.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetClientRoleIdByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery20.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "SearchForClientRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery21.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery22.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmRoleIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery23.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmRoleByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery24.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmRoleIdByNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery25.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "SearchForRealmRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery26.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRoleIdsFromIdListQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery27.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRoleIdsByNameContainingFromIdListQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery28.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetChildRolesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery29.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetChildRolesFromParentIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery30.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "UserConsentByUserAndClientQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "UserConsentByUserAndExternalClientQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "UserConsentsByUserQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetRealmUserByUsernameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery31.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmUserByEmailQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery32.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmUserByLastNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery33.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmUserByFirstLastNameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery34.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmUserByServiceAccountQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery35.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndValueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery36.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndLongValueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery37.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "UserMemberOfQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery38.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "UserGroupMembershipQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery39.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "UserCountInGroupsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery40.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "UserHasRoleQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery41.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "UserRoleMappingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery42.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "UserRoleMappingIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery43.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "the persistence unit lists 22 classes: ClientAttributeEntity, ClientEntity, ClientScopeAttributeEntity, ClientScopeClientMappingEntity, ClientScopeEntity, ClientScopeRoleMappingEntity, CompositeRoleEntity, CredentialEntity, FederatedIdentityEntity, GroupAttributeEntity, GroupEntity, GroupRoleMappingEntity, ProtocolMapperEntity, RoleAttributeEntity, RoleEntity, UserAttributeEntity, UserConsentClientScopeEntity, UserConsentEntity, UserEntity, UserGroupMembershipEntity, UserRequiredActionEntity, UserRoleMappingEntity"
+  ],
+  "repairs": [],
+  "items": []
+}

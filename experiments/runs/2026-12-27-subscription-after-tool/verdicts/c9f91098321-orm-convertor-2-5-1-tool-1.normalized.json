@@ -1,0 +1,53 @@
+{
+  "attempt": "c9f91098321-orm-convertor-2-5-1-tool-1",
+  "cell": "c9f91098321",
+  "input": "benchmark/ldbc-is5-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs5Mapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs5",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.Id AS PersonId, p.FirstName, p.LastName\n        FROM x_c9f91098321_orm_convertor_2_5_1_tool_1_n.Message AS m\n        INNER JOIN x_c9f91098321_orm_convertor_2_5_1_tool_1_n.Person p ON p.Id = m.CreatorPersonId\n        WHERE m.Id = ?",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

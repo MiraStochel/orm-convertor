@@ -1,0 +1,41 @@
+{
+  "attempt": "c74e5e9761a-orm-convertor-2-5-1-tool-1",
+  "cell": "c74e5e9761a",
+  "input": "benchmark/ldbc-is1-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIs1Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 1 classes: Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT FirstName, LastName, Birthday, LocationIp, BrowserUsed, LocationCityId, Gender, CreationDate FROM x_c74e5e9761a_orm_convertor_2_5_1_tool_1.Person WHERE (Id = ?)\n\tbind => [4398046513938]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

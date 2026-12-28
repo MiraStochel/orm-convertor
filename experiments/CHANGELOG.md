@@ -2,6 +2,11 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry is brief: what changed and why, in a sentence or two. The results and the numbers of a run are in its folder, not here.
 
+## 2026-12-28
+
+- `runs/2026-12-27-subscription-after-tool`: the variant `after-tool` with the tool `2.5.1` and Claude Fable 5.2 through Claude Code, with its `findings.md`. Reason: whether the tool and a model reach as one process what the analysis of 2026-12-27 computed.
+- `README.md` (*State*), `drivers/README.md` and the analysis: that run and its measured usage.
+
 ## 2026-12-27
 
 - The variant `after-tool` (`prompts/after-tool-1.md`, `METHODOLOGY.md` 4.7, `exp run init --after-tool`, `exp after-tool`): a model completes the translation of the tool where a user of the tool sees that it is not enough. Reason: the two fail in different places, and what they reach as one process was computed only, from attempts made apart.

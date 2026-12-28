@@ -23,7 +23,7 @@ An item is the tool's where the tool's is correct, and the model's otherwise. Mo
 
 - **The two fail in different places.** The tool made no silent error in any of these runs, and a model translates what the tool refuses, except for the inputs that hold too little for anyone. The combination is at least as good as the better of the two in every row.
 - **The gain over `adversarial-model` is the tool's.** The inputs were chosen for what models get wrong, and the tool translates 107 of the 111 items. All silent errors that remain are in the four items of `NHibernate-Dapper-M1` that the tool does not deliver.
-- **It is an upper bound.** The items were picked by the verdict of the judge. A user sees a query that is missing or fails when it runs, and finds one that returns other rows only through the records of the tool. The parts never ran together either: the model translated the whole input, not a query to fit the classes the tool wrote.
+- **It is an upper bound.** The items were picked by the verdict of the judge. A user sees a query that is missing or fails when it runs, and finds one that returns other rows only through the records of the tool. The parts never ran together either: the model translated the whole input, not a query to fit the classes the tool wrote. [`2026-12-27-subscription-after-tool`](../../runs/2026-12-27-subscription-after-tool/findings.md) made both as one process with Fable 5.2 and one attempt a cell, and reached the bound.
 
 ## 2. Three attempts of one model compared with each other
 

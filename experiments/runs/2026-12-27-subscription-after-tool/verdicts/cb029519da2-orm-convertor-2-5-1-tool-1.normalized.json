@@ -1,0 +1,37 @@
+{
+  "attempt": "cb029519da2-orm-convertor-2-5-1-tool-1",
+  "cell": "cb029519da2",
+  "input": "benchmark/ldbc-is4-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcIs4Query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs4",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @messageId bigint = CAST(1374390048303 AS bigint);\n\nSELECT [m].[CreationDate] AS [MessageCreationDate], COALESCE([m].[Content], [m].[ImageFile]) AS [MessageContent]\nFROM [x_cb029519da2_orm_convertor_2_5_1_tool_1_n].[Message] AS [m]\nWHERE [m].[Id] = @messageId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

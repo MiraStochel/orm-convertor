@@ -1,0 +1,305 @@
+cell	input	target	variant	population	stratum
+c27ac0948e8	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c16cc2effb5	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+ca38f9ba0a7	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+c975b870c32	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	model trap|dotnet>java|tables without a primary key
+c6d8d6b2f96	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+ca087e2e882	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+c46c660a71c	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c243eb99112	adversarial-model/EFCore-NHibernate-MF1	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+cf72725e10b	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+c1919a05092	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+c8f76e0d8c7	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+cb9d41029a4	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+c44b3c9cc13	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+c97d2616a48	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+c1d438ba7aa	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+c59180cd987	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c1392eb1922	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+c5266d0198c	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+ca74f1aa699	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	schema	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c7b360e3ebb	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry
+c6d1eb1b9ca	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	schema	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+c983424a00d	adversarial-tool/EFCore-Dapper-T1	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|a whole row per group and code before the query
+ca8be6bdf82	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|LINQ shapes the tool does not carry
+c0c98c3c2e3	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+cbe3d8bf18a	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	schema	adversarial-tool	tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key
+c8d3461ce21	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+cc1e06cb500	adversarial-tool/MyBatis-EFCore-T1	EFCore	schema	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+c59ffe0787b	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	schema	adversarial-tool	tool limit|dotnet>java|a formula and a filtered collection
+c92501e3f35	benchmark/fiben-q103-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c9ab9a78c7b	benchmark/fiben-q11-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+cdbd1052e14	benchmark/fiben-q113-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cb54865377d	benchmark/fiben-q113-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cf087b082f0	benchmark/fiben-q115-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+ccabce5014b	benchmark/fiben-q115-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+ca27fe00123	benchmark/fiben-q116-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cc3a5e48e5c	benchmark/fiben-q117-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+cd0d0d46943	benchmark/fiben-q117-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+c33e1d50e26	benchmark/fiben-q118-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+c7813aa75b5	benchmark/fiben-q124-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+cdf651de482	benchmark/fiben-q130-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+cb50ddac0d4	benchmark/fiben-q135-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+ca616871e92	benchmark/fiben-q137-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+ce0ee8365cf	benchmark/fiben-q137-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+c0ea54c137d	benchmark/fiben-q148-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c0adad30f11	benchmark/fiben-q158-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+cf164d546ae	benchmark/fiben-q160-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+cbc3c1064e5	benchmark/fiben-q161-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c1dbeae0973	benchmark/fiben-q166-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c5736e15f70	benchmark/fiben-q168-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+ccb1046f934	benchmark/fiben-q169-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c9c1ced38db	benchmark/fiben-q182-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c6ce3dbff6a	benchmark/fiben-q182-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+cc47bd53089	benchmark/fiben-q184-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c05325a1bae	benchmark/fiben-q185-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c3aa2067b1d	benchmark/fiben-q186-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c4900f12f10	benchmark/fiben-q186-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+ca63aee0ea8	benchmark/fiben-q199-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c397e443b66	benchmark/fiben-q199-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c1739ae8dcc	benchmark/fiben-q201-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c2289a5497d	benchmark/fiben-q204-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c064be91a68	benchmark/fiben-q211-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+cf4f1a26c81	benchmark/fiben-q211-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+cb76b83886f	benchmark/fiben-q215-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c15a3642a94	benchmark/fiben-q215-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+cf044772267	benchmark/fiben-q22-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c899afe075a	benchmark/fiben-q224-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+ce0765f0eb7	benchmark/fiben-q224-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c37f122d7e2	benchmark/fiben-q232-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+cccd4e46c14	benchmark/fiben-q233-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c82f876442a	benchmark/fiben-q235-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c11bf5d91d7	benchmark/fiben-q235-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c5a3fa44907	benchmark/fiben-q3-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+ca9fbda7cfe	benchmark/fiben-q46-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c8db13dbbc2	benchmark/fiben-q52-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c9a21dc9438	benchmark/fiben-q65-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c89c782f7d1	benchmark/fiben-q82-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c3766300594	benchmark/fiben-q84-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c090f1c36d7	benchmark/fiben-q98-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c04662c06ba	benchmark/ldbc-bi10-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+cd76886e84f	benchmark/ldbc-bi10-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c342adad7a1	benchmark/ldbc-bi10-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+cf2ac832d1e	benchmark/ldbc-bi11-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c56c41ae637	benchmark/ldbc-bi13-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c14252c72a9	benchmark/ldbc-bi18-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c90e5bc2a36	benchmark/ldbc-bi3-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c76194d9474	benchmark/ldbc-bi7-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c9b59a292e9	benchmark/ldbc-bi8-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+cb80356ac52	benchmark/ldbc-bi9-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c82e68f525a	benchmark/ldbc-ic13-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c7d204a2ad5	benchmark/ldbc-ic14-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+c95d9f79db4	benchmark/ldbc-ic2-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c7b9565a10f	benchmark/ldbc-ic5-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+ce513c23e1a	benchmark/ldbc-ic6-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c0ae1ea23ff	benchmark/ldbc-ic6-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+cdd42ba982d	benchmark/ldbc-ic7-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+c2ebd6da7a3	benchmark/ldbc-ic7-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c1c340d3b7c	benchmark/ldbc-ic8-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+cc52f7d1463	benchmark/ldbc-ic9-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+c74e5e9761a	benchmark/ldbc-is1-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c49facf52fe	benchmark/ldbc-is1-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c221bea3447	benchmark/ldbc-is2-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+ce39d42021f	benchmark/ldbc-is2-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+caa6159ca2e	benchmark/ldbc-is3-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+cb029519da2	benchmark/ldbc-is4-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c98e52f3c47	benchmark/ldbc-is4-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c9f91098321	benchmark/ldbc-is5-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c171f07b54d	benchmark/ldbc-is7-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c11dd1541e4	benchmark/ldbc-is7-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+cce0aa7fead	benchmark/sede-s1083024-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c2e1eccf07d	benchmark/sede-s1159016-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|SEDE
+c4887af0d0c	benchmark/sede-s185132-Dapper	EFCore	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c4cb42f8f90	benchmark/sede-s271666-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|SEDE
+c30bfeb381d	benchmark/sede-s401887-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c9e3346666f	benchmark/sede-s41506-Dapper	Hibernate	schema	benchmark	benchmark query|dotnet>java|SEDE
+c75460ef856	benchmark/sede-s64855-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c0c5a0e7de3	benchmark/sede-s664978-Dapper	NHibernate	schema	benchmark	benchmark query|dotnet>dotnet|SEDE
+c314540a0b1	benchmark/sede-s691445-Dapper	MyBatis	schema	benchmark	benchmark query|dotnet>java|SEDE
+ca1bbc4e54c	benchmark/sede-s954670-Dapper	EclipseLink	schema	benchmark	benchmark query|dotnet>java|SEDE
+c65fe417841	external/ambari-EclipseLink	Dapper	schema	external	case study|java>dotnet|ambari
+c1cb52437c8	external/ambari-EclipseLink	EFCore	schema	external	case study|java>dotnet|ambari
+cf08d97c986	external/ambari-EclipseLink	Hibernate	schema	external	case study|java>java|ambari
+c7ea95ce3d6	external/ambari-EclipseLink	MyBatis	schema	external	case study|java>java|ambari
+ca57f6f8acd	external/ambari-EclipseLink	NHibernate	schema	external	case study|java>dotnet|ambari
+ccdd35f8309	external/chinook-Dapper	EFCore	schema	external	case study|dotnet>dotnet|chinook
+c638dd2f89d	external/chinook-Dapper	EclipseLink	schema	external	case study|dotnet>java|chinook
+c371f244274	external/chinook-Dapper	Hibernate	schema	external	case study|dotnet>java|chinook
+cea819e11b9	external/chinook-Dapper	MyBatis	schema	external	case study|dotnet>java|chinook
+cca36e87de0	external/chinook-Dapper	NHibernate	schema	external	case study|dotnet>dotnet|chinook
+ce25aaa6182	external/chinook-EFCore	Dapper	schema	external	case study|dotnet>dotnet|chinook
+c2524653de0	external/chinook-EFCore	EclipseLink	schema	external	case study|dotnet>java|chinook
+c3d0101ff1f	external/chinook-EFCore	Hibernate	schema	external	case study|dotnet>java|chinook
+c731477b188	external/chinook-EFCore	MyBatis	schema	external	case study|dotnet>java|chinook
+c66d1b3a549	external/chinook-EFCore	NHibernate	schema	external	case study|dotnet>dotnet|chinook
+ce52419fe2d	external/cofoundry-EFCore	Dapper	schema	external	case study|dotnet>dotnet|cofoundry
+c0bc6cdbf09	external/cofoundry-EFCore	EclipseLink	schema	external	case study|dotnet>java|cofoundry
+cf47e35625f	external/cofoundry-EFCore	Hibernate	schema	external	case study|dotnet>java|cofoundry
+cf8fa523c96	external/cofoundry-EFCore	MyBatis	schema	external	case study|dotnet>java|cofoundry
+cb2f0f56aed	external/cofoundry-EFCore	NHibernate	schema	external	case study|dotnet>dotnet|cofoundry
+ccbb933c2f2	external/jpetstore-MyBatis	Dapper	schema	external	case study|java>dotnet|jpetstore
+c63c994efce	external/jpetstore-MyBatis	EFCore	schema	external	case study|java>dotnet|jpetstore
+cbbed772bc3	external/jpetstore-MyBatis	EclipseLink	schema	external	case study|java>java|jpetstore
+c715be1a631	external/jpetstore-MyBatis	Hibernate	schema	external	case study|java>java|jpetstore
+cb706197e76	external/jpetstore-MyBatis	NHibernate	schema	external	case study|java>dotnet|jpetstore
+cc30e0502ec	external/keycloak-Hibernate	Dapper	schema	external	case study|java>dotnet|keycloak
+c09dd61bc48	external/keycloak-Hibernate	EFCore	schema	external	case study|java>dotnet|keycloak
+cb4c1cfec02	external/keycloak-Hibernate	EclipseLink	schema	external	case study|java>java|keycloak
+cca15376304	external/keycloak-Hibernate	MyBatis	schema	external	case study|java>java|keycloak
+c54ddf58c55	external/keycloak-Hibernate	NHibernate	schema	external	case study|java>dotnet|keycloak
+c5cc315e687	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+ce102934ced	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+c281b5da252	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+cbd709a0ed1	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input
+c2ac98c8b24	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+cd6de4a82e1	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+c0343bb5948	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+cfb26687089	adversarial-model/Dapper-Hibernate-MF1	Hibernate	after-tool	adversarial-model	model trap|dotnet>java|tables without a primary key
+c4e0ec8313d	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+c5a51c73467	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+cf7bd5a0c94	adversarial-model/EFCore-Dapper-MF1	Dapper	after-tool	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c5441b1a593	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+c5eee3b6bb3	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+c657bfd7ae8	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+cd3121a98c1	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+c3b48a48efc	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+cbf7c3357fe	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+cb6d7539acf	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+c86c1062367	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+c18f7f19410	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c66023f782b	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+cd7d048a1ff	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+c3c85107703	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	after-tool	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+cc9ce7f672d	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry
+c9a1e1e1918	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+cffc39b0cac	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	tool limit|dotnet>dotnet|a whole row per group and code before the query
+c9dd5e95cb2	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	tool limit|dotnet>dotnet|LINQ shapes the tool does not carry
+c8cce70a50c	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+c41183f0903	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key
+c906f6d45d5	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+c081d86ea6a	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+ce7742df557	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	after-tool	adversarial-tool	tool limit|dotnet>java|a formula and a filtered collection
+cd860b8550b	benchmark/fiben-q103-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+cf143946bff	benchmark/fiben-q11-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+cef05ef3a31	benchmark/fiben-q113-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+c27ada313e6	benchmark/fiben-q113-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cd9c531b1d1	benchmark/fiben-q115-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+c19a1ac0eb3	benchmark/fiben-q115-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+c3fb0a64253	benchmark/fiben-q116-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+cd535fc2e8f	benchmark/fiben-q117-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+c9630ead318	benchmark/fiben-q117-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+ca15620eea0	benchmark/fiben-q118-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type N
+c343e06b0b9	benchmark/fiben-q124-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+c2d93a04f3c	benchmark/fiben-q130-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type N
+c2aa0d388a1	benchmark/fiben-q135-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+cc5cd451365	benchmark/fiben-q137-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+ca18bcfc916	benchmark/fiben-q137-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+c29fd871392	benchmark/fiben-q148-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c6f45af26a2	benchmark/fiben-q158-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+ca2a547ab2a	benchmark/fiben-q160-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+c24ba292645	benchmark/fiben-q161-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+cfe2c9892f0	benchmark/fiben-q166-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+c3b33e68f27	benchmark/fiben-q168-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type A
+cb62e8815d3	benchmark/fiben-q169-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type A
+cdf31a6ce6c	benchmark/fiben-q182-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+cdfa46c8859	benchmark/fiben-q182-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+cd9e6ff653c	benchmark/fiben-q184-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c525694d148	benchmark/fiben-q185-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+cf8f377e03f	benchmark/fiben-q186-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c2219ecaf61	benchmark/fiben-q186-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+c166c03b951	benchmark/fiben-q199-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c2b56920545	benchmark/fiben-q199-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+c7b2ffcc804	benchmark/fiben-q201-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type J
+cfe7cc7006f	benchmark/fiben-q204-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type J
+cdbf49511e2	benchmark/fiben-q211-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c7e6c7000d2	benchmark/fiben-q211-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c2c3ed12171	benchmark/fiben-q215-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+cc35d7caa8d	benchmark/fiben-q215-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c8acf1cf460	benchmark/fiben-q22-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+cd7f9975855	benchmark/fiben-q224-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+cd5eb639f5c	benchmark/fiben-q224-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+cb6d0ad2a47	benchmark/fiben-q232-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c133d53b7b2	benchmark/fiben-q233-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c5c040ad88c	benchmark/fiben-q235-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN nested, type JA
+c344f65173e	benchmark/fiben-q235-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN nested, type JA
+c992c744983	benchmark/fiben-q3-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c5426ff0ac0	benchmark/fiben-q46-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+cfd71b48b50	benchmark/fiben-q52-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+cdf2196bedc	benchmark/fiben-q65-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c91905074c3	benchmark/fiben-q82-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+cc7115ffb0c	benchmark/fiben-q84-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|FIBEN non-nested
+c902eef1029	benchmark/fiben-q98-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|FIBEN non-nested
+c7c38c718b0	benchmark/ldbc-bi10-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+cd6333823b1	benchmark/ldbc-bi10-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+cfaacb85ece	benchmark/ldbc-bi10-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c0ba2f72a8f	benchmark/ldbc-bi11-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c015b5b701c	benchmark/ldbc-bi13-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c0269a234b2	benchmark/ldbc-bi3-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+cfb4fda413a	benchmark/ldbc-bi7-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c5b7a164d13	benchmark/ldbc-bi8-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
+c1d5a68e914	benchmark/ldbc-bi9-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB business intelligence
+c5458c5148d	benchmark/ldbc-ic13-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c9f73ca7c6d	benchmark/ldbc-ic14-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+cdd426fd734	benchmark/ldbc-ic2-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c54dabcb47c	benchmark/ldbc-ic5-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c4ac0ea4eaa	benchmark/ldbc-ic6-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+c0fb44d5b1b	benchmark/ldbc-ic6-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+ca7e5b16172	benchmark/ldbc-ic7-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+cae5d67ba82	benchmark/ldbc-ic7-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive complex
+cbb63c4446a	benchmark/ldbc-ic8-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+cc6ce110478	benchmark/ldbc-ic9-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive complex
+c29748dd039	benchmark/ldbc-is1-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c32f7bda89d	benchmark/ldbc-is1-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+ce25a81da12	benchmark/ldbc-is2-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c7d28c894e3	benchmark/ldbc-is2-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c0f07c98612	benchmark/ldbc-is3-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c0b30876745	benchmark/ldbc-is4-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+c9bded56283	benchmark/ldbc-is4-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c8f27ab0067	benchmark/ldbc-is5-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|LDBC SNB interactive short
+c8ddc24fe3a	benchmark/ldbc-is7-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+ccd4067b38a	benchmark/ldbc-is7-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB interactive short
+cce5f33f650	benchmark/sede-s1083024-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|SEDE
+cce3742fc43	benchmark/sede-s1159016-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|SEDE
+c1c4202b41a	benchmark/sede-s185132-Dapper	EFCore	after-tool	benchmark	benchmark query|dotnet>dotnet|SEDE
+cf532333af0	benchmark/sede-s271666-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|SEDE
+c66e5ec86a9	benchmark/sede-s401887-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|SEDE
+c9dba0928df	benchmark/sede-s41506-Dapper	Hibernate	after-tool	benchmark	benchmark query|dotnet>java|SEDE
+cea9455196b	benchmark/sede-s64855-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|SEDE
+cef6f9dcf0f	benchmark/sede-s664978-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|SEDE
+c3f5b3f8936	benchmark/sede-s691445-Dapper	MyBatis	after-tool	benchmark	benchmark query|dotnet>java|SEDE
+c40cb2d38d9	benchmark/sede-s954670-Dapper	EclipseLink	after-tool	benchmark	benchmark query|dotnet>java|SEDE
+c97212be3fc	external/ambari-EclipseLink	Dapper	after-tool	external	case study|java>dotnet|ambari
+c93c78c2207	external/ambari-EclipseLink	EFCore	after-tool	external	case study|java>dotnet|ambari
+cd92e0c3631	external/ambari-EclipseLink	Hibernate	after-tool	external	case study|java>java|ambari
+cb51cddaeb5	external/ambari-EclipseLink	MyBatis	after-tool	external	case study|java>java|ambari
+c4bbf13d26b	external/ambari-EclipseLink	NHibernate	after-tool	external	case study|java>dotnet|ambari
+cef0e3e832a	external/chinook-Dapper	EFCore	after-tool	external	case study|dotnet>dotnet|chinook
+cdfedd360be	external/chinook-Dapper	EclipseLink	after-tool	external	case study|dotnet>java|chinook
+c7f890ecdfd	external/chinook-Dapper	Hibernate	after-tool	external	case study|dotnet>java|chinook
+c77994c76cb	external/chinook-Dapper	MyBatis	after-tool	external	case study|dotnet>java|chinook
+c37a40c36ab	external/chinook-Dapper	NHibernate	after-tool	external	case study|dotnet>dotnet|chinook
+c4d2a75d70d	external/chinook-EFCore	Dapper	after-tool	external	case study|dotnet>dotnet|chinook
+c0dcf90e430	external/chinook-EFCore	EclipseLink	after-tool	external	case study|dotnet>java|chinook
+c567f339b7f	external/chinook-EFCore	Hibernate	after-tool	external	case study|dotnet>java|chinook
+cbbf7849d95	external/chinook-EFCore	MyBatis	after-tool	external	case study|dotnet>java|chinook
+c50a0592d78	external/chinook-EFCore	NHibernate	after-tool	external	case study|dotnet>dotnet|chinook
+ca7aa0ed4cb	external/cofoundry-EFCore	Dapper	after-tool	external	case study|dotnet>dotnet|cofoundry
+c064169544c	external/cofoundry-EFCore	EclipseLink	after-tool	external	case study|dotnet>java|cofoundry
+cf33acf6af4	external/cofoundry-EFCore	Hibernate	after-tool	external	case study|dotnet>java|cofoundry
+c952f220237	external/cofoundry-EFCore	MyBatis	after-tool	external	case study|dotnet>java|cofoundry
+c3e506c308d	external/cofoundry-EFCore	NHibernate	after-tool	external	case study|dotnet>dotnet|cofoundry
+c20bc36e602	external/jpetstore-MyBatis	Dapper	after-tool	external	case study|java>dotnet|jpetstore
+c1045d4a7de	external/jpetstore-MyBatis	EFCore	after-tool	external	case study|java>dotnet|jpetstore
+c600afca744	external/jpetstore-MyBatis	EclipseLink	after-tool	external	case study|java>java|jpetstore
+cf613b88e31	external/jpetstore-MyBatis	Hibernate	after-tool	external	case study|java>java|jpetstore
+c7569e3e036	external/jpetstore-MyBatis	NHibernate	after-tool	external	case study|java>dotnet|jpetstore
+c0c8ad81b4c	external/keycloak-Hibernate	Dapper	after-tool	external	case study|java>dotnet|keycloak
+ca71760b003	external/keycloak-Hibernate	EFCore	after-tool	external	case study|java>dotnet|keycloak
+cf6fb3802b6	external/keycloak-Hibernate	EclipseLink	after-tool	external	case study|java>java|keycloak
+c17a1fc26cb	external/keycloak-Hibernate	MyBatis	after-tool	external	case study|java>java|keycloak
+c0bac7d09a9	external/keycloak-Hibernate	NHibernate	after-tool	external	case study|java>dotnet|keycloak
+c0cb9ba588d	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+c31175c634d	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+cb6d5816998	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+cd882751fc9	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input
+ca3860b2d9f	benchmark/ldbc-bi18-Dapper	NHibernate	after-tool	benchmark	benchmark query|dotnet>dotnet|LDBC SNB business intelligence
