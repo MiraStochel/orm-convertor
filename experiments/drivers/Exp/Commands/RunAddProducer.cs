@@ -7,14 +7,16 @@ namespace Experiments.Drivers;
 /// summary. It gets the cells of the run with the prompts and hashes the run holds, under the same
 /// templates and the same judge. The manifest records the addition, with its date and the commit of
 /// the folder, so that a summary tells a producer added later from one frozen with the run.
+/// With `--after-tool` the producer joins the models of the variant `after-tool`: it gets no row of
+/// the cells sampled, and `exp after-tool` adds its rows over the prompts the run holds.
 /// </summary>
 internal static class RunAddProducer
 {
     public static readonly Command Command = new(
         "run add-producer",
-        "run add-producer <run folder> --producers <key,key…> [--attempts <n>] [--skip-producer-check]",
+        "run add-producer <run folder> --producers <key,key…> [--attempts <n>] [--after-tool] [--skip-producer-check]",
         ["producers", "attempts"],
-        ["skip-producer-check"],
+        ["skip-producer-check", "after-tool"],
         Run);
 
     private static int Run(Arguments arguments, Context context)
@@ -49,6 +51,19 @@ internal static class RunAddProducer
         }
 
         ProducerFile.RefuseChecks(layout, producers, manifest["isRehearsal"]?.ToString() == "true");
+
+        // A model of the variant after-tool completes the translation of the tool and has no attempt of its own over the cells sampled.
+        JsonObject? afterTool = null;
+        if (arguments.Flag("after-tool"))
+        {
+            afterTool = (manifest["afterTool"] as JsonObject)?["models"] as JsonObject
+                ?? throw new ExpException($"{run.Name} has no variant {Renderer.AfterTool}: --after-tool adds a model to a run made with `exp run init --after-tool`.");
+            if (producers.FirstOrDefault(producer => RunInit.IsTool(layout, producer)) is { } tool)
+            {
+                throw new ExpException($"--after-tool takes models, and {tool} is a tool.");
+            }
+        }
+
         var cells = run.Cells();
         using var guard = Tsv.Lock(run.LedgerFile);
         var ledger = run.ReadLedger();
@@ -79,7 +94,7 @@ internal static class RunAddProducer
             texts[cell.Id] = text;
         }
 
-        var plans = producers.Select(producer => RunInit.RowPlan.Of(layout, producer, attempts)).ToList();
+        var plans = producers.Select(producer => RunInit.RowPlan.Of(layout, producer, afterTool is null ? attempts : 0)).ToList();
         var before = ledger.Rows.Count;
         var rows = RunInit.AddRows(ledger, cells, plans, cell => texts[cell.Id]);
         var lines = new StringWriter();
@@ -102,6 +117,11 @@ internal static class RunAddProducer
         foreach (var producer in producers)
         {
             producerList.Add(producer);
+            if (afterTool is not null)
+            {
+                afterTool[producer] = attempts;
+            }
+
             added.Add(new JsonObject
             {
                 ["producer"] = producer,
@@ -121,6 +141,11 @@ internal static class RunAddProducer
         if (repairCells > 0)
         {
             context.Out.WriteLine($"{repairCells} cells of the variant {Renderer.Repair} got no rows: `exp repair` adds them once the first attempts of the producer are made and judged.");
+        }
+
+        if (afterTool is not null)
+        {
+            context.Out.WriteLine($"{string.Join(", ", producers)}: no rows yet. `exp after-tool` adds them over the cells of the variant {Renderer.AfterTool}.");
         }
 
         context.Out.WriteLine($"{run.Name}: {string.Join(", ", producers)} added on {context.Date}, {ledger.Rows.Count - before} rows in the ledger, {attempts} attempts per cell.");

@@ -2,6 +2,10 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry is brief: what changed and why, in a sentence or two. The results and the numbers of a run are in its folder, not here.
 
+## 2026-12-29
+
+- `exp run add-producer --after-tool` and `exp after-tool` (`METHODOLOGY.md` 4.7 and 10.1): a model joins the variant `after-tool` of a run that exists and gets the prompts the run holds. Reason: an added producer got rows of `schema` alone, so a second model could not complete the same translations of the tool.
+
 ## 2026-12-28
 
 - The channel `api-batch` (protocol `anthropic-batch` of `attempt`, three producer files, `METHODOLOGY.md` 5.5, 7, 8 and 12): the runs of version 2 over the API go through the vendor's batches, at half the price and without a time of the model. Reason: the operator's choice; correctness and tokens need no clock. No run made before is concerned.

@@ -11,6 +11,8 @@ namespace Experiments.Drivers;
 /// is wrong (<see cref="ToolFindings"/>) gets one prompt: the prompt of `schema`, the reply of the tool
 /// and what the user sees. Every other cell keeps the translation of the tool: its rows are carried, with
 /// no time and no cost. So the variant has the cells of `schema` and says what the two reach together.
+/// A model added later (`exp run add-producer --after-tool`) gets the rows of the cells that are there:
+/// the prompt the run holds for a cell, or the translation of the tool where the cell has none.
 /// </summary>
 internal static class AfterTool
 {
@@ -50,18 +52,24 @@ internal static class AfterTool
         using var guard = Tsv.Lock(run.LedgerFile);
         var ledger = run.ReadLedger();
         var known = cells.Select(cell => cell.Id).ToHashSet(StringComparer.Ordinal);
+        var rowsOf = ledger.Rows.Select(row => (row["cell"], row["producer"])).ToHashSet();
         var problems = new List<string>();
         var newCells = new List<Cell>();
         var prompts = new List<(string File, string Text)>();
         var copies = new List<(string From, string To)>();
-        int waiting = 0, carried = 0, present = 0, sent = 0;
+        int waiting = 0, carried = 0, present = 0, sent = 0, joined = 0;
         foreach (var cell in cells.Where(cell => cell.Variant == Renderer.Schema))
         {
             var id = Cell.IdOf(cell.Input, cell.Target, Renderer.AfterTool);
-            if (known.Contains(id))
+            var there = known.Contains(id);
+            var lacking = models.Where(model => !rowsOf.Contains((id, model.Key))).ToList();
+            if (there)
             {
                 present++;
-                continue;
+                if (lacking.Count == 0)
+                {
+                    continue;
+                }
             }
 
             var first = ledger.Rows.FirstOrDefault(row => row["cell"] == cell.Id && row["producer"] == tool && row["n"] == "1")
@@ -75,36 +83,60 @@ internal static class AfterTool
             }
 
             string? prompt = null;
-            try
+            if (there)
             {
-                var reply = Text.Read(run.Reply(attempt));
-                var items = Inputs.Load(inputsRoot, cell.Input, frameworks).Items.Select(item => (item.Name, item.Query)).ToList();
-                var findings = ToolFindings.Of(Text.Read(verdict), reply, items);
-                if (findings.NeedsModel)
+                // A model added later: the cell keeps what it holds, its prompt or the translation of the tool.
+                if (File.Exists(run.Prompt(id)))
                 {
-                    var firstPrompt = run.PromptOf(first);
-                    if (!File.Exists(firstPrompt) || Text.Sha256OfTextFile(firstPrompt) != first["promptSha256"])
+                    prompt = Text.Read(run.Prompt(id));
+                    var recorded = ledger.Rows.Where(row => row["cell"] == id && row["promptSha256"].Length > 0).Select(row => row["promptSha256"]).Distinct(StringComparer.Ordinal).ToList();
+                    if (recorded.Count != 1 || recorded[0] != Text.Sha256(prompt))
                     {
-                        throw new ExpException($"its prompt {Path.GetFileName(firstPrompt)} is missing or does not have the hash of the ledger.");
+                        problems.Add($"{id}: its prompt does not have the hash its rows record. The cell got no rows.");
+                        continue;
                     }
+                }
+                else if (ledger.Rows.Any(row => row["cell"] == id && row["promptSha256"].Length > 0))
+                {
+                    problems.Add($"{id}: its prompt prompts/{id}.md is missing. The cell got no rows.");
+                    continue;
+                }
 
-                    prompt = renderer.RenderRepair(template, Text.Read(firstPrompt), reply, findings.Text, id);
+                joined++;
+            }
+            else
+            {
+                try
+                {
+                    var reply = Text.Read(run.Reply(attempt));
+                    var items = Inputs.Load(inputsRoot, cell.Input, frameworks).Items.Select(item => (item.Name, item.Query)).ToList();
+                    var findings = ToolFindings.Of(Text.Read(verdict), reply, items);
+                    if (findings.NeedsModel)
+                    {
+                        var firstPrompt = run.PromptOf(first);
+                        if (!File.Exists(firstPrompt) || Text.Sha256OfTextFile(firstPrompt) != first["promptSha256"])
+                        {
+                            throw new ExpException($"its prompt {Path.GetFileName(firstPrompt)} is missing or does not have the hash of the ledger.");
+                        }
+
+                        prompt = renderer.RenderRepair(template, Text.Read(firstPrompt), reply, findings.Text, id);
+                    }
+                }
+                catch (Exception exception) when (exception is ExpException or InvalidDataException)
+                {
+                    problems.Add($"{attempt}: {exception.Message}");
+                    continue;
+                }
+
+                newCells.Add(cell with { Id = id, Variant = Renderer.AfterTool });
+                if (prompt is not null)
+                {
+                    prompts.Add((id + ".md", prompt));
+                    sent++;
                 }
             }
-            catch (Exception exception) when (exception is ExpException or InvalidDataException)
-            {
-                problems.Add($"{attempt}: {exception.Message}");
-                continue;
-            }
 
-            newCells.Add(cell with { Id = id, Variant = Renderer.AfterTool });
-            if (prompt is not null)
-            {
-                prompts.Add((id + ".md", prompt));
-                sent++;
-            }
-
-            foreach (var (model, count) in models)
+            foreach (var (model, count) in lacking)
             {
                 for (var n = 1; n <= (int)count!; n++)
                 {
@@ -148,6 +180,10 @@ internal static class AfterTool
         if (newCells.Count > 0)
         {
             Cell.Table([.. cells, .. newCells]).Write(run.CellsFile);
+        }
+
+        if (waiting + carried > 0)
+        {
             ledger.Write(run.LedgerFile);
         }
 
@@ -157,6 +193,7 @@ internal static class AfterTool
         }
 
         context.Out.WriteLine($"{run.Name}: {newCells.Count} cells of the variant {Renderer.AfterTool} added, {sent} with a request, {newCells.Count - sent} that keep the translation of {tool}; {waiting} rows wait, {carried} carried; {present} cells were there"
+            + (joined > 0 ? $", {joined} of them got the rows of a model added later" : string.Empty)
             + (problems.Count > 0 ? $"; {problems.Count} cells skipped." : "."));
         return problems.Count > 0 ? 1 : 0;
     }

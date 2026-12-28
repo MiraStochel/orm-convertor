@@ -141,6 +141,7 @@ A repair round and the tool `check` show a producer what a user who has the judg
 - The answer is the whole translation again, so the judge judges one artifact and nothing is merged. An item that was right in the tool's translation and is wrong in the answer is therefore possible, and is counted.
 - A cell the rule does not send is carried: its row keeps the reply of the tool, with no time and no cost. So the variant has the cells and the denominators of `schema`. Time and cost are those of the requests to the model alone.
 - The rule, the models and the template are written into `run.json` before the first attempt of the tool. The rule was written after the results of the tool over the same cells were known, so that it finds every wrong item there does not say how often it does elsewhere.
+- A model added later (10.1) is written into `run.json` at its addition. It gets the cells as they stand: the prompt the run holds for a cell, or the translation of the tool where the cell was not sent.
 
 ## 5. Channels
 
@@ -365,6 +366,7 @@ A producer may join a run after its freeze, after its judging or after its summa
 - Its times are compared only with times measured at the same site, and with those of the tool only where the tool was timed there.
 - It is reported with the date of its attempts and marked as added in the summary. It may have seen what the run published (3.4).
 - A repair round that exists gets its rows through `exp repair` once its first attempts are judged, from the same variant with the same template. A protocol that does not serve `tools` gets no row of it.
+- A model that joins the variant `after-tool` (4.7) gets no row of `schema`. `exp after-tool` gives it the rows of the cells of the variant, with the prompts the run holds.
 - Its attempts are made, and judged, against the inputs of the commit of the run, as those of the producers frozen with it: the cells, the prompts and the inputs are the run's, whatever the inputs of the working tree hold at the addition.
 - Nothing of the run changes: no cell, no prompt, no row of another producer.
 

@@ -267,7 +267,7 @@ internal static class RunInit
     }
 
     /// <summary>Whether the file of the producer says that it is the tool.</summary>
-    private static bool IsTool(Layout layout, string producer) => ProducerFile.Read(layout, producer)?["kind"]?.ToString() == "tool";
+    internal static bool IsTool(Layout layout, string producer) => ProducerFile.Read(layout, producer)?["kind"]?.ToString() == "tool";
 
     /// <summary>
     /// What the manifest of every run says of the help of a model in the tool and the judges

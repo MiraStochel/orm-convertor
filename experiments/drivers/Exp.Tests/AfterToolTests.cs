@@ -166,5 +166,45 @@ public class AfterToolTests
         Assert.Contains($"the derived prompts of {schema.Count} cells verified.", workspace.Out.ToString());
         Assert.Equal(0, workspace.Exp("summary", run.Folder, "--allow-unjudged"));
         Assert.Contains("completes the translation `tool` made of the same input and target under `schema`", File.ReadAllText(run.SummaryFile));
+
+        // A model added later: refused for a tool and in a run without the variant, then no row of the cells sampled.
+        Assert.Equal(0, Init("plain", "--producers", "tool,model-a"));
+        Assert.Equal(2, workspace.Exp("run", "add-producer", workspace.PathOf("runs", "plain"), "--producers", "model-b", "--after-tool"));
+        Assert.Contains("plain has no variant after-tool", workspace.Error.ToString());
+        Assert.Equal(2, workspace.Exp("run", "add-producer", run.Folder, "--producers", "tool", "--after-tool"));
+        Assert.Contains("--after-tool takes models, and tool is a tool.", workspace.Error.ToString());
+        var cellsBefore = File.ReadAllText(run.CellsFile);
+        Assert.Equal(0, workspace.Exp("run", "add-producer", run.Folder, "--producers", "model-b", "--attempts", "1", "--after-tool"));
+        Assert.Contains("model-b: no rows yet. `exp after-tool` adds them", workspace.Out.ToString());
+        Assert.DoesNotContain(run.ReadLedger().Rows, row => row["producer"] == "model-b");
+        manifest = run.ReadManifest();
+        Assert.Equal((2, 1), (manifest["afterTool"]!["models"]!["model-a"]!.GetValue<int>(), manifest["afterTool"]!["models"]!["model-b"]!.GetValue<int>()));
+        Assert.Equal("model-b", manifest["addedProducers"]!.AsArray().Single()!["producer"]!.GetValue<string>());
+
+        // It gets the cells that are there: the prompt the run holds, or the translation of the tool. Nothing else changes.
+        Assert.Equal(0, workspace.Exp("after-tool", run.Folder));
+        Assert.Contains($"0 cells of the variant after-tool added, 0 with a request, 0 that keep the translation of tool; 1 rows wait, {schema.Count - 1} carried; {schema.Count} cells were there, {schema.Count} of them got the rows of a model added later.", workspace.Out.ToString());
+        Assert.Equal(cellsBefore, File.ReadAllText(run.CellsFile));
+        Assert.Equal(prompt, Text.Read(run.Prompt(id)));
+        var joined = run.ReadLedger().Rows.Where(row => row["producer"] == "model-b").ToList();
+        Assert.Equal(schema.Count, joined.Count);
+        var asked = Assert.Single(joined, row => row["status"].Length == 0);
+        Assert.Equal(($"{id}-model-b-1", id + ".md", Text.Sha256(prompt)), (asked["attempt"], asked["prompt"], asked["promptSha256"]));
+        Assert.All(joined.Where(row => row != asked), row =>
+        {
+            Assert.True(Ledger.Carried(row));
+            Assert.StartsWith("FILE: Shop.cs", File.ReadAllText(run.Reply(row["attempt"])));
+        });
+
+        // A prompt that changed since: the cell gets no rows. A further call adds nothing.
+        var rows = run.ReadLedger().Rows.Count;
+        Assert.Equal(0, workspace.Exp("after-tool", run.Folder));
+        Assert.Equal(rows, run.ReadLedger().Rows.Count);
+        File.WriteAllText(workspace.PathOf("producers", "model-d.json"), File.ReadAllText(workspace.PathOf("producers", "model-b.json")).Replace("model-b", "model-d"));
+        Assert.Equal(0, workspace.Exp("run", "add-producer", run.Folder, "--producers", "model-d", "--attempts", "1", "--after-tool"));
+        File.AppendAllText(run.Prompt(id), "changed\n");
+        Assert.Equal(1, workspace.Exp("after-tool", run.Folder));
+        Assert.Contains($"{id}: its prompt does not have the hash its rows record. The cell got no rows.", workspace.Out.ToString());
+        Assert.Equal(schema.Count - 1, run.ReadLedger().Rows.Count(row => row["producer"] == "model-d"));
     }
 }

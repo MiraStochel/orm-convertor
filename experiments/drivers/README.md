@@ -113,6 +113,7 @@ exp run init runs/2026-12-26-rehearsal-subscription-no-schema --cells work/rehea
   --attempts 1 --producers $tool,claude-fable-5-2-subscription --as-rehearsal
 exp run init runs/<date>-subscription-no-schema --cells work/subscription-no-schema.tsv --protocol 2 --attempts 1 \
   --producers $tool,claude-fable-5-2-subscription --rehearsal runs/2026-12-26-rehearsal-subscription-no-schema
+exp run add-producer runs/<date>-subscription-no-schema --producers claude-opus-5-6-subscription --attempts 1   # a second model (10.1)
 
 # The effort of a model and the variant caution, three attempts a cell, over the cells of the run with three attempts, which holds
 # Opus 5.6 at high in schema for both. Two runs, because every producer of a run gets all of its cells.
@@ -130,6 +131,9 @@ exp sample --all external,adversarial-model,adversarial-tool,untranslatable --po
 exp run init runs/<date>-subscription-after-tool --cells work/subscription-after-tool.tsv --protocol 2 --attempts 1 \
   --producers $tool --after-tool claude-fable-5-2-subscription --no-rehearsal "<reason>"
 exp after-tool runs/<date>-subscription-after-tool   # once the tool's attempts are made and judged; then attempt make and exp judge again
+# A second model of the variant joins the run (10.1) and gets the prompts the run holds.
+exp run add-producer runs/<date>-subscription-after-tool --producers claude-opus-5-6-subscription --attempts 1 --after-tool
+exp after-tool runs/<date>-subscription-after-tool   # then attempt make and exp judge
 
 # A second vendor, to any of the runs, after a rehearsal of its own.
 exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --attempts 3
@@ -208,10 +212,11 @@ The unit of the draw is a pair of an input and a target. Its stratum is the popu
 
 `outcomeBasis` is `normalized`: the outcome of an item is read from the verdict after normalization, the one producers are compared on (METHODOLOGY 6.4). `--outcome-basis received` writes `received` instead and adds the deviation to `deviations`. Every producer needs its file `producers/<key>.json` (`--skip-producer-check` lifts this). The template of a variant is `<variant>-1` unless `--templates schema=schema-2,…` names another. `--inputs <root>` names another folder of inputs. A list of cells with the variant `repair` is refused.
 
-**`exp run add-producer <run folder> --producers <key,key…> [--attempts <n>]`** adds a producer to a run that exists, after its freeze or after its summary (METHODOLOGY 10.1).
+**`exp run add-producer <run folder> --producers <key,key…> [--attempts <n>] [--after-tool]`** adds a producer to a run that exists, after its freeze or after its summary (METHODOLOGY 10.1).
 
 - Every cell of the run gets the rows of the producer, cell by cell, with `n` from 1 to `--attempts` (default: `attemptsPerCell` of the run). A row names the prompt file of the cell and the hash the other rows of the cell record. A prompt file that is missing, or whose hash is not the one its rows record, stops the command and nothing is written.
 - A cell of `repair` gets no row: `exp repair` adds the rows of the producer once its first attempts are made and judged, from the variant and with the template the run records. A cell of `tools` gets none where the protocol of the producer does not serve it, and a cell whose prompt is longer than its `maxPromptCharacters` none either, as in `exp run init`. A line says each.
+- `--after-tool` adds the producers as models of the variant `after-tool`, in a run made with `exp run init --after-tool`: they get no row of the cells sampled, `afterTool.models` of `run.json` gets each with `--attempts`, and `exp after-tool` adds their rows. A tool is refused, and so is a run without the variant.
 - A producer that the manifest lists or that has a row is refused, and so is one without a file (`--skip-producer-check` lifts the second).
 - `run.json` gets the producer at the end of `producers`, its file copied whole into `producerSettings`, its cutoff in `trainingCutoffs`, its excluded cells in `excludedCells`, and an entry in `addedProducers`: `producer`, `date` (`--date`), `commit` and `treeClean` of the folder at the addition, `attempts`. Nothing else of the run changes. The ledger is written under the lock the attempt driver holds.
 
@@ -344,7 +349,7 @@ For every row of the ledger whose cell has the variant `--from`:
 
 **`exp after-tool <run folder> [--inputs <root>]`** adds the cells and rows of the variant `after-tool` (METHODOLOGY 4.7) in a run made with `--after-tool`, after the tool's attempts are judged. For every cell of `schema`:
 
-1. The cell of the same input and target under `after-tool` is added to `cells.tsv`, with the rows of every model the manifest names. A cell that is there already is left as it is.
+1. The cell of the same input and target under `after-tool` is added to `cells.tsv`, with the rows of every model the manifest names. A cell that is there already keeps its row in `cells.tsv` and its prompt. A model the manifest names that has no row of it, one added by `exp run add-producer --after-tool`, gets its rows: with the prompt of the cell, whose hash is checked against the rows there, or carried as in step 4 where the cell has no prompt.
 2. A cell whose first attempt of the tool is not made, has no reply or is not judged after normalization is listed and skipped, and the exit code is 1. A later call adds it.
 3. Where the rule sends the cell to the model, it gets `prompts/<cell>.md`, rendered from the template with the prompt of `schema`, the reply of the tool and what a user sees of it (FORMATS 6.4), and its rows wait.
 4. Otherwise its rows are carried: the reply and `records.json` of the tool byte for byte, its `model`, `version`, `channel` and `status`, no time, no tokens, no cost, and the note `carried from <attempt>: <reason>`.
