@@ -210,13 +210,13 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 | `cell`, `prompt`, `promptSha256`, `n` | the cell, the name of the prompt file in `prompts/`, its hash, the number of the attempt |
 | `producer` | key of a file in `producers/` |
 | `model`, `version` | as the channel reported them |
-| `channel`, `frontend` | `api`, `local`, `subscription`, `web` or `tool`, and the client or site |
+| `channel`, `frontend` | `api`, `api-batch`, `local`, `subscription`, `web` or `tool`, and the client or site |
 | `site` | where the attempt was made |
-| `startedUtc`, `seconds`, `secondsToFirstToken` | timing |
+| `startedUtc`, `seconds`, `secondsToFirstToken` | timing. For the channel `api-batch` only `startedUtc`, taken just before its first batch is sent |
 | `tokensIn`, `tokensOut`, `tokensReasoning`, `tokensCacheRead`, `tokensCacheWrite` | empty where the channel shows none. `tokensIn` includes the tokens read from and written to a cache. |
-| `costUsd`, `costBasis` | `billed`, `list price`, `machine` or empty. For the channel `subscription`, `list price` is a list-price equivalent |
+| `costUsd`, `costBasis` | `billed`, `list price`, `machine` or empty. For the channel `subscription`, `list price` is a list-price equivalent; for `api-batch` it is the vendor's price list for batches |
 | `status` | `ok`, `truncated` (cut at the output cap, or by the time bound after the output began: the text received is the reply), `refused` (the driver or the import did not accept the attempt), `failed` (no reply, for a cause of the infrastructure; the note begins with `cause: …`). Empty: not made yet. A start without a status is an interrupted request. |
-| `note` | deviations, `unverified context`. A repeated attempt keeps the sums of its earlier requests at the head: `earlier requests: <f> failed, <r> refused, <i> interrupted, tokensIn <n>, tokensOut <n>, costUsd <x>[, unknown <k>]`; k of these requests have no tokens on record and the sums leave them out, which are written empty where no earlier request has any. A row of `subscription` carries `client cost <x>`, the cost the client reports with its cache pricing. A row of `tools` carries `requests <n>, check <k>, search_documentation <m>, tool seconds <x>` (a count for every tool of the driver, by its name). A carried row begins with `carried from <attempt>: <reason>`. |
+| `note` | deviations, `unverified context`. A repeated attempt keeps the sums of its earlier requests at the head: `earlier requests: <f> failed, <r> refused, <i> interrupted, tokensIn <n>, tokensOut <n>, costUsd <x>[, unknown <k>]`; k of these requests have no tokens on record and the sums leave them out, which are written empty where no earlier request has any. A row of `api-batch` carries `batch <id>` for every batch it was in. A row of `subscription` carries `client cost <x>`, the cost the client reports with its cache pricing. A row of `tools` carries `requests <n>, check <k>, search_documentation <m>, tool seconds <x>` (a count for every tool of the driver, by its name). A carried row begins with `carried from <attempt>: <reason>`. |
 
 - An attempt of `tools`: the tokens are the sums over its requests, `seconds` the whole loop with the tools, `secondsToFirstToken` that of the first request.
 - A row of `repair` with something to repair has `prompt` = `<attempt>.md` and the hash of that file, and waits like any other row. A carried row has no `prompt`, no hash, no time, no tokens and no cost. It keeps `model`, `version`, `channel`, `frontend`, `site` and `status` of its first attempt, and its folder holds the first `reply.md` (and `records.json`) byte for byte. It was no request and is never made again.
@@ -301,8 +301,8 @@ The feedback of `after-tool` (`drivers/Exp/Core/ToolFindings.cs`) is another tex
 {
   "note": "…",
   "key": "…", "kind": "model | tool",
-  "channel": "api | local | subscription | web | tool",
-  "protocol": "openai | anthropic | client | manual | orm-convertor-http",
+  "channel": "api | api-batch | local | subscription | web | tool",
+  "protocol": "openai | anthropic | anthropic-batch | client | manual | orm-convertor-http",
   "url": "…", "model": "…", "version": "…", "trainingCutoff": "2026-06",
   "temperature": 0, "maxTokens": 0, "effort": "…", "seed": null, "maxPromptCharacters": 0,
   "servesTools": true, "check": false,
@@ -314,7 +314,7 @@ The feedback of `after-tool` (`drivers/Exp/Core/ToolFindings.cs`) is another tex
 }
 ```
 
-`key` is the key of the producer, the name of the file. An API key is never in the file. A field that does not apply is left out. `trainingCutoff` is a month or a day as the vendor states it. `maxPromptCharacters` is the longest rendered prompt the producer takes. `servesTools`: `false` for a model whose vendor gives it no tool calls over the protocol; it then gets no cell of `tools`. `check`: `true` for a build that is no released version; the producer then takes part in rehearsals alone. `prices.above` is an optional higher tier: a request whose input tokens are above `inputTokens` is priced at its prices as a whole, each request on its own. `note` is free text no program reads; a file of `manual` holds the operator's rules in it. The fields of `extra` per protocol are in `producers/README.md`. Among them, for `openai` and `anthropic`, `extra.maxToolCalls`: the bound of tool calls of one attempt of the variant `tools`, default 10, never sent to the model.
+`key` is the key of the producer, the name of the file. An API key is never in the file. A field that does not apply is left out. `trainingCutoff` is a month or a day as the vendor states it. `maxPromptCharacters` is the longest rendered prompt the producer takes. `servesTools`: `false` for a model whose vendor gives it no tool calls over the protocol; it then gets no cell of `tools`. `check`: `true` for a build that is no released version; the producer then takes part in rehearsals alone. `prices.above` is an optional higher tier: a request whose input tokens are above `inputTokens` is priced at its prices as a whole, each request on its own. `note` is free text no program reads; a file of `manual` holds the operator's rules in it. The fields of `extra` per protocol are in `producers/README.md`. Among them, for `openai`, `anthropic` and `anthropic-batch`, `extra.maxToolCalls`: the bound of tool calls of one attempt of the variant `tools`, default 10, never sent to the model.
 
 ## 8. The judge
 

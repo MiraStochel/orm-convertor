@@ -34,8 +34,11 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
                + (Known ? $"tokensIn {TokensIn}, tokensOut {TokensOut}, costUsd {Text.Money(CostUsd)}" : "tokensIn , tokensOut , costUsd ")
                + (Unknown > 0 ? $", unknown {Unknown}" : string.Empty);
 
-        /// <summary>The history of a row as it stands, with the request the row itself records added to it.</summary>
-        public static History Of(TsvRow row)
+        /// <summary>
+        /// The history of a row as it stands, with the request the row itself records added to it.
+        /// <paramref name="held"/>: the request of a start without a status is not lost, its batch is on record and its result is still to come.
+        /// </summary>
+        public static History Of(TsvRow row, bool held = false)
         {
             var match = Earlier().Match(row["note"]);
             var history = new History(0, 0, 0, 0, 0, 0m);
@@ -66,7 +69,7 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
                 AttemptOutcome.Failed => Sent(history with { Failed = history.Failed + 1 }),
                 AttemptOutcome.Refused => Sent(history with { Refused = history.Refused + 1 }),
                 // A start without a status: the driver was stopped while the request was out. Its tokens are unknown.
-                "" when row["startedUtc"].Length > 0 => history with { Interrupted = history.Interrupted + 1, Unknown = history.Unknown + 1 },
+                "" when row["startedUtc"].Length > 0 && !held => history with { Interrupted = history.Interrupted + 1, Unknown = history.Unknown + 1 },
                 _ => history,
             };
         }
@@ -111,6 +114,7 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
         {
             Producer.OpenAi => new OpenAiChannel(producer),
             Producer.Anthropic => new AnthropicChannel(producer),
+            Producer.AnthropicBatch => new AnthropicBatchChannel(producer),
             Producer.Client => new ClientChannel(producer),
             Producer.Tool => new ToolChannel(producer),
             "manual" => throw new DriverException($"{producer.File}: the protocol manual has no driver. Its attempts are made by a person."),
@@ -124,7 +128,7 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
         var toolRows = waiting.Where(row => cells?.GetValueOrDefault(row["cell"])?.Variant == ToolsVariant).ToList();
         if (toolRows.Count > 0 && !channel.ServesTools)
         {
-            throw new DriverException($"{toolRows.Count} attempts of {producer.Key} are of the variant {ToolsVariant}, which the protocol {producer.Protocol} does not serve: its requests carry no tools of the driver. The variant is made over the protocols openai and anthropic.");
+            throw new DriverException($"{toolRows.Count} attempts of {producer.Key} are of the variant {ToolsVariant}, which the protocol {producer.Protocol} does not serve: its requests carry no tools of the driver. The variant is made over the protocols openai, anthropic and anthropic-batch.");
         }
 
         if (toolRows.Count > 0 && !producer.ServesTools)
@@ -182,6 +186,29 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
         run.WriteWork("logs", $"make-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{producer.Key}.txt",
             $"producer {producer.Key}\nsite {options.Site}\nseed {seed?.ToString(CultureInfo.InvariantCulture) ?? "none (order of the ledger)"}\nattempts waiting {waiting.Count}\n");
 
+        AttemptRequest RequestOf(TsvRow row) => new()
+        {
+            Attempt = row["attempt"],
+            CellId = row["cell"],
+            Run = run,
+            Options = options,
+            PromptBytes = channel.SendsPrompt ? Prompt(run, row, prompts[row["attempt"]]) : null,
+            Cell = cells?.GetValueOrDefault(row["cell"]),
+            Tools = judge is not null && corpus is not null && cells?.GetValueOrDefault(row["cell"]) is { Variant: ToolsVariant } toolCell
+                ? new ToolContext(run, row["attempt"], toolCell, judge, corpus)
+                : null,
+            Siblings = [.. table.Rows
+                .Where(other => other["cell"] == row["cell"] && other["producer"] == producer.Key && other["attempt"] != row["attempt"])
+                .Select(other => other["attempt"])
+                .Where(other => File.Exists(Path.Combine(run.AttemptDirectory(other), "reply.md")))
+                .Order(StringComparer.Ordinal)],
+        };
+
+        if (channel is AnthropicBatchChannel batches)
+        {
+            return await InBatchesAsync(batches, run, producer, ledger, waiting, most, RequestOf, forbidden, cancellation);
+        }
+
         var made = 0;
         var failures = 0;
         var refusals = 0;
@@ -213,30 +240,11 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
             }
 
             var history = History.Of(current);
-            var request = new AttemptRequest
-            {
-                Attempt = attempt,
-                CellId = row["cell"],
-                Run = run,
-                Options = options,
-                PromptBytes = channel.SendsPrompt ? Prompt(run, row, prompts[attempt]) : null,
-                Cell = cells?.GetValueOrDefault(row["cell"]),
-                Tools = judge is not null && corpus is not null && cells?.GetValueOrDefault(row["cell"]) is { Variant: ToolsVariant } toolCell
-                    ? new ToolContext(run, attempt, toolCell, judge, corpus)
-                    : null,
-                Siblings = [.. table.Rows
-                    .Where(other => other["cell"] == row["cell"] && other["producer"] == producer.Key && other["attempt"] != attempt)
-                    .Select(other => other["attempt"])
-                    .Where(other => File.Exists(Path.Combine(run.AttemptDirectory(other), "reply.md")))
-                    .Order(StringComparer.Ordinal)],
-            };
+            var request = RequestOf(row);
 
             // The start is written before the request goes out, so a request cut off from outside leaves a trace.
             // What the row recorded of an earlier request moves into the note with it.
-            var opening = Ledger.Columns.SkipWhile(column => column != "model").ToDictionary(column => column, _ => string.Empty);
-            opening["startedUtc"] = Text.Utc(DateTime.UtcNow);
-            opening["note"] = history.Any ? history.ToString() : string.Empty;
-            ledger.Update(attempt, opening);
+            ledger.Update(attempt, Opening(Text.Utc(DateTime.UtcNow), history));
 
             AttemptOutcome outcome;
             try
@@ -246,26 +254,12 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
             catch (DriverException)
             {
                 // The channel stopped before it sent anything: the row goes back to what it was.
-                ledger.Update(attempt, Ledger.Columns.SkipWhile(column => column != "model").ToDictionary(column => column, column => current[column]));
+                ledger.Update(attempt, AsItWas(current));
                 throw;
             }
 
-            // A reply that holds a name a prompt must not hold shows a trace of the tool or of a search: refused.
-            if (outcome.Status is AttemptOutcome.Ok or AttemptOutcome.Truncated
-                && ForbiddenIn(outcome.Reply ?? string.Empty, forbidden) is { Count: > 0 } names)
-            {
-                outcome.Refuse(string.Join("; ", names.Select(name => $"the reply holds the forbidden name '{name}' (prompts/forbidden.txt)")));
-            }
-
-            Store(run, attempt, outcome);
-            ledger.Update(attempt, Cells(producer, outcome, history));
+            Record(run, producer, ledger, attempt, outcome, history, forbidden);
             made++;
-
-            output.WriteLine(
-                $"{attempt}: {outcome.Status}, {Text.Seconds(outcome.Seconds ?? 0)} s"
-                + (outcome.TokensIn is { } tokensIn ? $", {tokensIn} in" : string.Empty)
-                + (outcome.TokensOut is { } tokensOut ? $", {tokensOut} out" : string.Empty)
-                + (outcome.Reason is { } reason ? $" - {Text.OneLine(reason, 200)}" : string.Empty));
 
             if (outcome.Status == AttemptOutcome.Failed)
             {
@@ -293,6 +287,122 @@ internal sealed partial class MakeCommand(MakeOptions options, TextWriter output
         var left = waiting.Count - made - skipped;
         output.WriteLine($"made {made} attempts, {failures} failed, {refusals} refused, {left} still wait" + (stopped is null ? string.Empty : $"; stopped: {stopped}"));
         return failures > 0 || refusals > 0 || left > 0 ? Incomplete : Done;
+    }
+
+    /// <summary>
+    /// The attempts of a channel that sends them in batches: all of them are under way at once, and the
+    /// channel puts the requests that wait into one batch a round. A row gets its result when its
+    /// attempt is done. Where the call stops, a row whose request is in a batch on record keeps its
+    /// start and the next call collects it; a row of which nothing was sent goes back to what it was.
+    /// </summary>
+    private async Task<int> InBatchesAsync(
+        AnthropicBatchChannel channel, RunFolder run, Producer producer, Ledger ledger, List<TsvRow> waiting, int? most,
+        Func<TsvRow, AttemptRequest> requestOf, IReadOnlyList<string> forbidden, CancellationToken cancellation)
+    {
+        // The rows as the ledger has them now. A row without a status whose request is on record was sent by an
+        // earlier call: it is collected, before anything new. What is on record of any other row is of an attempt already in the ledger.
+        var rows = ledger.Read().Rows.ToLookup(row => row["attempt"], StringComparer.Ordinal);
+        var current = waiting.Select(row => rows[row["attempt"]].FirstOrDefault()).OfType<TsvRow>().Where(Waits).ToList();
+        bool Held(TsvRow row) => row["status"].Length == 0 && channel.Holds(row["attempt"]);
+        var chosen = current.OrderBy(row => Held(row) ? 0 : 1).Take(most ?? int.MaxValue).Select(row => (Row: row, Held: Held(row), History: History.Of(row, Held(row)))).ToList();
+        channel.Forget([.. chosen.Where(item => !item.Held).Select(item => item.Row["attempt"])]);
+        if (chosen.Count(item => item.Held) is > 0 and var held)
+        {
+            output.WriteLine($"{held} attempts are in batches an earlier call sent: they are collected, not sent again");
+        }
+
+        var now = Text.Utc(DateTime.UtcNow);
+        ledger.Update([.. chosen.Select(item => (item.Row["attempt"], (IReadOnlyDictionary<string, string>)Opening(item.Held && item.Row["startedUtc"].Length > 0 ? item.Row["startedUtc"] : now, item.History)))]);
+
+        var gate = new object();
+        int made = 0, failures = 0, refusals = 0;
+        string? stopped = null;
+        Exception? first = null;
+        async Task MakeOneAsync(TsvRow row, History history)
+        {
+            var attempt = row["attempt"];
+            AttemptOutcome outcome;
+            try
+            {
+                outcome = await channel.MakeAsync(requestOf(row), cancellation);
+            }
+            catch (Exception e) when (e is DriverException or OperationCanceledException)
+            {
+                lock (gate)
+                {
+                    first ??= e;
+                    if (!channel.Holds(attempt))
+                    {
+                        ledger.Update(attempt, AsItWas(row));
+                    }
+                }
+
+                return;
+            }
+
+            lock (gate)
+            {
+                Record(run, producer, ledger, attempt, outcome, history, forbidden);
+                channel.Forget([attempt]);
+                made++;
+                failures += outcome.Status == AttemptOutcome.Failed ? 1 : 0;
+                refusals += outcome.Status == AttemptOutcome.Refused ? 1 : 0;
+                stopped ??= outcome.StopRun;
+            }
+        }
+
+        await channel.RunAsync([.. chosen.Select(item => (Func<Task>)(() => MakeOneAsync(item.Row, item.History)))], cancellation);
+
+        var onRecord = chosen.Count(item => channel.Holds(item.Row["attempt"]));
+        if (first is DriverException && made == 0 && onRecord == 0)
+        {
+            throw first;
+        }
+
+        var left = waiting.Count - made;
+        stopped ??= first is OperationCanceledException ? "the call was interrupted" : first?.Message;
+        stopped ??= left > 0 && most is { } bound ? $"the bound of {bound} attempts of this call is reached" : null;
+        output.WriteLine($"made {made} attempts, {failures} failed, {refusals} refused, {left} still wait" + (stopped is null ? string.Empty : $"; stopped: {stopped}"));
+        if (onRecord > 0)
+        {
+            output.WriteLine($"{onRecord} of them have requests in batches on record (work/batches/). The vendor goes on with a batch that was sent, and the same call collects it. Its results are kept for 29 days.");
+        }
+
+        return failures > 0 || refusals > 0 || left > 0 ? Incomplete : Done;
+    }
+
+    /// <summary>The cells of a row whose attempt begins: a start, and what the row recorded of earlier requests in the note.</summary>
+    private static Dictionary<string, string> Opening(string startedUtc, History history)
+    {
+        var opening = Ledger.Columns.SkipWhile(column => column != "model").ToDictionary(column => column, _ => string.Empty);
+        opening["startedUtc"] = startedUtc;
+        opening["note"] = history.Any ? history.ToString() : string.Empty;
+        return opening;
+    }
+
+    /// <summary>The cells an attempt writes, as the row had them before it.</summary>
+    private static Dictionary<string, string> AsItWas(TsvRow row)
+        => Ledger.Columns.SkipWhile(column => column != "model").ToDictionary(column => column, column => row[column]);
+
+    /// <summary>Writes what an attempt gave: its files, its row and a line of output.</summary>
+    private void Record(RunFolder run, Producer producer, Ledger ledger, string attempt, AttemptOutcome outcome, History history, IReadOnlyList<string> forbidden)
+    {
+        // A reply that holds a name a prompt must not hold shows a trace of the tool or of a search: refused.
+        if (outcome.Status is AttemptOutcome.Ok or AttemptOutcome.Truncated
+            && ForbiddenIn(outcome.Reply ?? string.Empty, forbidden) is { Count: > 0 } names)
+        {
+            outcome.Refuse(string.Join("; ", names.Select(name => $"the reply holds the forbidden name '{name}' (prompts/forbidden.txt)")));
+        }
+
+        Store(run, attempt, outcome);
+        ledger.Update(attempt, Cells(producer, outcome, history));
+
+        output.WriteLine(
+            $"{attempt}: {outcome.Status}"
+            + (outcome.Seconds is { } seconds ? $", {Text.Seconds(seconds)} s" : string.Empty)
+            + (outcome.TokensIn is { } tokensIn ? $", {tokensIn} in" : string.Empty)
+            + (outcome.TokensOut is { } tokensOut ? $", {tokensOut} out" : string.Empty)
+            + (outcome.Reason is { } reason ? $" - {Text.OneLine(reason, 200)}" : string.Empty));
     }
 
     /// <summary>The variant whose attempts run the loop of tool calls.</summary>

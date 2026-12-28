@@ -14,6 +14,7 @@ internal sealed class Producer
 {
     public const string OpenAi = "openai";
     public const string Anthropic = "anthropic";
+    public const string AnthropicBatch = "anthropic-batch";
     public const string Client = "client";
     public const string Tool = "orm-convertor-http";
 
@@ -132,12 +133,13 @@ internal sealed class Producer
     /// <summary>
     /// The fields of <c>extra</c> that steer the driver around the request and do not change what is
     /// sent: the measured context of a client, the bounds of a usage window, pauses, the time bound,
-    /// where the client runs. A producer file may change them after the run copied it.
+    /// the pace of asking for a batch, where the client runs. A producer file may change them after the run copied it.
     /// </summary>
     public static readonly string[] OperationalExtra =
     [
         "measuredContext", "volatilePatterns", "stopAfterAttempts", "pauseSecondsBetweenAttempts", "stopAtUtilization",
         "stopAtUtilizationOf", "timeoutSeconds", "workingDirectory", "workingDirectoryVariable", "keepEnvironment", "instructionFiles",
+        "pollSeconds",
     ];
 
     /// <summary>

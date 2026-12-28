@@ -41,10 +41,12 @@ Without the schema the tool loses 11 correct items and gains none. None becomes 
 **The equal 25/30 on `external` hides a loss.** Five of its six inputs have no items, so an attempt is correct when the framework accepts what was delivered, however little that is. A Dapper or MyBatis source states no primary key, and Hibernate, EclipseLink and NHibernate require one:
 
 - `chinook-Dapper` into these three targets: 0 of 11 mapped classes and 4 of 38 queries are delivered, 8 files in place of 87, 87 and 136. All three attempts count as correct. Fable 5.2 delivers all 11 classes and 38 queries.
-- `jpetstore-MyBatis` into the same three: 0 of 6 mapped classes each, with all 14 queries and the same items correct.
-- `adversarial-model` from Dapper into the same three, six cells: 0 of 22 mapped classes. The queries are delivered as native SQL, which returns the right rows, so three of the six cells stay correct.
+- `jpetstore-MyBatis` into the same three: 0 of 7 classes each, against 6 in `schema`, with all 14 queries and the same items correct.
+- `adversarial-model` from Dapper into the same three, six cells: 0 of 23 mapped classes, against 22 in `schema`. The queries are delivered as native SQL, which returns the right rows, so three of the six cells stay correct.
 
 The numbers of the tool in `no-schema` therefore say that its queries return the right rows, not that the mapping was translated.
+
+Judged later over tables with rows ([`analyses/2026-12-28-content`](../../analyses/2026-12-28-content/findings.md)), the tool has every query right in 7 of 25 attempts over five of the projects under both variants, and Fable 5.2 in 16 of 23 against 14 of 23 in `schema`.
 
 ## Fable 5.2: no measurable need of the schema
 
@@ -72,3 +74,5 @@ The numbers of the tool in `no-schema` therefore say that its queries return the
 ## Limits
 
 One attempt a cell and one model: a difference of a few cells of Fable 5.2 cannot be told from chance. The tool gives the same output for the same input (23 of 23 cells made twice in `schema`), so its differences are effects of the schema. The variants were run three days apart (two for the 20 cells of `external`). The items with other rows were read by two agents and no person (`deviations` of `run.json`).
+
+A correct attempt need not deliver every class and query of its input: [`analyses/2026-12-28-delivered`](../../analyses/2026-12-28-delivered/findings.md) counts them.

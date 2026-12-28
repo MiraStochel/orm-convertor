@@ -139,6 +139,44 @@ public class AuditRulesTests
 
         // The list price of a subscription is a list-price equivalent.
         Assert.Contains("| `full` | subscription | list-price equivalent | 4 | 0 |", summary);
+        Assert.DoesNotContain("batch list price", summary);
+    }
+
+    /// <summary>A row of the channel <c>api-batch</c> has no time: the table of times says that none of its attempts has one, and its cost is the vendor's price for batches.</summary>
+    [Fact]
+    public void ARowOfABatchHasACostAndNoTime()
+    {
+        var (workspace, run, a, b) = HandRun();
+        using var _ = workspace;
+        var ledger = new Tsv(Ledger.Columns);
+        foreach (var cell in new[] { a, b })
+        {
+            Row(ledger, cell, "full", 1, "ok", "2026-12-20T10:05:00.000Z", "40", "1000", "0");
+            Row(ledger, cell, "part", 1, "ok", "2026-12-20T12:00:00.000Z", string.Empty, "500")["channel"] = "api-batch";
+        }
+
+        ledger.Write(run.LedgerFile);
+        var items = new Tsv(Experiments.Drivers.Items.Columns);
+        foreach (var producer in new[] { "full", "part" })
+        {
+            Items(items, a, producer, 1, "agrees", "agrees");
+            Items(items, b, producer, 1, "agrees", "differs");
+        }
+
+        items.Write(run.ItemsFile);
+        Directory.CreateDirectory(run.Verdicts);
+        foreach (var row in ledger.Rows)
+        {
+            File.WriteAllText(run.Verdict(row["attempt"], normalized: true), new JsonObject { ["attempt"] = row["attempt"], ["reached"] = 3, ["repairs"] = new JsonArray(), ["items"] = new JsonArray() }.ToJsonString());
+        }
+
+        Assert.Equal(0, workspace.Exp("summary", run.Folder));
+        var summary = File.ReadAllText(run.SummaryFile);
+
+        Assert.Contains("| `part` | api-batch | batch list price | 2 | 0 | 1000 (of 2) |", summary);
+        Assert.Contains("| `part` | api-batch | all | 2 | 0 | | | | | |\n", summary);
+        Assert.Contains("| `full` | subscription | all | 2 | 2 | 40.0 |", summary);
+        Assert.DoesNotContain("NaN", summary);
     }
 
     [Fact]

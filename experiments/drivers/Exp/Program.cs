@@ -8,6 +8,7 @@ internal static class Program
     internal static readonly Command[] Commands =
     [
         InputsCheck.Command,
+        InputsUnits.Command,
         Sample.Command,
         RunInit.Command,
         RunAddProducer.Command,

@@ -82,5 +82,5 @@ A user who takes the answer of the model gets 10 queries with wrong rows that th
 - **The rule was written after the results of the tool over these cells were known.** It reads no comparison of rows, but that it misses no wrong item is measured on the cells it was written for.
 - One attempt a cell and one model. Over the cells of `adversarial-model`, attempts of Fable 5.2 alone differ by up to four correct cells of 19 (`2026-12-25-subscription-attempts`).
 - The attempts of the model alone are four and five days older and were not mixed at random with these.
-- 25 of the 30 cells of `external` have no items: correct means there that the framework accepts the translation.
+- 25 of the 30 cells of `external` have no items: correct means there that the framework accepts the translation. Judged later over tables with rows, 18 of these 25 cells, all carried from the tool, have a query that is wrong ([`analyses/2026-12-28-content`](../../analyses/2026-12-28-content/findings.md)).
 - The run had no rehearsal. The 36 items with other rows were read by two agents and by no person (`deviations` of `run.json`).

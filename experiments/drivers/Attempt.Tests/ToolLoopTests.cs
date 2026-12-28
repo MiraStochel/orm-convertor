@@ -20,9 +20,12 @@ public sealed class ToolLoopTests : IDisposable
     public ToolLoopTests()
     {
         Environment.SetEnvironmentVariable(KeyVariable, "key-of-the-test");
+        JudgeAndCorpus(run);
+    }
 
-        // The folder of the experiments, as the tool check finds it above the inputs: the settings of
-        // the judges, the program they require, and an input with two items.
+    /// <summary>The folder of the experiments, as the tool check finds it above the inputs: the settings of the judges, the program they require, an input with two items, and the corpus.</summary>
+    internal static void JudgeAndCorpus(TestRun run)
+    {
         Directory.CreateDirectory(Path.Combine(run.Root, "judge", "dotnet"));
         File.WriteAllText(Path.Combine(run.Root, "judge", "dotnet", "Judge.dll"), string.Empty);
         File.WriteAllText(Path.Combine(run.Root, "judge", "judges.json"), """
@@ -147,13 +150,13 @@ public sealed class ToolLoopTests : IDisposable
         Assert.Empty(server.Requests);
     }
 
-    private const string Answer = "FILE: A.cs | CSharpEntity\n```csharp\nclass A { }\n```\nREPORT:\n```json\n{ \"model\": \"m\" }\n```\n";
+    internal const string Answer = "FILE: A.cs | CSharpEntity\n```csharp\nclass A { }\n```\nREPORT:\n```json\n{ \"model\": \"m\" }\n```\n";
 
     /// <summary>
     /// What stands in for the judge: it reads the reply of the scratch attempt and writes a verdict
     /// whose fields of the reference hold values no result may show. A reply that says "fixed" agrees.
     /// </summary>
-    private sealed class StubJudge(int exitCode = 0)
+    internal sealed class StubJudge(int exitCode = 0)
     {
         public List<JudgeProcess> Calls { get; } = [];
 

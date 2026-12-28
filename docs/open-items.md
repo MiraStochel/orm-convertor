@@ -6,6 +6,7 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
+| [Řádky a testovací dotazy externích vstupů](#externí-vstupy-experimentů-nemají-řádky-ani-testovací-dotazy) | Experimenty | práce | T4–T6 |
 | [Advisor nad všemi frameworky](#advisor-měří-jen-dapper-a-ef-core) | Advisor | práce | F15, T7 |
 | [Srovnání s variantami a heuristikou](#srovnání-advisoru-s-jednotlivými-frameworky-a-heuristikou-chybí) | Advisor | práce | T7, F15 |
 | [Izolace spouštění cizího kódu](#izolace-spouštění-cizího-kódu-advisorem) | Advisor | rozhodnutí | S4, F15, T7 |
@@ -31,12 +32,39 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [Typ řádku výběru MyBatisu](#typ-řádku-na-který-mybatis-výběr-mapuje-dotaz-nenese) | Užitečné | rozhodnutí | F8, F10, T1 |
 | [Vlastnost nad sloupcem, který v tabulce není](#vlastnost-bez-nalezeného-sloupce-jde-do-mapování-pod-svým-jménem) | Užitečné | rozhodnutí | F6, F8, F11 |
 | [Cíl joinu HQL téhož jména jako alias dotazu kolem](#cíl-joinu-hql-téhož-jména-jako-alias-dotazu-kolem-vyjde-bez-jmenného-prostoru) | Užitečné | práce | F10, F11 |
+| [Spojení přes kolekci téhož jména](#kolekce-téhož-jména-na-dvou-entitách-spojí-dotaz-přes-klíč-té-druhé) | Užitečné | práce | F4, F10 |
+| [Povinnost reference nad nulovatelným klíčem](#reference-nad-nulovatelným-cizím-klíčem-vyjde-z-ef-core-jako-povinná) | Užitečné | práce | F4, F9 |
+| [Typ NHibernatu podle sloupce, ne podle třídy](#nhibernate-dostane-typ-sloupce-který-nesedí-na-typ-vlastnosti) | Užitečné | rozhodnutí | F6, F9 |
+| [Číselný typ sloupce v EF Core bez schématu](#ef-core-bez-schématu-nepřečte-sloupec-užší-než-vlastnost) | Užitečné | rozhodnutí | F6, F9 |
+| [Koncové mezery `char(n)` ze zdroje EF Core do EclipseLinku](#ze-zdroje-ef-core-bez-schématu-eclipselink-uřízne-mezery-charn-beze-slova) | Užitečné | práce | F6, F9 |
+| [`SELECT *` do Dapperu s jinými jmény sloupců](#dotaz-do-dapperu-nechá-prázdné-vlastnosti-které-se-jmenují-jinak-než-sloupec) | Užitečné | rozhodnutí | F7, F10 |
+| [První řádek z volání Dapperu](#dotaz-z-queryfirstordefault-vrátí-všechny-řádky) | Užitečné | práce | F10 |
+| [Prázdný seznam parametru](#prázdný-seznam-v-parametru-skončí-v-mybatisu-a-v-hql-nhibernatu-chybou) | Užitečné | rozhodnutí | F10, F11 |
+| [Parametr `null` v EF Core a v LINQ NHibernatu](#parametr-s-hodnotou-null-najde-v-linq-řádky-které-zdroj-nenajde) | Užitečné | rozhodnutí | F10, F11 |
+| [Schéma tabulky v textu SQL](#schéma-z-katalogu-se-do-textu-sql-nedostane) | Užitečné | rozhodnutí | F6, F7 |
 
 ---
 
 ## Experimenty
 
-T1, T2 a T3 jsou nárokované v užším rozsahu — vstup případové studie, matice kategorií a měřidlo experimentálního běhu, ne jeho čísla (rozh. [183](./decisions/183-t2-and-t3-leave-the-exempt-area-in-a-narrower-sense-the-build-holds-the-category-matrix-and-the-run-measures-the-metrics-without-promising-numbers.md), [184](./decisions/184-t1-leaves-the-exempt-area-in-a-narrower-sense-the-case-study-meets-the-criteria-counted-from-the-excerpt-and-cofoundry-becomes-its-second-application.md)); T4–T6 zůstávají vyňaté (§9, oblast 6). Experimentální běh, referenční databáze s případovou studií, její schémata v databázi případových studií a protokol srovnání s LLM jsou rozhodnuté a stojí (rozh. [173](./decisions/173-the-experiment-run-judges-the-tools-artifact-through-the-foreign-path-and-measures-mapping-completeness-by-reading-the-artifact-back.md), [174](./decisions/174-the-reference-databases-of-the-experiments-are-three-by-role-and-the-case-study-of-t1-is-the-keycloak-excerpt-judged-to-the-third-level.md), [175](./decisions/175-the-comparison-with-a-language-model-is-a-protocol-over-the-foreign-path.md), [176](./decisions/176-the-schema-of-an-excerpted-project-is-an-excerpt-created-empty-in-the-case-study-database-and-the-case-study-runs-over-it-at-the-fourth-level.md); [`architecture.md`](./architecture.md) §6.2, *Experimentální běh*); záznamy běhů jsou v [`runs/`](./runs/README.md#popsané-běhy). Katalog SEDE má soudce (rozh. [257](./decisions/257-the-sede-judge-holds-the-queries-two-documented-runs-of-the-text-agree-on-and-names-the-others-as-left-out.md)). Srovnání nástroje s jazykovými modely (T4–T6) se vede ve složce [`experiments/`](../experiments/README.md) podle její metodiky; změny tam nese její changelog a do tohoto seznamu nepatří.
+T1, T2 a T3 jsou nárokované v užším rozsahu — vstup případové studie, matice kategorií a měřidlo experimentálního běhu, ne jeho čísla (rozh. [183](./decisions/183-t2-and-t3-leave-the-exempt-area-in-a-narrower-sense-the-build-holds-the-category-matrix-and-the-run-measures-the-metrics-without-promising-numbers.md), [184](./decisions/184-t1-leaves-the-exempt-area-in-a-narrower-sense-the-case-study-meets-the-criteria-counted-from-the-excerpt-and-cofoundry-becomes-its-second-application.md)); T4–T6 zůstávají vyňaté (§9, oblast 6). Experimentální běh, referenční databáze s případovou studií, její schémata v databázi případových studií a protokol srovnání s LLM jsou rozhodnuté a stojí (rozh. [173](./decisions/173-the-experiment-run-judges-the-tools-artifact-through-the-foreign-path-and-measures-mapping-completeness-by-reading-the-artifact-back.md), [174](./decisions/174-the-reference-databases-of-the-experiments-are-three-by-role-and-the-case-study-of-t1-is-the-keycloak-excerpt-judged-to-the-third-level.md), [175](./decisions/175-the-comparison-with-a-language-model-is-a-protocol-over-the-foreign-path.md), [176](./decisions/176-the-schema-of-an-excerpted-project-is-an-excerpt-created-empty-in-the-case-study-database-and-the-case-study-runs-over-it-at-the-fourth-level.md); [`architecture.md`](./architecture.md) §6.2, *Experimentální běh*); záznamy běhů jsou v [`runs/`](./runs/README.md#popsané-běhy). Katalog SEDE má soudce (rozh. [257](./decisions/257-the-sede-judge-holds-the-queries-two-documented-runs-of-the-text-agree-on-and-names-the-others-as-left-out.md)). Srovnání nástroje s jazykovými modely (T4–T6) se vede ve složce [`experiments/`](../experiments/README.md) podle její metodiky; provedené změny nese její changelog, zde stojí jen práce, která ve složce zbývá.
+
+#### Externí vstupy experimentů nemají řádky ani testovací dotazy
+*Práce ve složce [`experiments/`](../experiments/README.md), bez rozhodnutí; změnu zapíše její changelog. Podklad: [kontrola obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md) a její [`inputs/`](../experiments/analyses/2026-12-28-content/inputs/). Požadavky T4–T6.*
+
+Pět projektů populace `external` (vše kromě `jpetstore-MyBatis`) má prázdné tabulky a žádný testovací dotaz (`items`), takže „správně“ u nich znamená jen to, že framework překlad přijme. Kontrola obsahu řádky, dotazy i referenční SQL má a běh zdroje je potvrdil; ve vstupech nejsou.
+
+Nová verze vstupů:
+
+| Část | Co udělat |
+|---|---|
+| řádky a dotazy | převést do `fixture.sql`, `items` a `reference/` každého vstupu a znovu potvrdit během zdroje (`source-run`) |
+| `keycloak-Hibernate` | opravit dvanáct pojmenovaných dotazů, které Hibernate odmítá: `link.USER_ID` a `m.GROUP_ID` jsou sloupce, ne atributy (`link.user.id`, `m.group.id`) |
+| `cofoundry-EFCore` | přidat výčty `WorkFlowStatus` a `PublishStatusQuery` z téhož commitu projektu a porovnat výstup nástroje před změnou a po ní |
+| čtyři dotazy `cofoundry-EFCore`, které vracejí celou entitu uvnitř řádku | soudci takový řádek neporovnají: buď je to naučit, nebo dotazy nechat bez testu a říct to v metodice |
+| metodika a doklady | `METHODOLOGY.md` (3.1, 13), `NOTICE.md` vstupů, changelog, zkouška |
+
+Prompt pak jmenuje každý dotaz s parametry a sloupci, takže nové běhy nad těmito projekty nejsou srovnatelné s dosavadními. Práce se proto vyplatí až před dalším během, který je zahrne. Dosavadní odpovědi jsou nad těmito řádky už posouzené.
 
 ## Advisor
 
@@ -178,6 +206,76 @@ Je třeba rozhodnout dvě věci: zda nekvalifikovaný sloupec pod aliasem přiř
 Dotaz, který čte tutéž tabulku bez aliasu v dotazu i v jeho poddotazu (`FROM Posts, PostTags, Tags WHERE Posts.Id IN (SELECT Posts.Id FROM Posts, PostTags, Tags …)`), vyjde do HQL s `cross join PostTags PostTags` v obou. V poddotazu je alias `PostTags` dotazu kolem v rozsahu, NHibernate 5.7.0 čte cíl joinu jako cestu z něj a dotaz odmítne („Path expected for join!"). Nástroj žádný záznam nevydá a artefakt neprojde třetí úrovní. `NHibernateHqlQueryVisitor` kvalifikuje cíl joinu jmenným prostorem jen proti aliasu jiného klíče, než má join sám, a alias dotazu kolem má klíč týž.
 
 Je třeba změřit testem providera, zda NHibernate odmítá jen join poddotazu, nebo i join, jehož vlastní alias se hláskuje jako entita, a cíl kvalifikovat i tam (bez jmenného prostoru nativní SQL s `Fallback`, jako u ostatních poloh).
+
+#### Kolekce téhož jména na dvou entitách spojí dotaz přes klíč té druhé
+*Práce; nejdřív najít příčinu. Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstup [`chinook-EFCore`](../experiments/inputs/external/chinook-EFCore/) (`Track.GetByInvoiceId`), všechny cíle. Požadavky F4, F10.*
+
+`Track` i `Invoice` mají kolekci `InvoiceLines` a každá jde přes jiný cizí klíč entity `InvoiceLine`. Dotaz `Tracks.Where(c => c.InvoiceLines.Any(o => o.InvoiceId == id))` vyjde s korelací `o.InvoiceId = c.Id` místo `o.TrackId = c.Id`: vrátí jiné skladby a žádný záznam to neříká.
+
+Je třeba zjistit, zda klíče zamění už čtení konfigurace (`HasOne(…).WithMany(p => p.InvoiceLines)` dvakrát v jedné entitě), nebo až odvození párů v `LinqQueryParser`, opravit to a přidat test se dvěma kolekcemi téhož jména nad jednou entitou.
+
+#### Reference nad nulovatelným cizím klíčem vyjde z EF Core jako povinná
+*Práce; nejdřív změřit. Čtení nullability v [`architecture.md`](./architecture.md) §5. Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstup [`chinook-EFCore`](../experiments/inputs/external/chinook-EFCore/), cíl Hibernate. Požadavky F4, F9.*
+
+`Employee.ReportsTo` je `int?`, navigace `Employee ReportsToNavigation` nemá otazník. Čtečka EF Core bere nullabilitu navigace z jejího typu, takže Hibernate dostane `@ManyToOne(optional = false)` a `@JoinColumn(nullable = false)`, připojí nadřízeného vnitřním joinem a načtení zaměstnance bez nadřízeného skončí `EntityNotFoundException`. Záznam o tom není. EF Core určuje povinnost vztahu podle vlastnosti cizího klíče a otazník čte jen tam, kde jsou nulovatelné reference zapnuté.
+
+Je třeba změřit, co EF Core 10 tvrdí o vztahu s `int?` a navigací bez otazníku, se zapnutými i vypnutými nulovatelnými referencemi, a číst povinnost podle toho.
+
+#### NHibernate dostane typ sloupce, který nesedí na typ vlastnosti
+*Rozhodnutí. Doplnění z katalogu v [`architecture.md`](./architecture.md) §5.2; volba typu je v `DatabaseTypeConvertor`. Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstupy [`ambari-EclipseLink`](../experiments/inputs/external/ambari-EclipseLink/) a [`cofoundry-EFCore`](../experiments/inputs/external/cofoundry-EFCore/), cíl NHibernate. Požadavky F6, F9.*
+
+Vlastnost `int` nad sloupcem `smallint` dostane `type="Int16"`, vlastnost `string` nad `char(1)` dostane `type="AnsiChar"`. NHibernate mapování přijme, ale první načtený řádek skončí `PropertyAccessException`, takže nad prázdnou tabulkou se chyba neukáže. Záznam říká jen, že typ dodal katalog.
+
+Je třeba rozhodnout, co platí, když se typ sloupce a typ vlastnosti rozejdou: typ NHibernatu podle vlastnosti a typ sloupce v `sql-type`, nebo odmítnutí se záznamem. Test má načíst řádek, ne jen postavit továrnu.
+
+#### EF Core bez schématu nepřečte sloupec užší než vlastnost
+*Rozhodnutí. Doplnění z katalogu v [`architecture.md`](./architecture.md) §5.2; opačný případ, kdy katalog typ dodá, nese [položka o typu NHibernatu](#nhibernate-dostane-typ-sloupce-který-nesedí-na-typ-vlastnosti). Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstup [`ambari-EclipseLink`](../experiments/inputs/external/ambari-EclipseLink/) bez schématu, cíl EF Core. Požadavky F6, F9.*
+
+Zdroj má `Integer enabled` nad sloupcem `smallint` a typ sloupce nikde neuvádí; EclipseLink číslo převede. Bez katalogu nástroj typ sloupce nezná a napíše `int` bez typu sloupce. EF Core model přijme, ale první načtený řádek skončí `InvalidCastException` („Unable to cast object of type 'System.Int16' to type 'System.Int32'“). Se schématem je překlad správný. Záznam říká jen obecně, že bez připojení chybějící fakta doplní konvence.
+
+Je třeba rozhodnout, zda číselná vlastnost bez známého typu sloupce dostane do cíle, který typy nepřevádí, vlastní záznam, a změřit, které cíle to jsou.
+
+#### Ze zdroje EF Core bez schématu EclipseLink uřízne mezery `char(n)` beze slova
+*Práce. Mez podle rozh. [169](./decisions/169-a-fixed-width-value-is-the-value-sql-returns-in-every-target.md) ([`subset.md`](./subset.md#22-mapování) 2.2): pevnou šířku sloupce bez katalogu nástroj zná, jen když ji řekne zdroj. Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstup [`cofoundry-EFCore`](../experiments/inputs/external/cofoundry-EFCore/) bez schématu, cíl EclipseLink. Požadavky F6, F9.*
+
+Hodnota se vrátí bez koncových mezer, tedy jiná než ve zdroji, a dotaz neskončí chybou. Ze zdroje Dapper a MyBatis to předem řekne `Incompleteness` se jmény textových sloupců bez typu (`ReportUntypedText`). Ze zdroje EF Core ne, ačkoli typ stejně chybí: šířku říká vlastní metoda projektu `IsCharType(3)`, jejíž definici vstup nemá, nebo ji neříká nic (`HasMaxLength(6)` nad `char(6)`, cizí klíč bez konfigurace). U `IsCharType` stojí jen `Loss`, že volání vypadlo.
+
+Je třeba, aby stejný `Incompleteness` dostaly i textové sloupce EF Core, jejichž volání určující typ vypadlo, a zvážit ho u sloupců, kde typ dává jen konvence.
+
+#### Dotaz do Dapperu nechá prázdné vlastnosti, které se jmenují jinak než sloupec
+*Rozhodnutí. Alias ve volání čte rozh. [131](./decisions/131-a-column-alias-in-a-typed-dapper-call-states-the-column-of-the-property.md). Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstupy [`keycloak-Hibernate`](../experiments/inputs/external/keycloak-Hibernate/) a [`ambari-EclipseLink`](../experiments/inputs/external/ambari-EclipseLink/), cíl Dapper. Požadavky F7, F10.*
+
+Dotaz na celou entitu vyjde jako `SELECT *` do třídy, jejíž vlastnosti se jmenují jinak než sloupce (`clientId` nad `CLIENT_ID`). Dapper je ve výchozím nastavení nespojí a vlastnost zůstane na `null`, `false` nebo `0`, bez chyby. Záznam `Loss` u vlastnosti říká, že cíl jméno sloupce nevyjádří; že hodnota nepřijde, neříká a u dotazu nestojí nic.
+
+Je třeba rozhodnout, zda dotaz takové entity vypíše sloupce s aliasy podle vlastností (tvar, který nástroj ze zdroje Dapper sám čte), nebo zůstane u `*` se záznamem u dotazu.
+
+#### Dotaz z `QueryFirstOrDefault` vrátí všechny řádky
+*Práce. Metody LINQ na jeden řádek čte rozh. [103](./decisions/103-a-query-expression-is-read-as-its-rewrite-and-a-single-row-terminal-as-a-slice.md) jako výřez ([`subset.md`](./subset.md#27-poddotazy-množinové-operace-a-stránkování) 2.7). Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstup [`chinook-Dapper`](../experiments/inputs/external/chinook-Dapper/) (`Employee.GetReportsTo`), všechny cíle. Požadavek F10.*
+
+`First` a `FirstOrDefault` z LINQ nástroj čte jako výřez jednoho řádku a hlásí `Convention`. `QueryFirst`, `QueryFirstOrDefault` a jejich asynchronní podoby čte `DapperSqlQueryParser` stejně jako `Query`: překlad vrátí všechny řádky a nic neřekne.
+
+Je třeba číst je jako výřez jednoho řádku i se záznamem; text se `TOP` nebo `OFFSET` svůj výřez už má. U `QuerySingle` platí totéž co u `Single`: druhý řádek překlad nekontroluje.
+
+#### Prázdný seznam v parametru skončí v MyBatisu a v HQL NHibernatu chybou
+*Rozhodnutí. Prázdný výčet v textu dotazu nástroj odmítá ([`subset.md`](./subset.md#25-like-distinct-a-výčet-hodnot) 2.5), prázdná hodnota parametru je věc běhu. Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstupy [`ambari-EclipseLink`](../experiments/inputs/external/ambari-EclipseLink/), [`keycloak-Hibernate`](../experiments/inputs/external/keycloak-Hibernate/) a [`cofoundry-EFCore`](../experiments/inputs/external/cofoundry-EFCore/). Požadavky F10, F11.*
+
+Zdroj v EF Core, Hibernatu a EclipseLinku vrátí nad prázdným seznamem žádný řádek. `<foreach>` MyBatisu z něj napíše `IN` bez závorky a NHibernate 5.7.0 hlásí „An empty parameter-list generates wrong SQL“. Druhý tvar NHibernatu (LINQ) prázdný seznam zvládne. Záznam o tom není.
+
+Je třeba rozhodnout, zda MyBatis dostane větev pro prázdný seznam a HQL podmínku v metodě, nebo zda to bude vyslovená mez se záznamem.
+
+#### Parametr s hodnotou `null` najde v LINQ řádky, které zdroj nenajde
+*Rozhodnutí. Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Vstupy [`keycloak-Hibernate`](../experiments/inputs/external/keycloak-Hibernate/) a [`ambari-EclipseLink`](../experiments/inputs/external/ambari-EclipseLink/), cíle EF Core a NHibernate (LINQ). Požadavky F10, F11.*
+
+Porovnání `sloupec = :parametr` s hodnotou `null` nenajde v SQL, HQL ani JPQL nic. V cíli LINQ se z něj stane `IS NULL` a dotaz vrátí řádky, které ve sloupci hodnotu nemají. Parametr metody je přitom deklarovaný jako nenulovatelný, takže `null` do ní pošle jen ten, kdo přehlédne varování. Oba tvary NHibernatu (HQL a LINQ) pak vracejí různé řádky. Záznam o tom není.
+
+Je třeba rozhodnout, zda porovnání nad nulovatelným sloupcem dostane test parametru (`p != null && x.Sloupec == p`), nebo zda nenulovatelná deklarace stačí a rozdíl bude vyslovená mez.
+
+#### Schéma z katalogu se do textu SQL nedostane
+*Rozhodnutí. Zjištění [kontroly obsahu externích projektů](../experiments/analyses/2026-12-28-content/findings.md). Cíle Dapper a MyBatis u každého vstupu, který schéma nepíše; nativní SQL do Hibernatu, vstup [`chinook-Dapper`](../experiments/inputs/external/chinook-Dapper/). Požadavky F6, F7.*
+
+Když zdroj schéma tabulky nejmenuje a dodá ho katalog, do mapování EF Core, NHibernatu, Hibernatu a EclipseLinku se zapíše. Text SQL v Dapperu, v MyBatisu a v nativním dotazu nese jméno tabulky tak, jak ho má zdroj. Pod přihlášením s jiným výchozím schématem končí dotaz chybou „Invalid object name“. Záznam o tom není.
+
+Je třeba rozhodnout, zda text dostane schéma z katalogu (pak platí i tam, kde si zdroj schéma záměrně nechal na připojení), nebo zůstane, jak stál, se záznamem u dotazu.
 
 ## Mimo rozsah
 

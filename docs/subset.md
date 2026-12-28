@@ -507,6 +507,19 @@ Fakt zmizí beze slova, ačkoli podle [004] a [048] zaznít má. Žádné rozhod
 
 Ve jménech fakt nemizí — mlčí artefakt: jméno schématu, sekvence a tabulky čítače s jejími sloupci, které T-SQL čte jako klíčové slovo, jde do anotací JPA a do mapování NHibernatu holé a bez záznamu, na rozdíl od jména tabulky a sloupce (řádek o jménech v §2.8), a příkaz nad ním může odmítnout až server. Vede ho položka [Jméno schématu a jména generátoru klíče jdou do mapování neoddělená](./open-items.md#jméno-schématu-a-jména-generátoru-klíče-jdou-do-mapování-neoddělená).
 
+Dotaz projde, záznam chybí nebo neřekne, že se liší řádky, hodnoty nebo že dotaz může za běhu selhat:
+
+- [Kolekce téhož jména na dvou entitách spojí dotaz přes klíč té druhé](./open-items.md#kolekce-téhož-jména-na-dvou-entitách-spojí-dotaz-přes-klíč-té-druhé)
+- [Reference nad nulovatelným cizím klíčem vyjde z EF Core jako povinná](./open-items.md#reference-nad-nulovatelným-cizím-klíčem-vyjde-z-ef-core-jako-povinná)
+- [NHibernate dostane typ sloupce, který nesedí na typ vlastnosti](./open-items.md#nhibernate-dostane-typ-sloupce-který-nesedí-na-typ-vlastnosti)
+- [EF Core bez schématu nepřečte sloupec užší než vlastnost](./open-items.md#ef-core-bez-schématu-nepřečte-sloupec-užší-než-vlastnost)
+- [Ze zdroje EF Core bez schématu EclipseLink uřízne mezery `char(n)` beze slova](./open-items.md#ze-zdroje-ef-core-bez-schématu-eclipselink-uřízne-mezery-charn-beze-slova)
+- [Dotaz do Dapperu nechá prázdné vlastnosti, které se jmenují jinak než sloupec](./open-items.md#dotaz-do-dapperu-nechá-prázdné-vlastnosti-které-se-jmenují-jinak-než-sloupec)
+- [Dotaz z `QueryFirstOrDefault` vrátí všechny řádky](./open-items.md#dotaz-z-queryfirstordefault-vrátí-všechny-řádky)
+- [Prázdný seznam v parametru skončí v MyBatisu a v HQL NHibernatu chybou](./open-items.md#prázdný-seznam-v-parametru-skončí-v-mybatisu-a-v-hql-nhibernatu-chybou)
+- [Parametr s hodnotou `null` najde v LINQ řádky, které zdroj nenajde](./open-items.md#parametr-s-hodnotou-null-najde-v-linq-řádky-které-zdroj-nenajde)
+- [Schéma z katalogu se do textu SQL nedostane](./open-items.md#schéma-z-katalogu-se-do-textu-sql-nedostane)
+
 ---
 
 ## 3. Sporná čtení zadání

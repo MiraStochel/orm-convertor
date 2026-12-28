@@ -40,9 +40,10 @@ The runs of `METHODOLOGY.md` 12 in their order. The dates are examples; the seed
 
 ```sh
 exp inputs check
+exp inputs units external/chinook-Dapper
 exp corpus fetch
 tool=orm-convertor-2-5-1-tool
-models=claude-haiku-5-5-api,claude-sonnet-5-5-api,claude-fable-5-2-api
+models=claude-haiku-5-5-api-batch,claude-sonnet-5-5-api-batch,claude-fable-5-2-api-batch
 
 # The lists of cells.
 exp sample --populations matrix --all adversarial-model,adversarial-tool,untranslatable \
@@ -136,7 +137,7 @@ exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --atte
 
 The inputs of a run are those of its commit, so the inputs are committed before `exp run init` (`treeClean` of `run.json`). The lists go to `work/`, which git does not hold: `exp run init` copies the cells into the run (`cells.tsv`) and the strata beside them into `sampling` of `run.json`. With one seed the lists share their cells: a stratum keeps its draw whatever the other strata, so the pairs `external` gives with the quota 1 are pairs of the whole of it.
 
-**What the runs cost.** An estimate in USD at the prices of the producer files, not a measurement:
+**What the runs cost.** An estimate in USD at the standard list price, not a measurement. The producers of `api-batch` are billed half of it, about 820 USD together, and wait for the vendor's batches in place of the hours of the last column:
 
 | Run | Cells | Attempts of a model | Haiku 5.5 | Sonnet 5.5 | Fable 5.2 | Hours of requests one after another, Haiku / Sonnet |
 |---|---|---|---|---|---|---|
@@ -151,7 +152,7 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 
 - The basis is the ledgers of version 1, by population: Claude Haiku 5.5 wrote 17 800 output tokens an attempt over the headline list (12 400 over `matrix`, 60 000 over `external`, 15 000 to 19 200 over the others) and Claude Sonnet 5.5 15 300 over the channels list (43 600 over `external`, 4 800 to 7 200 over the others). The average of a list is made by its share of `external`, so each population is estimated on its own. The input is the rendered prompts at 2.5 characters a token, as both ledgers give.
 - Not measured, and assumed: Sonnet 5.5 over `matrix` at 4 500 output tokens (the ratio of the two models over the adversarial populations), `benchmark` as `matrix`, Fable 5.2 and every other model as Sonnet 5.5, and an attempt of `tools` as one request, which its loop makes more. The rehearsal corrects the figures before the freeze: its ledger has the tokens of every producer.
-- Fable 5.2 with one attempt a cell (`--attempts-of claude-fable-5-2-api=1`) costs a third. GPT-6.2 Sol has the prices of Sonnet 5.5; its tokens are unknown.
+- Fable 5.2 with one attempt a cell (`--attempts-of claude-fable-5-2-api-batch=1`) costs a third. GPT-6.2 Sol has the prices of Sonnet 5.5; its tokens are unknown.
 - **Subscription runs of Fable 5.2**, one attempt a cell, measured in `runs/2026-12-23-subscription`: `schema` and `few-shot`, 84 cells, took 8.4 hours of requests and about 36 % of its weekly usage window, 146 USD at the list price. A five-hour window holds about two and a half hours of requests. Its `repair`, 13 second requests, took 0.9 hours, about 3 % and 17 USD. `docs`, 33 cells, measured in `runs/2026-12-24-subscription-docs`: 3.3 hours of requests, about 14 % of the weekly window and 61 USD. `benchmark` in `schema`, 90 cells, measured in `runs/2026-12-24-subscription-benchmark`: 2.6 hours of requests, about 10 % and 47 USD (0.52 USD and 105 seconds a cell). `external` in `schema`, 20 cells, measured in `runs/2026-12-24-subscription-external`: 3.1 hours of requests, about 14 % and 59 USD (2.96 USD and 553 seconds a cell). The shares hold for the plan of that site and include what else the account did in those hours.
 - **Subscription runs of Opus 5.6**, one attempt a cell, measured on 2026-12-25 over the same cells, as a producer added to the four runs: `schema` and `few-shot`, 84 cells, 3.2 hours of requests and 38 USD at the list price; their `repair`, 10 second requests, 0.2 hours and 2 USD; `docs`, 33 cells, 1.3 hours and 16 USD; `benchmark`, 90 cells, 1.2 hours and 13 USD (0.15 USD and 46 seconds a cell); the 20 cells of `external`, 1.5 hours and 19 USD (0.97 USD and 274 seconds a cell). Together 237 requests, 7.3 hours and 88 USD, about 6 % of the weekly usage window of the account, which this model shares with the other use of the account; no call waited for the five-hour window.
 - **Three attempts a cell**, measured in `runs/2026-12-25-subscription-attempts` over the 23 cells of `adversarial-model` and `untranslatable` in `schema`, 69 requests of each model: Fable 5.2 5.9 hours of requests, 96 USD at the list price and about 21 % of its weekly usage window, with one wait of two hours for the five-hour window; Opus 5.6 1.8 hours, 19 USD and about 1 % of the weekly window of the account.
@@ -166,6 +167,8 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 **`exp corpus check [--frameworks <list>]`** checks the files under `corpus/` against the manifest without the network, cuts them into passages and prints per framework the files, bytes and passages, and the SHA-256 of the manifest. A missing or changed file, and a framework whose version is not the one `prompts/frameworks.json` pins, are listed with the exit code 1.
 
 **`exp corpus search <Framework> <words…>`** prints the excerpts the tool `search_documentation` returns for the words (budget 6 000 characters), with the score, source and headings of each. With `--input <set>/<input>` instead of words it prints the excerpts of the prompt of `docs` for a cell of that input and target (budget 20 000). `--budget <characters>` names another budget, `--inputs <root>` another folder of inputs. The way to read what the retrieval returns.
+
+**`exp inputs units [<set>/<input> …]`** prints the classes and the queries of the source of every named input, or of all: what *Correct and complete* of the summary counts a reply against. A new input is read against it by a person, because the rules know the forms the inputs have now.
 
 **`exp inputs check [<inputs root>]`** reads every `inputs/<set>/<input>/` against the format of an input and prints one line per problem: a missing file, a missing reference, an unknown field or value, a `lang` outside the list, a schema or fixture outside the input and `_shared` of its set, a file without `{{schema}}`, a file under `files/` that holds the text `Excerpt note` or the words `the tool` (in any letter case; such a comment reaches the prompt), an item without its `role` in a population that has roles or with one elsewhere, a name of a table, class or query shared with the examples of `few-shot` (FORMATS 4.2). A folder whose name starts with `_` or `.` holds no input.
 
@@ -317,7 +320,7 @@ A further variant ([`../METHODOLOGY.md`](../METHODOLOGY.md), 4.2), after the fir
 
 ```sh
 exp repair runs/2026-12-30-further
-attempt make runs/2026-12-30-further --producer claude-sonnet-5-5-api
+attempt make runs/2026-12-30-further --producer claude-sonnet-5-5-api-batch
 exp judge runs/2026-12-30-further
 ```
 
@@ -384,7 +387,7 @@ A run of protocol `1` keeps `loud failure` for both. The status is that of the v
 
 While an attempt with a reply (`ok`, `truncated`) lacks a verdict as received or after normalization in `items.tsv`, the summary is not written: the attempts are listed and the exit code is 1. `--allow-unjudged` writes it with their count in the header; they enter no share.
 
-Before the sections stand: the header table (with `judgings`, the bootstrap, the rehearsal and the settings source), *Results at a glance* (per population, variant and producer: the correct attempts and the items that agree, as received and after normalization side by side, with their intervals), the `deviations` and the `assistance` of `run.json` as lists, the table *Producers* (channel and model from the settings, rows by status, the state `complete` or `partial` with its counts and the number of cells where it has every attempt judged, the first and the last start of its attempts, the date and the prices of its price list, where its settings come from) and the table *Normalization* (per producer, population and variant: the verdicts after normalization that record a repair, and the cells that reached level 3, best of n, as received and after normalization). After the sections stand *Raters*: who each rater is, how many items each read and of what sample, and for every two raters the four counts, the share of equal readings and Cohen's kappa; a run none of whose raters is a person says so.
+Before the sections stand: the header table (with `judgings`, the bootstrap, the rehearsal and the settings source), *Results at a glance* (per population, variant and producer: the correct attempts and the items that agree, as received and after normalization side by side, with their intervals), the `deviations` and the `assistance` of `run.json` as lists, the table *Producers* (channel and model from the settings, rows by status, the state `complete` or `partial` with its counts and the number of cells where it has every attempt judged, the first and the last start of its attempts, the date and the prices of its price list, where its settings come from) and the table *Normalization* (per producer, population and variant: the verdicts after normalization that record a repair, and the cells that reached level 3, best of n, as received and after normalization) and the table *Correct and complete* (the classes and queries of the source the replies deliver, and the correct attempts that deliver all of them, METHODOLOGY 6.6; the source is read from the inputs of the commit of the run). After the sections stand *Raters*: who each rater is, how many items each read and of what sample, and for every two raters the four counts, the share of equal readings and Cohen's kappa; a run none of whose raters is a person says so.
 
 | Table | Content |
 |---|---|
@@ -400,7 +403,7 @@ Before the sections stand: the header table (with `judgings`, the bootstrap, the
 | Time | per producer and channel: median, quartiles and sum of `seconds`, for all attempts with a reply, for the first attempt of a cell and for the later ones, and the median time to the first token. The first attempt of a cell is the one with the earliest `startedUtc` within the cell and the producer (attempts are made in random order); rows without a start follow, by `n`. |
 | Time per item and to a correct translation | per producer and channel: seconds per item (the seconds of the timed attempts with a verdict over the items of their inputs), and the derived time to a correct translation (METHODOLOGY 7): per cell the mean time of its attempts over the share of its attempts that are correct (every item agrees; level 3 for an input without items), its median and quartiles over the cells with a correct attempt, and the cells without one |
 | Tokens of the first and the later attempts of a cell | per producer and channel: median and sum of tokens in, out and read from a cache, for the first and the later attempts, and the attempts with a cache read |
-| Tokens and cost | per producer, channel and cost basis: requests, the requests with tokens unknown (an interrupted request, a row without tokens; `n/a` for the tool), sums of tokens, sum of cost, cost per cell, per item and per correct item as received and after normalization. The basis `list price` of the channel `subscription` is written `list-price equivalent`. A cost below 0.0001 USD keeps three significant digits. The earlier requests at the head of a note are added. An attempt of `tools` counts the requests its note names. |
+| Tokens and cost | per producer, channel and cost basis: requests, the requests with tokens unknown (an interrupted request, a row without tokens; `n/a` for the tool), sums of tokens, sum of cost, cost per cell, per item and per correct item as received and after normalization. The basis `list price` of the channel `subscription` is written `list-price equivalent`, that of `api-batch` `batch list price`. A cost below 0.0001 USD keeps three significant digits. The earlier requests at the head of a note are added. An attempt of `tools` counts the requests its note names. |
 | Timings of the tool | every numeric column of `timings.tsv`, over the rows of the cells of the section |
 | Difference between variants | per population and producer, over the pairs of an input and a target judged under both variants |
 

@@ -5,6 +5,7 @@
 @example.org
 @example.net
 @example.edu
+@example
 @test
 @invalid
 @localhost

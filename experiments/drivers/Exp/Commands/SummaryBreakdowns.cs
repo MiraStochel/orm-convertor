@@ -57,6 +57,61 @@ internal static partial class Summary
         md.Append(lines).Append('\n');
     }
 
+    /// <summary>
+    /// Per producer, population and variant: the classes and queries of the source the replies deliver,
+    /// and the correct attempts that deliver all of them, after normalization (METHODOLOGY 6.6).
+    /// </summary>
+    private static void DeliveredTable(StringBuilder md, RunFolder run, List<Cell> cells, Tsv ledger, List<string> producers, Dictionary<string, Judged> judged, List<string> populations, string? inputsRoot)
+    {
+        if (inputsRoot is null)
+        {
+            return;
+        }
+
+        var sources = cells.Select(cell => cell.Input).Distinct(StringComparer.Ordinal)
+            .ToDictionary(input => input, input => SourceUnits.Of(Path.Combine(inputsRoot, input)), StringComparer.Ordinal);
+        var lines = new StringBuilder();
+        foreach (var producer in producers)
+        {
+            foreach (var population in populations)
+            {
+                foreach (var variant in cells.Where(cell => cell.Population == population).Select(cell => cell.Variant).Distinct(StringComparer.Ordinal))
+                {
+                    var group = cells.Where(cell => cell.Population == population && cell.Variant == variant).ToDictionary(cell => cell.Id, StringComparer.Ordinal);
+                    var attempts = new List<(Delivered Delivered, bool Correct)>();
+                    foreach (var row in ledger.Rows.Where(row => row["producer"] == producer && group.ContainsKey(row["cell"])))
+                    {
+                        if (judged.TryGetValue(row["attempt"], out var entry) && entry.ReachedNormalized is { } reached
+                            && sources[group[row["cell"]].Input] is { } source && File.Exists(run.Reply(row["attempt"])))
+                        {
+                            var delivered = Delivered.Of(source, Reply.Parse(Text.Read(run.Reply(row["attempt"]))), [.. entry.Items.Select(item => (item.Item, item.StatusNormalized))]);
+                            attempts.Add((delivered, new View(reached, [.. entry.Items.Select(item => (item.Item, item.StatusNormalized == Items.Agrees))]).Correct));
+                        }
+                    }
+
+                    if (attempts.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    lines.Append($"| `{producer}` | `{population}` | `{variant}` ");
+                    lines.Append($"| {Share(attempts.Sum(attempt => attempt.Delivered.Classes), attempts.Sum(attempt => attempt.Delivered.ClassesOf))} ");
+                    lines.Append($"| {Share(attempts.Sum(attempt => attempt.Delivered.Queries), attempts.Sum(attempt => attempt.Delivered.QueriesOf))} ");
+                    lines.Append($"| {Share(attempts.Count(attempt => attempt.Correct), attempts.Count)} | {Share(attempts.Count(attempt => attempt.Correct && attempt.Delivered.Complete), attempts.Count)} |\n");
+                }
+            }
+        }
+
+        if (lines.Length == 0)
+        {
+            return;
+        }
+
+        md.Append("## Correct and complete\n\nHow much of the source the replies deliver (METHODOLOGY 6.6), after normalization. An attempt is complete when no mapped class and no query of the source is missing. More is better in every column. Delivered is not right: the count reads names and files.\n\n");
+        md.Append("| Producer | Population | Variant | Classes delivered | Queries delivered | Correct attempts | Correct and complete attempts |\n|---|---|---|---|---|---|---|\n");
+        md.Append(lines).Append('\n');
+    }
+
     /// <summary>Level 4 apart by the target framework, under both verdicts.</summary>
     private static void ByTarget(StringBuilder md, List<Cell> group, List<Tsv.Row> rows, List<string> producers, Dictionary<string, Judged> judged)
     {

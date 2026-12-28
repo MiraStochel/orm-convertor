@@ -61,7 +61,7 @@ An input is a folder of plain files: the source files as a project has them, `sc
 - The tool is deterministic and gets one attempt per cell. Its artifact can differ between runs of one cell only in names the database invents when the catalog is loaded (the name the server gives a unique constraint declared without one). A model gets the same number of attempts for every cell. Attempts of one cell are not independent tasks.
 - A sample with a quota per stratum pools the strata without weights. A share over it describes the drawn cells, which give each stratum the same weight, not the population as a whole.
 - More precision comes from more cells, not from more attempts per cell.
-- Every producer of a run gets the same cells, with two exceptions, both stated in the producer's file and recorded in the run. `tools` is served only by the channels `api` and `local` and by the tool (4.3): a client and a person get no cell of it, and the variant compares the producers that have its cells. A producer whose context holds a prompt of at most so many characters (`maxPromptCharacters`) gets no cell whose prompt is longer (5.3): the excluded cells are listed in the run manifest, and every producer is also compared over the cells all of them have.
+- Every producer of a run gets the same cells, with two exceptions, both stated in the producer's file and recorded in the run. `tools` is served only by the channels `api`, `api-batch` and `local` and by the tool (4.3): a client and a person get no cell of it, and the variant compares the producers that have its cells. A producer whose context holds a prompt of at most so many characters (`maxPromptCharacters`) gets no cell whose prompt is longer (5.3): the excluded cells are listed in the run manifest, and every producer is also compared over the cells all of them have.
 - The number of attempts is the run's, or a producer's own where the run names one for it (`attemptsOf`). A model whose channel takes a fixed seed (a local server) repeats its first reply to a prompt, whatever its temperature, so it gets one attempt per cell; a rehearsal shows that two attempts are byte-identical.
 - Two runs may share their cells. A cell is named by its input, target and variant, and its prompt by the template, so a run whose list is part of another's list is compared with it paired over the common cells.
 
@@ -107,7 +107,7 @@ A repair round and the tool `check` show a producer what a user who has the judg
 - The request declares tools of the driver. The model calls them on its own, and the driver runs each call and returns its result, until the model answers without a call. That text is the reply. The tool `check` judges an answer the model passes to it and returns 4.1. The tool `search_documentation` returns the passages of the documentation of the target that rank best for the words the model passes to it (4.4), within a smaller budget than a prompt of `docs`.
 - The calls of one attempt are bounded. Past the bound the attempt ends with what the model last wrote, as `truncated`.
 - An attempt is several requests. Its time is the whole loop, the tools included, its tokens and cost the sums over its requests.
-- Only the channels `api` and `local` serve it: a client and a person in a frontend cannot be given the driver's tools.
+- Only the channels `api`, `api-batch` and `local` serve it: a client and a person in a frontend cannot be given the driver's tools.
 
 ### 4.4 `docs` and the corpus of the documentation
 
@@ -144,11 +144,12 @@ A repair round and the tool `check` show a producer what a user who has the judg
 
 ## 5. Channels
 
-A model can be reached four ways. Each channel is allowed. A summary never mixes channels in one number, and each channel has limits on what its numbers support.
+A model can be reached five ways. Each channel is allowed. A summary never mixes channels in one number, and each channel has limits on what its numbers support.
 
 | Channel | An attempt is | Time | Cost |
 |---|---|---|---|
 | `api` | one request to the vendor's API under an API key, made by a driver | driver clock around the request, time to first token separately | tokens × price list. The billed amount is read from the vendor's console |
+| `api-batch` | the request of `api`, sent with others in one batch of the vendor (5.5) | none | tokens × the vendor's price list for batches, half that of `api`. The billed amount is read from the vendor's console |
 | `local` | one request to a server running open weights on the site's hardware | driver clock, tokens per second | machine time × machine rate (8) |
 | `subscription` | one non-interactive call of a vendor's client under a flat-rate subscription | driver clock around the client process | list-price equivalent only, labelled so |
 | `web` | one new conversation in a chat frontend or a console, made by a person | operator's clock, labelled manual | console: tokens × price list. Chat frontend: none |
@@ -199,6 +200,18 @@ A step of a run can be made at another site: by another person through a package
 | correctness | yes, when the judge runs from the same judge tree with the same pinned images |
 | tokens and cost | yes |
 | time | no. Time of a model and time of the tool are compared only when both were measured at one site, or the comparison is labelled cross-site |
+
+### 5.5 Pitfalls of `api-batch`
+
+| Pitfall | Rule |
+|---|---|
+| The vendor answers a batch when it has capacity, within 24 hours. | An attempt has no time: `seconds` stays empty, and the channel gives nothing to Q3 (7). |
+| The price is half of the list price a user of the API pays for one request. | The cost of the row is the batch price, which is what is billed. The headline cost is stated at the standard list price (8). |
+| An attempt of `tools` is several requests, and each depends on the answer before it. | Every attempt has its own conversation. The requests that are ready go out as one batch, the driver runs the tools on their results, and the next batch carries the next request of every attempt that goes on: at most one round more than the bound of tool calls. |
+| A request can expire or be cancelled, and is then not billed. | The row is `failed` with zero tokens and is made again. |
+| A batch goes on at the vendor when the driver stops, and its answers are paid for. | The driver keeps a record of every batch it sends and takes the answers up in the next call. A request on record is not sent a second time. |
+
+The body of a request is that of `api` without streaming, so the two channels put the same question to the same model. Their numbers are not pooled.
 
 ## 6. Correctness
 
@@ -274,6 +287,15 @@ Producers are compared on the normalized verdict, and the outcome of an item (6.
 - The difference between two producers is computed over the same cells, paired.
 - An absolute count and its denominator stand beside every percentage.
 
+### 6.6 Correct and complete
+
+An attempt over an input without items is correct when the framework accepts what was delivered, and a class no item reads can be missing from a correct attempt. So a second number stands beside the correct attempts: those that are also complete.
+
+- **Complete** is an attempt that lacks no mapped class and no query of the source. What the source holds is read from its files alone, by rules that know no producer (`exp inputs units` prints it): a class with a table, without keys, embedded and owned values, contexts, configurations and repositories, which a target may write otherwise; and a query file, a `@NamedQuery`, a `<select>` or a method that reads the database.
+- **Delivered** is a class declared in a file with an entity role, and a query an item calls unless the item is not delivered (6.3). A query no item calls is found by its name. Where the input has no item, the files with a query are counted too, a query given as HQL and as LINQ once, and the larger number stands.
+- Delivered is not right: the count reads names and files. It changes no verdict and no outcome.
+- The summary gives, per producer, population and variant, the classes and queries delivered, the correct attempts, and the correct and complete ones.
+
 ## 7. Time
 
 What is compared is the time until a user at the site has the translation.
@@ -284,7 +306,8 @@ What is compared is the time until a user at the site has the translation.
 | model | per channel, as the table in 5 |
 
 - The tool is timed over the same cells as the models, at the site whose model times it is compared with.
-- The headline times of a model are those of the channel `api`: a driver's clock around one request, with no client around it. The times of `local` stand beside them as the measurement a reviewer can repeat, with the hardware named. The times of `subscription` are compared within the channel and include the start of the client. The times of `web` enter no comparison.
+- The headline runs of version 2 go over `api-batch` and measure no time of a model. Q3 is answered for a model by the runs that timed one, each named with its channel and date: Claude Haiku 5.5 over `api` in `runs/2026-12-17-headline` and Claude Sonnet 5.5 over `api` in `runs/2026-12-17-channels` (protocol version 1), and Claude Fable 5.2 and Claude Opus 5.6 over `subscription` in the runs of version 2.
+- A time over `api` is a driver's clock around one request, with no client around it. The times of `local` stand beside them as the measurement a reviewer can repeat, with the hardware named. The times of `subscription` are compared within the channel and include the start of the client. The times of `web` enter no comparison.
 - A timing site records its hardware, and its processor state (turbo on or off) before and after the run. Turbo need not be off: the tool answers in milliseconds to seconds and a model in tens to hundreds of seconds (`runs/2026-12-17-headline`: the tool's first request of a cell 11 ms at the median and 1.8 s at most, Claude Haiku 5.5 50 s at the median and 17 s at least), so neither the clock of the processor nor a cold start changes the comparison by an order of magnitude.
 - Attempts go in random order across cells and variants, so a change of the vendor's load during a run does not fall on one stratum. The ledger carries the start of every attempt. A time holds for the hours its attempts were made in (11).
 - The output cap is the maximum of the model. A reply cut at the cap is the result of the attempt.
@@ -298,12 +321,13 @@ What is compared is the time until a user at the site has the translation.
 | Item | Basis |
 |---|---|
 | model, `api` | tokens × price list of the day of the attempt, without cache discounts. Input, output and reasoning tokens separately. The billed amount of the run's key stands beside it. |
+| model, `api-batch` | tokens × price list for batches of the day of the attempt, each kind of token as for `api`. It is half of the cost over `api`. The billed amount of the run's key stands beside it. |
 | model, `subscription` | list-price equivalent: tokens × price list, as `api`, without cache discounts; labelled, never summed with billed costs. The figure the client reports stands in the note |
 | model, `web` | console: as `api`. Chat frontend: none |
 | model, `local` | machine time × machine rate |
 | tool | machine time of the conversion × the same machine rate |
 
-- The headline cost of a model is that of the channel `api`: tokens × price list, with the billed amount beside it. The cost of `local` stands beside it as machine time × machine rate, the same basis as the tool's. The cost of `subscription` is a list-price equivalent, labelled so and never summed with the others. `web` has none.
+- The headline cost of a model is tokens × the standard list price, the price of the channel `api`. For attempts over `api-batch` it is twice the cost of their rows, and the batch cost and the billed amount stand beside it, each named. The cost of `local` stands beside it as machine time × machine rate, the same basis as the tool's. The cost of `subscription` is a list-price equivalent, labelled so and never summed with the others. `web` has none.
 - The machine rate is power draw × price of electricity. Both values are in the run manifest. The cost of the tool is computed, not assumed zero.
 - A price list is a file in git: prices per million tokens, the date, the address it was read from.
 - Every request that was sent is in the sum: refused and repeated attempts, control requests, failed requests. A request whose tokens are unknown (one out when a driver was stopped, one that failed before it reported any usage) is counted beside the sums, never as zero.
@@ -349,6 +373,7 @@ A producer may join a run after its freeze, after its judging or after its summa
 - One database dialect.
 - A sample, not the whole population, for the models.
 - `matrix` is the development set of the tool, and its cells share one domain of seven tables. A producer that errs on one feature of that domain (a composite key, a name) errs in every cell that has it, so a share over `matrix` weighs the feature by how often the domain repeats it. The table of causes shows it; no interval does (6.5).
+- The headline runs of version 2 give no time of a model (5.5): what is said of time rests on two models over `api`, measured under version 1, and on models timed through a client.
 - The latency of a vendor's API depends on the vendor's load, and the times of a model stand for the hours its attempts were made in.
 - `external` is real code cut to what the tool reads (3.1). Only `jpetstore-MyBatis` has items (13, with `source-run` references over the project's sample data and orders written for the input) and is judged to level 4. The other five excerpts have none and are judged to level 3, so their numbers say whether a framework accepts an artifact, not whether its queries return the right rows. The share at level 4 over `external` is one project with a MyBatis source.
 - The adversarial populations are defined by what the tool does (3.1), and `adversarial-model` was chosen after trial attempts of the Anthropic models the runs measure and written with the help of Anthropic models. Its traps may favour or disfavour Claude models in particular, and models of other vendors, trained on similar public code, may fall into the same traps. A number over these populations shows what producers do with the constructs, not which producer is better in general.
@@ -366,8 +391,8 @@ What the runs of this version measure, with the commands and the estimate of eac
 
 | Question | Answer | Reason |
 |---|---|---|
-| Which models are measured. | **Headline, external and benchmark run:** the tool at `2.5.1`, and over `api` Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Fable 5.2. **Second vendor:** GPT-6.2 Sol over `api` joins them by 10.1 where the site has an account of OpenAI. **Further variants:** the tool and the models of `api`. **Channels run:** the tool, Qwen3.5-9B on `local` over the cells its context admits (5.3), Claude Code (`subscription`), and by hand OpenAI Codex (`subscription`) and ChatGPT in its frontend (`web`), through packages. The set stays open: a producer is added by 9 and 10.1. | The cheapest, a middle and the strongest model of the vendor whose API the drivers were run against, so a result is not one model's. A model of another vendor shows what is not particular to Claude (11). A model with open weights lets a reviewer repeat the run without an account. The channels a user has without an API key are measured for correctness, apart from the headline numbers. |
-| Size of the sample and attempts per cell. | **Headline run:** `matrix` by stratum with the quota 1, the adversarial populations and `untranslatable` whole, the variants `schema` and `no-schema`. **External run:** `external` whole, both variants. **Benchmark run:** `benchmark` by stratum with the quota 5, the variant `schema`. **Further run:** `external` with the quota 1, the adversarial populations and `untranslatable` whole, the variants `schema`, `few-shot`, `docs` and `tools`, then `repair`. **Channels run:** the cells of `schema` of the further run. Attempts: three per cell for every model over `api` and in the channels run; one for the tool, for `local` (3.3), for `web` and in a subscription run (below). | Populations are never pooled (3.1), so a run per population compares the same as one run over all of them, and the costliest, `external`, is decided on its own. `external` is small enough to be taken whole. `matrix` is the development set of the tool: one pair per stratum covers every direction and category. The queries of `benchmark` differ within a stratum, so it gets more than one. A person makes the attempts of `web` and of Codex by hand, so their list is short. The further variants cost several times what `schema` costs per cell. |
+| Which models are measured. | **Headline, external and benchmark run:** the tool at `2.5.1`, and over `api-batch` Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Fable 5.2. **Second vendor:** GPT-6.2 Sol over `api` joins them by 10.1 where the site has an account of OpenAI. **Further variants:** the tool and the models of `api-batch`. **Channels run:** the tool, Qwen3.5-9B on `local` over the cells its context admits (5.3), Claude Code (`subscription`), and by hand OpenAI Codex (`subscription`) and ChatGPT in its frontend (`web`), through packages. The set stays open: a producer is added by 9 and 10.1. | The cheapest, a middle and the strongest model of the vendor whose API the drivers were run against, so a result is not one model's. A model of another vendor shows what is not particular to Claude (11). A model with open weights lets a reviewer repeat the run without an account. The channels a user has without an API key are measured for correctness, apart from the headline numbers. |
+| Size of the sample and attempts per cell. | **Headline run:** `matrix` by stratum with the quota 1, the adversarial populations and `untranslatable` whole, the variants `schema` and `no-schema`. **External run:** `external` whole, both variants. **Benchmark run:** `benchmark` by stratum with the quota 5, the variant `schema`. **Further run:** `external` with the quota 1, the adversarial populations and `untranslatable` whole, the variants `schema`, `few-shot`, `docs` and `tools`, then `repair`. **Channels run:** the cells of `schema` of the further run. Attempts: three per cell for every model over `api-batch` or `api` and in the channels run; one for the tool, for `local` (3.3), for `web` and in a subscription run (below). | Populations are never pooled (3.1), so a run per population compares the same as one run over all of them, and the costliest, `external`, is decided on its own. `external` is small enough to be taken whole. `matrix` is the development set of the tool: one pair per stratum covers every direction and category. The queries of `benchmark` differ within a stratum, so it gets more than one. A person makes the attempts of `web` and of Codex by hand, so their list is short. The further variants cost several times what `schema` costs per cell. |
 | What may be run over `subscription` beside the channels run. | **Subscription runs:** any list of cells of this version, with every variant but `tools` (4.3), by a producer of the protocol `client`, with one attempt per cell unless the run names more. Each is a run of its own with a rehearsal that has its producer and its variants. A further variant is compared with `schema` of the same producer and channel, paired over the common cells (3.3), and `repair` follows a judged first round of `schema`. The first such runs: Claude Fable 5.2 over the cells of the further run, `schema` and `few-shot`, then `repair`, and `docs`. The results support correctness; time and cost follow 5.1, and no number is pooled with one of `api`. | A usage window bounds the attempts and not their price, and more cells give more precision than more attempts of a cell (3.3). With one attempt the spread between attempts of a cell is not measured. |
-| Which channel carries the headline numbers of time and cost. | `api`. `local` stands beside it, with the cost of machine time. `subscription` gives a list-price equivalent, labelled, and times within its channel. `web` gives neither (7, 8). | `api` gives a billed cost and a time with no client around the request; `local` gives both on hardware a reviewer can name. |
+| Which channels carry the numbers of time and cost. | Cost: `api-batch`, stated at the standard list price, with the batch cost beside it (8). Time: no headline number; the times of the runs that measured one, by channel (7). `local` stands beside them, with the cost of machine time. `subscription` gives a list-price equivalent, labelled, and times within its channel. `web` gives neither (7, 8). | `api-batch` puts the request of `api` at half its price and gives the tokens and a billed cost, and the runs answer Q1, Q2, Q4 and Q5 without a time. `api` would give a time with no client around the request, at twice the price; `local` gives both on hardware a reviewer can name. |
 | Content of the adversarial populations and of `untranslatable`. | The content of `inputs/` at the commit of the run. The membership of `adversarial-tool` is confirmed against the measured release by the headline run (`inputs/README.md`). | An item goes to `adversarial-tool` by what the measured release does with it. |

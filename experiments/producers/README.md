@@ -22,6 +22,9 @@ Every method tried before this method has a file: the channels of the runs [`PRE
 | [`claude-opus-5-5-api`](claude-opus-5-5-api.json) | `api` | `anthropic` | `claude-opus-5-5` | not over the API; through Claude Code, below |
 | [`claude-sonnet-5-5-api`](claude-sonnet-5-5-api.json) | `api` | `anthropic` | `claude-sonnet-5-5` | no |
 | [`claude-haiku-5-5-api`](claude-haiku-5-5-api.json) | `api` | `anthropic` | `claude-haiku-5-5` | no |
+| [`claude-fable-5-2-api-batch`](claude-fable-5-2-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-fable-5-2` | no: no request was sent with the file |
+| [`claude-sonnet-5-5-api-batch`](claude-sonnet-5-5-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-sonnet-5-5` | no: no request was sent with the file |
+| [`claude-haiku-5-5-api-batch`](claude-haiku-5-5-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-haiku-5-5` | no: no request was sent with the file |
 | [`gpt-6-2-sol-api`](gpt-6-2-sol-api.json) | `api` | `openai` | `gpt-6.2-sol` | no: no request was sent with the file |
 | [`qwen3-5-9b-local`](qwen3-5-9b-local.json) | `local` | `openai` | Qwen3.5-9B, Q4_K_M, on llama.cpp | the pilot (2026-11-01), on the same server and weight file |
 | [`qwen3-5-9b-local-64k`](qwen3-5-9b-local-64k.json) | `local` | `openai` | the same, with twice the context and the cap | `qwen3-5-9b-local` in `runs/2026-12-17-channels` |
@@ -115,8 +118,8 @@ A value that could not be read from an official source or measured is not in a f
 | the version of Claude Code and of Codex | run manifest, `frontend` of the ledger | pinned for the run |
 | the memory the server takes, the tokens of the longest prompt, the identity of two attempts, the share of replies that loop to the cap | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k`, run manifest | measured from 2026-12-20 to 2026-12-22 (*What the settings rest on*, above); the share of loops of a run is in its ledger |
 | `trainingCutoff` | `qwen3-5-9b-local`, `qwen3-5-9b-local-64k` | its vendor states none; the summary says "not stated" |
-| `maxTokens` | the files of `api` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |
-| the prices | the files of `api` | a price holds for its date. They are read again on the day of the attempts (METHODOLOGY 8) |
+| `maxTokens` | the files of `api`, `api-batch` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |
+| the prices | the files of `api` and `api-batch` | a price holds for its date. They are read again on the day of the attempts (METHODOLOGY 8) |
 | the retention of the organization | `claude-fable-5-2-*`, `claude-opus-5-6-subscription` | Fable 5.2 and Opus 5.6 require a retention of 30 days; an organization under zero data retention gets an error |
 | the environment variables | the site | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `EXPERIMENTS_TOOL_COMMIT`, `EXPERIMENTS_CLIENT_FOLDER`, `EXPERIMENTS_CATALOG_CONNECTION` |
 | the model and its effort | ledger of `codex-subscription` and `chatgpt-web` | named by the client or the frontend at the time of the attempt |
@@ -126,7 +129,7 @@ A value that could not be read from an official source or measured is not in a f
 
 A producer can be added before the freeze, and after it with `exp run add-producer` ([`drivers/README.md`](../drivers/README.md), 1; [`METHODOLOGY.md`](../METHODOLOGY.md), 10.1).
 
-`exp run init` and `exp run add-producer` copy the file whole into `producerSettings` of `run.json`. The run reads its settings from that copy: the summary its channel, model and price list, `attempt make` the prices and the machine rate it costs an attempt by. A later change of the file changes nothing of the run, and a change of what the request carries (any field but `note`, `prices`, `machine` and the operational fields of `extra`: the measured context, the bounds and pauses of a usage window, the time bound, the working directory) stops `attempt make` on that run: a changed request is a new key.
+`exp run init` and `exp run add-producer` copy the file whole into `producerSettings` of `run.json`. The run reads its settings from that copy: the summary its channel, model and price list, `attempt make` the prices and the machine rate it costs an attempt by. A later change of the file changes nothing of the run, and a change of what the request carries (any field but `note`, `prices`, `machine` and the operational fields of `extra`: the measured context, the bounds and pauses of a usage window, the time bound, the pause between two questions for a batch, the working directory) stops `attempt make` on that run: a changed request is a new key.
 
 | Case | What it takes |
 |---|---|
@@ -140,8 +143,8 @@ A producer can be added before the freeze, and after it with `exp run add-produc
 |---|---|
 | `key` | the key of the producer. Equal to the file name |
 | `kind` | `model` or `tool` |
-| `channel` | `api`, `local`, `subscription`, `web` or `tool`. Written into the ledger |
-| `protocol` | `openai`, `anthropic`, `client`, `orm-convertor-http`, or `manual` for attempts a person makes |
+| `channel` | `api`, `api-batch`, `local`, `subscription`, `web` or `tool`. Written into the ledger |
+| `protocol` | `openai`, `anthropic`, `anthropic-batch`, `client`, `orm-convertor-http`, or `manual` for attempts a person makes |
 | `note` | free text, read by no program. In a file of `manual` it holds the operator's rules, which a package shows |
 | `model` | exact identifier of the model. The ledger records the identifier the channel reports |
 | `version` | version or date of the model. For the tool: its released version |
@@ -184,6 +187,16 @@ A producer can be added before the freeze, and after it with `exp run add-produc
 | `extra.reasoningTokensInOutput`, `extra.timeoutSeconds`, `extra.headers`, `extra.maxToolCalls` | as for `openai` |
 
 No `cache_control`, `tools`, `system` and `fallbacks` in `extra`: the driver refuses the file. The tools of the variant `tools` are the driver's, declared by it alone.
+
+## `anthropic-batch`
+
+The fields of `anthropic`, with these differences:
+
+| Field | Meaning |
+|---|---|
+| `prices` | the vendor's price list for batches |
+| `extra.pollSeconds` | the pause between two questions whether a batch has ended. Default 60. Not sent |
+| `extra.timeoutSeconds`, `extra.speed` | refused: the vendor ends a batch after 24 hours, and a batch has no fast mode |
 
 ## `client`
 

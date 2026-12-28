@@ -12,7 +12,7 @@ namespace Experiments.Drivers.Attempts.Channels;
 /// fragments, and the next request carries the assistant turn with every block as it came, thinking
 /// blocks and their signatures included, and one <c>tool_result</c> block per result.
 /// </summary>
-internal sealed class AnthropicChannel(Producer producer) : StreamingChannel(producer)
+internal class AnthropicChannel(Producer producer) : StreamingChannel(producer)
 {
     public const string DefaultUrl = "https://api.anthropic.com";
 

@@ -4,6 +4,11 @@ Every change of the method, the inputs, the prompts and the code of this folder.
 
 ## 2026-12-28
 
+- The channel `api-batch` (protocol `anthropic-batch` of `attempt`, three producer files, `METHODOLOGY.md` 5.5, 7, 8 and 12): the runs of version 2 over the API go through the vendor's batches, at half the price and without a time of the model. Reason: the operator's choice; correctness and tokens need no clock. No run made before is concerned.
+- `analyses/2026-12-28-content`: rows and items for the five external projects without them, and the stored replies of the reported runs judged over them, in every variant but `after-tool`; the findings of the runs concerned link to it. Reason: there "correct" meant only that the framework accepts the translation. The inputs are unchanged. The privacy check allows the reserved domain `.example`, which their rows use.
+- `METHODOLOGY.md` 6.6, `exp summary` (*Correct and complete*) and `exp inputs units`: the correct attempts that also deliver every class and query of the source. Reason: the analysis of the same day found correct attempts that lack a part. No verdict changes, and the summaries of the runs made before are not written again.
+- `analyses/2026-12-28-delivered`: the classes and queries of every input, listed from its source files, and which of them each reply of the reported runs delivers. Reason: an input without items is correct when the framework accepts what was delivered, which does not say that everything was.
+- `findings.md` of the eight reported runs that had none (`runs/2026-12-17-headline` and `-channels`, the six subscription runs of 2026-12-23 to 2026-12-25), linked from `README.md` (*State*). Reason: what a run shows, and against which other run it is read, stood in no one place. The rehearsals get none, because their results are not reported.
 - `runs/2026-12-27-subscription-after-tool`: the variant `after-tool` with the tool `2.5.1` and Claude Fable 5.2 through Claude Code, with its `findings.md`. Reason: whether the tool and a model reach as one process what the analysis of 2026-12-27 computed.
 - `README.md` (*State*), `drivers/README.md` and the analysis: that run and its measured usage.
 

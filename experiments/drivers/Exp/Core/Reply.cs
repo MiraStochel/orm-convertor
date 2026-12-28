@@ -12,6 +12,9 @@ internal sealed partial class Reply
 {
     public List<(string Name, string Role)> Files { get; } = [];
 
+    /// <summary>The text of the first fenced block of every file of <see cref="Files"/>, empty where it has none.</summary>
+    public List<string> Contents { get; } = [];
+
     public bool HasReportLine { get; private set; }
 
     /// <summary>The text ends inside a fenced block that was never closed.</summary>
@@ -32,6 +35,7 @@ internal sealed partial class Reply
         string? fence = null;
         var afterReport = false;
         List<string>? block = null;
+        List<string>? content = null;
         foreach (var line in Text.Normalize(text).Split('\n'))
         {
             var match = Fence().Match(line);
@@ -42,6 +46,7 @@ internal sealed partial class Reply
                 if (!closes)
                 {
                     block?.Add(line);
+                    content?.Add(line);
                     continue;
                 }
 
@@ -52,6 +57,7 @@ internal sealed partial class Reply
                 }
 
                 block = null;
+                EndContent();
                 continue;
             }
 
@@ -59,6 +65,7 @@ internal sealed partial class Reply
             {
                 fence = match.Groups[1].Value;
                 block = afterReport && reply.ReportText is null ? [] : null;
+                content = !afterReport && reply.Files.Count > 0 && reply.Contents[^1].Length == 0 ? [] : null;
                 continue;
             }
 
@@ -67,6 +74,7 @@ internal sealed partial class Reply
             {
                 var parts = marker[5..].Split('|', 2);
                 reply.Files.Add((Clean(parts[0]), parts.Length > 1 ? Clean(parts[1]) : string.Empty));
+                reply.Contents.Add(string.Empty);
             }
             else if (marker.StartsWith("REPORT:", StringComparison.Ordinal))
             {
@@ -76,6 +84,7 @@ internal sealed partial class Reply
         }
 
         reply.EndsInsideFence = fence is not null;
+        EndContent();
         if (reply.ReportText is not null)
         {
             try
@@ -93,6 +102,16 @@ internal sealed partial class Reply
         }
 
         return reply;
+
+        // A block cut by the end of the reply counts as far as it goes.
+        void EndContent()
+        {
+            if (content is not null)
+            {
+                reply.Contents[^1] = string.Join('\n', content);
+                content = null;
+            }
+        }
 
         static string Clean(string part) => part.Trim().Trim('*', '_', '`', ' ');
     }

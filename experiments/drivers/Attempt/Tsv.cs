@@ -145,17 +145,23 @@ internal sealed class Ledger(string path)
     }
 
     /// <summary>Sets cells of one row, found by its attempt identifier.</summary>
-    public void Update(string attempt, IReadOnlyDictionary<string, string> values)
+    public void Update(string attempt, IReadOnlyDictionary<string, string> values) => Update([(attempt, values)]);
+
+    /// <summary>Sets cells of several rows in one change of the file.</summary>
+    public void Update(IReadOnlyCollection<(string Attempt, IReadOnlyDictionary<string, string> Values)> changes)
     {
         using var guard = TsvLock.Acquire(Path);
         var table = Read();
         table.EnsureColumns(Columns);
-        var row = table.Rows.FirstOrDefault(candidate => candidate["attempt"] == attempt)
-            ?? throw new DriverException($"{Path} no longer holds the attempt {attempt}.");
-        foreach (var (column, value) in values)
+        var rows = table.Rows.ToLookup(candidate => candidate["attempt"], StringComparer.Ordinal);
+        foreach (var (attempt, values) in changes)
         {
-            table.EnsureColumns([column]);
-            row[column] = value;
+            var row = rows[attempt].FirstOrDefault() ?? throw new DriverException($"{Path} no longer holds the attempt {attempt}.");
+            foreach (var (column, value) in values)
+            {
+                table.EnsureColumns([column]);
+                row[column] = value;
+            }
         }
 
         table.Write(Path);

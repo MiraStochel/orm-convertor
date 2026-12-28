@@ -304,6 +304,7 @@ internal static partial class Summary
         Overview(md, seed, cells, ledger, producers, judged, populations);
         ProducersTable(md, run, cells, ledger, producers, judged, SettingsOf, Channel);
         NormalizationTable(md, cells, ledger, producers, judged, populations, repairs);
+        DeliveredTable(md, run, cells, ledger, producers, judged, populations, inputsRoot);
         RatersTable(md, run, manifest);
 
         md.Append("How to read the tables:\n\n");
@@ -1146,7 +1147,8 @@ internal static partial class Summary
             return;
         }
 
-        md.Append("\n### Tokens and cost\n\nEvery request that was sent, refused and failed ones included, and the earlier requests of an attempt that was made again, as the head of its note records them. A sum is followed by the number of rows of the ledger that gave a value to it. `Requests with tokens unknown` counts the requests the sums leave out: an interrupted request, or one whose row records no tokens. Costs of different bases are never added. The basis `list price` of the channel `subscription` is a list-price equivalent: tokens × the price list, as for `api`, and no amount was billed (METHODOLOGY 5.1, 8).\n\n");
+        md.Append("\n### Tokens and cost\n\nEvery request that was sent, refused and failed ones included, and the earlier requests of an attempt that was made again, as the head of its note records them. A sum is followed by the number of rows of the ledger that gave a value to it. `Requests with tokens unknown` counts the requests the sums leave out: an interrupted request, or one whose row records no tokens. Costs of different bases are never added. The basis `list price` of the channel `subscription` is a list-price equivalent: tokens × the price list, as for `api`, and no amount was billed (METHODOLOGY 5.1, 8)."
+            + (sent.Any(row => channel(row) == "api-batch") ? " The basis `batch list price` of the channel `api-batch` is tokens × the vendor's price list for batches, which is what is billed, and is half of the cost of the same tokens over `api` (METHODOLOGY 8)." : string.Empty) + "\n\n");
         md.Append("| Producer | Channel | Cost basis | Requests | Requests with tokens unknown | Tokens in | Tokens out | Tokens reasoning | Tokens cache read | Tokens cache write | Cost USD | USD per cell | USD per item | USD per correct item, as received | USD per correct item, normalized |\n");
         md.Append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n");
         foreach (var producer in producers)
@@ -1156,7 +1158,12 @@ internal static partial class Summary
                 .OrderBy(grouping => grouping.Key.Channel, StringComparer.Ordinal).ThenBy(grouping => grouping.Key.Basis, StringComparer.Ordinal))
             {
                 var earlier = part.Select(row => Earlier.Read(row["note"]).Earlier).ToList();
-                var basis = part.Key.Channel == "subscription" && part.Key.Basis == "list price" ? "list-price equivalent" : part.Key.Basis;
+                var basis = (part.Key.Channel, part.Key.Basis) switch
+                {
+                    ("subscription", "list price") => "list-price equivalent",
+                    ("api-batch", "list price") => "batch list price",
+                    _ => part.Key.Basis,
+                };
 
                 // The tool reports no tokens at all: nothing of it is unknown.
                 var unknown = part.Key.Channel == "tool"

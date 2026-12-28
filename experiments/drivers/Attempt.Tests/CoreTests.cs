@@ -173,7 +173,7 @@ public sealed class CoreTests
             .Select(producer => producer.Protocol)
             .ToList();
 
-        Assert.Equal([Producer.Anthropic, Producer.Client, Producer.OpenAi, Producer.Tool], protocols.Distinct().Order());
+        Assert.Equal([Producer.Anthropic, Producer.AnthropicBatch, Producer.Client, Producer.OpenAi, Producer.Tool], protocols.Distinct().Order());
     }
 
     /// <summary>The producer files of the folder (not the examples): each is read, its channel takes its settings, and none holds a placeholder.</summary>
@@ -201,6 +201,7 @@ public sealed class CoreTests
             {
                 Producer.OpenAi => new OpenAiChannel(producer),
                 Producer.Anthropic => new AnthropicChannel(producer),
+                Producer.AnthropicBatch => new AnthropicBatchChannel(producer),
                 Producer.Client => new ClientChannel(producer),
                 Producer.Tool => new ToolChannel(producer),
                 "manual" => null,

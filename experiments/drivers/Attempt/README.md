@@ -12,7 +12,7 @@ It exchanges only files with the rest of this folder, in the formats of [`FORMAT
 | `cells.tsv` | `attempts/<attempt>/turns.json` (variant `tools` only) |
 | `producers/<key>.json` | `attempts/<attempt>/refused-<k>.md`, `.txt` |
 | `inputs/<set>/<input>/` (tool, and the tool `check`) | `timings.tsv` (tool only) |
-| `judge/judges.json` and the judge it names, `prompts/corpus.json`, `prompts/forbidden.txt` and `corpus/` (variant `tools` only) | `work/transcripts/`, `work/captures/`, `work/logs/`, `work/tools/` (not in git) |
+| `judge/judges.json` and the judge it names, `prompts/corpus.json`, `prompts/forbidden.txt` and `corpus/` (variant `tools` only) | `work/transcripts/`, `work/captures/`, `work/logs/`, `work/tools/`, `work/batches/` (not in git) |
 
 ## Build and test
 
@@ -44,17 +44,17 @@ attempt make <run folder> --producer <key> [options]
 | `--cold` | protocol `orm-convertor-http`: restarts the instance before the first request of every cell |
 | `--producers <folder>` | producer files. Default `../../producers` of the run folder |
 | `--inputs <folder>` | inputs. Default: the inputs of the commit of the run, taken out of git into `work/inputs-<12 characters of the commit>/` of the run on first use; the working tree's `../../inputs` where the run names no commit or git cannot give it, with a line that says so (drivers/README.md, *The inputs of a run*). The tool and the tool `check` read the input files from there |
-| `--max-consecutive-failures <n>` | stops after n failed requests in a row. Default 3 |
+| `--max-consecutive-failures <n>` | stops after n failed requests in a row. Default 3. Not applied by the protocol `anthropic-batch`, whose requests are out together |
 
 Exit code: `0` every waiting attempt was made and counts. `3` an attempt failed, was refused, or still waits. `2` the call, the producer file or a file of the run is wrong, and nothing further was sent.
 
 ## What a call does
 
-0. **Settings of the run.** Where `run.json` holds a copy of the producer file (`producerSettings`, written by `exp run init` and `exp run add-producer`), the cost is priced by the price list and the machine rate of that copy, and a producer file that defines another request than the copy stops the call with exit code 2 and nothing sent: every field but `note`, `prices`, `machine` and the operational fields of `extra` (`measuredContext`, `volatilePatterns`, `stopAfterAttempts`, `pauseSecondsBetweenAttempts`, `stopAtUtilization`, `stopAtUtilizationOf`, `timeoutSeconds`, `workingDirectory`, `workingDirectoryVariable`, `keepEnvironment`, `instructionFiles`) is compared. A changed request is a new producer key.
+0. **Settings of the run.** Where `run.json` holds a copy of the producer file (`producerSettings`, written by `exp run init` and `exp run add-producer`), the cost is priced by the price list and the machine rate of that copy, and a producer file that defines another request than the copy stops the call with exit code 2 and nothing sent: every field but `note`, `prices`, `machine` and the operational fields of `extra` (`measuredContext`, `volatilePatterns`, `stopAfterAttempts`, `pauseSecondsBetweenAttempts`, `stopAtUtilization`, `stopAtUtilizationOf`, `timeoutSeconds`, `pollSeconds`, `workingDirectory`, `workingDirectoryVariable`, `keepEnvironment`, `instructionFiles`) is compared. A changed request is a new producer key.
 1. **Selection.** The rows whose `producer` is the key and whose `status` is empty. A row with a status is never sent again, unless `--retry-failed` or `--retry-refused` names its status. A row that `exp repair` carried (its note begins `carried from `) was no request and is never selected. Rows of the variant `tools` stop the call with exit code 2 and nothing sent where the protocol does not serve the variant (`client`; `exp run init` and `exp run add-producer` give such a producer no row of it), and need the judges and the corpus: `judge/judges.json` is found and the judge of every waiting target is checked, and so are the files of the corpus of every waiting target, before the first request (*The variant `tools`*).
 2. **Order.** Random by default: a Fisher-Yates shuffle of the waiting rows by xoshiro256**, seeded through SplitMix64. The generator is part of the program, so a seed gives the same order on every runtime. The seed is printed and written to `work/logs/`.
 3. **Prompt check.** Before the first request, the SHA-256 of every waiting prompt is compared with `promptSha256`. A mismatch stops the call with exit code 2 and nothing sent. The bytes sent are the bytes the hash names. Where a checkout turned the line ends of the file into CRLF and the LF form has the recorded hash, the LF form is sent.
-4. **One attempt at a time.** Before the request, the row gets its `startedUtc` and an empty status. After the request, the row is filled. Every write locks `attempts.tsv.lock`, reads the ledger again, changes one row, writes a temporary file and renames it. Two calls for different producers can run on one run.
+4. **One attempt at a time**, but for the protocol `anthropic-batch`, which sends them together (*`anthropic-batch`*). Before the request, the row gets its `startedUtc` and an empty status. After the request, the row is filled. Every write locks `attempts.tsv.lock`, reads the ledger again, changes one row, writes a temporary file and renames it. Two calls for different producers can run on one run.
 5. **Stop.** After `--limit`, after `extra.stopAfterAttempts`, after the given number of failed requests in a row, or when a usage window reaches `extra.stopAtUtilization` or its own bound in `extra.stopAtUtilizationOf`. The next call continues.
 
 The ledger is read by its header. A column the driver does not know is kept. A column of FORMATS 6.1 the file lacks is added at the end. CRLF is tolerated and kept.
@@ -90,8 +90,8 @@ A refusal by the model's safety classifier (`stop_reason` `refusal`) is a reply:
 | `frontend` | `attempt <version>` for a request the driver makes itself. Protocol `client`: the name of the command and the first line its version flag prints |
 | `site` | `--site` |
 | `startedUtc` | UTC, ISO 8601 with milliseconds, taken just before the request |
-| `seconds` | monotonic clock (`Stopwatch`) from just before the request is sent to the end of the reply. Protocol `client`: around the client process, its start-up included. Tool: the first conversion request of the cell |
-| `secondsToFirstToken` | same clock, to the first streamed token of the model, reasoning included. Empty where the channel does not stream to the driver (`client`, tool) |
+| `seconds` | monotonic clock (`Stopwatch`) from just before the request is sent to the end of the reply. Protocol `client`: around the client process, its start-up included. Tool: the first conversion request of the cell. Protocol `anthropic-batch`: empty |
+| `secondsToFirstToken` | same clock, to the first streamed token of the model, reasoning included. Empty where the channel does not stream to the driver (`client`, `anthropic-batch`, tool) |
 | `tokensIn` | every input token of the request, the ones read from a cache and written to it included |
 | `tokensOut` | output tokens as reported |
 | `tokensReasoning` | reasoning tokens where the channel reports the split |
@@ -127,9 +127,22 @@ Channel `api`. `POST <url>/v1/messages`, the vendor's Messages API with streamin
 - `stop_reason` `max_tokens` is `truncated`. An `error` event or a stream without `message_stop` is `failed`.
 - The time to the first token is the time to the first `content_block_delta` that is no signature.
 
+### `anthropic-batch`
+
+Channel `api-batch`. The vendor's Message Batches API: `POST <url>/v1/messages/batches`, then `GET …/<id>` every `extra.pollSeconds` until `processing_status` is `ended`, then `GET …/<id>/results`, one JSON object per line in any order.
+
+- Each request of a batch carries the body of `anthropic` without `stream`. Headers, reasoning, usage and stop reasons are those of `anthropic`. `extra.timeoutSeconds` and `extra.speed` are refused.
+- **Rounds.** The attempts of a call run at once. When each of them waits for an answer, their requests go out as one batch. An attempt without tools takes one round, an attempt of `tools` one for each of its requests. The tools run one at a time between two rounds. A round above 100 000 requests or 200 MB is sent as several batches.
+- **Names.** `custom_id` is `<attempt>-r<request>`, or a hash of it where the vendor's 64 characters or its alphabet do not hold it.
+- **No time.** `seconds` and `secondsToFirstToken` stay empty. `note` names every batch the attempt was in.
+- A request that ended as `errored`, `expired` or `canceled` is `failed` with zero tokens, because it is not billed.
+- **The record.** `work/batches/<producer>.json` holds every batch before it is sent, and beside it are the results and the results of the tools. A call that stops leaves the batch with the vendor: the next call asks for it and sends none of its requests again. A batch whose creation got no answer is looked for among the vendor's batches by its names first, and sent again only where it was not created. **Deleting the folder while a row has a start and no status loses answers that are paid for.**
+- A batch the vendor rejects (a status 4xx) stops the call with exit code 2, and the rows stay as they were. One call per producer and run at a time: a second one stops with exit code 2.
+- A tool that cannot be run fails its attempt and stops the call. The other attempts stay on record and go on in the next call.
+
 ### The variant `tools`
 
-Protocols `openai` and `anthropic` (channels `api` and `local`). The request declares the tools of the driver, the model calls them on its own, and the driver runs the loop. The tool's driver takes a cell of `tools` as one of `schema`, and so a cell of `few-shot` and of `docs`, which for every other channel are one request with its prompt. The protocol `client` does not serve the variant (exit code 2, nothing sent), neither does a package, and neither does a producer whose file has `"servesTools": false`.
+Protocols `openai`, `anthropic` and `anthropic-batch` (channels `api`, `api-batch` and `local`). The request declares the tools of the driver, the model calls them on its own, and the driver runs the loop. The tool's driver takes a cell of `tools` as one of `schema`, and so a cell of `few-shot` and of `docs`, which for every other channel are one request with its prompt. The protocol `client` does not serve the variant (exit code 2, nothing sent), neither does a package, and neither does a producer whose file has `"servesTools": false`.
 
 | Tool | Argument | What the driver does | Result |
 |---|---|---|---|
@@ -263,7 +276,7 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 
 | Case | `costUsd` | `costBasis` |
 |---|---|---|
-| `openai`, `anthropic` with `prices` | (`tokensIn` × `usdPerMillionIn` + `tokensOut` × `usdPerMillionOut`) / 1 000 000, at the prices of `prices.above` where the request has more input tokens than its `inputTokens`. An attempt of `tools`: the sum of its requests, each priced so on its own | `list price` |
+| `openai`, `anthropic`, `anthropic-batch` with `prices` | (`tokensIn` × `usdPerMillionIn` + `tokensOut` × `usdPerMillionOut`) / 1 000 000, at the prices of `prices.above` where the request has more input tokens than its `inputTokens`. An attempt of `tools`: the sum of its requests, each priced so on its own | `list price` |
 | `openai` on the channel `local` with `machine` | `seconds` × `watts` / 3 600 000 × `usdPerKwh` | `machine` |
 | `client` with `prices` | as `anthropic`, from the tokens the client reports; `total_cost_usd` of the client goes into `note` as `client cost` | `list price` (a list-price equivalent) |
 | `orm-convertor-http` with `machine` | `seconds` × `watts` / 3 600 000 × `usdPerKwh`, with `seconds` of the first request | `machine` |
@@ -298,6 +311,7 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 |---|---|
 | ledger file, order, history of a row, cost, normalization, placeholder | nothing |
 | `openai`, `anthropic` | stub HTTP servers inside the test process that stream events |
+| `anthropic-batch` | a stub of the Message Batches API: rounds, results out of order, the loop of `tools`, a call that ended before its batch, a batch whose creation got no answer, requests without a reply. The vendor's API has answered none of its requests |
 | `client` | `StubClient`, a small console program run through `dotnet`, with the capture proxy in front of a stub server |
 | `orm-convertor-http` | a stub of `/convert` that answers in the shape of the tool's response |
 | database work of the variant `schema`, and cells of `few-shot`, `tools`, `docs` and `caution` taken as ones of `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |

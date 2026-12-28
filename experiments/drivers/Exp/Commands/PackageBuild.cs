@@ -40,7 +40,7 @@ internal static partial class PackageBuild
         var rows = open.Where(row => cells[row["cell"]].Variant != Renderer.Tools).ToList();
         if (open.Count > rows.Count)
         {
-            context.Out.WriteLine($"{open.Count - rows.Count} attempts of the variant {Renderer.Tools} are left out: a package serves no tools, `attempt make` over the channel api or local does.");
+            context.Out.WriteLine($"{open.Count - rows.Count} attempts of the variant {Renderer.Tools} are left out: a package serves no tools, `attempt make` over the channel api, api-batch or local does.");
         }
 
         if (rows.Count == 0)

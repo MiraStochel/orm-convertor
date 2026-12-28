@@ -66,7 +66,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
     /// <summary>Added to the result of the call that reaches the bound.</summary>
     public const string LastCall = "This was the last tool call of this task: no call is left. Give the final answer now: the whole reply in the form the task gives, as plain text in a message without a tool call.";
 
-    private readonly HttpClient http = new(new SocketsHttpHandler { AllowAutoRedirect = false }) { Timeout = Timeout.InfiniteTimeSpan };
+    protected HttpClient Http { get; } = new(new SocketsHttpHandler { AllowAutoRedirect = false }) { Timeout = Timeout.InfiniteTimeSpan };
 
     protected Producer Producer { get; } = producer;
 
@@ -75,6 +75,9 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
     public bool ServesTools => true;
 
     public bool RunsToolLoop => true;
+
+    /// <summary>Whether the seconds of a request say how long a user waits. False where the vendor answers when it suits it: the row then has no time.</summary>
+    protected virtual bool Timed => true;
 
     /// <summary>The fields of <c>extra</c> that are settings of the driver and not fields of the request body.</summary>
     protected abstract ISet<string> DriverFields { get; }
@@ -112,7 +115,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
             ? (int)bound
             : throw new DriverException($"{Producer.File}: \"extra.maxToolCalls\" is a whole number from 0 to 1000.");
 
-    public Task PrepareAsync(RunFolder run, MakeOptions options, TextWriter output, CancellationToken cancellation)
+    public virtual Task PrepareAsync(RunFolder run, MakeOptions options, TextWriter output, CancellationToken cancellation)
     {
         CheckSettings();
         Producer.ApiKey();
@@ -147,12 +150,26 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
     /// reply, with its cause; <see cref="CutAfterOutput"/> where the cause is the time bound and the
     /// output had begun: a reply cut short, which the attempt keeps as <c>truncated</c>.
     /// </summary>
-    private sealed record Exchange(StreamState State, string? Failure, double Seconds, string Raw, DateTime StartedUtc, bool CutAfterOutput = false);
+    protected sealed record Exchange(StreamState State, string? Failure, double? Seconds, string Raw, DateTime StartedUtc, bool CutAfterOutput = false);
 
     /// <summary>Whether the model had begun its output: a first token, text or reasoning.</summary>
     private static bool OutputBegan(StreamState state) => state.FirstTokenSeconds is not null || state.Reply.Length > 0 || state.Reasoning.Length > 0;
 
-    private async Task<Exchange> SendAsync(JsonObject body, CancellationToken cancellation)
+    /// <summary>The headers of a request: those of the protocol and those of <c>extra.headers</c>.</summary>
+    protected void SetHeaders(HttpRequestHeaders target)
+    {
+        Headers(target);
+        if (Json.Obj(Producer.Extra, "headers") is { } headers)
+        {
+            foreach (var (name, value) in headers)
+            {
+                target.TryAddWithoutValidation(name, value?.ToString());
+            }
+        }
+    }
+
+    /// <summary>Sends the request <paramref name="number"/> of an attempt, from 1, and returns what it gave.</summary>
+    protected virtual async Task<Exchange> SendAsync(AttemptRequest request, int number, JsonObject body, CancellationToken cancellation)
     {
         using var message = new HttpRequestMessage(HttpMethod.Post, Endpoint)
         {
@@ -160,14 +177,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         };
         message.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
         message.Headers.Accept.ParseAdd("text/event-stream");
-        Headers(message.Headers);
-        if (Json.Obj(Producer.Extra, "headers") is { } headers)
-        {
-            foreach (var (name, value) in headers)
-            {
-                message.Headers.TryAddWithoutValidation(name, value?.ToString());
-            }
-        }
+        SetHeaders(message.Headers);
 
         var timeout = TimeSpan.FromSeconds((double)(Producer.ExtraDecimal("timeoutSeconds") ?? 3600m));
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
@@ -181,7 +191,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         var cut = false;
         try
         {
-            using var response = await http.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, limit.Token);
+            using var response = await Http.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, limit.Token);
             if (!response.IsSuccessStatusCode)
             {
                 var text = await response.Content.ReadAsStringAsync(limit.Token);
@@ -233,6 +243,17 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         return new Exchange(state, failure, watch.Elapsed.TotalSeconds, raw.ToString(), started, cut);
     }
 
+    /// <summary>
+    /// Runs one tool call of an attempt and returns its result with the seconds it took.
+    /// <paramref name="request"/> and <paramref name="index"/> name the call: the request whose turn made it and its place in the turn.
+    /// </summary>
+    protected virtual async Task<(string Result, double Seconds)> RunToolAsync(ToolContext context, int request, int index, Func<Task<string>> run, CancellationToken cancellation)
+    {
+        var clock = Stopwatch.StartNew();
+        var result = await run();
+        return (result, clock.Elapsed.TotalSeconds);
+    }
+
     public async Task<AttemptOutcome> MakeAsync(AttemptRequest request, CancellationToken cancellation)
     {
         if (request.Cell?.Variant == ToolsVariant)
@@ -242,7 +263,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
 
         var body = Body(new JsonArray(UserMessage(request.PromptText)), null);
         request.Transcript("request.json", body.ToJsonString(Json.Indented) + "\n");
-        var exchange = await SendAsync(body, cancellation);
+        var exchange = await SendAsync(request, 1, body, cancellation);
         var state = exchange.State;
 
         var outcome = new AttemptOutcome
@@ -323,7 +344,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
             requests++;
             var body = Body(messages, declared);
             request.Transcript($"request-{requests}.json", body.ToJsonString(Json.Indented) + "\n");
-            var exchange = await SendAsync(body, cancellation);
+            var exchange = await SendAsync(request, requests, body, cancellation);
             var state = exchange.State;
             raw.Append($"--- request {requests}\n").Append(exchange.Raw);
             reasoning.Append(state.Reasoning);
@@ -359,7 +380,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
             var turn = new JsonObject
             {
                 ["request"] = requests,
-                ["seconds"] = Math.Round(exchange.Seconds, 3),
+                ["seconds"] = exchange.Seconds is { } taken ? Math.Round(taken, 3) : null,
                 ["stopReason"] = state.StopReason,
                 ["usage"] = state.Usage.DeepClone(),
                 ["text"] = text,
@@ -435,20 +456,17 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
                         var clock = Stopwatch.StartNew();
                         try
                         {
-                            result = Json.TryParse(call.Arguments.Trim().Length == 0 ? "{}" : call.Arguments) is JsonObject arguments
-                                ? await tool.Run(context, arguments, cancellation)
-                                : "The arguments of the call are no JSON object. Nothing was run.";
+                            (result, seconds) = Json.TryParse(call.Arguments.Trim().Length == 0 ? "{}" : call.Arguments) is JsonObject arguments
+                                ? await RunToolAsync(context, requests, results.Count, () => tool.Run(context, arguments, cancellation), cancellation)
+                                : ("The arguments of the call are no JSON object. Nothing was run.", 0);
+                            toolSeconds += seconds;
                         }
                         catch (ToolFailure e)
                         {
                             failure = $"the tool {tool.Name} could not be run: {e.Message}";
-                            break;
-                        }
-                        finally
-                        {
-                            clock.Stop();
                             seconds = clock.Elapsed.TotalSeconds;
                             toolSeconds += seconds;
+                            break;
                         }
                     }
 
@@ -474,7 +492,7 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         }
 
         watch.Stop();
-        outcome.Seconds = watch.Elapsed.TotalSeconds;
+        outcome.Seconds = Timed ? watch.Elapsed.TotalSeconds : null;
         (outcome.TokensIn, outcome.TokensOut, outcome.TokensReasoning, outcome.TokensCacheRead, outcome.TokensCacheWrite) = (tokensIn, tokensOut, tokensReasoning, cacheRead, cacheWrite);
         outcome.Notes.Add($"requests {requests}, {string.Join(", ", counts.Select(count => $"{count.Key} {count.Value}"))}, tool seconds {Text.Seconds(toolSeconds)}");
         outcome.Notes.AddRange(notes);
@@ -507,9 +525,9 @@ internal abstract class StreamingChannel(Producer producer) : IChannel
         static long? Add(long? sum, long? value) => value is null ? sum : (sum ?? 0) + value;
     }
 
-    public ValueTask DisposeAsync()
+    public virtual ValueTask DisposeAsync()
     {
-        http.Dispose();
+        Http.Dispose();
         return ValueTask.CompletedTask;
     }
 }

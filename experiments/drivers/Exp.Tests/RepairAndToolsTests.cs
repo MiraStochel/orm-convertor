@@ -281,6 +281,9 @@ public class RepairAndToolsTests
         File.WriteAllText(workspace.PathOf("producers", "model-c.json"), """{ "key": "model-c", "protocol": "openai", "servesTools": false }""");
         Assert.False(ProducerFile.ServesTools(Layout.Find(new Context(TextWriter.Null, TextWriter.Null) { Root = workspace.Root }), "model-c"));
 
+        File.WriteAllText(workspace.PathOf("producers", "model-c.json"), """{ "key": "model-c", "protocol": "anthropic-batch" }""");
+        Assert.True(ProducerFile.ServesTools(Layout.Find(new Context(TextWriter.Null, TextWriter.Null) { Root = workspace.Root }), "model-c"));
+
         // A package leaves the rows of tools out and says so.
         var packages = workspace.PathOf("out");
         Assert.Equal(0, workspace.Exp("package", "build", folder, "--producer", "model-b", "--out", packages));

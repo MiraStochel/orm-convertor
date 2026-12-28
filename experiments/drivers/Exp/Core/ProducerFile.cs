@@ -10,7 +10,7 @@ internal static class ProducerFile
     /// the tool takes the cell as one of `schema`. A client and a person through a package cannot be
     /// given the driver's tools (METHODOLOGY 4.3).
     /// </summary>
-    public static readonly string[] ToolsProtocols = ["openai", "anthropic", "orm-convertor-http"];
+    public static readonly string[] ToolsProtocols = ["openai", "anthropic", "anthropic-batch", "orm-convertor-http"];
 
     /// <summary>The settings of the file, or null where there is none.</summary>
     public static JsonObject? Read(Layout layout, string key)
