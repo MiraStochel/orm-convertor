@@ -1,0 +1,45 @@
+{
+  "attempt": "cef6f9dcf0f-claude-opus-5-6-subscription-1",
+  "cell": "cef6f9dcf0f",
+  "input": "benchmark/sede-s664978-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Users.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Users.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede664978Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede664978",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select count(*) as col_0_0_ from x_cef6f9dcf0f_claude_opus_5_6_subscription_1.Users users0_ where users0_.Reputation='1'",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "attempt": "c47db40f711-claude-opus-5-6-subscription-1",
+  "cell": "c47db40f711",
+  "input": "external/cofoundry-EFCore",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllActiveLocalesQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandlerExecuteAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandlerExecuteAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandlerMapInheritedRulesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQueryHandlerMapInheritedRulesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDetailsByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDetailsByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandlerExecuteAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandlerExecuteAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandlerMapInheritedRulesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQueryHandlerMapInheritedRulesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryTreeQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQueryHandlerQueryPageAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQueryHandlerQueryPageAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQueryHandlerGetPageBlocksAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQueryHandlerGetPageBlocksAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdRangeQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdRangeQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderSummaryByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRenderSummaryByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetPagesAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetPagesAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetPageVersionsAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetPageVersionsAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetPageTemplatesAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetPageTemplatesAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetAccessRulesAsyncMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageRouteLookupQueryHandlerGetAccessRulesAsyncMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageTemplateDetailsByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageTemplateDetailsByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRangeQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRangeQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQueryHandlerQueryBlockMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQueryHandlerQueryBlockMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQueryHandlerGetOrderedBlockIdsMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQueryHandlerGetOrderedBlockIdsMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRangeQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRangeQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRoleDetailsByRoleCodeQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetRoleDetailsByRoleCodeQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdateCurrentUserCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdateCurrentUserCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageAccessRuleSetCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdatePageAccessRuleSetCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdatePageCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryAccessRuleSetCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdatePageDirectoryAccessRuleSetCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdatePageDirectoryCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageDraftVersionCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdatePageDraftVersionCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageVersionBlockCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdatePageVersionBlockCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdateUserCommandByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUpdateUserCommandByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserDetailsByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserDetailsByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByEmailQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserMicroSummaryByEmailQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserMicroSummaryByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByUsernameQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserMicroSummaryByUsernameQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserSummaryByIdQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserSummaryByIdQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ValidateUserAccountVerificationByEmailQueryHandlerMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ValidateUserAccountVerificationByEmailQueryHandlerMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

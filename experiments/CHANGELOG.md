@@ -5,6 +5,8 @@ Every change of the method, the inputs, the prompts and the code of this folder.
 ## 2026-12-29
 
 - `exp run add-producer --after-tool` and `exp after-tool` (`METHODOLOGY.md` 4.7 and 10.1): a model joins the variant `after-tool` of a run that exists and gets the prompts the run holds. Reason: an added producer got rows of `schema` alone, so a second model could not complete the same translations of the tool.
+- Claude Opus 5.6 through Claude Code joined `runs/2026-12-27-subscription-after-tool` and `runs/2026-12-26-subscription-no-schema`, one attempt a cell; both `findings.md`, `README.md` (*State*) and `drivers/README.md` have its results and its measured usage. Reason: each of the two comparisons rested on one model.
+- `exp run add-producer` reads the state of the tree before it takes the lock of the ledger. Reason: git counted the lock file as a change, so the two additions above record `treeClean: false` over a clean tree (`deviations` of each `run.json`).
 
 ## 2026-12-28
 

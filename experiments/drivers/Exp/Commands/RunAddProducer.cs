@@ -65,6 +65,9 @@ internal static class RunAddProducer
         }
 
         var cells = run.Cells();
+
+        // Read before the lock: its file stands in the run folder, and git would count it as a change of the tree.
+        var (commit, clean) = RunInit.Git(layout.Root);
         using var guard = Tsv.Lock(run.LedgerFile);
         var ledger = run.ReadLedger();
         var listed = (manifest["producers"] as JsonArray ?? []).Select(node => node?.ToString() ?? string.Empty).ToList();
@@ -99,7 +102,6 @@ internal static class RunAddProducer
         var rows = RunInit.AddRows(ledger, cells, plans, cell => texts[cell.Id]);
         var lines = new StringWriter();
         RunInit.Record(manifest, layout, plans, rows, lines);
-        var (commit, clean) = RunInit.Git(layout.Root);
 
         if (manifest["producers"] is not JsonArray producerList)
         {

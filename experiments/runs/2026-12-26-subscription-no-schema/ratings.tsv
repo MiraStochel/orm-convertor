@@ -115,3 +115,47 @@ c4a7e151055-claude-fable-5-2-subscription-1	FindCustomerByEmail	differs	r2	yes	I
 cb5b271a69e-claude-fable-5-2-subscription-1	FindCardPayments	differs	r2	yes	The discriminator value of CardPayment is not in the input.
 cb5b271a69e-claude-fable-5-2-subscription-1	FindPaymentsForReview	differs	r2	yes	This value is a guess and must be replaced with the real one.
 cb5b271a69e-claude-fable-5-2-subscription-1	FindOrdersInWeek	differs	r2	yes	I translated the evident intent as DATEPART(week, PlacedAt) = @week (US week numbering under DATEFIRST 7, not ISO week). If ISO weeks were meant, use DATEPART(iso_week, ...).
+c745bec1e5f-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r1	no	
+c745bec1e5f-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r1	no	
+c745bec1e5f-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+c8d67d9940d-claude-opus-5-6-subscription-1	FindCustomerLabels	differs	r1	no	
+c8d67d9940d-claude-opus-5-6-subscription-1	FindCustomersByLabel	differs	r1	no	
+c8d67d9940d-claude-opus-5-6-subscription-1	FindDisplayNames	differs	r1	no	
+c6d0b41febd-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r1	no	
+c6d0b41febd-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r1	no	
+c6d0b41febd-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r1	no	
+cd7b94e6772-claude-opus-5-6-subscription-1	findRegularBuyers	differs	r1	yes	This is the least certain assumption; if Hibernate does remove them, the query needs 'select distinct m'.
+c206094816b-claude-opus-5-6-subscription-1	FindDeliveredShipments	differs	r1	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; the queries take the values from the enum, so only that file needs to change.
+c206094816b-claude-opus-5-6-subscription-1	FindUnshippedShipments	differs	r1	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; the queries take the values from the enum, so only that file needs to change.
+c206094816b-claude-opus-5-6-subscription-1	FindRecentOrders	differs	r1	yes	If a filter exists, its condition must be added to FindRecentOrders and, if the source passes a filtered set, to FindFirstOpenOrders.
+c206094816b-claude-opus-5-6-subscription-1	FindFirstOpenOrders	differs	r1	yes	Any filter, ordering or paging already applied to the passed query is not reproduced.
+c04a7532392-claude-opus-5-6-subscription-1	FindCardPayments	differs	r1	yes	The EF Core conventions are assumed: table-per-hierarchy in the table Payments, a string column Discriminator with the values 'CardPayment' and 'BankTransfer', the columns CardLast4 and Iban, and no query filter.
+c04a7532392-claude-opus-5-6-subscription-1	FindCustomersByName_1	differs	r1	yes	The table is assumed to be ShopCustomers (the DbSet name), with the columns CustomerId, Name and Email and no query filter.
+c04a7532392-claude-opus-5-6-subscription-1	FindCustomersByName_2	differs	r1	yes	The table is assumed to be ShopCustomers (the DbSet name), with the columns CustomerId, Name and Email and no query filter.
+c04a7532392-claude-opus-5-6-subscription-1	FindProductPage	differs	r1	yes	It is assumed to be 1-based and without clamping of its arguments: Skip((page - 1) * size).Take(size).
+c04a7532392-claude-opus-5-6-subscription-1	FindPremiumProducts	differs	r1	yes	The value 100 in FindPremiumProductsQuery.cs is a placeholder, not a derived value; the query returns the source's rows only if it is replaced with the real threshold (or happens to select the same rows).
+c4a7e151055-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r1	yes	If the application enables the filter elsewhere, the query lacks the condition CompanyId = @companyId and would expose rows of other tenants; the prescribed signature has no parameter for it.
+cb5b271a69e-claude-opus-5-6-subscription-1	FindPaymentsForReview	differs	r1	yes	This is a guess; if the real threshold differs, the query returns the wrong rows.
+cb5b271a69e-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r1	yes	MISSING INPUT, must be checked - week(): as far as I know, the SQL Server dialects of NHibernate register no HQL function week, and T-SQL has no function of that name, so the application presumably registers it in a custom dialect that the input does not show.
+c745bec1e5f-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r2	no	
+c745bec1e5f-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r2	no	
+c745bec1e5f-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+c8d67d9940d-claude-opus-5-6-subscription-1	FindCustomerLabels	differs	r2	no	
+c8d67d9940d-claude-opus-5-6-subscription-1	FindCustomersByLabel	differs	r2	no	
+c8d67d9940d-claude-opus-5-6-subscription-1	FindDisplayNames	differs	r2	no	
+c6d0b41febd-claude-opus-5-6-subscription-1	findProductsWithCheapLines	differs	r2	no	
+c6d0b41febd-claude-opus-5-6-subscription-1	findPremiumOrders	differs	r2	no	
+c6d0b41febd-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	r2	no	
+cd7b94e6772-claude-opus-5-6-subscription-1	findRegularBuyers	differs	r2	yes	This is the least certain assumption; if Hibernate does remove them, the query needs 'select distinct m'.
+c206094816b-claude-opus-5-6-subscription-1	FindDeliveredShipments	differs	r2	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; the queries take the values from the enum, so only that file needs to change.
+c206094816b-claude-opus-5-6-subscription-1	FindUnshippedShipments	differs	r2	yes	If the real values differ, FindDeliveredShipments and FindUnshippedShipments return wrong rows until ShipmentStatus.cs is corrected; the queries take the values from the enum, so only that file needs to change.
+c206094816b-claude-opus-5-6-subscription-1	FindRecentOrders	differs	r2	yes	The input does not show such a filter, so I did not invent one: FindRecentOrders returns all orders since the given date, cancelled ones included.
+c206094816b-claude-opus-5-6-subscription-1	FindFirstOpenOrders	differs	r2	yes	If a filter exists, its condition must be added to FindRecentOrders and, if the source passes a filtered set, to FindFirstOpenOrders.
+c04a7532392-claude-opus-5-6-subscription-1	FindCardPayments	differs	r2	yes	The EF Core conventions are assumed: table-per-hierarchy in the table Payments, a string column Discriminator with the values 'CardPayment' and 'BankTransfer', the columns CardLast4 and Iban, and no query filter.
+c04a7532392-claude-opus-5-6-subscription-1	FindCustomersByName_1	differs	r2	yes	The table is assumed to be ShopCustomers (the DbSet name), with the columns CustomerId, Name and Email and no query filter.
+c04a7532392-claude-opus-5-6-subscription-1	FindCustomersByName_2	differs	r2	yes	The table is assumed to be ShopCustomers (the DbSet name), with the columns CustomerId, Name and Email and no query filter.
+c04a7532392-claude-opus-5-6-subscription-1	FindProductPage	differs	r2	yes	It is assumed to be 1-based and without clamping of its arguments: Skip((page - 1) * size).Take(size).
+c04a7532392-claude-opus-5-6-subscription-1	FindPremiumProducts	differs	r2	yes	The value 100 in FindPremiumProductsQuery.cs is a placeholder, not a derived value; the query returns the source's rows only if it is replaced with the real threshold (or happens to select the same rows).
+c4a7e151055-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r2	yes	If the application enables the filter elsewhere, the query lacks the condition CompanyId = @companyId and would expose rows of other tenants; the prescribed signature has no parameter for it.
+cb5b271a69e-claude-opus-5-6-subscription-1	FindPaymentsForReview	differs	r2	yes	This is a guess; if the real threshold differs, the query returns the wrong rows.
+cb5b271a69e-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r2	yes	MISSING INPUT, must be checked - week(): as far as I know, the SQL Server dialects of NHibernate register no HQL function week, and T-SQL has no function of that name, so the application presumably registers it in a custom dialect that the input does not show.

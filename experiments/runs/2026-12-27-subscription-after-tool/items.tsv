@@ -719,3 +719,363 @@ cd882751fc9-claude-fable-5-2-subscription-1	cd882751fc9	claude-fable-5-2-subscri
 cd882751fc9-claude-fable-5-2-subscription-1	cd882751fc9	claude-fable-5-2-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
 cd882751fc9-claude-fable-5-2-subscription-1	cd882751fc9	claude-fable-5-2-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct
 ca3860b2d9f-claude-fable-5-2-subscription-1	ca3860b2d9f	claude-fable-5-2-subscription	benchmark/ldbc-bi18-Dapper	NHibernate	after-tool	benchmark	LdbcBi18	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
+c2ac98c8b24-claude-opus-5-6-subscription-1	c2ac98c8b24	claude-opus-5-6-subscription	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+cd6de4a82e1-claude-opus-5-6-subscription-1	cd6de4a82e1	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findAddressCountries	3	agrees	3	agrees	correct
+cd6de4a82e1-claude-opus-5-6-subscription-1	cd6de4a82e1	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findCustomerCities	3	agrees	3	agrees	correct
+cd6de4a82e1-claude-opus-5-6-subscription-1	cd6de4a82e1	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findRevenueByCountry	3	agrees	3	agrees	correct
+cd6de4a82e1-claude-opus-5-6-subscription-1	cd6de4a82e1	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findCzechCustomers	3	agrees	3	agrees	correct
+cd6de4a82e1-claude-opus-5-6-subscription-1	cd6de4a82e1	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findOpenInvoicesOf2025	3	agrees	3	agrees	correct
+cd6de4a82e1-claude-opus-5-6-subscription-1	cd6de4a82e1	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findInvoiceAges	3	agrees	3	agrees	correct
+cd6de4a82e1-claude-opus-5-6-subscription-1	cd6de4a82e1	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findOpenInvoices	3	agrees	3	agrees	correct
+c0343bb5948-claude-opus-5-6-subscription-1	c0343bb5948	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findTicketsSoldAt	3	agrees	3	agrees	correct
+c0343bb5948-claude-opus-5-6-subscription-1	c0343bb5948	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findMembersFromPilsen	3	agrees	3	agrees	correct
+c0343bb5948-claude-opus-5-6-subscription-1	c0343bb5948	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+c0343bb5948-claude-opus-5-6-subscription-1	c0343bb5948	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findLargestBookings	3	agrees	3	agrees	correct
+c0343bb5948-claude-opus-5-6-subscription-1	c0343bb5948	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findMayEvents	3	agrees	3	agrees	correct
+c0343bb5948-claude-opus-5-6-subscription-1	c0343bb5948	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	countOpenEventsByVenue	3	agrees	3	agrees	correct
+c0343bb5948-claude-opus-5-6-subscription-1	c0343bb5948	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findFirstSalePerEvent	3	agrees	3	agrees	correct
+cfb26687089-claude-opus-5-6-subscription-1	cfb26687089	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-MF1	Hibernate	after-tool	adversarial-model	FindPriceHistory	3	agrees	3	agrees	correct
+cfb26687089-claude-opus-5-6-subscription-1	cfb26687089	claude-opus-5-6-subscription	adversarial-model/Dapper-Hibernate-MF1	Hibernate	after-tool	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
+c4e0ec8313d-claude-opus-5-6-subscription-1	c4e0ec8313d	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindProductLineCounts	3	agrees	3	agrees	correct
+c4e0ec8313d-claude-opus-5-6-subscription-1	c4e0ec8313d	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c4e0ec8313d-claude-opus-5-6-subscription-1	c4e0ec8313d	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindActiveSkus	3	agrees	3	agrees	correct
+c4e0ec8313d-claude-opus-5-6-subscription-1	c4e0ec8313d	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c4e0ec8313d-claude-opus-5-6-subscription-1	c4e0ec8313d	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c4e0ec8313d-claude-opus-5-6-subscription-1	c4e0ec8313d	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c4e0ec8313d-claude-opus-5-6-subscription-1	c4e0ec8313d	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindPricesWithHandlingFee	3	agrees	3	agrees	correct
+c5a51c73467-claude-opus-5-6-subscription-1	c5a51c73467	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c5a51c73467-claude-opus-5-6-subscription-1	c5a51c73467	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindOrderStatusLabels	3	agrees	3	agrees	correct
+c5a51c73467-claude-opus-5-6-subscription-1	c5a51c73467	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindPaymentsSince	3	agrees	3	agrees	correct
+c5a51c73467-claude-opus-5-6-subscription-1	c5a51c73467	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindPayersAt	3	agrees	3	agrees	correct
+c5a51c73467-claude-opus-5-6-subscription-1	c5a51c73467	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindLargestOrders	3	agrees	3	agrees	correct
+c5a51c73467-claude-opus-5-6-subscription-1	c5a51c73467	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindTopSpenders	3	agrees	3	agrees	correct
+c5a51c73467-claude-opus-5-6-subscription-1	c5a51c73467	claude-opus-5-6-subscription	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindCustomerOrderCounts	3	agrees	3	agrees	correct
+cf7bd5a0c94-claude-opus-5-6-subscription-1	cf7bd5a0c94	claude-opus-5-6-subscription	adversarial-model/EFCore-Dapper-MF1	Dapper	after-tool	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c5441b1a593-claude-opus-5-6-subscription-1	c5441b1a593	claude-opus-5-6-subscription	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindOrdersOfGroup	3	agrees	3	agrees	correct
+c5441b1a593-claude-opus-5-6-subscription-1	c5441b1a593	claude-opus-5-6-subscription	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindSettingValue	3	agrees	3	agrees	correct
+c5441b1a593-claude-opus-5-6-subscription-1	c5441b1a593	claude-opus-5-6-subscription	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindLineAmounts	3	agrees	3	agrees	correct
+c5441b1a593-claude-opus-5-6-subscription-1	c5441b1a593	claude-opus-5-6-subscription	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+c5eee3b6bb3-claude-opus-5-6-subscription-1	c5eee3b6bb3	claude-opus-5-6-subscription	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersWithLargeOrders	3	agrees	3	agrees	correct
+c5eee3b6bb3-claude-opus-5-6-subscription-1	c5eee3b6bb3	claude-opus-5-6-subscription	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+c5eee3b6bb3-claude-opus-5-6-subscription-1	c5eee3b6bb3	claude-opus-5-6-subscription	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersWithSmallOrders	3	agrees	3	agrees	correct
+c5eee3b6bb3-claude-opus-5-6-subscription-1	c5eee3b6bb3	claude-opus-5-6-subscription	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+c5eee3b6bb3-claude-opus-5-6-subscription-1	c5eee3b6bb3	claude-opus-5-6-subscription	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrdersPlacedSince	3	agrees	3	agrees	correct
+c5eee3b6bb3-claude-opus-5-6-subscription-1	c5eee3b6bb3	claude-opus-5-6-subscription	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrdersPlacedAt	3	agrees	3	agrees	correct
+c5eee3b6bb3-claude-opus-5-6-subscription-1	c5eee3b6bb3	claude-opus-5-6-subscription	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderCountsPerCustomer	3	agrees	3	agrees	correct
+c657bfd7ae8-claude-opus-5-6-subscription-1	c657bfd7ae8	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c657bfd7ae8-claude-opus-5-6-subscription-1	c657bfd7ae8	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindProductLineDescriptions	3	agrees	3	agrees	correct
+c657bfd7ae8-claude-opus-5-6-subscription-1	c657bfd7ae8	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c657bfd7ae8-claude-opus-5-6-subscription-1	c657bfd7ae8	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomersByLabel	3	agrees	3	agrees	correct
+c657bfd7ae8-claude-opus-5-6-subscription-1	c657bfd7ae8	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindAllocationNotes	3	agrees	3	agrees	correct
+c657bfd7ae8-claude-opus-5-6-subscription-1	c657bfd7ae8	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindProductsAtOrAboveLinkSum	3	agrees	3	agrees	correct
+c657bfd7ae8-claude-opus-5-6-subscription-1	c657bfd7ae8	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDisplayNames	3	agrees	3	agrees	correct
+cd3121a98c1-claude-opus-5-6-subscription-1	cd3121a98c1	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindShipmentCarriers	3	agrees	3	agrees	correct
+cd3121a98c1-claude-opus-5-6-subscription-1	cd3121a98c1	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindPurchasesInState	3	agrees	3	agrees	correct
+cd3121a98c1-claude-opus-5-6-subscription-1	cd3121a98c1	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindClients	3	agrees	3	agrees	correct
+cd3121a98c1-claude-opus-5-6-subscription-1	cd3121a98c1	claude-opus-5-6-subscription	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindShipmentPurchases	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarrierCodes	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
+c3b48a48efc-claude-opus-5-6-subscription-1	c3b48a48efc	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+cbf7c3357fe-claude-opus-5-6-subscription-1	cbf7c3357fe	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+cbf7c3357fe-claude-opus-5-6-subscription-1	cbf7c3357fe	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
+cbf7c3357fe-claude-opus-5-6-subscription-1	cbf7c3357fe	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findRegularBuyers	3	agrees	3	agrees	correct
+cbf7c3357fe-claude-opus-5-6-subscription-1	cbf7c3357fe	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findFeaturedNames	3	agrees	3	agrees	correct
+cbf7c3357fe-claude-opus-5-6-subscription-1	cbf7c3357fe	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
+cbf7c3357fe-claude-opus-5-6-subscription-1	cbf7c3357fe	claude-opus-5-6-subscription	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
+cb6d7539acf-claude-opus-5-6-subscription-1	cb6d7539acf	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersWithLargeInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-claude-opus-5-6-subscription-1	cb6d7539acf	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+cb6d7539acf-claude-opus-5-6-subscription-1	cb6d7539acf	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersWithSmallInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-claude-opus-5-6-subscription-1	cb6d7539acf	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+cb6d7539acf-claude-opus-5-6-subscription-1	cb6d7539acf	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindLargestInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-claude-opus-5-6-subscription-1	cb6d7539acf	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindWeeksToPayment	3	agrees	3	agrees	correct
+cb6d7539acf-claude-opus-5-6-subscription-1	cb6d7539acf	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindInvoiceCountsPerCustomer	3	agrees	3	agrees	correct
+c86c1062367-claude-opus-5-6-subscription-1	c86c1062367	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c86c1062367-claude-opus-5-6-subscription-1	c86c1062367	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c86c1062367-claude-opus-5-6-subscription-1	c86c1062367	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindOrderNotes	3	agrees	3	agrees	correct
+c86c1062367-claude-opus-5-6-subscription-1	c86c1062367	claude-opus-5-6-subscription	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindShipmentOrders	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnder	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsBesideBranch	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
+c18f7f19410-claude-opus-5-6-subscription-1	c18f7f19410	claude-opus-5-6-subscription	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindBulkQuantities	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindBusyProducts	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindLinesAtOrAboveAverage	3	agrees	3	agrees	correct
+c66023f782b-claude-opus-5-6-subscription-1	c66023f782b	claude-opus-5-6-subscription	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+cd7d048a1ff-claude-opus-5-6-subscription-1	cd7d048a1ff	claude-opus-5-6-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cd7d048a1ff-claude-opus-5-6-subscription-1	cd7d048a1ff	claude-opus-5-6-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
+cd7d048a1ff-claude-opus-5-6-subscription-1	cd7d048a1ff	claude-opus-5-6-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindItemCodes	3	agrees	3	agrees	correct
+cd7d048a1ff-claude-opus-5-6-subscription-1	cd7d048a1ff	claude-opus-5-6-subscription	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c3c85107703-claude-opus-5-6-subscription-1	c3c85107703	claude-opus-5-6-subscription	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	after-tool	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c3c85107703-claude-opus-5-6-subscription-1	c3c85107703	claude-opus-5-6-subscription	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindOrderCountsWithSubtotals	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindUpperHalfByPrice	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindRunningQuantities	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindPreviousOrderDates	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindPriceQuartiles	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindLatestOrderPerCompany	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindMonthEnds	3	agrees	3	agrees	correct
+cc9ce7f672d-claude-opus-5-6-subscription-1	cc9ce7f672d	claude-opus-5-6-subscription	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+c9a1e1e1918-claude-opus-5-6-subscription-1	c9a1e1e1918	claude-opus-5-6-subscription	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindCoupon	3	agrees	3	agrees	correct
+cffc39b0cac-claude-opus-5-6-subscription-1	cffc39b0cac	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindMostExpensiveLinePerProduct	3	agrees	3	agrees	correct
+cffc39b0cac-claude-opus-5-6-subscription-1	cffc39b0cac	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+cffc39b0cac-claude-opus-5-6-subscription-1	cffc39b0cac	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindAllocationCounts	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindDepartmentsNearTop	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindLastCancelledOrder	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	HasCancelledOrders_1	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	HasCancelledOrders_2	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindLargeLineCounts	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindOrderAllocations	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindNameMarkers	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindAfternoonOrders	3	agrees	3	agrees	correct
+c9dd5e95cb2-claude-opus-5-6-subscription-1	c9dd5e95cb2	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindProductsBySku	3	agrees	3	agrees	correct
+c8cce70a50c-claude-opus-5-6-subscription-1	c8cce70a50c	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrderBuyers	3	agrees	3	agrees	correct
+c8cce70a50c-claude-opus-5-6-subscription-1	c8cce70a50c	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrdersPaidBy	3	agrees	3	agrees	correct
+c8cce70a50c-claude-opus-5-6-subscription-1	c8cce70a50c	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrdersShippedTo	3	agrees	3	agrees	correct
+c8cce70a50c-claude-opus-5-6-subscription-1	c8cce70a50c	claude-opus-5-6-subscription	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+c41183f0903-claude-opus-5-6-subscription-1	c41183f0903	claude-opus-5-6-subscription	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindShippedOrders	3	agrees	3	agrees	correct
+c41183f0903-claude-opus-5-6-subscription-1	c41183f0903	claude-opus-5-6-subscription	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindBuyerNames	3	agrees	3	agrees	correct
+c41183f0903-claude-opus-5-6-subscription-1	c41183f0903	claude-opus-5-6-subscription	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindNicknames	3	agrees	3	agrees	correct
+c906f6d45d5-claude-opus-5-6-subscription-1	c906f6d45d5	claude-opus-5-6-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindBuyers	3	agrees	3	agrees	correct
+c906f6d45d5-claude-opus-5-6-subscription-1	c906f6d45d5	claude-opus-5-6-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindCustomersInCity	3	agrees	3	agrees	correct
+c906f6d45d5-claude-opus-5-6-subscription-1	c906f6d45d5	claude-opus-5-6-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindInvoicesWithCustomer	3	agrees	3	agrees	correct
+c906f6d45d5-claude-opus-5-6-subscription-1	c906f6d45d5	claude-opus-5-6-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindProductsTagged	3	agrees	3	agrees	correct
+c906f6d45d5-claude-opus-5-6-subscription-1	c906f6d45d5	claude-opus-5-6-subscription	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindProductsAbovePrice	3	agrees	3	agrees	correct
+c081d86ea6a-claude-opus-5-6-subscription-1	c081d86ea6a	claude-opus-5-6-subscription	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsByIds_1	3	agrees	3	agrees	correct
+c081d86ea6a-claude-opus-5-6-subscription-1	c081d86ea6a	claude-opus-5-6-subscription	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsByIds_2	3	agrees	3	agrees	correct
+c081d86ea6a-claude-opus-5-6-subscription-1	c081d86ea6a	claude-opus-5-6-subscription	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching	3	agrees	3	agrees	correct
+ce7742df557-claude-opus-5-6-subscription-1	ce7742df557	claude-opus-5-6-subscription	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	after-tool	adversarial-tool	FindOrderCounts	3	agrees	3	agrees	correct
+ce7742df557-claude-opus-5-6-subscription-1	ce7742df557	claude-opus-5-6-subscription	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	after-tool	adversarial-tool	FindOpenOrderTotals	3	agrees	3	agrees	correct
+cd860b8550b-claude-opus-5-6-subscription-1	cd860b8550b	claude-opus-5-6-subscription	benchmark/fiben-q103-Dapper	NHibernate	after-tool	benchmark	Fiben103	3	agrees	3	agrees	correct
+cf143946bff-claude-opus-5-6-subscription-1	cf143946bff	claude-opus-5-6-subscription	benchmark/fiben-q11-Dapper	Hibernate	after-tool	benchmark	Fiben11	3	agrees	3	agrees	correct
+cef05ef3a31-claude-opus-5-6-subscription-1	cef05ef3a31	claude-opus-5-6-subscription	benchmark/fiben-q113-Dapper	EclipseLink	after-tool	benchmark	Fiben113	3	agrees	3	agrees	correct
+c27ada313e6-claude-opus-5-6-subscription-1	c27ada313e6	claude-opus-5-6-subscription	benchmark/fiben-q113-Dapper	MyBatis	after-tool	benchmark	Fiben113	3	agrees	3	agrees	correct
+cd9c531b1d1-claude-opus-5-6-subscription-1	cd9c531b1d1	claude-opus-5-6-subscription	benchmark/fiben-q115-Dapper	EFCore	after-tool	benchmark	Fiben115	3	agrees	3	agrees	correct
+c19a1ac0eb3-claude-opus-5-6-subscription-1	c19a1ac0eb3	claude-opus-5-6-subscription	benchmark/fiben-q115-Dapper	MyBatis	after-tool	benchmark	Fiben115	3	agrees	3	agrees	correct
+c3fb0a64253-claude-opus-5-6-subscription-1	c3fb0a64253	claude-opus-5-6-subscription	benchmark/fiben-q116-Dapper	EclipseLink	after-tool	benchmark	Fiben116	3	agrees	3	agrees	correct
+cd535fc2e8f-claude-opus-5-6-subscription-1	cd535fc2e8f	claude-opus-5-6-subscription	benchmark/fiben-q117-Dapper	EFCore	after-tool	benchmark	Fiben117	3	agrees	3	agrees	correct
+c9630ead318-claude-opus-5-6-subscription-1	c9630ead318	claude-opus-5-6-subscription	benchmark/fiben-q117-Dapper	NHibernate	after-tool	benchmark	Fiben117	3	agrees	3	agrees	correct
+ca15620eea0-claude-opus-5-6-subscription-1	ca15620eea0	claude-opus-5-6-subscription	benchmark/fiben-q118-Dapper	Hibernate	after-tool	benchmark	Fiben118	3	agrees	3	agrees	correct
+c343e06b0b9-claude-opus-5-6-subscription-1	c343e06b0b9	claude-opus-5-6-subscription	benchmark/fiben-q124-Dapper	EFCore	after-tool	benchmark	Fiben124	3	agrees	3	agrees	correct
+c2d93a04f3c-claude-opus-5-6-subscription-1	c2d93a04f3c	claude-opus-5-6-subscription	benchmark/fiben-q130-Dapper	EFCore	after-tool	benchmark	Fiben130	3	agrees	3	agrees	correct
+c2aa0d388a1-claude-opus-5-6-subscription-1	c2aa0d388a1	claude-opus-5-6-subscription	benchmark/fiben-q135-Dapper	NHibernate	after-tool	benchmark	Fiben135	3	agrees	3	agrees	correct
+cc5cd451365-claude-opus-5-6-subscription-1	cc5cd451365	claude-opus-5-6-subscription	benchmark/fiben-q137-Dapper	EFCore	after-tool	benchmark	Fiben137	3	agrees	3	agrees	correct
+ca18bcfc916-claude-opus-5-6-subscription-1	ca18bcfc916	claude-opus-5-6-subscription	benchmark/fiben-q137-Dapper	NHibernate	after-tool	benchmark	Fiben137	3	agrees	3	agrees	correct
+c29fd871392-claude-opus-5-6-subscription-1	c29fd871392	claude-opus-5-6-subscription	benchmark/fiben-q148-Dapper	MyBatis	after-tool	benchmark	Fiben148	3	agrees	3	agrees	correct
+c6f45af26a2-claude-opus-5-6-subscription-1	c6f45af26a2	claude-opus-5-6-subscription	benchmark/fiben-q158-Dapper	MyBatis	after-tool	benchmark	Fiben158	3	agrees	3	agrees	correct
+ca2a547ab2a-claude-opus-5-6-subscription-1	ca2a547ab2a	claude-opus-5-6-subscription	benchmark/fiben-q160-Dapper	NHibernate	after-tool	benchmark	Fiben160	3	agrees	3	agrees	correct
+c24ba292645-claude-opus-5-6-subscription-1	c24ba292645	claude-opus-5-6-subscription	benchmark/fiben-q161-Dapper	EclipseLink	after-tool	benchmark	Fiben161	3	agrees	3	agrees	correct
+cfe2c9892f0-claude-opus-5-6-subscription-1	cfe2c9892f0	claude-opus-5-6-subscription	benchmark/fiben-q166-Dapper	MyBatis	after-tool	benchmark	Fiben166	3	agrees	3	agrees	correct
+c3b33e68f27-claude-opus-5-6-subscription-1	c3b33e68f27	claude-opus-5-6-subscription	benchmark/fiben-q168-Dapper	NHibernate	after-tool	benchmark	Fiben168	3	agrees	3	agrees	correct
+cb62e8815d3-claude-opus-5-6-subscription-1	cb62e8815d3	claude-opus-5-6-subscription	benchmark/fiben-q169-Dapper	MyBatis	after-tool	benchmark	Fiben169	3	agrees	3	agrees	correct
+cdf31a6ce6c-claude-opus-5-6-subscription-1	cdf31a6ce6c	claude-opus-5-6-subscription	benchmark/fiben-q182-Dapper	MyBatis	after-tool	benchmark	Fiben182	3	agrees	3	agrees	correct
+cdfa46c8859-claude-opus-5-6-subscription-1	cdfa46c8859	claude-opus-5-6-subscription	benchmark/fiben-q182-Dapper	NHibernate	after-tool	benchmark	Fiben182	3	agrees	3	agrees	correct
+cd9e6ff653c-claude-opus-5-6-subscription-1	cd9e6ff653c	claude-opus-5-6-subscription	benchmark/fiben-q184-Dapper	EFCore	after-tool	benchmark	Fiben184	3	agrees	3	agrees	correct
+c525694d148-claude-opus-5-6-subscription-1	c525694d148	claude-opus-5-6-subscription	benchmark/fiben-q185-Dapper	EFCore	after-tool	benchmark	Fiben185	3	agrees	3	agrees	correct
+cf8f377e03f-claude-opus-5-6-subscription-1	cf8f377e03f	claude-opus-5-6-subscription	benchmark/fiben-q186-Dapper	Hibernate	after-tool	benchmark	Fiben186	3	agrees	3	agrees	correct
+c2219ecaf61-claude-opus-5-6-subscription-1	c2219ecaf61	claude-opus-5-6-subscription	benchmark/fiben-q186-Dapper	NHibernate	after-tool	benchmark	Fiben186	3	agrees	3	agrees	correct
+c166c03b951-claude-opus-5-6-subscription-1	c166c03b951	claude-opus-5-6-subscription	benchmark/fiben-q199-Dapper	Hibernate	after-tool	benchmark	Fiben199	3	agrees	3	agrees	correct
+c2b56920545-claude-opus-5-6-subscription-1	c2b56920545	claude-opus-5-6-subscription	benchmark/fiben-q199-Dapper	MyBatis	after-tool	benchmark	Fiben199	3	agrees	3	agrees	correct
+c7b2ffcc804-claude-opus-5-6-subscription-1	c7b2ffcc804	claude-opus-5-6-subscription	benchmark/fiben-q201-Dapper	NHibernate	after-tool	benchmark	Fiben201	3	agrees	3	agrees	correct
+cfe7cc7006f-claude-opus-5-6-subscription-1	cfe7cc7006f	claude-opus-5-6-subscription	benchmark/fiben-q204-Dapper	Hibernate	after-tool	benchmark	Fiben204	3	agrees	3	agrees	correct
+cdbf49511e2-claude-opus-5-6-subscription-1	cdbf49511e2	claude-opus-5-6-subscription	benchmark/fiben-q211-Dapper	EFCore	after-tool	benchmark	Fiben211	3	agrees	3	agrees	correct
+c7e6c7000d2-claude-opus-5-6-subscription-1	c7e6c7000d2	claude-opus-5-6-subscription	benchmark/fiben-q211-Dapper	MyBatis	after-tool	benchmark	Fiben211	3	agrees	3	agrees	correct
+c2c3ed12171-claude-opus-5-6-subscription-1	c2c3ed12171	claude-opus-5-6-subscription	benchmark/fiben-q215-Dapper	EFCore	after-tool	benchmark	Fiben215	3	agrees	3	agrees	correct
+cc35d7caa8d-claude-opus-5-6-subscription-1	cc35d7caa8d	claude-opus-5-6-subscription	benchmark/fiben-q215-Dapper	NHibernate	after-tool	benchmark	Fiben215	3	agrees	3	agrees	correct
+c8acf1cf460-claude-opus-5-6-subscription-1	c8acf1cf460	claude-opus-5-6-subscription	benchmark/fiben-q22-Dapper	Hibernate	after-tool	benchmark	Fiben22	3	agrees	3	agrees	correct
+cd7f9975855-claude-opus-5-6-subscription-1	cd7f9975855	claude-opus-5-6-subscription	benchmark/fiben-q224-Dapper	Hibernate	after-tool	benchmark	Fiben224	3	agrees	3	agrees	correct
+cd5eb639f5c-claude-opus-5-6-subscription-1	cd5eb639f5c	claude-opus-5-6-subscription	benchmark/fiben-q224-Dapper	MyBatis	after-tool	benchmark	Fiben224	3	agrees	3	agrees	correct
+cb6d0ad2a47-claude-opus-5-6-subscription-1	cb6d0ad2a47	claude-opus-5-6-subscription	benchmark/fiben-q232-Dapper	EFCore	after-tool	benchmark	Fiben232	3	agrees	3	agrees	correct
+c133d53b7b2-claude-opus-5-6-subscription-1	c133d53b7b2	claude-opus-5-6-subscription	benchmark/fiben-q233-Dapper	MyBatis	after-tool	benchmark	Fiben233	3	agrees	3	agrees	correct
+c5c040ad88c-claude-opus-5-6-subscription-1	c5c040ad88c	claude-opus-5-6-subscription	benchmark/fiben-q235-Dapper	EFCore	after-tool	benchmark	Fiben235	3	agrees	3	agrees	correct
+c344f65173e-claude-opus-5-6-subscription-1	c344f65173e	claude-opus-5-6-subscription	benchmark/fiben-q235-Dapper	Hibernate	after-tool	benchmark	Fiben235	3	agrees	3	agrees	correct
+c992c744983-claude-opus-5-6-subscription-1	c992c744983	claude-opus-5-6-subscription	benchmark/fiben-q3-Dapper	EFCore	after-tool	benchmark	Fiben3	3	agrees	3	agrees	correct
+c5426ff0ac0-claude-opus-5-6-subscription-1	c5426ff0ac0	claude-opus-5-6-subscription	benchmark/fiben-q46-Dapper	MyBatis	after-tool	benchmark	Fiben46	3	agrees	3	agrees	correct
+cfd71b48b50-claude-opus-5-6-subscription-1	cfd71b48b50	claude-opus-5-6-subscription	benchmark/fiben-q52-Dapper	NHibernate	after-tool	benchmark	Fiben52	3	agrees	3	agrees	correct
+cdf2196bedc-claude-opus-5-6-subscription-1	cdf2196bedc	claude-opus-5-6-subscription	benchmark/fiben-q65-Dapper	Hibernate	after-tool	benchmark	Fiben65	3	agrees	3	agrees	correct
+c91905074c3-claude-opus-5-6-subscription-1	c91905074c3	claude-opus-5-6-subscription	benchmark/fiben-q82-Dapper	NHibernate	after-tool	benchmark	Fiben82	3	agrees	3	agrees	correct
+cc7115ffb0c-claude-opus-5-6-subscription-1	cc7115ffb0c	claude-opus-5-6-subscription	benchmark/fiben-q84-Dapper	EFCore	after-tool	benchmark	Fiben84	3	agrees	3	agrees	correct
+c902eef1029-claude-opus-5-6-subscription-1	c902eef1029	claude-opus-5-6-subscription	benchmark/fiben-q98-Dapper	MyBatis	after-tool	benchmark	Fiben98	3	agrees	3	agrees	correct
+c7c38c718b0-claude-opus-5-6-subscription-1	c7c38c718b0	claude-opus-5-6-subscription	benchmark/ldbc-bi10-Dapper	EclipseLink	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+cd6333823b1-claude-opus-5-6-subscription-1	cd6333823b1	claude-opus-5-6-subscription	benchmark/ldbc-bi10-Dapper	MyBatis	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+cfaacb85ece-claude-opus-5-6-subscription-1	cfaacb85ece	claude-opus-5-6-subscription	benchmark/ldbc-bi10-Dapper	NHibernate	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+c0ba2f72a8f-claude-opus-5-6-subscription-1	c0ba2f72a8f	claude-opus-5-6-subscription	benchmark/ldbc-bi11-Dapper	EFCore	after-tool	benchmark	LdbcBi11	3	agrees	3	agrees	correct
+c015b5b701c-claude-opus-5-6-subscription-1	c015b5b701c	claude-opus-5-6-subscription	benchmark/ldbc-bi13-Dapper	NHibernate	after-tool	benchmark	LdbcBi13	3	agrees	3	agrees	correct
+ca3860b2d9f-claude-opus-5-6-subscription-1	ca3860b2d9f	claude-opus-5-6-subscription	benchmark/ldbc-bi18-Dapper	NHibernate	after-tool	benchmark	LdbcBi18	3	agrees	3	agrees	correct
+c0269a234b2-claude-opus-5-6-subscription-1	c0269a234b2	claude-opus-5-6-subscription	benchmark/ldbc-bi3-Dapper	MyBatis	after-tool	benchmark	LdbcBi3	3	agrees	3	agrees	correct
+cfb4fda413a-claude-opus-5-6-subscription-1	cfb4fda413a	claude-opus-5-6-subscription	benchmark/ldbc-bi7-Dapper	MyBatis	after-tool	benchmark	LdbcBi7	3	agrees	3	agrees	correct
+c5b7a164d13-claude-opus-5-6-subscription-1	c5b7a164d13	claude-opus-5-6-subscription	benchmark/ldbc-bi8-Dapper	EFCore	after-tool	benchmark	LdbcBi8	3	agrees	3	agrees	correct
+c1d5a68e914-claude-opus-5-6-subscription-1	c1d5a68e914	claude-opus-5-6-subscription	benchmark/ldbc-bi9-Dapper	Hibernate	after-tool	benchmark	LdbcBi9	3	agrees	3	agrees	correct
+c5458c5148d-claude-opus-5-6-subscription-1	c5458c5148d	claude-opus-5-6-subscription	benchmark/ldbc-ic13-Dapper	EclipseLink	after-tool	benchmark	LdbcIc13	3	agrees	3	agrees	correct
+c9f73ca7c6d-claude-opus-5-6-subscription-1	c9f73ca7c6d	claude-opus-5-6-subscription	benchmark/ldbc-ic14-Dapper	NHibernate	after-tool	benchmark	LdbcIc14	3	agrees	3	agrees	correct
+cdd426fd734-claude-opus-5-6-subscription-1	cdd426fd734	claude-opus-5-6-subscription	benchmark/ldbc-ic2-Dapper	Hibernate	after-tool	benchmark	LdbcIc2	3	agrees	3	agrees	correct
+c54dabcb47c-claude-opus-5-6-subscription-1	c54dabcb47c	claude-opus-5-6-subscription	benchmark/ldbc-ic5-Dapper	EclipseLink	after-tool	benchmark	LdbcIc5	3	agrees	3	agrees	correct
+c4ac0ea4eaa-claude-opus-5-6-subscription-1	c4ac0ea4eaa	claude-opus-5-6-subscription	benchmark/ldbc-ic6-Dapper	Hibernate	after-tool	benchmark	LdbcIc6	3	agrees	3	agrees	correct
+c0fb44d5b1b-claude-opus-5-6-subscription-1	c0fb44d5b1b	claude-opus-5-6-subscription	benchmark/ldbc-ic6-Dapper	NHibernate	after-tool	benchmark	LdbcIc6	3	agrees	3	agrees	correct
+ca7e5b16172-claude-opus-5-6-subscription-1	ca7e5b16172	claude-opus-5-6-subscription	benchmark/ldbc-ic7-Dapper	EFCore	after-tool	benchmark	LdbcIc7	3	agrees	3	agrees	correct
+cae5d67ba82-claude-opus-5-6-subscription-1	cae5d67ba82	claude-opus-5-6-subscription	benchmark/ldbc-ic7-Dapper	Hibernate	after-tool	benchmark	LdbcIc7	3	agrees	3	agrees	correct
+cbb63c4446a-claude-opus-5-6-subscription-1	cbb63c4446a	claude-opus-5-6-subscription	benchmark/ldbc-ic8-Dapper	NHibernate	after-tool	benchmark	LdbcIc8	3	agrees	3	agrees	correct
+cc6ce110478-claude-opus-5-6-subscription-1	cc6ce110478	claude-opus-5-6-subscription	benchmark/ldbc-ic9-Dapper	NHibernate	after-tool	benchmark	LdbcIc9	3	agrees	3	agrees	correct
+c29748dd039-claude-opus-5-6-subscription-1	c29748dd039	claude-opus-5-6-subscription	benchmark/ldbc-is1-Dapper	EclipseLink	after-tool	benchmark	LdbcIs1	3	agrees	3	agrees	correct
+c32f7bda89d-claude-opus-5-6-subscription-1	c32f7bda89d	claude-opus-5-6-subscription	benchmark/ldbc-is1-Dapper	NHibernate	after-tool	benchmark	LdbcIs1	3	agrees	3	agrees	correct
+ce25a81da12-claude-opus-5-6-subscription-1	ce25a81da12	claude-opus-5-6-subscription	benchmark/ldbc-is2-Dapper	EclipseLink	after-tool	benchmark	LdbcIs2	3	agrees	3	agrees	correct
+c7d28c894e3-claude-opus-5-6-subscription-1	c7d28c894e3	claude-opus-5-6-subscription	benchmark/ldbc-is2-Dapper	NHibernate	after-tool	benchmark	LdbcIs2	3	agrees	3	agrees	correct
+c0f07c98612-claude-opus-5-6-subscription-1	c0f07c98612	claude-opus-5-6-subscription	benchmark/ldbc-is3-Dapper	EclipseLink	after-tool	benchmark	LdbcIs3	3	agrees	3	agrees	correct
+c0b30876745-claude-opus-5-6-subscription-1	c0b30876745	claude-opus-5-6-subscription	benchmark/ldbc-is4-Dapper	EFCore	after-tool	benchmark	LdbcIs4	3	agrees	3	agrees	correct
+c9bded56283-claude-opus-5-6-subscription-1	c9bded56283	claude-opus-5-6-subscription	benchmark/ldbc-is4-Dapper	MyBatis	after-tool	benchmark	LdbcIs4	3	agrees	3	agrees	correct
+c8f27ab0067-claude-opus-5-6-subscription-1	c8f27ab0067	claude-opus-5-6-subscription	benchmark/ldbc-is5-Dapper	MyBatis	after-tool	benchmark	LdbcIs5	3	agrees	3	agrees	correct
+c8ddc24fe3a-claude-opus-5-6-subscription-1	c8ddc24fe3a	claude-opus-5-6-subscription	benchmark/ldbc-is7-Dapper	EFCore	after-tool	benchmark	LdbcIs7	3	agrees	3	agrees	correct
+ccd4067b38a-claude-opus-5-6-subscription-1	ccd4067b38a	claude-opus-5-6-subscription	benchmark/ldbc-is7-Dapper	NHibernate	after-tool	benchmark	LdbcIs7	3	agrees	3	agrees	correct
+cce5f33f650-claude-opus-5-6-subscription-1	cce5f33f650	claude-opus-5-6-subscription	benchmark/sede-s1083024-Dapper	NHibernate	after-tool	benchmark	Sede1083024	3	agrees	3	agrees	correct
+cce3742fc43-claude-opus-5-6-subscription-1	cce3742fc43	claude-opus-5-6-subscription	benchmark/sede-s1159016-Dapper	Hibernate	after-tool	benchmark	Sede1159016	3	agrees	3	agrees	correct
+c1c4202b41a-claude-opus-5-6-subscription-1	c1c4202b41a	claude-opus-5-6-subscription	benchmark/sede-s185132-Dapper	EFCore	after-tool	benchmark	Sede185132	3	agrees	3	agrees	correct
+cf532333af0-claude-opus-5-6-subscription-1	cf532333af0	claude-opus-5-6-subscription	benchmark/sede-s271666-Dapper	EclipseLink	after-tool	benchmark	Sede271666	3	agrees	3	agrees	correct
+c66e5ec86a9-claude-opus-5-6-subscription-1	c66e5ec86a9	claude-opus-5-6-subscription	benchmark/sede-s401887-Dapper	NHibernate	after-tool	benchmark	Sede401887	3	agrees	3	agrees	correct
+c9dba0928df-claude-opus-5-6-subscription-1	c9dba0928df	claude-opus-5-6-subscription	benchmark/sede-s41506-Dapper	Hibernate	after-tool	benchmark	Sede41506	3	agrees	3	agrees	correct
+cea9455196b-claude-opus-5-6-subscription-1	cea9455196b	claude-opus-5-6-subscription	benchmark/sede-s64855-Dapper	NHibernate	after-tool	benchmark	Sede64855	3	agrees	3	agrees	correct
+cef6f9dcf0f-claude-opus-5-6-subscription-1	cef6f9dcf0f	claude-opus-5-6-subscription	benchmark/sede-s664978-Dapper	NHibernate	after-tool	benchmark	Sede664978	3	agrees	3	agrees	correct
+c3f5b3f8936-claude-opus-5-6-subscription-1	c3f5b3f8936	claude-opus-5-6-subscription	benchmark/sede-s691445-Dapper	MyBatis	after-tool	benchmark	Sede691445	3	agrees	3	agrees	correct
+c40cb2d38d9-claude-opus-5-6-subscription-1	c40cb2d38d9	claude-opus-5-6-subscription	benchmark/sede-s954670-Dapper	EclipseLink	after-tool	benchmark	Sede954670	3	agrees	3	agrees	correct
+c97212be3fc-claude-opus-5-6-subscription-1	c97212be3fc	claude-opus-5-6-subscription	external/ambari-EclipseLink	Dapper	after-tool	external		3		3		
+c93c78c2207-claude-opus-5-6-subscription-1	c93c78c2207	claude-opus-5-6-subscription	external/ambari-EclipseLink	EFCore	after-tool	external		3		3		
+cd92e0c3631-claude-opus-5-6-subscription-1	cd92e0c3631	claude-opus-5-6-subscription	external/ambari-EclipseLink	Hibernate	after-tool	external		3		3		
+cb51cddaeb5-claude-opus-5-6-subscription-1	cb51cddaeb5	claude-opus-5-6-subscription	external/ambari-EclipseLink	MyBatis	after-tool	external		3		3		
+c4bbf13d26b-claude-opus-5-6-subscription-1	c4bbf13d26b	claude-opus-5-6-subscription	external/ambari-EclipseLink	NHibernate	after-tool	external		3		3		
+cef0e3e832a-claude-opus-5-6-subscription-1	cef0e3e832a	claude-opus-5-6-subscription	external/chinook-Dapper	EFCore	after-tool	external		3		3		
+cdfedd360be-claude-opus-5-6-subscription-1	cdfedd360be	claude-opus-5-6-subscription	external/chinook-Dapper	EclipseLink	after-tool	external		3		3		
+c7f890ecdfd-claude-opus-5-6-subscription-1	c7f890ecdfd	claude-opus-5-6-subscription	external/chinook-Dapper	Hibernate	after-tool	external		3		3		
+c77994c76cb-claude-opus-5-6-subscription-1	c77994c76cb	claude-opus-5-6-subscription	external/chinook-Dapper	MyBatis	after-tool	external		3		3		
+c37a40c36ab-claude-opus-5-6-subscription-1	c37a40c36ab	claude-opus-5-6-subscription	external/chinook-Dapper	NHibernate	after-tool	external		3		3		
+c4d2a75d70d-claude-opus-5-6-subscription-1	c4d2a75d70d	claude-opus-5-6-subscription	external/chinook-EFCore	Dapper	after-tool	external		3		3		
+c0dcf90e430-claude-opus-5-6-subscription-1	c0dcf90e430	claude-opus-5-6-subscription	external/chinook-EFCore	EclipseLink	after-tool	external		3		3		
+c567f339b7f-claude-opus-5-6-subscription-1	c567f339b7f	claude-opus-5-6-subscription	external/chinook-EFCore	Hibernate	after-tool	external		3		3		
+cbbf7849d95-claude-opus-5-6-subscription-1	cbbf7849d95	claude-opus-5-6-subscription	external/chinook-EFCore	MyBatis	after-tool	external		3		3		
+c50a0592d78-claude-opus-5-6-subscription-1	c50a0592d78	claude-opus-5-6-subscription	external/chinook-EFCore	NHibernate	after-tool	external		3		3		
+ca7aa0ed4cb-claude-opus-5-6-subscription-1	ca7aa0ed4cb	claude-opus-5-6-subscription	external/cofoundry-EFCore	Dapper	after-tool	external		3		3		
+c064169544c-claude-opus-5-6-subscription-1	c064169544c	claude-opus-5-6-subscription	external/cofoundry-EFCore	EclipseLink	after-tool	external		3		3		
+cf33acf6af4-claude-opus-5-6-subscription-1	cf33acf6af4	claude-opus-5-6-subscription	external/cofoundry-EFCore	Hibernate	after-tool	external		3		3		
+c952f220237-claude-opus-5-6-subscription-1	c952f220237	claude-opus-5-6-subscription	external/cofoundry-EFCore	MyBatis	after-tool	external		3		3		
+c3e506c308d-claude-opus-5-6-subscription-1	c3e506c308d	claude-opus-5-6-subscription	external/cofoundry-EFCore	NHibernate	after-tool	external		3		3		
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c20bc36e602-claude-opus-5-6-subscription-1	c20bc36e602	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Dapper	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c1045d4a7de-claude-opus-5-6-subscription-1	c1045d4a7de	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EFCore	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c600afca744-claude-opus-5-6-subscription-1	c600afca744	claude-opus-5-6-subscription	external/jpetstore-MyBatis	EclipseLink	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetItem	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cf613b88e31-claude-opus-5-6-subscription-1	cf613b88e31	claude-opus-5-6-subscription	external/jpetstore-MyBatis	Hibernate	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c7569e3e036-claude-opus-5-6-subscription-1	c7569e3e036	claude-opus-5-6-subscription	external/jpetstore-MyBatis	NHibernate	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c0c8ad81b4c-claude-opus-5-6-subscription-1	c0c8ad81b4c	claude-opus-5-6-subscription	external/keycloak-Hibernate	Dapper	after-tool	external		3		3		
+ca71760b003-claude-opus-5-6-subscription-1	ca71760b003	claude-opus-5-6-subscription	external/keycloak-Hibernate	EFCore	after-tool	external		3		3		
+cf6fb3802b6-claude-opus-5-6-subscription-1	cf6fb3802b6	claude-opus-5-6-subscription	external/keycloak-Hibernate	EclipseLink	after-tool	external		3		3		
+c17a1fc26cb-claude-opus-5-6-subscription-1	c17a1fc26cb	claude-opus-5-6-subscription	external/keycloak-Hibernate	MyBatis	after-tool	external		3		3		
+c0bac7d09a9-claude-opus-5-6-subscription-1	c0bac7d09a9	claude-opus-5-6-subscription	external/keycloak-Hibernate	NHibernate	after-tool	external		3		3		
+c0cb9ba588d-claude-opus-5-6-subscription-1	c0cb9ba588d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
+c0cb9ba588d-claude-opus-5-6-subscription-1	c0cb9ba588d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindDeliveredShipments	3	differs	3	differs	flagged error
+c0cb9ba588d-claude-opus-5-6-subscription-1	c0cb9ba588d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
+c0cb9ba588d-claude-opus-5-6-subscription-1	c0cb9ba588d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
+c0cb9ba588d-claude-opus-5-6-subscription-1	c0cb9ba588d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindRecentOrders	3	differs	3	differs	flagged error
+c0cb9ba588d-claude-opus-5-6-subscription-1	c0cb9ba588d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindFirstOpenOrders	3	differs	3	differs	flagged error
+c0cb9ba588d-claude-opus-5-6-subscription-1	c0cb9ba588d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomersByName_1	3	agrees	3	agrees	correct
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomersByName_2	3	agrees	3	agrees	correct
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindProductPage	3	differs	3	differs	flagged error
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsOfCustomer	3	agrees	3	agrees	correct
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
+c31175c634d-claude-opus-5-6-subscription-1	c31175c634d	claude-opus-5-6-subscription	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
+cb6d5816998-claude-opus-5-6-subscription-1	cb6d5816998	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
+cb6d5816998-claude-opus-5-6-subscription-1	cb6d5816998	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
+cb6d5816998-claude-opus-5-6-subscription-1	cb6d5816998	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomerByEmail	3	missing	3	missing	not delivered
+cb6d5816998-claude-opus-5-6-subscription-1	cb6d5816998	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
+cb6d5816998-claude-opus-5-6-subscription-1	cb6d5816998	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
+cb6d5816998-claude-opus-5-6-subscription-1	cb6d5816998	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindClearanceProducts	3	missing	3	missing	not delivered
+cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
+cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsForReview	3	failed	3	failed	rejected
+cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
+cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersInWeek	3	differs	3	differs	flagged error
+cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct

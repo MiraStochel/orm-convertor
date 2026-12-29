@@ -74,6 +74,28 @@ public class AddProducerTests
     }
 
     [Fact]
+    public void TheAdditionRecordsACleanTreeAsClean()
+    {
+        using var workspace = new Workspace();
+        var run = new RunFolder(workspace.Run(producers: "model-a", attempts: 1));
+        AuditRulesTests.Git(workspace.Root, "init", "-q");
+        AuditRulesTests.Git(workspace.Root, "add", "-A");
+        AuditRulesTests.Git(workspace.Root, "commit", "-q", "-m", "run");
+        var commit = AuditRulesTests.Git(workspace.Root, "rev-parse", "HEAD");
+
+        // The lock of the ledger stands in the run folder while the command works: it is no change of the tree.
+        Assert.Equal(0, workspace.Exp("run", "add-producer", run.Folder, "--producers", "model-b"));
+        var entry = run.ReadManifest()["addedProducers"]!.AsArray().Single()!;
+        Assert.Equal((commit, true), (entry["commit"]!.GetValue<string>(), entry["treeClean"]!.GetValue<bool>()));
+
+        // git keeps its objects read-only, which the removal of the workspace does not expect.
+        foreach (var path in Directory.EnumerateFiles(workspace.PathOf(".git"), "*", SearchOption.AllDirectories))
+        {
+            File.SetAttributes(path, FileAttributes.Normal);
+        }
+    }
+
+    [Fact]
     public void AProtocolThatDoesNotServeToolsGetsNoRowsOfItAndRepairComesThroughExpRepair()
     {
         using var workspace = new Workspace();
