@@ -108,7 +108,7 @@ The field `protocol` of the producer file chooses one. The fields of the produce
 Channels `api` and `local`. `POST <url>/chat/completions`.
 
 - Body: `model`, one `user` message whose content is the prompt, `stream: true`, `stream_options.include_usage: true`. `temperature`, `max_tokens` (or the field `extra.outputCapField` names: `max_completion_tokens` for the reasoning models of OpenAI, which reject `max_tokens`), `seed` and `reasoning_effort` only where the producer file sets `temperature`, `maxTokens`, `seed` and `effort`. No system message, and no tools outside the variant `tools`.
-- Every field of `extra` is merged into the body, except the driver's own settings `reasoningTokensInOutput`, `timeoutSeconds`, `headers`, `maxToolCalls` and `outputCapField`. Example: `"cache_prompt": false` for a llama.cpp server. An `extra` that adds `tools`, `system` or a `cache_control` is refused.
+- Every field of `extra` is merged into the body, except the driver's own settings `reasoningTokensInOutput`, `timeoutSeconds`, `headers`, `maxToolCalls`, `outputCapField` and `reasoningField`. Example: `"cache_prompt": false` for a llama.cpp server. An `extra` that adds `tools`, `system` or a `cache_control` is refused.
 - Key: `Authorization: Bearer` with the value of the environment variable `apiKeyVariable`. Without the field no key is sent.
 - Read from the stream: `choices[0].delta.content` (the reply), `delta.reasoning_content` or `delta.reasoning` (transcript only), `finish_reason`, `model`, `system_fingerprint`, and `usage` of the last chunk: `prompt_tokens`, `completion_tokens`, `completion_tokens_details.reasoning_tokens`, `prompt_tokens_details.cached_tokens`.
 - `finish_reason` `length` is `truncated`. A stream that ends without a `finish_reason` and without `[DONE]` is `failed`.
@@ -165,7 +165,7 @@ Protocols `openai`, `anthropic` and `anthropic-batch` (channels `api`, `api-batc
 | Declared | `tools`: `{ type: function, function: { name, description, parameters } }` | `tools`: `{ name, description, input_schema }` |
 | A call streams as | `delta.tool_calls[]` under its `index`: `id`, `function.name`, then fragments of `function.arguments`. `finish_reason` `tool_calls` | a block `tool_use` (`content_block_start` with `id` and `name`), then `input_json_delta` fragments of `partial_json`. `stop_reason` `tool_use` |
 | Sent back | the assistant message (`content`, or null, and `tool_calls` with the arguments as received), then one message `{ role: tool, tool_call_id, content }` per result | the assistant turn with every block as it came, in its order: `thinking` with its `signature`, `redacted_thinking`, `text`, `tool_use` with `input` as the parsed arguments. Then one user message of `tool_result` blocks (`tool_use_id`, `content`). An empty text block is left out |
-| Reasoning | not sent back | thinking blocks sent back unchanged |
+| Reasoning | sent back where `extra.reasoningField` names the field of the assistant message that takes it (`reasoning` or `reasoning_content`): the reasoning of the turn, as it streamed. Not sent back otherwise | thinking blocks sent back unchanged |
 
 A call without an identifier gets `call_<request>_<index>` (`openai`) or `toolu_<request>_<index>` (`anthropic`). A name that streams once is kept; a call whose `content_block_start` carries the whole `input` takes it as the arguments.
 

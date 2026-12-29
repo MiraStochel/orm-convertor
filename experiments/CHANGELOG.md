@@ -2,6 +2,11 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry is brief: what changed and why, in a sentence or two. The results and the numbers of a run are in its folder, not here.
 
+## 2026-12-30
+
+- Producers `deepseek-v4-1-flash-1214-api` and `qwen4-35b-a3b-api`: two models with published weights over `api` through OpenRouter, each pinned to one host at the precision of its weights (`producers/README.md`, *Published weights over an API*). Reason: the one model with open weights measured so far is small enough for a laptop, and the variant `tools` has no attempt of a model. No request was sent with either file.
+- `extra.reasoningField` of the protocol `openai`: the reasoning of a turn goes back in the next request of a loop of `tools`, in the field the producer file names. Reason: a model that reasons between its tool calls expects it, and the vendor's own API of one of the two rejects a request without it. A file without the field sends what it sent before.
+
 ## 2026-12-29
 
 - `exp run add-producer --after-tool` and `exp after-tool` (`METHODOLOGY.md` 4.7 and 10.1): a model joins the variant `after-tool` of a run that exists and gets the prompts the run holds. Reason: an added producer got rows of `schema` alone, so a second model could not complete the same translations of the tool.

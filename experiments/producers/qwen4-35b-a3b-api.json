@@ -1,0 +1,34 @@
+{
+  "note": "Qwen4-35B-A3B, a model with published weights (Qwen/Qwen4-35B-A3B, Apache 2.0), over Chat Completions of OpenRouter, pinned to one host: the endpoint coreweave/bf16 (CoreWeave, BF16, the form the weights are published in), with no fallback to another host and only where the host takes every parameter of the request (provider.only, allow_fallbacks, require_parameters). The host does not state which commit of the weights it serves; the repository stood at c93e56b88723044caa5fb44d752795e41f7a0cc8 on 2026-12-30. Settings of METHODOLOGY 9: no system prompt; the sampling the model card gives for its thinking mode, temperature 1.0, top_p 0.95, top_k 20, presence_penalty 0, repetition_penalty 1 (its min_p 0 is not sent: the endpoint does not list the parameter, and 0 turns it off); effort high, the default of the model, written so that the request says it; the output cap 393216, reasoning and answer together: the 262144 and 131072 the card suggests for the two. No seed: the attempts of a cell differ. No trainingCutoff: the vendor states none. reasoningField: the model keeps the reasoning of earlier turns by default (preserve_thinking), so the reasoning of a turn goes back in every later request of a tool loop. Values read on 2026-12-30 from openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints (host, precision, cap, parameters, prices), openrouter.ai/docs/guides/routing/provider-selection and guides/best-practices/reasoning-tokens, and the model card on huggingface.co. No request was sent with this file: its rehearsal is the first.",
+  "key": "qwen4-35b-a3b-api",
+  "kind": "model",
+  "channel": "api",
+  "protocol": "openai",
+  "url": "https://openrouter.ai/api/v1",
+  "model": "qwen/qwen4-35b-a3b",
+  "version": "Qwen/Qwen4-35B-A3B",
+  "temperature": 1.0,
+  "maxTokens": 393216,
+  "effort": "high",
+  "apiKeyVariable": "OPENROUTER_API_KEY",
+  "prices": {
+    "date": "2026-12-30",
+    "source": "https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints",
+    "usdPerMillionIn": 0.06,
+    "usdPerMillionOut": 0.36
+  },
+  "extra": {
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0,
+    "repetition_penalty": 1,
+    "provider": {
+      "only": [ "coreweave/bf16" ],
+      "allow_fallbacks": false,
+      "require_parameters": true
+    },
+    "reasoningField": "reasoning",
+    "timeoutSeconds": 7200,
+    "maxToolCalls": 10
+  }
+}

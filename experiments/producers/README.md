@@ -26,6 +26,8 @@ Every method tried before this method has a file: the channels of the runs [`PRE
 | [`claude-sonnet-5-5-api-batch`](claude-sonnet-5-5-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-sonnet-5-5` | no: no request was sent with the file |
 | [`claude-haiku-5-5-api-batch`](claude-haiku-5-5-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-haiku-5-5` | no: no request was sent with the file |
 | [`gpt-6-2-sol-api`](gpt-6-2-sol-api.json) | `api` | `openai` | `gpt-6.2-sol` | no: no request was sent with the file |
+| [`deepseek-v4-1-flash-1214-api`](deepseek-v4-1-flash-1214-api.json) | `api` | `openai` | DeepSeek V4.1 Flash 1214, published weights, through OpenRouter on one host | no: no request was sent with the file |
+| [`qwen4-35b-a3b-api`](qwen4-35b-a3b-api.json) | `api` | `openai` | Qwen4-35B-A3B, published weights, through OpenRouter on one host | no: no request was sent with the file |
 | [`qwen3-5-9b-local`](qwen3-5-9b-local.json) | `local` | `openai` | Qwen3.5-9B, Q4_K_M, on llama.cpp | the pilot (2026-11-01), on the same server and weight file |
 | [`qwen3-5-9b-local-64k`](qwen3-5-9b-local-64k.json) | `local` | `openai` | the same, with twice the context and the cap | `qwen3-5-9b-local` in `runs/2026-12-17-channels` |
 | [`claude-fable-5-2-subscription`](claude-fable-5-2-subscription.json) | `subscription` | `client` | `claude-fable-5-2` in Claude Code | Claude Code with Claude Fable 5.1 (2026-11-03), the requests captured as here |
@@ -61,6 +63,26 @@ The files of the Anthropic models of `api` take their values from the vendor's d
 | `prices` | 2 / 10 USD per million tokens in / out, 4 / 15 for a request above 272 000 input tokens | [Pricing](https://developers.openai.com/api/docs/pricing) |
 | `extra.prompt_cache_options` | `{ "mode": "explicit" }` | [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching): without a breakpoint the request uses no cache, so no cache write is billed at a higher rate |
 | `servesTools` | `false` | the vendor offers this model tool calls over its Responses API alone, which no driver serves |
+
+### Published weights over an API
+
+`deepseek-v4-1-flash-1214-api` and `qwen4-35b-a3b-api` are models whose weights are published, served by a host a reviewer can name or replace by a download. Both go through OpenRouter (`https://openrouter.ai/api/v1`, the key in `OPENROUTER_API_KEY`), which forwards a request to one of many hosts unless the request pins one. Their values were read on 2026-12-30.
+
+| Setting | `deepseek-v4-1-flash-1214-api` | `qwen4-35b-a3b-api` | Source and reason |
+|---|---|---|---|
+| `model` | `deepseek/deepseek-v4.1-flash-1214` | `qwen/qwen4-35b-a3b` | the identifiers of OpenRouter; the first carries the date of the build, the second has one build |
+| `version` | `deepseek-ai/DeepSeek-V4.1-Flash-1214` (MIT) | `Qwen/Qwen4-35B-A3B` (Apache 2.0) | the repository of the weights on Hugging Face. No host states which commit it serves; the commit of the day is in `note` |
+| `extra.provider` | `only` `deepinfra/fp8` | `only` `coreweave/bf16` | the list of endpoints of the model (`/api/v1/models/<model>/endpoints`): one host at the precision the weights are published in. `allow_fallbacks: false` forbids another host, `require_parameters: true` a host that would drop a parameter of the request ([Provider Routing](https://openrouter.ai/docs/guides/routing/provider-selection)) |
+| sampling | `temperature` 1.0, `top_p` 1.0 | `temperature` 1.0, `top_p` 0.95, `top_k` 20, `presence_penalty` 0, `repetition_penalty` 1 | what each model card recommends, for Qwen4 in its thinking mode (METHODOLOGY 9). The card's `min_p` 0 is not sent: the endpoint does not list it, and 0 turns it off |
+| `effort` | `high` | `high` | the default of both models, written so that the request says it |
+| `maxTokens` | 393 216 | 393 216 | reasoning and answer together: the maximum the endpoint of DeepSeek lists (its card asks for at least 256K), and the 262 144 and 131 072 the card of Qwen4 suggests for the two |
+| `seed`, `trainingCutoff` | left out | left out | no seed, so the attempts of a cell differ; neither vendor states a cutoff |
+| `extra.reasoningField` | `reasoning` | `reasoning` | a model that reasons between its tool calls gets its reasoning back in a loop of `tools`: the vendor's guide of DeepSeek demands it, Qwen4 keeps it by default ([Reasoning Tokens](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens)) |
+| `prices` | 0.098 / 0.294 | 0.06 / 0.36 | USD per million tokens in / out of the pinned endpoint, from the list of endpoints. OpenRouter charges a fee on a purchase of credits, which no row of a ledger holds |
+
+- The pin is a host, a precision and a model identifier, not a commit of the weights. A run records the host that answered in the raw stream of every request (`work/transcripts/`, not in git), and its manifest names the endpoint.
+- A host can drop a model within months. A later repetition is then the same weights at another host, a new producer key.
+- What a request to the endpoint really takes is unknown until the rehearsal: the output cap as served, the tokens of reasoning, the form of a streamed tool call.
 
 ### The machine rate
 
@@ -121,7 +143,7 @@ A value that could not be read from an official source or measured is not in a f
 | `maxTokens` | the files of `api`, `api-batch` and `subscription` | the pages say "128K tokens". `max_tokens` of the Models API (`GET /v1/models/<id>`) is checked once |
 | the prices | the files of `api` and `api-batch` | a price holds for its date. They are read again on the day of the attempts (METHODOLOGY 8) |
 | the retention of the organization | `claude-fable-5-2-*`, `claude-opus-5-6-subscription` | Fable 5.2 and Opus 5.6 require a retention of 30 days; an organization under zero data retention gets an error |
-| the environment variables | the site | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `EXPERIMENTS_TOOL_COMMIT`, `EXPERIMENTS_CLIENT_FOLDER`, `EXPERIMENTS_CATALOG_CONNECTION` |
+| the environment variables | the site | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `EXPERIMENTS_TOOL_COMMIT`, `EXPERIMENTS_CLIENT_FOLDER`, `EXPERIMENTS_CATALOG_CONNECTION` |
 | the model and its effort | ledger of `codex-subscription` and `chatgpt-web` | named by the client or the frontend at the time of the attempt |
 | the training cutoff | `environment.json` of the package of `codex-subscription` and `chatgpt-web` | that of the model the client or the frontend names, where its vendor states one; the import writes it into `trainingCutoffs` of `run.json` |
 
@@ -171,6 +193,7 @@ A producer can be added before the freeze, and after it with `exp run add-produc
 | `extra.timeoutSeconds` | per request. Default 3600 |
 | `extra.headers` | further request headers. No credentials |
 | `extra.maxToolCalls` | the bound of tool calls of one attempt of the variant `tools`, 0 to 1000. Default 10. Not sent |
+| `extra.reasoningField` | `reasoning` or `reasoning_content`: the field of an assistant message in which the reasoning of a turn goes back in the next request of a loop of `tools`. Left out: not sent back. Not sent as a field of its own |
 
 ## `anthropic`
 

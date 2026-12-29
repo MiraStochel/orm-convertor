@@ -13,7 +13,21 @@ namespace Experiments.Drivers.Attempts.Channels;
 /// </summary>
 internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(producer)
 {
-    private static readonly HashSet<string> Settings = new(StringComparer.Ordinal) { "reasoningTokensInOutput", "timeoutSeconds", "headers", "maxToolCalls", "outputCapField" };
+    private static readonly HashSet<string> Settings = new(StringComparer.Ordinal) { "reasoningTokensInOutput", "timeoutSeconds", "headers", "maxToolCalls", "outputCapField", "reasoningField" };
+
+    /// <summary>
+    /// The field of an assistant message that takes the reasoning of its turn back in the next request
+    /// of a loop of <c>tools</c>: <c>extra.reasoningField</c>, <c>reasoning</c> or <c>reasoning_content</c>.
+    /// Null where the file names none: the reasoning is then not sent back. An endpoint of a model
+    /// that reasons between its tool calls asks for it, and some reject a request without it.
+    /// </summary>
+    private string? ReasoningField => Producer.Extra["reasoningField"]?.ToString() switch
+    {
+        null => null,
+        "reasoning" => "reasoning",
+        "reasoning_content" => "reasoning_content",
+        _ => throw new DriverException($"{Producer.File}: \"extra.reasoningField\" is reasoning or reasoning_content."),
+    };
 
     /// <summary>The field of the request that carries the output cap: <c>max_tokens</c>, or the one <c>extra.outputCapField</c> names (<c>max_completion_tokens</c> for the reasoning models of the vendor of the protocol).</summary>
     private string OutputCapField => Producer.Extra["outputCapField"]?.ToString() switch
@@ -26,6 +40,12 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
     protected override ISet<string> DriverFields => Settings;
 
     protected override Uri Endpoint => new((Producer.Url ?? throw new DriverException($"{Producer.File}: \"url\" is missing.")) + "/chat/completions");
+
+    public override void CheckSettings()
+    {
+        base.CheckSettings();
+        _ = ReasoningField;
+    }
 
     protected override JsonObject Body(JsonArray messages, JsonArray? tools)
     {
@@ -88,7 +108,7 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
     protected override void AppendTurn(JsonArray messages, StreamState state, IReadOnlyList<(ToolCall Call, string Result)> results)
     {
         var text = state.Reply.ToString();
-        messages.Add(new JsonObject
+        var turn = new JsonObject
         {
             ["role"] = "assistant",
             ["content"] = text.Length > 0 ? text : null,
@@ -98,7 +118,15 @@ internal sealed class OpenAiChannel(Producer producer) : StreamingChannel(produc
                 ["type"] = "function",
                 ["function"] = new JsonObject { ["name"] = result.Call.Name, ["arguments"] = result.Call.Arguments.Length > 0 ? result.Call.Arguments : "{}" },
             })]),
-        });
+        };
+
+        // The reasoning of the turn goes back as it streamed, where the producer file names the field that takes it.
+        if (ReasoningField is { } field && state.Reasoning.Length > 0)
+        {
+            turn[field] = state.Reasoning.ToString();
+        }
+
+        messages.Add(turn);
 
         foreach (var (call, result) in results)
         {

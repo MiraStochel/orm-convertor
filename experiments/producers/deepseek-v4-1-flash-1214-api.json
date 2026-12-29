@@ -1,0 +1,31 @@
+{
+  "note": "DeepSeek V4.1 Flash 1214, a model with published weights (deepseek-ai/DeepSeek-V4.1-Flash-1214, MIT), over Chat Completions of OpenRouter, pinned to one host: the endpoint deepinfra/fp8 (DeepInfra, FP8, the form the weights are published in), with no fallback to another host and only where the host takes every parameter of the request (provider.only, allow_fallbacks, require_parameters). The host does not state which commit of the weights it serves; the repository stood at 1589ebaad349c28fa53ee02584ff0b48c1728522 on 2026-12-30. Settings of METHODOLOGY 9: no system prompt; the sampling the model card recommends, temperature 1.0 and top_p 1.0 (the vendor's own API says the temperature has no effect while the model thinks); effort high, the default of the model, written so that the request says it; the output cap at the maximum the endpoint lists, 393216, reasoning and answer together (the card asks for at least 256K). No seed: the attempts of a cell differ. No trainingCutoff: the vendor states none. reasoningField: the vendor's guide of the thinking mode says the reasoning of a turn must go back in every later request of a tool loop. Values read on 2026-12-30 from openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints (host, precision, cap, parameters, prices), openrouter.ai/docs/guides/routing/provider-selection and guides/best-practices/reasoning-tokens, the model card on huggingface.co and api-docs.deepseek.com/guides/thinking_mode. No request was sent with this file: its rehearsal is the first.",
+  "key": "deepseek-v4-1-flash-1214-api",
+  "kind": "model",
+  "channel": "api",
+  "protocol": "openai",
+  "url": "https://openrouter.ai/api/v1",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "version": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "temperature": 1.0,
+  "maxTokens": 393216,
+  "effort": "high",
+  "apiKeyVariable": "OPENROUTER_API_KEY",
+  "prices": {
+    "date": "2026-12-30",
+    "source": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints",
+    "usdPerMillionIn": 0.098,
+    "usdPerMillionOut": 0.294
+  },
+  "extra": {
+    "top_p": 1.0,
+    "provider": {
+      "only": [ "deepinfra/fp8" ],
+      "allow_fallbacks": false,
+      "require_parameters": true
+    },
+    "reasoningField": "reasoning",
+    "timeoutSeconds": 7200,
+    "maxToolCalls": 10
+  }
+}

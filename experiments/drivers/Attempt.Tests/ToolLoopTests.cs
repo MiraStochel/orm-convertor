@@ -353,6 +353,53 @@ public sealed class ToolLoopTests : IDisposable
         Assert.DoesNotContain("key-of-the-test", File.ReadAllText(run.AttemptFile(attempt, "turns.json")));
     }
 
+    /// <summary>A model that reasons between its tool calls gets the reasoning of a turn back in the field the producer file names, and not at all where it names none.</summary>
+    [Fact]
+    public async Task OpenAi_the_reasoning_of_a_turn_is_sent_back_in_the_field_the_producer_file_names()
+    {
+        static string Reasoning(string text) =>
+            new JsonObject { ["choices"] = new JsonArray(new JsonObject { ["index"] = 0, ["delta"] = new JsonObject { ["reasoning"] = text } }) }.ToJsonString();
+
+        await using var server = await StubServer.StartAsync(async (received, response) =>
+            await StubServer.EventsAsync(response, received.Json["messages"]!.AsArray().Count == 1
+                ? [Reasoning("The key is composite, "), Reasoning("so I check the mapping."), .. OpenAiCall("Let me check.", "call_a", Answer, 1000, 100)]
+                : OpenAiFinal(Answer, 2000, 300)));
+        run.Producer("back", OpenAiSettings(server.Url, new JsonObject { ["reasoningField"] = "reasoning" }));
+        run.Producer("plain", OpenAiSettings(server.Url));
+        var back = run.Cell("c0000000510", "back", "Translate this.\n", variant: "tools")[0];
+        var plain = run.Cell("c0000000511", "plain", "Translate this.\n", variant: "tools")[0];
+
+        var (exit, output, error) = await run.MakeAsync(new StubJudge().StartAsync, "back");
+        Assert.True(exit == 0, output + error);
+        (exit, output, error) = await run.MakeAsync(new StubJudge().StartAsync, "plain");
+        Assert.True(exit == 0, output + error);
+
+        Assert.Equal(4, server.Requests.Count);
+        var sentBack = server.Requests[1].Json["messages"]![1]!;
+        Assert.Equal("The key is composite, so I check the mapping.", sentBack["reasoning"]!.GetValue<string>());
+        Assert.Equal("Let me check.", sentBack["content"]!.GetValue<string>());
+        Assert.Null(server.Requests[0].Json["reasoningField"]);
+        var notSentBack = server.Requests[3].Json["messages"]![1]!.AsObject();
+        Assert.False(notSentBack.ContainsKey("reasoning") || notSentBack.ContainsKey("reasoning_content"));
+
+        // The reasoning is kept in the transcript of both attempts and in neither reply.
+        Assert.DoesNotContain("composite", run.Reply(back) + run.Reply(plain));
+    }
+
+    [Fact]
+    public async Task An_unknown_field_for_the_reasoning_stops_the_call_before_any_request()
+    {
+        await using var server = await StubServer.StartAsync(async (_, response) => await StubServer.EventsAsync(response, OpenAiFinal(Answer, 10, 10)));
+        run.Producer("m1", OpenAiSettings(server.Url, new JsonObject { ["reasoningField"] = "thoughts" }));
+        run.Cell("c0000000512", "m1", "Translate this.\n", variant: "tools");
+
+        var (exit, output, error) = await run.MakeAsync(new StubJudge().StartAsync, "m1");
+
+        Assert.Equal(2, exit);
+        Assert.Contains("\"extra.reasoningField\" is reasoning or reasoning_content", output + error);
+        Assert.Empty(server.Requests);
+    }
+
     [Fact]
     public async Task OpenAi_the_bound_of_tool_calls_ends_the_attempt_as_truncated()
     {
