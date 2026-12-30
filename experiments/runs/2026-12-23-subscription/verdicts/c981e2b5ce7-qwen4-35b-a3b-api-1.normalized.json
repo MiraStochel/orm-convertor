@@ -1,0 +1,105 @@
+{
+  "attempt": "c981e2b5ce7-qwen4-35b-a3b-api-1",
+  "cell": "c981e2b5ce7",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroup.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindSettingValue.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineAmounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductVersions.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryParameterException: could not locate named parameter [groupName]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryParameterException: could not locate named parameter [key]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[OrderId], (o.[Unit Price] * o.[Quantity]) AS [Amount] FROM [x_c981e2b5ce7_qwen4_35b_a3b_api_1_n].[Order] AS o",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId], p.[Version] FROM [x_c981e2b5ce7_qwen4_35b_a3b_api_1_n].[Products] AS p",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "attempt": "cd676401513-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cd676401513",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetAccountByUsernameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAccountByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPasswordQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategoryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategoryListQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetCategoryList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItemListByProductQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetItemListByProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItemQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetItem.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantityQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrderQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetOrder.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsernameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProductQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProductListByCategoryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetProductListByCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "SearchProductListQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SearchProductList.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: AnnotationException: Class 'Shop.LineItem$LineItemKey is the '@IdClass' for the entity 'Shop.LineItem' but has no persistent properties",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

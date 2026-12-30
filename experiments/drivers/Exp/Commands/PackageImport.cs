@@ -8,13 +8,16 @@ namespace Experiments.Drivers;
 /// `exp package import`: takes what came back in a package into the run. Every prompt hash is
 /// checked, each reply becomes `attempts/&lt;attempt&gt;/reply.md`, the operator's columns are merged
 /// into the ledger, and the status of each attempt is set.
+/// An open package names no producer: `--producer` names the producer of the run whose rows its
+/// attempts become, cell by cell. Its replies of a chat are read as those of any package; the rows
+/// and replies its driver made over an API are taken as the driver wrote them.
 /// </summary>
 internal static partial class PackageImport
 {
     public static readonly Command Command = new(
         "package import",
-        "package import <package folder or zip> <run folder> --site <name>",
-        ["site"],
+        "package import <package folder or zip> <run folder> --site <name> [--producer <key>]",
+        ["site", "producer"],
         [],
         Run);
 
@@ -45,7 +48,7 @@ internal static partial class PackageImport
                 throw new ExpException($"{source}: neither a folder nor an archive.");
             }
 
-            return Import(PackageRoot(source), run, layout, site, context);
+            return Import(PackageRoot(source), run, layout, site, arguments.Option("producer"), context);
         }
         finally
         {
@@ -68,7 +71,44 @@ internal static partial class PackageImport
         return inner.Count == 1 ? inner[0] : throw new ExpException($"{folder}: no attempts.tsv, so this is no package.");
     }
 
-    private static int Import(string package, RunFolder run, Layout layout, string site, Context context)
+    /// <summary>The fields of the settings of a model that do not define its request: a returned `model.json` may differ in them from the producer file of the run.</summary>
+    private static readonly string[] NotOfTheRequest = ["key", "note", "prices", "machine", "apiKeyVariable", "version", "trainingCutoff", "servesTools", "maxPromptCharacters"];
+
+    /// <summary>The settings of the driver in `extra` that are not sent.</summary>
+    private static readonly string[] NotSent = ["timeoutSeconds"];
+
+    /// <summary>
+    /// The fields in which the settings an open package of the API came back with define another
+    /// request than the settings the run holds for the producer.
+    /// </summary>
+    internal static List<string> RequestDifferences(JsonObject returned, JsonObject recorded)
+    {
+        static JsonNode? Value(JsonObject settings, string name) =>
+            name == "url" && settings[name]?.ToString() is { } url ? url.TrimEnd('/') : settings[name];
+
+        var differences = new List<string>();
+        foreach (var name in returned.Select(pair => pair.Key).Union(recorded.Select(pair => pair.Key)).Where(name => name != "extra" && !NotOfTheRequest.Contains(name)).Order(StringComparer.Ordinal))
+        {
+            if (!JsonNode.DeepEquals(Value(returned, name), Value(recorded, name)))
+            {
+                differences.Add(name);
+            }
+        }
+
+        var returnedExtra = returned["extra"] as JsonObject ?? [];
+        var recordedExtra = recorded["extra"] as JsonObject ?? [];
+        foreach (var name in returnedExtra.Select(pair => pair.Key).Union(recordedExtra.Select(pair => pair.Key)).Where(name => !NotSent.Contains(name)).Order(StringComparer.Ordinal))
+        {
+            if (!JsonNode.DeepEquals(returnedExtra[name], recordedExtra[name]))
+            {
+                differences.Add("extra." + name);
+            }
+        }
+
+        return differences;
+    }
+
+    private static int Import(string package, RunFolder run, Layout layout, string site, string? named, Context context)
     {
         var returned = Tsv.Read(Path.Combine(package, "attempts.tsv"));
         var ledger = run.ReadLedger();
@@ -90,32 +130,91 @@ internal static partial class PackageImport
             context.Out.WriteLine($"package {packageId}: not recorded in packages/. It was built elsewhere or its record is missing.");
         }
 
+        // An open package names no producer: the command line names the producer of the run its attempts belong to.
+        var open = manifestOfPackage?["open"]?.ToString() is { Length: > 0 } kind ? kind : null;
+        if (open is null && named is not null)
+        {
+            throw new ExpException($"--producer names the producer of an open package. This package was built for {(manifestOfPackage?["producer"]?.ToString() is { Length: > 0 } built ? built : "the producers of its ledger")}.");
+        }
+
+        if (open is not null && named is null)
+        {
+            throw new ExpException("The package is open: it names no producer. --producer <key> names the producer of the run its attempts belong to.");
+        }
+
         // The channel of a row is the channel of its producer: the settings the package carries, or the producer file.
-        var producerKey = manifestOfPackage?["producer"]?.ToString();
+        var producerKey = named ?? manifestOfPackage?["producer"]?.ToString();
         var channel = manifestOfPackage?["settings"]?["channel"]?.ToString() is { Length: > 0 } carried
             ? carried
             : producerKey is { Length: > 0 } ? ProducerFile.Channel(layout, producerKey) ?? string.Empty : string.Empty;
+        JsonObject? environment = null;
+        JsonObject? returnedSettings = null;
+        if (open is not null)
+        {
+            if (ledger.Rows.All(row => row["producer"] != named))
+            {
+                throw new ExpException($"The ledger of {run.Name} has no row of the producer '{named}'. `exp run add-producer` gives it the cells of the run.");
+            }
+
+            if (ProducerFile.Channel(layout, named!) is { } own && own != channel)
+            {
+                throw new ExpException($"The package is of the channel {channel}, the producer '{named}' of the channel {own}.");
+            }
+
+            if (open == PackageBuild.Web)
+            {
+                // The operator of a chat fills one form, not a row per attempt.
+                var environmentFile = Path.Combine(package, "environment.json");
+                environment = File.Exists(environmentFile) ? Text.ReadJsonObject(environmentFile) : null;
+                if (environment?["model"]?.ToString() is not { Length: > 0 })
+                {
+                    throw new ExpException("environment.json names no model: the operator writes the model the site showed into its field `model`. Nothing was imported.");
+                }
+            }
+            else
+            {
+                // The requests were made with the settings that came back. They are the settings of the producer, or the rows are not its rows.
+                var settingsFile = Path.Combine(package, PackageBuild.OpenKey + ".json");
+                returnedSettings = File.Exists(settingsFile)
+                    ? Text.ReadJsonObject(settingsFile)
+                    : throw new ExpException($"The package holds no {PackageBuild.OpenKey}.json: the settings its requests were made with. Nothing was imported.");
+                var recorded = run.ReadManifest()["producerSettings"]?[named!] as JsonObject ?? ProducerFile.Read(layout, named!)
+                    ?? throw new ExpException($"producers/{named}.json was not found, and {run.Name} holds no settings of the producer.");
+                if (RequestDifferences(returnedSettings, recorded) is { Count: > 0 } differences)
+                {
+                    throw new ExpException($"{PackageBuild.OpenKey}.json of the package defines another request than the settings of '{named}' ({string.Join(", ", differences)}). The producer file is written from the settings that came back. Nothing was imported.");
+                }
+            }
+        }
+
         var counts = new Dictionary<string, int>(StringComparer.Ordinal);
         void Count(string what) => counts[what] = counts.GetValueOrDefault(what) + 1;
         var problems = 0;
 
         foreach (var row in returned.Rows)
         {
-            var attempt = row["attempt"];
-            var target = ledger.Rows.FirstOrDefault(candidate => candidate["attempt"] == attempt);
+            // The name of the attempt in the package, and in the run: one name, but for an open package, whose attempts are named after their cells.
+            var source = row["attempt"];
+            var target = open is null
+                ? ledger.Rows.FirstOrDefault(candidate => candidate["attempt"] == source)
+                : ledger.Rows.FirstOrDefault(candidate => candidate["producer"] == named && candidate["cell"] == row["cell"] && candidate["n"] == (row["n"].Length > 0 ? row["n"] : "1"));
             if (target is null)
             {
-                context.Out.WriteLine($"{attempt}: not in the ledger of the run. Not imported.");
+                context.Out.WriteLine(open is null
+                    ? $"{source}: not in the ledger of the run. Not imported."
+                    : $"{source}: the producer '{named}' has no attempt {(row["n"].Length > 0 ? row["n"] : "1")} of the cell {row["cell"]} in the ledger of the run. Not imported.");
                 problems++;
                 continue;
             }
 
+            var attempt = target["attempt"];
+
             // An attempt that brought nothing back is not made yet, whatever its prompt.
-            var replyFile = Path.Combine(package, "replies", attempt + ".md");
+            var replyFile = open == PackageBuild.Api ? Path.Combine(package, "attempts", source, "reply.md") : Path.Combine(package, "replies", source + ".md");
             var hasReply = File.Exists(replyFile);
             var setAside = Directory.Exists(Path.Combine(package, "replies"))
-                && Directory.EnumerateFiles(Path.Combine(package, "replies"), attempt + ".refused-*.md").Any();
-            if (!hasReply && !setAside && row["status"] != Ledger.Failed)
+                && Directory.EnumerateFiles(Path.Combine(package, "replies"), source + ".refused-*.md").Any();
+            if (open == PackageBuild.Api ? row["status"].Length == 0 : !hasReply && !setAside && row["status"] != Ledger.Failed)
             {
                 Count("not made");
                 continue;
@@ -145,7 +244,49 @@ internal static partial class PackageImport
                 continue;
             }
 
-            CopyOperatorRefusals(package, run, attempt, row["note"]);
+            if (open == PackageBuild.Api)
+            {
+                // The driver made the request, checked the reply and set the status: its row and its files are taken as they are.
+                if (Ledger.HasReply(row["status"]) && !hasReply)
+                {
+                    context.Out.WriteLine($"{source}: its row says {row["status"]}, and the package holds no attempts/{source}/reply.md. Not imported.");
+                    problems++;
+                    continue;
+                }
+
+                if (Ledger.HasReply(target["status"]) || (target["status"] == row["status"] && target["startedUtc"] == row["startedUtc"]))
+                {
+                    Count("already imported");
+                    continue;
+                }
+
+                foreach (var column in Ledger.OperatorSide.Where(returned.Has))
+                {
+                    target[column] = row[column];
+                }
+
+                (target["site"], target["status"]) = (site, row["status"]);
+                if (channel.Length > 0)
+                {
+                    target["channel"] = channel;
+                }
+
+                var made = Path.Combine(package, "attempts", source);
+                foreach (var file in Directory.Exists(made) ? Directory.GetFiles(made, "refused-*").Order(StringComparer.Ordinal).ToArray() : [])
+                {
+                    Text.WriteBytes(Path.Combine(run.Attempt(attempt), Path.GetFileName(file)), File.ReadAllBytes(file));
+                }
+
+                if (Ledger.HasReply(row["status"]))
+                {
+                    Text.WriteBytes(run.Reply(attempt), File.ReadAllBytes(replyFile));
+                }
+
+                Count(row["status"]);
+                continue;
+            }
+
+            CopyOperatorRefusals(package, run, source, attempt, row["note"]);
             if (!hasReply && row["status"] != Ledger.Failed)
             {
                 Count("not made");
@@ -183,6 +324,19 @@ internal static partial class PackageImport
             if (earlier is not null)
             {
                 target["note"] = target["note"].Length == 0 ? earlier.ToString() : $"{earlier}; {target["note"]}";
+            }
+
+            // The form of an open package of a chat stands for the columns its operator fills once.
+            if (environment is not null)
+            {
+                var days = environment["dates"] is JsonArray dates ? dates.Select(date => date?.ToString() ?? string.Empty).Where(date => date.Length > 0).ToList() : [];
+                foreach (var (column, value) in new[] { ("model", environment["model"]?.ToString()), ("frontend", environment["client"]?.ToString()), ("version", days.Count == 1 ? days[0] : null) })
+                {
+                    if (target[column].Trim().Length == 0 && value is { Length: > 0 })
+                    {
+                        target[column] = Tsv.Clean(value);
+                    }
+                }
             }
 
             target["site"] = site;
@@ -250,7 +404,7 @@ internal static partial class PackageImport
         }
 
         ledger.Write(run.LedgerFile);
-        RecordSite(run, package, site, packageId, context.Date, manifestOfPackage?["producer"]?.ToString(), context.Out);
+        RecordSite(run, package, site, packageId, context.Date, producerKey, returnedSettings, context.Out);
 
         context.Out.WriteLine($"{run.Name}, site {site}: " + (counts.Count == 0
             ? "nothing imported"
@@ -273,7 +427,7 @@ internal static partial class PackageImport
         && Directory.EnumerateFiles(run.Attempt(attempt), "refused-*.md").Any(file => File.ReadAllBytes(file).AsSpan().SequenceEqual(bytes));
 
     /// <summary>Replies the operator set aside as `replies/&lt;attempt&gt;.refused-&lt;k&gt;.md` are kept beside the attempt.</summary>
-    private static void CopyOperatorRefusals(string package, RunFolder run, string attempt, string note)
+    private static void CopyOperatorRefusals(string package, RunFolder run, string source, string attempt, string note)
     {
         var replies = Path.Combine(package, "replies");
         if (!Directory.Exists(replies))
@@ -281,7 +435,7 @@ internal static partial class PackageImport
             return;
         }
 
-        foreach (var file in Directory.EnumerateFiles(replies, attempt + ".refused-*.md").Where(file => OperatorRefused().IsMatch(file)).Order(StringComparer.Ordinal))
+        foreach (var file in Directory.EnumerateFiles(replies, source + ".refused-*.md").Where(file => OperatorRefused().IsMatch(file)).Order(StringComparer.Ordinal))
         {
             var bytes = File.ReadAllBytes(file);
             if (AlreadyRefused(run, attempt, bytes))
@@ -297,7 +451,7 @@ internal static partial class PackageImport
     }
 
     /// <summary>The filled form of the package becomes an entry of `sites` in the manifest of the run.</summary>
-    private static void RecordSite(RunFolder run, string package, string site, string packageId, string date, string? producer, TextWriter output)
+    private static void RecordSite(RunFolder run, string package, string site, string packageId, string date, string? producer, JsonObject? settings, TextWriter output)
     {
         var manifest = run.ReadManifest();
         if (manifest["sites"] is not JsonArray sites)
@@ -313,6 +467,12 @@ internal static partial class PackageImport
             ["imported"] = date,
             ["environment"] = File.Exists(environmentFile) ? Text.ReadJsonObject(environmentFile) : null,
         };
+
+        // An open package of the API brings back the settings its requests were made with.
+        if (settings is not null)
+        {
+            entry["settings"] = settings.DeepClone();
+        }
 
         var known = sites.OfType<JsonObject>().FirstOrDefault(candidate => candidate["site"]?.ToString() == site && (candidate["package"]?.ToString() ?? string.Empty) == packageId);
         if (known is not null)

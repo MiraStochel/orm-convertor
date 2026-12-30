@@ -1,0 +1,233 @@
+{
+  "attempt": "c27ac0948e8-qwen4-35b-a3b-api-1",
+  "cell": "c27ac0948e8",
+  "input": "adversarial-model/Dapper-EclipseLink-M1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCarrier.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocationId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductsWithCheapLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithCheapLines.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPremiumOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindPremiumOrders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductsWithVaryingPrices.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLineVolumes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineVolumes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCarriers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCarriers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerLines.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerLines.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindTopOrders.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTopOrders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineAllocations.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLineAllocations.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["ShopOrderLineAllocation.java(23,49): error: illegal start of type"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findProductsWithCheapLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findPremiumOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findProductsWithVaryingPrices",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findLineVolumes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCarriers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findCustomerLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findTopOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "findLineAllocations",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: ShopOrderLineAllocation.java",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

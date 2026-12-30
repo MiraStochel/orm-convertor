@@ -1,0 +1,119 @@
+{
+  "attempt": "c5266d0198c-qwen4-35b-a3b-api-1",
+  "cell": "c5266d0198c",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductVersions.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductVersions.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindUserByKey.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindUserByKey.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindItemCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindItemCodes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-21] failed.\nInternal Exception: java.lang.NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null ---> NullPointerException: Cannot invoke \"org.eclipse.persistence.internal.jpa.metadata.accessors.mappings.MappingAccessor.getMapping()\" because \"idAccessor\" is null",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

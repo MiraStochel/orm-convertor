@@ -1,3 +1,4 @@
+packages/** text eol=lf
 runs/** text eol=lf
 Dockerfile text eol=lf
 datasets/**/*.py text eol=lf

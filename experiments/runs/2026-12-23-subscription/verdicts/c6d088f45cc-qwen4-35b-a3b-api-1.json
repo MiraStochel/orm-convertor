@@ -1,0 +1,233 @@
+{
+  "attempt": "c6d088f45cc-qwen4-35b-a3b-api-1",
+  "cell": "c6d088f45cc",
+  "input": "adversarial-tool/Dapper-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopRows.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderCountsWithSubtotalsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsWithSubtotals.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsMatchingQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindUpperHalfByPriceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindRunningQuantitiesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRunningQuantities.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPreviousOrderDatesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPriceQuartilesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerLabelsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompanyQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMonthEndsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindMonthEnds.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomerQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.CompanyId, YEAR(o.PlacedAt) AS PlacedYear, COUNT(*) AS Orders\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopOrders AS o\nGROUP BY ROLLUP (o.CompanyId, YEAR(o.PlacedAt))\n",
+      "seconds": 0.08,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE p0 nvarchar(4000) = N'%a%';\n\n\nSELECT p.ProductId, p.ProductName\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopProducts AS p\nWHERE p.ProductName COLLATE Latin1_General_CS_AS LIKE @p0\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE p0 nvarchar(4000) = N'w%';\n\n\nSELECT p.ProductId, p.ProductName\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopProducts AS p\nWHERE p.ProductName COLLATE Latin1_General_CS_AS LIKE @p0\n",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT TOP (50) PERCENT p.ProductId, p.ProductName, p.UnitPrice\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopProducts AS p\nWHERE p.IsDiscontinued = 0\nORDER BY p.UnitPrice DESC\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindRunningQuantities",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.Quantity,\n       SUM(ol.Quantity) OVER (PARTITION BY ol.CompanyId, ol.OrderId\n                              ORDER BY ol.LineNumber\n                              ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningQuantity\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopOrderLines AS ol\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.CompanyId, o.OrderId, o.CustomerId, o.PlacedAt,\n       LAG(o.PlacedAt) OVER (PARTITION BY o.CustomerId ORDER BY o.PlacedAt) AS PreviousPlacedAt\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopOrders AS o\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "InvalidCastException: Unable to cast object of type 'System.Int64' to type 'System.Int32'.",
+      "sql": null,
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT c.CustomerId, CONCAT_WS(N' - ', c.Name, c.Notes) AS Label\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopCustomers AS c\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT pv.CustomerId, pv.[1] AS LatestInCompany1, pv.[2] AS LatestInCompany2\nFROM (SELECT o.CustomerId, o.CompanyId, o.PlacedAt\n      FROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopOrders AS o) AS src\nPIVOT (MAX(src.PlacedAt) FOR src.CompanyId IN ([1], [2])) AS pv\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindMonthEnds",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.CompanyId, o.OrderId, EOMONTH(o.PlacedAt) AS MonthEnd\nFROM x_c6d088f45cc_qwen4_35b_a3b_api_1.ShopOrders AS o\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @customerId int = 1;\n\nSELECT [s].[CompanyId], [s].[OrderId], [s].[CustomerId], [s].[IsCancelled], [s].[PlacedAt]\nFROM [x_c6d088f45cc_qwen4_35b_a3b_api_1].[ShopOrders] AS [s]\nWHERE [s].[CustomerId] = @customerId",
+      "seconds": 0.09,
+      "notes": []
+    }
+  ]
+}

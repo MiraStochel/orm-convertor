@@ -1,0 +1,173 @@
+{
+  "attempt": "c1392eb1922-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c1392eb1922",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentParents.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProduct.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindBulkQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBulkQuantities.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindBusyProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBusyProducts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s0].[Name] AS [ParentName]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopDepartments] AS [s]\nINNER JOIN [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]",
+      "seconds": 0.53,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[ProductId] AS [ProductId],\n       CAST(AVG(ol.[Quantity]) AS float) AS [AverageQuantity]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopOrderLines] AS ol\nGROUP BY ol.[ProductId]\n",
+      "seconds": 0.09,
+      "notes": ["AverageQuantity: the reference gives integer (Int32), the query floating (Double)"]
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId],\n       CAST((\n           SELECT SUM(ol.[Quantity])\n           FROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopOrderLines] AS ol\n           WHERE ol.[ProductId] = p.[ProductId]\n             AND ol.[Quantity] > 10\n       ) AS bigint) AS [BulkQuantity]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopProducts] AS p\n",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[ProductId] AS [ProductId]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopOrderLines] AS ol\nGROUP BY ol.[ProductId]\nHAVING AVG(ol.[Quantity]) > 5\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId] AS [CustomerId],\n       c.[Name] + N' (' + c.[Notes] + N')' AS [Label]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopCustomers] AS c\n",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopDepartments] AS [s]\nINNER JOIN [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopDepartments] AS [s0] ON [s].[ParentDepartmentId] = [s0].[DepartmentId]\nWHERE [s0].[Name] <> N'Tools'",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[LineNumber] AS [LineNumber],\n       ol.[Quantity] AS [Quantity]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopOrderLines] AS ol\nWHERE ol.[Quantity] >= (\n    SELECT AVG(x.[Quantity])\n    FROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopOrderLines] AS x\n)\n",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[Name] AS [Name],\n       CAST(SUM(d.[ParentDepartmentId]) AS bigint) AS [ParentSum]\nFROM [x_c1392eb1922_deepseek_v4_1_flash_1214_api_1_n].[ShopDepartments] AS d\nGROUP BY d.[Name]\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

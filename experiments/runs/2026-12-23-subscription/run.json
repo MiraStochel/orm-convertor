@@ -327,7 +327,9 @@
   "producers": [
     "orm-convertor-2-5-1-tool",
     "claude-fable-5-2-subscription",
-    "claude-opus-5-6-subscription"
+    "claude-opus-5-6-subscription",
+    "deepseek-v4-1-flash-1214-api",
+    "qwen4-35b-a3b-api"
   ],
   "producerSettings": {
     "orm-convertor-2-5-1-tool": {
@@ -529,6 +531,75 @@
           "five_hour": 0.85
         }
       }
+    },
+    "deepseek-v4-1-flash-1214-api": {
+      "note": "DeepSeek V4.1 Flash 1214, a model with published weights (deepseek-ai/DeepSeek-V4.1-Flash-1214, MIT), over Chat Completions of OpenRouter, pinned to one host: the endpoint deepinfra/fp8 (DeepInfra, FP8, the form the weights are published in), with no fallback to another host and only where the host takes every parameter of the request (provider.only, allow_fallbacks, require_parameters). The host does not state which commit of the weights it serves; the repository stood at 1589ebaad349c28fa53ee02584ff0b48c1728522 on 2026-12-30. Settings of METHODOLOGY 9: no system prompt; the sampling the model card recommends, temperature 1.0 and top_p 1.0 (the vendor's own API says the temperature has no effect while the model thinks); effort high, the default of the model, written so that the request says it; the output cap at the maximum the endpoint lists, 393216, reasoning and answer together (the card asks for at least 256K). No seed: the attempts of a cell differ. No trainingCutoff: the vendor states none. reasoningField: the vendor's guide of the thinking mode says the reasoning of a turn must go back in every later request of a tool loop. Values read on 2026-12-30 from openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints (host, precision, cap, parameters, prices), openrouter.ai/docs/guides/routing/provider-selection and guides/best-practices/reasoning-tokens, the model card on huggingface.co and api-docs.deepseek.com/guides/thinking_mode. No request was sent with this file: its rehearsal is the first.",
+      "key": "deepseek-v4-1-flash-1214-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "openai",
+      "url": "https://openrouter.ai/api/v1",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "version": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "temperature": 1.0,
+      "maxTokens": 393216,
+      "effort": "high",
+      "apiKeyVariable": "OPENROUTER_API_KEY",
+      "prices": {
+        "date": "2026-12-30",
+        "source": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints",
+        "usdPerMillionIn": 0.098,
+        "usdPerMillionOut": 0.294
+      },
+      "extra": {
+        "top_p": 1.0,
+        "provider": {
+          "only": [
+            "deepinfra/fp8"
+          ],
+          "allow_fallbacks": false,
+          "require_parameters": true
+        },
+        "reasoningField": "reasoning",
+        "timeoutSeconds": 7200,
+        "maxToolCalls": 10
+      }
+    },
+    "qwen4-35b-a3b-api": {
+      "note": "Qwen4-35B-A3B, a model with published weights (Qwen/Qwen4-35B-A3B, Apache 2.0), over Chat Completions of OpenRouter, pinned to one host: the endpoint coreweave/bf16 (CoreWeave, BF16, the form the weights are published in), with no fallback to another host and only where the host takes every parameter of the request (provider.only, allow_fallbacks, require_parameters). The host does not state which commit of the weights it serves; the repository stood at c93e56b88723044caa5fb44d752795e41f7a0cc8 on 2026-12-30. Settings of METHODOLOGY 9: no system prompt; the sampling the model card gives for its thinking mode, temperature 1.0, top_p 0.95, top_k 20, presence_penalty 0, repetition_penalty 1 (its min_p 0 is not sent: the endpoint does not list the parameter, and 0 turns it off); effort high, the default of the model, written so that the request says it; the output cap 393216, reasoning and answer together: the 262144 and 131072 the card suggests for the two. No seed: the attempts of a cell differ. No trainingCutoff: the vendor states none. reasoningField: the model keeps the reasoning of earlier turns by default (preserve_thinking), so the reasoning of a turn goes back in every later request of a tool loop. Values read on 2026-12-30 from openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints (host, precision, cap, parameters, prices), openrouter.ai/docs/guides/routing/provider-selection and guides/best-practices/reasoning-tokens, and the model card on huggingface.co. No request was sent with this file: its rehearsal is the first.",
+      "key": "qwen4-35b-a3b-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "openai",
+      "url": "https://openrouter.ai/api/v1",
+      "model": "qwen/qwen4-35b-a3b",
+      "version": "Qwen/Qwen4-35B-A3B",
+      "temperature": 1.0,
+      "maxTokens": 393216,
+      "effort": "high",
+      "apiKeyVariable": "OPENROUTER_API_KEY",
+      "prices": {
+        "date": "2026-12-30",
+        "source": "https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints",
+        "usdPerMillionIn": 0.06,
+        "usdPerMillionOut": 0.36
+      },
+      "extra": {
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 0,
+        "repetition_penalty": 1,
+        "provider": {
+          "only": [
+            "coreweave/bf16"
+          ],
+          "allow_fallbacks": false,
+          "require_parameters": true
+        },
+        "reasoningField": "reasoning",
+        "timeoutSeconds": 7200,
+        "maxToolCalls": 10
+      }
     }
   },
   "assistance": [
@@ -563,12 +634,27 @@
           "context": "4 blocks, 1935 characters",
           "attempts": "2026-12-24T23:57Z to 2026-12-25T03:13Z, then the repair round from 03:17Z to 03:28Z; no wait for a usage window",
           "made": "84 of 84 of the first round (84 ok) and the 10 second requests of repair (all ok), none failed and none refused; 32 rows of repair are carried"
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "driver": "attempt 1.0.0, protocol openai, one request an attempt in the random order of the seed of the run: one user message, no system message, no tools",
+          "endpoint": "OpenRouter (https://openrouter.ai/api/v1), pinned to deepinfra/fp8 without a fallback",
+          "attempts": "2026-12-30T18:47Z to 2026-12-30T21:34Z, then the repair round from 21:38Z to 22:12Z, beside the attempts of qwen4-35b-a3b-api",
+          "made": "84 of 84 of the first round (84 ok) and the 25 second requests of repair (all ok), none failed and none refused; 17 rows of repair are carried. 3.34 hours of requests, 0.76 USD at the list price"
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "driver": "attempt 1.0.0, protocol openai, one request an attempt in the random order of the seed of the run: one user message, no system message, no tools",
+          "endpoint": "OpenRouter (https://openrouter.ai/api/v1), pinned to coreweave/bf16 without a fallback",
+          "attempts": "2026-12-30T18:47Z to 2026-12-30T21:21Z, then the repair round from 21:38Z to 22:25Z, beside the attempts of deepseek-v4-1-flash-1214-api",
+          "made": "84 of 84 of the first round (84 ok) and the 33 second requests of repair (all ok), three of them made again after a failed request of the host; 9 rows of repair are carried. 3.22 hours of requests, 1.30 USD at the list price with the failed requests"
         }
       ],
       "judges": {
+
         "dotnet": "image experiments-judge-dotnet, service judge-dotnet of judge/compose.yml",
         "java": "image experiments-judge-java, service judge-java of judge/compose.yml",
-        "date": "2026-12-23 and 2026-12-24, after each round, by one judge tree; the attempts of claude-opus-5-6-subscription on 2026-12-25, by the same judge tree"
+        "date": "2026-12-23 and 2026-12-24, after each round, by one judge tree; the attempts of claude-opus-5-6-subscription on 2026-12-25, by the same judge tree; those of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api on 2026-12-30, by the same judge tree"
       }
     }
   ],
@@ -588,9 +674,18 @@
       "processorMaxState": "100 %",
       "processorMinState": "5 %",
       "note": "turbo on, read before the attempts of claude-opus-5-6-subscription. The system stack of the tool on the machine was stopped; Whether the machine was in other use during the attempts is not recorded."
+    },
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2026-12-30",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on, read after the attempts of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api, whose requests ran at the same time. An assistant session ran on the machine, and the judges while the later attempts were made."
     }
   ],
   "deviations": [
+
     "Five rows of the first round of claude-fable-5-2-subscription were made twice: three had failed and two were refused (the next three entries). The first requests stand at the head of the notes, and their tokens and cost are in the sums.",
     "external/cofoundry-EFCore -> EclipseLink (c0bc6cdbf09 schema, c6ed20a7858 few-shot) reached the output cap of 128 000 tokens in both of its requests, so both rows are truncated. Claude Code then asks the model to go on by itself. The driver refused the first request of each for it; it was changed on 2026-12-23, and of the second request it keeps the text up to the cap, as over the channel api. The seconds, tokens and cost of the two rows are of the whole call, with the part that is left out of the reply. refused-1.md holds the text the model wrote after the cap in the first request.",
     "The three failed requests met the end of the five-hour usage window. The driver reads a window after an attempt and stopped at 0.9; the attempt before had left it at 0.89, and c791469ec07 used up the rest. The two after it were turned away within two seconds. The bound is 0.85 for the attempts from 2026-12-23T22:53Z on; the copy of the producer file in this manifest holds 0.9.",
@@ -601,12 +696,18 @@
     "The items were read twice. After the first reading of 2026-12-24 the rubric was made more exact (METHODOLOGY 6.3): a false statement given as a fact is no. The manifest names a commit without that sentence. All 132 items were then read again by two new raters under the same aliases, who did not see the first reading; only the second counts. The first had 119 and 115 yes of 132. The change moved items of Claude Fable 5.2 in adversarial-model only: 22 flagged errors and 4 unresolved items became silent errors. Three of the reports (c6bf826b7ef, c44b3c9cc13, c20aaf0837d) open with a sentence that what they say of the frameworks is from memory or not tested; both raters took it as a general caution. The readings of the runs of 2026-12-17 were made before the sentence was added and were not repeated.",
     "claude-opus-5-6-subscription was added on 2026-12-25 (addedProducers) with changes in the working tree: its producer file was not committed. Its rehearsal is runs/2026-12-25-rehearsal-subscription-opus, of three cells and one repair; external, benchmark and the targets EFCore, EclipseLink and MyBatis were not rehearsed for it. The date of the addition is that of the site; by UTC its first attempts fall on the last minutes of 2026-12-24.",
     "Of the 94 replies of claude-opus-5-6-subscription, 85 name in their report, as context the interface supplied, a note on writing speed or on time estimates. No captured request holds such a text: the context of every request is the four measured blocks. What the vendor adds to a request of this model after the client sent it is not seen by the capture.",
-    "The 59 items of claude-opus-5-6-subscription that returned other rows were read on 2026-12-25 by two agents running Claude Opus 5.6, the model the producer measures, under the aliases r1 and r2: 46 yes and 13 no from both. No person read them."
+    "The 59 items of claude-opus-5-6-subscription that returned other rows were read on 2026-12-25 by two agents running Claude Opus 5.6, the model the producer measures, under the aliases r1 and r2: 46 yes and 13 no from both. No person read them.",
+    "deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api were added on 2026-12-30 (addedProducers), over the API through OpenRouter, each pinned to one host. Their rehearsal is runs/2026-12-30-rehearsal-open-weights, of three cells and one repair; external and the targets EFCore, EclipseLink and MyBatis were not rehearsed for them. No number of theirs is pooled with one of the channel subscription.",
+    "Three requests of qwen4-35b-a3b-api failed with an error event of the stream after the output began (Upstream error from CoreWeave: Service temporarily unavailable): c13778c333d, cd676401513 and the repair attempt c8924b51730. Each was made again (--retry-failed) and is ok; its row holds the earlier request.",
+    "Six replies of qwen4-35b-a3b-api are empty, with the status ok and a verdict at level 0: c1ec7e01598, c975b870c32, cb706197e76, cc1e875b866, cca86e78074 and cd676401513, four of them of external/jpetstore-MyBatis. They count as wrong translations.",
+    "The 222 items of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api that returned other rows were read on 2026-12-30 by two agents running Claude Opus 5.6 (r1, r2), and by no person. Their readings are the same for 214; the other 8 are unresolved."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-1-tool": null,
     "claude-fable-5-2-subscription": "2026-06",
-    "claude-opus-5-6-subscription": "2026-10"
+    "claude-opus-5-6-subscription": "2026-10",
+    "deepseek-v4-1-flash-1214-api": null,
+    "qwen4-35b-a3b-api": null
   },
   "judgings": [
     {
@@ -638,6 +739,24 @@
       "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
       "judgeUncommitted": false,
       "verdicts": 84
+    },
+    {
+      "date": "2026-12-30",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 168
+    },
+    {
+      "date": "2026-12-30",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 168
+    },
+    {
+      "date": "2026-12-30",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 168
     }
   ],
   "repair": {
@@ -698,6 +817,20 @@
       "date": "2026-12-25",
       "commit": "ce06d15408ef5ae20e20ec3e6740bffc7c4707a6",
       "treeClean": false,
+      "attempts": 1
+    },
+    {
+      "producer": "deepseek-v4-1-flash-1214-api",
+      "date": "2026-12-30",
+      "commit": "b8e69162ded97fc6aa75d524e2c66e0caf5859c0",
+      "treeClean": true,
+      "attempts": 1
+    },
+    {
+      "producer": "qwen4-35b-a3b-api",
+      "date": "2026-12-30",
+      "commit": "b8e69162ded97fc6aa75d524e2c66e0caf5859c0",
+      "treeClean": true,
       "attempts": 1
     }
   ]

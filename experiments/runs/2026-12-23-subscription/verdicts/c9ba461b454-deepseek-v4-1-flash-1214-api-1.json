@@ -1,0 +1,176 @@
+{
+  "attempt": "c9ba461b454-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c9ba461b454",
+  "input": "adversarial-model/Dapper-Hibernate-M2",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindTicketsSoldAtQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketsSoldAt.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMembersFromPilsenQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMembersFromPilsen.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLargestBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLargestBookings.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMayEventsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMayEvents.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenue.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindFirstSalePerEventQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFirstSalePerEvent.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Event, Member, Ticket, Venue"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findTicketsSoldAt",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.TicketId, t.Seats FROM x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Tickets AS t WHERE t.SoldAt = CAST(? AS datetime)",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findMembersFromPilsen",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT m.MemberId, m.FullName FROM x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Members AS m WHERE m.City = N'Plzeň'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "differs",
+      "expected": 5,
+      "actual": 3,
+      "missingRows": [
+        [2, "Rock Legends", "2025-05-03T19:30:00.000", 1200],
+        [2, "Rock Legends", "2025-05-03T19:30:00.000", 1200]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "select e1_0.EventId,e1_0.Capacity,e1_0.IsCancelled,e1_0.StartsAt,e1_0.Title,e1_0.VenueId from x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Events e1_0 join x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Tickets t1_0 on t1_0.EventId=e1_0.EventId where t1_0.Seats>=4",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "findLargestBookings",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) WITH TIES t.TicketId, t.Seats FROM x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Tickets AS t ORDER BY t.Seats DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "findMayEvents",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.EventId, e.Title FROM x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Events AS e WHERE e.StartsAt >= '2025-05-01' AND e.StartsAt < '2025-06-01'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "countOpenEventsByVenue",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.VenueId, COUNT(*) AS Events FROM x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Events AS e WHERE e.IsCancelled = 0 GROUP BY e.VenueId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "findFirstSalePerEvent",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT e.EventId, x.TicketId FROM x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Events AS e CROSS APPLY ( SELECT TOP (1) t.TicketId FROM x_c9ba461b454_deepseek_v4_1_flash_1214_api_1.Tickets AS t WHERE t.EventId = e.EventId ORDER BY t.SoldAt, t.TicketId ) AS x",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

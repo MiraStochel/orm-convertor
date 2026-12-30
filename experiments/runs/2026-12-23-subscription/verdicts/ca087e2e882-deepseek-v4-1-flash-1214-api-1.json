@@ -1,0 +1,167 @@
+{
+  "attempt": "ca087e2e882-deepseek-v4-1-flash-1214-api-1",
+  "cell": "ca087e2e882",
+  "input": "adversarial-model/Dapper-NHibernate-M2",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersInCity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersInCity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderStatusLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderStatusLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPaymentsSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsSince.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPayersAt.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPayersAt.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLargestOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestOrders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopSpenders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopSpenders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerOrderCounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerOrderCounts.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsSince",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPayersAt",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLargestOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindTopSpenders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.Customer, ShopAssembly not found ---> FileNotFoundException: Could not load file or assembly 'ShopAssembly, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "key": "model",
+  "kind": "model",
+  "channel": "api",
+  "protocol": "openai",
+  "url": "https://<host>/v1",
+  "model": "<model id>",
+  "maxTokens": 0,
+  "effort": "high",
+  "apiKeyVariable": "API_KEY",
+  "extra": {
+    "timeoutSeconds": 3600
+  }
+}

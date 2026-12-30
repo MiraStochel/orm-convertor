@@ -8,18 +8,28 @@ namespace Experiments.Drivers;
 /// `exp package build`: the attempts of one producer that are still to make, as a folder another
 /// person can work from. It holds prompts, a ledger to fill and notices, and nothing else of the
 /// inputs. The package is recorded in `packages/`.
+/// With `--open` the package names no producer: it holds one attempt for every cell of the run
+/// whose prompt is one per cell, for a person who brings the model. `--open web` is made by hand
+/// in a chat, `--open api` by the driver `attempt`, which the package carries as a program.
+/// `exp package import --producer` takes it back under a producer of the run.
 /// </summary>
 internal static partial class PackageBuild
 {
     public static readonly Command Command = new(
         "package build",
-        "package build <run folder> --producer <key> --out <folder> [--zip] [--inputs <root>]",
-        ["producer", "out", "inputs"],
+        "package build <run folder> (--producer <key> | --open web|api [--variants <v,v…>] [--driver <folder>]) --out <folder> [--zip] [--inputs <root>]",
+        ["producer", "out", "inputs", "open", "variants", "driver"],
         ["zip"],
         Run);
 
     [GeneratedRegex(@"\{\{[A-Z_]+\}\}")]
     private static partial Regex Slot();
+
+    public const string Web = "web";
+    public const string Api = "api";
+
+    /// <summary>The producer of the rows of an open package: the key of its `model.json`, replaced by a producer of the run on import.</summary>
+    public const string OpenKey = "model";
 
     private static int Run(Arguments arguments, Context context)
     {
@@ -27,9 +37,26 @@ internal static partial class PackageBuild
         var run = new RunFolder(arguments.PositionalAt(0, "the run folder"));
         var layout = Layout.Find(context, run.Folder);
         var manifest = run.ReadManifest();
-        var producer = arguments.Required("producer");
+        var kind = arguments.Option("open");
+        if (kind is not (null or Web or Api))
+        {
+            throw new ExpException($"--open is {Web} or {Api}, not '{kind}'.");
+        }
+
+        if (kind is not null && arguments.Option("producer") is not null)
+        {
+            throw new ExpException("An open package names no producer: --open and --producer exclude each other.");
+        }
+
+        if (kind is null && (arguments.Option("variants") is not null || arguments.Option("driver") is not null))
+        {
+            throw new ExpException("--variants and --driver belong to an open package (--open).");
+        }
+
+        var producer = kind is null ? arguments.Required("producer") : OpenKey;
         var cells = run.Cells().ToDictionary(cell => cell.Id, StringComparer.Ordinal);
-        var ledger = run.ReadLedger();
+        var ledger = kind is null ? run.ReadLedger() : OpenLedger(run, arguments.List("variants"));
+        var drivers = kind == Api ? Drivers(arguments.Required("driver")) : [];
 
         // An attempt is to make while it has no status, and again after its reply was refused. A row
         // carried by `exp repair` was never a request. The variant `tools` needs a driver that runs
@@ -48,8 +75,8 @@ internal static partial class PackageBuild
             throw new ExpException($"The ledger has no attempt of the producer '{producer}' that is still to make" + (open.Count > 0 ? $" outside the variant {Renderer.Tools}." : "."));
         }
 
-        var id = "p" + Text.Sha256(Text.Bytes($"{run.Name}|{producer}|{string.Join('\n', rows.Select(row => row["attempt"]))}"))[..10];
-        var folder = Path.Combine(Path.GetFullPath(arguments.Required("out")), "package-" + id);
+        var id = "p" + Text.Sha256(Text.Bytes($"{run.Name}|{(kind is null ? producer : "open " + kind)}|{string.Join('\n', rows.Select(row => row["attempt"]))}"))[..10];
+        var folder = Path.Combine(Path.GetFullPath(arguments.Required("out")), "package-" + id + (kind is null ? string.Empty : "-" + kind));
         if (Directory.Exists(folder) && Directory.EnumerateFileSystemEntries(folder).Any())
         {
             throw new ExpException($"{folder} exists and is not empty. A package that may hold replies is not overwritten.");
@@ -93,7 +120,8 @@ internal static partial class PackageBuild
             }
         }
 
-        Directory.CreateDirectory(Path.Combine(folder, "replies"));
+        // The driver of an open package of the API writes the replies under attempts/, as in a run.
+        Directory.CreateDirectory(kind == Api ? folder : Path.Combine(folder, "replies"));
         foreach (var (file, prompt) in prompts)
         {
             Text.Write(Path.Combine(folder, "prompts", file + ".md"), prompt.Text);
@@ -158,14 +186,20 @@ internal static partial class PackageBuild
         }
 
         var producerFile = Path.Combine(layout.Producers, producer + ".json");
-        var settings = File.Exists(producerFile) ? Text.ReadJsonObject(producerFile) : new JsonObject { ["key"] = producer };
+        var settings = kind switch
+        {
+            Web => new JsonObject { ["channel"] = Web, ["protocol"] = "manual" },
+            Api => Text.ReadJsonObject(layout.Template("package-model.json")),
+            _ => File.Exists(producerFile) ? Text.ReadJsonObject(producerFile) : new JsonObject { ["key"] = producer },
+        };
         var protocol = manifest["protocol"]?.ToString() ?? string.Empty;
         var package = new JsonObject
         {
             ["package"] = id,
             ["protocol"] = protocol,
             ["date"] = context.Date,
-            ["producer"] = producer,
+            ["producer"] = kind is null ? producer : null,
+            ["open"] = kind,
             ["attempts"] = rows.Count,
             ["prompts"] = new JsonArray([.. prompts.Select(prompt =>
             {
@@ -184,20 +218,61 @@ internal static partial class PackageBuild
             package["documentationNotices"] = documentationNotices;
         }
 
+        if (kind is null)
+        {
+            package.Remove("open");
+        }
+
+        if (kind == Api)
+        {
+            // The driver works in the package as in the folder of a run: the manifest it reads, the
+            // settings of the model for the operator to fill, the program for each system and a
+            // script that starts it.
+            var programs = new JsonArray();
+            foreach (var driver in drivers)
+            {
+                var bytes = File.ReadAllBytes(driver.File);
+                Text.WriteBytes(Path.Combine(folder, "bin", driver.System, Path.GetFileName(driver.File)), bytes);
+                programs.Add(new JsonObject { ["file"] = $"bin/{driver.System}/{Path.GetFileName(driver.File)}", ["sha256"] = Text.Sha256(bytes) });
+            }
+
+            package["driver"] = programs;
+            Text.WriteJson(Path.Combine(folder, "run.json"), new JsonObject { ["protocol"] = protocol, ["seed"] = Convert.ToInt64(id[1..], 16) });
+            Text.WriteJson(Path.Combine(folder, OpenKey + ".json"), settings.DeepClone());
+            Text.Write(Path.Combine(folder, "run.sh"), Text.Read(layout.Template("package-run.sh")));
+            Text.WriteBytes(Path.Combine(folder, "run.cmd"), Text.Bytes(Text.Read(layout.Template("package-run.cmd")).Replace("\n", "\r\n")));
+        }
+
         Text.WriteJson(Path.Combine(folder, "package.json"), package);
 
-        Text.WriteJson(Path.Combine(folder, "environment.json"), new JsonObject
+        // The form of the operator. A package of the API has none: the driver fills the ledger.
+        if (kind == Web)
         {
-            ["machine"] = string.Empty,
-            ["operatingSystem"] = string.Empty,
-            ["client"] = string.Empty,
-            ["clientVersion"] = string.Empty,
-            ["account"] = string.Empty,
-            ["network"] = string.Empty,
-            ["dates"] = new JsonArray(),
-            ["trainingCutoff"] = string.Empty,
-            ["notes"] = string.Empty,
-        });
+            Text.WriteJson(Path.Combine(folder, "environment.json"), new JsonObject
+            {
+                ["model"] = string.Empty,
+                ["client"] = string.Empty,
+                ["account"] = string.Empty,
+                ["dates"] = new JsonArray(),
+                ["trainingCutoff"] = string.Empty,
+                ["notes"] = string.Empty,
+            });
+        }
+        else if (kind is null)
+        {
+            Text.WriteJson(Path.Combine(folder, "environment.json"), new JsonObject
+            {
+                ["machine"] = string.Empty,
+                ["operatingSystem"] = string.Empty,
+                ["client"] = string.Empty,
+                ["clientVersion"] = string.Empty,
+                ["account"] = string.Empty,
+                ["network"] = string.Empty,
+                ["dates"] = new JsonArray(),
+                ["trainingCutoff"] = string.Empty,
+                ["notes"] = string.Empty,
+            });
+        }
 
         var tokens = rows.Sum(row => (long)prompts[Path.GetFileNameWithoutExtension(run.PromptOf(row))].Text.Length) / 4;
         var slots = new Dictionary<string, string>(StringComparer.Ordinal)
@@ -208,14 +283,18 @@ internal static partial class PackageBuild
             ["{{ATTEMPTS}}"] = rows.Count.ToString(),
             ["{{PROMPTS}}"] = prompts.Count.ToString(),
             ["{{TOKENS}}"] = tokens.ToString(),
+            ["{{LONGEST}}"] = prompts.Values.Max(prompt => prompt.Text.Length).ToString(),
             ["{{PRODUCER}}"] = settings.ToJsonString(Text.Json),
         };
-        var readme = Slot().Replace(Text.Read(layout.Template("package-readme.md")), match => slots.TryGetValue(match.Value, out var value) ? value : match.Value);
+        var template = kind is null ? "package-readme.md" : $"package-readme-{kind}.md";
+        var readme = Slot().Replace(Text.Read(layout.Template(template)), match => slots.TryGetValue(match.Value, out var value) ? value : match.Value);
         Text.Write(Path.Combine(folder, "README.md"), readme);
 
         // The leak check reads what was built, every file of it: a forbidden name in a notice or
-        // in the settings of the producer leaves the folder as surely as one in a prompt.
-        foreach (var file in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+        // in the settings of the producer leaves the folder as surely as one in a prompt. The
+        // program of the driver is no text, and nothing of it reaches a model.
+        var binaries = Path.Combine(folder, "bin") + Path.DirectorySeparatorChar;
+        foreach (var file in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Where(file => !file.StartsWith(binaries, StringComparison.Ordinal)).Order(StringComparer.Ordinal))
         {
             var text = System.Text.Encoding.UTF8.GetString(File.ReadAllBytes(file));
             if (layout.Forbidden().FirstOrDefault(name => text.Contains(name, StringComparison.OrdinalIgnoreCase)) is { } found)
@@ -231,7 +310,8 @@ internal static partial class PackageBuild
             ["id"] = id,
             ["date"] = context.Date,
             ["run"] = run.Name,
-            ["producer"] = producer,
+            ["producer"] = kind is null ? producer : null,
+            ["open"] = kind,
             ["attempts"] = rows.Count,
             ["prompts"] = new JsonObject(prompts.Select(prompt => KeyValuePair.Create(prompt.Key + ".md", (JsonNode?)prompt.Value.Hash))),
             ["archive"] = null,
@@ -245,9 +325,69 @@ internal static partial class PackageBuild
             record["archive"] = new JsonObject { ["file"] = Path.GetFileName(archive), ["sha256"] = Text.Sha256(File.ReadAllBytes(archive)) };
         }
 
+        if (kind is null)
+        {
+            record.Remove("open");
+        }
+
         Text.WriteJson(Path.Combine(layout.Packages, id + ".json"), record);
-        context.Out.WriteLine($"package-{id}: {rows.Count} attempts over {prompts.Count} prompts, recorded in packages/{id}.json.");
+        context.Out.WriteLine($"{Path.GetFileName(folder)}: {rows.Count} attempts over {prompts.Count} prompts, recorded in packages/{id}.json.");
         return 0;
+    }
+
+    /// <summary>
+    /// The rows of an open package: one attempt for every cell of the given variants, named after
+    /// the cell, under the hash the ledger of the run holds for the prompt of the cell. Without
+    /// variants: every variant of the run whose prompt is one per cell. A derived prompt belongs to
+    /// one attempt of one producer, so no open package carries it.
+    /// </summary>
+    private static Tsv OpenLedger(RunFolder run, string[] variants)
+    {
+        var cells = run.Cells();
+        foreach (var variant in variants)
+        {
+            if (Renderer.Derived(variant))
+            {
+                throw new ExpException($"The prompt of the variant {variant} is derived from a first attempt of one producer: an open package does not carry it.");
+            }
+
+            if (cells.All(cell => cell.Variant != variant))
+            {
+                throw new ExpException($"{run.Name} has no cell of the variant {variant}.");
+            }
+        }
+
+        var hashes = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var row in run.ReadLedger().Rows.Where(row => row["promptSha256"].Length > 0 && Path.GetFileName(run.PromptOf(row)) == row["cell"] + ".md"))
+        {
+            hashes.TryAdd(row["cell"], row["promptSha256"]);
+        }
+
+        var ledger = new Tsv(Ledger.Columns);
+        foreach (var cell in cells.Where(cell => !Renderer.Derived(cell.Variant) && (variants.Length == 0 || variants.Contains(cell.Variant, StringComparer.Ordinal))))
+        {
+            var row = ledger.Add();
+            (row["attempt"], row["cell"], row["prompt"], row["n"], row["producer"]) = (cell.Id, cell.Id, cell.Id + ".md", "1", OpenKey);
+            row["promptSha256"] = hashes.TryGetValue(cell.Id, out var hash)
+                ? hash
+                : throw new ExpException($"The ledger of {run.Name} holds no hash of the prompt of the cell {cell.Id}.");
+        }
+
+        return ledger;
+    }
+
+    /// <summary>The published programs of the driver: `&lt;folder&gt;/&lt;system&gt;/attempt` or `attempt.exe`, one per system the folder holds.</summary>
+    private static List<(string System, string File)> Drivers(string folder)
+    {
+        var found = Directory.Exists(folder)
+            ? Directory.GetDirectories(folder).Order(StringComparer.Ordinal)
+                .SelectMany(system => new[] { "attempt", "attempt.exe" }.Select(name => (System: Path.GetFileName(system), File: Path.Combine(system, name))))
+                .Where(driver => File.Exists(driver.File))
+                .ToList()
+            : [];
+        return found.Count > 0
+            ? found
+            : throw new ExpException($"{folder} holds no published driver: a folder per system (win-x64, linux-x64, osx-arm64) with the program attempt in it.");
     }
 
     /// <summary>The folder as an archive, under its own name, with the empty folder `replies/` kept.</summary>

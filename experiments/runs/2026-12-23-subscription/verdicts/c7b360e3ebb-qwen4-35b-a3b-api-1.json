@@ -1,0 +1,252 @@
+{
+  "attempt": "c7b360e3ebb-qwen4-35b-a3b-api-1",
+  "cell": "c7b360e3ebb",
+  "input": "adversarial-tool/Dapper-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Projections.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderCountsWithSubtotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindRunningQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRunningQuantities.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMonthEnds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindMonthEnds.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCustomerLabels.cs(12,45): error CS0542: 'FindCustomerLabels': member names cannot be the same as their enclosing type",
+    "FindLatestOrderPerCompany.cs(14,53): error CS0542: 'FindLatestOrderPerCompany': member names cannot be the same as their enclosing type",
+    "FindMonthEnds.cs(12,45): error CS0542: 'FindMonthEnds': member names cannot be the same as their enclosing type",
+    "FindOrderCountsWithSubtotals.cs(11,54): error CS0542: 'FindOrderCountsWithSubtotals': member names cannot be the same as their enclosing type",
+    "FindOrdersOfCustomer.cs(7,41): error CS0542: 'FindOrdersOfCustomer': member names cannot be the same as their enclosing type",
+    "FindPreviousOrderDates.cs(13,49): error CS0542: 'FindPreviousOrderDates': member names cannot be the same as their enclosing type",
+    "FindPriceQuartiles.cs(13,45): error CS0542: 'FindPriceQuartiles': member names cannot be the same as their enclosing type",
+    "FindProductsMatching.cs(13,44): error CS0542: 'FindProductsMatching': member names cannot be the same as their enclosing type",
+    "FindRunningQuantities.cs(15,56): error CS0542: 'FindRunningQuantities': member names cannot be the same as their enclosing type",
+    "FindUpperHalfByPrice.cs(14,55): error CS0542: 'FindUpperHalfByPrice': member names cannot be the same as their enclosing type",
+    "Projections.cs(53,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Projections.cs(57,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Projections.cs(61,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Projections.cs(76,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Projections.cs(80,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Projections.cs(142,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Projections.cs(146,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(29,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(33,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(50,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(54,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(58,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindRunningQuantities",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindMonthEnds",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

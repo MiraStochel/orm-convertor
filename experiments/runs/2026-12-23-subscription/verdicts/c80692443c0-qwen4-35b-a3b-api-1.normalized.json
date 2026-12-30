@@ -1,0 +1,235 @@
+{
+  "attempt": "c80692443c0-qwen4-35b-a3b-api-1",
+  "cell": "c80692443c0",
+  "input": "adversarial-tool/Dapper-EFCore-T1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Projections.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderCountsWithSubtotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindRunningQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRunningQuantities.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMonthEnds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindMonthEnds.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Projections.cs(55,6): error CS0592: Attribute 'PrimaryKey' is not valid on this declaration type. It is only valid on 'class' declarations.",
+    "Projections.cs(76,6): error CS0592: Attribute 'PrimaryKey' is not valid on this declaration type. It is only valid on 'class' declarations.",
+    "Projections.cs(141,6): error CS0592: Attribute 'PrimaryKey' is not valid on this declaration type. It is only valid on 'class' declarations.",
+    "Shop.cs(29,6): error CS0592: Attribute 'PrimaryKey' is not valid on this declaration type. It is only valid on 'class' declarations.",
+    "Shop.cs(49,6): error CS0592: Attribute 'PrimaryKey' is not valid on this declaration type. It is only valid on 'class' declarations."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindRunningQuantities",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindMonthEnds",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

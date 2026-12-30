@@ -1,0 +1,141 @@
+{
+  "attempt": "c35ddc3df65-qwen4-35b-a3b-api-1",
+  "cell": "c35ddc3df65",
+  "input": "adversarial-model/Hibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedAt.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCustomersBuyingChisels.cs(10,34): error CS0542: 'FindCustomersBuyingChisels': member names cannot be the same as their enclosing type",
+    "FindCustomersWithLargeOrders.cs(10,34): error CS0542: 'FindCustomersWithLargeOrders': member names cannot be the same as their enclosing type",
+    "FindCustomersWithSmallOrders.cs(10,34): error CS0542: 'FindCustomersWithSmallOrders': member names cannot be the same as their enclosing type",
+    "FindOrderCountsPerCustomer.cs(10,33): error CS0542: 'FindOrderCountsPerCustomer': member names cannot be the same as their enclosing type",
+    "FindOrdersPlacedAt.cs(11,33): error CS0542: 'FindOrdersPlacedAt': member names cannot be the same as their enclosing type",
+    "FindOrdersPlacedSince.cs(11,33): error CS0542: 'FindOrdersPlacedSince': member names cannot be the same as their enclosing type",
+    "FindProductsInBulkLines.cs(10,33): error CS0542: 'FindProductsInBulkLines': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

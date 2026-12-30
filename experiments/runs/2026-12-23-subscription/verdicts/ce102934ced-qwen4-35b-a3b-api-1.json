@@ -1,0 +1,153 @@
+{
+  "attempt": "ce102934ced-qwen4-35b-a3b-api-1",
+  "cell": "ce102934ced",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByName.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductPage.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPremiumProducts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerIdsByEmail.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDiscontinuedProducts.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCardPayments.query.cs(20,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.CardPayment>' to 'System.Collections.Generic.List<Shop.CardPayment>'. An explicit conversion exists (are you missing a cast?)",
+    "FindCustomerIdsByEmail.query.cs(19,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<int>' to 'System.Collections.Generic.List<int>'. An explicit conversion exists (are you missing a cast?)",
+    "FindCustomersByName.query.cs(17,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.ShopCustomer>' to 'System.Collections.Generic.List<Shop.ShopCustomer>'. An explicit conversion exists (are you missing a cast?)",
+    "FindDiscontinuedProducts.query.cs(17,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.ShopProduct>' to 'System.Collections.Generic.List<Shop.ShopProduct>'. An explicit conversion exists (are you missing a cast?)",
+    "FindPaymentsOfCustomer.query.cs(19,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.PaymentRow>' to 'System.Collections.Generic.List<Shop.PaymentRow>'. An explicit conversion exists (are you missing a cast?)",
+    "FindPremiumProducts.query.cs(23,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.ShopProduct>' to 'System.Collections.Generic.List<Shop.ShopProduct>'. An explicit conversion exists (are you missing a cast?)",
+    "FindProductPage.query.cs(22,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.ShopProduct>' to 'System.Collections.Generic.List<Shop.ShopProduct>'. An explicit conversion exists (are you missing a cast?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "attempt": "c243eb99112-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c243eb99112",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroup.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindSettingValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineAmounts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductVersions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not determine type for: Binary, Attempt_x_c243eb99112_deepseek_v4_1_flash_1214_api_1_n, for columns: NHibernate.Mapping.Column(Version)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: Binary, Attempt_x_c243eb99112_deepseek_v4_1_flash_1214_api_1_n, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: Binary, Attempt_x_c243eb99112_deepseek_v4_1_flash_1214_api_1_n, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: Binary, Attempt_x_c243eb99112_deepseek_v4_1_flash_1214_api_1_n, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: Binary, Attempt_x_c243eb99112_deepseek_v4_1_flash_1214_api_1_n, for columns: NHibernate.Mapping.Column(Version)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Every change of the method, the inputs, the prompts and the code of this folder.
 
 ## 2026-12-30
 
+- The open package (`PACKAGE.md`, `METHODOLOGY.md` 9; `exp package build --open web|api`, `exp package import --producer`): a package that names no producer, with a one-page README, made by hand in a chat or by the driver it carries as a program. Reason: attempts by other people, who have a model and not this repository; a package was built for one named producer and held no program.
+- DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B over `api` joined `runs/2026-12-23-subscription` in `schema`, `few-shot` and `repair`, one attempt a cell; its `findings.md` and that of `runs/2026-12-30-tools`, `README.md` (*State*) and `drivers/README.md` have their results and their measured cost. Reason: the two models had attempts of `tools` alone, so what the tools add was not measured.
 - `runs/2026-12-30-rehearsal-open-weights`: the rehearsal of DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B over `api` in `schema`, `few-shot`, `docs` and `repair`, three cells; not reported. Reason: their rehearsal had the variant `tools` alone, and they join the subscription runs.
 - `runs/2026-12-30-tools`: the variant `tools` over the 42 cells of `external` (quota 1), `adversarial-model`, `adversarial-tool` and `untranslatable`, with the tool `2.5.1`, DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B over `api`, one attempt a cell, with its `findings.md`. Reason: the variant had no attempt of a model, and the one model with published weights measured so far runs on a laptop.
 - `README.md` (*State*) and `drivers/README.md`: that run, its rehearsal and its measured cost.

@@ -230,4 +230,204 @@ public class PackageTests
         Assert.True(File.Exists(Path.Combine(run.Attempt("cc0bfd05ff7-model-a-2"), "refused-1.md")));
         Assert.Equal(2, run.ReadManifest()["sites"]!.AsArray().Count);
     }
+
+    private static List<string> SchemaCells(RunFolder run) =>
+        [.. run.Cells().Where(cell => cell.Variant == "schema").Select(cell => cell.Id).Order(StringComparer.Ordinal)];
+
+    private static string BuildOpen(Workspace workspace, string run, params string[] options)
+    {
+        Assert.Equal(0, workspace.Exp(["package", "build", run, "--variants", "schema", "--out", workspace.PathOf("out"), .. options]));
+        return workspace.PathOf("out", workspace.Out.ToString().Split(':')[0]);
+    }
+
+    /// <summary>An open package names no model: a person brings one, and the import names the producer of the run the replies belong to.</summary>
+    [Fact]
+    public void OpenPackageOfAChatNamesNoProducerAndComesBackUnderOne()
+    {
+        using var workspace = new Workspace();
+        var run = new RunFolder(workspace.Run());
+        var cells = SchemaCells(run);
+        Assert.Equal(4, cells.Count);
+        var package = BuildOpen(workspace, run.Folder, "--open", "web");
+        var id = Path.GetFileName(package)["package-".Length..^"-web".Length];
+        Assert.Matches("^p[0-9a-f]{10}$", id);
+
+        Assert.Equal(
+            new[] { "README.md", "attempts.tsv", "environment.json", "package.json" }.Concat(cells.Select(cell => $"prompts/{cell}.md")),
+            FilesOf(package).Where(file => !file.StartsWith("NOTICES/", StringComparison.Ordinal)));
+        Assert.Empty(Directory.EnumerateFileSystemEntries(Path.Combine(package, "replies")));
+
+        var hashes = run.ReadLedger().Rows.GroupBy(row => row["cell"]).ToDictionary(group => group.Key, group => group.First()["promptSha256"]);
+        var ledger = Tsv.Read(Path.Combine(package, "attempts.tsv"));
+        Assert.Equal(cells, ledger.Rows.Select(row => row["attempt"]).Order(StringComparer.Ordinal));
+        Assert.All(ledger.Rows, row =>
+        {
+            Assert.Equal((row["cell"], row["cell"] + ".md", "1", "model", hashes[row["cell"]]), (row["attempt"], row["prompt"], row["n"], row["producer"], row["promptSha256"]));
+            Assert.Equal(row["promptSha256"], Text.Sha256(File.ReadAllBytes(Path.Combine(package, "prompts", row["prompt"]))));
+        });
+
+        var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(package, "package.json")))!;
+        Assert.Equal(("web", (JsonNode?)null, 4, "web", "manual"),
+            (manifest["open"]!.ToString(), manifest["producer"], manifest["attempts"]!.GetValue<int>(), manifest["settings"]!["channel"]!.ToString(), manifest["settings"]!["protocol"]!.ToString()));
+        var readme = File.ReadAllText(Path.Combine(package, "README.md"));
+        Assert.Contains("# Attempts in a web chat", readme);
+        Assert.Contains("holds 4 prompts", readme);
+        Assert.DoesNotContain("{{", readme);
+        var record = JsonNode.Parse(File.ReadAllText(workspace.PathOf("packages", id + ".json")))!;
+        Assert.Equal(("web", (JsonNode?)null, 4), (record["open"]!.ToString(), record["producer"], record["attempts"]!.GetValue<int>()));
+
+        // A derived prompt belongs to one attempt of one producer, and an open package names none.
+        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "web", "--variants", "repair", "--out", workspace.PathOf("out")));
+        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "web", "--producer", "model-a", "--out", workspace.PathOf("out")));
+
+        // The operator saves replies under the names of the prompts and fills one form.
+        File.WriteAllText(Path.Combine(package, "replies", cells[0] + ".md"), Good);
+        File.WriteAllText(Path.Combine(package, "replies", cells[1] + ".md"), "FILE: Product.cs | CSharpEntity\n```csharp\nnamespace Shop;\npublic class Product {");
+        var before = File.ReadAllText(run.LedgerFile);
+        Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b"));
+        Assert.Contains("The package is open", workspace.Error.ToString());
+        Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-b"));
+        Assert.Contains("The package is of the channel web, the producer 'model-b' of the channel api.", workspace.Error.ToString());
+        Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-a"));
+        Assert.Contains("environment.json names no model", workspace.Error.ToString());
+        Assert.Equal(before, File.ReadAllText(run.LedgerFile));
+
+        File.WriteAllText(Path.Combine(package, "environment.json"), """{ "model": "Example Chat 5 Thinking", "client": "chat.example", "account": "free", "dates": ["2026-12-09"], "trainingCutoff": "2026-06", "notes": "" }""");
+        Assert.Equal(0, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-a"));
+        Assert.Contains("2 not made, 1 ok, 1 truncated.", workspace.Out.ToString());
+
+        var imported = run.ReadLedger();
+        var ok = imported.Rows.Single(row => row["attempt"] == cells[0] + "-model-a-1");
+        Assert.Equal(("ok", "site-b", "Example Chat 5 Thinking", "2026-12-09", "web", "chat.example", "unverified context"),
+            (ok["status"], ok["site"], ok["model"], ok["version"], ok["channel"], ok["frontend"], ok["note"]));
+        Assert.Equal(File.ReadAllBytes(Path.Combine(package, "replies", cells[0] + ".md")), File.ReadAllBytes(run.Reply(cells[0] + "-model-a-1")));
+        Assert.Equal("truncated", imported.Rows.Single(row => row["attempt"] == cells[1] + "-model-a-1")["status"]);
+        Assert.All(imported.Rows.Where(row => row["n"] == "2" || row["producer"] == "model-b"), row => Assert.Equal(string.Empty, row["status"]));
+
+        var site = Assert.Single(run.ReadManifest()["sites"]!.AsArray())!;
+        Assert.Equal(("site-b", id, "chat.example"), (site["site"]!.ToString(), site["package"]!.ToString(), site["environment"]!["client"]!.ToString()));
+        Assert.Equal("2026-06", run.ReadManifest()["trainingCutoffs"]!["model-a"]!.ToString());
+
+        // A package built for a producer takes no other.
+        var closed = Build(workspace, run.Folder);
+        Assert.Equal(2, workspace.Exp("package", "import", closed, run.Folder, "--site", "site-b", "--producer", "model-a"));
+    }
+
+    /// <summary>The open package of the API is a folder the driver works in, with the driver in it. What the driver wrote is taken as it stands.</summary>
+    [Fact]
+    public void OpenPackageOfTheApiCarriesTheDriverAndItsRowsComeBackAsWritten()
+    {
+        using var workspace = new Workspace();
+        var run = new RunFolder(workspace.Run());
+        var cells = SchemaCells(run);
+        var published = workspace.PathOf("published");
+        foreach (var (system, name) in new[] { ("win-x64", "attempt.exe"), ("linux-x64", "attempt") })
+        {
+            Directory.CreateDirectory(Path.Combine(published, system));
+            // The program is no text of the package: a name the leak check looks for does not stop the build.
+            File.WriteAllText(Path.Combine(published, system, name), $"the program for {system}, with the protocol orm-convertor-http");
+        }
+
+        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "api", "--variants", "schema", "--out", workspace.PathOf("out")));
+        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "api", "--variants", "schema", "--driver", workspace.PathOf("nothing"), "--out", workspace.PathOf("out")));
+        var package = BuildOpen(workspace, run.Folder, "--open", "api", "--driver", published);
+        Assert.EndsWith("-api", package);
+
+        Assert.Equal(
+            new[] { "README.md", "attempts.tsv", "bin/linux-x64/attempt", "bin/win-x64/attempt.exe", "model.json", "package.json" }
+                .Concat(cells.Select(cell => $"prompts/{cell}.md")).Concat(["run.cmd", "run.json", "run.sh"]),
+            FilesOf(package).Where(file => !file.StartsWith("NOTICES/", StringComparison.Ordinal)));
+        Assert.False(Directory.Exists(Path.Combine(package, "replies")));
+
+        var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(package, "package.json")))!;
+        Assert.Equal("api", manifest["open"]!.ToString());
+        Assert.Equal(new[] { "bin/linux-x64/attempt", "bin/win-x64/attempt.exe" }, manifest["driver"]!.AsArray().Select(driver => driver!["file"]!.ToString()));
+        Assert.All(manifest["driver"]!.AsArray(), driver => Assert.Equal(driver!["sha256"]!.ToString(), Text.Sha256(File.ReadAllBytes(Path.Combine(package, driver["file"]!.ToString())))));
+
+        // The folder is one the driver takes as the folder of a run, with the settings of the model beside it.
+        var settings = JsonNode.Parse(File.ReadAllText(Path.Combine(package, "model.json")))!.AsObject();
+        Assert.Equal(("model", "api", "openai", "API_KEY"), (settings["key"]!.ToString(), settings["channel"]!.ToString(), settings["protocol"]!.ToString(), settings["apiKeyVariable"]!.ToString()));
+        Assert.True(JsonNode.Parse(File.ReadAllText(Path.Combine(package, "run.json")))!["seed"]!.GetValue<long>() > 0);
+        Assert.Contains("--producer model --producers", File.ReadAllText(Path.Combine(package, "run.cmd")));
+        Assert.Contains("\r\n", File.ReadAllText(Path.Combine(package, "run.cmd")));
+        Assert.DoesNotContain("\r", File.ReadAllText(Path.Combine(package, "run.sh")));
+        var readme = File.ReadAllText(Path.Combine(package, "README.md"));
+        Assert.Contains("# Attempts over an API", readme);
+        Assert.DoesNotContain("{{", readme);
+
+        // What the driver leaves: a row and a folder per attempt.
+        var ledger = Tsv.Read(Path.Combine(package, "attempts.tsv"));
+        void Made(string cell, string status, string started, string note = "", string? reply = null)
+        {
+            var row = ledger.Rows.Single(candidate => candidate["attempt"] == cell);
+            (row["model"], row["version"], row["channel"], row["frontend"], row["site"], row["startedUtc"], row["seconds"], row["tokensIn"], row["tokensOut"], row["status"], row["note"]) =
+                ("example-local", "1", "api", "attempt 1.0.0", "outside", started, "3.5", "100", "50", status, note);
+            if (reply is not null)
+            {
+                Directory.CreateDirectory(Path.Combine(package, "attempts", cell));
+                File.WriteAllText(Path.Combine(package, "attempts", cell, "reply.md"), reply);
+            }
+        }
+
+        // The driver read the stop reason of the channel: a reply without a report is ok where the channel says so.
+        Made(cells[0], "ok", "2026-12-09T10:00:00.000Z", reply: "FILE: Product.cs | CSharpEntity\n```csharp\nnamespace Shop;\n```\n");
+        Made(cells[1], "truncated", "2026-12-09T10:01:00.000Z", reply: Good);
+        Made(cells[2], "failed", "2026-12-09T10:02:00.000Z", note: "cause: HTTP error before any output; 500");
+        Made(cells[3], "refused", "2026-12-09T10:03:00.000Z", note: "a forbidden name");
+        Directory.CreateDirectory(Path.Combine(package, "attempts", cells[3]));
+        File.WriteAllText(Path.Combine(package, "attempts", cells[3], "refused-1.md"), "a reply with a name");
+        File.WriteAllText(Path.Combine(package, "attempts", cells[3], "refused-1.txt"), "The reply holds a forbidden name.\n");
+        ledger.Write(Path.Combine(package, "attempts.tsv"));
+
+        // The settings that came back define the requests. The producer of the run has the same, or the rows are not its rows.
+        void Settings(string model)
+        {
+            (settings["url"], settings["model"], settings["maxTokens"], settings["temperature"]) = ("http://localhost:8080/v1/", model, 4096, 0);
+            settings.Remove("effort");
+            File.WriteAllText(Path.Combine(package, "model.json"), settings.ToJsonString());
+        }
+
+        Settings("another-model");
+        var before = File.ReadAllText(run.LedgerFile);
+        Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-b"));
+        Assert.Contains("model.json of the package defines another request than the settings of 'model-b' (model).", workspace.Error.ToString());
+        Assert.Equal(before, File.ReadAllText(run.LedgerFile));
+
+        Settings("example-local");
+        Assert.Equal(0, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-b"));
+        Assert.Contains("1 failed, 1 ok, 1 refused, 1 truncated.", workspace.Out.ToString());
+
+        var imported = run.ReadLedger();
+        Tsv.Row Imported(int cell) => imported.Rows.Single(row => row["attempt"] == cells[cell] + "-model-b-1");
+        Assert.Equal(("ok", "site-b", "example-local", "api", "attempt 1.0.0", "100", string.Empty), (Imported(0)["status"], Imported(0)["site"], Imported(0)["model"], Imported(0)["channel"], Imported(0)["frontend"], Imported(0)["tokensIn"], Imported(0)["note"]));
+        Assert.Equal("truncated", Imported(1)["status"]);
+        Assert.Equal(("failed", "cause: HTTP error before any output; 500"), (Imported(2)["status"], Imported(2)["note"]));
+        Assert.Equal("refused", Imported(3)["status"]);
+        Assert.True(File.Exists(run.Reply(cells[0] + "-model-b-1")));
+        Assert.True(File.Exists(run.Reply(cells[1] + "-model-b-1")));
+        Assert.False(Directory.Exists(run.Attempt(cells[2] + "-model-b-1")));
+        Assert.Equal(new[] { "refused-1.md", "refused-1.txt" }, FilesOf(run.Attempt(cells[3] + "-model-b-1")));
+        Assert.All(imported.Rows.Where(row => row["n"] == "2" || row["producer"] == "model-a"), row => Assert.Equal(string.Empty, row["status"]));
+
+        var site = Assert.Single(run.ReadManifest()["sites"]!.AsArray())!;
+        Assert.Equal(("site-b", "example-local", (JsonNode?)null), (site["site"]!.ToString(), site["settings"]!["model"]!.ToString(), site["environment"]));
+
+        // A second import changes nothing. A failed request the driver made again at its site replaces the failed row.
+        before = File.ReadAllText(run.LedgerFile);
+        Assert.Equal(0, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-b"));
+        Assert.Contains("4 already imported.", workspace.Out.ToString());
+        Assert.Equal(before, File.ReadAllText(run.LedgerFile));
+
+        Made(cells[2], "ok", "2026-12-09T11:00:00.000Z", note: "earlier requests: 1 failed, 0 refused, 0 interrupted, tokensIn , tokensOut , costUsd , unknown 1", reply: Good);
+        ledger.Write(Path.Combine(package, "attempts.tsv"));
+        Assert.Equal(0, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-b"));
+        Assert.Contains("3 already imported, 1 ok.", workspace.Out.ToString());
+        imported = run.ReadLedger();
+        Assert.Equal(("ok", "earlier requests: 1 failed, 0 refused, 0 interrupted, tokensIn , tokensOut , costUsd , unknown 1"), (Imported(2)["status"], Imported(2)["note"]));
+
+        // A row that says a reply exists, without one, is not taken.
+        File.Delete(Path.Combine(package, "attempts", cells[1], "reply.md"));
+        Assert.Equal(1, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-b"));
+        Assert.Contains($"{cells[1]}: its row says truncated, and the package holds no attempts/{cells[1]}/reply.md. Not imported.", workspace.Out.ToString());
+    }
 }

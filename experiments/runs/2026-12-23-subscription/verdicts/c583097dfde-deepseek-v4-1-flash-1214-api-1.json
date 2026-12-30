@@ -1,0 +1,125 @@
+{
+  "attempt": "c583097dfde-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c583097dfde",
+  "input": "adversarial-model/Hibernate-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCard.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProfile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderNote.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopMappings.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCardNumbers.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindNicknames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNicknames.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindShipmentOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentOrders.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name], k.[CardNumber] AS [CardNumber] FROM [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopCustomers] c INNER JOIN [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopCards] k ON k.[CustomerId] = c.[CustomerId]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name], p.[Nickname] AS [Nickname] FROM [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopCustomers] c INNER JOIN [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopProfiles] p ON p.[CustomerId] = c.[CustomerId]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderNotes",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[CompanyId] AS [CompanyId], o.[OrderId] AS [OrderId], n.[Text] AS [Text] FROM [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopOrders] o INNER JOIN [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopOrderNotes] n ON n.[CompanyId] = o.[CompanyId] AND n.[OrderId] = o.[OrderId]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentOrders",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT s.[ShipmentId] AS [ShipmentId], o.[CompanyId] AS [CompanyId], o.[OrderId] AS [OrderId], o.[PlacedBy] AS [PlacedBy] FROM [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopShipments] s INNER JOIN [x_c583097dfde_deepseek_v4_1_flash_1214_api_1].[ShopOrders] o ON s.[CompanyRef] = o.[CompanyId] AND s.[OrderRef] = o.[OrderId]",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

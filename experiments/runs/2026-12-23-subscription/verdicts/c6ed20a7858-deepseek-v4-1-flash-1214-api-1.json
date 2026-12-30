@@ -1,0 +1,526 @@
+{
+  "attempt": "c6ed20a7858-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c6ed20a7858",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdInheritedQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdInheritedQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageDetailsByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDetailsByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdInheritedQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdInheritedQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdPageBlocksQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdPageBlocksQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdRangePageBlocksQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdRangePageBlocksQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRenderSummaryByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRenderSummaryByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPageVersionsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPageVersionsQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPageTemplatesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPageTemplatesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupAccessRulesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageRouteLookupAccessRulesQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageTemplateDetailsByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageTemplateDetailsByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRangeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRangeQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdOrderedBlockIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdOrderedBlockIdsQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRangeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRangeQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetRoleDetailsByRoleCodeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetRoleDetailsByRoleCodeQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdateCurrentUserCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdateCurrentUserCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdatePageAccessRuleSetCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageAccessRuleSetCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdatePageCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryAccessRuleSetCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryAccessRuleSetCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdatePageDraftVersionCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageDraftVersionCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdatePageVersionBlockCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdatePageVersionBlockCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUpdateUserCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUpdateUserCommandByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUserDetailsByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserDetailsByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByEmailQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByEmailQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByUsernameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByUsernameQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetUserSummaryByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetUserSummaryByIdQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ValidateUserAccountVerificationByEmailQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ValidateUserAccountVerificationByEmailQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "AuthenticateUserCredentialsQuery.java(13,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.User>",
+    "GetAllActiveLocalesQuery.java(9,36): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.Locale>",
+    "GetAllPageBlockTypeSummariesQuery.java(9,36): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageBlockType>",
+    "GetAllPageDirectoryRoutesQuery.java(9,36): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageDirectory>",
+    "GetAllPageTemplateMicroSummariesQuery.java(9,36): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageTemplate>",
+    "GetPageAccessRuleSetDetailsByPageIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.Page>",
+    "GetPageAccessRuleSetDetailsByPageIdInheritedQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageDirectoryClosure>",
+    "GetPageDetailsByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageVersion>",
+    "GetPageDirectoryAccessDetailsByPageDirectoryIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageDirectory>",
+    "GetPageDirectoryAccessDetailsByPageDirectoryIdInheritedQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageDirectoryClosure>",
+    "GetPageRegionDetailsByPageVersionIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageVersionBlock>",
+    "GetPageRenderDetailsByIdQuery.java(13,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageVersion>",
+    "GetPageRenderDetailsByIdPageBlocksQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageVersionBlock>",
+    "GetPageRenderDetailsByIdRangePageBlocksQuery.java(15,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageVersionBlock>",
+    "GetPageRenderSummaryByIdQuery.java(13,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageVersion>",
+    "GetPageRouteLookupQuery.java(9,36): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.Page>",
+    "GetPageRouteLookupAccessRulesQuery.java(9,36): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageAccessRule>",
+    "GetPageSummariesByIdRangeQuery.java(15,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.Page>",
+    "GetPageTemplateDetailsByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageTemplate>",
+    "GetPageVersionSummariesByPageIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageVersion>",
+    "GetUpdatePageAccessRuleSetCommandByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.Page>",
+    "GetUpdatePageCommandByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.Page>",
+    "GetUpdatePageDirectoryAccessRuleSetCommandByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageDirectory>",
+    "GetUpdatePageDirectoryCommandByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.PageDirectory>",
+    "GetUpdateUserCommandByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.User>",
+    "GetUserDetailsByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.User>",
+    "GetUserMicroSummaryByEmailQuery.java(13,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.User>",
+    "GetUserMicroSummaryByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.User>",
+    "GetUserMicroSummaryByUsernameQuery.java(13,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.User>",
+    "GetUserSummaryByIdQuery.java(12,26): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<Cofoundry.Domain.Data.User>"
+  ],
+  "notes": [
+    "AuthenticateUserCredentialsQuery.java, GetAllActiveLocalesQuery.java, GetAllPageBlockTypeSummariesQuery.java, GetAllPageDirectoryRoutesQuery.java, GetAllPageTemplateMicroSummariesQuery.java, GetPageAccessRuleSetDetailsByPageIdQuery.java, GetPageAccessRuleSetDetailsByPageIdInheritedQuery.java, GetPageDetailsByIdQuery.java, GetPageDirectoryAccessDetailsByPageDirectoryIdQuery.java, GetPageDirectoryAccessDetailsByPageDirectoryIdInheritedQuery.java, GetPageRegionDetailsByPageVersionIdQuery.java, GetPageRenderDetailsByIdQuery.java, GetPageRenderDetailsByIdPageBlocksQuery.java, GetPageRenderDetailsByIdRangePageBlocksQuery.java, GetPageRenderSummaryByIdQuery.java, GetPageRouteLookupQuery.java, GetPageRouteLookupAccessRulesQuery.java, GetPageSummariesByIdRangeQuery.java, GetPageTemplateDetailsByIdQuery.java, GetPageVersionSummariesByPageIdQuery.java, GetUpdatePageAccessRuleSetCommandByIdQuery.java, GetUpdatePageCommandByIdQuery.java, GetUpdatePageDirectoryAccessRuleSetCommandByIdQuery.java, GetUpdatePageDirectoryCommandByIdQuery.java, GetUpdateUserCommandByIdQuery.java, GetUserDetailsByIdQuery.java, GetUserMicroSummaryByEmailQuery.java, GetUserMicroSummaryByIdQuery.java, GetUserMicroSummaryByUsernameQuery.java, GetUserSummaryByIdQuery.java do not compile and are left out; the items that do not depend on them are judged",
+    "the persistence unit lists 29 classes: EmailDomain, ImageAsset, ImageAssetGroup, ImageAssetGroupItem, ImageAssetTag, Locale, Page, PageAccessRule, PageBlockType, PageBlockTypeTemplate, PageDirectory, PageDirectoryAccessRule, PageDirectoryClosure, PageDirectoryLocale, PageDirectoryPath, PageGroup, PageGroupItem, PagePublishStatusQuery, PageTag, PageTemplate, PageTemplateRegion, PageVersion, PageVersionBlock, Permission, Role, RolePermission, Tag, User, UserArea"
+  ],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,85 @@
+{
+  "attempt": "c17eb47e7eb-qwen4-35b-a3b-api-1",
+  "cell": "c17eb47e7eb",
+  "input": "adversarial-tool/EFCore-Dapper-TF1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderBuyers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPaidBy.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersShippedTo.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [o].[OrderId] AS [OrderId],\n       [c].[Name]    AS [BuyerName]\nFROM x_c17eb47e7eb_qwen4_35b_a3b_api_1_n.[Orders] AS [o]\nLEFT JOIN x_c17eb47e7eb_qwen4_35b_a3b_api_1_n.[Customers] AS [c]\n       ON [o].[BuyerCustomerId] = [c].[CustomerId];",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [o].[OrderId] AS [OrderId],\n       [o].[Total]   AS [Total]\nFROM x_c17eb47e7eb_qwen4_35b_a3b_api_1_n.[Orders] AS [o]\nINNER JOIN x_c17eb47e7eb_qwen4_35b_a3b_api_1_n.[Customers] AS [c]\n        ON [o].[PayerCustomerId] = [c].[CustomerId]\nWHERE [c].[Name] = @name;",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [o].[OrderId]       AS [OrderId],\n       [o].[ShipTo_Street] AS [Street]\nFROM x_c17eb47e7eb_qwen4_35b_a3b_api_1_n.[Orders] AS [o]\nWHERE [o].[ShipTo_City] = @city;",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [c].[CustomerId] AS [CustomerId],\n       CONCAT([c].[Name], N' (', [c].[City], N')') AS [Label]\nFROM x_c17eb47e7eb_qwen4_35b_a3b_api_1_n.[Customers] AS [c];",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

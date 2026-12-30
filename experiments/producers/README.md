@@ -157,6 +157,7 @@ A producer can be added before the freeze, and after it with `exp run add-produc
 |---|---|
 | a new model, or new settings, of a protocol that exists | one file `producers/<key>.json` in the form of [`examples/`](examples/) or of a file above. `attempt make <run> --producer <key> --dry-run` checks it and sends nothing |
 | a method a person or another tool operates (a frontend, a client no driver serves) | one file with `"protocol": "manual"` and the operator's rules in `note`; the attempts go through a package ([`PACKAGE.md`](../PACKAGE.md)). Its rows are marked `unverified context` |
+| a model another person brings, in a chat or over an API | no file beforehand: an open package ([`PACKAGE.md`](../PACKAGE.md), *The open package*). The file is written when the package comes back, for a chat in the form of `chatgpt-web.json` with the model its form names, for an API from the returned `model.json` with the key, the price list and the training cutoff; then `exp run add-producer` and `exp package import --producer <key>` |
 | a new protocol a driver serves | a channel class in [`drivers/Attempt/Channels`](../drivers/Attempt/Channels) (`IChannel`: settings check, preparation, one attempt), its name in `MakeCommand`, its fields in this README and in `drivers/Attempt/README.md`, tests against a stub in `Attempt.Tests`, and an example file. A protocol that cannot carry the driver's tools serves no `tools`, and `ProducerFile.ToolsProtocols` of `exp` does not name it |
 
 ## Fields of every protocol

@@ -1,0 +1,134 @@
+{
+  "attempt": "cd503e608c6-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cd503e608c6",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsForReview.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersInWeek.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOpenOrderCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "differs",
+      "expected": 4,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 250.00, "4242"],
+        [3, 3, 45.00, "1111"],
+        [4, 4, 600.00, "0005"],
+        [6, 5, 730.00, null]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [PaymentId], [OrderId], [Amount], [CardLast4]\nFROM [x_cd503e608c6_deepseek_v4_1_flash_1214_api_1].[Payments]\nWHERE [PaymentType] = N'Shop.CardPayment'\n  AND [Amount] >= @minAmount",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [2, 2, 1200.00],
+        [6, 5, 730.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [PaymentId], [OrderId], [Amount]\nFROM [x_cd503e608c6_deepseek_v4_1_flash_1214_api_1].[Payments]\nWHERE [PaymentType] IN (N'Shop.CardPayment', N'Shop.BankTransfer', N'Shop.BankTransfe')\n  AND [Amount] >= @limit",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [2, 2, 1200.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [PaymentId], [OrderId], [Amount]\nFROM [x_cd503e608c6_deepseek_v4_1_flash_1214_api_1].[Payments]\nWHERE [PaymentType] IN (N'Shop.CardPayment', N'Shop.BankTransfer', N'Shop.BankTransfe')\n  AND [OrderId] = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [
+        [7, 2, "2025-04-03T10:15:00.000", false],
+        [8, 3, "2024-04-05T16:20:00.000", true]
+      ],
+      "extraRows": [
+        [1, 1, "2024-12-31T10:00:00.000", false],
+        [2, 2, "2025-01-03T09:00:00.000", false],
+        [3, 1, "2025-01-05T18:30:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\nFROM [x_cd503e608c6_deepseek_v4_1_flash_1214_api_1].[ShopOrders]\nWHERE DATEPART(ISO_WEEK, [PlacedAt]) = @week",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [OrderId], [CustomerId], [PlacedAt], [IsCancelled]\nFROM [x_cd503e608c6_deepseek_v4_1_flash_1214_api_1].[ShopOrders]\nWHERE [CustomerId] = @customerId\nORDER BY [PlacedAt]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId],\n       CAST(COUNT([OrderId]) AS BIGINT) AS [OpenOrders]\nFROM [x_cd503e608c6_deepseek_v4_1_flash_1214_api_1].[ShopOrders]\nWHERE [IsCancelled] = 0\nGROUP BY [CustomerId]",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

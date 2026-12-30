@@ -1,0 +1,325 @@
+{
+  "attempt": "cc1e875b866-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cc1e875b866",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Account.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Category.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Item.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LineItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sequence.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select account0_.username as username1_0_, account0_.password as password2_0_, account0_.email as email3_0_, account0_.firstName as firstname4_0_, account0_.lastName as lastname5_0_, account0_.status as status6_0_, account0_.address1 as address7_0_, account0_.address2 as address8_0_, account0_.city as city9_0_, account0_.state as state10_0_, account0_.zip as zip11_0_, account0_.country as country12_0_, account0_.phone as phone13_0_, account0_.languagePreference as languagepreference14_0_, account0_.favouriteCategoryId as favouritecategoryid15_0_, account0_.listOption as listoption16_0_, account0_.bannerOption as banneroption17_0_, account0_.bannerName as bannername18_0_ from ( SELECT\n        S.USERNAME AS username,\n        S.PASSWORD AS password,\n        A.EMAIL AS email,\n        A.FIRSTNAME AS firstName,\n        A.LASTNAME AS lastName,\n        A.STATUS AS status,\n        A.ADDR1 AS address1,\n        A.ADDR2 AS address2,\n        A.CITY AS city,\n        A.STATE AS state,\n        A.ZIP AS zip,\n        A.COUNTRY AS country,\n        A.PHONE AS phone,\n        P.LANGPREF AS languagePreference,\n        P.FAVCATEGORY AS favouriteCategoryId,\n        ISNULL(CAST(P.MYLISTOPT AS bit), 0) AS listOption,\n        ISNULL(CAST(P.BANNEROPT AS bit), 0) AS bannerOption,\n        B.BANNERNAME AS bannerName\n      FROM [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ACCOUNT A\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].SIGNON S ON S.USERNAME = A.USERID\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].PROFILE P ON P.USERID = A.USERID\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].BANNERDATA B ON P.FAVCATEGORY = B.FAVCATEGORY ) account0_ where account0_.username=?",
+      "seconds": 0.27,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select account0_.username as username1_0_, account0_.password as password2_0_, account0_.email as email3_0_, account0_.firstName as firstname4_0_, account0_.lastName as lastname5_0_, account0_.status as status6_0_, account0_.address1 as address7_0_, account0_.address2 as address8_0_, account0_.city as city9_0_, account0_.state as state10_0_, account0_.zip as zip11_0_, account0_.country as country12_0_, account0_.phone as phone13_0_, account0_.languagePreference as languagepreference14_0_, account0_.favouriteCategoryId as favouritecategoryid15_0_, account0_.listOption as listoption16_0_, account0_.bannerOption as banneroption17_0_, account0_.bannerName as bannername18_0_ from ( SELECT\n        S.USERNAME AS username,\n        S.PASSWORD AS password,\n        A.EMAIL AS email,\n        A.FIRSTNAME AS firstName,\n        A.LASTNAME AS lastName,\n        A.STATUS AS status,\n        A.ADDR1 AS address1,\n        A.ADDR2 AS address2,\n        A.CITY AS city,\n        A.STATE AS state,\n        A.ZIP AS zip,\n        A.COUNTRY AS country,\n        A.PHONE AS phone,\n        P.LANGPREF AS languagePreference,\n        P.FAVCATEGORY AS favouriteCategoryId,\n        ISNULL(CAST(P.MYLISTOPT AS bit), 0) AS listOption,\n        ISNULL(CAST(P.BANNEROPT AS bit), 0) AS bannerOption,\n        B.BANNERNAME AS bannerName\n      FROM [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ACCOUNT A\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].SIGNON S ON S.USERNAME = A.USERID\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].PROFILE P ON P.USERID = A.USERID\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].BANNERDATA B ON P.FAVCATEGORY = B.FAVCATEGORY ) account0_ where account0_.username=? and account0_.password=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_1_, category0_.name as name2_1_, category0_.descn as descn3_1_ from x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n.category category0_ where category0_.catid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_1_, category0_.name as name2_1_, category0_.descn as descn3_1_ from x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n.category category0_",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemId as itemid1_2_, item0_.listPrice as listprice2_2_, item0_.unitCost as unitcost3_2_, item0_.supplierId as supplierid4_2_, item0_.status as status5_2_, item0_.attribute1 as attribute6_2_, item0_.attribute2 as attribute7_2_, item0_.attribute3 as attribute8_2_, item0_.attribute4 as attribute9_2_, item0_.attribute5 as attribute10_2_, item0_.productId as productid11_2_, item0_.quantity as quantity12_2_, item0_.inventoryExists as inventoryexists13_2_, item0_.itemExists as itemexists14_2_ from ( SELECT\n        ISNULL(I.ITEMID, V.ITEMID) AS itemId,\n        I.LISTPRICE AS listPrice,\n        I.UNITCOST AS unitCost,\n        ISNULL(I.SUPPLIER, 0) AS supplierId,\n        I.STATUS AS status,\n        I.ATTR1 AS attribute1,\n        I.ATTR2 AS attribute2,\n        I.ATTR3 AS attribute3,\n        I.ATTR4 AS attribute4,\n        I.ATTR5 AS attribute5,\n        I.PRODUCTID AS productId,\n        ISNULL(V.QTY, 0) AS quantity,\n        CAST(CASE WHEN V.ITEMID IS NULL THEN 0 ELSE 1 END AS bit) AS inventoryExists,\n        CAST(CASE WHEN I.ITEMID IS NULL THEN 0 ELSE 1 END AS bit) AS itemExists\n      FROM [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ITEM I\n      FULL OUTER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].INVENTORY V ON V.ITEMID = I.ITEMID ) item0_ where item0_.itemExists=1 and item0_.productId=?",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemId as itemid1_2_, item0_.listPrice as listprice2_2_, item0_.unitCost as unitcost3_2_, item0_.supplierId as supplierid4_2_, item0_.status as status5_2_, item0_.attribute1 as attribute6_2_, item0_.attribute2 as attribute7_2_, item0_.attribute3 as attribute8_2_, item0_.attribute4 as attribute9_2_, item0_.attribute5 as attribute10_2_, item0_.productId as productid11_2_, item0_.quantity as quantity12_2_, item0_.inventoryExists as inventoryexists13_2_, item0_.itemExists as itemexists14_2_ from ( SELECT\n        ISNULL(I.ITEMID, V.ITEMID) AS itemId,\n        I.LISTPRICE AS listPrice,\n        I.UNITCOST AS unitCost,\n        ISNULL(I.SUPPLIER, 0) AS supplierId,\n        I.STATUS AS status,\n        I.ATTR1 AS attribute1,\n        I.ATTR2 AS attribute2,\n        I.ATTR3 AS attribute3,\n        I.ATTR4 AS attribute4,\n        I.ATTR5 AS attribute5,\n        I.PRODUCTID AS productId,\n        ISNULL(V.QTY, 0) AS quantity,\n        CAST(CASE WHEN V.ITEMID IS NULL THEN 0 ELSE 1 END AS bit) AS inventoryExists,\n        CAST(CASE WHEN I.ITEMID IS NULL THEN 0 ELSE 1 END AS bit) AS itemExists\n      FROM [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ITEM I\n      FULL OUTER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].INVENTORY V ON V.ITEMID = I.ITEMID ) item0_ where item0_.itemId=? and item0_.itemExists=1 and item0_.inventoryExists=1",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.quantity as col_0_0_ from ( SELECT\n        ISNULL(I.ITEMID, V.ITEMID) AS itemId,\n        I.LISTPRICE AS listPrice,\n        I.UNITCOST AS unitCost,\n        ISNULL(I.SUPPLIER, 0) AS supplierId,\n        I.STATUS AS status,\n        I.ATTR1 AS attribute1,\n        I.ATTR2 AS attribute2,\n        I.ATTR3 AS attribute3,\n        I.ATTR4 AS attribute4,\n        I.ATTR5 AS attribute5,\n        I.PRODUCTID AS productId,\n        ISNULL(V.QTY, 0) AS quantity,\n        CAST(CASE WHEN V.ITEMID IS NULL THEN 0 ELSE 1 END AS bit) AS inventoryExists,\n        CAST(CASE WHEN I.ITEMID IS NULL THEN 0 ELSE 1 END AS bit) AS itemExists\n      FROM [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ITEM I\n      FULL OUTER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].INVENTORY V ON V.ITEMID = I.ITEMID ) item0_ where item0_.itemId=? and item0_.inventoryExists=1",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select lineitem0_.orderid as orderid1_3_, lineitem0_.linenum as linenum2_3_, lineitem0_.itemid as itemid3_3_, lineitem0_.quantity as quantity4_3_, lineitem0_.unitprice as unitprice5_3_ from x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n.lineitem lineitem0_ where lineitem0_.orderid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.orderId as orderid1_4_, order0_.statusLineNumber as statuslinenumber2_4_, order0_.billAddress1 as billaddress3_4_, order0_.billAddress2 as billaddress4_4_, order0_.billCity as billcity5_4_, order0_.billCountry as billcountry6_4_, order0_.billState as billstate7_4_, order0_.billToFirstName as billtofirstname8_4_, order0_.billToLastName as billtolastname9_4_, order0_.billZip as billzip10_4_, order0_.shipAddress1 as shipaddress11_4_, order0_.shipAddress2 as shipaddress12_4_, order0_.shipCity as shipcity13_4_, order0_.shipCountry as shipcountry14_4_, order0_.shipState as shipstate15_4_, order0_.shipToFirstName as shiptofirstname16_4_, order0_.shipToLastName as shiptolastname17_4_, order0_.shipZip as shipzip18_4_, order0_.cardType as cardtype19_4_, order0_.courier as courier20_4_, order0_.creditCard as creditcard21_4_, order0_.expiryDate as expirydate22_4_, order0_.locale as locale23_4_, order0_.orderDate as orderdate24_4_, order0_.totalPrice as totalprice25_4_, order0_.username as username26_4_, order0_.status as status27_4_ from ( SELECT\n        O.BILLADDR1 AS billAddress1,\n        O.BILLADDR2 AS billAddress2,\n        O.BILLCITY AS billCity,\n        O.BILLCOUNTRY AS billCountry,\n        O.BILLSTATE AS billState,\n        O.BILLTOFIRSTNAME AS billToFirstName,\n        O.BILLTOLASTNAME AS billToLastName,\n        O.BILLZIP AS billZip,\n        O.SHIPADDR1 AS shipAddress1,\n        O.SHIPADDR2 AS shipAddress2,\n        O.SHIPCITY AS shipCity,\n        O.SHIPCOUNTRY AS shipCountry,\n        O.SHIPSTATE AS shipState,\n        O.SHIPTOFIRSTNAME AS shipToFirstName,\n        O.SHIPTOLASTNAME AS shipToLastName,\n        O.SHIPZIP AS shipZip,\n        O.CARDTYPE AS cardType,\n        O.COURIER AS courier,\n        O.CREDITCARD AS creditCard,\n        O.EXPRDATE AS expiryDate,\n        O.LOCALE AS locale,\n        O.ORDERDATE AS orderDate,\n        O.ORDERID AS orderId,\n        O.TOTALPRICE AS totalPrice,\n        O.USERID AS username,\n        S.STATUS AS status,\n        S.LINENUM AS statusLineNumber\n      FROM [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ORDERS O\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ORDERSTATUS S ON O.ORDERID = S.ORDERID ) order0_ where order0_.orderId=?",
+      "seconds": 0.16,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.orderId as orderid1_4_, order0_.statusLineNumber as statuslinenumber2_4_, order0_.billAddress1 as billaddress3_4_, order0_.billAddress2 as billaddress4_4_, order0_.billCity as billcity5_4_, order0_.billCountry as billcountry6_4_, order0_.billState as billstate7_4_, order0_.billToFirstName as billtofirstname8_4_, order0_.billToLastName as billtolastname9_4_, order0_.billZip as billzip10_4_, order0_.shipAddress1 as shipaddress11_4_, order0_.shipAddress2 as shipaddress12_4_, order0_.shipCity as shipcity13_4_, order0_.shipCountry as shipcountry14_4_, order0_.shipState as shipstate15_4_, order0_.shipToFirstName as shiptofirstname16_4_, order0_.shipToLastName as shiptolastname17_4_, order0_.shipZip as shipzip18_4_, order0_.cardType as cardtype19_4_, order0_.courier as courier20_4_, order0_.creditCard as creditcard21_4_, order0_.expiryDate as expirydate22_4_, order0_.locale as locale23_4_, order0_.orderDate as orderdate24_4_, order0_.totalPrice as totalprice25_4_, order0_.username as username26_4_, order0_.status as status27_4_ from ( SELECT\n        O.BILLADDR1 AS billAddress1,\n        O.BILLADDR2 AS billAddress2,\n        O.BILLCITY AS billCity,\n        O.BILLCOUNTRY AS billCountry,\n        O.BILLSTATE AS billState,\n        O.BILLTOFIRSTNAME AS billToFirstName,\n        O.BILLTOLASTNAME AS billToLastName,\n        O.BILLZIP AS billZip,\n        O.SHIPADDR1 AS shipAddress1,\n        O.SHIPADDR2 AS shipAddress2,\n        O.SHIPCITY AS shipCity,\n        O.SHIPCOUNTRY AS shipCountry,\n        O.SHIPSTATE AS shipState,\n        O.SHIPTOFIRSTNAME AS shipToFirstName,\n        O.SHIPTOLASTNAME AS shipToLastName,\n        O.SHIPZIP AS shipZip,\n        O.CARDTYPE AS cardType,\n        O.COURIER AS courier,\n        O.CREDITCARD AS creditCard,\n        O.EXPRDATE AS expiryDate,\n        O.LOCALE AS locale,\n        O.ORDERDATE AS orderDate,\n        O.ORDERID AS orderId,\n        O.TOTALPRICE AS totalPrice,\n        O.USERID AS username,\n        S.STATUS AS status,\n        S.LINENUM AS statusLineNumber\n      FROM [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ORDERS O\n      INNER JOIN [x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n].ORDERSTATUS S ON O.ORDERID = S.ORDERID ) order0_ where order0_.username=? order by order0_.orderDate asc",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.name as name2_5_, product0_.descn as descn3_5_, product0_.category as category4_5_ from x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n.product product0_ where product0_.productid=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.name as name2_5_, product0_.descn as descn3_5_, product0_.category as category4_5_ from x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n.product product0_ where product0_.category=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.name as name2_5_, product0_.descn as descn3_5_, product0_.category as category4_5_ from x_cc1e875b866_deepseek_v4_1_flash_1214_api_1_n.product product0_ where lower(product0_.name) like ?",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

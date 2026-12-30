@@ -2,9 +2,9 @@
 
 ORMorpher `2.5.1`, DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B translated the 42 cells of `external` (quota 1), `adversarial-model`, `adversarial-tool` and `untranslatable`, one attempt a cell. The two models ran in the variant `tools` (METHODOLOGY 4.3) over `api`, through OpenRouter, each pinned to one host: they could call a check of an answer by the judge and a search of the documentation of the target, ten calls an attempt together. It is the first run of `tools` and the first of models with published weights served by a host.
 
-Neither model has an attempt of `schema`, so the run does not say what the tools add. Beside it stand, for orientation, the attempts of `schema` of Claude Fable 5.2 and Claude Opus 5.6 through Claude Code over the same 42 pairs in [`2026-12-23-subscription`](../2026-12-23-subscription): another variant, another channel, other days.
+Both models have attempts of `schema` over the same 42 pairs in [`2026-12-23-subscription`](../2026-12-23-subscription), which they joined on 2026-12-30 through the same hosts: what the tools add is read against them (*What the tools add*). Beside them stand, for orientation, the attempts of `schema` of Claude Fable 5.2 and Claude Opus 5.6 through Claude Code in that run: another channel, other days.
 
-**With the two tools DeepSeek V4.1 Flash has in every population the correct attempts of Claude Opus 5.6 without them (10, 13, 9 and 0), at 3 cents a cell against 45. Qwen4 is level with it over `adversarial-model` and loses four cells of `external` to replies that do not run. Both keep silent errors: 10 and 7 items of `adversarial-model`.**
+**With the two tools DeepSeek V4.1 Flash has in every population the correct attempts of Claude Opus 5.6 without them (10, 13, 9 and 0), at 3 cents a cell against 45. Qwen4 is level with it over `adversarial-model` and loses four cells of `external` to replies that do not run. Both keep silent errors: 10 and 7 items of `adversarial-model`. Without the tools the same two models have 5 and 1 of the 19 cells of `adversarial-model` correct, and 25 and 17 silent errors.**
 
 ## Correctness
 
@@ -30,6 +30,23 @@ Each cell holds correct items, then silent errors.
 - **Qwen4 loses its items by replies that do not run, not by other rows.** Of its 34 items of `adversarial-model` that are not correct, 22 are rejected or not delivered and 12 return other rows. For DeepSeek it is 5 and 10.
 - **Three cells are wrong for both Claude models and right here.** `Dapper-EclipseLink-M1` and `NHibernate-Dapper-M1` for DeepSeek, `Dapper-NHibernate-M1` for both models.
 - **Two correct attempts of DeepSeek over `external` are not complete:** it delivers 317 of the 363 queries of the source. Eight of the ten cells of `external` have no items, so correct means there that the framework accepts what was delivered.
+
+## What the tools add
+
+`schema` is one request with the same task and no tool, read from `2026-12-23-subscription`. Each cell holds correct attempts, then correct items and silent errors. More correct is better, fewer silent errors are better.
+
+| Population | DeepSeek, `schema` | DeepSeek, `tools` | Qwen4, `schema` | Qwen4, `tools` |
+|---|---|---|---|---|
+| `external`, 10 cells, 26 items | 6; 7, 0 | 10; 26, 0 | 5; 0, 0 | 6; 24, 1 |
+| `adversarial-model`, 19 cells, 111 items | 5; 50, 25 | 13; 96, 10 | 1; 19, 17 | 14; 77, 7 |
+| `adversarial-tool`, 9 cells, 42 items | 6; 35, 1 | 9; 42, 0 | 3; 8, 1 | 8; 39, 0 |
+| `untranslatable`, 4 cells, 27 items | 0; 12, 4 | 0; 17, 4 | 0; 3, 0 | 0; 9, 1 |
+
+- **The tools add 42 and 68 percentage points of correct attempts over `adversarial-model`:** 5 to 13 of 19 for DeepSeek (95 % interval of the difference over inputs 11 to 68 points) and 1 to 14 of 19 for Qwen4 (47 to 90). Over `adversarial-tool` 33 and 56 points. DeepSeek gains 16 cells of the 42 and loses one (`NHibernate-EFCore-M1`), Qwen4 gains 21 and loses two.
+- **The check is first a compiler.** Without the tools 10 replies of DeepSeek and 26 of Qwen4, of 42, do not run: not read, not compiled or refused by the framework. With them 0 and 6. Sixteen replies of Qwen4 into a .NET framework, of 26 such cells, name a query class as its method, which C# does not compile; with the tools two.
+- **Fewer silent errors although more items run.** Of the items of `adversarial-model` that ran, a third (25 of 75) of DeepSeek and 17 of 38 of Qwen4 are silent errors in `schema`, and 10 of 106 and 7 of 89 with the tools.
+- **One second request does for DeepSeek what the loop does, and not for Qwen4.** In `repair` of the same run, one request with the feedback of the judge, DeepSeek has 15 of 19 cells of `adversarial-model` and 7 silent errors, for 0.45 USD over the 42 cells, the first request included, against 1.23; Qwen4 has 5 of 19.
+- **The price of the tools is three to four times the cost and twice the time of `schema`:** 2.9 and 3.6 cents a cell against 0.8 and 1.2, 236 and 248 seconds against 125 and 112.
 
 ## What the check shows within an attempt
 
@@ -94,6 +111,8 @@ The inputs lack a fact, so no producer can be wholly correct. A query that refus
 |---|---|---|---|---|---|---|---|
 | DeepSeek, `tools` | 205 | 2.76 | 6.96 million | 1.85 million | **1.23** | 0.03 | 236 |
 | Qwen4, `tools` | 211 | 2.90 | 9.01 million | 2.74 million | **1.53** | 0.04 | 248 |
+| DeepSeek, `schema` | 42 | 1.46 | 0.39 million | 0.95 million | 0.32 | 0.008 | 125 |
+| Qwen4, `schema` | 42 | 1.31 | 0.40 million | 1.32 million | 0.50 | 0.012 | 112 |
 | Fable 5.2, `schema` | 42 | 4.28 | 0.92 million | 1.73 million | 76.72 | 1.83 | 367 |
 | Opus 5.6, `schema` | 42 | 1.61 | 0.69 million | 0.80 million | 18.71 | 0.45 | 138 |
 
@@ -103,8 +122,7 @@ The inputs lack a fact, so no producer can be wholly correct. A query that refus
 
 ## Limits
 
-- **No attempt of `schema` of either model.** What the check and the search add is not measured; the comparison with the Claude models mixes the variant, the channel and the model.
-- One attempt a cell. The spread between attempts of a cell is not measured for these models.
+- **`schema` and `tools` are two runs with one attempt a cell in each**, made on one day through the same hosts. The spread between attempts of a cell is not measured for these models; three attempts of a Claude model over these cells differ by up to 4 of 19. The comparison with the Claude models mixes the channel and the model.
 - One host and one precision a model (`deepinfra/fp8`, `coreweave/bf16`); another host of the same weights may answer otherwise. Neither model states a training cutoff, and the projects of `external` are public.
 - The bound of ten calls is one for both tools. With a bound for each, the cells DeepSeek lost to the search would have had a check.
 - Three replies of Qwen4 are empty and count as wrong translations (`deviations` of `run.json`).

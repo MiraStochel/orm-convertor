@@ -1,0 +1,65 @@
+{
+  "attempt": "cec21ed9a11-qwen4-35b-a3b-api-1",
+  "cell": "cec21ed9a11",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [ol].[CompanyId],\n       [ol].[OrderId],\n       [ol].[LineNumber],\n       [ol].[ProductId],\n       [ol].[Description],\n       [ol].[Quantity],\n       [ol].[UnitPrice]\nFROM (\n    SELECT [o].[CompanyId],\n           [o].[OrderId],\n           [o].[LineNumber],\n           [o].[ProductId],\n           [o].[Description],\n           [o].[Quantity],\n           [o].[UnitPrice],\n           ROW_NUMBER() OVER (\n               PARTITION BY [o].[ProductId]\n               ORDER BY [o].[UnitPrice] DESC, [o].[CompanyId] ASC, [o].[OrderId] ASC, [o].[LineNumber] ASC\n           ) AS [RowNum]\n    FROM x_cec21ed9a11_qwen4_35b_a3b_api_1_n.[ShopOrderLines] AS [o]\n) AS [ol]\nWHERE [ol].[RowNum] = 1",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [p].[ProductId],\n       [p].[ProductName],\n       [p].[Sku],\n       [p].[UnitPrice],\n       [p].[IsDiscontinued]\nFROM x_cec21ed9a11_qwen4_35b_a3b_api_1_n.[ShopProducts] AS [p]\nWHERE ([p].[ProductName] LIKE @pattern)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}
