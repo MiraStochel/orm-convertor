@@ -1,0 +1,112 @@
+{
+  "attempt": "c8a4d2440d9-qwen4-35b-a3b-api-1",
+  "cell": "c8a4d2440d9",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

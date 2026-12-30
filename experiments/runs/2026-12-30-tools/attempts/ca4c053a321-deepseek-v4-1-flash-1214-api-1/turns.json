@@ -1,0 +1,113 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 61.284,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3139,
+        "completion_tokens": 12357,
+        "total_tokens": 15496,
+        "cost": 0.0037823336,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0037823336,
+          "upstream_inference_prompt_cost": 0.0001493756,
+          "upstream_inference_completions_cost": 0.003632958
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 11937,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-4b21f619-46b8-4abd-9d5a-ff8bbc05a25b",
+          "name": "check",
+          "arguments": "{\"reply\": \"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public int CustomerId { get; set; }\\n\\n    public string Name { get; set; } = null!;\\n\\n    public string? City { get; set; }\\n}\\n\\npublic class Order\\n{\\n    public int OrderId { get; set; }\\n\\n    public decimal Total { get; set; }\\n\\n    public int? BuyerCustomerId { get; set; }\\n\\n    public int PayerCustomerId { get; set; }\\n\\n    public string? ShipTo_Street { get; set; }\\n\\n    public string? ShipTo_City { get; set; }\\n}\\n```\\n\\nFILE: FindCustomersInCity.query.cs | CSharpQuery\\n```csharp\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersInCityQuery\\n{\\n    public static List<dynamic> FindCustomersInCity(IDbConnection connection, string city)\\n    {\\n        const string sql = \\\"SELECT [CustomerId], [Name] FROM [{{schema}}].[Customers] WHERE [City] = @city\\\";\\n\\n        return connection.Query<dynamic>(sql, new { city }).ToList();\\n    }\\n}\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"OpenAI ChatGPT (GPT-5)\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": [\\n    \\\"The EF Core owned type Address is flattened into the Orders table columns ShipTo_Street and ShipTo_City, so Order exposes those column properties directly for Dapper mapping.\\\",\\n    \\\"Computed property Customer.Label and navigation properties Order.Buyer, Order.Payer, and Order.ShipTo are omitted because they are not table columns and Dapper maps columns directly.\\\"\\n  ]\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-4b21f619-46b8-4abd-9d5a-ff8bbc05a25b",
+          "name": "check",
+          "seconds": 3.786,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersInCity`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": 11.514,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 15582,
+        "completion_tokens": 2301,
+        "total_tokens": 17883,
+        "cost": 0.0007306212,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 15488,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0007306212,
+          "upstream_inference_prompt_cost": 0.0000541272,
+          "upstream_inference_completions_cost": 0.000676494
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1884,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: Shop.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class Customer\n{\n    public int CustomerId { get; set; }\n\n    public string Name { get; set; } = null!;\n\n    public string? City { get; set; }\n}\n\npublic class Order\n{\n    public int OrderId { get; set; }\n\n    public decimal Total { get; set; }\n\n    public int? BuyerCustomerId { get; set; }\n\n    public int PayerCustomerId { get; set; }\n\n    public string? ShipTo_Street { get; set; }\n\n    public string? ShipTo_City { get; set; }\n}\n```\n\nFILE: FindCustomersInCity.query.cs | CSharpQuery\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing System.Linq;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomersInCityQuery\n{\n    public static List<dynamic> FindCustomersInCity(IDbConnection connection, string city)\n    {\n        const string sql = \"SELECT [CustomerId], [Name] FROM [{{schema}}].[Customers] WHERE [City] = @city\";\n\n        return connection.Query<dynamic>(sql, new { city }).ToList();\n    }\n}\n```\n\nREPORT:\n```json\n{\n  \"model\": \"OpenAI ChatGPT (GPT-5)\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"The EF Core owned type Address is flattened into the Orders table columns ShipTo_Street and ShipTo_City, so Order exposes those column properties directly for Dapper mapping.\",\n    \"Computed property Customer.Label and navigation properties Order.Buyer, Order.Payer, and Order.ShipTo are omitted because they are not table columns and Dapper maps columns directly.\",\n    \"The free variable city is translated as a non-nullable string parameter, and the comparison is translated as SQL equality matching the EF Core query translation.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

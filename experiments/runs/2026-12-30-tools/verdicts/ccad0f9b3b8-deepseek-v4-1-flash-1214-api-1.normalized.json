@@ -1,0 +1,132 @@
+{
+  "attempt": "ccad0f9b3b8-deepseek-v4-1-flash-1214-api-1",
+  "cell": "ccad0f9b3b8",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

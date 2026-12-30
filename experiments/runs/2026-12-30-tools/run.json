@@ -1,0 +1,534 @@
+{
+  "protocol": "2",
+  "created": "2026-12-30",
+  "commit": "92230a2c2b557e6161f978759e8e71aed8b1c297",
+  "treeClean": true,
+  "isRehearsal": false,
+  "templates": {
+    "tools": "tools-1"
+  },
+  "attemptsPerCell": 1,
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "rehearsal": {
+    "run": "runs/2026-12-30-rehearsal-tools",
+    "date": "2026-12-30",
+    "decision": "go",
+    "sha256": "7a2f1db8373a03649a9fe509c482e01d90005abfb43523af828d4db3c7850e22",
+    "notRehearsed": []
+  },
+  "seed": 20261218,
+  "sampling": {
+    "draw": "per stratum: pairs sorted ordinally, Fisher-Yates with SplitMix64 seeded by the SHA-256 of `<seed>|<population>|<stratum>`, the first `quota` pairs",
+    "strata": [
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|decimal arithmetic in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|the table name of a context's set",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|entity names shadowed by attributes in HQL joins",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|aggregates and concatenation over NULL and over nothing",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|HQL whose rows EclipseLink returns otherwise",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|LINQ shapes the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|a whole row per group and code before the query",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|a formula and a filtered collection",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|dynamic statements over a list test and a bound value",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|chinook",
+        "size": 4,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>dotnet|cofoundry",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|chinook",
+        "size": 6,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|dotnet>java|cofoundry",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|ambari",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|jpetstore",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>dotnet|keycloak",
+        "size": 3,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|ambari",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|jpetstore",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "external",
+        "stratum": "case study|java>java|keycloak",
+        "size": 2,
+        "quota": 1,
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      }
+    ]
+  },
+  "corpus": {
+    "manifest": "prompts/corpus.json",
+    "sha256": "c72230dca2a19eeacfa57279bd976b25d04d93f213e5503fa475f2c32b8ef8f0",
+    "frameworks": [
+      "Dapper",
+      "EFCore",
+      "Hibernate",
+      "EclipseLink",
+      "MyBatis"
+    ]
+  },
+  "producers": [
+    "orm-convertor-2-5-1-tool",
+    "deepseek-v4-1-flash-1214-api",
+    "qwen4-35b-a3b-api"
+  ],
+  "producerSettings": {
+    "orm-convertor-2-5-1-tool": {
+      "note": "The tool at the release 2.5.1, through its HTTP interface: two containers of the image tool/compose.yml builds from the release commit of the public repository, which EXPERIMENTS_TOOL_COMMIT names (producers/README.md, The build of the instances), the first with its catalog on the database ExperimentsCatalog of the SQL Server of the judges, which the variable below names for the driver, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns, and restarts a container with docker for --cold. The machine block is the site's: 30 W is an upper bound of the power draw of the machine under load (producers/README.md, The machine rate), and 0.2 USD per kWh is its price of electricity. extra.wholeFiles asks for every query as a whole file with its namespace, its imports and a type around the method.",
+      "key": "orm-convertor-2-5-1-tool",
+      "kind": "tool",
+      "channel": "tool",
+      "protocol": "orm-convertor-http",
+      "url": "http://localhost:5072/orm",
+      "version": "2.5.1",
+      "machine": {
+        "watts": 30,
+        "usdPerKwh": 0.2
+      },
+      "extra": {
+        "wholeFiles": true,
+        "urlNoSchema": "http://localhost:5073/orm",
+        "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",
+        "catalogSchema": "exp",
+        "readyUrl": "http://localhost:5072/orm/required-content",
+        "readyUrlNoSchema": "http://localhost:5073/orm/required-content",
+        "stopCommand": [
+          "docker",
+          "stop",
+          "experiments-tool-schema"
+        ],
+        "startCommand": [
+          "docker",
+          "start",
+          "experiments-tool-schema"
+        ],
+        "stopCommandNoSchema": [
+          "docker",
+          "stop",
+          "experiments-tool-no-schema"
+        ],
+        "startCommandNoSchema": [
+          "docker",
+          "start",
+          "experiments-tool-no-schema"
+        ],
+        "timeoutSeconds": 600
+      }
+    },
+    "deepseek-v4-1-flash-1214-api": {
+      "note": "DeepSeek V4.1 Flash 1214, a model with published weights (deepseek-ai/DeepSeek-V4.1-Flash-1214, MIT), over Chat Completions of OpenRouter, pinned to one host: the endpoint deepinfra/fp8 (DeepInfra, FP8, the form the weights are published in), with no fallback to another host and only where the host takes every parameter of the request (provider.only, allow_fallbacks, require_parameters). The host does not state which commit of the weights it serves; the repository stood at 1589ebaad349c28fa53ee02584ff0b48c1728522 on 2026-12-30. Settings of METHODOLOGY 9: no system prompt; the sampling the model card recommends, temperature 1.0 and top_p 1.0 (the vendor's own API says the temperature has no effect while the model thinks); effort high, the default of the model, written so that the request says it; the output cap at the maximum the endpoint lists, 393216, reasoning and answer together (the card asks for at least 256K). No seed: the attempts of a cell differ. No trainingCutoff: the vendor states none. reasoningField: the vendor's guide of the thinking mode says the reasoning of a turn must go back in every later request of a tool loop. Values read on 2026-12-30 from openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints (host, precision, cap, parameters, prices), openrouter.ai/docs/guides/routing/provider-selection and guides/best-practices/reasoning-tokens, the model card on huggingface.co and api-docs.deepseek.com/guides/thinking_mode. No request was sent with this file: its rehearsal is the first.",
+      "key": "deepseek-v4-1-flash-1214-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "openai",
+      "url": "https://openrouter.ai/api/v1",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "version": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "temperature": 1.0,
+      "maxTokens": 393216,
+      "effort": "high",
+      "apiKeyVariable": "OPENROUTER_API_KEY",
+      "prices": {
+        "date": "2026-12-30",
+        "source": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints",
+        "usdPerMillionIn": 0.098,
+        "usdPerMillionOut": 0.294
+      },
+      "extra": {
+        "top_p": 1.0,
+        "provider": {
+          "only": [
+            "deepinfra/fp8"
+          ],
+          "allow_fallbacks": false,
+          "require_parameters": true
+        },
+        "reasoningField": "reasoning",
+        "timeoutSeconds": 7200,
+        "maxToolCalls": 10
+      }
+    },
+    "qwen4-35b-a3b-api": {
+      "note": "Qwen4-35B-A3B, a model with published weights (Qwen/Qwen4-35B-A3B, Apache 2.0), over Chat Completions of OpenRouter, pinned to one host: the endpoint coreweave/bf16 (CoreWeave, BF16, the form the weights are published in), with no fallback to another host and only where the host takes every parameter of the request (provider.only, allow_fallbacks, require_parameters). The host does not state which commit of the weights it serves; the repository stood at c93e56b88723044caa5fb44d752795e41f7a0cc8 on 2026-12-30. Settings of METHODOLOGY 9: no system prompt; the sampling the model card gives for its thinking mode, temperature 1.0, top_p 0.95, top_k 20, presence_penalty 0, repetition_penalty 1 (its min_p 0 is not sent: the endpoint does not list the parameter, and 0 turns it off); effort high, the default of the model, written so that the request says it; the output cap 393216, reasoning and answer together: the 262144 and 131072 the card suggests for the two. No seed: the attempts of a cell differ. No trainingCutoff: the vendor states none. reasoningField: the model keeps the reasoning of earlier turns by default (preserve_thinking), so the reasoning of a turn goes back in every later request of a tool loop. Values read on 2026-12-30 from openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints (host, precision, cap, parameters, prices), openrouter.ai/docs/guides/routing/provider-selection and guides/best-practices/reasoning-tokens, and the model card on huggingface.co. No request was sent with this file: its rehearsal is the first.",
+      "key": "qwen4-35b-a3b-api",
+      "kind": "model",
+      "channel": "api",
+      "protocol": "openai",
+      "url": "https://openrouter.ai/api/v1",
+      "model": "qwen/qwen4-35b-a3b",
+      "version": "Qwen/Qwen4-35B-A3B",
+      "temperature": 1.0,
+      "maxTokens": 393216,
+      "effort": "high",
+      "apiKeyVariable": "OPENROUTER_API_KEY",
+      "prices": {
+        "date": "2026-12-30",
+        "source": "https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints",
+        "usdPerMillionIn": 0.06,
+        "usdPerMillionOut": 0.36
+      },
+      "extra": {
+        "top_p": 0.95,
+        "top_k": 20,
+        "presence_penalty": 0,
+        "repetition_penalty": 1,
+        "provider": {
+          "only": [
+            "coreweave/bf16"
+          ],
+          "allow_fallbacks": false,
+          "require_parameters": true
+        },
+        "reasoningField": "reasoning",
+        "timeoutSeconds": 7200,
+        "maxToolCalls": 10
+      }
+    }
+  },
+  "assistance": [
+    "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2026-12-30",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power; Docker VM with 4 processors and 11.7 GiB",
+      "tool": {
+        "producer": "orm-convertor-2-5-1-tool",
+        "version": "2.5.1",
+        "commit": "0f407fdcadc16f17336d77249e1ead721a4521b0",
+        "build": "image experiments-tool:2.5.1 (sha256:a30bbe17af9f3686ba338f5366bad9c1feedf482d798bf617086914126ee743c) built by tool/compose.yml from the release commit of the public repository",
+        "instances": "two containers of tool/compose.yml: tool-schema with its catalog in ExperimentsCatalog on the SQL Server of the judges, tool-no-schema without a catalog",
+        "attempts": "2026-12-30T07:03Z to 2026-12-30T07:06Z, before the attempts of the models, with --cold, alone"
+      },
+      "models": [
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "driver": "attempt 1.0.0, protocol openai, one attempt at a time in the random order of the seed of the run, each a loop of requests with the tools check and search_documentation; the reasoning of a turn sent back in the field reasoning",
+          "endpoint": "OpenRouter (https://openrouter.ai/api/v1), pinned to deepinfra/fp8 without a fallback; every chunk of every stream names the provider DeepInfra and the model deepseek/deepseek-v4.1-flash-1214",
+          "attempts": "2026-12-30T07:09Z to 2026-12-30T09:54Z",
+          "made": "42 of 42 attempts ok, none truncated, failed or refused: 205 requests, 99 calls of check, 177 of search_documentation; 2.76 hours, 1.23 USD at the list price"
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "driver": "attempt 1.0.0, protocol openai, one attempt at a time in the random order of the seed of the run, each a loop of requests with the tools check and search_documentation; the reasoning of a turn sent back in the field reasoning",
+          "endpoint": "OpenRouter (https://openrouter.ai/api/v1), pinned to coreweave/bf16 without a fallback; every chunk of every stream names the provider CoreWeave and the model qwen/qwen4-35b-a3b",
+          "attempts": "2026-12-30T09:54Z to 2026-12-30T12:48Z",
+          "made": "40 of 42 attempts ok, 2 truncated at the output cap, none failed or refused: 211 requests, 133 calls of check, 67 of search_documentation; 2.90 hours, 1.53 USD at the list price"
+        }
+      ],
+      "billed": "OpenRouter reports 1.72 USD used by the key for the run, against 2.75 USD at the list price in the ledger: both hosts bill the tokens read from their cache below the input price, and the ledger prices every input token at it (METHODOLOGY 8).",
+      "judges": {
+        "dotnet": "image experiments-judge-dotnet (sha256:77269198955e19f9765ed986f14f36ceb64047020ad7cc222105b329bac8c190), service judge-dotnet of judge/compose.yml",
+        "java": "image experiments-judge-java (sha256:69a94a84bbc2034296e701c5f1f46151306124c373dddd0815c2508f74bf1b44), service judge-java of judge/compose.yml",
+        "date": "by one judge tree on 2026-12-30: the attempts of the tool before the first request to a model, whose tool check starts the same judges; the attempts of the models after the last of them"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2026-12-30",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on, read after the last judging; no reading was taken before the attempts. The system stack of the tool on the machine was stopped. The attempts of the tool were made alone. During the attempts of the models an assistant session ran on the machine, and the judges that the tool check starts; whether the machine was in other use is not recorded."
+    }
+  ],
+  "deviations": [
+    "One attempt a cell for the two models, where METHODOLOGY 12 gives a model over api three: by decision of the operator, as in the runs that hold these cells in schema. The spread between the attempts of a cell is not measured.",
+    "Neither model has an attempt of schema over these cells in this run or in another: the variant tools is not yet compared with schema of the same producer (METHODOLOGY 4).",
+    "Three replies of qwen4-35b-a3b-api are empty, and each has a verdict at level 0. adversarial-model/Dapper-EclipseLink-M1 into EclipseLink and untranslatable/EFCore-Dapper-U2 into Dapper: the last request wrote 393 216 tokens of reasoning, the output cap, and no text (truncated). external/cofoundry-EFCore into Dapper: one request of 20 261 output tokens, all of them reasoning, ended with the finish reason stop, without a text and without a tool call (ok). They count as wrong translations, by decision of the operator; whether the model or the host ended the third is not known.",
+    "The 63 items that returned other rows (20 of orm-convertor-2-5-1-tool, 20 of deepseek-v4-1-flash-1214-api, 23 of qwen4-35b-a3b-api) were read on 2026-12-30 by two agents running Claude Opus 5.6, under the aliases r1 and r2, with the same readings: 40 yes and 23 no. No person read them. Both had one-line notes on earlier runs in their context. For four items of qwen4-35b-a3b-api (adversarial-model/NHibernate-Dapper-M1 into Dapper) the report says that the last check still showed other rows and that the cause was not found; both read it as yes."
+  ],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-1-tool": null,
+    "deepseek-v4-1-flash-1214-api": null,
+    "qwen4-35b-a3b-api": null
+  },
+  "judgings": [
+    {
+      "date": "2026-12-30",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 84
+    },
+    {
+      "date": "2026-12-30",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 168
+    }
+  ],
+  "raters": {
+    "r1": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    },
+    "r2": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    }
+  }
+}

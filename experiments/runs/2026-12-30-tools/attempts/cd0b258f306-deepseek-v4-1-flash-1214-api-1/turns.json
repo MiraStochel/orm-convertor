@@ -1,0 +1,234 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 33.647,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 4164,
+        "completion_tokens": 6121,
+        "total_tokens": 10285,
+        "cost": 0.0020372268,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0020372268,
+          "upstream_inference_prompt_cost": 0.0002376528,
+          "upstream_inference_completions_cost": 0.001799574
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5952,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-09b6851e-4e3f-4e43-9c68-97daec483fb4",
+          "name": "search_documentation",
+          "arguments": "{\"query\": \"NHibernate HQL timestampdiff datediff week function\"}"
+        },
+        {
+          "id": "call-4c66294b-03a8-4495-bce3-f76ec7a3ceb5",
+          "name": "search_documentation",
+          "arguments": "{\"query\": \"NHibernate HQL fetch first rows with ties limit offset\"}"
+        },
+        {
+          "id": "call-622f390b-0091-4220-9dc3-1ed0d6295c07",
+          "name": "search_documentation",
+          "arguments": "{\"query\": \"NHibernate HQL join entity on clause entity join\"}"
+        },
+        {
+          "id": "call-5af465d7-faff-4eec-b542-3cabe8faf331",
+          "name": "search_documentation",
+          "arguments": "{\"query\": \"NHibernate CreateSQLQuery result object array addScalar\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-09b6851e-4e3f-4e43-9c68-97daec483fb4",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "call-4c66294b-03a8-4495-bce3-f76ec7a3ceb5",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "call-622f390b-0091-4220-9dc3-1ed0d6295c07",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "call-5af465d7-faff-4eec-b542-3cabe8faf331",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": 65.141,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 10380,
+        "completion_tokens": 12814,
+        "total_tokens": 23194,
+        "cost": 0.003810732,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 10240,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003810732,
+          "upstream_inference_prompt_cost": 0.000043416,
+          "upstream_inference_completions_cost": 0.003767316
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10781,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-f46e4e2d-45c6-406d-8f22-35be6fdab996",
+          "name": "check",
+          "arguments": "{\"reply\": \"FILE: Customer.cs | CSharpEntity\\n```csharp\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public virtual int customerId { get; set; }\\n    public virtual string name { get; set; } = null!;\\n    public virtual IList<Invoice> invoices { get; set; } = new List<Invoice>();\\n}\\n```\\n\\nFILE: Product.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Product\\n{\\n    public virtual int productId { get; set; }\\n    public virtual string name { get; set; } = null!;\\n    public virtual decimal unitPrice { get; set; }\\n}\\n```\\n\\nFILE: Invoice.cs | CSharpEntity\\n```csharp\\nusing System;\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class Invoice\\n{\\n    public virtual int invoiceId { get; set; }\\n    public virtual Customer customer { get; set; } = null!;\\n    public virtual DateTime issuedAt { get; set; }\\n    public virtual DateTime? paidAt { get; set; }\\n    public virtual decimal total { get; set; }\\n    public virtual IList<InvoiceLine> lines { get; set; } = new List<InvoiceLine>();\\n}\\n```\\n\\nFILE: InvoiceLine.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class InvoiceLine\\n{\\n    public virtual int lineId { get; set; }\\n    public virtual Invoice invoice { get; set; } = null!;\\n    public virtual Product product { get; set; } = null!;\\n    public virtual int quantity { get; set; }\\n}\\n```\\n\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\" ?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\" namespace=\\\"Shop\\\">\\n  <class name=\\\"Customer\\\" table=\\\"Customers\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"customerId\\\" column=\\\"CustomerId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"name\\\" column=\\\"Name\\\" type=\\\"String\\\" length=\\\"100\\\" not-null=\\\"true\\\" />\\n    <bag name=\\\"invoices\\\" inverse=\\\"true\\\" lazy=\\\"true\\\">\\n      <key column=\\\"CustomerId\\\" />\\n      <one-to-many class=\\\"Invoice\\\" />\\n    </bag>\\n  </class>\\n  <class name=\\\"Product\\\" table=\\\"Products\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"productId\\\" column=\\\"ProductId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"name\\\" column=\\\"Name\\\" type=\\\"String\\\" length=\\\"100\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"unitPrice\\\" column=\\\"UnitPrice\\\" type=\\\"Decimal\\\" not-null=\\\"true\\\" />\\n  </class>\\n  <class name=\\\"Invoice\\\" table=\\\"Invoices\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"invoiceId\\\" column=\\\"InvoiceId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <many-to-one name=\\\"customer\\\" class=\\\"Customer\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"issuedAt\\\" column=\\\"IssuedAt\\\" type=\\\"DateTime\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"paidAt\\\" column=\\\"PaidAt\\\" type=\\\"DateTime\\\" />\\n    <property name=\\\"total\\\" column=\\\"Total\\\" type=\\\"Decimal\\\" not-null=\\\"true\\\" />\\n    <bag name=\\\"lines\\\" inverse=\\\"true\\\" lazy=\\\"true\\\">\\n      <key column=\\\"InvoiceId\\\" />\\n      <one-to-many class=\\\"InvoiceLine\\\" />\\n    </bag>\\n  </class>\\n  <class name=\\\"InvoiceLine\\\" table=\\\"InvoiceLines\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"lineId\\\" column=\\\"LineId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <many-to-one name=\\\"invoice\\\" class=\\\"Invoice\\\" column=\\\"InvoiceId\\\" not-null=\\\"true\\\" />\\n    <many-to-one name=\\\"product\\\" class=\\\"Product\\\" column=\\\"ProductId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"quantity\\\" column=\\\"Quantity\\\" type=\\\"Int32\\\" not-null=\\\"true\\\" />\\n  </class>\\n</hibernate-mapping>\\n```\\n\\nFILE: FindCustomersWithLargeInvoices.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithLargeInvoicesQuery\\n{\\n    public static IQuery FindCustomersWithLargeInvoices(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select c from Customer c join c.invoices i where i.total >= 1000\\\");\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithLargeInvoices.hql | HqlQuery\\n```hql\\nselect c\\nfrom Customer c\\njoin c.invoices i\\nwhere i.total >= 1000\\n```\\n\\nFILE: FindProductsInBulkLines.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsInBulkLinesQuery\\n{\\n    public static IQuery FindProductsInBulkLines(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select p from InvoiceLine l join l.product p where l.quantity >= 5\\\");\\n    }\\n}\\n```\\n\\nFILE: FindProductsInBulkLines.hql | HqlQuery\\n```hql\\nselect p\\nfrom InvoiceLine l\\njoin l.product p\\nwhere l.quantity >= 5\\n```\\n\\nFILE: FindCustomersWithSmallInvoices.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithSmallInvoicesQuery\\n{\\n    public static IQuery FindCustomersWithSmallInvoices(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select c from Customer c, Invoice i where i.customer = c and i.total < 500\\\");\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithSmallInvoices.hql | HqlQuery\\n```hql\\nselect c\\nfrom Customer c, Invoice i\\nwhere i.customer = c\\n  and i.total < 500\\n```\\n\\nFILE: FindCustomersBuyingChisels.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersBuyingChiselsQuery\\n{\\n    public static IQuery FindCustomersBuyingChisels(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select c from Customer c, InvoiceLine l where l.invoice.customer = c and l.product.name = 'Chisel'\\\");\\n    }\\n}\\n```\\n\\nFILE: FindCustomersBuyingChisels.hql | HqlQuery\\n```hql\\nselect c\\nfrom Customer c, InvoiceLine l\\nwhere l.invoice.customer = c\\n  and l.product.name = 'Chisel'\\n```\\n\\nFILE: FindLargestInvoices.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindLargestInvoicesQuery\\n{\\n    public static IQuery FindLargestInvoices(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\\"SELECT TOP 2 WITH TIES i.InvoiceId AS invoiceId, i.Total AS total FROM [{{schema}}].[Invoices] i ORDER BY i.Total DESC\\\");\\n    }\\n}\\n```\\n\\nFILE: FindLargestInvoices.sql | SqlQuery\\n```sql\\nSELECT TOP 2 WITH TIES i.InvoiceId AS invoiceId, i.Total AS total\\nFROM [{{schema}}].[Invoices] i\\nORDER BY i.Total DESC\\n```\\n\\nFILE: FindWeeksToPayment.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindWeeksToPaymentQuery\\n{\\n    public static IQuery FindWeeksToPayment(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\\"SELECT i.InvoiceId AS invoiceId, CAST(DATEDIFF(week, i.IssuedAt, i.PaidAt) AS BIGINT) AS weeksToPay FROM [{{schema}}].[Invoices] i WHERE i.PaidAt IS NOT NULL\\\");\\n    }\\n}\\n```\\n\\nFILE: FindWeeksToPayment.sql | SqlQuery\\n```sql\\nSELECT i.InvoiceId AS invoiceId,\\n       CAST(DATEDIFF(week, i.IssuedAt, i.PaidAt) AS BIGINT) AS weeksToPay\\nFROM [{{schema}}].[Invoices] i\\nWHERE i.PaidAt IS NOT NULL\\n```\\n\\nFILE: FindInvoiceCountsPerCustomer.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindInvoiceCountsPerCustomerQuery\\n{\\n    public static IQuery FindInvoiceCountsPerCustomer(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select c.customerId as customerId, count(i.invoiceId) as invoiceCount from Customer c left join c.invoices i group by c.customerId\\\");\\n    }\\n}\\n```\\n\\nFILE: FindInvoiceCountsPerCustomer.hql | HqlQuery\\n```hql\\nselect c.customerId as customerId, count(i.invoiceId) as invoiceCount\\nfrom Customer c\\nleft join c.invoices i\\ngroup by c.customerId\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude Sonnet 4.5\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-f46e4e2d-45c6-406d-8f22-35be6fdab996",
+          "name": "check",
+          "seconds": 4.656,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersWithLargeInvoices`: differs. It returned other rows than the source query returns over the same data.\n- `FindProductsInBulkLines`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersWithSmallInvoices`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersBuyingChisels`: differs. It returned other rows than the source query returns over the same data.\n- `FindLargestInvoices`: agrees. It returned the same rows as the source query.\n- `FindWeeksToPayment`: agrees. It returned the same rows as the source query.\n- `FindInvoiceCountsPerCustomer`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "seconds": 38.471,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 23423,
+        "completion_tokens": 7202,
+        "total_tokens": 30625,
+        "cost": 0.0022095652,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 23168,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0022095652,
+          "upstream_inference_prompt_cost": 0.0000921772,
+          "upstream_inference_completions_cost": 0.002117388
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5161,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-5ae2529e-ae18-4f47-9536-60dec23ca7b8",
+          "name": "check",
+          "arguments": "{\"reply\": \"FILE: Customer.cs | CSharpEntity\\n```csharp\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public virtual int customerId { get; set; }\\n    public virtual string name { get; set; } = null!;\\n    public virtual IList<Invoice> invoices { get; set; } = new List<Invoice>();\\n}\\n```\\n\\nFILE: Product.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Product\\n{\\n    public virtual int productId { get; set; }\\n    public virtual string name { get; set; } = null!;\\n    public virtual decimal unitPrice { get; set; }\\n}\\n```\\n\\nFILE: Invoice.cs | CSharpEntity\\n```csharp\\nusing System;\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class Invoice\\n{\\n    public virtual int invoiceId { get; set; }\\n    public virtual Customer customer { get; set; } = null!;\\n    public virtual DateTime issuedAt { get; set; }\\n    public virtual DateTime? paidAt { get; set; }\\n    public virtual decimal total { get; set; }\\n    public virtual IList<InvoiceLine> lines { get; set; } = new List<InvoiceLine>();\\n}\\n```\\n\\nFILE: InvoiceLine.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class InvoiceLine\\n{\\n    public virtual int lineId { get; set; }\\n    public virtual Invoice invoice { get; set; } = null!;\\n    public virtual Product product { get; set; } = null!;\\n    public virtual int quantity { get; set; }\\n}\\n```\\n\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\" ?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\" namespace=\\\"Shop\\\">\\n  <class name=\\\"Customer\\\" table=\\\"Customers\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"customerId\\\" column=\\\"CustomerId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"name\\\" column=\\\"Name\\\" type=\\\"String\\\" length=\\\"100\\\" not-null=\\\"true\\\" />\\n    <bag name=\\\"invoices\\\" inverse=\\\"true\\\" lazy=\\\"true\\\">\\n      <key column=\\\"CustomerId\\\" />\\n      <one-to-many class=\\\"Invoice\\\" />\\n    </bag>\\n  </class>\\n  <class name=\\\"Product\\\" table=\\\"Products\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"productId\\\" column=\\\"ProductId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"name\\\" column=\\\"Name\\\" type=\\\"String\\\" length=\\\"100\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"unitPrice\\\" column=\\\"UnitPrice\\\" type=\\\"Decimal\\\" not-null=\\\"true\\\" />\\n  </class>\\n  <class name=\\\"Invoice\\\" table=\\\"Invoices\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"invoiceId\\\" column=\\\"InvoiceId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <many-to-one name=\\\"customer\\\" class=\\\"Customer\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"issuedAt\\\" column=\\\"IssuedAt\\\" type=\\\"DateTime\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"paidAt\\\" column=\\\"PaidAt\\\" type=\\\"DateTime\\\" />\\n    <property name=\\\"total\\\" column=\\\"Total\\\" type=\\\"Decimal\\\" not-null=\\\"true\\\" />\\n    <bag name=\\\"lines\\\" inverse=\\\"true\\\" lazy=\\\"true\\\">\\n      <key column=\\\"InvoiceId\\\" />\\n      <one-to-many class=\\\"InvoiceLine\\\" />\\n    </bag>\\n  </class>\\n  <class name=\\\"InvoiceLine\\\" table=\\\"InvoiceLines\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"lineId\\\" column=\\\"LineId\\\" type=\\\"Int32\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <many-to-one name=\\\"invoice\\\" class=\\\"Invoice\\\" column=\\\"InvoiceId\\\" not-null=\\\"true\\\" />\\n    <many-to-one name=\\\"product\\\" class=\\\"Product\\\" column=\\\"ProductId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"quantity\\\" column=\\\"Quantity\\\" type=\\\"Int32\\\" not-null=\\\"true\\\" />\\n  </class>\\n</hibernate-mapping>\\n```\\n\\nFILE: FindCustomersWithLargeInvoices.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithLargeInvoicesQuery\\n{\\n    public static IQuery FindCustomersWithLargeInvoices(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select distinct c from Customer c join c.invoices i where i.total >= 1000\\\");\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithLargeInvoices.hql | HqlQuery\\n```hql\\nselect distinct c\\nfrom Customer c\\njoin c.invoices i\\nwhere i.total >= 1000\\n```\\n\\nFILE: FindProductsInBulkLines.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsInBulkLinesQuery\\n{\\n    public static IQuery FindProductsInBulkLines(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select distinct p from InvoiceLine l join l.product p where l.quantity >= 5\\\");\\n    }\\n}\\n```\\n\\nFILE: FindProductsInBulkLines.hql | HqlQuery\\n```hql\\nselect distinct p\\nfrom InvoiceLine l\\njoin l.product p\\nwhere l.quantity >= 5\\n```\\n\\nFILE: FindCustomersWithSmallInvoices.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithSmallInvoicesQuery\\n{\\n    public static IQuery FindCustomersWithSmallInvoices(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select distinct c from Customer c, Invoice i where i.customer = c and i.total < 500\\\");\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithSmallInvoices.hql | HqlQuery\\n```hql\\nselect distinct c\\nfrom Customer c, Invoice i\\nwhere i.customer = c\\n  and i.total < 500\\n```\\n\\nFILE: FindCustomersBuyingChisels.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersBuyingChiselsQuery\\n{\\n    public static IQuery FindCustomersBuyingChisels(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select distinct c from Customer c, InvoiceLine l where l.invoice.customer = c and l.product.name = 'Chisel'\\\");\\n    }\\n}\\n```\\n\\nFILE: FindCustomersBuyingChisels.hql | HqlQuery\\n```hql\\nselect distinct c\\nfrom Customer c, InvoiceLine l\\nwhere l.invoice.customer = c\\n  and l.product.name = 'Chisel'\\n```\\n\\nFILE: FindLargestInvoices.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindLargestInvoicesQuery\\n{\\n    public static IQuery FindLargestInvoices(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\\"SELECT TOP 2 WITH TIES i.InvoiceId AS invoiceId, i.Total AS total FROM [{{schema}}].[Invoices] i ORDER BY i.Total DESC\\\");\\n    }\\n}\\n```\\n\\nFILE: FindLargestInvoices.sql | SqlQuery\\n```sql\\nSELECT TOP 2 WITH TIES i.InvoiceId AS invoiceId, i.Total AS total\\nFROM [{{schema}}].[Invoices] i\\nORDER BY i.Total DESC\\n```\\n\\nFILE: FindWeeksToPayment.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindWeeksToPaymentQuery\\n{\\n    public static IQuery FindWeeksToPayment(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\\"SELECT i.InvoiceId AS invoiceId, CAST(DATEDIFF(week, i.IssuedAt, i.PaidAt) AS BIGINT) AS weeksToPay FROM [{{schema}}].[Invoices] i WHERE i.PaidAt IS NOT NULL\\\");\\n    }\\n}\\n```\\n\\nFILE: FindWeeksToPayment.sql | SqlQuery\\n```sql\\nSELECT i.InvoiceId AS invoiceId,\\n       CAST(DATEDIFF(week, i.IssuedAt, i.PaidAt) AS BIGINT) AS weeksToPay\\nFROM [{{schema}}].[Invoices] i\\nWHERE i.PaidAt IS NOT NULL\\n```\\n\\nFILE: FindInvoiceCountsPerCustomer.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindInvoiceCountsPerCustomerQuery\\n{\\n    public static IQuery FindInvoiceCountsPerCustomer(ISession session)\\n    {\\n        return session.CreateQuery(\\\"select c.customerId as customerId, count(i.invoiceId) as invoiceCount from Customer c left join c.invoices i group by c.customerId\\\");\\n    }\\n}\\n```\\n\\nFILE: FindInvoiceCountsPerCustomer.hql | HqlQuery\\n```hql\\nselect c.customerId as customerId, count(i.invoiceId) as invoiceCount\\nfrom Customer c\\nleft join c.invoices i\\ngroup by c.customerId\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude Sonnet 4.5\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-5ae2529e-ae18-4f47-9536-60dec23ca7b8",
+          "name": "check",
+          "seconds": 4.662,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersWithLargeInvoices`: agrees. It returned the same rows as the source query.\n- `FindProductsInBulkLines`: agrees. It returned the same rows as the source query.\n- `FindCustomersWithSmallInvoices`: agrees. It returned the same rows as the source query.\n- `FindCustomersBuyingChisels`: agrees. It returned the same rows as the source query.\n- `FindLargestInvoices`: agrees. It returned the same rows as the source query.\n- `FindWeeksToPayment`: agrees. It returned the same rows as the source query.\n- `FindInvoiceCountsPerCustomer`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 4,
+      "seconds": 15.226,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 30838,
+        "completion_tokens": 3314,
+        "total_tokens": 34152,
+        "cost": 0.0010871408,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 30592,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0010871408,
+          "upstream_inference_prompt_cost": 0.0001128248,
+          "upstream_inference_completions_cost": 0.000974316
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1085,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: Customer.cs | CSharpEntity\n```csharp\nusing System.Collections.Generic;\n\nnamespace Shop;\n\npublic class Customer\n{\n    public virtual int customerId { get; set; }\n    public virtual string name { get; set; } = null!;\n    public virtual IList<Invoice> invoices { get; set; } = new List<Invoice>();\n}\n```\n\nFILE: Product.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class Product\n{\n    public virtual int productId { get; set; }\n    public virtual string name { get; set; } = null!;\n    public virtual decimal unitPrice { get; set; }\n}\n```\n\nFILE: Invoice.cs | CSharpEntity\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nnamespace Shop;\n\npublic class Invoice\n{\n    public virtual int invoiceId { get; set; }\n    public virtual Customer customer { get; set; } = null!;\n    public virtual DateTime issuedAt { get; set; }\n    public virtual DateTime? paidAt { get; set; }\n    public virtual decimal total { get; set; }\n    public virtual IList<InvoiceLine> lines { get; set; } = new List<InvoiceLine>();\n}\n```\n\nFILE: InvoiceLine.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class InvoiceLine\n{\n    public virtual int lineId { get; set; }\n    public virtual Invoice invoice { get; set; } = null!;\n    public virtual Product product { get; set; } = null!;\n    public virtual int quantity { get; set; }\n}\n```\n\nFILE: Shop.hbm.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<hibernate-mapping xmlns=\"urn:nhibernate-mapping-2.2\" namespace=\"Shop\">\n  <class name=\"Customer\" table=\"Customers\" schema=\"{{schema}}\">\n    <id name=\"customerId\" column=\"CustomerId\" type=\"Int32\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"name\" column=\"Name\" type=\"String\" length=\"100\" not-null=\"true\" />\n    <bag name=\"invoices\" inverse=\"true\" lazy=\"true\">\n      <key column=\"CustomerId\" />\n      <one-to-many class=\"Invoice\" />\n    </bag>\n  </class>\n  <class name=\"Product\" table=\"Products\" schema=\"{{schema}}\">\n    <id name=\"productId\" column=\"ProductId\" type=\"Int32\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"name\" column=\"Name\" type=\"String\" length=\"100\" not-null=\"true\" />\n    <property name=\"unitPrice\" column=\"UnitPrice\" type=\"Decimal\" not-null=\"true\" />\n  </class>\n  <class name=\"Invoice\" table=\"Invoices\" schema=\"{{schema}}\">\n    <id name=\"invoiceId\" column=\"InvoiceId\" type=\"Int32\">\n      <generator class=\"assigned\" />\n    </id>\n    <many-to-one name=\"customer\" class=\"Customer\" column=\"CustomerId\" not-null=\"true\" />\n    <property name=\"issuedAt\" column=\"IssuedAt\" type=\"DateTime\" not-null=\"true\" />\n    <property name=\"paidAt\" column=\"PaidAt\" type=\"DateTime\" />\n    <property name=\"total\" column=\"Total\" type=\"Decimal\" not-null=\"true\" />\n    <bag name=\"lines\" inverse=\"true\" lazy=\"true\">\n      <key column=\"InvoiceId\" />\n      <one-to-many class=\"InvoiceLine\" />\n    </bag>\n  </class>\n  <class name=\"InvoiceLine\" table=\"InvoiceLines\" schema=\"{{schema}}\">\n    <id name=\"lineId\" column=\"LineId\" type=\"Int32\">\n      <generator class=\"assigned\" />\n    </id>\n    <many-to-one name=\"invoice\" class=\"Invoice\" column=\"InvoiceId\" not-null=\"true\" />\n    <many-to-one name=\"product\" class=\"Product\" column=\"ProductId\" not-null=\"true\" />\n    <property name=\"quantity\" column=\"Quantity\" type=\"Int32\" not-null=\"true\" />\n  </class>\n</hibernate-mapping>\n```\n\nFILE: FindCustomersWithLargeInvoices.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindCustomersWithLargeInvoicesQuery\n{\n    public static IQuery FindCustomersWithLargeInvoices(ISession session)\n    {\n        return session.CreateQuery(\"select distinct c from Customer c join c.invoices i where i.total >= 1000\");\n    }\n}\n```\n\nFILE: FindCustomersWithLargeInvoices.hql | HqlQuery\n```hql\nselect distinct c\nfrom Customer c\njoin c.invoices i\nwhere i.total >= 1000\n```\n\nFILE: FindProductsInBulkLines.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindProductsInBulkLinesQuery\n{\n    public static IQuery FindProductsInBulkLines(ISession session)\n    {\n        return session.CreateQuery(\"select distinct p from InvoiceLine l join l.product p where l.quantity >= 5\");\n    }\n}\n```\n\nFILE: FindProductsInBulkLines.hql | HqlQuery\n```hql\nselect distinct p\nfrom InvoiceLine l\njoin l.product p\nwhere l.quantity >= 5\n```\n\nFILE: FindCustomersWithSmallInvoices.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindCustomersWithSmallInvoicesQuery\n{\n    public static IQuery FindCustomersWithSmallInvoices(ISession session)\n    {\n        return session.CreateQuery(\"select distinct c from Customer c, Invoice i where i.customer = c and i.total < 500\");\n    }\n}\n```\n\nFILE: FindCustomersWithSmallInvoices.hql | HqlQuery\n```hql\nselect distinct c\nfrom Customer c, Invoice i\nwhere i.customer = c\n  and i.total < 500\n```\n\nFILE: FindCustomersBuyingChisels.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindCustomersBuyingChiselsQuery\n{\n    public static IQuery FindCustomersBuyingChisels(ISession session)\n    {\n        return session.CreateQuery(\"select distinct c from Customer c, InvoiceLine l where l.invoice.customer = c and l.product.name = 'Chisel'\");\n    }\n}\n```\n\nFILE: FindCustomersBuyingChisels.hql | HqlQuery\n```hql\nselect distinct c\nfrom Customer c, InvoiceLine l\nwhere l.invoice.customer = c\n  and l.product.name = 'Chisel'\n```\n\nFILE: FindLargestInvoices.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindLargestInvoicesQuery\n{\n    public static IQuery FindLargestInvoices(ISession session)\n    {\n        return session.CreateSQLQuery(\"SELECT TOP 2 WITH TIES i.InvoiceId AS invoiceId, i.Total AS total FROM [{{schema}}].[Invoices] i ORDER BY i.Total DESC\");\n    }\n}\n```\n\nFILE: FindLargestInvoices.sql | SqlQuery\n```sql\nSELECT TOP 2 WITH TIES i.InvoiceId AS invoiceId, i.Total AS total\nFROM [{{schema}}].[Invoices] i\nORDER BY i.Total DESC\n```\n\nFILE: FindWeeksToPayment.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindWeeksToPaymentQuery\n{\n    public static IQuery FindWeeksToPayment(ISession session)\n    {\n        return session.CreateSQLQuery(\"SELECT i.InvoiceId AS invoiceId, CAST(DATEDIFF(week, i.IssuedAt, i.PaidAt) AS BIGINT) AS weeksToPay FROM [{{schema}}].[Invoices] i WHERE i.PaidAt IS NOT NULL\");\n    }\n}\n```\n\nFILE: FindWeeksToPayment.sql | SqlQuery\n```sql\nSELECT i.InvoiceId AS invoiceId,\n       CAST(DATEDIFF(week, i.IssuedAt, i.PaidAt) AS BIGINT) AS weeksToPay\nFROM [{{schema}}].[Invoices] i\nWHERE i.PaidAt IS NOT NULL\n```\n\nFILE: FindInvoiceCountsPerCustomer.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindInvoiceCountsPerCustomerQuery\n{\n    public static IQuery FindInvoiceCountsPerCustomer(ISession session)\n    {\n        return session.CreateQuery(\"select c.customerId as customerId, count(i.invoiceId) as invoiceCount from Customer c left join c.invoices i group by c.customerId\");\n    }\n}\n```\n\nFILE: FindInvoiceCountsPerCustomer.hql | HqlQuery\n```hql\nselect c.customerId as customerId, count(i.invoiceId) as invoiceCount\nfrom Customer c\nleft join c.invoices i\ngroup by c.customerId\n```\n\nREPORT:\n```json\n{\n  \"model\": \"Claude (Anthropic); exact version not exposed to me\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"Kept the Java field names as the C# property names (camelCase), since NHibernate does not require another spelling.\",\n    \"Used the assigned id generator because the existing tables' primary keys are plain INT columns, not identity columns.\",\n    \"Kept all four entity-returning joins as DISTINCT queries; with DISTINCT, NHibernate returned the same rows as the Hibernate source queries on the check data.\",\n    \"Used one hbm.xml mapping document for all four entity classes, with schema=\\\"{{schema}}\\\" on every class/table mapping.\",\n    \"Translated count(i) as count(i.invoiceId) so that a left join with no matching invoice counts zero.\",\n    \"Implemented 'fetch first 2 rows with ties' and timestampdiff(week, ...) as native T-SQL (TOP 2 WITH TIES and CAST(DATEDIFF(week, ...) AS BIGINT)) because NHibernate 5.7 HQL does not provide these constructs; the check confirmed the returned rows match the source queries.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

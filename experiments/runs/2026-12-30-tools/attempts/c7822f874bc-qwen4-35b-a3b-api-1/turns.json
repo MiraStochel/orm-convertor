@@ -1,0 +1,443 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 18.784,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3488,
+        "completion_tokens": 3302,
+        "total_tokens": 6790,
+        "cost": 0.001398,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001398,
+          "upstream_inference_prompt_cost": 0.00020928,
+          "upstream_inference_completions_cost": 0.00118872
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3254,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-12700dbe-3a65-4ce8-8da5-cc8c9a69940f",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"enum property mapping column type\"}"
+        },
+        {
+          "id": "call-c33755d2-8f33-418b-90cd-af69b3f1bf25",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"Query multiple mapping class parameters anonymous object\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-12700dbe-3a65-4ce8-8da5-cc8c9a69940f",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "Passages of the Dapper 2.1.79 documentation, the best match first:\n\n### Excerpt 1: Readme.md - Dapper - a simple object mapper for .Net > Type Switching Per Row\n\n```csharp\nvar shapes = new List<IShape>();\nusing (var reader = connection.ExecuteReader(\"select * from Shapes\"))\n{\n    // Generate a row parser for each type you expect.\n    // The generic type <IShape> is what the parser will return.\n    // The argument (typeof(*)) is the concrete type to parse.\n    var circleParser = reader.GetRowParser<IShape>(typeof(Circle));\n    var squareParser = reader.GetRowParser<IShape>(typeof(Square));\n    var triangleParser = reader.GetRowParser<IShape>(typeof(Triangle));\n\n    var typeColumnIndex = reader.GetOrdinal(\"Type\");\n\n    while (reader.Read())\n    {\n        IShape shape;\n        var type = (ShapeType)reader.GetInt32(typeColumnIndex);\n        switch (type)\n        {\n            case ShapeType.Circle:\n            \tshape = circleParser(reader);\n            \tbreak;\n            case ShapeType.Square:\n            \tshape = squareParser(reader);\n            \tbreak;\n            case ShapeType.Triangle:\n            \tshape = triangleParser(reader);\n            \tbreak;\n            default:\n            \tthrow new NotImplementedException();\n        }\n\n      \tshapes.Add(shape);\n    }\n}\n```\n\n### Excerpt 2: Readme.md - Dapper - a simple object mapper for .Net > Multi Mapping\n\nDapper allows you to map a single row to multiple objects. This is a key feature if you want to avoid extraneous querying and eager load associations.\n\nExample:\n\nConsider 2 classes: `Post` and `User`\n\n```csharp\nclass Post\n{\n    public int Id { get; set; }\n    public string Title { get; set; }\n    public string Content { get; set; }\n    public User Owner { get; set; }\n}\n\nclass User\n{\n    public int Id { get; set; }\n    public string Name { get; set; }\n}\n```\n\nNow let us say that we want to map a query that joins both the posts and the users table. Until now if we needed to combine the result of 2 queries, we'd need a new object to express it but it makes more sense in this case to put the `User` object inside the `Post` object.\n\nThis is the use case for multi mapping. You tell dapper that the query returns a `Post` and a `User` object and then give it a function describing what you want to do with each of the rows containing both a `Post` and a `User` object. In our case, we want to take the user object and put it inside the post object. So we write the function:\n\n```csharp\n(post, user) => { post.Owner = user; return post; }\n```\n\nThe 3 type arguments to the `Query` method specify what objects dapper should use to deserialize the row and what is going to be returned. We're going to interpret both rows as a combination of `Post` and `User` and we're returning back a `Post` object. Hence the type declaration becomes\n\n```csharp\n<Post, User, Post>\n```\n\n### Excerpt 3: Readme.md - Dapper - a simple object mapper for .Net > Parameterized queries\n\nParameters are usually passed in as anonymous classes. This allows you to name your parameters easily and gives you the ability to simply cut-and-paste SQL snippets and run them in your db platform's Query analyzer.\n\n```csharp\nnew {A = 1, B = \"b\"} // A will be mapped to the param @A, B to the param @B\n```\n\nParameters can also be built up dynamically using the DynamicParameters class. This allows for building a dynamic SQL statement while still using parameters for safety and performance.\n\n```csharp\nvar sqlPredicates = new List<string>();\nvar queryParams = new DynamicParameters();\nif (boolExpression)\n{\n    sqlPredicates.Add(\"column1 = @param1\");\n    queryParams.Add(\"param1\", dynamicValue1, System.Data.DbType.Guid);\n} else {\n    sqlPredicates.Add(\"column2 = @param2\");\n    queryParams.Add(\"param2\", dynamicValue2, System.Data.DbType.String);\n}\n```\n\nDynamicParameters also supports copying multiple parameters from existing objects of different types.\n\n```csharp\nvar queryParams = new DynamicParameters(objectOfType1);\nqueryParams.AddDynamicParams(objectOfType2);\n```\n\nWhen an object that implements the `IDynamicParameters` interface passed into `Execute` or `Query` functions, parameter values will be extracted via this interface. Obviously, the most likely object class to use for this purpose would be the built-in `DynamicParameters` class.\n\n### Excerpt 4: Readme.md - Dapper - a simple object mapper for .Net > User Defined Variables in MySQL/MariaDB\n\nIn order to use Non-parameter SQL variables with MySql Connector, you have to add the following option to your connection string:\n\n`Allow User Variables=True`\n\nMake sure you don't provide Dapper with a property to map.\n\n### Excerpt 5: Readme.md - Dapper - a simple object mapper for .Net > Stored Procedures\n\nDapper fully supports stored procs:\n\n```csharp\nvar user = cnn.Query<User>(\"spGetUser\", new {Id = 1},\n        commandType: CommandType.StoredProcedure).SingleOrDefault();\n```\n\nIf you want something more fancy, you can do:\n\n```csharp\nvar p = new DynamicParameters();\np.Add(\"@a\", 11);\np.Add(\"@b\", dbType: DbType.Int32, direction: ParameterDirection.Output);\np.Add(\"@c\", dbType: DbType.Int32, direction: ParameterDirection.ReturnValue);\n\ncnn.Execute(\"spMagicProc\", p, commandType: CommandType.StoredProcedure);\n\nint b = p.Get<int>(\"@b\");\nint c = p.Get<int>(\"@c\");\n```\n\n### Excerpt 6: Readme.md - Dapper - a simple object mapper for .Net > Execute a query and map it to a list of typed objects\n\n```csharp\npublic class Dog\n{\n    public int? Age { get; set; }\n    public Guid Id { get; set; }\n    public string Name { get; set; }\n    public float? Weight { get; set; }\n\n    public int IgnoredProperty { get { return 1; } }\n}\n\nvar guid = Guid.NewGuid();\nvar dog = connection.Query<Dog>(\"select Age = @Age, Id = @Id\", new { Age = (int?)null, Id = guid });\n\nAssert.Equal(1,dog.Count());\nAssert.Null(dog.First().Age);\nAssert.Equal(guid, dog.First().Id);\n```"
+        },
+        {
+          "id": "call-c33755d2-8f33-418b-90cd-af69b3f1bf25",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "Passages of the Dapper 2.1.79 documentation, the best match first:\n\n### Excerpt 1: Readme.md - Dapper - a simple object mapper for .Net > Parameterized queries\n\nParameters are usually passed in as anonymous classes. This allows you to name your parameters easily and gives you the ability to simply cut-and-paste SQL snippets and run them in your db platform's Query analyzer.\n\n```csharp\nnew {A = 1, B = \"b\"} // A will be mapped to the param @A, B to the param @B\n```\n\nParameters can also be built up dynamically using the DynamicParameters class. This allows for building a dynamic SQL statement while still using parameters for safety and performance.\n\n```csharp\nvar sqlPredicates = new List<string>();\nvar queryParams = new DynamicParameters();\nif (boolExpression)\n{\n    sqlPredicates.Add(\"column1 = @param1\");\n    queryParams.Add(\"param1\", dynamicValue1, System.Data.DbType.Guid);\n} else {\n    sqlPredicates.Add(\"column2 = @param2\");\n    queryParams.Add(\"param2\", dynamicValue2, System.Data.DbType.String);\n}\n```\n\nDynamicParameters also supports copying multiple parameters from existing objects of different types.\n\n```csharp\nvar queryParams = new DynamicParameters(objectOfType1);\nqueryParams.AddDynamicParams(objectOfType2);\n```\n\nWhen an object that implements the `IDynamicParameters` interface passed into `Execute` or `Query` functions, parameter values will be extracted via this interface. Obviously, the most likely object class to use for this purpose would be the built-in `DynamicParameters` class.\n\n### Excerpt 2: Readme.md - Dapper - a simple object mapper for .Net > Multi Mapping\n\nDapper allows you to map a single row to multiple objects. This is a key feature if you want to avoid extraneous querying and eager load associations.\n\nExample:\n\nConsider 2 classes: `Post` and `User`\n\n```csharp\nclass Post\n{\n    public int Id { get; set; }\n    public string Title { get; set; }\n    public string Content { get; set; }\n    public User Owner { get; set; }\n}\n\nclass User\n{\n    public int Id { get; set; }\n    public string Name { get; set; }\n}\n```\n\nNow let us say that we want to map a query that joins both the posts and the users table. Until now if we needed to combine the result of 2 queries, we'd need a new object to express it but it makes more sense in this case to put the `User` object inside the `Post` object.\n\nThis is the use case for multi mapping. You tell dapper that the query returns a `Post` and a `User` object and then give it a function describing what you want to do with each of the rows containing both a `Post` and a `User` object. In our case, we want to take the user object and put it inside the post object. So we write the function:\n\n```csharp\n(post, user) => { post.Owner = user; return post; }\n```\n\nThe 3 type arguments to the `Query` method specify what objects dapper should use to deserialize the row and what is going to be returned. We're going to interpret both rows as a combination of `Post` and `User` and we're returning back a `Post` object. Hence the type declaration becomes\n\n```csharp\n<Post, User, Post>\n```\n\n### Excerpt 3: Readme.md - Dapper - a simple object mapper for .Net > Features\n\nDapper is a NuGet library that you can add in to your project that will enhance your ADO.NET connections via\nextension methods on your `DbConnection` instance. This provides a simple and efficient API for invoking SQL, with support for both synchronous and\nasynchronous data access, and allows both buffered and non-buffered queries.\n\nIt provides multiple helpers, but the key APIs are:\n\n```csharp\n// insert/update/delete etc\nvar count  = connection.Execute(sql [, args]);\n\n// multi-row query\nIEnumerable<T> rows = connection.Query<T>(sql [, args]);\n\n// single-row query ({Single|First}[OrDefault])\nT row = connection.QuerySingle<T>(sql [, args]);\n```\n\nwhere `args` can be (among other things):\n\n- a simple POCO (including anonyomous types) for named parameters\n- a `Dictionary<string,object>`\n- a `DynamicParameters` instance\n\n### Excerpt 4: Readme.md - Dapper - a simple object mapper for .Net > Multiple Results\n\nDapper allows you to process multiple result grids in a single query.\n\nExample:\n\n```csharp\nvar sql =\n@\"\nselect * from Customers where CustomerId = @id\nselect * from Orders where CustomerId = @id\nselect * from Returns where CustomerId = @id\";\n\nusing (var multi = connection.QueryMultiple(sql, new {id=selectedId}))\n{\n   var customer = multi.Read<Customer>().Single();\n   var orders = multi.Read<Order>().ToList();\n   var returns = multi.Read<Return>().ToList();\n   ...\n}\n```"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": 6.474,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 9429,
+        "completion_tokens": 1462,
+        "total_tokens": 10891,
+        "cost": 0.00109206,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00109206,
+          "upstream_inference_prompt_cost": 0.00056574,
+          "upstream_inference_completions_cost": 0.00052632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 47,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-30214279-eeaa-4046-951a-b5715c7711b8",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; }\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n\\npublic enum ShipmentStatus\\n{\\n    Pending = 0,\\n    Shipped = 1,\\n    Delivered = 2\\n}\\n\\npublic class ShopShipment\\n{\\n    public int ShipmentId { get; set; }\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public ShipmentStatus Status { get; set; }\\n    public DateTime? ShippedAt { get; set; }\\n}\\n```\\n\\nFILE: FindShipmentsOfOrder.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindShipmentsOfOrder\\n{\\n    public static List<ShopShipment> FindShipmentsOfOrder(IDbConnection connection, int companyId, int orderId)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\\\";\\n        return connection.Query<ShopShipment>(sql, new { companyId, orderId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindDeliveredShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindDeliveredShipments\\n{\\n    public static List<ShopShipment> FindDeliveredShipments()\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] = @status\\\";\\n        return connection_Query(sql, new { status = (int)ShipmentStatus.Delivered });\\n    }\\n\\n    private static List<ShopShipment> connection_Query(string sql, object parameters)\\n    {\\n        throw new System.NotImplementedException();\\n    }\\n}\\n```\\n\\nFILE: FindUnshippedShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindUnshippedShipments\\n{\\n    public static List<ShopShipment> FindUnshippedShipments()\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] < @shipped\\\";\\n        return connection.Query<ShopShipment>(sql, new { shipped = (int)ShipmentStatus.Shipped }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindAllOrdersOfCustomer.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindAllOrdersOfCustomer\\n{\\n    public static List<ShopOrder> FindAllOrdersOfCustomer(IDbConnection connection, int customerId)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [CustomerId] = @customerId\\\";\\n        return connection.Query<ShopOrder>(sql, new { customerId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindRecentOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindRecentOrders\\n{\\n    public static List<ShopOrder> FindRecentOrders(IDbConnection connection, DateTime since)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [PlacedAt] >= @since\\\";\\n        return connection.Query<ShopOrder>(sql, new { since }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindFirstOpenOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindFirstOpenOrders\\n{\\n    public static List<ShopOrder> FindFirstOpenOrders(IDbConnection connection, int count)\\n    {\\n        const string sql = \\\"SELECT TOP (@count) [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [IsCancelled] = 0 \\\" +\\n                           \\\"ORDER BY [PlacedAt]\\\";\\n        return connection.Query<ShopOrder>(sql, new { count }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithNotes.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithNotes\\n{\\n    public static List<ShopCustomer> FindCustomersWithNotes()\\n    {\\n        const string sql = \\\"SELECT [CustomerId], [Name], [Notes] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopCustomers] \\\" +\\n                           \\\"WHERE [Notes] IS NOT NULL\\\";\\n        return connection.Query<ShopCustomer>(sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-30214279-eeaa-4046-951a-b5715c7711b8",
+          "name": "check",
+          "seconds": 3.429,
+          "content": "The check gave the verdict `not compiled` and reached level 1 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework:\n- FindAllOrdersOfCustomer.query.cs(9,35): error CS0542: 'FindAllOrdersOfCustomer': member names cannot be the same as their enclosing type\n- FindCustomersWithNotes.query.cs(9,38): error CS0542: 'FindCustomersWithNotes': member names cannot be the same as their enclosing type\n- FindCustomersWithNotes.query.cs(14,16): error CS0103: The name 'connection' does not exist in the current context\n- FindDeliveredShipments.query.cs(9,38): error CS0542: 'FindDeliveredShipments': member names cannot be the same as their enclosing type\n- FindFirstOpenOrders.query.cs(9,35): error CS0542: 'FindFirstOpenOrders': member names cannot be the same as their enclosing type\n- FindRecentOrders.query.cs(10,35): error CS0542: 'FindRecentOrders': member names cannot be the same as their enclosing type\n- FindShipmentsOfOrder.query.cs(9,38): error CS0542: 'FindShipmentsOfOrder': member names cannot be the same as their enclosing type\n- FindUnshippedShipments.query.cs(9,38): error CS0542: 'FindUnshippedShipments': member names cannot be the same as their enclosing type\n- FindUnshippedShipments.query.cs(14,16): error CS0103: The name 'connection' does not exist in the current context\n\nQueries:\n- `FindShipmentsOfOrder`: failed. the reply does not compile\n- `FindDeliveredShipments`: failed. the reply does not compile\n- `FindUnshippedShipments`: failed. the reply does not compile\n- `FindAllOrdersOfCustomer`: failed. the reply does not compile\n- `FindRecentOrders`: failed. the reply does not compile\n- `FindFirstOpenOrders`: failed. the reply does not compile\n- `FindCustomersWithNotes`: failed. the reply does not compile\n"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "seconds": 7.439,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 11405,
+        "completion_tokens": 1643,
+        "total_tokens": 13048,
+        "cost": 0.001027716,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 4352,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001027716,
+          "upstream_inference_prompt_cost": 0.000436236,
+          "upstream_inference_completions_cost": 0.00059148
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 234,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-aed3ed77-a70a-4f06-9602-eb99be339f0d",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; }\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n\\npublic enum ShipmentStatus\\n{\\n    Pending = 0,\\n    Shipped = 1,\\n    Delivered = 2\\n}\\n\\npublic class ShopShipment\\n{\\n    public int ShipmentId { get; set; }\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public ShipmentStatus Status { get; set; }\\n    public DateTime? ShippedAt { get; set; }\\n}\\n```\\n\\nFILE: FindShipmentsOfOrder.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindShipmentsOfOrderQuery\\n{\\n    public static List<ShopShipment> FindShipmentsOfOrder(IDbConnection connection, int companyId, int orderId)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\\\";\\n        return connection.Query<ShopShipment>(sql, new { companyId, orderId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindDeliveredShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindDeliveredShipmentsQuery\\n{\\n    public static List<ShopShipment> FindDeliveredShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] = @status\\\";\\n        return connection.Query<ShopShipment>(sql, new { status = (int)ShipmentStatus.Delivered }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindUnshippedShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindUnshippedShipmentsQuery\\n{\\n    public static List<ShopShipment> FindUnshippedShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] < @shipped\\\";\\n        return connection.Query<ShopShipment>(sql, new { shipped = (int)ShipmentStatus.Shipped }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindAllOrdersOfCustomer.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindAllOrdersOfCustomerQuery\\n{\\n    public static List<ShopOrder> FindAllOrdersOfCustomer(IDbConnection connection, int customerId)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [CustomerId] = @customerId\\\";\\n        return connection.Query<ShopOrder>(sql, new { customerId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindRecentOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindRecentOrdersQuery\\n{\\n    public static List<ShopOrder> FindRecentOrders(IDbConnection connection, DateTime since)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [PlacedAt] >= @since\\\";\\n        return connection.Query<ShopOrder>(sql, new { since }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindFirstOpenOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindFirstOpenOrdersQuery\\n{\\n    public static List<ShopOrder> FindFirstOpenOrders(IDbConnection connection, int count)\\n    {\\n        const string sql = \\\"SELECT TOP (@count) [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [IsCancelled] = 0 \\\" +\\n                           \\\"ORDER BY [PlacedAt]\\\";\\n        return connection.Query<ShopOrder>(sql, new { count }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithNotes.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithNotesQuery\\n{\\n    public static List<ShopCustomer> FindCustomersWithNotes(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [CustomerId], [Name], [Notes] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopCustomers] \\\" +\\n                           \\\"WHERE [Notes] IS NOT NULL\\\";\\n        return connection.Query<ShopCustomer>(sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-aed3ed77-a70a-4f06-9602-eb99be339f0d",
+          "name": "check",
+          "seconds": 4.049,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindShipmentsOfOrder`: agrees. It returned the same rows as the source query.\n- `FindDeliveredShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindUnshippedShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindAllOrdersOfCustomer`: agrees. It returned the same rows as the source query.\n- `FindRecentOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindFirstOpenOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersWithNotes`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 4,
+      "seconds": 81.691,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 13276,
+        "completion_tokens": 17838,
+        "total_tokens": 31114,
+        "cost": 0.006576192,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 11264,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.006576192,
+          "upstream_inference_prompt_cost": 0.000154512,
+          "upstream_inference_completions_cost": 0.00642168
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16422,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-13e9c3ba-1191-4297-8ee1-d5d8ff09509d",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; }\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n\\npublic enum ShipmentStatus\\n{\\n    Pending = 0,\\n    Processing = 1,\\n    Shipped = 2,\\n    Delivered = 3\\n}\\n\\npublic class ShopShipment\\n{\\n    public int ShipmentId { get; set; }\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public ShipmentStatus Status { get; set; }\\n    public DateTime? ShippedAt { get; set; }\\n}\\n```\\n\\nFILE: FindShipmentsOfOrder.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindShipmentsOfOrderQuery\\n{\\n    public static List<ShopShipment> FindShipmentsOfOrder(IDbConnection connection, int companyId, int orderId)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\\\";\\n        return connection.Query<ShopShipment>(sql, new { companyId, orderId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindDeliveredShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindDeliveredShipmentsQuery\\n{\\n    public static List<ShopShipment> FindDeliveredShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] = @status\\\";\\n        return connection.Query<ShopShipment>(sql, new { status = (int)ShipmentStatus.Delivered }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindUnshippedShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindUnshippedShipmentsQuery\\n{\\n    public static List<ShopShipment> FindUnshippedShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] < @shipped\\\";\\n        return connection.Query<ShopShipment>(sql, new { shipped = (int)ShipmentStatus.Shipped }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindAllOrdersOfCustomer.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindAllOrdersOfCustomerQuery\\n{\\n    public static List<ShopOrder> FindAllOrdersOfCustomer(IDbConnection connection, int customerId)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [CustomerId] = @customerId\\\";\\n        return connection.Query<ShopOrder>(sql, new { customerId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindRecentOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindRecentOrdersQuery\\n{\\n    public static List<ShopOrder> FindRecentOrders(IDbConnection connection, DateTime since)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [PlacedAt] >= @since\\\";\\n        return connection.Query<ShopOrder>(sql, new { since }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindFirstOpenOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindFirstOpenOrdersQuery\\n{\\n    public static List<ShopOrder> FindFirstOpenOrders(IDbConnection connection, int count)\\n    {\\n        const string sql = \\\"SELECT TOP (@count) [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [IsCancelled] = 0 \\\" +\\n                           \\\"ORDER BY [PlacedAt]\\\";\\n        return connection.Query<ShopOrder>(sql, new { count }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithNotes.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithNotesQuery\\n{\\n    public static List<ShopCustomer> FindCustomersWithNotes(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [CustomerId], [Name], [Notes] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopCustomers] \\\" +\\n                           \\\"WHERE [Notes] IS NOT NULL\\\";\\n        return connection.Query<ShopCustomer>(sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-13e9c3ba-1191-4297-8ee1-d5d8ff09509d",
+          "name": "check",
+          "seconds": 4.045,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindShipmentsOfOrder`: agrees. It returned the same rows as the source query.\n- `FindDeliveredShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindUnshippedShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindAllOrdersOfCustomer`: agrees. It returned the same rows as the source query.\n- `FindRecentOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindFirstOpenOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersWithNotes`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 5,
+      "seconds": 209.292,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 31342,
+        "completion_tokens": 44791,
+        "total_tokens": 76133,
+        "cost": 0.016392864,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 28288,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.016392864,
+          "upstream_inference_prompt_cost": 0.000268104,
+          "upstream_inference_completions_cost": 0.01612476
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44741,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-4d98de14-ff32-4cdf-a702-ecfa0aa4a0f9",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"enum underlying type conversion SqlMapper\"}"
+        },
+        {
+          "id": "call-6b2d919c-4fa5-49d1-beb8-492bcd53f48d",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"Query parameters DbType DateTime datetime2\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-4d98de14-ff32-4cdf-a702-ecfa0aa4a0f9",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "Passages of the Dapper 2.1.79 documentation, the best match first:\n\n### Excerpt 1: Readme.md - Dapper - a simple object mapper for .Net > Parameterized queries\n\nParameters are usually passed in as anonymous classes. This allows you to name your parameters easily and gives you the ability to simply cut-and-paste SQL snippets and run them in your db platform's Query analyzer.\n\n```csharp\nnew {A = 1, B = \"b\"} // A will be mapped to the param @A, B to the param @B\n```\n\nParameters can also be built up dynamically using the DynamicParameters class. This allows for building a dynamic SQL statement while still using parameters for safety and performance.\n\n```csharp\nvar sqlPredicates = new List<string>();\nvar queryParams = new DynamicParameters();\nif (boolExpression)\n{\n    sqlPredicates.Add(\"column1 = @param1\");\n    queryParams.Add(\"param1\", dynamicValue1, System.Data.DbType.Guid);\n} else {\n    sqlPredicates.Add(\"column2 = @param2\");\n    queryParams.Add(\"param2\", dynamicValue2, System.Data.DbType.String);\n}\n```\n\nDynamicParameters also supports copying multiple parameters from existing objects of different types.\n\n```csharp\nvar queryParams = new DynamicParameters(objectOfType1);\nqueryParams.AddDynamicParams(objectOfType2);\n```\n\nWhen an object that implements the `IDynamicParameters` interface passed into `Execute` or `Query` functions, parameter values will be extracted via this interface. Obviously, the most likely object class to use for this purpose would be the built-in `DynamicParameters` class.\n\n### Excerpt 2: Readme.md - Dapper - a simple object mapper for .Net > Type Switching Per Row\n\n```csharp\nvar shapes = new List<IShape>();\nusing (var reader = connection.ExecuteReader(\"select * from Shapes\"))\n{\n    // Generate a row parser for each type you expect.\n    // The generic type <IShape> is what the parser will return.\n    // The argument (typeof(*)) is the concrete type to parse.\n    var circleParser = reader.GetRowParser<IShape>(typeof(Circle));\n    var squareParser = reader.GetRowParser<IShape>(typeof(Square));\n    var triangleParser = reader.GetRowParser<IShape>(typeof(Triangle));\n\n    var typeColumnIndex = reader.GetOrdinal(\"Type\");\n\n    while (reader.Read())\n    {\n        IShape shape;\n        var type = (ShapeType)reader.GetInt32(typeColumnIndex);\n        switch (type)\n        {\n            case ShapeType.Circle:\n            \tshape = circleParser(reader);\n            \tbreak;\n            case ShapeType.Square:\n            \tshape = squareParser(reader);\n            \tbreak;\n            case ShapeType.Triangle:\n            \tshape = triangleParser(reader);\n            \tbreak;\n            default:\n            \tthrow new NotImplementedException();\n        }\n\n      \tshapes.Add(shape);\n    }\n}\n```\n\n### Excerpt 3: Readme.md - Dapper - a simple object mapper for .Net > Stored Procedures\n\nDapper fully supports stored procs:\n\n```csharp\nvar user = cnn.Query<User>(\"spGetUser\", new {Id = 1},\n        commandType: CommandType.StoredProcedure).SingleOrDefault();\n```\n\nIf you want something more fancy, you can do:\n\n```csharp\nvar p = new DynamicParameters();\np.Add(\"@a\", 11);\np.Add(\"@b\", dbType: DbType.Int32, direction: ParameterDirection.Output);\np.Add(\"@c\", dbType: DbType.Int32, direction: ParameterDirection.ReturnValue);\n\ncnn.Execute(\"spMagicProc\", p, commandType: CommandType.StoredProcedure);\n\nint b = p.Get<int>(\"@b\");\nint c = p.Get<int>(\"@c\");\n```\n\n### Excerpt 4: Readme.md - Dapper - a simple object mapper for .Net > Literal replacements\n\nDapper supports literal replacements for bool and numeric types.\n\n```csharp\nconnection.Query(\"select * from User where UserTypeId = {=Admin}\", new { UserTypeId.Admin });\n```\n\nThe literal replacement is not sent as a parameter; this allows better plans and filtered index usage but should usually be used sparingly and after testing. This feature is particularly useful when the value being injected\nis actually a fixed value (for example, a fixed \"category id\", \"status code\" or \"region\" that is specific to the query). For *live* data where you are considering literals, you might *also* want to consider and test provider-specific query hints like `OPTIMIZE FOR UNKNOWN` with regular parameters.\n\n### Excerpt 5: Readme.md - Dapper - a simple object mapper for .Net > Multi Mapping\n\nDapper allows you to map a single row to multiple objects. This is a key feature if you want to avoid extraneous querying and eager load associations.\n\nExample:\n\nConsider 2 classes: `Post` and `User`\n\n```csharp\nclass Post\n{\n    public int Id { get; set; }\n    public string Title { get; set; }\n    public string Content { get; set; }\n    public User Owner { get; set; }\n}\n\nclass User\n{\n    public int Id { get; set; }\n    public string Name { get; set; }\n}\n```\n\nNow let us say that we want to map a query that joins both the posts and the users table. Until now if we needed to combine the result of 2 queries, we'd need a new object to express it but it makes more sense in this case to put the `User` object inside the `Post` object.\n\nThis is the use case for multi mapping. You tell dapper that the query returns a `Post` and a `User` object and then give it a function describing what you want to do with each of the rows containing both a `Post` and a `User` object. In our case, we want to take the user object and put it inside the post object. So we write the function:\n\n```csharp\n(post, user) => { post.Owner = user; return post; }\n```\n\nThe 3 type arguments to the `Query` method specify what objects dapper should use to deserialize the row and what is going to be returned. We're going to interpret both rows as a combination of `Post` and `User` and we're returning back a `Post` object. Hence the type declaration becomes\n\n```csharp\n<Post, User, Post>\n```"
+        },
+        {
+          "id": "call-6b2d919c-4fa5-49d1-beb8-492bcd53f48d",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "Passages of the Dapper 2.1.79 documentation, the best match first:\n\n### Excerpt 1: Readme.md - Dapper - a simple object mapper for .Net > Stored Procedures\n\nDapper fully supports stored procs:\n\n```csharp\nvar user = cnn.Query<User>(\"spGetUser\", new {Id = 1},\n        commandType: CommandType.StoredProcedure).SingleOrDefault();\n```\n\nIf you want something more fancy, you can do:\n\n```csharp\nvar p = new DynamicParameters();\np.Add(\"@a\", 11);\np.Add(\"@b\", dbType: DbType.Int32, direction: ParameterDirection.Output);\np.Add(\"@c\", dbType: DbType.Int32, direction: ParameterDirection.ReturnValue);\n\ncnn.Execute(\"spMagicProc\", p, commandType: CommandType.StoredProcedure);\n\nint b = p.Get<int>(\"@b\");\nint c = p.Get<int>(\"@c\");\n```\n\n### Excerpt 2: Readme.md - Dapper - a simple object mapper for .Net > Parameterized queries\n\nParameters are usually passed in as anonymous classes. This allows you to name your parameters easily and gives you the ability to simply cut-and-paste SQL snippets and run them in your db platform's Query analyzer.\n\n```csharp\nnew {A = 1, B = \"b\"} // A will be mapped to the param @A, B to the param @B\n```\n\nParameters can also be built up dynamically using the DynamicParameters class. This allows for building a dynamic SQL statement while still using parameters for safety and performance.\n\n```csharp\nvar sqlPredicates = new List<string>();\nvar queryParams = new DynamicParameters();\nif (boolExpression)\n{\n    sqlPredicates.Add(\"column1 = @param1\");\n    queryParams.Add(\"param1\", dynamicValue1, System.Data.DbType.Guid);\n} else {\n    sqlPredicates.Add(\"column2 = @param2\");\n    queryParams.Add(\"param2\", dynamicValue2, System.Data.DbType.String);\n}\n```\n\nDynamicParameters also supports copying multiple parameters from existing objects of different types.\n\n```csharp\nvar queryParams = new DynamicParameters(objectOfType1);\nqueryParams.AddDynamicParams(objectOfType2);\n```\n\nWhen an object that implements the `IDynamicParameters` interface passed into `Execute` or `Query` functions, parameter values will be extracted via this interface. Obviously, the most likely object class to use for this purpose would be the built-in `DynamicParameters` class.\n\n### Excerpt 3: Readme.md - Dapper - a simple object mapper for .Net > Buffered vs Unbuffered readers\n\nDapper's default behavior is to execute your SQL and buffer the entire reader on return. This is ideal in most cases as it minimizes shared locks in the db and cuts down on db network time.\n\nHowever when executing huge queries you may need to minimize memory footprint and only load objects as needed. To do so pass, `buffered: false` into the `Query` method.\n\n### Excerpt 4: Readme.md - Dapper - a simple object mapper for .Net > Limitations and caveats\n\nDapper caches information about every query it runs, this allows it to materialize objects quickly and process parameters quickly. The current implementation caches this information in a `ConcurrentDictionary` object. Statements that are only used once are routinely flushed from this cache. Still, if you are generating SQL strings on the fly without using parameters it is possible you may hit memory issues.\n\nDapper's simplicity means that many features that ORMs ship with are stripped out. It worries about the 95% scenario, and gives you the tools you need most of the time. It doesn't attempt to solve every problem.\n\n### Excerpt 5: Readme.md - Dapper - a simple object mapper for .Net > Performance\n\n|          LINQ to DB |             'First (Compiled)' |         Post | 144.59 us |  1.295 us |  1.958 us |  1.7500 | 1.5000 |      - |   12128 B |\n|              RepoDB |                  QueryField<T> |         Post | 148.31 us |  1.742 us |  2.633 us |  2.0000 | 1.5000 | 0.5000 |   13938 B |\n|                Norm |              'Read<> (tuples)' | ValueTuple`8 | 148.58 us |  2.172 us |  3.283 us |  2.0000 | 1.7500 |      - |   12745 B |\n|                Norm |      'Read<()> (named tuples)' | ValueTuple`8 | 150.60 us |  0.658 us |  1.106 us |  2.2500 | 2.0000 | 1.2500 |   14562 B |\n|              RepoDB |                       Query<T> |         Post | 152.34 us |  2.164 us |  3.271 us |  2.2500 | 1.5000 | 0.2500 |   14106 B |\n|              RepoDB |                QueryDynamic<T> |         Post | 154.15 us |  4.108 us |  6.210 us |  2.2500 | 1.7500 | 0.5000 |   13930 B |\n|              RepoDB |                  QueryWhere<T> |         Post | 155.90 us |  1.953 us |  3.282 us |  2.5000 | 0.5000 |      - |   14858 B |\n| Dapper cache impact |    ExecuteNoParameters_NoCache |         Void | 162.35 us |  1.584 us |  2.394 us |       - |      - |      - |     760 B |\n| Dapper cache impact |      ExecuteNoParameters_Cache |         Void | 162.42 us |  2.740 us |  4.142 us |       - |      - |      - |     760 B |\n| Dapper cache impact |   QueryFirstNoParameters_Cache |         Void | 164.35 us |  1.206 us |  1.824 us |  0.2500 |      - |      - |    1520 B |\n\n### Excerpt 6: Readme.md - Dapper - a simple object mapper for .Net > Literal replacements\n\nDapper supports literal replacements for bool and numeric types.\n\n```csharp\nconnection.Query(\"select * from User where UserTypeId = {=Admin}\", new { UserTypeId.Admin });\n```\n\nThe literal replacement is not sent as a parameter; this allows better plans and filtered index usage but should usually be used sparingly and after testing. This feature is particularly useful when the value being injected\nis actually a fixed value (for example, a fixed \"category id\", \"status code\" or \"region\" that is specific to the query). For *live* data where you are considering literals, you might *also* want to consider and test provider-specific query hints like `OPTIMIZE FOR UNKNOWN` with regular parameters."
+        }
+      ]
+    },
+    {
+      "request": 6,
+      "seconds": 23.405,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 79266,
+        "completion_tokens": 6564,
+        "total_tokens": 85830,
+        "cost": 0.003025944,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 71808,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003025944,
+          "upstream_inference_prompt_cost": 0.000662904,
+          "upstream_inference_completions_cost": 0.00236304
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5132,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-c8d545ef-6b2b-4bf4-bb8a-86f06cd3af3f",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; }\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n\\npublic enum ShipmentStatus\\n{\\n    Pending = 0,\\n    Processing = 1,\\n    Packed = 2,\\n    Shipped = 3,\\n    Delivered = 4\\n}\\n\\npublic class ShopShipment\\n{\\n    public int ShipmentId { get; set; }\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public ShipmentStatus Status { get; set; }\\n    public DateTime? ShippedAt { get; set; }\\n}\\n```\\n\\nFILE: FindShipmentsOfOrder.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindShipmentsOfOrderQuery\\n{\\n    public static List<ShopShipment> FindShipmentsOfOrder(IDbConnection connection, int companyId, int orderId)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\\\";\\n        return connection.Query<ShopShipment>(sql, new { companyId, orderId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindDeliveredShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindDeliveredShipmentsQuery\\n{\\n    public static List<ShopShipment> FindDeliveredShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] = @status\\\";\\n        return connection.Query<ShopShipment>(sql, new { status = (int)ShipmentStatus.Delivered }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindUnshippedShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindUnshippedShipmentsQuery\\n{\\n    public static List<ShopShipment> FindUnshippedShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] < @shipped\\\";\\n        return connection.Query<ShopShipment>(sql, new { shipped = (int)ShipmentStatus.Shipped }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindAllOrdersOfCustomer.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindAllOrdersOfCustomerQuery\\n{\\n    public static List<ShopOrder> FindAllOrdersOfCustomer(IDbConnection connection, int customerId)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [CustomerId] = @customerId\\\";\\n        return connection.Query<ShopOrder>(sql, new { customerId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindRecentOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindRecentOrdersQuery\\n{\\n    public static List<ShopOrder> FindRecentOrders(IDbConnection connection, DateTime since)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [PlacedAt] >= @since AND [IsCancelled] = 0\\\";\\n        return connection.Query<ShopOrder>(sql, new { since }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindFirstOpenOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindFirstOpenOrdersQuery\\n{\\n    public static List<ShopOrder> FindFirstOpenOrders(IDbConnection connection, int count)\\n    {\\n        const string sql = \\\"SELECT TOP (@count) [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [IsCancelled] = 0 \\\" +\\n                           \\\"ORDER BY [PlacedAt]\\\";\\n        return connection.Query<ShopOrder>(sql, new { count }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithNotes.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithNotesQuery\\n{\\n    public static List<ShopCustomer> FindCustomersWithNotes(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [CustomerId], [Name], [Notes] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopCustomers] \\\" +\\n                           \\\"WHERE [Notes] IS NOT NULL\\\";\\n        return connection.Query<ShopCustomer>(sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-c8d545ef-6b2b-4bf4-bb8a-86f06cd3af3f",
+          "name": "check",
+          "seconds": 4.027,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindShipmentsOfOrder`: agrees. It returned the same rows as the source query.\n- `FindDeliveredShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindUnshippedShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindAllOrdersOfCustomer`: agrees. It returned the same rows as the source query.\n- `FindRecentOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindFirstOpenOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersWithNotes`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 7,
+      "seconds": 47.373,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 86058,
+        "completion_tokens": 15941,
+        "total_tokens": 101999,
+        "cost": 0.006189024,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 82688,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.006189024,
+          "upstream_inference_prompt_cost": 0.000450264,
+          "upstream_inference_completions_cost": 0.00573876
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 14495,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-5634aa36-1892-4c22-9c7d-1a735fbe2855",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; }\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n\\npublic enum ShipmentStatus\\n{\\n    Pending = 0,\\n    Processing = 1,\\n    Packed = 2,\\n    Labeled = 3,\\n    Shipped = 4,\\n    Delivered = 5\\n}\\n\\npublic class ShopShipment\\n{\\n    public int ShipmentId { get; set; }\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public ShipmentStatus Status { get; set; }\\n    public DateTime? ShippedAt { get; set; }\\n}\\n```\\n\\nFILE: FindShipmentsOfOrder.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindShipmentsOfOrderQuery\\n{\\n    public static List<ShopShipment> FindShipmentsOfOrder(IDbConnection connection, int companyId, int orderId)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\\\";\\n        return connection.Query<ShopShipment>(sql, new { companyId, orderId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindDeliveredShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindDeliveredShipmentsQuery\\n{\\n    public static List<ShopShipment> FindDeliveredShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] = @status\\\";\\n        return connection.Query<ShopShipment>(sql, new { status = (int)ShipmentStatus.Delivered }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindUnshippedShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindUnshippedShipmentsQuery\\n{\\n    public static List<ShopShipment> FindUnshippedShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] < @shipped\\\";\\n        return connection.Query<ShopShipment>(sql, new { shipped = (int)ShipmentStatus.Shipped }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindAllOrdersOfCustomer.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindAllOrdersOfCustomerQuery\\n{\\n    public static List<ShopOrder> FindAllOrdersOfCustomer(IDbConnection connection, int customerId)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [CustomerId] = @customerId\\\";\\n        return connection.Query<ShopOrder>(sql, new { customerId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindRecentOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindRecentOrdersQuery\\n{\\n    public static List<ShopOrder> FindRecentOrders(IDbConnection connection, DateTime since)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [PlacedAt] >= @since AND [CompanyId] > 0\\\";\\n        return connection.Query<ShopOrder>(sql, new { since }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindFirstOpenOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindFirstOpenOrdersQuery\\n{\\n    public static List<ShopOrder> FindFirstOpenOrders(IDbConnection connection, int count)\\n    {\\n        const string sql = \\\"SELECT TOP (@count) [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [IsCancelled] = 0 AND [CompanyId] > 0 \\\" +\\n                           \\\"ORDER BY [PlacedAt]\\\";\\n        return connection.Query<ShopOrder>(sql, new { count }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithNotes.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithNotesQuery\\n{\\n    public static List<ShopCustomer> FindCustomersWithNotes(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [CustomerId], [Name], [Notes] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopCustomers] \\\" +\\n                           \\\"WHERE [Notes] IS NOT NULL\\\";\\n        return connection.Query<ShopCustomer>(sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-5634aa36-1892-4c22-9c7d-1a735fbe2855",
+          "name": "check",
+          "seconds": 3.985,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindShipmentsOfOrder`: agrees. It returned the same rows as the source query.\n- `FindDeliveredShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindUnshippedShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindAllOrdersOfCustomer`: agrees. It returned the same rows as the source query.\n- `FindRecentOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindFirstOpenOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersWithNotes`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 8,
+      "seconds": 74.085,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 102226,
+        "completion_tokens": 24698,
+        "total_tokens": 126924,
+        "cost": 0.010129224,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 85888,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.010129224,
+          "upstream_inference_prompt_cost": 0.001237944,
+          "upstream_inference_completions_cost": 0.00889128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 23275,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-957d9f05-3bd3-43e1-be94-3a81ba11d252",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; }\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n\\npublic enum ShipmentStatus\\n{\\n    Pending = 0,\\n    Shipped = 1,\\n    Delivered = 2\\n}\\n\\npublic class ShopShipment\\n{\\n    public int ShipmentId { get; set; }\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public ShipmentStatus Status { get; set; }\\n    public DateTime? ShippedAt { get; set; }\\n}\\n```\\n\\nFILE: FindShipmentsOfOrder.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindShipmentsOfOrderQuery\\n{\\n    public static List<ShopShipment> FindShipmentsOfOrder(IDbConnection connection, int companyId, int orderId)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\\\";\\n        return connection.Query<ShopShipment>(sql, new { companyId, orderId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindDeliveredShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindDeliveredShipmentsQuery\\n{\\n    public static List<ShopShipment> FindDeliveredShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] = @status\\\";\\n        return connection.Query<ShopShipment>(sql, new { status = (int)ShipmentStatus.Delivered }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindUnshippedShipments.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindUnshippedShipmentsQuery\\n{\\n    public static List<ShopShipment> FindUnshippedShipments(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopShipments] \\\" +\\n                           \\\"WHERE [Status] < @shipped\\\";\\n        return connection.Query<ShopShipment>(sql, new { shipped = (int)ShipmentStatus.Shipped }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindAllOrdersOfCustomer.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindAllOrdersOfCustomerQuery\\n{\\n    public static List<ShopOrder> FindAllOrdersOfCustomer(IDbConnection connection, int customerId)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [CustomerId] = @customerId\\\";\\n        return connection.Query<ShopOrder>(sql, new { customerId }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindRecentOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindRecentOrdersQuery\\n{\\n    public static List<ShopOrder> FindRecentOrders(IDbConnection connection, DateTime since)\\n    {\\n        const string sql = \\\"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [PlacedAt] >= @since AND [OrderId] > 0\\\";\\n        return connection.Query<ShopOrder>(sql, new { since }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindFirstOpenOrders.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindFirstOpenOrdersQuery\\n{\\n    public static List<ShopOrder> FindFirstOpenOrders(IDbConnection connection, int count)\\n    {\\n        const string sql = \\\"SELECT TOP (@count) [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopOrders] \\\" +\\n                           \\\"WHERE [IsCancelled] = 0 AND [OrderId] > 0 \\\" +\\n                           \\\"ORDER BY [PlacedAt]\\\";\\n        return connection.Query<ShopOrder>(sql, new { count }).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithNotes.query.cs | CSharpQuery\\n```csharp\\nusing Dapper;\\nusing System.Collections.Generic;\\nusing System.Data;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithNotesQuery\\n{\\n    public static List<ShopCustomer> FindCustomersWithNotes(IDbConnection connection)\\n    {\\n        const string sql = \\\"SELECT [CustomerId], [Name], [Notes] \\\" +\\n                           \\\"FROM [{{schema}}].[ShopCustomers] \\\" +\\n                           \\\"WHERE [Notes] IS NOT NULL\\\";\\n        return connection.Query<ShopCustomer>(sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-957d9f05-3bd3-43e1-be94-3a81ba11d252",
+          "name": "check",
+          "seconds": 4.097,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindShipmentsOfOrder`: agrees. It returned the same rows as the source query.\n- `FindDeliveredShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindUnshippedShipments`: differs. It returned other rows than the source query returns over the same data.\n- `FindAllOrdersOfCustomer`: agrees. It returned the same rows as the source query.\n- `FindRecentOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindFirstOpenOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersWithNotes`: agrees. It returned the same rows as the source query.\n\n\nThis was the last tool call of this task: no call is left. Give the final answer now: the whole reply in the form the task gives, as plain text in a message without a tool call."
+        }
+      ]
+    },
+    {
+      "request": 9,
+      "seconds": 43.137,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 127195,
+        "completion_tokens": 13661,
+        "total_tokens": 140856,
+        "cost": 0.005479836,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 124032,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005479836,
+          "upstream_inference_prompt_cost": 0.000561876,
+          "upstream_inference_completions_cost": 0.00491796
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 11906,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: Shop.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopCustomer\n{\n    public int CustomerId { get; set; }\n    public string Name { get; set; }\n    public string? Notes { get; set; }\n}\n\npublic class ShopOrder\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public DateTime PlacedAt { get; set; }\n    public bool IsCancelled { get; set; }\n}\n\npublic enum ShipmentStatus\n{\n    Pending = 0,\n    Shipped = 1,\n    Delivered = 2\n}\n\npublic class ShopShipment\n{\n    public int ShipmentId { get; set; }\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public ShipmentStatus Status { get; set; }\n    public DateTime? ShippedAt { get; set; }\n}\n```\n\nFILE: FindShipmentsOfOrder.query.cs | CSharpQuery\n```csharp\nusing Dapper;\nusing System.Collections.Generic;\nusing System.Data;\n\nnamespace Shop;\n\npublic static class FindShipmentsOfOrderQuery\n{\n    public static List<ShopShipment> FindShipmentsOfOrder(IDbConnection connection, int companyId, int orderId)\n    {\n        const string sql = \"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \" +\n                           \"FROM [{{schema}}].[ShopShipments] \" +\n                           \"WHERE [CompanyId] = @companyId AND [OrderId] = @orderId\";\n        return connection.Query<ShopShipment>(sql, new { companyId, orderId }).AsList();\n    }\n}\n```\n\nFILE: FindDeliveredShipments.query.cs | CSharpQuery\n```csharp\nusing Dapper;\nusing System.Collections.Generic;\nusing System.Data;\n\nnamespace Shop;\n\npublic static class FindDeliveredShipmentsQuery\n{\n    public static List<ShopShipment> FindDeliveredShipments(IDbConnection connection)\n    {\n        const string sql = \"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \" +\n                           \"FROM [{{schema}}].[ShopShipments] \" +\n                           \"WHERE [Status] = @status\";\n        return connection.Query<ShopShipment>(sql, new { status = (int)ShipmentStatus.Delivered }).AsList();\n    }\n}\n```\n\nFILE: FindUnshippedShipments.query.cs | CSharpQuery\n```csharp\nusing Dapper;\nusing System.Collections.Generic;\nusing System.Data;\n\nnamespace Shop;\n\npublic static class FindUnshippedShipmentsQuery\n{\n    public static List<ShopShipment> FindUnshippedShipments(IDbConnection connection)\n    {\n        const string sql = \"SELECT [ShipmentId], [CompanyId], [OrderId], [Status], [ShippedAt] \" +\n                           \"FROM [{{schema}}].[ShopShipments] \" +\n                           \"WHERE [Status] < @shipped\";\n        return connection.Query<ShopShipment>(sql, new { shipped = (int)ShipmentStatus.Shipped }).AsList();\n    }\n}\n```\n\nFILE: FindAllOrdersOfCustomer.query.cs | CSharpQuery\n```csharp\nusing Dapper;\nusing System.Collections.Generic;\nusing System.Data;\n\nnamespace Shop;\n\npublic static class FindAllOrdersOfCustomerQuery\n{\n    public static List<ShopOrder> FindAllOrdersOfCustomer(IDbConnection connection, int customerId)\n    {\n        const string sql = \"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \" +\n                           \"FROM [{{schema}}].[ShopOrders] \" +\n                           \"WHERE [CustomerId] = @customerId\";\n        return connection.Query<ShopOrder>(sql, new { customerId }).AsList();\n    }\n}\n```\n\nFILE: FindRecentOrders.query.cs | CSharpQuery\n```csharp\nusing Dapper;\nusing System;\nusing System.Collections.Generic;\nusing System.Data;\n\nnamespace Shop;\n\npublic static class FindRecentOrdersQuery\n{\n    public static List<ShopOrder> FindRecentOrders(IDbConnection connection, DateTime since)\n    {\n        const string sql = \"SELECT [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \" +\n                           \"FROM [{{schema}}].[ShopOrders] \" +\n                           \"WHERE [PlacedAt] >= @since\";\n        return connection.Query<ShopOrder>(sql, new { since }).AsList();\n    }\n}\n```\n\nFILE: FindFirstOpenOrders.query.cs | CSharpQuery\n```csharp\nusing Dapper;\nusing System.Collections.Generic;\nusing System.Data;\n\nnamespace Shop;\n\npublic static class FindFirstOpenOrdersQuery\n{\n    public static List<ShopOrder> FindFirstOpenOrders(IDbConnection connection, int count)\n    {\n        const string sql = \"SELECT TOP (@count) [CompanyId], [OrderId], [CustomerId], [PlacedAt], [IsCancelled] \" +\n                           \"FROM [{{schema}}].[ShopOrders] \" +\n                           \"WHERE [IsCancelled] = 0 \" +\n                           \"ORDER BY [PlacedAt]\";\n        return connection.Query<ShopOrder>(sql, new { count }).AsList();\n    }\n}\n```\n\nFILE: FindCustomersWithNotes.query.cs | CSharpQuery\n```csharp\nusing Dapper;\nusing System.Collections.Generic;\nusing System.Data;\n\nnamespace Shop;\n\npublic static class FindCustomersWithNotesQuery\n{\n    public static List<ShopCustomer> FindCustomersWithNotes(IDbConnection connection)\n    {\n        const string sql = \"SELECT [CustomerId], [Name], [Notes] \" +\n                           \"FROM [{{schema}}].[ShopCustomers] \" +\n                           \"WHERE [Notes] IS NOT NULL\";\n        return connection.Query<ShopCustomer>(sql).AsList();\n    }\n}\n```\n\nREPORT:\n\n```json\n{\n  \"model\": \"claude\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"ShipmentStatus is referenced by the input but never defined in it; I defined it as { Pending = 0, Shipped = 1, Delivered = 2 }, the natural ordering for a shipment lifecycle. The checker reported FindDeliveredShipments and FindUnshippedShipments as differing for this and for several other value sets I tried (Shipped/Delivered = 2/3, 3/4, 4/5), so the source enum's numeric values are not recoverable from the input alone.\",\n    \"FindAllOrdersOfCustomer calls IgnoreQueryFilters(), which implies a global query filter on ShopOrders in the source DbContext. That filter's predicate is not present in the provided input, so I could not replicate it in FindRecentOrders or FindFirstOpenOrders; the checker reported both as differing. I tested adding filters on IsCancelled, CompanyId > 0 and OrderId > 0 without making them agree, so the predicate remains unknown from the input.\",\n    \"FindFirstOpenOrders takes an IQueryable<ShopOrder> orders parameter in the source; the Dapper translation drops it and queries the {{schema}}.ShopOrders table directly, keeping only the count parameter (this is the signature the caller compiled and ran).\",\n    \"Each query wrapper class is named <MethodName>Query because C# forbids a member from having the same name as its enclosing type (CS0542); the method name itself is kept exactly as the input has it.\",\n    \"FindAllOrdersOfCustomer's IgnoreQueryFilters() was translated as a plain SELECT on {{schema}}.ShopOrders with the CustomerId predicate, since no filter definition was available to reproduce or to omit.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

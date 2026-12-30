@@ -1,0 +1,169 @@
+{
+  "attempt": "c26ba2922a2-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c26ba2922a2",
+  "input": "adversarial-model/Dapper-NHibernate-M2",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCustomersInCityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersInCity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderStatusLabelsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderStatusLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPaymentsSinceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsSince.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPayersAtQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPayersAt.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLargestOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestOrders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopSpendersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopSpenders.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerOrderCountsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerOrderCounts.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name\n            FROM x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Customers AS c\n            WHERE c.City = N'Plzeň'",
+      "seconds": 0.08,
+      "notes": []
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT o.OrderId AS OrderId,\n                   CASE WHEN o.Status = 1 THEN N'Přijatá'\n                        WHEN o.Status = 2 THEN N'Vyřízená'\n                        ELSE N'Stornovaná' END AS StatusLabel\n            FROM x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Orders AS o",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsSince",
+      "status": "differs",
+      "expected": 5,
+      "actual": 4,
+      "missingRows": [
+        [101, 1200.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT p.PaymentId AS PaymentId, p.Amount AS Amount\n            FROM x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Payments AS p\n            WHERE p.ReceivedAt >= ?",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPayersAt",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [1, "Alena Nováková", 990.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\n            FROM x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Payments AS p\n            INNER JOIN x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Orders AS o ON o.OrderId = p.OrderId\n            INNER JOIN x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Customers AS c ON c.CustomerId = o.CustomerId\n            WHERE p.ReceivedAt = ?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLargestOrders",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\n            FROM x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Orders AS o\n            ORDER BY o.Total DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopSpenders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\n            FROM x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Customers AS c\n            INNER JOIN x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Orders AS o ON o.CustomerId = c.CustomerId\n            GROUP BY c.CustomerId, c.Name\n            ORDER BY SUM(o.Total) DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\n            FROM x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Customers AS c\n            LEFT JOIN x_c26ba2922a2_deepseek_v4_1_flash_1214_api_1.Orders AS o ON o.CustomerId = c.CustomerId\n            GROUP BY c.CustomerId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 7.244,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 3927,
+        "completion_tokens": 2478,
+        "total_tokens": 6405,
+        "cost": 0.0011277,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0011277,
+          "upstream_inference_prompt_cost": 0.00023562,
+          "upstream_inference_completions_cost": 0.00089208
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1015,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: ShopCustomer.java | JavaEntity\n```java\npackage Shop;\n\nimport java.util.List;\n\npublic class ShopCustomer {\n    private int customerId;\n    private String name;\n    private int orderCount;\n    private ShopProfile profile;\n    private ShopCard card;\n    private List<ShopOrder> openOrders;\n\n    public int getCustomerId() { return customerId; }\n    public void setCustomerId(int customerId) { this.customerId = customerId; }\n\n    public String getName() { return name; }\n    public void setName(String name) { this.name = name; }\n\n    public int getOrderCount() { return orderCount; }\n    public void setOrderCount(int orderCount) { this.orderCount = orderCount; }\n\n    public ShopProfile getProfile() { return profile; }\n    public void setProfile(ShopProfile profile) { this.profile = profile; }\n\n    public ShopCard getCard() { return card; }\n    public void setCard(ShopCard card) { this.card = card; }\n\n    public List<ShopOrder> getOpenOrders() { return openOrders; }\n    public void setOpenOrders(List<ShopOrder> openOrders) { this.openOrders = openOrders; }\n}\n```\n\nFILE: ShopProfile.java | JavaEntity\n```java\npackage Shop;\n\npublic class ShopProfile {\n    private int profileId;\n    private String nickname;\n    private ShopCustomer customer;\n\n    public int getProfileId() { return profileId; }\n    public void setProfileId(int profileId) { this.profileId = profileId; }\n\n    public String getNickname() { return nickname; }\n    public void setNickname(String nickname) { this.nickname = nickname; }\n\n    public ShopCustomer getCustomer() { return customer; }\n    public void setCustomer(ShopCustomer customer) { this.customer = customer; }\n}\n```\n\nFILE: ShopCard.java | JavaEntity\n```java\npackage Shop;\n\npublic class ShopCard {\n    private int cardId;\n    private String cardNumber;\n    private ShopCustomer owner;\n\n    public int getCardId() { return cardId; }\n    public void setCardId(int cardId) { this.cardId = cardId; }\n\n    public String getCardNumber() { return cardNumber; }\n    public void setCardNumber(String cardNumber) { this.cardNumber = cardNumber; }\n\n    public ShopCustomer getOwner() { return owner; }\n    public void setOwner(ShopCustomer owner) { this.owner = owner; }\n}\n```\n\nFILE: ShopOrder.java | JavaEntity\n```java\npackage Shop;\n\nimport java.math.BigDecimal;\n\npublic class ShopOrder {\n    private int orderId;\n    private ShopCustomer customer;\n    private BigDecimal amount;\n    private boolean isCancelled;\n\n    public int getOrderId() { return orderId; }\n    public void setOrderId(int orderId) { this.orderId = orderId; }\n\n    public ShopCustomer getCustomer() { return customer; }\n    public void setCustomer(ShopCustomer customer) { this.customer = customer; }\n\n    public BigDecimal getAmount() { return amount; }\n    public void setAmount(BigDecimal amount) { this.amount = amount; }\n\n    public boolean isIsCancelled() { return isCancelled; }\n    public void setIsCancelled(boolean isCancelled) { this.isCancelled = isCancelled; }\n}\n```\n\nFILE: FindOrderCounts.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\" \"http://mybatis.org/dtd/mybatis-3-mapper.dtd\">\n<mapper namespace=\"Shop.FindOrderCounts\">\n  <select id=\"findOrderCounts\" resultType=\"map\">\n    SELECT c.[Name] AS [Name],\n           (SELECT COUNT(*) FROM {{schema}}.[ShopOrders] o WHERE o.[CustomerId] = c.[CustomerId]) AS [OrderCount]\n    FROM {{schema}}.[ShopCustomers] c\n  </select>\n</mapper>\n```\n\nFILE: FindOrderCounts.java | JavaQuery\n```java\npackage Shop;\n\nimport java.util.List;\nimport java.util.Map;\n\npublic interface FindOrderCounts {\n    List<Map<String, Object>> findOrderCounts();\n}\n```\n\nFILE: FindOpenOrderTotals.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\" \"http://mybatis.org/dtd/mybatis-3-mapper.dtd\">\n<mapper namespace=\"Shop.FindOpenOrderTotals\">\n  <select id=\"findOpenOrderTotals\" resultType=\"map\">\n    SELECT c.[Name] AS [Name],\n           SUM(o.[Amount]) AS [Total]\n    FROM {{schema}}.[ShopCustomers] c\n    INNER JOIN {{schema}}.[ShopOrders] o\n        ON o.[CustomerId] = c.[CustomerId] AND o.[IsCancelled] = 0\n    GROUP BY c.[Name]\n  </select>\n</mapper>\n```\n\nFILE: FindOpenOrderTotals.java | JavaQuery\n```java\npackage Shop;\n\nimport java.util.List;\nimport java.util.Map;\n\npublic interface FindOpenOrderTotals {\n    List<Map<String, Object>> findOpenOrderTotals();\n}\n```\n\nREPORT:\n\n```json\n{\n  \"model\": \"claude-opus-4-1\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"The HQL formula property OrderCount is reproduced as a correlated subquery counting all rows of {{schema}}.ShopOrders for the customer, without any IsCancelled filter, exactly as the formula in the mapping defines it.\",\n    \"The bag OpenOrders has where=\\\"IsCancelled = 0\\\"; the inner join `join c.OpenOrders o` therefore joins {{schema}}.ShopOrders on CustomerId and adds IsCancelled = 0 to the join condition, so customers without an open order produce no row and cancelled orders are excluded from the sum.\",\n    \"The second value of each projection is aliased OrderCount in FindOrderCounts and Total in FindOpenOrderTotals, matching the keys named in the task; both queries use resultType=\\\"map\\\" because they return projections.\",\n    \"decimal maps to java.math.BigDecimal and bool to boolean in the domain classes; the NHibernate entity classes themselves are not used by either query, but are translated anyway since every input file must be translated.\",\n    \"No parameter is passed to either method, so the mapper interfaces take no arguments and no @Param annotation is needed.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

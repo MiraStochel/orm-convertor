@@ -1,0 +1,149 @@
+{
+  "attempt": "c040bea6fb7-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c040bea6fb7",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] d\nINNER JOIN [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] p ON d.ParentDepartmentId = p.DepartmentId\nWHERE p.Name <> N'Tools'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, CAST(ol.Quantity * ol.UnitPrice AS int) AS Total\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopOrderLines] ol",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] d\nINNER JOIN [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] p ON d.ParentDepartmentId = p.DepartmentId\nWHERE p.Name <> @parentName",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, CAST(SUM(ol.Quantity * ol.UnitPrice) AS int) AS Total\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopOrderLines] ol\nGROUP BY ol.CompanyId, ol.OrderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] d\nINNER JOIN [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] p ON d.ParentDepartmentId = p.DepartmentId\nWHERE p.ParentDepartmentId <> @departmentId OR p.ParentDepartmentId IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, CAST(MAX(ol.Quantity * ol.UnitPrice) AS int) AS TopLineValue\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopOrderLines] ol\nGROUP BY ol.ProductId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] d\nINNER JOIN [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] p ON d.ParentDepartmentId = p.DepartmentId\nINNER JOIN [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopDepartments] gp ON p.ParentDepartmentId = gp.DepartmentId\nWHERE gp.Name <> N'Tools'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId,\n       CAST(\n           CASE\n               WHEN ABS((p.UnitPrice / 4) - FLOOR(p.UnitPrice / 4)) = 0.5 THEN\n                   CASE WHEN CAST(FLOOR(p.UnitPrice / 4) AS int) % 2 = 0\n                        THEN CAST(FLOOR(p.UnitPrice / 4) AS int)\n                        ELSE CAST(FLOOR(p.UnitPrice / 4) AS int) + 1\n                   END\n               ELSE CAST(ROUND(p.UnitPrice / 4, 0) AS int)\n           END AS int) AS Installment\nFROM [x_c040bea6fb7_deepseek_v4_1_flash_1214_api_1].[ShopProducts] p",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

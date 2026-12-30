@@ -1,0 +1,305 @@
+{
+  "attempt": "c8226da8091-qwen4-35b-a3b-api-1",
+  "cell": "c8226da8091",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select account0_.userid as userid1_0_, account0_.email as email2_0_, account0_.firstname as firstname3_0_, account0_.lastname as lastname4_0_, account0_.status as status5_0_, account0_.addr1 as addr6_0_, account0_.addr2 as addr7_0_, account0_.city as city8_0_, account0_.state as state9_0_, account0_.zip as zip10_0_, account0_.country as country11_0_, account0_.phone as phone12_0_, account0_1_.password as password2_1_, account0_2_.langpref as langpref2_2_, account0_2_.favcategory as favcategory3_2_, account0_2_.mylistopt as mylistopt4_2_, account0_2_.banneropt as banneropt5_2_, (select x_c8226da8091_qwen4_35b_a3b_api_1_n.bannerdata.bannername from x_c8226da8091_qwen4_35b_a3b_api_1_n.bannerdata, x_c8226da8091_qwen4_35b_a3b_api_1_n.profile where x_c8226da8091_qwen4_35b_a3b_api_1_n.bannerdata.favcategory = x_c8226da8091_qwen4_35b_a3b_api_1_n.profile.favcategory and x_c8226da8091_qwen4_35b_a3b_api_1_n.profile.userid = account0_.userid) as formula1_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.account account0_ inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.signon account0_1_ on account0_.userid=account0_1_.username inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.profile account0_2_ on account0_.userid=account0_2_.userid where account0_.userid=?",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select account0_.userid as userid1_0_, account0_.email as email2_0_, account0_.firstname as firstname3_0_, account0_.lastname as lastname4_0_, account0_.status as status5_0_, account0_.addr1 as addr6_0_, account0_.addr2 as addr7_0_, account0_.city as city8_0_, account0_.state as state9_0_, account0_.zip as zip10_0_, account0_.country as country11_0_, account0_.phone as phone12_0_, account0_1_.password as password2_1_, account0_2_.langpref as langpref2_2_, account0_2_.favcategory as favcategory3_2_, account0_2_.mylistopt as mylistopt4_2_, account0_2_.banneropt as banneropt5_2_, (select x_c8226da8091_qwen4_35b_a3b_api_1_n.bannerdata.bannername from x_c8226da8091_qwen4_35b_a3b_api_1_n.bannerdata, x_c8226da8091_qwen4_35b_a3b_api_1_n.profile where x_c8226da8091_qwen4_35b_a3b_api_1_n.bannerdata.favcategory = x_c8226da8091_qwen4_35b_a3b_api_1_n.profile.favcategory and x_c8226da8091_qwen4_35b_a3b_api_1_n.profile.userid = account0_.userid) as formula1_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.account account0_ inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.signon account0_1_ on account0_.userid=account0_1_.username inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.profile account0_2_ on account0_.userid=account0_2_.userid where account0_.userid=? and account0_1_.password=?",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_4_, category0_.name as name2_4_, category0_.descn as descn3_4_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.category category0_ where category0_.catid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_4_, category0_.name as name2_4_, category0_.descn as descn3_4_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.category category0_",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemid as itemid1_5_, item0_.listprice as listprice2_5_, item0_.unitcost as unitcost3_5_, item0_.supplier as supplier4_5_, item0_.status as status5_5_, item0_.attr1 as attr6_5_, item0_.attr2 as attr7_5_, item0_.attr3 as attr8_5_, item0_.attr4 as attr9_5_, item0_.attr5 as attr10_5_, item0_.productid as productid11_5_, item0_1_.qty as qty2_6_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.item item0_ inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.inventory item0_1_ on item0_.itemid=item0_1_.itemid inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.product product1_ on item0_.productid=product1_.productid where product1_.productid=?",
+      "seconds": 0.07,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemid as itemid1_5_, item0_.listprice as listprice2_5_, item0_.unitcost as unitcost3_5_, item0_.supplier as supplier4_5_, item0_.status as status5_5_, item0_.attr1 as attr6_5_, item0_.attr2 as attr7_5_, item0_.attr3 as attr8_5_, item0_.attr4 as attr9_5_, item0_.attr5 as attr10_5_, item0_.productid as productid11_5_, item0_1_.qty as qty2_6_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.item item0_ inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.inventory item0_1_ on item0_.itemid=item0_1_.itemid where item0_.itemid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QuerySyntaxException: Shop.Item is not mapped",
+      "sql": null,
+      "seconds": 0.18,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select lineitem0_.orderid as orderid1_7_, lineitem0_.linenum as linenum2_7_, lineitem0_.itemid as itemid3_7_, lineitem0_.quantity as quantity4_7_, lineitem0_.unitprice as unitprice5_7_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.lineitem lineitem0_ where lineitem0_.orderid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.orderid as orderid1_8_, order0_.userid as userid2_8_, order0_.orderdate as orderdate3_8_, order0_.shipaddr1 as shipaddr4_8_, order0_.shipaddr2 as shipaddr5_8_, order0_.shipcity as shipcity6_8_, order0_.shipstate as shipstate7_8_, order0_.shipzip as shipzip8_8_, order0_.shipcountry as shipcountry9_8_, order0_.billaddr1 as billaddr10_8_, order0_.billaddr2 as billaddr11_8_, order0_.billcity as billcity12_8_, order0_.billstate as billstate13_8_, order0_.billzip as billzip14_8_, order0_.billcountry as billcountry15_8_, order0_.courier as courier16_8_, order0_.totalprice as totalprice17_8_, order0_.billtofirstname as billtofirstname18_8_, order0_.billtolastname as billtolastname19_8_, order0_.shiptofirstname as shiptofirstname20_8_, order0_.shiptolastname as shiptolastname21_8_, order0_.creditcard as creditcard22_8_, order0_.exprdate as exprdate23_8_, order0_.cardtype as cardtype24_8_, order0_.locale as locale25_8_, order0_1_.status as status2_9_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.orders order0_ inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.orderstatus order0_1_ on order0_.orderid=order0_1_.orderid where order0_.orderid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select order0_.orderid as orderid1_8_, order0_.userid as userid2_8_, order0_.orderdate as orderdate3_8_, order0_.shipaddr1 as shipaddr4_8_, order0_.shipaddr2 as shipaddr5_8_, order0_.shipcity as shipcity6_8_, order0_.shipstate as shipstate7_8_, order0_.shipzip as shipzip8_8_, order0_.shipcountry as shipcountry9_8_, order0_.billaddr1 as billaddr10_8_, order0_.billaddr2 as billaddr11_8_, order0_.billcity as billcity12_8_, order0_.billstate as billstate13_8_, order0_.billzip as billzip14_8_, order0_.billcountry as billcountry15_8_, order0_.courier as courier16_8_, order0_.totalprice as totalprice17_8_, order0_.billtofirstname as billtofirstname18_8_, order0_.billtolastname as billtolastname19_8_, order0_.shiptofirstname as shiptofirstname20_8_, order0_.shiptolastname as shiptolastname21_8_, order0_.creditcard as creditcard22_8_, order0_.exprdate as exprdate23_8_, order0_.cardtype as cardtype24_8_, order0_.locale as locale25_8_, order0_1_.status as status2_9_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.orders order0_ inner join x_c8226da8091_qwen4_35b_a3b_api_1_n.orderstatus order0_1_ on order0_.orderid=order0_1_.orderid where order0_.userid=? order by order0_.orderdate",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_3_, product0_.category as category2_3_, product0_.name as name3_3_, product0_.descn as descn4_3_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.product product0_ where product0_.productid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_3_, product0_.category as category2_3_, product0_.name as name3_3_, product0_.descn as descn4_3_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.product product0_ where product0_.category=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_3_, product0_.category as category2_3_, product0_.name as name3_3_, product0_.descn as descn4_3_ from x_c8226da8091_qwen4_35b_a3b_api_1_n.product product0_ where lower(product0_.name) like ?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

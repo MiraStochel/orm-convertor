@@ -1,0 +1,317 @@
+{
+  "attempt": "c8226da8091-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c8226da8091",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetSequence.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SIGNON.USERNAME AS [username], ACCOUNT.EMAIL AS [email], ACCOUNT.FIRSTNAME AS [firstName], ACCOUNT.LASTNAME AS [lastName], ACCOUNT.STATUS AS [status], ACCOUNT.ADDR1 AS [address1], ACCOUNT.ADDR2 AS [address2], ACCOUNT.CITY AS [city], ACCOUNT.STATE AS [state], ACCOUNT.ZIP AS [zip], ACCOUNT.COUNTRY AS [country], ACCOUNT.PHONE AS [phone], PROFILE.LANGPREF AS [languagePreference], PROFILE.FAVCATEGORY AS [favouriteCategoryId], CAST(ISNULL(PROFILE.MYLISTOPT, 0) AS bit) AS [listOption], CAST(ISNULL(PROFILE.BANNEROPT, 0) AS bit) AS [bannerOption], BANNERDATA.BANNERNAME AS [bannerName] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ACCOUNT INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].PROFILE ON PROFILE.USERID = ACCOUNT.USERID INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY WHERE ACCOUNT.USERID = ?",
+      "seconds": 0.16,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SIGNON.USERNAME AS [username], ACCOUNT.EMAIL AS [email], ACCOUNT.FIRSTNAME AS [firstName], ACCOUNT.LASTNAME AS [lastName], ACCOUNT.STATUS AS [status], ACCOUNT.ADDR1 AS [address1], ACCOUNT.ADDR2 AS [address2], ACCOUNT.CITY AS [city], ACCOUNT.STATE AS [state], ACCOUNT.ZIP AS [zip], ACCOUNT.COUNTRY AS [country], ACCOUNT.PHONE AS [phone], PROFILE.LANGPREF AS [languagePreference], PROFILE.FAVCATEGORY AS [favouriteCategoryId], CAST(ISNULL(PROFILE.MYLISTOPT, 0) AS bit) AS [listOption], CAST(ISNULL(PROFILE.BANNEROPT, 0) AS bit) AS [bannerOption], BANNERDATA.BANNERNAME AS [bannerName] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ACCOUNT INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].PROFILE ON PROFILE.USERID = ACCOUNT.USERID INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY WHERE ACCOUNT.USERID = ? AND SIGNON.PASSWORD = ?",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CATID AS [categoryId], NAME AS [name], DESCN AS [description] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].CATEGORY WHERE CATID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CATID AS [categoryId], NAME AS [name], DESCN AS [description] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].CATEGORY",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID AS [itemId], I.LISTPRICE AS [listPrice], I.UNITCOST AS [unitCost], ISNULL(I.SUPPLIER, 0) AS [supplierId], I.STATUS AS [status], I.ATTR1 AS [attribute1], I.ATTR2 AS [attribute2], I.ATTR3 AS [attribute3], I.ATTR4 AS [attribute4], I.ATTR5 AS [attribute5] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ITEM I INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].PRODUCT P ON P.PRODUCTID = I.PRODUCTID WHERE I.PRODUCTID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID AS [itemId], I.LISTPRICE AS [listPrice], I.UNITCOST AS [unitCost], ISNULL(I.SUPPLIER, 0) AS [supplierId], I.STATUS AS [status], I.ATTR1 AS [attribute1], I.ATTR2 AS [attribute2], I.ATTR3 AS [attribute3], I.ATTR4 AS [attribute4], I.ATTR5 AS [attribute5], V.QTY AS [quantity] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ITEM I INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].INVENTORY V ON I.ITEMID = V.ITEMID INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].PRODUCT P ON P.PRODUCTID = I.PRODUCTID WHERE I.ITEMID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_1_.qty as col_0_0_ from x_c8226da8091_deepseek_v4_1_flash_1214_api_1.item item0_ left outer join x_c8226da8091_deepseek_v4_1_flash_1214_api_1.inventory item0_1_ on item0_.itemid=item0_1_.itemid where item0_.itemid=? and (item0_1_.qty is not null)",
+      "seconds": 0.22,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ORDERID AS [orderId], LINENUM AS [lineNumber], ITEMID AS [itemId], QUANTITY AS [quantity], UNITPRICE AS [unitPrice] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].LINEITEM WHERE ORDERID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT BILLADDR1 AS [billAddress1], BILLADDR2 AS [billAddress2], BILLCITY AS [billCity], BILLCOUNTRY AS [billCountry], BILLSTATE AS [billState], BILLTOFIRSTNAME AS [billToFirstName], BILLTOLASTNAME AS [billToLastName], BILLZIP AS [billZip], SHIPADDR1 AS [shipAddress1], SHIPADDR2 AS [shipAddress2], SHIPCITY AS [shipCity], SHIPCOUNTRY AS [shipCountry], SHIPSTATE AS [shipState], SHIPTOFIRSTNAME AS [shipToFirstName], SHIPTOLASTNAME AS [shipToLastName], SHIPZIP AS [shipZip], CARDTYPE AS [cardType], COURIER AS [courier], CREDITCARD AS [creditCard], EXPRDATE AS [expiryDate], LOCALE AS [locale], ORDERDATE AS [orderDate], ORDERS.ORDERID AS [orderId], TOTALPRICE AS [totalPrice], USERID AS [username], STATUS AS [status] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ORDERS INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID WHERE ORDERS.ORDERID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT BILLADDR1 AS [billAddress1], BILLADDR2 AS [billAddress2], BILLCITY AS [billCity], BILLCOUNTRY AS [billCountry], BILLSTATE AS [billState], BILLTOFIRSTNAME AS [billToFirstName], BILLTOLASTNAME AS [billToLastName], BILLZIP AS [billZip], SHIPADDR1 AS [shipAddress1], SHIPADDR2 AS [shipAddress2], SHIPCITY AS [shipCity], SHIPCOUNTRY AS [shipCountry], SHIPSTATE AS [shipState], SHIPTOFIRSTNAME AS [shipToFirstName], SHIPTOLASTNAME AS [shipToLastName], SHIPZIP AS [shipZip], CARDTYPE AS [cardType], COURIER AS [courier], CREDITCARD AS [creditCard], EXPRDATE AS [expiryDate], LOCALE AS [locale], ORDERDATE AS [orderDate], ORDERS.ORDERID AS [orderId], TOTALPRICE AS [totalPrice], USERID AS [username], STATUS AS [status] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ORDERS INNER JOIN [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID WHERE ORDERS.USERID = ? ORDER BY ORDERDATE",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PRODUCTID AS [productId], NAME AS [name], DESCN AS [description], CATEGORY AS [categoryId] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].PRODUCT WHERE PRODUCTID = ?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PRODUCTID AS [productId], NAME AS [name], DESCN AS [description], CATEGORY AS [categoryId] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].PRODUCT WHERE CATEGORY = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT PRODUCTID AS [productId], NAME AS [name], DESCN AS [description], CATEGORY AS [categoryId] FROM [x_c8226da8091_deepseek_v4_1_flash_1214_api_1].PRODUCT WHERE lower(name) LIKE ?",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

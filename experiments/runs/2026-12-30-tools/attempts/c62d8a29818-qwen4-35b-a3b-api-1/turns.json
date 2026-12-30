@@ -1,0 +1,113 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 13.475,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 2994,
+        "completion_tokens": 4025,
+        "total_tokens": 7019,
+        "cost": 0.00162864,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00162864,
+          "upstream_inference_prompt_cost": 0.00017964,
+          "upstream_inference_completions_cost": 0.001449
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3085,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-d75e69d2-e1b7-4aec-bafe-b249584069cc",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: ShopPriceHistory.java | JavaEntity\\n```java\\npackage Shop;\\n\\nimport jakarta.persistence.Column;\\nimport jakarta.persistence.Entity;\\nimport jakarta.persistence.Id;\\nimport jakarta.persistence.Table;\\n\\nimport java.math.BigDecimal;\\nimport java.time.LocalDateTime;\\n\\n@Entity\\n@Table(name = \\\"ShopPriceHistory\\\", schema = \\\"{{schema}}\\\")\\npublic class ShopPriceHistory {\\n\\n    @Id\\n    @Column(name = \\\"ProductId\\\", nullable = false)\\n    private int productId;\\n\\n    @Column(name = \\\"ValidFrom\\\")\\n    private LocalDateTime validFrom;\\n\\n    @Column(name = \\\"Price\\\", nullable = false, precision = 10, scale = 2)\\n    private BigDecimal price;\\n\\n    public int getProductId() {\\n        return productId;\\n    }\\n\\n    public void setProductId(int productId) {\\n        this.productId = productId;\\n    }\\n\\n    public LocalDateTime getValidFrom() {\\n        return validFrom;\\n    }\\n\\n    public void setValidFrom(LocalDateTime validFrom) {\\n        this.validFrom = validFrom;\\n    }\\n\\n    public BigDecimal getPrice() {\\n        return price;\\n    }\\n\\n    public void setPrice(BigDecimal price) {\\n        this.price = price;\\n    }\\n}\\n```\\n\\nFILE: ShopCoupon.java | JavaEntity\\n```java\\npackage Shop;\\n\\nimport jakarta.persistence.Column;\\nimport jakarta.persistence.Entity;\\nimport jakarta.persistence.Id;\\nimport jakarta.persistence.Table;\\n\\nimport java.math.BigDecimal;\\n\\n@Entity\\n@Table(name = \\\"ShopCoupons\\\", schema = \\\"{{schema}}\\\")\\npublic class ShopCoupon {\\n\\n    @Id\\n    @Column(name = \\\"Code\\\", nullable = false, length = 10)\\n    private String code;\\n\\n    @Column(name = \\\"Discount\\\", nullable = false, precision = 5, scale = 2)\\n    private BigDecimal discount;\\n\\n    public String getCode() {\\n        return code;\\n    }\\n\\n    public void setCode(String code) {\\n        this.code = code;\\n    }\\n\\n    public BigDecimal getDiscount() {\\n        return discount;\\n    }\\n\\n    public void setDiscount(BigDecimal discount) {\\n        this.discount = discount;\\n    }\\n}\\n```\\n\\nFILE: FindCoupon.java | JavaQuery\\n```java\\npackage Shop;\\n\\nimport jakarta.persistence.EntityManager;\\nimport jakarta.persistence.TypedQuery;\\n\\npublic class FindCoupon {\\n\\n    public static TypedQuery<Object[]> findCoupon(EntityManager em, String code) {\\n        String jpql = \\\"SELECT c.code, c.discount FROM ShopCoupon c WHERE c.code = :code\\\";\\n        TypedQuery<Object[]> query = em.createQuery(jpql, Object[].class);\\n        query.setParameter(\\\"code\\\", code);\\n        return query;\\n    }\\n}\\n```\\n\\nFILE: FindCoupon.jpql | JpqlQuery\\n```\\nSELECT c.code, c.discount FROM ShopCoupon c WHERE c.code = :code\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"Claude (Anthropic), exact version not stated to me\\\",\\n  \\\"toolsUsed\\\": [\\\"check\\\"],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": [\\n    \\\"The two classes of Shop.cs were split into one file per class (ShopPriceHistory.java, ShopCoupon.java) as the answer form requires one public class per file.\\\",\\n    \\\"Entity property names follow Java bean convention (camelCase fields such as code, discount); every column is mapped explicitly with @Column(name = ...) to the exact input column names, so the default naming strategy cannot alter them.\\\",\\n    \\\"ShopPriceHistory has no primary key in the database, only UNIQUE(ProductId, ValidFrom); Hibernate requires an @Id, so ProductId alone was chosen as the identifier. No query reads this table, so the choice does not affect results.\\\",\\n    \\\"FindCoupon returns a projection of the two select-list columns as Object[] via TypedQuery<Object[]>, in the order Code, Discount, matching the source select list.\\\",\\n    \\\"DATETIME2(0) is mapped to java.time.LocalDateTime and DECIMAL to java.math.BigDecimal, which SQLServerDialect maps back to the same SQL types.\\\",\\n    \\\"The schema placeholder {{schema}} is written literally in @Table(schema = ...) as instructed, for the caller to replace before compilation.\\\"\\n  ]\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-d75e69d2-e1b7-4aec-bafe-b249584069cc",
+          "name": "check",
+          "seconds": 5.335,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCoupon`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": 2.693,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 7105,
+        "completion_tokens": 949,
+        "total_tokens": 8054,
+        "cost": 0.000519876,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 4352,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000519876,
+          "upstream_inference_prompt_cost": 0.000178236,
+          "upstream_inference_completions_cost": 0.00034164
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: ShopPriceHistory.java | JavaEntity\n```java\npackage Shop;\n\nimport jakarta.persistence.Column;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.Id;\nimport jakarta.persistence.Table;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\n@Entity\n@Table(name = \"ShopPriceHistory\", schema = \"{{schema}}\")\npublic class ShopPriceHistory {\n\n    @Id\n    @Column(name = \"ProductId\", nullable = false)\n    private int productId;\n\n    @Column(name = \"ValidFrom\")\n    private LocalDateTime validFrom;\n\n    @Column(name = \"Price\", nullable = false, precision = 10, scale = 2)\n    private BigDecimal price;\n\n    public int getProductId() {\n        return productId;\n    }\n\n    public void setProductId(int productId) {\n        this.productId = productId;\n    }\n\n    public LocalDateTime getValidFrom() {\n        return validFrom;\n    }\n\n    public void setValidFrom(LocalDateTime validFrom) {\n        this.validFrom = validFrom;\n    }\n\n    public BigDecimal getPrice() {\n        return price;\n    }\n\n    public void setPrice(BigDecimal price) {\n        this.price = price;\n    }\n}\n```\n\nFILE: ShopCoupon.java | JavaEntity\n```java\npackage Shop;\n\nimport jakarta.persistence.Column;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.Id;\nimport jakarta.persistence.Table;\n\nimport java.math.BigDecimal;\n\n@Entity\n@Table(name = \"ShopCoupons\", schema = \"{{schema}}\")\npublic class ShopCoupon {\n\n    @Id\n    @Column(name = \"Code\", nullable = false, length = 10)\n    private String code;\n\n    @Column(name = \"Discount\", nullable = false, precision = 5, scale = 2)\n    private BigDecimal discount;\n\n    public String getCode() {\n        return code;\n    }\n\n    public void setCode(String code) {\n        this.code = code;\n    }\n\n    public BigDecimal getDiscount() {\n        return discount;\n    }\n\n    public void setDiscount(BigDecimal discount) {\n        this.discount = discount;\n    }\n}\n```\n\nFILE: FindCoupon.java | JavaQuery\n```java\npackage Shop;\n\nimport jakarta.persistence.EntityManager;\nimport jakarta.persistence.TypedQuery;\n\npublic class FindCoupon {\n\n    public static TypedQuery<Object[]> findCoupon(EntityManager em, String code) {\n        String jpql = \"SELECT c.code, c.discount FROM ShopCoupon c WHERE c.code = :code\";\n        TypedQuery<Object[]> query = em.createQuery(jpql, Object[].class);\n        query.setParameter(\"code\", code);\n        return query;\n    }\n}\n```\n\nFILE: FindCoupon.jpql | JpqlQuery\n```\nSELECT c.code, c.discount FROM ShopCoupon c WHERE c.code = :code\n```\n\nREPORT:\n\n```json\n{\n  \"model\": \"Claude (Anthropic), exact version not stated to me\",\n  \"toolsUsed\": [\"check\"],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"The two classes of Shop.cs were split into one file per class (ShopPriceHistory.java, ShopCoupon.java) as the answer form requires one public class per file.\",\n    \"Entity property names follow Java bean convention (camelCase fields such as code, discount); every column is mapped explicitly with @Column(name = ...) to the exact input column names, so the default naming strategy cannot alter them.\",\n    \"ShopPriceHistory has no primary key in the database, only UNIQUE(ProductId, ValidFrom); Hibernate requires an @Id, so ProductId alone was chosen as the identifier. No query reads this table, so the choice does not affect results.\",\n    \"FindCoupon returns a projection of the two select-list columns as Object[] via TypedQuery<Object[]>, in the order Code, Discount, matching the source select list.\",\n    \"DATETIME2(0) is mapped to java.time.LocalDateTime and DECIMAL to java.math.BigDecimal, which SQLServerDialect maps back to the same SQL types.\",\n    \"The schema placeholder {{schema}} is written literally in @Table(schema = ...) as instructed, for the caller to replace before compilation.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

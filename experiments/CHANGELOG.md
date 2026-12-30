@@ -4,6 +4,9 @@ Every change of the method, the inputs, the prompts and the code of this folder.
 
 ## 2026-12-30
 
+- `runs/2026-12-30-rehearsal-open-weights`: the rehearsal of DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B over `api` in `schema`, `few-shot`, `docs` and `repair`, three cells; not reported. Reason: their rehearsal had the variant `tools` alone, and they join the subscription runs.
+- `runs/2026-12-30-tools`: the variant `tools` over the 42 cells of `external` (quota 1), `adversarial-model`, `adversarial-tool` and `untranslatable`, with the tool `2.5.1`, DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B over `api`, one attempt a cell, with its `findings.md`. Reason: the variant had no attempt of a model, and the one model with published weights measured so far runs on a laptop.
+- `README.md` (*State*) and `drivers/README.md`: that run, its rehearsal and its measured cost.
 - Producers `deepseek-v4-1-flash-1214-api` and `qwen4-35b-a3b-api`: two models with published weights over `api` through OpenRouter, each pinned to one host at the precision of its weights (`producers/README.md`, *Published weights over an API*). Reason: the one model with open weights measured so far is small enough for a laptop, and the variant `tools` has no attempt of a model. No request was sent with either file.
 - `extra.reasoningField` of the protocol `openai`: the reasoning of a turn goes back in the next request of a loop of `tools`, in the field the producer file names. Reason: a model that reasons between its tool calls expects it, and the vendor's own API of one of the two rejects a request without it. A file without the field sends what it sent before.
 

@@ -1,0 +1,69 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 9.216,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 4487,
+        "completion_tokens": 3019,
+        "total_tokens": 7506,
+        "cost": 0.00135606,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00135606,
+          "upstream_inference_prompt_cost": 0.00026922,
+          "upstream_inference_completions_cost": 0.00108684
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1530,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: Shop.cs | CSharpEntity\n\n```csharp\nnamespace Shop;\n\npublic class ShopCustomer\n{\n    public int CustomerId { get; set; }\n    public string Name { get; set; } = null!;\n    public string Email { get; set; } = null!;\n}\n\npublic class ShopProduct\n{\n    public int ProductId { get; set; }\n    public string ProductName { get; set; } = null!;\n    public string Sku { get; set; } = null!;\n    public decimal UnitPrice { get; set; }\n    public bool IsDiscontinued { get; set; }\n}\n\npublic class ShopOrder\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public DateTime PlacedAt { get; set; }\n    public bool IsCancelled { get; set; }\n\n    public override bool Equals(object? obj)\n        => obj is ShopOrder other && other.CompanyId == CompanyId && other.OrderId == OrderId;\n\n    public override int GetHashCode() => HashCode.Combine(CompanyId, OrderId);\n}\n\npublic class ShopOrderLine\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int LineNumber { get; set; }\n    public int ProductId { get; set; }\n    public int Quantity { get; set; }\n    public decimal UnitPrice { get; set; }\n\n    public override bool Equals(object? obj)\n        => obj is ShopOrderLine other && other.CompanyId == CompanyId && other.OrderId == OrderId && other.LineNumber == LineNumber;\n\n    public override int GetHashCode() => HashCode.Combine(CompanyId, OrderId, LineNumber);\n}\n```\n\nFILE: FindOrdersSince.cs | CSharpQuery\n\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindOrdersSinceQuery\n{\n    public static List<ShopOrder> FindOrdersSince(IDbConnection connection, DateTime since)\n    {\n        const string sql = \"SELECT CompanyId, OrderId, CustomerId, PlacedAt, IsCancelled FROM {{schema}}.ShopOrders WHERE PlacedAt >= @since\";\n        return connection.Query<ShopOrder>(sql, new { since }).ToList();\n    }\n}\n```\n\nFILE: FindOrderLines.cs | CSharpQuery\n\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindOrderLinesQuery\n{\n    public static List<ShopOrderLine> FindOrderLines(IDbConnection connection, int companyId, int orderId)\n    {\n        const string sql = \"SELECT CompanyId, OrderId, LineNumber, ProductId, Quantity, UnitPrice FROM {{schema}}.ShopOrderLines WHERE CompanyId = @companyId AND OrderId = @orderId\";\n        return connection.Query<ShopOrderLine>(sql, new { companyId, orderId }).ToList();\n    }\n}\n```\n\nFILE: FindCustomerByEmail.cs | CSharpQuery\n\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomerByEmailQuery\n{\n    public static List<ShopCustomer> FindCustomerByEmail(IDbConnection connection, string email)\n    {\n        const string sql = \"SELECT CustomerId, Name, Email FROM {{schema}}.ShopCustomers WHERE Email = @email\";\n        return connection.Query<ShopCustomer>(sql, new { email }).ToList();\n    }\n}\n```\n\nFILE: FindCustomerNames.cs | CSharpQuery\n\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomerNamesQuery\n{\n    public static List<dynamic> FindCustomerNames(IDbConnection connection)\n    {\n        const string sql = \"SELECT CustomerId, Name FROM {{schema}}.ShopCustomers\";\n        return connection.Query(sql).ToList();\n    }\n}\n```\n\nFILE: FindProductsAbovePrice.cs | CSharpQuery\n\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindProductsAbovePriceQuery\n{\n    public static List<ShopProduct> FindProductsAbovePrice(IDbConnection connection, decimal minPrice)\n    {\n        const string sql = \"SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued FROM {{schema}}.ShopProducts WHERE UnitPrice > @minPrice\";\n        return connection.Query<ShopProduct>(sql, new { minPrice }).ToList();\n    }\n}\n```\n\nFILE: FindClearanceProducts.cs | CSharpQuery\n\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindClearanceProductsQuery\n{\n    public static List<ShopProduct> FindClearanceProducts(IDbConnection connection, decimal maxPrice)\n    {\n        const string sql = \"SELECT ProductId, ProductName, Sku, UnitPrice, IsDiscontinued FROM {{schema}}.ShopProducts WHERE UnitPrice <= @maxPrice\";\n        return connection.Query<ShopProduct>(sql, new { maxPrice }).ToList();\n    }\n}\n```\n\nREPORT:\n\n```json\n{\n  \"model\": \"Claude (Anthropic assistant)\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"The named query 'ShopProduct.Clearance' is not defined in the input, so its SQL was reconstructed as 'SELECT ... FROM {{schema}}.ShopProducts WHERE UnitPrice <= @maxPrice', the complement of FindProductsAbovePrice, mirroring the parameter name maxPrice.\",\n    \"The custom Hibernate type Shop.Infrastructure.EncryptedStringType on ShopCustomers.Email could not be reproduced with Dapper (no type handlers registered per the caller's environment), so the Email column is read as a plain string; this assumes the stored values are comparable as plain strings in the test data.\",\n    \"The HQL queries have no ORDER BY, and the Dapper translations likewise impose no ordering; row order is left to SQL Server.\",\n    \"Entity properties kept their names and types; 'virtual' was dropped (not needed by Dapper) and non-nullable string properties are initialised with null! to satisfy nullable reference types.\",\n    \"FindCustomerNames returns List<dynamic> via the non-generic Dapper Query, whose rows expose the columns CustomerId and Name.\",\n    \"Each query lives in its own file with a static class named after the query method plus 'Query', since the required form is one public static method per CSharpQuery file.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

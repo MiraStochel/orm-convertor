@@ -1,0 +1,37 @@
+{
+  "attempt": "ca4c053a321-qwen4-35b-a3b-api-1",
+  "cell": "ca4c053a321",
+  "input": "adversarial-model/EFCore-Dapper-MF1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersInCity.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CustomerId, Name FROM [x_ca4c053a321_qwen4_35b_a3b_api_1].[Customers] WHERE City = @city",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

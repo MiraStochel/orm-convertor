@@ -1,0 +1,181 @@
+{
+  "attempt": "c352aed5145-qwen4-35b-a3b-api-1",
+  "cell": "c352aed5145",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name + ' (' + c.Notes + ')' AS Label FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopCustomers AS c\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName, (SELECT STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber ASC) FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId AND ol.Quantity > 2) AS Descriptions FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopProducts AS p WHERE p.UnitPrice > 20\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.Name AS Name, SUM(CAST(d.ParentDepartmentId AS BIGINT)) AS ParentSum FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopDepartments AS d GROUP BY d.Name\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopCustomers AS c WHERE c.Name + ' ' + c.Notes LIKE '%e%'\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT a.CompanyId AS CompanyId, a.OrderId AS OrderId, a.LineNumber AS LineNumber, STRING_AGG(a.Notes, '; ') WITHIN GROUP (ORDER BY a.AllocationId ASC) AS Notes FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopOrderLineAllocations AS a GROUP BY a.CompanyId, a.OrderId, a.LineNumber\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopProducts AS p WHERE p.ProductId >= (SELECT SUM(l.LinkId) FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopProductLinks AS l WHERE l.FromProductId = p.ProductId)\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, COALESCE(c.Name + ' (' + c.Notes + ')', c.Name) AS DisplayName FROM x_c352aed5145_qwen4_35b_a3b_api_1_n.ShopCustomers AS c\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

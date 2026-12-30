@@ -1,0 +1,125 @@
+{
+  "attempt": "cad27eaf941-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cad27eaf941",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPaymentsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsForReviewQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfOrderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersInWeekQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomerQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOpenOrderCountsQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.PaymentId, p.OrderId, p.Amount, p.CardLast4\nFROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[Payments] p\nWHERE p.PaymentType = (\n    SELECT TOP 1 PaymentType\n    FROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[Payments]\n    WHERE CardLast4 IS NOT NULL\n    GROUP BY PaymentType\n    ORDER BY COUNT(*) DESC\n)\n  AND p.Amount >= @minAmount",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "differs",
+      "expected": 2,
+      "actual": 1,
+      "missingRows": [
+        [6, 5, 730.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.PaymentId, p.OrderId, p.Amount\nFROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[Payments] p\nWHERE p.PaymentType IN (\n    SELECT PaymentType\n    FROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[Payments]\n    WHERE CardLast4 IS NOT NULL\n    UNION\n    SELECT PaymentType\n    FROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[Payments]\n    WHERE Iban IS NOT NULL\n)\n  AND p.Amount >= @limit\nORDER BY p.PaymentId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.PaymentId, p.OrderId, p.Amount\nFROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[Payments] p\nWHERE p.OrderId = @orderId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "differs",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [
+        [7, 2, "2025-04-03T10:15:00.000", false],
+        [8, 3, "2024-04-05T16:20:00.000", true]
+      ],
+      "extraRows": [
+        [2, 2, "2025-01-03T09:00:00.000", false],
+        [4, 3, "2023-01-01T11:00:00.000", false]
+      ],
+      "error": null,
+      "sql": "SELECT o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\nFROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[ShopOrders] o\nWHERE DATEPART(wk, o.PlacedAt) = @week\nORDER BY o.OrderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId, o.CustomerId, o.PlacedAt, o.IsCancelled\nFROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[ShopOrders] o\nWHERE o.CustomerId = @customerId\nORDER BY o.PlacedAt",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.CustomerId AS CustomerId, COUNT(o.OrderId) AS OpenOrders\nFROM [x_cad27eaf941_deepseek_v4_1_flash_1214_api_1_n].[ShopOrders] o\nWHERE o.IsCancelled = 0\nGROUP BY o.CustomerId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "attempt": "ccad0f9b3b8-qwen4-35b-a3b-api-1",
+  "cell": "ccad0f9b3b8",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

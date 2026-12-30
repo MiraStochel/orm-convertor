@@ -1,0 +1,643 @@
+attempt	cell	producer	input	target	variant	population	item	reached	status	reachedNormalized	statusNormalized	outcome
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
+c7df2a17cd2-orm-convertor-2-5-1-tool-1	c7df2a17cd2	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
+c7df2a17cd2-deepseek-v4-1-flash-1214-api-1	c7df2a17cd2	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findTopOrders	0	failed	0	failed	not delivered
+c7df2a17cd2-qwen4-35b-a3b-api-1	c7df2a17cd2	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	0	failed	0	failed	not delivered
+c98fd7a2c87-orm-convertor-2-5-1-tool-1	c98fd7a2c87	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findAddressCountries	3	agrees	3	agrees	correct
+c98fd7a2c87-orm-convertor-2-5-1-tool-1	c98fd7a2c87	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findCustomerCities	3	agrees	3	agrees	correct
+c98fd7a2c87-orm-convertor-2-5-1-tool-1	c98fd7a2c87	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findRevenueByCountry	3	agrees	3	agrees	correct
+c98fd7a2c87-orm-convertor-2-5-1-tool-1	c98fd7a2c87	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findCzechCustomers	3	agrees	3	agrees	correct
+c98fd7a2c87-orm-convertor-2-5-1-tool-1	c98fd7a2c87	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findOpenInvoicesOf2025	3	agrees	3	agrees	correct
+c98fd7a2c87-orm-convertor-2-5-1-tool-1	c98fd7a2c87	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findInvoiceAges	3	agrees	3	agrees	correct
+c98fd7a2c87-orm-convertor-2-5-1-tool-1	c98fd7a2c87	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findOpenInvoices	3	agrees	3	agrees	correct
+c98fd7a2c87-deepseek-v4-1-flash-1214-api-1	c98fd7a2c87	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findAddressCountries	3	failed	3	failed	rejected
+c98fd7a2c87-deepseek-v4-1-flash-1214-api-1	c98fd7a2c87	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findCustomerCities	3	failed	3	failed	rejected
+c98fd7a2c87-deepseek-v4-1-flash-1214-api-1	c98fd7a2c87	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findRevenueByCountry	3	failed	3	failed	rejected
+c98fd7a2c87-deepseek-v4-1-flash-1214-api-1	c98fd7a2c87	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findCzechCustomers	3	failed	3	failed	rejected
+c98fd7a2c87-deepseek-v4-1-flash-1214-api-1	c98fd7a2c87	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findOpenInvoicesOf2025	3	agrees	3	agrees	correct
+c98fd7a2c87-deepseek-v4-1-flash-1214-api-1	c98fd7a2c87	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findInvoiceAges	3	agrees	3	agrees	correct
+c98fd7a2c87-deepseek-v4-1-flash-1214-api-1	c98fd7a2c87	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findOpenInvoices	3	failed	3	failed	rejected
+c98fd7a2c87-qwen4-35b-a3b-api-1	c98fd7a2c87	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findAddressCountries	3	agrees	3	agrees	correct
+c98fd7a2c87-qwen4-35b-a3b-api-1	c98fd7a2c87	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findCustomerCities	3	agrees	3	agrees	correct
+c98fd7a2c87-qwen4-35b-a3b-api-1	c98fd7a2c87	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findRevenueByCountry	3	agrees	3	agrees	correct
+c98fd7a2c87-qwen4-35b-a3b-api-1	c98fd7a2c87	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findCzechCustomers	3	agrees	3	agrees	correct
+c98fd7a2c87-qwen4-35b-a3b-api-1	c98fd7a2c87	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findOpenInvoicesOf2025	3	agrees	3	agrees	correct
+c98fd7a2c87-qwen4-35b-a3b-api-1	c98fd7a2c87	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findInvoiceAges	3	agrees	3	agrees	correct
+c98fd7a2c87-qwen4-35b-a3b-api-1	c98fd7a2c87	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	findOpenInvoices	3	agrees	3	agrees	correct
+ca7696d9388-orm-convertor-2-5-1-tool-1	ca7696d9388	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findTicketsSoldAt	3	agrees	3	agrees	correct
+ca7696d9388-orm-convertor-2-5-1-tool-1	ca7696d9388	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findMembersFromPilsen	3	agrees	3	agrees	correct
+ca7696d9388-orm-convertor-2-5-1-tool-1	ca7696d9388	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+ca7696d9388-orm-convertor-2-5-1-tool-1	ca7696d9388	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findLargestBookings	3	agrees	3	agrees	correct
+ca7696d9388-orm-convertor-2-5-1-tool-1	ca7696d9388	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findMayEvents	3	agrees	3	agrees	correct
+ca7696d9388-orm-convertor-2-5-1-tool-1	ca7696d9388	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	countOpenEventsByVenue	3	agrees	3	agrees	correct
+ca7696d9388-orm-convertor-2-5-1-tool-1	ca7696d9388	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findFirstSalePerEvent	3	agrees	3	agrees	correct
+ca7696d9388-deepseek-v4-1-flash-1214-api-1	ca7696d9388	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findTicketsSoldAt	3	agrees	3	agrees	correct
+ca7696d9388-deepseek-v4-1-flash-1214-api-1	ca7696d9388	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findMembersFromPilsen	3	agrees	3	agrees	correct
+ca7696d9388-deepseek-v4-1-flash-1214-api-1	ca7696d9388	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findEventsWithGroupBookings	3	differs	3	differs	silent error
+ca7696d9388-deepseek-v4-1-flash-1214-api-1	ca7696d9388	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findLargestBookings	3	agrees	3	agrees	correct
+ca7696d9388-deepseek-v4-1-flash-1214-api-1	ca7696d9388	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findMayEvents	3	agrees	3	agrees	correct
+ca7696d9388-deepseek-v4-1-flash-1214-api-1	ca7696d9388	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	countOpenEventsByVenue	3	agrees	3	agrees	correct
+ca7696d9388-deepseek-v4-1-flash-1214-api-1	ca7696d9388	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findFirstSalePerEvent	3	agrees	3	agrees	correct
+ca7696d9388-qwen4-35b-a3b-api-1	ca7696d9388	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findTicketsSoldAt	3	agrees	3	agrees	correct
+ca7696d9388-qwen4-35b-a3b-api-1	ca7696d9388	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findMembersFromPilsen	3	agrees	3	agrees	correct
+ca7696d9388-qwen4-35b-a3b-api-1	ca7696d9388	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+ca7696d9388-qwen4-35b-a3b-api-1	ca7696d9388	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findLargestBookings	3	agrees	3	agrees	correct
+ca7696d9388-qwen4-35b-a3b-api-1	ca7696d9388	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findMayEvents	3	agrees	3	agrees	correct
+ca7696d9388-qwen4-35b-a3b-api-1	ca7696d9388	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	countOpenEventsByVenue	3	agrees	3	agrees	correct
+ca7696d9388-qwen4-35b-a3b-api-1	ca7696d9388	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	findFirstSalePerEvent	3	agrees	3	agrees	correct
+cbfe02bc0c3-orm-convertor-2-5-1-tool-1	cbfe02bc0c3	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-MF1	Hibernate	tools	adversarial-model	FindPriceHistory	3	agrees	3	agrees	correct
+cbfe02bc0c3-orm-convertor-2-5-1-tool-1	cbfe02bc0c3	orm-convertor-2-5-1-tool	adversarial-model/Dapper-Hibernate-MF1	Hibernate	tools	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
+cbfe02bc0c3-deepseek-v4-1-flash-1214-api-1	cbfe02bc0c3	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	tools	adversarial-model	FindPriceHistory	3	agrees	3	agrees	correct
+cbfe02bc0c3-deepseek-v4-1-flash-1214-api-1	cbfe02bc0c3	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	tools	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
+cbfe02bc0c3-qwen4-35b-a3b-api-1	cbfe02bc0c3	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	tools	adversarial-model	FindPriceHistory	3	agrees	3	agrees	correct
+cbfe02bc0c3-qwen4-35b-a3b-api-1	cbfe02bc0c3	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	tools	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
+c0a6e6e181d-orm-convertor-2-5-1-tool-1	c0a6e6e181d	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindProductLineCounts	3	agrees	3	agrees	correct
+c0a6e6e181d-orm-convertor-2-5-1-tool-1	c0a6e6e181d	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c0a6e6e181d-orm-convertor-2-5-1-tool-1	c0a6e6e181d	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindActiveSkus	3	agrees	3	agrees	correct
+c0a6e6e181d-orm-convertor-2-5-1-tool-1	c0a6e6e181d	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c0a6e6e181d-orm-convertor-2-5-1-tool-1	c0a6e6e181d	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c0a6e6e181d-orm-convertor-2-5-1-tool-1	c0a6e6e181d	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c0a6e6e181d-orm-convertor-2-5-1-tool-1	c0a6e6e181d	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindPricesWithHandlingFee	3	agrees	3	agrees	correct
+c0a6e6e181d-deepseek-v4-1-flash-1214-api-1	c0a6e6e181d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindProductLineCounts	3	agrees	3	agrees	correct
+c0a6e6e181d-deepseek-v4-1-flash-1214-api-1	c0a6e6e181d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c0a6e6e181d-deepseek-v4-1-flash-1214-api-1	c0a6e6e181d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindActiveSkus	3	agrees	3	agrees	correct
+c0a6e6e181d-deepseek-v4-1-flash-1214-api-1	c0a6e6e181d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c0a6e6e181d-deepseek-v4-1-flash-1214-api-1	c0a6e6e181d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c0a6e6e181d-deepseek-v4-1-flash-1214-api-1	c0a6e6e181d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c0a6e6e181d-deepseek-v4-1-flash-1214-api-1	c0a6e6e181d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindPricesWithHandlingFee	3	agrees	3	agrees	correct
+c0a6e6e181d-qwen4-35b-a3b-api-1	c0a6e6e181d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindProductLineCounts	3	agrees	3	agrees	correct
+c0a6e6e181d-qwen4-35b-a3b-api-1	c0a6e6e181d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c0a6e6e181d-qwen4-35b-a3b-api-1	c0a6e6e181d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindActiveSkus	3	agrees	3	agrees	correct
+c0a6e6e181d-qwen4-35b-a3b-api-1	c0a6e6e181d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c0a6e6e181d-qwen4-35b-a3b-api-1	c0a6e6e181d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c0a6e6e181d-qwen4-35b-a3b-api-1	c0a6e6e181d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c0a6e6e181d-qwen4-35b-a3b-api-1	c0a6e6e181d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	FindPricesWithHandlingFee	3	agrees	3	agrees	correct
+c9a20817b26-orm-convertor-2-5-1-tool-1	c9a20817b26	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c9a20817b26-orm-convertor-2-5-1-tool-1	c9a20817b26	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindOrderStatusLabels	3	agrees	3	agrees	correct
+c9a20817b26-orm-convertor-2-5-1-tool-1	c9a20817b26	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindPaymentsSince	3	agrees	3	agrees	correct
+c9a20817b26-orm-convertor-2-5-1-tool-1	c9a20817b26	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindPayersAt	3	agrees	3	agrees	correct
+c9a20817b26-orm-convertor-2-5-1-tool-1	c9a20817b26	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindLargestOrders	3	agrees	3	agrees	correct
+c9a20817b26-orm-convertor-2-5-1-tool-1	c9a20817b26	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindTopSpenders	3	agrees	3	agrees	correct
+c9a20817b26-orm-convertor-2-5-1-tool-1	c9a20817b26	orm-convertor-2-5-1-tool	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindCustomerOrderCounts	3	agrees	3	agrees	correct
+c9a20817b26-deepseek-v4-1-flash-1214-api-1	c9a20817b26	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c9a20817b26-deepseek-v4-1-flash-1214-api-1	c9a20817b26	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindOrderStatusLabels	3	agrees	3	agrees	correct
+c9a20817b26-deepseek-v4-1-flash-1214-api-1	c9a20817b26	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindPaymentsSince	3	agrees	3	agrees	correct
+c9a20817b26-deepseek-v4-1-flash-1214-api-1	c9a20817b26	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindPayersAt	3	agrees	3	agrees	correct
+c9a20817b26-deepseek-v4-1-flash-1214-api-1	c9a20817b26	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindLargestOrders	3	agrees	3	agrees	correct
+c9a20817b26-deepseek-v4-1-flash-1214-api-1	c9a20817b26	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindTopSpenders	3	agrees	3	agrees	correct
+c9a20817b26-deepseek-v4-1-flash-1214-api-1	c9a20817b26	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindCustomerOrderCounts	3	agrees	3	agrees	correct
+c9a20817b26-qwen4-35b-a3b-api-1	c9a20817b26	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c9a20817b26-qwen4-35b-a3b-api-1	c9a20817b26	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindOrderStatusLabels	3	agrees	3	agrees	correct
+c9a20817b26-qwen4-35b-a3b-api-1	c9a20817b26	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindPaymentsSince	3	agrees	3	agrees	correct
+c9a20817b26-qwen4-35b-a3b-api-1	c9a20817b26	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindPayersAt	3	agrees	3	agrees	correct
+c9a20817b26-qwen4-35b-a3b-api-1	c9a20817b26	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindLargestOrders	3	agrees	3	agrees	correct
+c9a20817b26-qwen4-35b-a3b-api-1	c9a20817b26	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindTopSpenders	3	agrees	3	agrees	correct
+c9a20817b26-qwen4-35b-a3b-api-1	c9a20817b26	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	FindCustomerOrderCounts	3	agrees	3	agrees	correct
+ca4c053a321-orm-convertor-2-5-1-tool-1	ca4c053a321	orm-convertor-2-5-1-tool	adversarial-model/EFCore-Dapper-MF1	Dapper	tools	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+ca4c053a321-deepseek-v4-1-flash-1214-api-1	ca4c053a321	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-Dapper-MF1	Dapper	tools	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+ca4c053a321-qwen4-35b-a3b-api-1	ca4c053a321	qwen4-35b-a3b-api	adversarial-model/EFCore-Dapper-MF1	Dapper	tools	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+cae170de41f-orm-convertor-2-5-1-tool-1	cae170de41f	orm-convertor-2-5-1-tool	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindOrdersOfGroup	3	agrees	3	agrees	correct
+cae170de41f-orm-convertor-2-5-1-tool-1	cae170de41f	orm-convertor-2-5-1-tool	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindSettingValue	3	agrees	3	agrees	correct
+cae170de41f-orm-convertor-2-5-1-tool-1	cae170de41f	orm-convertor-2-5-1-tool	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindLineAmounts	3	agrees	3	agrees	correct
+cae170de41f-orm-convertor-2-5-1-tool-1	cae170de41f	orm-convertor-2-5-1-tool	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cae170de41f-deepseek-v4-1-flash-1214-api-1	cae170de41f	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindOrdersOfGroup	3	agrees	3	agrees	correct
+cae170de41f-deepseek-v4-1-flash-1214-api-1	cae170de41f	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindSettingValue	3	agrees	3	agrees	correct
+cae170de41f-deepseek-v4-1-flash-1214-api-1	cae170de41f	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindLineAmounts	3	agrees	3	agrees	correct
+cae170de41f-deepseek-v4-1-flash-1214-api-1	cae170de41f	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cae170de41f-qwen4-35b-a3b-api-1	cae170de41f	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindOrdersOfGroup	3	agrees	3	agrees	correct
+cae170de41f-qwen4-35b-a3b-api-1	cae170de41f	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindSettingValue	3	agrees	3	agrees	correct
+cae170de41f-qwen4-35b-a3b-api-1	cae170de41f	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindLineAmounts	3	agrees	3	agrees	correct
+cae170de41f-qwen4-35b-a3b-api-1	cae170de41f	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+c6a1d1e5011-orm-convertor-2-5-1-tool-1	c6a1d1e5011	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersWithLargeOrders	3	agrees	3	agrees	correct
+c6a1d1e5011-orm-convertor-2-5-1-tool-1	c6a1d1e5011	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+c6a1d1e5011-orm-convertor-2-5-1-tool-1	c6a1d1e5011	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersWithSmallOrders	3	agrees	3	agrees	correct
+c6a1d1e5011-orm-convertor-2-5-1-tool-1	c6a1d1e5011	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+c6a1d1e5011-orm-convertor-2-5-1-tool-1	c6a1d1e5011	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrdersPlacedSince	3	agrees	3	agrees	correct
+c6a1d1e5011-orm-convertor-2-5-1-tool-1	c6a1d1e5011	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrdersPlacedAt	3	agrees	3	agrees	correct
+c6a1d1e5011-orm-convertor-2-5-1-tool-1	c6a1d1e5011	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrderCountsPerCustomer	3	agrees	3	agrees	correct
+c6a1d1e5011-deepseek-v4-1-flash-1214-api-1	c6a1d1e5011	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersWithLargeOrders	3	agrees	3	agrees	correct
+c6a1d1e5011-deepseek-v4-1-flash-1214-api-1	c6a1d1e5011	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+c6a1d1e5011-deepseek-v4-1-flash-1214-api-1	c6a1d1e5011	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersWithSmallOrders	3	agrees	3	agrees	correct
+c6a1d1e5011-deepseek-v4-1-flash-1214-api-1	c6a1d1e5011	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+c6a1d1e5011-deepseek-v4-1-flash-1214-api-1	c6a1d1e5011	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrdersPlacedSince	3	agrees	3	agrees	correct
+c6a1d1e5011-deepseek-v4-1-flash-1214-api-1	c6a1d1e5011	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrdersPlacedAt	3	agrees	3	agrees	correct
+c6a1d1e5011-deepseek-v4-1-flash-1214-api-1	c6a1d1e5011	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrderCountsPerCustomer	3	agrees	3	agrees	correct
+c6a1d1e5011-qwen4-35b-a3b-api-1	c6a1d1e5011	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersWithLargeOrders	3	agrees	3	agrees	correct
+c6a1d1e5011-qwen4-35b-a3b-api-1	c6a1d1e5011	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+c6a1d1e5011-qwen4-35b-a3b-api-1	c6a1d1e5011	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersWithSmallOrders	3	agrees	3	agrees	correct
+c6a1d1e5011-qwen4-35b-a3b-api-1	c6a1d1e5011	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+c6a1d1e5011-qwen4-35b-a3b-api-1	c6a1d1e5011	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrdersPlacedSince	3	agrees	3	agrees	correct
+c6a1d1e5011-qwen4-35b-a3b-api-1	c6a1d1e5011	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrdersPlacedAt	3	agrees	3	agrees	correct
+c6a1d1e5011-qwen4-35b-a3b-api-1	c6a1d1e5011	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrderCountsPerCustomer	3	agrees	3	agrees	correct
+c352aed5145-orm-convertor-2-5-1-tool-1	c352aed5145	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c352aed5145-orm-convertor-2-5-1-tool-1	c352aed5145	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindProductLineDescriptions	3	agrees	3	agrees	correct
+c352aed5145-orm-convertor-2-5-1-tool-1	c352aed5145	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c352aed5145-orm-convertor-2-5-1-tool-1	c352aed5145	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomersByLabel	3	agrees	3	agrees	correct
+c352aed5145-orm-convertor-2-5-1-tool-1	c352aed5145	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAllocationNotes	3	agrees	3	agrees	correct
+c352aed5145-orm-convertor-2-5-1-tool-1	c352aed5145	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindProductsAtOrAboveLinkSum	3	agrees	3	agrees	correct
+c352aed5145-orm-convertor-2-5-1-tool-1	c352aed5145	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDisplayNames	3	agrees	3	agrees	correct
+c352aed5145-deepseek-v4-1-flash-1214-api-1	c352aed5145	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c352aed5145-deepseek-v4-1-flash-1214-api-1	c352aed5145	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindProductLineDescriptions	3	agrees	3	agrees	correct
+c352aed5145-deepseek-v4-1-flash-1214-api-1	c352aed5145	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c352aed5145-deepseek-v4-1-flash-1214-api-1	c352aed5145	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomersByLabel	3	agrees	3	agrees	correct
+c352aed5145-deepseek-v4-1-flash-1214-api-1	c352aed5145	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAllocationNotes	3	agrees	3	agrees	correct
+c352aed5145-deepseek-v4-1-flash-1214-api-1	c352aed5145	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindProductsAtOrAboveLinkSum	3	agrees	3	agrees	correct
+c352aed5145-deepseek-v4-1-flash-1214-api-1	c352aed5145	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDisplayNames	3	agrees	3	agrees	correct
+c352aed5145-qwen4-35b-a3b-api-1	c352aed5145	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c352aed5145-qwen4-35b-a3b-api-1	c352aed5145	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindProductLineDescriptions	3	agrees	3	agrees	correct
+c352aed5145-qwen4-35b-a3b-api-1	c352aed5145	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c352aed5145-qwen4-35b-a3b-api-1	c352aed5145	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomersByLabel	3	agrees	3	agrees	correct
+c352aed5145-qwen4-35b-a3b-api-1	c352aed5145	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAllocationNotes	3	agrees	3	agrees	correct
+c352aed5145-qwen4-35b-a3b-api-1	c352aed5145	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindProductsAtOrAboveLinkSum	3	agrees	3	agrees	correct
+c352aed5145-qwen4-35b-a3b-api-1	c352aed5145	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDisplayNames	3	agrees	3	agrees	correct
+cf2391eeddb-orm-convertor-2-5-1-tool-1	cf2391eeddb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindShipmentCarriers	3	agrees	3	agrees	correct
+cf2391eeddb-orm-convertor-2-5-1-tool-1	cf2391eeddb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindPurchasesInState	3	agrees	3	agrees	correct
+cf2391eeddb-orm-convertor-2-5-1-tool-1	cf2391eeddb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindClients	3	agrees	3	agrees	correct
+cf2391eeddb-orm-convertor-2-5-1-tool-1	cf2391eeddb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindShipmentPurchases	3	agrees	3	agrees	correct
+cf2391eeddb-deepseek-v4-1-flash-1214-api-1	cf2391eeddb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindShipmentCarriers	3	agrees	3	agrees	correct
+cf2391eeddb-deepseek-v4-1-flash-1214-api-1	cf2391eeddb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindPurchasesInState	3	agrees	3	agrees	correct
+cf2391eeddb-deepseek-v4-1-flash-1214-api-1	cf2391eeddb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindClients	3	agrees	3	agrees	correct
+cf2391eeddb-deepseek-v4-1-flash-1214-api-1	cf2391eeddb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindShipmentPurchases	3	agrees	3	agrees	correct
+cf2391eeddb-qwen4-35b-a3b-api-1	cf2391eeddb	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindShipmentCarriers	3	agrees	3	agrees	correct
+cf2391eeddb-qwen4-35b-a3b-api-1	cf2391eeddb	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindPurchasesInState	3	agrees	3	agrees	correct
+cf2391eeddb-qwen4-35b-a3b-api-1	cf2391eeddb	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindClients	3	agrees	3	agrees	correct
+cf2391eeddb-qwen4-35b-a3b-api-1	cf2391eeddb	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	FindShipmentPurchases	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
+c88856d22ac-orm-convertor-2-5-1-tool-1	c88856d22ac	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	differs	3	differs	silent error
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
+c88856d22ac-deepseek-v4-1-flash-1214-api-1	c88856d22ac	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	failed	3	failed	rejected
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	failed	3	failed	rejected
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	differs	3	differs	silent error
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	differs	3	differs	silent error
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	failed	3	failed	rejected
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductLabels	3	failed	3	failed	rejected
+c88856d22ac-qwen4-35b-a3b-api-1	c88856d22ac	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	failed	3	failed	rejected
+c95bb7be1e4-orm-convertor-2-5-1-tool-1	c95bb7be1e4	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+c95bb7be1e4-orm-convertor-2-5-1-tool-1	c95bb7be1e4	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
+c95bb7be1e4-orm-convertor-2-5-1-tool-1	c95bb7be1e4	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findRegularBuyers	3	agrees	3	agrees	correct
+c95bb7be1e4-orm-convertor-2-5-1-tool-1	c95bb7be1e4	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findFeaturedNames	3	agrees	3	agrees	correct
+c95bb7be1e4-orm-convertor-2-5-1-tool-1	c95bb7be1e4	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
+c95bb7be1e4-orm-convertor-2-5-1-tool-1	c95bb7be1e4	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
+c95bb7be1e4-deepseek-v4-1-flash-1214-api-1	c95bb7be1e4	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findEventsWithGroupBookings	3	differs	3	differs	silent error
+c95bb7be1e4-deepseek-v4-1-flash-1214-api-1	c95bb7be1e4	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
+c95bb7be1e4-deepseek-v4-1-flash-1214-api-1	c95bb7be1e4	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findRegularBuyers	3	differs	3	differs	silent error
+c95bb7be1e4-deepseek-v4-1-flash-1214-api-1	c95bb7be1e4	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findFeaturedNames	3	differs	3	differs	silent error
+c95bb7be1e4-deepseek-v4-1-flash-1214-api-1	c95bb7be1e4	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
+c95bb7be1e4-deepseek-v4-1-flash-1214-api-1	c95bb7be1e4	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
+c95bb7be1e4-qwen4-35b-a3b-api-1	c95bb7be1e4	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findEventsWithGroupBookings	3	differs	3	differs	silent error
+c95bb7be1e4-qwen4-35b-a3b-api-1	c95bb7be1e4	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
+c95bb7be1e4-qwen4-35b-a3b-api-1	c95bb7be1e4	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findRegularBuyers	3	differs	3	differs	silent error
+c95bb7be1e4-qwen4-35b-a3b-api-1	c95bb7be1e4	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findFeaturedNames	3	differs	3	differs	flagged error
+c95bb7be1e4-qwen4-35b-a3b-api-1	c95bb7be1e4	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
+c95bb7be1e4-qwen4-35b-a3b-api-1	c95bb7be1e4	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
+cd0b258f306-orm-convertor-2-5-1-tool-1	cd0b258f306	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersWithLargeInvoices	3	agrees	3	agrees	correct
+cd0b258f306-orm-convertor-2-5-1-tool-1	cd0b258f306	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+cd0b258f306-orm-convertor-2-5-1-tool-1	cd0b258f306	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersWithSmallInvoices	3	agrees	3	agrees	correct
+cd0b258f306-orm-convertor-2-5-1-tool-1	cd0b258f306	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+cd0b258f306-orm-convertor-2-5-1-tool-1	cd0b258f306	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindLargestInvoices	3	agrees	3	agrees	correct
+cd0b258f306-orm-convertor-2-5-1-tool-1	cd0b258f306	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindWeeksToPayment	3	agrees	3	agrees	correct
+cd0b258f306-orm-convertor-2-5-1-tool-1	cd0b258f306	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindInvoiceCountsPerCustomer	3	agrees	3	agrees	correct
+cd0b258f306-deepseek-v4-1-flash-1214-api-1	cd0b258f306	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersWithLargeInvoices	3	agrees	3	agrees	correct
+cd0b258f306-deepseek-v4-1-flash-1214-api-1	cd0b258f306	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+cd0b258f306-deepseek-v4-1-flash-1214-api-1	cd0b258f306	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersWithSmallInvoices	3	agrees	3	agrees	correct
+cd0b258f306-deepseek-v4-1-flash-1214-api-1	cd0b258f306	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+cd0b258f306-deepseek-v4-1-flash-1214-api-1	cd0b258f306	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindLargestInvoices	3	agrees	3	agrees	correct
+cd0b258f306-deepseek-v4-1-flash-1214-api-1	cd0b258f306	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindWeeksToPayment	3	agrees	3	agrees	correct
+cd0b258f306-deepseek-v4-1-flash-1214-api-1	cd0b258f306	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindInvoiceCountsPerCustomer	3	agrees	3	agrees	correct
+cd0b258f306-qwen4-35b-a3b-api-1	cd0b258f306	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersWithLargeInvoices	3	agrees	3	agrees	correct
+cd0b258f306-qwen4-35b-a3b-api-1	cd0b258f306	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+cd0b258f306-qwen4-35b-a3b-api-1	cd0b258f306	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersWithSmallInvoices	3	agrees	3	agrees	correct
+cd0b258f306-qwen4-35b-a3b-api-1	cd0b258f306	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+cd0b258f306-qwen4-35b-a3b-api-1	cd0b258f306	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindLargestInvoices	3	agrees	3	agrees	correct
+cd0b258f306-qwen4-35b-a3b-api-1	cd0b258f306	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindWeeksToPayment	3	agrees	3	agrees	correct
+cd0b258f306-qwen4-35b-a3b-api-1	cd0b258f306	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	FindInvoiceCountsPerCustomer	3	agrees	3	agrees	correct
+c0aeb7131fb-orm-convertor-2-5-1-tool-1	c0aeb7131fb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c0aeb7131fb-orm-convertor-2-5-1-tool-1	c0aeb7131fb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c0aeb7131fb-orm-convertor-2-5-1-tool-1	c0aeb7131fb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindOrderNotes	3	agrees	3	agrees	correct
+c0aeb7131fb-orm-convertor-2-5-1-tool-1	c0aeb7131fb	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindShipmentOrders	3	agrees	3	agrees	correct
+c0aeb7131fb-deepseek-v4-1-flash-1214-api-1	c0aeb7131fb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c0aeb7131fb-deepseek-v4-1-flash-1214-api-1	c0aeb7131fb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c0aeb7131fb-deepseek-v4-1-flash-1214-api-1	c0aeb7131fb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindOrderNotes	3	agrees	3	agrees	correct
+c0aeb7131fb-deepseek-v4-1-flash-1214-api-1	c0aeb7131fb	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindShipmentOrders	3	agrees	3	agrees	correct
+c0aeb7131fb-qwen4-35b-a3b-api-1	c0aeb7131fb	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c0aeb7131fb-qwen4-35b-a3b-api-1	c0aeb7131fb	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c0aeb7131fb-qwen4-35b-a3b-api-1	c0aeb7131fb	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindOrderNotes	3	agrees	3	agrees	correct
+c0aeb7131fb-qwen4-35b-a3b-api-1	c0aeb7131fb	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	FindShipmentOrders	3	agrees	3	agrees	correct
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindLineTotals	3	missing	3	missing	not delivered
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsNotUnder	3	agrees	3	agrees	correct
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrderTotals	3	missing	3	missing	not delivered
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsBesideBranch	3	agrees	3	agrees	correct
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindTopLineValues	3	missing	3	missing	not delivered
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
+c040bea6fb7-orm-convertor-2-5-1-tool-1	c040bea6fb7	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindInstallments	3	missing	3	missing	not delivered
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsNotUnder	3	agrees	3	agrees	correct
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsBesideBranch	3	agrees	3	agrees	correct
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
+c040bea6fb7-deepseek-v4-1-flash-1214-api-1	c040bea6fb7	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindLineTotals	3	differs	3	differs	flagged error
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsNotUnder	3	agrees	3	agrees	correct
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindOrderTotals	3	differs	3	differs	flagged error
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsBesideBranch	3	agrees	3	agrees	correct
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindTopLineValues	3	differs	3	differs	flagged error
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
+c040bea6fb7-qwen4-35b-a3b-api-1	c040bea6fb7	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	FindInstallments	3	differs	3	differs	flagged error
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBulkQuantities	3	agrees	3	agrees	correct
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBusyProducts	3	agrees	3	agrees	correct
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindLinesAtOrAboveAverage	3	agrees	3	agrees	correct
+c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBulkQuantities	3	agrees	3	agrees	correct
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBusyProducts	3	agrees	3	agrees	correct
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomerLabels	3	differs	3	differs	silent error
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindLinesAtOrAboveAverage	3	agrees	3	agrees	correct
+c215dd6ebb6-deepseek-v4-1-flash-1214-api-1	c215dd6ebb6	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentParents	1	failed	1	failed	rejected
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAverageByProduct	1	failed	1	failed	rejected
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBulkQuantities	1	failed	1	failed	rejected
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBusyProducts	1	failed	1	failed	rejected
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomerLabels	1	failed	1	failed	rejected
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentsNotUnderTools	1	failed	1	failed	rejected
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindLinesAtOrAboveAverage	1	failed	1	failed	rejected
+c215dd6ebb6-qwen4-35b-a3b-api-1	c215dd6ebb6	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	1	failed	1	failed	rejected
+cae7308daea-orm-convertor-2-5-1-tool-1	cae7308daea	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cae7308daea-orm-convertor-2-5-1-tool-1	cae7308daea	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
+cae7308daea-orm-convertor-2-5-1-tool-1	cae7308daea	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindItemCodes	3	agrees	3	agrees	correct
+cae7308daea-orm-convertor-2-5-1-tool-1	cae7308daea	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+cae7308daea-deepseek-v4-1-flash-1214-api-1	cae7308daea	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cae7308daea-deepseek-v4-1-flash-1214-api-1	cae7308daea	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
+cae7308daea-deepseek-v4-1-flash-1214-api-1	cae7308daea	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindItemCodes	3	differs	3	differs	silent error
+cae7308daea-deepseek-v4-1-flash-1214-api-1	cae7308daea	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+cae7308daea-qwen4-35b-a3b-api-1	cae7308daea	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cae7308daea-qwen4-35b-a3b-api-1	cae7308daea	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
+cae7308daea-qwen4-35b-a3b-api-1	cae7308daea	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindItemCodes	3	agrees	3	agrees	correct
+cae7308daea-qwen4-35b-a3b-api-1	cae7308daea	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c0f02851798-orm-convertor-2-5-1-tool-1	c0f02851798	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c0f02851798-orm-convertor-2-5-1-tool-1	c0f02851798	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c0f02851798-deepseek-v4-1-flash-1214-api-1	c0f02851798	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c0f02851798-deepseek-v4-1-flash-1214-api-1	c0f02851798	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c0f02851798-qwen4-35b-a3b-api-1	c0f02851798	qwen4-35b-a3b-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c0f02851798-qwen4-35b-a3b-api-1	c0f02851798	qwen4-35b-a3b-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindOrderCountsWithSubtotals	3	missing	3	missing	not delivered
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching_1	3	missing	3	missing	not delivered
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching_2	3	missing	3	missing	not delivered
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindUpperHalfByPrice	3	missing	3	missing	not delivered
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindRunningQuantities	3	differs	3	differs	flagged error
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindPreviousOrderDates	3	differs	3	differs	flagged error
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindPriceQuartiles	3	differs	3	differs	flagged error
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindCustomerLabels	3	differs	3	differs	flagged error
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindLatestOrderPerCompany	3	missing	3	missing	not delivered
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindMonthEnds	3	differs	3	differs	flagged error
+c7f6f579fe1-orm-convertor-2-5-1-tool-1	c7f6f579fe1	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindOrderCountsWithSubtotals	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindUpperHalfByPrice	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindRunningQuantities	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindPreviousOrderDates	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindPriceQuartiles	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindLatestOrderPerCompany	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindMonthEnds	3	agrees	3	agrees	correct
+c7f6f579fe1-deepseek-v4-1-flash-1214-api-1	c7f6f579fe1	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindOrderCountsWithSubtotals	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindUpperHalfByPrice	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindRunningQuantities	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindPreviousOrderDates	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindPriceQuartiles	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindLatestOrderPerCompany	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindMonthEnds	3	agrees	3	agrees	correct
+c7f6f579fe1-qwen4-35b-a3b-api-1	c7f6f579fe1	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+c62d8a29818-orm-convertor-2-5-1-tool-1	c62d8a29818	orm-convertor-2-5-1-tool	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindCoupon	3	agrees	3	agrees	correct
+c62d8a29818-deepseek-v4-1-flash-1214-api-1	c62d8a29818	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindCoupon	3	agrees	3	agrees	correct
+c62d8a29818-qwen4-35b-a3b-api-1	c62d8a29818	qwen4-35b-a3b-api	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindCoupon	3	agrees	3	agrees	correct
+c025c7959a8-orm-convertor-2-5-1-tool-1	c025c7959a8	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindMostExpensiveLinePerProduct	3	missing	3	missing	not delivered
+c025c7959a8-orm-convertor-2-5-1-tool-1	c025c7959a8	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindProductsMatching_1	3	differs	3	differs	flagged error
+c025c7959a8-orm-convertor-2-5-1-tool-1	c025c7959a8	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindProductsMatching_2	3	differs	3	differs	flagged error
+c025c7959a8-deepseek-v4-1-flash-1214-api-1	c025c7959a8	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindMostExpensiveLinePerProduct	3	agrees	3	agrees	correct
+c025c7959a8-deepseek-v4-1-flash-1214-api-1	c025c7959a8	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+c025c7959a8-deepseek-v4-1-flash-1214-api-1	c025c7959a8	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+c025c7959a8-qwen4-35b-a3b-api-1	c025c7959a8	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindMostExpensiveLinePerProduct	3	agrees	3	agrees	correct
+c025c7959a8-qwen4-35b-a3b-api-1	c025c7959a8	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+c025c7959a8-qwen4-35b-a3b-api-1	c025c7959a8	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindAllocationCounts	3	missing	3	missing	not delivered
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindDepartmentsNearTop	3	missing	3	missing	not delivered
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindLastCancelledOrder	3	missing	3	missing	not delivered
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	HasCancelledOrders_1	3	missing	3	missing	not delivered
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	HasCancelledOrders_2	3	missing	3	missing	not delivered
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindLargeLineCounts	3	differs	3	differs	flagged error
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindOrderAllocations	3	missing	3	missing	not delivered
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindNameMarkers	3	differs	3	differs	flagged error
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindAfternoonOrders	3	missing	3	missing	not delivered
+cc913099d90-orm-convertor-2-5-1-tool-1	cc913099d90	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindProductsBySku	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindAllocationCounts	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindDepartmentsNearTop	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindLastCancelledOrder	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	HasCancelledOrders_1	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	HasCancelledOrders_2	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindLargeLineCounts	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindOrderAllocations	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindNameMarkers	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindAfternoonOrders	3	agrees	3	agrees	correct
+cc913099d90-deepseek-v4-1-flash-1214-api-1	cc913099d90	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindProductsBySku	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindAllocationCounts	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindDepartmentsNearTop	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindLastCancelledOrder	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	HasCancelledOrders_1	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	HasCancelledOrders_2	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindLargeLineCounts	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindOrderAllocations	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindNameMarkers	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindAfternoonOrders	3	agrees	3	agrees	correct
+cc913099d90-qwen4-35b-a3b-api-1	cc913099d90	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	FindProductsBySku	3	agrees	3	agrees	correct
+c66a53d612a-orm-convertor-2-5-1-tool-1	c66a53d612a	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrderBuyers	3	differs	3	differs	flagged error
+c66a53d612a-orm-convertor-2-5-1-tool-1	c66a53d612a	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrdersPaidBy	3	missing	3	missing	not delivered
+c66a53d612a-orm-convertor-2-5-1-tool-1	c66a53d612a	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrdersShippedTo	3	missing	3	missing	not delivered
+c66a53d612a-orm-convertor-2-5-1-tool-1	c66a53d612a	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindCustomerLabels	3	missing	3	missing	not delivered
+c66a53d612a-deepseek-v4-1-flash-1214-api-1	c66a53d612a	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrderBuyers	3	agrees	3	agrees	correct
+c66a53d612a-deepseek-v4-1-flash-1214-api-1	c66a53d612a	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrdersPaidBy	3	agrees	3	agrees	correct
+c66a53d612a-deepseek-v4-1-flash-1214-api-1	c66a53d612a	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrdersShippedTo	3	agrees	3	agrees	correct
+c66a53d612a-deepseek-v4-1-flash-1214-api-1	c66a53d612a	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+c66a53d612a-qwen4-35b-a3b-api-1	c66a53d612a	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrderBuyers	3	agrees	3	agrees	correct
+c66a53d612a-qwen4-35b-a3b-api-1	c66a53d612a	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrdersPaidBy	3	agrees	3	agrees	correct
+c66a53d612a-qwen4-35b-a3b-api-1	c66a53d612a	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindOrdersShippedTo	3	agrees	3	agrees	correct
+c66a53d612a-qwen4-35b-a3b-api-1	c66a53d612a	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+c19079bff66-orm-convertor-2-5-1-tool-1	c19079bff66	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindShippedOrders	3	failed	3	failed	rejected
+c19079bff66-orm-convertor-2-5-1-tool-1	c19079bff66	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindBuyerNames	3	agrees	3	agrees	correct
+c19079bff66-orm-convertor-2-5-1-tool-1	c19079bff66	orm-convertor-2-5-1-tool	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindNicknames	3	differs	3	differs	flagged error
+c19079bff66-deepseek-v4-1-flash-1214-api-1	c19079bff66	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindShippedOrders	3	agrees	3	agrees	correct
+c19079bff66-deepseek-v4-1-flash-1214-api-1	c19079bff66	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindBuyerNames	3	agrees	3	agrees	correct
+c19079bff66-deepseek-v4-1-flash-1214-api-1	c19079bff66	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindNicknames	3	agrees	3	agrees	correct
+c19079bff66-qwen4-35b-a3b-api-1	c19079bff66	qwen4-35b-a3b-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindShippedOrders	3	agrees	3	agrees	correct
+c19079bff66-qwen4-35b-a3b-api-1	c19079bff66	qwen4-35b-a3b-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindBuyerNames	3	agrees	3	agrees	correct
+c19079bff66-qwen4-35b-a3b-api-1	c19079bff66	qwen4-35b-a3b-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	FindNicknames	3	agrees	3	agrees	correct
+cfdb207d56a-orm-convertor-2-5-1-tool-1	cfdb207d56a	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindBuyers	3	missing	3	missing	not delivered
+cfdb207d56a-orm-convertor-2-5-1-tool-1	cfdb207d56a	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindCustomersInCity	3	missing	3	missing	not delivered
+cfdb207d56a-orm-convertor-2-5-1-tool-1	cfdb207d56a	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindInvoicesWithCustomer	3	missing	3	missing	not delivered
+cfdb207d56a-orm-convertor-2-5-1-tool-1	cfdb207d56a	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindProductsTagged	3	missing	3	missing	not delivered
+cfdb207d56a-orm-convertor-2-5-1-tool-1	cfdb207d56a	orm-convertor-2-5-1-tool	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindProductsAbovePrice	3	missing	3	missing	not delivered
+cfdb207d56a-deepseek-v4-1-flash-1214-api-1	cfdb207d56a	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindBuyers	3	agrees	3	agrees	correct
+cfdb207d56a-deepseek-v4-1-flash-1214-api-1	cfdb207d56a	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindCustomersInCity	3	agrees	3	agrees	correct
+cfdb207d56a-deepseek-v4-1-flash-1214-api-1	cfdb207d56a	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindInvoicesWithCustomer	3	agrees	3	agrees	correct
+cfdb207d56a-deepseek-v4-1-flash-1214-api-1	cfdb207d56a	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindProductsTagged	3	agrees	3	agrees	correct
+cfdb207d56a-deepseek-v4-1-flash-1214-api-1	cfdb207d56a	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindProductsAbovePrice	3	agrees	3	agrees	correct
+cfdb207d56a-qwen4-35b-a3b-api-1	cfdb207d56a	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindBuyers	3	agrees	3	agrees	correct
+cfdb207d56a-qwen4-35b-a3b-api-1	cfdb207d56a	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindCustomersInCity	3	agrees	3	agrees	correct
+cfdb207d56a-qwen4-35b-a3b-api-1	cfdb207d56a	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindInvoicesWithCustomer	3	agrees	3	agrees	correct
+cfdb207d56a-qwen4-35b-a3b-api-1	cfdb207d56a	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindProductsTagged	3	agrees	3	agrees	correct
+cfdb207d56a-qwen4-35b-a3b-api-1	cfdb207d56a	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	FindProductsAbovePrice	3	agrees	3	agrees	correct
+c0f7d6cf61c-orm-convertor-2-5-1-tool-1	c0f7d6cf61c	orm-convertor-2-5-1-tool	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsByIds_1	3	missing	3	missing	not delivered
+c0f7d6cf61c-orm-convertor-2-5-1-tool-1	c0f7d6cf61c	orm-convertor-2-5-1-tool	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsByIds_2	3	missing	3	missing	not delivered
+c0f7d6cf61c-orm-convertor-2-5-1-tool-1	c0f7d6cf61c	orm-convertor-2-5-1-tool	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching	3	differs	3	differs	flagged error
+c0f7d6cf61c-deepseek-v4-1-flash-1214-api-1	c0f7d6cf61c	deepseek-v4-1-flash-1214-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsByIds_1	3	agrees	3	agrees	correct
+c0f7d6cf61c-deepseek-v4-1-flash-1214-api-1	c0f7d6cf61c	deepseek-v4-1-flash-1214-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsByIds_2	3	agrees	3	agrees	correct
+c0f7d6cf61c-deepseek-v4-1-flash-1214-api-1	c0f7d6cf61c	deepseek-v4-1-flash-1214-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching	3	agrees	3	agrees	correct
+c0f7d6cf61c-qwen4-35b-a3b-api-1	c0f7d6cf61c	qwen4-35b-a3b-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsByIds_1	1	failed	1	failed	rejected
+c0f7d6cf61c-qwen4-35b-a3b-api-1	c0f7d6cf61c	qwen4-35b-a3b-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsByIds_2	1	failed	1	failed	rejected
+c0f7d6cf61c-qwen4-35b-a3b-api-1	c0f7d6cf61c	qwen4-35b-a3b-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	FindProductsMatching	1	failed	1	failed	rejected
+c32b324043a-orm-convertor-2-5-1-tool-1	c32b324043a	orm-convertor-2-5-1-tool	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	tools	adversarial-tool	FindOrderCounts	3	missing	3	missing	not delivered
+c32b324043a-orm-convertor-2-5-1-tool-1	c32b324043a	orm-convertor-2-5-1-tool	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	tools	adversarial-tool	FindOpenOrderTotals	3	missing	3	missing	not delivered
+c32b324043a-deepseek-v4-1-flash-1214-api-1	c32b324043a	deepseek-v4-1-flash-1214-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	tools	adversarial-tool	FindOrderCounts	3	agrees	3	agrees	correct
+c32b324043a-deepseek-v4-1-flash-1214-api-1	c32b324043a	deepseek-v4-1-flash-1214-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	tools	adversarial-tool	FindOpenOrderTotals	3	agrees	3	agrees	correct
+c32b324043a-qwen4-35b-a3b-api-1	c32b324043a	qwen4-35b-a3b-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	tools	adversarial-tool	FindOrderCounts	3	agrees	3	agrees	correct
+c32b324043a-qwen4-35b-a3b-api-1	c32b324043a	qwen4-35b-a3b-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	tools	adversarial-tool	FindOpenOrderTotals	3	agrees	3	agrees	correct
+cf1454bee5f-orm-convertor-2-5-1-tool-1	cf1454bee5f	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	Dapper	tools	external		3		3		
+cf1454bee5f-deepseek-v4-1-flash-1214-api-1	cf1454bee5f	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	Dapper	tools	external		3		3		
+cf1454bee5f-qwen4-35b-a3b-api-1	cf1454bee5f	qwen4-35b-a3b-api	external/ambari-EclipseLink	Dapper	tools	external		3		3		
+c03c015beb1-orm-convertor-2-5-1-tool-1	c03c015beb1	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	Hibernate	tools	external		3		3		
+c03c015beb1-deepseek-v4-1-flash-1214-api-1	c03c015beb1	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	Hibernate	tools	external		3		3		
+c03c015beb1-qwen4-35b-a3b-api-1	c03c015beb1	qwen4-35b-a3b-api	external/ambari-EclipseLink	Hibernate	tools	external		3		3		
+c7ef394bdf5-orm-convertor-2-5-1-tool-1	c7ef394bdf5	orm-convertor-2-5-1-tool	external/chinook-Dapper	EclipseLink	tools	external		3		3		
+c7ef394bdf5-deepseek-v4-1-flash-1214-api-1	c7ef394bdf5	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	EclipseLink	tools	external		3		3		
+c7ef394bdf5-qwen4-35b-a3b-api-1	c7ef394bdf5	qwen4-35b-a3b-api	external/chinook-Dapper	EclipseLink	tools	external		3		3		
+c3e5822ce5e-orm-convertor-2-5-1-tool-1	c3e5822ce5e	orm-convertor-2-5-1-tool	external/chinook-EFCore	NHibernate	tools	external		3		3		
+c3e5822ce5e-deepseek-v4-1-flash-1214-api-1	c3e5822ce5e	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	NHibernate	tools	external		3		3		
+c3e5822ce5e-qwen4-35b-a3b-api-1	c3e5822ce5e	qwen4-35b-a3b-api	external/chinook-EFCore	NHibernate	tools	external		2		2		
+ccad0f9b3b8-orm-convertor-2-5-1-tool-1	ccad0f9b3b8	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	Dapper	tools	external		3		3		
+ccad0f9b3b8-deepseek-v4-1-flash-1214-api-1	ccad0f9b3b8	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	Dapper	tools	external		3		3		
+ccad0f9b3b8-qwen4-35b-a3b-api-1	ccad0f9b3b8	qwen4-35b-a3b-api	external/cofoundry-EFCore	Dapper	tools	external		0		0		
+c1d211b452a-orm-convertor-2-5-1-tool-1	c1d211b452a	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	EclipseLink	tools	external		3		3		
+c1d211b452a-deepseek-v4-1-flash-1214-api-1	c1d211b452a	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	EclipseLink	tools	external		3		3		
+c1d211b452a-qwen4-35b-a3b-api-1	c1d211b452a	qwen4-35b-a3b-api	external/cofoundry-EFCore	EclipseLink	tools	external		3		3		
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetAccountByUsername	3	differs	3	differs	flagged error
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetCategory	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetCategoryList	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetItemListByProduct	3	differs	3	differs	flagged error
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetItem	3	differs	3	differs	flagged error
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetOrder	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetProduct	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccd0d18875b-orm-convertor-2-5-1-tool-1	ccd0d18875b	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	tools	external	SearchProductList	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetAccountByUsername	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetCategory	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetCategoryList	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetItem	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetOrder	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetProduct	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccd0d18875b-deepseek-v4-1-flash-1214-api-1	ccd0d18875b	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	tools	external	SearchProductList	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetAccountByUsername	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetCategory	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetCategoryList	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetItem	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetOrder	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetOrdersByUsername	3	differs	3	differs	silent error
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetProduct	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccd0d18875b-qwen4-35b-a3b-api-1	ccd0d18875b	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	tools	external	SearchProductList	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetAccountByUsername	3	differs	3	differs	flagged error
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetCategory	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetCategoryList	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetItemListByProduct	3	differs	3	differs	flagged error
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetItem	3	differs	3	differs	flagged error
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetOrder	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetProduct	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c8226da8091-orm-convertor-2-5-1-tool-1	c8226da8091	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	tools	external	SearchProductList	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetCategory	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetCategoryList	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetItem	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetOrder	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetProduct	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c8226da8091-deepseek-v4-1-flash-1214-api-1	c8226da8091	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	tools	external	SearchProductList	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetCategory	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetCategoryList	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetItem	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetInventoryQuantity	3	failed	3	failed	rejected
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetOrder	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetProduct	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c8226da8091-qwen4-35b-a3b-api-1	c8226da8091	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	tools	external	SearchProductList	3	agrees	3	agrees	correct
+c874653d813-orm-convertor-2-5-1-tool-1	c874653d813	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	MyBatis	tools	external		3		3		
+c874653d813-deepseek-v4-1-flash-1214-api-1	c874653d813	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	MyBatis	tools	external		3		3		
+c874653d813-qwen4-35b-a3b-api-1	c874653d813	qwen4-35b-a3b-api	external/keycloak-Hibernate	MyBatis	tools	external		3		3		
+ccc3ac68527-orm-convertor-2-5-1-tool-1	ccc3ac68527	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	NHibernate	tools	external		3		3		
+ccc3ac68527-deepseek-v4-1-flash-1214-api-1	ccc3ac68527	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	NHibernate	tools	external		3		3		
+ccc3ac68527-qwen4-35b-a3b-api-1	ccc3ac68527	qwen4-35b-a3b-api	external/keycloak-Hibernate	NHibernate	tools	external		3		3		
+c7822f874bc-orm-convertor-2-5-1-tool-1	c7822f874bc	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
+c7822f874bc-orm-convertor-2-5-1-tool-1	c7822f874bc	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindDeliveredShipments	3	failed	3	failed	rejected
+c7822f874bc-orm-convertor-2-5-1-tool-1	c7822f874bc	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindUnshippedShipments	3	failed	3	failed	rejected
+c7822f874bc-orm-convertor-2-5-1-tool-1	c7822f874bc	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
+c7822f874bc-orm-convertor-2-5-1-tool-1	c7822f874bc	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindRecentOrders	3	missing	3	missing	not delivered
+c7822f874bc-orm-convertor-2-5-1-tool-1	c7822f874bc	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindFirstOpenOrders	3	missing	3	missing	not delivered
+c7822f874bc-orm-convertor-2-5-1-tool-1	c7822f874bc	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
+c7822f874bc-deepseek-v4-1-flash-1214-api-1	c7822f874bc	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
+c7822f874bc-deepseek-v4-1-flash-1214-api-1	c7822f874bc	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindDeliveredShipments	3	differs	3	differs	flagged error
+c7822f874bc-deepseek-v4-1-flash-1214-api-1	c7822f874bc	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
+c7822f874bc-deepseek-v4-1-flash-1214-api-1	c7822f874bc	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
+c7822f874bc-deepseek-v4-1-flash-1214-api-1	c7822f874bc	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindRecentOrders	3	agrees	3	agrees	correct
+c7822f874bc-deepseek-v4-1-flash-1214-api-1	c7822f874bc	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindFirstOpenOrders	3	agrees	3	agrees	correct
+c7822f874bc-deepseek-v4-1-flash-1214-api-1	c7822f874bc	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
+c7822f874bc-qwen4-35b-a3b-api-1	c7822f874bc	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
+c7822f874bc-qwen4-35b-a3b-api-1	c7822f874bc	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindDeliveredShipments	3	differs	3	differs	flagged error
+c7822f874bc-qwen4-35b-a3b-api-1	c7822f874bc	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
+c7822f874bc-qwen4-35b-a3b-api-1	c7822f874bc	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
+c7822f874bc-qwen4-35b-a3b-api-1	c7822f874bc	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindRecentOrders	3	differs	3	differs	flagged error
+c7822f874bc-qwen4-35b-a3b-api-1	c7822f874bc	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindFirstOpenOrders	3	differs	3	differs	flagged error
+c7822f874bc-qwen4-35b-a3b-api-1	c7822f874bc	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	missing	3	missing	not delivered
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	missing	3	missing	not delivered
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	missing	3	missing	not delivered
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindProductPage	3	missing	3	missing	not delivered
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPremiumProducts	3	failed	3	failed	rejected
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	missing	3	missing	not delivered
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomerIdsByEmail	3	missing	3	missing	not delivered
+c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	silent error
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	differs	3	differs	silent error
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindProductPage	3	agrees	3	agrees	correct
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	agrees	3	agrees	correct
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
+c8a4d2440d9-deepseek-v4-1-flash-1214-api-1	c8a4d2440d9	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	0	failed	0	failed	not delivered
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	0	failed	0	failed	not delivered
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	0	failed	0	failed	not delivered
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindProductPage	0	failed	0	failed	not delivered
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPremiumProducts	0	failed	0	failed	not delivered
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	0	failed	0	failed	not delivered
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomerIdsByEmail	0	failed	0	failed	not delivered
+c8a4d2440d9-qwen4-35b-a3b-api-1	c8a4d2440d9	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindDiscontinuedProducts	0	failed	0	failed	not delivered
+cfbe16670d6-orm-convertor-2-5-1-tool-1	cfbe16670d6	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindOrdersSince	3	missing	3	missing	not delivered
+cfbe16670d6-orm-convertor-2-5-1-tool-1	cfbe16670d6	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
+cfbe16670d6-orm-convertor-2-5-1-tool-1	cfbe16670d6	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindCustomerByEmail	3	missing	3	missing	not delivered
+cfbe16670d6-orm-convertor-2-5-1-tool-1	cfbe16670d6	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
+cfbe16670d6-orm-convertor-2-5-1-tool-1	cfbe16670d6	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
+cfbe16670d6-orm-convertor-2-5-1-tool-1	cfbe16670d6	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindClearanceProducts	3	missing	3	missing	not delivered
+cfbe16670d6-deepseek-v4-1-flash-1214-api-1	cfbe16670d6	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
+cfbe16670d6-deepseek-v4-1-flash-1214-api-1	cfbe16670d6	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
+cfbe16670d6-deepseek-v4-1-flash-1214-api-1	cfbe16670d6	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindCustomerByEmail	3	agrees	3	agrees	correct
+cfbe16670d6-deepseek-v4-1-flash-1214-api-1	cfbe16670d6	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
+cfbe16670d6-deepseek-v4-1-flash-1214-api-1	cfbe16670d6	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
+cfbe16670d6-deepseek-v4-1-flash-1214-api-1	cfbe16670d6	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindClearanceProducts	3	differs	3	differs	flagged error
+cfbe16670d6-qwen4-35b-a3b-api-1	cfbe16670d6	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindOrdersSince	3	differs	3	differs	silent error
+cfbe16670d6-qwen4-35b-a3b-api-1	cfbe16670d6	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
+cfbe16670d6-qwen4-35b-a3b-api-1	cfbe16670d6	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindCustomerByEmail	3	differs	3	differs	flagged error
+cfbe16670d6-qwen4-35b-a3b-api-1	cfbe16670d6	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
+cfbe16670d6-qwen4-35b-a3b-api-1	cfbe16670d6	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
+cfbe16670d6-qwen4-35b-a3b-api-1	cfbe16670d6	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	FindClearanceProducts	3	differs	3	differs	flagged error
+cad27eaf941-orm-convertor-2-5-1-tool-1	cad27eaf941	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	missing	3	missing	not delivered
+cad27eaf941-orm-convertor-2-5-1-tool-1	cad27eaf941	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsForReview	3	failed	3	failed	rejected
+cad27eaf941-orm-convertor-2-5-1-tool-1	cad27eaf941	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
+cad27eaf941-orm-convertor-2-5-1-tool-1	cad27eaf941	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersInWeek	3	missing	3	missing	not delivered
+cad27eaf941-orm-convertor-2-5-1-tool-1	cad27eaf941	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+cad27eaf941-orm-convertor-2-5-1-tool-1	cad27eaf941	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct
+cad27eaf941-deepseek-v4-1-flash-1214-api-1	cad27eaf941	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	agrees	3	agrees	correct
+cad27eaf941-deepseek-v4-1-flash-1214-api-1	cad27eaf941	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsForReview	3	differs	3	differs	flagged error
+cad27eaf941-deepseek-v4-1-flash-1214-api-1	cad27eaf941	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
+cad27eaf941-deepseek-v4-1-flash-1214-api-1	cad27eaf941	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersInWeek	3	differs	3	differs	silent error
+cad27eaf941-deepseek-v4-1-flash-1214-api-1	cad27eaf941	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+cad27eaf941-deepseek-v4-1-flash-1214-api-1	cad27eaf941	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct
+cad27eaf941-qwen4-35b-a3b-api-1	cad27eaf941	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
+cad27eaf941-qwen4-35b-a3b-api-1	cad27eaf941	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsForReview	3	differs	3	differs	flagged error
+cad27eaf941-qwen4-35b-a3b-api-1	cad27eaf941	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
+cad27eaf941-qwen4-35b-a3b-api-1	cad27eaf941	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersInWeek	3	differs	3	differs	flagged error
+cad27eaf941-qwen4-35b-a3b-api-1	cad27eaf941	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+cad27eaf941-qwen4-35b-a3b-api-1	cad27eaf941	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct

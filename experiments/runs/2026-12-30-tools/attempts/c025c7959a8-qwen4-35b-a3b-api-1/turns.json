@@ -1,0 +1,69 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 11.659,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 3775,
+        "completion_tokens": 3452,
+        "total_tokens": 7227,
+        "cost": 0.00146922,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00146922,
+          "upstream_inference_prompt_cost": 0.0002265,
+          "upstream_inference_completions_cost": 0.00124272
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2279,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: Shop.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopCustomer\n{\n    public int CustomerId { get; set; }\n    public string Name { get; set; }\n    public string? Notes { get; set; }\n}\n\npublic class ShopOrder\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public DateTime PlacedAt { get; set; }\n    public bool IsCancelled { get; set; }\n}\n\npublic class ShopOrderLine\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int LineNumber { get; set; }\n    public int ProductId { get; set; }\n    public string Description { get; set; }\n    public int Quantity { get; set; }\n    public decimal UnitPrice { get; set; }\n}\n\npublic class ShopOrderLineAllocation\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int LineNumber { get; set; }\n    public int AllocationId { get; set; }\n    public int AllocatedQuantity { get; set; }\n    public string? Notes { get; set; }\n}\n\npublic class ShopProduct\n{\n    public int ProductId { get; set; }\n    public string ProductName { get; set; }\n    public string Sku { get; set; }\n    public decimal UnitPrice { get; set; }\n    public bool IsDiscontinued { get; set; }\n}\n```\n\nFILE: FindMostExpensiveLinePerProduct.query.cs | CSharpQuery\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindMostExpensiveLinePerProductQueries\n{\n    public static List<ShopOrderLine> FindMostExpensiveLinePerProduct(IDbConnection connection)\n    {\n        const string sql = @\"\nSELECT t.[CompanyId], t.[OrderId], t.[LineNumber], t.[ProductId], t.[Description], t.[Quantity], t.[UnitPrice]\nFROM (\n    SELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId], ol.[Description], ol.[Quantity], ol.[UnitPrice],\n           ROW_NUMBER() OVER (PARTITION BY ol.[ProductId] ORDER BY ol.[UnitPrice] DESC, ol.[CompanyId] ASC, ol.[OrderId] ASC) AS [RowNumber]\n    FROM {{schema}}.[ShopOrderLines] AS ol\n) AS t\nWHERE t.[RowNumber] = 1\";\n        return connection.Query<ShopOrderLine>(sql).ToList();\n    }\n}\n```\n\nFILE: FindProductsMatching.query.cs | CSharpQuery\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindProductsMatchingQueries\n{\n    public static List<ShopProduct> FindProductsMatching(IDbConnection connection, string text)\n    {\n        if (string.IsNullOrWhiteSpace(text) || text.Length < 3)\n            return new List<ShopProduct>();\n        var pattern = \"%\" + text.Trim() + \"%\";\n        const string sql = @\"\nSELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\nFROM {{schema}}.[ShopProducts] AS p\nWHERE p.[ProductName] LIKE @pattern\";\n        return connection.Query<ShopProduct>(sql, new { pattern }).ToList();\n    }\n}\n```\n\nREPORT:\n```json\n{\n  \"model\": \"Claude (Anthropic assistant), translated from the given EF Core 10.0.10 input to Dapper 2.1.79.\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"FindMostExpensiveLinePerProduct is the EF Core translation of GroupBy(ProductId) selecting the row ordered by UnitPrice DESC, CompanyId ASC, OrderId ASC, i.e. the row with the highest UnitPrice per product with those tie-breakers; it is expressed as a ROW_NUMBER() OVER (PARTITION BY ProductId ...) query filtered to RowNumber = 1, which yields the same rows.\",\n    \"No ORDER BY was added to either query, since neither source query guarantees a row order; the comparison is expected to be order-insensitive or the underlying scan order matches.\",\n    \"The early-return guard in FindProductsMatching (null/whitespace or shorter than 3 characters) is kept in C# before any SQL runs, and the trimmed text is embedded between % wildcards exactly as the source does; LIKE runs under the database's case-insensitive collation.\",\n    \"Query wrapper classes are named FindMostExpensiveLinePerProductQueries and FindProductsMatchingQueries because a C# member cannot carry the same name as its enclosing type (CS0542); the method names themselves are unchanged.\",\n    \"All tables are referenced with the {{schema}} placeholder as required; entity classes are plain POCOs with no mapping attributes since Dapper maps by column name and the column names already match the property names.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}
