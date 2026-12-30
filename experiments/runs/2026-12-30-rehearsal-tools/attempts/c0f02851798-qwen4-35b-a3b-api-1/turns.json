@@ -1,0 +1,113 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 5.637,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3924,
+        "completion_tokens": 1982,
+        "total_tokens": 5906,
+        "cost": 0.00094896,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00094896,
+          "upstream_inference_prompt_cost": 0.00023544,
+          "upstream_inference_completions_cost": 0.00071352
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 497,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-631b9965-2a01-4d71-9e06-7c0e7cb9bb7c",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: ShopCustomer.java | JavaEntity\\n```java\\npackage Shop;\\n\\nimport java.util.List;\\n\\npublic class ShopCustomer {\\n    private int CustomerId;\\n    private String Name;\\n    private int OrderCount;\\n    private ShopProfile Profile;\\n    private ShopCard Card;\\n    private List<ShopOrder> OpenOrders;\\n\\n    public int getCustomerId() { return CustomerId; }\\n    public void setCustomerId(int CustomerId) { this.CustomerId = CustomerId; }\\n\\n    public String getName() { return Name; }\\n    public void setName(String Name) { this.Name = Name; }\\n\\n    public int getOrderCount() { return OrderCount; }\\n    public void setOrderCount(int OrderCount) { this.OrderCount = OrderCount; }\\n\\n    public ShopProfile getProfile() { return Profile; }\\n    public void setProfile(ShopProfile Profile) { this.Profile = Profile; }\\n\\n    public ShopCard getCard() { return Card; }\\n    public void setCard(ShopCard Card) { this.Card = Card; }\\n\\n    public List<ShopOrder> getOpenOrders() { return OpenOrders; }\\n    public void setOpenOrders(List<ShopOrder> OpenOrders) { this.OpenOrders = OpenOrders; }\\n}\\n```\\n\\nFILE: ShopProfile.java | JavaEntity\\n```java\\npackage Shop;\\n\\npublic class ShopProfile {\\n    private int ProfileId;\\n    private String Nickname;\\n    private ShopCustomer Customer;\\n\\n    public int getProfileId() { return ProfileId; }\\n    public void setProfileId(int ProfileId) { this.ProfileId = ProfileId; }\\n\\n    public String getNickname() { return Nickname; }\\n    public void setNickname(String Nickname) { this.Nickname = Nickname; }\\n\\n    public ShopCustomer getCustomer() { return Customer; }\\n    public void setCustomer(ShopCustomer Customer) { this.Customer = Customer; }\\n}\\n```\\n\\nFILE: ShopCard.java | JavaEntity\\n```java\\npackage Shop;\\n\\npublic class ShopCard {\\n    private int CardId;\\n    private String CardNumber;\\n    private ShopCustomer Owner;\\n\\n    public int getCardId() { return CardId; }\\n    public void setCardId(int CardId) { this.CardId = CardId; }\\n\\n    public String getCardNumber() { return CardNumber; }\\n    public void setCardNumber(String CardNumber) { this.CardNumber = CardNumber; }\\n\\n    public ShopCustomer getOwner() { return Owner; }\\n    public void setOwner(ShopCustomer Owner) { this.Owner = Owner; }\\n}\\n```\\n\\nFILE: ShopOrder.java | JavaEntity\\n```java\\npackage Shop;\\n\\nimport java.math.BigDecimal;\\n\\npublic class ShopOrder {\\n    private int OrderId;\\n    private ShopCustomer Customer;\\n    private BigDecimal Amount;\\n    private boolean IsCancelled;\\n\\n    public int getOrderId() { return OrderId; }\\n    public void setOrderId(int OrderId) { this.OrderId = OrderId; }\\n\\n    public ShopCustomer getCustomer() { return Customer; }\\n    public void setCustomer(ShopCustomer Customer) { this.Customer = Customer; }\\n\\n    public BigDecimal getAmount() { return Amount; }\\n    public void setAmount(BigDecimal Amount) { this.Amount = Amount; }\\n\\n    public boolean isIsCancelled() { return IsCancelled; }\\n    public void setIsCancelled(boolean IsCancelled) { this.IsCancelled = IsCancelled; }\\n}\\n```\\n\\nFILE: FindCardNumbers.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<!DOCTYPE mapper PUBLIC \\\"-//mybatis.org//DTD Mapper 3.0//EN\\\" \\\"https://mybatis.org/dtd/mybatis-3-mapper.dtd\\\">\\n<mapper namespace=\\\"Shop.FindCardNumbers\\\">\\n\\n  <select id=\\\"findCardNumbers\\\" resultType=\\\"map\\\">\\n    select c.[Name] as [Name], k.[CardNumber] as [CardNumber]\\n    from {{schema}}.[ShopCustomers] c\\n      inner join {{schema}}.[ShopCards] k on k.[OwnerId] = c.[CustomerId]\\n  </select>\\n\\n</mapper>\\n```\\n\\nFILE: FindCardNumbers.java | JavaQuery\\n```java\\npackage Shop;\\n\\nimport java.util.List;\\nimport java.util.Map;\\n\\npublic interface FindCardNumbers {\\n    List<Map<String, Object>> findCardNumbers();\\n}\\n```\\n\\nFILE: FindNicknames.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<!DOCTYPE mapper PUBLIC \\\"-//mybatis.org//DTD Mapper 3.0//EN\\\" \\\"https://mybatis.org/dtd/mybatis-3-mapper.dtd\\\">\\n<mapper namespace=\\\"Shop.FindNicknames\\\">\\n\\n  <select id=\\\"findNicknames\\\" resultType=\\\"map\\\">\\n    select c.[Name] as [Name], p.[Nickname] as [Nickname]\\n    from {{schema}}.[ShopCustomers] c\\n      inner join {{schema}}.[ShopProfiles] p on p.[ProfileId] = c.[CustomerId]\\n  </select>\\n\\n</mapper>\\n```\\n\\nFILE: FindNicknames.java | JavaQuery\\n```java\\npackage Shop;\\n\\nimport java.util.List;\\nimport java.util.Map;\\n\\npublic interface FindNicknames {\\n    List<Map<String, Object>> findNicknames();\\n}\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude-sonnet-4.5\\\",\\n  \\\"toolsUsed\\\": [\\\"check\\\"],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": [\\n    \\\"Only the two HQL queries need translation; the mapping file is translated into the four domain classes (plain POJOs with private fields, getters and setters, no annotations), since MyBatis has no equivalent of the NHibernate class mapping in this answer form.\\\",\\n    \\\"Both HQL queries are inner joins, so the T-SQL uses INNER JOIN: findCardNumbers joins ShopCustomers to ShopCards on ShopCards.OwnerId = ShopCustomers.CustomerId (the one-to-one via property-ref Owner), findNicknames joins ShopCustomers to ShopProfiles on ShopProfiles.ProfileId = ShopCustomers.CustomerId (the one-to-one with the foreign-key generator).\\\",\\n    \\\"The second select-list value is aliased CardNumber in findCardNumbers and Nickname in findNicknames so the map keys carry the required names; resultType=\\\\\\\"map\\\\\\\" is used since both queries are projections.\\\",\\n    \\\"Column labels are bracket-quoted and keep their exact casing so the map keys are Name, CardNumber and Nickname.\\\",\\n    \\\"Schema {{schema}} is written in front of every table reference; no table is created or altered.\\\",\\n    \\\"Decimal(10,2) maps to java.math.BigDecimal and BIT maps to boolean in the domain classes.\\\"\\n  ]\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-631b9965-2a01-4d71-9e06-7c0e7cb9bb7c",
+          "name": "check",
+          "seconds": 3.928,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCardNumbers`: agrees. It returned the same rows as the source query.\n- `FindNicknames`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": 3.914,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 6012,
+        "completion_tokens": 1529,
+        "total_tokens": 7541,
+        "cost": 0.000699576,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000699576,
+          "upstream_inference_prompt_cost": 0.000149136,
+          "upstream_inference_completions_cost": 0.00055044
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: ShopCustomer.java | JavaEntity\n```java\npackage Shop;\n\nimport java.util.List;\n\npublic class ShopCustomer {\n    private int CustomerId;\n    private String Name;\n    private int OrderCount;\n    private ShopProfile Profile;\n    private ShopCard Card;\n    private List<ShopOrder> OpenOrders;\n\n    public int getCustomerId() { return CustomerId; }\n    public void setCustomerId(int CustomerId) { this.CustomerId = CustomerId; }\n\n    public String getName() { return Name; }\n    public void setName(String Name) { this.Name = Name; }\n\n    public int getOrderCount() { return OrderCount; }\n    public void setOrderCount(int OrderCount) { this.OrderCount = OrderCount; }\n\n    public ShopProfile getProfile() { return Profile; }\n    public void setProfile(ShopProfile Profile) { this.Profile = Profile; }\n\n    public ShopCard getCard() { return Card; }\n    public void setCard(ShopCard Card) { this.Card = Card; }\n\n    public List<ShopOrder> getOpenOrders() { return OpenOrders; }\n    public void setOpenOrders(List<ShopOrder> OpenOrders) { this.OpenOrders = OpenOrders; }\n}\n```\n\nFILE: ShopProfile.java | JavaEntity\n```java\npackage Shop;\n\npublic class ShopProfile {\n    private int ProfileId;\n    private String Nickname;\n    private ShopCustomer Customer;\n\n    public int getProfileId() { return ProfileId; }\n    public void setProfileId(int ProfileId) { this.ProfileId = ProfileId; }\n\n    public String getNickname() { return Nickname; }\n    public void setNickname(String Nickname) { this.Nickname = Nickname; }\n\n    public ShopCustomer getCustomer() { return Customer; }\n    public void setCustomer(ShopCustomer Customer) { this.Customer = Customer; }\n}\n```\n\nFILE: ShopCard.java | JavaEntity\n```java\npackage Shop;\n\npublic class ShopCard {\n    private int CardId;\n    private String CardNumber;\n    private ShopCustomer Owner;\n\n    public int getCardId() { return CardId; }\n    public void setCardId(int CardId) { this.CardId = CardId; }\n\n    public String getCardNumber() { return CardNumber; }\n    public void setCardNumber(String CardNumber) { this.CardNumber = CardNumber; }\n\n    public ShopCustomer getOwner() { return Owner; }\n    public void setOwner(ShopCustomer Owner) { this.Owner = Owner; }\n}\n```\n\nFILE: ShopOrder.java | JavaEntity\n```java\npackage Shop;\n\nimport java.math.BigDecimal;\n\npublic class ShopOrder {\n    private int OrderId;\n    private ShopCustomer Customer;\n    private BigDecimal Amount;\n    private boolean IsCancelled;\n\n    public int getOrderId() { return OrderId; }\n    public void setOrderId(int OrderId) { this.OrderId = OrderId; }\n\n    public ShopCustomer getCustomer() { return Customer; }\n    public void setCustomer(ShopCustomer Customer) { this.Customer = Customer; }\n\n    public BigDecimal getAmount() { return Amount; }\n    public void setAmount(BigDecimal Amount) { this.Amount = Amount; }\n\n    public boolean isIsCancelled() { return IsCancelled; }\n    public void setIsCancelled(boolean IsCancelled) { this.IsCancelled = IsCancelled; }\n}\n```\n\nFILE: FindCardNumbers.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\" \"https://mybatis.org/dtd/mybatis-3-mapper.dtd\">\n<mapper namespace=\"Shop.FindCardNumbers\">\n\n  <select id=\"findCardNumbers\" resultType=\"map\">\n    select c.[Name] as [Name], k.[CardNumber] as [CardNumber]\n    from {{schema}}.[ShopCustomers] c\n      inner join {{schema}}.[ShopCards] k on k.[OwnerId] = c.[CustomerId]\n  </select>\n\n</mapper>\n```\n\nFILE: FindCardNumbers.java | JavaQuery\n```java\npackage Shop;\n\nimport java.util.List;\nimport java.util.Map;\n\npublic interface FindCardNumbers {\n    List<Map<String, Object>> findCardNumbers();\n}\n```\n\nFILE: FindNicknames.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE mapper PUBLIC \"-//mybatis.org//DTD Mapper 3.0//EN\" \"https://mybatis.org/dtd/mybatis-3-mapper.dtd\">\n<mapper namespace=\"Shop.FindNicknames\">\n\n  <select id=\"findNicknames\" resultType=\"map\">\n    select c.[Name] as [Name], p.[Nickname] as [Nickname]\n    from {{schema}}.[ShopCustomers] c\n      inner join {{schema}}.[ShopProfiles] p on p.[ProfileId] = c.[CustomerId]\n  </select>\n\n</mapper>\n```\n\nFILE: FindNicknames.java | JavaQuery\n```java\npackage Shop;\n\nimport java.util.List;\nimport java.util.Map;\n\npublic interface FindNicknames {\n    List<Map<String, Object>> findNicknames();\n}\n```\n\nREPORT:\n\n```json\n{\n  \"model\": \"claude-sonnet-4.5\",\n  \"toolsUsed\": [\"check\"],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"Only the two HQL queries need translation; the NHibernate mapping file is translated into the four domain classes as plain POJOs with private fields, getters and setters and no annotations, since this answer form has no place for MyBatis result maps of the entity classes.\",\n    \"Both HQL joins are inner joins, so the T-SQL uses INNER JOIN: findCardNumbers joins ShopCustomers to ShopCards on ShopCards.OwnerId = ShopCustomers.CustomerId (the one-to-one through property-ref Owner), findNicknames joins ShopCustomers to ShopProfiles on ShopProfiles.ProfileId = ShopCustomers.CustomerId (the one-to-one with the foreign-key generator).\",\n    \"The second select-list value is aliased CardNumber in findCardNumbers and Nickname in findNicknames so the row keys carry the required names; resultType=\\\"map\\\" is used because both queries are projections.\",\n    \"Column labels are bracket-quoted and keep their exact casing, so the map keys are Name, CardNumber and Nickname.\",\n    \"The schema {{schema}} is written in front of every table reference; no table is created, altered or dropped.\",\n    \"DECIMAL(10,2) maps to java.math.BigDecimal and BIT maps to boolean in the domain classes; the NHibernate formula property OrderCount is kept as a plain int field with no query behind it.\",\n    \"The domain class of the input has no package statement outside the namespace Shop, so all classes and mapper interfaces use package Shop.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

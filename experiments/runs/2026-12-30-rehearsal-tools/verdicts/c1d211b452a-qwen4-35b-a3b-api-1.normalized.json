@@ -1,0 +1,15 @@
+{
+  "attempt": "c1d211b452a-qwen4-35b-a3b-api-1",
+  "cell": "c1d211b452a",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

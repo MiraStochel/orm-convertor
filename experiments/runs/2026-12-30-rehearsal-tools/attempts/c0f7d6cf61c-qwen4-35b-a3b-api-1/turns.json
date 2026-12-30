@@ -1,0 +1,69 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 4.084,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 3367,
+        "completion_tokens": 1361,
+        "total_tokens": 4728,
+        "cost": 0.00069198,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00069198,
+          "upstream_inference_prompt_cost": 0.00020202,
+          "upstream_inference_completions_cost": 0.00048996
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 654,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: ShopProduct.cs | CSharpEntity\n\n```csharp\nusing System.ComponentModel.DataAnnotations;\nusing System.ComponentModel.DataAnnotations.Schema;\n\nnamespace Shop;\n\n[Table(\"ShopProducts\", Schema = \"{{schema}}\")]\npublic class ShopProduct\n{\n    [Key]\n    [Column(\"ProductId\")]\n    public int ProductId { get; set; }\n\n    [Required]\n    [Column(\"ProductName\")]\n    [StringLength(100)]\n    public string ProductName { get; set; } = null!;\n\n    [Required]\n    [Column(\"Sku\")]\n    [StringLength(32)]\n    public string Sku { get; set; } = null!;\n\n    [Required]\n    [Column(\"UnitPrice\")]\n    public decimal UnitPrice { get; set; }\n\n    [Required]\n    [Column(\"IsDiscontinued\")]\n    public bool IsDiscontinued { get; set; }\n}\n```\n\nFILE: ShopProductMapper.cs | CSharpQuery\n\n```csharp\nusing System.Collections.Generic;\nusing Microsoft.EntityFrameworkCore;\n\nnamespace Shop;\n\npublic static class ShopProductMapper\n{\n    public static IQueryable<ShopProduct> FindProductsByIds(DbContext ctx, List<int> ids)\n    {\n        IQueryable<ShopProduct> query = ctx.Set<ShopProduct>();\n\n        if (ids != null && ids.Count > 0)\n        {\n            List<int> selectedIds = ids;\n            query = query.Where(p => selectedIds.Contains(p.ProductId));\n        }\n\n        return query;\n    }\n\n    public static IQueryable<ShopProduct> FindProductsMatching(DbContext ctx, string text)\n    {\n        string pattern = \"%\" + text + \"%\";\n        return ctx.Set<ShopProduct>()\n            .Where(p => EF.Functions.Like(p.ProductName, pattern));\n    }\n}\n```\n\nREPORT:\n\n```json\n{\n  \"model\": \"Claude (Anthropic assistant), responding as the translator for this EF Core 10.0.10 task\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"The <if> test of findProductsByIds is expressed as a C# branch: when ids is null or empty the query has no WHERE clause (all rows), otherwise ProductId IN (ids) via List.Contains, which EF Core translates to an IN parameter list.\",\n    \"The MyBatis <bind> pattern '%' + text + '%' is reproduced in C# by string concatenation and matched with EF.Functions.Like, which emits T-SQL LIKE with the same semantics; no escaping of LIKE wildcards is added because the Java input does not escape them either.\",\n    \"ProductKey is a single column, so [Key] on ProductId is used instead of [PrimaryKey]; no navigation properties are declared because the input models no relationships.\",\n    \"Sku is declared with [StringLength(32)] and the other strings with [StringLength(100)] to reflect the column sizes; UnitPrice is decimal (DECIMAL(18,4)) and the BIT columns are bool.\",\n    \"Query methods return IQueryable<ShopProduct> and do not execute the query, as required.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

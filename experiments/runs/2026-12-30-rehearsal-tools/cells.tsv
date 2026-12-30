@@ -1,0 +1,8 @@
+cell	input	target	variant	population	stratum
+c0a6e6e181d	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+c040bea6fb7	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c0f02851798	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c0f7d6cf61c	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+c03c015beb1	external/ambari-EclipseLink	Hibernate	tools	external	case study|java>java|ambari
+c1d211b452a	external/cofoundry-EFCore	EclipseLink	tools	external	case study|dotnet>java|cofoundry
+c7822f874bc	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input

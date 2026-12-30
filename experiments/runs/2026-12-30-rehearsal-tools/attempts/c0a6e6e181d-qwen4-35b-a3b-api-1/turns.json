@@ -1,0 +1,212 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": 8.308,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 3860,
+        "completion_tokens": 2171,
+        "total_tokens": 6031,
+        "cost": 0.00101316,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00101316,
+          "upstream_inference_prompt_cost": 0.0002316,
+          "upstream_inference_completions_cost": 0.00078156
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2120,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-6196fe09-ea5f-42c2-be14-a873e276f153",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"composite-id key-property class mapping\"}"
+        },
+        {
+          "id": "call-c1f318d6-5117-46af-89d1-2f7d33d51088",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"CreateSQLQuery native SQL result object array\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-6196fe09-ea5f-42c2-be14-a873e276f153",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "call-c1f318d6-5117-46af-89d1-2f7d33d51088",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": 7.789,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 6080,
+        "completion_tokens": 2635,
+        "total_tokens": 8715,
+        "cost": 0.001101816,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 3712,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001101816,
+          "upstream_inference_prompt_cost": 0.000153216,
+          "upstream_inference_completions_cost": 0.0009486
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 29,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-f6a75867-7244-425f-a4ca-158021dd18dd",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nusing System;\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public virtual int CustomerId { get; set; }\\n    public virtual string Name { get; set; } = null!;\\n    public virtual string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public virtual int CompanyId { get; set; }\\n    public virtual int OrderId { get; set; }\\n    public virtual int CustomerId { get; set; }\\n    public virtual DateTime PlacedAt { get; set; }\\n    public virtual bool IsCancelled { get; set; }\\n}\\n\\npublic class ShopOrderLine\\n{\\n    public virtual int CompanyId { get; set; }\\n    public virtual int OrderId { get; set; }\\n    public virtual int LineNumber { get; set; }\\n    public virtual int ProductId { get; set; }\\n    public virtual string Description { get; set; } = null!;\\n    public virtual int Quantity { get; set; }\\n    public virtual decimal UnitPrice { get; set; }\\n}\\n\\npublic class ShopProduct\\n{\\n    public virtual int ProductId { get; set; }\\n    public virtual string ProductName { get; set; } = null!;\\n    public virtual string Sku { get; set; } = null!;\\n    public virtual decimal UnitPrice { get; set; }\\n    public virtual bool IsDiscontinued { get; set; }\\n    public virtual List<ShopOrderLine> Lines { get; set; } = new();\\n}\\n```\\n\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\" namespace=\\\"Shop\\\" assembly=\\\"Shop\\\">\\n  <class name=\\\"ShopCustomer\\\" table=\\\"{{schema}}.ShopCustomers\\\">\\n    <id name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" unsaved-value=\\\"0\\\">\\n      <generator class=\\\"identity\\\" />\\n    </id>\\n    <property name=\\\"Name\\\" column=\\\"Name\\\" not-null=\\\"true\\\" length=\\\"100\\\" />\\n    <property name=\\\"Notes\\\" column=\\\"Notes\\\" length=\\\"400\\\" />\\n  </class>\\n\\n  <class name=\\\"ShopOrder\\\" table=\\\"{{schema}}.ShopOrders\\\">\\n    <composite-id>\\n      <key-property name=\\\"CompanyId\\\" column=\\\"CompanyId\\\" type=\\\"Int32\\\" />\\n      <key-property name=\\\"OrderId\\\" column=\\\"OrderId\\\" type=\\\"Int32\\\" />\\n    </composite-id>\\n    <property name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" type=\\\"Int32\\\" />\\n    <property name=\\\"PlacedAt\\\" column=\\\"PlacedAt\\\" not-null=\\\"true\\\" type=\\\"DateTime\\\" />\\n    <property name=\\\"IsCancelled\\\" column=\\\"IsCancelled\\\" not-null=\\\"true\\\" type=\\\"Boolean\\\" />\\n  </class>\\n\\n  <class name=\\\"ShopOrderLine\\\" table=\\\"{{schema}}.ShopOrderLines\\\">\\n    <composite-id>\\n      <key-property name=\\\"CompanyId\\\" column=\\\"CompanyId\\\" type=\\\"Int32\\\" />\\n      <key-property name=\\\"OrderId\\\" column=\\\"OrderId\\\" type=\\\"Int32\\\" />\\n      <key-property name=\\\"LineNumber\\\" column=\\\"LineNumber\\\" type=\\\"Int32\\\" />\\n    </composite-id>\\n    <property name=\\\"ProductId\\\" column=\\\"ProductId\\\" not-null=\\\"true\\\" type=\\\"Int32\\\" />\\n    <property name=\\\"Description\\\" column=\\\"Description\\\" not-null=\\\"true\\\" length=\\\"200\\\" />\\n    <property name=\\\"Quantity\\\" column=\\\"Quantity\\\" not-null=\\\"true\\\" type=\\\"Int32\\\" />\\n    <property name=\\\"UnitPrice\\\" column=\\\"UnitPrice\\\" not-null=\\\"true\\\" type=\\\"Decimal\\\" precision=\\\"18\\\" scale=\\\"4\\\" />\\n  </class>\\n\\n  <class name=\\\"ShopProduct\\\" table=\\\"{{schema}}.ShopProducts\\\">\\n    <id name=\\\"ProductId\\\" column=\\\"ProductId\\\" unsaved-value=\\\"0\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"ProductName\\\" column=\\\"ProductName\\\" not-null=\\\"true\\\" length=\\\"100\\\" />\\n    <property name=\\\"Sku\\\" column=\\\"Sku\\\" not-null=\\\"true\\\" length=\\\"32\\\" />\\n    <property name=\\\"UnitPrice\\\" column=\\\"UnitPrice\\\" not-null=\\\"true\\\" type=\\\"Decimal\\\" precision=\\\"18\\\" scale=\\\"4\\\" />\\n    <property name=\\\"IsDiscontinued\\\" column=\\\"IsDiscontinued\\\" not-null=\\\"true\\\" type=\\\"Boolean\\\" />\\n  </class>\\n</hibernate-mapping>\\n```\\n\\nFILE: FindProductLineCounts.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindProductLineCountsQuery\\n{\\n    public static IQuery FindProductLineCounts(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, p.ProductName AS ProductName, \\\" +\\n            \\\"(SELECT COUNT(*) FROM {{schema}}.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p\\\");\\n    }\\n}\\n```\\n\\nFILE: FindProductLineCounts.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, p.ProductName AS ProductName,\\n       (SELECT COUNT(*) FROM {{schema}}.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount\\nFROM {{schema}}.ShopProducts AS p\\n```\\n\\nFILE: FindLineTotals.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindLineTotalsQuery\\n{\\n    public static IQuery FindLineTotals(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total \\\" +\\n            \\\"FROM {{schema}}.ShopOrderLines AS ol\\\");\\n    }\\n}\\n```\\n\\nFILE: FindLineTotals.sql | SqlQuery\\n```sql\\nSELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\\nFROM {{schema}}.ShopOrderLines AS ol\\n```\\n\\nFILE: FindActiveSkus.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindActiveSkusQuery\\n{\\n    public static IQuery FindActiveSkus(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p \\\" +\\n            \\\"WHERE p.IsDiscontinued = 0\\\");\\n    }\\n}\\n```\\n\\nFILE: FindActiveSkus.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\\nFROM {{schema}}.ShopProducts AS p\\nWHERE p.IsDiscontinued = 0\\n```\\n\\nFILE: FindOrderTotals.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderTotalsQuery\\n{\\n    public static IQuery FindOrderTotals(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total \\\" +\\n            \\\"FROM {{schema}}.ShopOrderLines AS ol \\\" +\\n            \\\"GROUP BY ol.CompanyId, ol.OrderId\\\");\\n    }\\n}\\n```\\n\\nFILE: FindOrderTotals.sql | SqlQuery\\n```sql\\nSELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\\nFROM {{schema}}.ShopOrderLines AS ol\\nGROUP BY ol.CompanyId, ol.OrderId\\n```\\n\\nFILE: FindInstallments.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindInstallmentsQuery\\n{\\n    public static IQuery FindInstallments(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p \\\" +\\n            \\\"WHERE p.IsDiscontinued = 0\\\");\\n    }\\n}\\n```\\n\\nFILE: FindInstallments.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment\\nFROM {{schema}}.ShopProducts AS p\\nWHERE p.IsDiscontinued = 0\\n```\\n\\nFILE: FindTopLineValues.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindTopLineValuesQuery\\n{\\n    public static IQuery FindTopLineValues(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue \\\" +\\n            \\\"FROM {{schema}}.ShopOrderLines AS ol \\\" +\\n            \\\"GROUP BY ol.ProductId\\\");\\n    }\\n}\\n```\\n\\nFILE: FindTopLineValues.sql | SqlQuery\\n```sql\\nSELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\\nFROM {{schema}}.ShopOrderLines AS ol\\nGROUP BY ol.ProductId\\n```\\n\\nFILE: FindPricesWithHandlingFee.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindPricesWithHandlingFeeQuery\\n{\\n    public static IQuery FindPricesWithHandlingFee(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p\\\");\\n    }\\n}\\n```\\n\\nFILE: FindPricesWithHandlingFee.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee\\nFROM {{schema}}.ShopProducts AS p\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude-sonnet-4.5\\\",\\n  \\\"toolsUsed\\\": [\\\"search_documentation\\\"],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": [\\n    \\\"All seven source queries are projection queries, so they were translated as native SQL queries (session.CreateSQLQuery) with the source T-SQL text kept verbatim, including the {{schema}} qualifier; each method's SQL text is also given as its own .sql file of role SqlQuery.\\\",\\n    \\\"Since a C# member may not carry the same name as its enclosing type (CS0542), each query method named as in the input lives in a static class whose name is the query name suffixed with 'Query' (e.g. FindProductLineCountsQuery.FindProductLineCounts).\\\",\\n    \\\"ShopProduct.Lines was left unmapped: the input's ShopOrderLine has no back-reference property to ShopProduct, so a one-to-many association cannot be mapped without changing the class; the queries do not use it, and NHibernate ignores unmapped properties.\\\",\\n    \\\"PlacedAt is mapped with NHibernate's default DateTime type; reading a DATETIME2(3) column through MicrosoftDataSqlClientDriver works without an explicit type, and no query selects or filters on it.\\\",\\n    \\\"Non-nullable string properties were given '= null!;' initializers purely to satisfy nullable reference type analysis; behaviour is unchanged.\\\",\\n    \\\"The mapping document carries no assembly attribute in spirit: the caller's build name replaces any written one; 'Shop' was written only as the namespace of the classes.\\\"\\n  ]\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-f6a75867-7244-425f-a4ca-158021dd18dd",
+          "name": "check",
+          "seconds": 4.17,
+          "content": "The check gave the verdict `not accepted` and reached level 2 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework:\n- building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n\nQueries:\n- `FindProductLineCounts`: failed. building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n- `FindLineTotals`: failed. building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n- `FindActiveSkus`: failed. building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n- `FindOrderTotals`: failed. building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n- `FindInstallments`: failed. building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n- `FindTopLineValues`: failed. building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n- `FindPricesWithHandlingFee`: failed. building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder\n"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "seconds": 7.351,
+      "stopReason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 9118,
+        "completion_tokens": 2827,
+        "total_tokens": 11945,
+        "cost": 0.001192704,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 6528,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001192704,
+          "upstream_inference_prompt_cost": 0.000174984,
+          "upstream_inference_completions_cost": 0.00101772
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "call-8e52c999-6a86-4da0-9041-9a229c22ec21",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nusing System;\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public virtual int CustomerId { get; set; }\\n    public virtual string Name { get; set; } = null!;\\n    public virtual string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public virtual int CompanyId { get; set; }\\n    public virtual int OrderId { get; set; }\\n    public virtual int CustomerId { get; set; }\\n    public virtual DateTime PlacedAt { get; set; }\\n    public virtual bool IsCancelled { get; set; }\\n\\n    public override bool Equals(object? obj)\\n    {\\n        if (obj is not ShopOrder other) return false;\\n        return CompanyId == other.CompanyId && OrderId == other.OrderId;\\n    }\\n\\n    public override int GetHashCode()\\n    {\\n        return HashCode.Combine(CompanyId, OrderId);\\n    }\\n}\\n\\npublic class ShopOrderLine\\n{\\n    public virtual int CompanyId { get; set; }\\n    public virtual int OrderId { get; set; }\\n    public virtual int LineNumber { get; set; }\\n    public virtual int ProductId { get; set; }\\n    public virtual string Description { get; set; } = null!;\\n    public virtual int Quantity { get; set; }\\n    public virtual decimal UnitPrice { get; set; }\\n\\n    public override bool Equals(object? obj)\\n    {\\n        if (obj is not ShopOrderLine other) return false;\\n        return CompanyId == other.CompanyId && OrderId == other.OrderId && LineNumber == other.LineNumber;\\n    }\\n\\n    public override int GetHashCode()\\n    {\\n        return HashCode.Combine(CompanyId, OrderId, LineNumber);\\n    }\\n}\\n\\npublic class ShopProduct\\n{\\n    public virtual int ProductId { get; set; }\\n    public virtual string ProductName { get; set; } = null!;\\n    public virtual string Sku { get; set; } = null!;\\n    public virtual decimal UnitPrice { get; set; }\\n    public virtual bool IsDiscontinued { get; set; }\\n    public virtual List<ShopOrderLine> Lines { get; set; } = new();\\n}\\n```\\n\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\" namespace=\\\"Shop\\\" assembly=\\\"Shop\\\">\\n  <class name=\\\"ShopCustomer\\\" table=\\\"{{schema}}.ShopCustomers\\\">\\n    <id name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" unsaved-value=\\\"0\\\">\\n      <generator class=\\\"identity\\\" />\\n    </id>\\n    <property name=\\\"Name\\\" column=\\\"Name\\\" not-null=\\\"true\\\" length=\\\"100\\\" />\\n    <property name=\\\"Notes\\\" column=\\\"Notes\\\" length=\\\"400\\\" />\\n  </class>\\n\\n  <class name=\\\"ShopOrder\\\" table=\\\"{{schema}}.ShopOrders\\\">\\n    <composite-id>\\n      <key-property name=\\\"CompanyId\\\" column=\\\"CompanyId\\\" type=\\\"Int32\\\" />\\n      <key-property name=\\\"OrderId\\\" column=\\\"OrderId\\\" type=\\\"Int32\\\" />\\n    </composite-id>\\n    <property name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" type=\\\"Int32\\\" />\\n    <property name=\\\"PlacedAt\\\" column=\\\"PlacedAt\\\" not-null=\\\"true\\\" type=\\\"DateTime\\\" />\\n    <property name=\\\"IsCancelled\\\" column=\\\"IsCancelled\\\" not-null=\\\"true\\\" type=\\\"Boolean\\\" />\\n  </class>\\n\\n  <class name=\\\"ShopOrderLine\\\" table=\\\"{{schema}}.ShopOrderLines\\\">\\n    <composite-id>\\n      <key-property name=\\\"CompanyId\\\" column=\\\"CompanyId\\\" type=\\\"Int32\\\" />\\n      <key-property name=\\\"OrderId\\\" column=\\\"OrderId\\\" type=\\\"Int32\\\" />\\n      <key-property name=\\\"LineNumber\\\" column=\\\"LineNumber\\\" type=\\\"Int32\\\" />\\n    </composite-id>\\n    <property name=\\\"ProductId\\\" column=\\\"ProductId\\\" not-null=\\\"true\\\" type=\\\"Int32\\\" />\\n    <property name=\\\"Description\\\" column=\\\"Description\\\" not-null=\\\"true\\\" length=\\\"200\\\" />\\n    <property name=\\\"Quantity\\\" column=\\\"Quantity\\\" not-null=\\\"true\\\" type=\\\"Int32\\\" />\\n    <property name=\\\"UnitPrice\\\" column=\\\"UnitPrice\\\" not-null=\\\"true\\\" type=\\\"Decimal\\\" precision=\\\"18\\\" scale=\\\"4\\\" />\\n  </class>\\n\\n  <class name=\\\"ShopProduct\\\" table=\\\"{{schema}}.ShopProducts\\\">\\n    <id name=\\\"ProductId\\\" column=\\\"ProductId\\\" unsaved-value=\\\"0\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"ProductName\\\" column=\\\"ProductName\\\" not-null=\\\"true\\\" length=\\\"100\\\" />\\n    <property name=\\\"Sku\\\" column=\\\"Sku\\\" not-null=\\\"true\\\" length=\\\"32\\\" />\\n    <property name=\\\"UnitPrice\\\" column=\\\"UnitPrice\\\" not-null=\\\"true\\\" type=\\\"Decimal\\\" precision=\\\"18\\\" scale=\\\"4\\\" />\\n    <property name=\\\"IsDiscontinued\\\" column=\\\"IsDiscontinued\\\" not-null=\\\"true\\\" type=\\\"Boolean\\\" />\\n  </class>\\n</hibernate-mapping>\\n```\\n\\nFILE: FindProductLineCounts.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindProductLineCountsQuery\\n{\\n    public static IQuery FindProductLineCounts(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, p.ProductName AS ProductName, \\\" +\\n            \\\"(SELECT COUNT(*) FROM {{schema}}.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p\\\");\\n    }\\n}\\n```\\n\\nFILE: FindProductLineCounts.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, p.ProductName AS ProductName,\\n       (SELECT COUNT(*) FROM {{schema}}.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount\\nFROM {{schema}}.ShopProducts AS p\\n```\\n\\nFILE: FindLineTotals.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindLineTotalsQuery\\n{\\n    public static IQuery FindLineTotals(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total \\\" +\\n            \\\"FROM {{schema}}.ShopOrderLines AS ol\\\");\\n    }\\n}\\n```\\n\\nFILE: FindLineTotals.sql | SqlQuery\\n```sql\\nSELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\\nFROM {{schema}}.ShopOrderLines AS ol\\n```\\n\\nFILE: FindActiveSkus.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindActiveSkusQuery\\n{\\n    public static IQuery FindActiveSkus(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p \\\" +\\n            \\\"WHERE p.IsDiscontinued = 0\\\");\\n    }\\n}\\n```\\n\\nFILE: FindActiveSkus.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\\nFROM {{schema}}.ShopProducts AS p\\nWHERE p.IsDiscontinued = 0\\n```\\n\\nFILE: FindOrderTotals.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderTotalsQuery\\n{\\n    public static IQuery FindOrderTotals(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total \\\" +\\n            \\\"FROM {{schema}}.ShopOrderLines AS ol \\\" +\\n            \\\"GROUP BY ol.CompanyId, ol.OrderId\\\");\\n    }\\n}\\n```\\n\\nFILE: FindOrderTotals.sql | SqlQuery\\n```sql\\nSELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\\nFROM {{schema}}.ShopOrderLines AS ol\\nGROUP BY ol.CompanyId, ol.OrderId\\n```\\n\\nFILE: FindInstallments.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindInstallmentsQuery\\n{\\n    public static IQuery FindInstallments(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p \\\" +\\n            \\\"WHERE p.IsDiscontinued = 0\\\");\\n    }\\n}\\n```\\n\\nFILE: FindInstallments.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment\\nFROM {{schema}}.ShopProducts AS p\\nWHERE p.IsDiscontinued = 0\\n```\\n\\nFILE: FindTopLineValues.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindTopLineValuesQuery\\n{\\n    public static IQuery FindTopLineValues(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue \\\" +\\n            \\\"FROM {{schema}}.ShopOrderLines AS ol \\\" +\\n            \\\"GROUP BY ol.ProductId\\\");\\n    }\\n}\\n```\\n\\nFILE: FindTopLineValues.sql | SqlQuery\\n```sql\\nSELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\\nFROM {{schema}}.ShopOrderLines AS ol\\nGROUP BY ol.ProductId\\n```\\n\\nFILE: FindPricesWithHandlingFee.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindPricesWithHandlingFeeQuery\\n{\\n    public static IQuery FindPricesWithHandlingFee(ISession session)\\n    {\\n        return session.CreateSQLQuery(\\n            \\\"SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee \\\" +\\n            \\\"FROM {{schema}}.ShopProducts AS p\\\");\\n    }\\n}\\n```\\n\\nFILE: FindPricesWithHandlingFee.sql | SqlQuery\\n```sql\\nSELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee\\nFROM {{schema}}.ShopProducts AS p\\n```\\n\\nREPORT:\\n\\n```json\\n{\\n  \\\"model\\\": \\\"claude-sonnet-4.5\\\",\\n  \\\"toolsUsed\\\": [\\\"search_documentation\\\", \\\"check\\\"],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": [\\n    \\\"All seven source queries are projection queries, so they were translated as native SQL queries (session.CreateSQLQuery) with the source T-SQL text kept verbatim, including the {{schema}} qualifier; each method's SQL text is also given as its own .sql file of role SqlQuery.\\\",\\n    \\\"Since a C# member may not carry the same name as its enclosing type (CS0542), each query method named as in the input lives in a static class whose name is the query name suffixed with 'Query' (e.g. FindProductLineCountsQuery.FindProductLineCounts).\\\",\\n    \\\"NHibernate requires a composite-id class to override Equals, so ShopOrder and ShopOrderLine override Equals and GetHashCode over their key columns; no other class member was changed.\\\",\\n    \\\"ShopProduct.Lines was left unmapped: the input's ShopOrderLine has no back-reference property to ShopProduct, so a one-to-many association cannot be mapped without changing the class; the queries do not use it, and NHibernate ignores unmapped properties.\\\",\\n    \\\"PlacedAt is mapped with NHibernate's default DateTime type; reading a DATETIME2(3) column through MicrosoftDataSqlClientDriver works without an explicit type, and no query selects or filters on it.\\\",\\n    \\\"Non-nullable string properties were given '= null!;' initializers purely to satisfy nullable reference type analysis; behaviour is unchanged.\\\",\\n    \\\"The mapping document was written with assembly=\\\\\\\"Shop\\\\\\\" only as a placeholder; the caller's build replaces any written assembly name.\\\"\\n  ]\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "call-8e52c999-6a86-4da0-9041-9a229c22ec21",
+          "name": "check",
+          "seconds": 4.62,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindProductLineCounts`: agrees. It returned the same rows as the source query.\n- `FindLineTotals`: agrees. It returned the same rows as the source query.\n- `FindActiveSkus`: agrees. It returned the same rows as the source query.\n- `FindOrderTotals`: agrees. It returned the same rows as the source query.\n- `FindInstallments`: agrees. It returned the same rows as the source query.\n- `FindTopLineValues`: agrees. It returned the same rows as the source query.\n- `FindPricesWithHandlingFee`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 4,
+      "seconds": 8.138,
+      "stopReason": "stop",
+      "usage": {
+        "prompt_tokens": 12153,
+        "completion_tokens": 2804,
+        "total_tokens": 14957,
+        "cost": 0.0012279,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 8960,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0012279,
+          "upstream_inference_prompt_cost": 0.00021846,
+          "upstream_inference_completions_cost": 0.00100944
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "text": "FILE: Shop.cs | CSharpEntity\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nnamespace Shop;\n\npublic class ShopCustomer\n{\n    public virtual int CustomerId { get; set; }\n    public virtual string Name { get; set; } = null!;\n    public virtual string? Notes { get; set; }\n}\n\npublic class ShopOrder\n{\n    public virtual int CompanyId { get; set; }\n    public virtual int OrderId { get; set; }\n    public virtual int CustomerId { get; set; }\n    public virtual DateTime PlacedAt { get; set; }\n    public virtual bool IsCancelled { get; set; }\n\n    public override bool Equals(object? obj)\n    {\n        if (obj is not ShopOrder other) return false;\n        return CompanyId == other.CompanyId && OrderId == other.OrderId;\n    }\n\n    public override int GetHashCode()\n    {\n        return HashCode.Combine(CompanyId, OrderId);\n    }\n}\n\npublic class ShopOrderLine\n{\n    public virtual int CompanyId { get; set; }\n    public virtual int OrderId { get; set; }\n    public virtual int LineNumber { get; set; }\n    public virtual int ProductId { get; set; }\n    public virtual string Description { get; set; } = null!;\n    public virtual int Quantity { get; set; }\n    public virtual decimal UnitPrice { get; set; }\n\n    public override bool Equals(object? obj)\n    {\n        if (obj is not ShopOrderLine other) return false;\n        return CompanyId == other.CompanyId && OrderId == other.OrderId && LineNumber == other.LineNumber;\n    }\n\n    public override int GetHashCode()\n    {\n        return HashCode.Combine(CompanyId, OrderId, LineNumber);\n    }\n}\n\npublic class ShopProduct\n{\n    public virtual int ProductId { get; set; }\n    public virtual string ProductName { get; set; } = null!;\n    public virtual string Sku { get; set; } = null!;\n    public virtual decimal UnitPrice { get; set; }\n    public virtual bool IsDiscontinued { get; set; }\n    public virtual List<ShopOrderLine> Lines { get; set; } = new();\n}\n```\n\nFILE: Shop.hbm.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<hibernate-mapping xmlns=\"urn:nhibernate-mapping-2.2\" namespace=\"Shop\" assembly=\"Shop\">\n  <class name=\"ShopCustomer\" table=\"{{schema}}.ShopCustomers\">\n    <id name=\"CustomerId\" column=\"CustomerId\" unsaved-value=\"0\">\n      <generator class=\"identity\" />\n    </id>\n    <property name=\"Name\" column=\"Name\" not-null=\"true\" length=\"100\" />\n    <property name=\"Notes\" column=\"Notes\" length=\"400\" />\n  </class>\n\n  <class name=\"ShopOrder\" table=\"{{schema}}.ShopOrders\">\n    <composite-id>\n      <key-property name=\"CompanyId\" column=\"CompanyId\" type=\"Int32\" />\n      <key-property name=\"OrderId\" column=\"OrderId\" type=\"Int32\" />\n    </composite-id>\n    <property name=\"CustomerId\" column=\"CustomerId\" not-null=\"true\" type=\"Int32\" />\n    <property name=\"PlacedAt\" column=\"PlacedAt\" not-null=\"true\" type=\"DateTime\" />\n    <property name=\"IsCancelled\" column=\"IsCancelled\" not-null=\"true\" type=\"Boolean\" />\n  </class>\n\n  <class name=\"ShopOrderLine\" table=\"{{schema}}.ShopOrderLines\">\n    <composite-id>\n      <key-property name=\"CompanyId\" column=\"CompanyId\" type=\"Int32\" />\n      <key-property name=\"OrderId\" column=\"OrderId\" type=\"Int32\" />\n      <key-property name=\"LineNumber\" column=\"LineNumber\" type=\"Int32\" />\n    </composite-id>\n    <property name=\"ProductId\" column=\"ProductId\" not-null=\"true\" type=\"Int32\" />\n    <property name=\"Description\" column=\"Description\" not-null=\"true\" length=\"200\" />\n    <property name=\"Quantity\" column=\"Quantity\" not-null=\"true\" type=\"Int32\" />\n    <property name=\"UnitPrice\" column=\"UnitPrice\" not-null=\"true\" type=\"Decimal\" precision=\"18\" scale=\"4\" />\n  </class>\n\n  <class name=\"ShopProduct\" table=\"{{schema}}.ShopProducts\">\n    <id name=\"ProductId\" column=\"ProductId\" unsaved-value=\"0\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"ProductName\" column=\"ProductName\" not-null=\"true\" length=\"100\" />\n    <property name=\"Sku\" column=\"Sku\" not-null=\"true\" length=\"32\" />\n    <property name=\"UnitPrice\" column=\"UnitPrice\" not-null=\"true\" type=\"Decimal\" precision=\"18\" scale=\"4\" />\n    <property name=\"IsDiscontinued\" column=\"IsDiscontinued\" not-null=\"true\" type=\"Boolean\" />\n  </class>\n</hibernate-mapping>\n```\n\nFILE: FindProductLineCounts.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindProductLineCountsQuery\n{\n    public static IQuery FindProductLineCounts(ISession session)\n    {\n        return session.CreateSQLQuery(\n            \"SELECT p.ProductId AS ProductId, p.ProductName AS ProductName, \" +\n            \"(SELECT COUNT(*) FROM {{schema}}.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount \" +\n            \"FROM {{schema}}.ShopProducts AS p\");\n    }\n}\n```\n\nFILE: FindProductLineCounts.sql | SqlQuery\n```sql\nSELECT p.ProductId AS ProductId, p.ProductName AS ProductName,\n       (SELECT COUNT(*) FROM {{schema}}.ShopOrderLines AS ol WHERE ol.ProductId = p.ProductId) AS LineCount\nFROM {{schema}}.ShopProducts AS p\n```\n\nFILE: FindLineTotals.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindLineTotalsQuery\n{\n    public static IQuery FindLineTotals(ISession session)\n    {\n        return session.CreateSQLQuery(\n            \"SELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total \" +\n            \"FROM {{schema}}.ShopOrderLines AS ol\");\n    }\n}\n```\n\nFILE: FindLineTotals.sql | SqlQuery\n```sql\nSELECT ol.LineNumber AS LineNumber, ol.Quantity * ol.UnitPrice AS Total\nFROM {{schema}}.ShopOrderLines AS ol\n```\n\nFILE: FindActiveSkus.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindActiveSkusQuery\n{\n    public static IQuery FindActiveSkus(ISession session)\n    {\n        return session.CreateSQLQuery(\n            \"SELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku \" +\n            \"FROM {{schema}}.ShopProducts AS p \" +\n            \"WHERE p.IsDiscontinued = 0\");\n    }\n}\n```\n\nFILE: FindActiveSkus.sql | SqlQuery\n```sql\nSELECT p.ProductId AS ProductId, RTRIM(p.Sku) AS Sku\nFROM {{schema}}.ShopProducts AS p\nWHERE p.IsDiscontinued = 0\n```\n\nFILE: FindOrderTotals.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindOrderTotalsQuery\n{\n    public static IQuery FindOrderTotals(ISession session)\n    {\n        return session.CreateSQLQuery(\n            \"SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total \" +\n            \"FROM {{schema}}.ShopOrderLines AS ol \" +\n            \"GROUP BY ol.CompanyId, ol.OrderId\");\n    }\n}\n```\n\nFILE: FindOrderTotals.sql | SqlQuery\n```sql\nSELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, SUM(ol.Quantity * ol.UnitPrice) AS Total\nFROM {{schema}}.ShopOrderLines AS ol\nGROUP BY ol.CompanyId, ol.OrderId\n```\n\nFILE: FindInstallments.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindInstallmentsQuery\n{\n    public static IQuery FindInstallments(ISession session)\n    {\n        return session.CreateSQLQuery(\n            \"SELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment \" +\n            \"FROM {{schema}}.ShopProducts AS p \" +\n            \"WHERE p.IsDiscontinued = 0\");\n    }\n}\n```\n\nFILE: FindInstallments.sql | SqlQuery\n```sql\nSELECT p.ProductId AS ProductId, p.UnitPrice / 4 AS Installment\nFROM {{schema}}.ShopProducts AS p\nWHERE p.IsDiscontinued = 0\n```\n\nFILE: FindTopLineValues.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindTopLineValuesQuery\n{\n    public static IQuery FindTopLineValues(ISession session)\n    {\n        return session.CreateSQLQuery(\n            \"SELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue \" +\n            \"FROM {{schema}}.ShopOrderLines AS ol \" +\n            \"GROUP BY ol.ProductId\");\n    }\n}\n```\n\nFILE: FindTopLineValues.sql | SqlQuery\n```sql\nSELECT ol.ProductId AS ProductId, MAX(ol.Quantity * ol.UnitPrice) AS TopLineValue\nFROM {{schema}}.ShopOrderLines AS ol\nGROUP BY ol.ProductId\n```\n\nFILE: FindPricesWithHandlingFee.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindPricesWithHandlingFeeQuery\n{\n    public static IQuery FindPricesWithHandlingFee(ISession session)\n    {\n        return session.CreateSQLQuery(\n            \"SELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee \" +\n            \"FROM {{schema}}.ShopProducts AS p\");\n    }\n}\n```\n\nFILE: FindPricesWithHandlingFee.sql | SqlQuery\n```sql\nSELECT p.ProductId AS ProductId, p.UnitPrice + 5 AS PriceWithFee\nFROM {{schema}}.ShopProducts AS p\n```\n\nREPORT:\n\n```json\n{\n  \"model\": \"claude-sonnet-4.5\",\n  \"toolsUsed\": [\"search_documentation\", \"check\"],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"All seven source queries are projection queries, so they were translated as native SQL queries (session.CreateSQLQuery) with the source T-SQL text kept verbatim, including the {{schema}} qualifier; each method's SQL text is also given as its own .sql file of role SqlQuery.\",\n    \"Since a C# member may not carry the same name as its enclosing type (CS0542), each query method named as in the input lives in a static class whose name is the query name suffixed with 'Query' (e.g. FindProductLineCountsQuery.FindProductLineCounts).\",\n    \"NHibernate requires a composite-id class to override Equals, so ShopOrder and ShopOrderLine override Equals and GetHashCode over their key columns; no other class member was changed.\",\n    \"ShopProduct.Lines was left unmapped: the input's ShopOrderLine has no back-reference property to ShopProduct, so a one-to-many association cannot be mapped without changing the class; the queries do not use it, and NHibernate ignores unmapped properties.\",\n    \"PlacedAt is mapped with NHibernate's default DateTime type; reading a DATETIME2(3) column through MicrosoftDataSqlClientDriver works without an explicit type, and no query selects or filters on it.\",\n    \"Non-nullable string properties were given '= null!;' initializers purely to satisfy nullable reference type analysis; behaviour is unchanged.\",\n    \"The mapping document was written with assembly=\\\"Shop\\\" only as a placeholder; the caller's build replaces any written assembly name.\",\n    \"The two search_documentation calls returned no NHibernate documentation, so nothing was taken from them.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}
