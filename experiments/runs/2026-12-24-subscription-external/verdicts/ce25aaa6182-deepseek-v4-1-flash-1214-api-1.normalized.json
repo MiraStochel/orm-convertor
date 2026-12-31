@@ -1,0 +1,200 @@
+{
+  "attempt": "ce25aaa6182-deepseek-v4-1-flash-1214-api-1",
+  "cell": "ce25aaa6182",
+  "input": "external/chinook-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Album_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Album_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Album_GetByArtistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Artist_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Artist_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Customer_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Customer_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Customer_GetBySupportRepId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee_GetReportsTo.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee_GetDirectReports.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Genre_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Genre_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine_GetByInvoiceId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine_GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice_GetByEmployeeId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice_GetByCustomerId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaType_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaType_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Playlist_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Playlist_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Playlist_GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetByAlbumId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetByGenreId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetByMediaTypeId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetByPlaylistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetByArtistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track_GetByInvoiceId.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

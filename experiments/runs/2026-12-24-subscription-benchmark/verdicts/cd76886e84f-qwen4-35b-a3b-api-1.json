@@ -1,0 +1,65 @@
+{
+  "attempt": "cd76886e84f-qwen4-35b-a3b-api-1",
+  "cell": "cd76886e84f",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi10Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi10Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "failed",
+      "expected": 100,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArithmeticException: Overflow",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

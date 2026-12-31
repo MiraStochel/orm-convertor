@@ -1,0 +1,45 @@
+{
+  "attempt": "cea9455196b-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cea9455196b",
+  "input": "benchmark/sede-s64855-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede64855.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede64855.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede64855",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CASE WHEN q.Body LIKE '%<code>%' THEN 'yes' ELSE 'no' END AS IncludesCode,\n       COUNT(*) AS Count\nFROM [x_cea9455196b_deepseek_v4_1_flash_1214_api_1].[Posts] q\nWHERE q.PostTypeId = 1\n  AND q.ViewCount > 10\n  AND (q.Score < 0 OR q.ClosedDate IS NOT NULL)\n  AND q.AnswerCount > 0\n  AND q.CreationDate > (SELECT MAX(p.CreationDate) FROM [x_cea9455196b_deepseek_v4_1_flash_1214_api_1].[Posts] p) - 30\n  AND NOT EXISTS (\n      SELECT 1\n      FROM [x_cea9455196b_deepseek_v4_1_flash_1214_api_1].[Posts] a\n      WHERE a.ParentId = q.Id\n        AND a.PostTypeId = 2\n        AND (a.Score > 0 OR a.Id = q.AcceptedAnswerId)\n  )\nGROUP BY CASE WHEN q.Body LIKE '%<code>%' THEN 'yes' ELSE 'no' END",
+      "seconds": 2.69,
+      "notes": []
+    }
+  ]
+}

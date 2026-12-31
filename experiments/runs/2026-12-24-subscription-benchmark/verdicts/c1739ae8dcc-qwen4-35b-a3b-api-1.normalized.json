@@ -1,0 +1,73 @@
+{
+  "attempt": "c1739ae8dcc-qwen4-35b-a3b-api-1",
+  "cell": "c1739ae8dcc",
+  "input": "benchmark/fiben-q201-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CONTRACT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACTPARTY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben201Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben201.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben201",
+      "status": "agrees",
+      "expected": 534460,
+      "actual": 534460,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName, oHolding.HASCOUNT AS oHolding_hasCount, oHolding.HASDESCRIPTION AS oHolding_hasDescription\nFROM x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.HOLDING oHolding\nINNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY=oPerson.PERSONID\nINNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO=oListedSecurity.LISTEDSECURITYID\nINNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.SECURITY Security1 ON oListedSecurity.LISTEDSECURITYID=Security1.SECURITYID\nINNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.CORPORATION oCorporation ON Security1.ISPROVIDEDBY=oCorporation.CORPORATIONID\n  AND oCorporation.HASLEGALNAME NOT IN (\n    SELECT oInnerCorporation.HASLEGALNAME AS oInnerCorporation_HASLEGALNAME\n    FROM x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.CONTRACT oInnerContract\n    INNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.CONTRACTPARTY oInnerContractParty ON oInnerContract.HASCONTRACTPARTY=oInnerContractParty.CONTRACTPARTYID\n    INNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.CORPORATION oInnerCorporation ON oInnerContract.ISMANAGEDBY=oInnerCorporation.CORPORATIONID\n    INNER JOIN x_c1739ae8dcc_qwen4_35b_a3b_api_1_n.PERSON innerPerson1 ON oInnerContractParty.CONTRACTPARTYID=innerPerson1.PERSONID\n    WHERE innerPerson1.HASPERSONNAME = oPerson.HASPERSONNAME\n  )",
+      "seconds": 1.88,
+      "notes": []
+    }
+  ]
+}

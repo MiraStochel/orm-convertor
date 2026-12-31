@@ -1,0 +1,63 @@
+{
+  "attempt": "c56c41ae637-qwen4-35b-a3b-api-1",
+  "cell": "c56c41ae637",
+  "input": "benchmark/ldbc-bi13-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_likes_Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_likes_MessageId.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi13.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi13.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Message, Attempt_x_c56c41ae637_qwen4_35b_a3b_api_1_n not found ---> TypeLoadException: Could not resolve type 'Message' in assembly 'Attempt_x_c56c41ae637_qwen4_35b_a3b_api_1_n, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null'."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi13",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Message, Attempt_x_c56c41ae637_qwen4_35b_a3b_api_1_n not found ---> TypeLoadException: Could not resolve type 'Message' in assembly 'Attempt_x_c56c41ae637_qwen4_35b_a3b_api_1_n, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null'.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

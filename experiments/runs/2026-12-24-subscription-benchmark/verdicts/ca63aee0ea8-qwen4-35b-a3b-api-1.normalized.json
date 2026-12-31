@@ -1,0 +1,57 @@
+{
+  "attempt": "ca63aee0ea8-qwen4-35b-a3b-api-1",
+  "cell": "ca63aee0ea8",
+  "input": "benchmark/fiben-q199-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "COUNTRY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "POSTALADDRESS.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben199.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben199.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: ADDRESS, AUTONOMOUSAGENT, COUNTRY, PERSON, POSTALADDRESS"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben199",
+      "status": "agrees",
+      "expected": 49825,
+      "actual": 49825,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName,\n       oCountry.HASNUMERICCOUNTRYCODE AS oCountry_hasNumericCountryCode,\n       oCountry.HASNAME AS oCountry_hasName\nFROM x_ca63aee0ea8_qwen4_35b_a3b_api_1_n.PERSON oPerson\nINNER JOIN x_ca63aee0ea8_qwen4_35b_a3b_api_1_n.COUNTRY oCountry ON oPerson.HASCITIZENSHIP = oCountry.COUNTRYID\nWHERE oCountry.HASNAME NOT IN (\n    SELECT oInnerCountry.HASNAME\n    FROM x_ca63aee0ea8_qwen4_35b_a3b_api_1_n.ADDRESS oInnerAddress\n    INNER JOIN x_ca63aee0ea8_qwen4_35b_a3b_api_1_n.POSTALADDRESS oInnerPostalAddress ON oInnerAddress.POSTALADDRESS = oInnerPostalAddress.POSTALADDRESSID\n    INNER JOIN x_ca63aee0ea8_qwen4_35b_a3b_api_1_n.AUTONOMOUSAGENT oInnerAutonomousAgent ON oInnerAddress.ISINDEXTO = oInnerAutonomousAgent.AUTONOMOUSAGENTID\n    INNER JOIN x_ca63aee0ea8_qwen4_35b_a3b_api_1_n.PERSON oInnerPerson ON oInnerAutonomousAgent.AUTONOMOUSAGENTID = oInnerPerson.PERSONID\n    INNER JOIN x_ca63aee0ea8_qwen4_35b_a3b_api_1_n.COUNTRY oInnerCountry ON oInnerPostalAddress.HASCOUNTRY = oInnerCountry.COUNTRYID\n        AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n)",
+      "seconds": 0.27,
+      "notes": []
+    }
+  ]
+}

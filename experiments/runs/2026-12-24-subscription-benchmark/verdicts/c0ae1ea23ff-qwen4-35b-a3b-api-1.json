@@ -1,0 +1,57 @@
+{
+  "attempt": "c0ae1ea23ff-qwen4-35b-a3b-api-1",
+  "cell": "c0ae1ea23ff",
+  "input": "benchmark/ldbc-ic6-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc6.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIc6.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["LdbcIc6.cs(7,26): error CS0542: 'LdbcIc6': member names cannot be the same as their enclosing type"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc6",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

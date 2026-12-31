@@ -1,0 +1,49 @@
+{
+  "attempt": "c2e1eccf07d-qwen4-35b-a3b-api-1",
+  "cell": "c2e1eccf07d",
+  "input": "benchmark/sede-s1159016-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Users.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Votes.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede1159016.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Sede1159016.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 3 classes: Posts, Users, Votes"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede1159016",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT  TOP 100\nRANK() OVER (ORDER BY SUM(Votes.BountyAmount) DESC) AS Rank,\n  SUM(Votes.BountyAmount) AS BountyTotal\nFROM\n  x_c2e1eccf07d_qwen4_35b_a3b_api_1_n.Votes\n  INNER JOIN x_c2e1eccf07d_qwen4_35b_a3b_api_1_n.Users ON Votes.UserId = Users.Id\n  LEFT JOIN x_c2e1eccf07d_qwen4_35b_a3b_api_1_n.Posts questions ON Votes.PostId = questions.Id\nWHERE\n  Votes.VoteTypeId = 8\n  AND Votes.UserId > -1\n  AND Users.Reputation > ?\nGROUP BY\n  Votes.UserId,\n  Users.Id\nHAVING\n  COUNT(Votes.BountyAmount) >= ?\nORDER BY\n  SUM(Votes.BountyAmount) DESC",
+      "seconds": 0.13,
+      "notes": []
+    }
+  ]
+}

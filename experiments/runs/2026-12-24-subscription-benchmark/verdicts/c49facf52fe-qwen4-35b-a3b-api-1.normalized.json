@@ -1,0 +1,45 @@
+{
+  "attempt": "c49facf52fe-qwen4-35b-a3b-api-1",
+  "cell": "c49facf52fe",
+  "input": "benchmark/ldbc-is1-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs1.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs1.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["LdbcIs1.cs(12,26): error CS0542: 'LdbcIs1': member names cannot be the same as their enclosing type"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "attempt": "c746c5c5de9-qwen4-35b-a3b-api-1",
+  "cell": "c746c5c5de9",
+  "input": "adversarial-model/Dapper-Hibernate-M2",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Venue.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Member.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Event.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Ticket.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindTicketsSoldAtQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindTicketsSoldAt.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindMembersFromPilsenQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMembersFromPilsen.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindEventsWithGroupBookings.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindLargestBookingsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindLargestBookings.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMayEventsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindMayEvents.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenueQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CountOpenEventsByVenue.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindFirstSalePerEventQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindFirstSalePerEvent.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Event, Member, Ticket, Venue"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findTicketsSoldAt",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets'.] [select t1_0.ticketid,t1_0.seats from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets] t1_0 where t1_0.soldat=?] ---> SQLServerException: Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets'.",
+      "sql": "select t1_0.ticketid,t1_0.seats from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets] t1_0 where t1_0.soldat=?",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindTicketsSoldAt"]
+    },
+    {
+      "name": "findMembersFromPilsen",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Members'.] [select m1_0.memberid,m1_0.fullname from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Members] m1_0 where m1_0.city=?] ---> SQLServerException: Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Members'.",
+      "sql": "select m1_0.memberid,m1_0.fullname from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Members] m1_0 where m1_0.city=?",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindMembersFromPilsen"]
+    },
+    {
+      "name": "findEventsWithGroupBookings",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.] [select e1_0.eventid,e1_0.capacity,e1_0.iscancelled,e1_0.startsat,e1_0.title,e1_0.venueid from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0,[x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets] t1_0 where t1_0.eventid=e1_0.eventid and t1_0.seats>=4] ---> SQLServerException: Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.",
+      "sql": "select e1_0.eventid,e1_0.capacity,e1_0.iscancelled,e1_0.startsat,e1_0.title,e1_0.venueid from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0,[x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets] t1_0 where t1_0.eventid=e1_0.eventid and t1_0.seats>=4",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindEventsWithGroupBookings"]
+    },
+    {
+      "name": "findLargestBookings",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) WITH TIES t.TicketId, t.Seats FROM x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets AS t ORDER BY t.Seats DESC",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindLargestBookings"]
+    },
+    {
+      "name": "findMayEvents",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.] [select e1_0.eventid,e1_0.title from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0 where e1_0.startsat>=? and e1_0.startsat<?] ---> SQLServerException: Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.",
+      "sql": "select e1_0.eventid,e1_0.title from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0 where e1_0.startsat>=? and e1_0.startsat<?",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindMayEvents"]
+    },
+    {
+      "name": "countOpenEventsByVenue",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.] [select e1_0.venueid,count_big(e1_0.eventid) from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0 where e1_0.iscancelled=0 group by e1_0.venueid] ---> SQLServerException: Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.",
+      "sql": "select e1_0.venueid,count_big(e1_0.eventid) from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0 where e1_0.iscancelled=0 group by e1_0.venueid",
+      "seconds": 0.01,
+      "notes": ["the method is spelled CountOpenEventsByVenue"]
+    },
+    {
+      "name": "findFirstSalePerEvent",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.] [select e1_0.eventid,x1_0.ticketId from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0 cross apply (select top (1) t1_0.ticketid from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets] t1_0 where t1_0.eventid=e1_0.eventid order by t1_0.soldat,t1_0.ticketid) x1_0(ticketId)] ---> SQLServerException: Invalid object name 'x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events'.",
+      "sql": "select e1_0.eventid,x1_0.ticketId from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Events] e1_0 cross apply (select top (1) t1_0.ticketid from [x_c746c5c5de9_qwen4_35b_a3b_api_1_n.Tickets] t1_0 where t1_0.eventid=e1_0.eventid order by t1_0.soldat,t1_0.ticketid) x1_0(ticketId)",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindFirstSalePerEvent"]
+    }
+  ]
+}

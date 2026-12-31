@@ -1,0 +1,123 @@
+{
+  "attempt": "c19ef206974-qwen4-35b-a3b-api-1",
+  "cell": "c19ef206974",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductVersions.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductVersions.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindItemCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindItemCodes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindUserByKey.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindUserByKey.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: ShopCustomer, ShopItem, ShopProduct, ShopProfile, ShopUser"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, Version FROM x_c19ef206974_qwen4_35b_a3b_api_1_n.ShopProducts",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near ':'.\nError Code: 102\nCall: select u.UserId, u.Login from x_c19ef206974_qwen4_35b_a3b_api_1_n.[User] u where u.[Key] = :key\nQuery: DataReadQuery(sql=\"select u.UserId, u.Login from x_c19ef206974_qwen4_35b_a3b_api_1_n.[User] u where u.[Key] = :key\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near ':'.\nError Code: 102\nCall: select u.UserId, u.Login from x_c19ef206974_qwen4_35b_a3b_api_1_n.[User] u where u.[Key] = :key\nQuery: DataReadQuery(sql=\"select u.UserId, u.Login from x_c19ef206974_qwen4_35b_a3b_api_1_n.[User] u where u.[Key] = :key\") ---> SQLServerException: Incorrect syntax near ':'.",
+      "sql": "select u.UserId, u.Login from x_c19ef206974_qwen4_35b_a3b_api_1_n.[User] u where u.[Key] = :key",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "differs",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [
+        [1, "AB    "],
+        [3, "Q 7   "]
+      ],
+      "extraRows": [
+        [1, "AB"],
+        [3, "Q 7"]
+      ],
+      "error": null,
+      "sql": "SELECT ItemId, Code FROM x_c19ef206974_qwen4_35b_a3b_api_1_n.ShopItems",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Name, t1.Nickname FROM x_c19ef206974_qwen4_35b_a3b_api_1_n.ShopCustomers t0, x_c19ef206974_qwen4_35b_a3b_api_1_n.ShopProfiles t1 WHERE (t1.CustomerId = t0.CustomerId)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "attempt": "c243eb99112-qwen4-35b-a3b-api-2",
+  "cell": "c243eb99112",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Group.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Setting.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroup.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindSettingValue.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineAmounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductVersions.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindLineAmounts.query.cs(7,26): error CS0542: 'FindLineAmounts': member names cannot be the same as their enclosing type",
+    "FindOrdersOfGroup.query.cs(7,26): error CS0542: 'FindOrdersOfGroup': member names cannot be the same as their enclosing type",
+    "FindProductVersions.query.cs(7,26): error CS0542: 'FindProductVersions': member names cannot be the same as their enclosing type",
+    "FindSettingValue.query.cs(7,26): error CS0542: 'FindSettingValue': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "cf044772267-qwen4-35b-a3b-api-1",
+  "cell": "cf044772267",
+  "input": "benchmark/fiben-q22-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "fiben22.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "fiben22.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: FINANCIALSERVICEACCOUNT, PERSON"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben22",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) COUNT(oFinancialServiceAccount.HASACCOUNTNUMBER) AS AggResult1, oPerson.HASPERSONNAME AS oPerson_hasPersonName FROM x_cf044772267_qwen4_35b_a3b_api_1_n.FINANCIALSERVICEACCOUNT oFinancialServiceAccount INNER JOIN x_cf044772267_qwen4_35b_a3b_api_1_n.PERSON oPerson ON oFinancialServiceAccount.ISOWNEDBY=oPerson.PERSONID GROUP BY oPerson.HASPERSONNAME ORDER BY AggResult1 DESC, oPerson.HASPERSONNAME",
+      "seconds": 0.2,
+      "notes": []
+    }
+  ]
+}

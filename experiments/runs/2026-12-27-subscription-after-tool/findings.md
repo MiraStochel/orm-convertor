@@ -68,6 +68,40 @@ The inputs lack a fact, so no producer can be wholly correct. A query that refus
 - A user who takes the answer of either model gets 10 queries with wrong rows that the tool had left out or that had failed. Each is named in the report.
 - The models differ in five items of two inputs. Opus 5.6 has `FindCustomersByName` (two items) and `FindPaymentsOfCustomer` correct where Fable 5.2 flags or fails, and returns flagged rows for `FindPremiumProducts` and `FindCardPayments` where the answer of Fable 5.2 refuses to run.
 
+## Two models with published weights
+
+DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B joined the run on 2026-12-30 over `api`, through OpenRouter, each pinned to one host, and got the same 24 prompts on 2026-12-31. A model alone are its attempts of `schema` over the same 152 cells in the three runs named above, of 2026-12-30 and 2026-12-31. Their numbers are pooled with none of those above: another channel, another week.
+
+**After the tool a cheap model is nearly enough: with DeepSeek V4.1 Flash 301 of the 308 items are correct, against 200 of the model alone, for 0.16 USD. A model that is too weak breaks what the tool had right: with Qwen4 it is 252, and in `external` fewer than the tool alone.**
+
+Each cell holds correct items, then silent errors. More correct is better, fewer silent errors.
+
+| Population | Items | Tool | DeepSeek V4.1 Flash alone | Tool and DeepSeek V4.1 Flash | Qwen4 alone | Tool and Qwen4 |
+|---|---|---|---|---|---|---|
+| `adversarial-model` | 111 | 107, 0 | 50, 25 | **111, 0** | 19, 17 | 107, 0 |
+| `adversarial-tool` | 42 | 4, 0 | 35, 1 | 41, 1 | 8, 1 | 34, 1 |
+| `external` | 65 | 44, 0 | 46, 0 | 59, 0 | 25, 0 | 22, 0 |
+| `benchmark` | 90 | 87, 0 | 69, 2 | **90, 0** | 46, 2 | 89, 0 |
+| these four | 308 | 242, 0 | 200, 28 | 301, 1 | 98, 20 | 252, 1 |
+| `untranslatable` | 27 | 10, 0 | 12, 4 | 11, 3 | 3, 0 | 12, 4 |
+
+| Correct attempts (more is better) | Tool | DeepSeek V4.1 Flash alone | Tool and DeepSeek V4.1 Flash | Qwen4 alone | Tool and Qwen4 |
+|---|---|---|---|---|---|
+| `adversarial-model` | 18/19 | 5/19 | **19/19** | 1/19 | 18/19 |
+| `adversarial-tool` | 1/9 | 6/9 | 8/9 | 3/9 | 5/9 |
+| `external` | 25/30 | 23/30 | 29/30 | 14/30 | 26/30 |
+| `benchmark` | 87/90 | 69/90 | **90/90** | 46/90 | 89/90 |
+| these four | 131/148 | 103/148 | 146/148 | 64/148 | 138/148 |
+| `untranslatable` | 0/4 | 0/4 | 0/4 | 0/4 | 0/4 |
+
+- **The gain over the model alone**, items, with 95 % bootstrap intervals over inputs: `adversarial-model` +55.0 pp [37.1, 71.6] for DeepSeek V4.1 Flash and +79.3 pp [65.0, 92.6] for Qwen4; `benchmark` +23.3 pp [14.1, 33.3] and +47.8 pp [36.9, 58.3].
+- **Most of it is the 128 cells the model never gets.** Of the 24 cells sent, 18 are correct after DeepSeek V4.1 Flash and 10 after Qwen4, against 20 after either Claude model.
+- **DeepSeek V4.1 Flash gains 62 items for the tool and breaks 2**, both in `jpetstore-MyBatis` into Hibernate, whose rewritten queries do not compile as a whole. Its one silent error, `FindOrderCounts` of `NHibernate-MyBatis-TF1`, both models also make alone.
+- **Qwen4 gains 40 and breaks 28.** 27 are `jpetstore-MyBatis` into EclipseLink, Hibernate and NHibernate, 9 each: the translation of the tool ran, with 4 items returning other rows, and the one Qwen4 writes in its place does not compile or is refused. One reply is empty. Neither Claude model broke an item.
+- **In `untranslatable` both leave silent errors, 3 and 4 of 27**, where the tool alone and the tool with a Claude model leave none: a query the tool had refused or left out comes back with other rows and no word of it.
+- Four more items of Qwen4, the arithmetic queries of `NHibernate-Dapper-M1`, return other rows and are counted as unresolved: its report repeats the rounding the tool recorded and says it did not follow that claim, and the two raters read it differently.
+- **Cost, fewer is better:** the 24 requests cost 0.16 and 0.20 USD at the list price, against 0.90 and 1.46 for the 152 cells alone, in 0.73 and 0.61 hours against 3.87 and 6.49.
+
 ## Time and cost
 
 **Fewer is better.** Sums; the tool costs machine time alone (192 s for the 152 cells).
@@ -91,4 +125,4 @@ The inputs lack a fact, so no producer can be wholly correct. A query that refus
 - The attempts of a model alone are four and five days older and were not mixed at random with these.
 - Opus 5.6 was added after the results of Fable 5.2 in this run were known.
 - 25 of the 30 cells of `external` have no items: correct means there that the framework accepts the translation. Judged later over tables with rows, 18 of these 25 cells, all carried from the tool, have a query that is wrong ([`analyses/2026-12-28-content`](../../analyses/2026-12-28-content/findings.md)).
-- The run had no rehearsal. The 46 items with other rows were read by two agents and by no person; for the 10 of Opus 5.6 the agents ran the model they read (`deviations` of `run.json`).
+- The run had no rehearsal. The 46 items with other rows were read by two agents and by no person; for the 10 of Opus 5.6 the agents ran the model they read (`deviations` of `run.json`). So were the 35 of the two models with published weights, which were added after the results of both Claude models were known.

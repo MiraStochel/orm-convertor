@@ -1,0 +1,55 @@
+{
+  "attempt": "c75460ef856-qwen4-35b-a3b-api-1",
+  "cell": "c75460ef856",
+  "input": "benchmark/sede-s64855-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede64855.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede64855.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "Posts.cs(11,39): error CS8180: { or ; or => expected",
+    "Posts.cs(11,39): error CS1513: } expected",
+    "Posts.cs(12,9): error CS1014: A get or set accessor expected",
+    "Posts.cs(12,18): error CS1014: A get or set accessor expected",
+    "Posts.cs(12,19): error CS1513: } expected",
+    "Posts.cs(11,36): error CS0161: 'Posts.ParentId.get': not all code paths return a value",
+    "Posts.cs(11,41): error CS0103: The name 'set' does not exist in the current context",
+    "Posts.cs(11,41): error CS0201: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement",
+    "Posts.cs(14,25): error CS0102: The type 'Posts' already contains a definition for 'ParentId'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede64855",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: Posts.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "attempt": "cbbed772bc3-qwen4-35b-a3b-api-1",
+  "cell": "cbbed772bc3",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Inventory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Signon.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Profile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "BannerData.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItemId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "OrderStatus.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "OrderStatusId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetAccountByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAccountByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAccountByUsernameAndPassword.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategoryList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getCategoryList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getItemListByProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItem.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getItem.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getLineItemsByOrderId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrder.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getOrder.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getOrdersByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getProductListByCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "SearchProductList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "searchProductList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetSequence.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getSequence.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 12 classes: Account, BannerData, Category, Inventory, Item, LineItem, Order, OrderStatus, Product, Profile, Sequence, Signon"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.userid, t0.addr1, t0.addr2, t0.city, t0.country, t0.email, t0.firstname, t0.lastname, t0.phone, t0.state, t0.status, t0.zip FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.account t0, x_cbbed772bc3_qwen4_35b_a3b_api_1_n.profile t1 WHERE ((((t0.userid = ?) AND NOT ((t0.userid IS NULL))) AND NOT ((t1.favcategory IS NULL))) AND (t1.userid = t0.userid))\n\tbind => [j2ee]\n;\nSELECT userid, banneropt, favcategory, langpref, mylistopt FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.profile WHERE (userid = ?)\n\tbind => [j2ee]\n;\nSELECT favcategory, bannername FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.bannerdata WHERE (favcategory = ?)\n\tbind => [DOGS]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.userid, t0.addr1, t0.addr2, t0.city, t0.country, t0.email, t0.firstname, t0.lastname, t0.phone, t0.state, t0.status, t0.zip FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.account t0, x_cbbed772bc3_qwen4_35b_a3b_api_1_n.profile t1 WHERE (((((t0.userid = ?) AND t0.userid IN (SELECT t2.username FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.signon t2 WHERE (t2.password = ?))) AND NOT ((t0.userid IS NULL))) AND NOT ((t1.favcategory IS NULL))) AND (t1.userid = t0.userid))\n\tbind => [ACID, ACID]\n;\nSELECT userid, banneropt, favcategory, langpref, mylistopt FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.profile WHERE (userid = ?)\n\tbind => [ACID]\n;\nSELECT favcategory, bannername FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.bannerdata WHERE (favcategory = ?)\n\tbind => [CATS]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT catid, descn, name FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.category WHERE (catid = ?)\n\tbind => [REPTILES]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT catid, descn, name FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.category",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT itemid, attr1, attr2, attr3, attr4, attr5, listprice, status, supplier, unitcost, productid FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.item WHERE (productid = ?)\n\tbind => [K9-RT-02]\n;\nSELECT itemid, qty FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE (itemid = ?)\n\tbind => [EST-22]\n;\nSELECT productid, category, descn, name FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.product WHERE (productid = ?)\n\tbind => [K9-RT-02]\n;\nSELECT itemid, qty FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE (itemid = ?)\n\tbind => [EST-23]\n;\nSELECT itemid, qty FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE (itemid = ?)\n\tbind => [EST-24]\n;\nSELECT itemid, qty FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE (itemid = ?)\n\tbind => [EST-25]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT itemid, attr1, attr2, attr3, attr4, attr5, listprice, status, supplier, unitcost, productid FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.item WHERE ((itemid = ?) AND NOT ((itemid IS NULL)))\n\tbind => [EST-14]\n;\nSELECT itemid, qty FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE (itemid = ?)\n\tbind => [EST-14]\n;\nSELECT productid, category, descn, name FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.product WHERE (productid = ?)\n\tbind => [FL-DSH-01]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near ':'.\nError Code: 102\nCall: SELECT qty AS value FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE itemid = :itemId\nQuery: DataReadQuery(sql=\"SELECT qty AS value FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE itemid = :itemId\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near ':'.\nError Code: 102\nCall: SELECT qty AS value FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE itemid = :itemId\nQuery: DataReadQuery(sql=\"SELECT qty AS value FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE itemid = :itemId\") ---> SQLServerException: Incorrect syntax near ':'.",
+      "sql": "SELECT qty AS value FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.inventory WHERE itemid = :itemId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT orderid, linenum, itemid, quantity, unitprice FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.lineitem WHERE (orderid = ?)\n\tbind => [1000]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT orderid, billaddr1, billaddr2, billcity, billcountry, billstate, billtofirstname, billtolastname, billzip, cardtype, courier, creditcard, exprdate, locale, orderdate, shipaddr1, shipaddr2, shipcity, shipcountry, shipstate, shiptofirstname, shiptolastname, shipzip, totalprice, userid FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.orders WHERE (orderid = ?)\n\tbind => [1001]\n;\nSELECT orderid, linenum, status FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.orderstatus WHERE (orderid = ?)\n\tbind => [1001]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t1.orderid, t1.billaddr1, t1.billaddr2, t1.billcity, t1.billcountry, t1.billstate, t1.billtofirstname, t1.billtolastname, t1.billzip, t1.cardtype, t1.courier, t1.creditcard, t1.exprdate, t1.locale, t1.orderdate, t1.shipaddr1, t1.shipaddr2, t1.shipcity, t1.shipcountry, t1.shipstate, t1.shiptofirstname, t1.shiptolastname, t1.shipzip, t1.totalprice, t1.userid FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.orderstatus t0, x_cbbed772bc3_qwen4_35b_a3b_api_1_n.orders t1 WHERE ((t1.userid = ?) AND (t0.orderid = t1.orderid)) ORDER BY t1.orderdate\n\tbind => [j2ee]\n;\nSELECT orderid, linenum, status FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.orderstatus WHERE (orderid = ?)\n\tbind => [1002]\n;\nSELECT orderid, linenum, status FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.orderstatus WHERE (orderid = ?)\n\tbind => [1000]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.product WHERE (productid = ?)\n\tbind => [AV-CB-01]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.product WHERE (category = ?)\n\tbind => [DOGS]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_qwen4_35b_a3b_api_1_n.product WHERE LOWER(name) LIKE ?\n\tbind => [%fish%]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

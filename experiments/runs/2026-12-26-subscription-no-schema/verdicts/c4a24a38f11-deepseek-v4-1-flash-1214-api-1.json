@@ -1,0 +1,127 @@
+{
+  "attempt": "c4a24a38f11-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c4a24a38f11",
+  "input": "adversarial-model/Hibernate-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCard.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProfile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderNote.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCardNumbers.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindNicknames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNicknames.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindShipmentOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentOrders.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

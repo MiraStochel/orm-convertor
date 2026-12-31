@@ -1,0 +1,158 @@
+{
+  "attempt": "c59180cd987-qwen4-35b-a3b-api-1",
+  "cell": "c59180cd987",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindDepartmentsBesideBranch.cs(17,33): error CS0542: 'FindDepartmentsBesideBranch': member names cannot be the same as their enclosing type",
+    "FindDepartmentsNotUnder.cs(17,33): error CS0542: 'FindDepartmentsNotUnder': member names cannot be the same as their enclosing type",
+    "FindDepartmentsNotUnderTools.cs(16,33): error CS0542: 'FindDepartmentsNotUnderTools': member names cannot be the same as their enclosing type",
+    "FindDepartmentsWithOtherGrandparent.cs(18,33): error CS0542: 'FindDepartmentsWithOtherGrandparent': member names cannot be the same as their enclosing type",
+    "FindInstallments.cs(15,33): error CS0542: 'FindInstallments': member names cannot be the same as their enclosing type",
+    "FindLineTotals.cs(15,33): error CS0542: 'FindLineTotals': member names cannot be the same as their enclosing type",
+    "FindOrderTotals.cs(17,33): error CS0542: 'FindOrderTotals': member names cannot be the same as their enclosing type",
+    "FindTopLineValues.cs(16,33): error CS0542: 'FindTopLineValues': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

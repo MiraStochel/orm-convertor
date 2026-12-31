@@ -1,0 +1,57 @@
+{
+  "attempt": "c15a3642a94-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c15a3642a94",
+  "input": "benchmark/fiben-q215-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Mappings.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben215.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben215.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben215",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SUM(oHolding.HASCOUNT) AS AggResult1, oPerson.HASPERSONNAME AS oPerson_hasPersonName\nFROM x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.HOLDING oHolding\nINNER JOIN x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO=oListedSecurity.LISTEDSECURITYID\nINNER JOIN x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY=oPerson.PERSONID\nWHERE oListedSecurity.HASLEGALNAME = 'Alphabet Inc.'\nGROUP BY oPerson.HASPERSONNAME\nHAVING SUM(oHolding.HASCOUNT) < (\n    SELECT SUM(oInnerHolding.HASCOUNT)\n    FROM x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.HOLDING oInnerHolding\n    INNER JOIN x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oInnerListedSecurity ON oInnerHolding.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    INNER JOIN x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT innerFinancialServiceAccount1 ON oInnerHolding.ISHELDBY=innerFinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_c15a3642a94_deepseek_v4_1_flash_1214_api_1_n.PERSON oInnerPerson ON innerFinancialServiceAccount1.ISOWNEDBY=oInnerPerson.PERSONID\n    WHERE oInnerListedSecurity.HASTICKERSYMBOL = 'MSFT'\n      AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n)",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

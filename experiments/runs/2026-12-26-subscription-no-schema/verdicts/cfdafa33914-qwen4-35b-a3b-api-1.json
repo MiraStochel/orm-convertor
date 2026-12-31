@@ -1,0 +1,327 @@
+{
+  "attempt": "cfdafa33914-qwen4-35b-a3b-api-1",
+  "cell": "cfdafa33914",
+  "input": "external/keycloak-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CredentialEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "getClientById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getAlwaysDisplayInConsoleClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findClientIdByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findClientByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "clientScopeClientMappingIdsByClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientScopeIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientScopesByProtocol.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "credentialByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findFederatedIdentityByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findFederatedIdentityByUserAndProvider.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findUserByFederatedIdentityAndRealm.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getGroupAttributesByNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getGroupIdsByParent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getChildGroupIdsByParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "groupHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "groupRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "groupRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "searchForClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "searchForRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRoleIdsFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRoleIdsByNameContainingFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getChildRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getChildRolesFromParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByFirstLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByServiceAccount.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUsersByAttributeNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUsersByAttributeNameAndLongValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userConsentByUserAndClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userConsentByUserAndExternalClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userConsentsByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userMemberOf.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userGroupMembership.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userCountInGroups.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "findClientByClientId.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'ClientEntityQueries'",
+    "findClientIdByClientId.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'ClientEntityQueries'",
+    "findFederatedIdentityByUserAndProvider.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'FederatedIdentityEntityQueries'",
+    "findUserByFederatedIdentityAndRealm.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'FederatedIdentityEntityQueries'",
+    "getAlwaysDisplayInConsoleClients.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'ClientEntityQueries'",
+    "getChildGroupIdsByParentIds.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'GroupEntityQueries'",
+    "getChildRoles.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getChildRolesFromParentIds.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getClientRoleByName.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getClientRoleIdByName.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getClientRoleIds.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getClientScopesByProtocol.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'ClientScopeEntityQueries'",
+    "getRealmRoleByName.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getRealmRoleIdByName.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getRealmRoleIds.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getRealmRoles.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getRealmUserByEmail.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserEntityQueries'",
+    "getRealmUserByFirstLastName.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserEntityQueries'",
+    "getRealmUserByLastName.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserEntityQueries'",
+    "getRealmUserByServiceAccount.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserEntityQueries'",
+    "getRealmUsersByAttributeNameAndLongValue.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserEntityQueries'",
+    "getRealmUsersByAttributeNameAndValue.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserEntityQueries'",
+    "getRoleIdsByNameContainingFromIdList.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "getRoleIdsFromIdList.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "groupRoleMappingIds.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'GroupRoleMappingEntityQueries'",
+    "groupRoleMappings.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'GroupRoleMappingEntityQueries'",
+    "searchForClientRoles.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "searchForRealmRoles.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'RoleEntityQueries'",
+    "userConsentByUserAndExternalClient.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserConsentEntityQueries'",
+    "userConsentsByUser.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserConsentEntityQueries'",
+    "userCountInGroups.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserGroupMembershipEntityQueries'",
+    "userGroupMembership.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserGroupMembershipEntityQueries'",
+    "userRoleMappingIds.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserRoleMappingEntityQueries'",
+    "userRoleMappings.cs(6,21): error CS0101: The namespace 'Shop' already contains a definition for 'UserRoleMappingEntityQueries'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

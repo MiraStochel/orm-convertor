@@ -1,0 +1,61 @@
+{
+  "attempt": "c7d204a2ad5-qwen4-35b-a3b-api-1",
+  "cell": "c7d204a2ad5",
+  "input": "benchmark/ldbc-ic14-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc14.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIc14.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc14",
+      "status": "failed",
+      "expected": 39,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: OverflowException: Value was either too large or too small for an Int32.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

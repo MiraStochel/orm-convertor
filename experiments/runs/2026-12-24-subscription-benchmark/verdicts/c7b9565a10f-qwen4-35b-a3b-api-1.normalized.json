@@ -1,0 +1,61 @@
+{
+  "attempt": "c7b9565a10f-qwen4-35b-a3b-api-1",
+  "cell": "c7b9565a10f",
+  "input": "benchmark/ldbc-ic5-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Forum.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Forum_hasMember_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ForumHasMemberPersonKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PersonKnowsPersonKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc5.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["LdbcIc5.java(46,52): error: incompatible types: jakarta.persistence.Query cannot be converted to jakarta.persistence.TypedQuery<java.lang.Object[]>"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc5",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

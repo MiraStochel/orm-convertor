@@ -1,0 +1,73 @@
+{
+  "attempt": "c04662c06ba-qwen4-35b-a3b-api-1",
+  "cell": "c04662c06ba",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_TagId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcBi10.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: Message, Message_hasTag_Tag, Person, Person_knows_Person, Place, Tag, TagClass"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "failed",
+      "expected": 100,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArithmeticException: Overflow",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

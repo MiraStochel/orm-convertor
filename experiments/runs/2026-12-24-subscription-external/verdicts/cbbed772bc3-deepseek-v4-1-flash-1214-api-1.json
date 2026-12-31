@@ -1,0 +1,309 @@
+{
+  "attempt": "cbbed772bc3-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cbbed772bc3",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "BannerData.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "getAccountByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAccountByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getAccountByUsernameAndPassword.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAccountByUsernameAndPassword.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getCategoryList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getCategoryList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getItemListByProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getItemListByProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getItem.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getItem.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getInventoryQuantity.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getInventoryQuantity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "getLineItemsByOrderId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getLineItemsByOrderId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getOrder.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getOrder.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getOrdersByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getOrdersByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "getProductListByCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getProductListByCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "searchProductList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "searchProductList.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 8 classes: Account, BannerData, Category, Item, LineItem, Order, Product, Sequence"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t1.userid, t2.username, t3.userid, t1.addr1, t1.addr2, t3.banneropt, t1.city, t1.country, t1.email, t1.firstname, t3.langpref, t1.lastname, t3.mylistopt, t2.password, t1.phone, t1.state, t1.status, t1.zip, t3.favcategory FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.profile t3, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.signon t2, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.account t1, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.bannerdata t0 WHERE ((((t1.userid = ?) AND (t2.password IS NOT NULL)) AND ((t3.userid = t1.userid) AND (t2.username = t1.userid))) AND (t0.favcategory = t3.favcategory))\n\tbind => [j2ee]\n;\nSELECT favcategory, bannername FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.bannerdata WHERE (favcategory = ?)\n\tbind => [DOGS]",
+      "seconds": 0.15,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t1.userid, t2.username, t3.userid, t1.addr1, t1.addr2, t3.banneropt, t1.city, t1.country, t1.email, t1.firstname, t3.langpref, t1.lastname, t3.mylistopt, t2.password, t1.phone, t1.state, t1.status, t1.zip, t3.favcategory FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.profile t3, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.signon t2, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.account t1, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.bannerdata t0 WHERE ((((t1.userid = ?) AND (t2.password = ?)) AND ((t3.userid = t1.userid) AND (t2.username = t1.userid))) AND (t0.favcategory = t3.favcategory))\n\tbind => [ACID, ACID]\n;\nSELECT favcategory, bannername FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.bannerdata WHERE (favcategory = ?)\n\tbind => [CATS]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT catid, descn, name FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.category WHERE (catid = ?)\n\tbind => [REPTILES]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT catid, descn, name FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.category",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t1.itemid, t2.itemid, t1.attr1, t1.attr2, t1.attr3, t1.attr4, t1.attr5, t1.listprice, t2.qty, t1.status, t1.supplier, t1.unitcost, t1.productid FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.product t0, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.inventory t2, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.item t1 WHERE (((t1.productid = ?) AND (t2.itemid = t1.itemid)) AND (t0.productid = t1.productid))\n\tbind => [K9-RT-02]\n;\nSELECT productid, category, descn, name FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.product WHERE (productid = ?)\n\tbind => [K9-RT-02]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t1.itemid, t2.itemid, t1.attr1, t1.attr2, t1.attr3, t1.attr4, t1.attr5, t1.listprice, t2.qty, t1.status, t1.supplier, t1.unitcost, t1.productid FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.product t0, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.inventory t2, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.item t1 WHERE ((((t1.itemid = ?) AND (t2.qty IS NOT NULL)) AND (t2.itemid = t1.itemid)) AND (t0.productid = t1.productid))\n\tbind => [EST-14]\n;\nSELECT productid, category, descn, name FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.product WHERE (productid = ?)\n\tbind => [FL-DSH-01]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT QTY AS value FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.INVENTORY WHERE ITEMID = ?\n\tbind => [EST-14]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT orderid, linenum, itemid, quantity, unitprice FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.lineitem WHERE (orderid = ?)\n\tbind => [1000]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.orderid, t1.orderid, t0.billaddr1, t0.billaddr2, t0.billcity, t0.billcountry, t0.billstate, t0.billtofirstname, t0.billtolastname, t0.billzip, t0.cardtype, t0.courier, t0.creditcard, t0.exprdate, t0.locale, t0.orderdate, t0.shipaddr1, t0.shipaddr2, t0.shipcity, t0.shipcountry, t0.shipstate, t0.shiptofirstname, t0.shiptolastname, t0.shipzip, t1.status, t0.totalprice, t0.userid FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.orders t0, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.orderstatus t1 WHERE (((t0.orderid = ?) AND (t1.status IS NOT NULL)) AND (t1.orderid = t0.orderid))\n\tbind => [1001]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.orderid, t1.orderid, t0.billaddr1, t0.billaddr2, t0.billcity, t0.billcountry, t0.billstate, t0.billtofirstname, t0.billtolastname, t0.billzip, t0.cardtype, t0.courier, t0.creditcard, t0.exprdate, t0.locale, t0.orderdate, t0.shipaddr1, t0.shipaddr2, t0.shipcity, t0.shipcountry, t0.shipstate, t0.shiptofirstname, t0.shiptolastname, t0.shipzip, t1.status, t0.totalprice, t0.userid FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.orders t0, x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.orderstatus t1 WHERE (((t0.userid = ?) AND (t1.status IS NOT NULL)) AND (t1.orderid = t0.orderid)) ORDER BY t0.orderdate\n\tbind => [j2ee]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.product WHERE (productid = ?)\n\tbind => [AV-CB-01]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.product WHERE (category = ?)\n\tbind => [DOGS]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_deepseek_v4_1_flash_1214_api_1.product WHERE LOWER(name) LIKE ?\n\tbind => [%fish%]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

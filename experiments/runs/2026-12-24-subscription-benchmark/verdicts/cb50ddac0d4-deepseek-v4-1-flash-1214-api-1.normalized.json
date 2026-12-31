@@ -1,0 +1,63 @@
+{
+  "attempt": "cb50ddac0d4-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cb50ddac0d4",
+  "input": "benchmark/fiben-q135-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "REVENUE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben135.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben135.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not determine type for: Fiben.DateOnly, Attempt_x_cb50ddac0d4_deepseek_v4_1_flash_1214_api_1_n, for columns: NHibernate.Mapping.Column(HASMETRICSTARTDATE)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben135",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: Fiben.DateOnly, Attempt_x_cb50ddac0d4_deepseek_v4_1_flash_1214_api_1_n, for columns: NHibernate.Mapping.Column(HASMETRICSTARTDATE)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

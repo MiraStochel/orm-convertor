@@ -1,0 +1,140 @@
+{
+  "attempt": "c046c74bf0e-qwen4-35b-a3b-api-1",
+  "cell": "c046c74bf0e",
+  "input": "external/chinook-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlbumRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ArtistRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CustomerRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "EmployeeRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GenreRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "InvoiceLineRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "MediaTypeRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PlaylistRepository.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackRepository.xml",
+      "role": "XML"
+    },
+    {
+      "name": "TrackRepository.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

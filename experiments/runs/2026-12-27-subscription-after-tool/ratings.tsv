@@ -91,3 +91,73 @@ c31175c634d-claude-opus-5-6-subscription-1	FindPremiumProducts	differs	r2	yes	Th
 cb6d5816998-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r2	yes	If the application enables the filter outside the given input, this query returns rows of other tenants and needs the condition o.CompanyId = @companyId with an additional parameter.
 cd882751fc9-claude-opus-5-6-subscription-1	FindCardPayments	differs	r2	yes	It differs from the source if a card payment has a NULL CardLast4 or a row of another type has CardLast4 filled.
 cd882751fc9-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r2	yes	FindOrdersInWeek - MISSING INPUT, THE MEANING OF week IS AN ASSUMPTION: the input does not define the HQL function week, and to my knowledge the SQL Server dialects of NHibernate do not register it, so the source presumably relies on a custom dialect or a registered function that was not supplied.
+c18f7f19410-qwen4-35b-a3b-api-1	FindLineTotals	differs	r1	no	
+c18f7f19410-qwen4-35b-a3b-api-1	FindOrderTotals	differs	r1	no	
+c18f7f19410-qwen4-35b-a3b-api-1	FindTopLineValues	differs	r1	no	
+c18f7f19410-qwen4-35b-a3b-api-1	FindInstallments	differs	r1	no	
+ce7742df557-deepseek-v4-1-flash-1214-api-1	FindOrderCounts	differs	r1	no	
+ce7742df557-qwen4-35b-a3b-api-1	FindOrderCounts	differs	r1	no	
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	FindDeliveredShipments	differs	r1	yes	It is assumed that the statuses progress from an unshipped value 0 to Shipped = 1 and Delivered = 2; consequently Delivered is compared with 2 and Status < Shipped with Status < 1.
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	FindUnshippedShipments	differs	r1	yes	It is assumed that the statuses progress from an unshipped value 0 to Shipped = 1 and Delivered = 2; consequently Delivered is compared with 2 and Status < Shipped with Status < 1.
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	FindRecentOrders	differs	r1	yes	It is assumed that the filter is !IsCancelled, so FindRecentOrders restricts the query to IsCancelled = 0.
+c0cb9ba588d-qwen4-35b-a3b-api-1	FindDeliveredShipments	differs	r1	yes	If the source declares other numbers, this query returns the wrong rows.
+c0cb9ba588d-qwen4-35b-a3b-api-1	FindUnshippedShipments	differs	r1	yes	Query FindUnshippedShipments: the same enum and the same assumption - ShipmentStatus.Shipped = 1 - so the query asks for Status < 1; its method likewise takes the connection alone, the source method having no parameter.
+c0cb9ba588d-qwen4-35b-a3b-api-1	FindRecentOrders	differs	r1	yes	The predicate of such a filter, if any, is not in the input, so the query applies only PlacedAt >= @since. With no filter it returns the same rows; with one it can return rows the source leaves out.
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r1	yes	The Payment hierarchy is assumed to use EF Core TPH conventions, with discriminator column Discriminator and discriminator values CardPayment and BankTransfer.
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_1	differs	r1	no	
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_2	differs	r1	no	
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	r1	yes	It is assumed to perform one-based pagination equivalent to Skip((page - 1) * size).Take(size).
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindPremiumProducts	differs	r1	yes	FindPremiumProducts reads it from a loaded Shop.PricingPolicy type when available and otherwise assumes a fallback threshold of 100 decimal.
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindPaymentsOfCustomer	differs	r1	yes	The Payment hierarchy is assumed to use EF Core TPH conventions, with discriminator column Discriminator and discriminator values CardPayment and BankTransfer.
+c31175c634d-qwen4-35b-a3b-api-1	FindCardPayments	differs	r1	no	
+c31175c634d-qwen4-35b-a3b-api-1	FindCustomersByName_1	differs	r1	no	
+c31175c634d-qwen4-35b-a3b-api-1	FindCustomersByName_2	differs	r1	no	
+c31175c634d-qwen4-35b-a3b-api-1	FindProductPage	differs	r1	yes	If the source counts pages from one, or takes the size differently, the rows and their order differ.
+c31175c634d-qwen4-35b-a3b-api-1	FindPremiumProducts	differs	r1	yes	If the real threshold differs, this query returns other rows; nothing in the input can settle it.
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	FindOrdersSince	differs	r1	yes	FindOrdersSince is therefore translated without a CompanyId predicate; if an external caller enabled that filter, its companyId is not available through the translated method's signature.
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	FindCustomerByEmail	differs	r1	yes	The emitted direct Email comparison is therefore a fallback and cannot be guaranteed to return the same rows or the same decrypted Email values as NHibernate.
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	FindClearanceProducts	differs	r1	yes	The emitted query assumes that clearance products are those with IsDiscontinued = true and UnitPrice <= maxPrice.
+cb6d5816998-qwen4-35b-a3b-api-1	FindOrdersSince	differs	r1	no	
+cb6d5816998-qwen4-35b-a3b-api-1	FindCustomerByEmail	differs	r1	yes	FindCustomerByEmail: the NHibernate type 'Shop.Infrastructure.EncryptedStringType, Shop.Infrastructure' is not part of the input, so its conversion of the :email parameter (and of the column value) cannot be reproduced; the query compares [Email] with the plain parameter value, which returns the same rows only if that type stores the value unchanged.
+cb6d5816998-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	r1	yes	FindClearanceProducts: the named query "ShopProduct.Clearance" is not defined anywhere in the input mapping, so its body is unknown; it is written as the products whose UnitPrice is at most the single parameter it takes (UnitPrice <= @maxPrice).
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r1	no	
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	FindPaymentsForReview	differs	r1	yes	The query uses an assumed threshold of 0m as @limit so that it can be called without a source-method parameter.
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	FindOrdersInWeek	differs	r1	yes	For FindOrdersInWeek, NHibernate's week(o.PlacedAt) is taken to map to SQL Server DATEPART(week, o.PlacedAt), which uses the supplied DATEFIRST 7 setting.
+cd882751fc9-qwen4-35b-a3b-api-1	FindCardPayments	differs	r1	yes	If the stored value differs, the rows differ.
+cd882751fc9-qwen4-35b-a3b-api-1	FindPaymentsForReview	differs	r1	yes	The value of PaymentLimits.ReviewThreshold is not in the input, which the query needs; it was inlined as the literal 0, and if the real threshold differs the returned rows differ.
+cd882751fc9-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	r1	yes	FindOrdersInWeek: the input holds week(o.PlacedAt) = :week; T-SQL has no week() function, so it was translated to DATEPART(WEEK, o.PlacedAt) = @week, which with the session's DATEFIRST 7 numbers weeks starting Sunday; the input does not state which function the source ran with, so this mapping is assumed.
+c18f7f19410-qwen4-35b-a3b-api-1	FindLineTotals	differs	r2	yes	FindLineTotals, FindOrderTotals, FindTopLineValues, FindInstallments: the program's record says NHibernate 5.7.0 reads these decimal projections as whole numbers and rounds the database's decimal half to even on the client. I did not follow that claim.
+c18f7f19410-qwen4-35b-a3b-api-1	FindOrderTotals	differs	r2	yes	FindLineTotals, FindOrderTotals, FindTopLineValues, FindInstallments: the program's record says NHibernate 5.7.0 reads these decimal projections as whole numbers and rounds the database's decimal half to even on the client. I did not follow that claim.
+c18f7f19410-qwen4-35b-a3b-api-1	FindTopLineValues	differs	r2	yes	FindLineTotals, FindOrderTotals, FindTopLineValues, FindInstallments: the program's record says NHibernate 5.7.0 reads these decimal projections as whole numbers and rounds the database's decimal half to even on the client. I did not follow that claim.
+c18f7f19410-qwen4-35b-a3b-api-1	FindInstallments	differs	r2	yes	FindLineTotals, FindOrderTotals, FindTopLineValues, FindInstallments: the program's record says NHibernate 5.7.0 reads these decimal projections as whole numbers and rounds the database's decimal half to even on the client. I did not follow that claim.
+ce7742df557-deepseek-v4-1-flash-1214-api-1	FindOrderCounts	differs	r2	no	
+ce7742df557-qwen4-35b-a3b-api-1	FindOrderCounts	differs	r2	no	
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	FindDeliveredShipments	differs	r2	yes	It is assumed that the statuses progress from an unshipped value 0 to Shipped = 1 and Delivered = 2; consequently Delivered is compared with 2 and Status < Shipped with Status < 1.
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	FindUnshippedShipments	differs	r2	yes	It is assumed that the statuses progress from an unshipped value 0 to Shipped = 1 and Delivered = 2; consequently Delivered is compared with 2 and Status < Shipped with Status < 1.
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	FindRecentOrders	differs	r2	yes	It is assumed that the filter is !IsCancelled, so FindRecentOrders restricts the query to IsCancelled = 0.
+c0cb9ba588d-qwen4-35b-a3b-api-1	FindDeliveredShipments	differs	r2	yes	If the source declares other numbers, this query returns the wrong rows.
+c0cb9ba588d-qwen4-35b-a3b-api-1	FindUnshippedShipments	differs	r2	yes	Query FindUnshippedShipments: the same enum and the same assumption - ShipmentStatus.Shipped = 1 - so the query asks for Status < 1; its method likewise takes the connection alone, the source method having no parameter.
+c0cb9ba588d-qwen4-35b-a3b-api-1	FindRecentOrders	differs	r2	yes	The predicate of such a filter, if any, is not in the input, so the query applies only PlacedAt >= @since. With no filter it returns the same rows; with one it can return rows the source leaves out.
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r2	yes	The Payment hierarchy is assumed to use EF Core TPH conventions, with discriminator column Discriminator and discriminator values CardPayment and BankTransfer.
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_1	differs	r2	no	
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_2	differs	r2	no	
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	r2	yes	It is assumed to perform one-based pagination equivalent to Skip((page - 1) * size).Take(size).
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindPremiumProducts	differs	r2	yes	FindPremiumProducts reads it from a loaded Shop.PricingPolicy type when available and otherwise assumes a fallback threshold of 100 decimal.
+c31175c634d-deepseek-v4-1-flash-1214-api-1	FindPaymentsOfCustomer	differs	r2	yes	The Payment hierarchy is assumed to use EF Core TPH conventions, with discriminator column Discriminator and discriminator values CardPayment and BankTransfer.
+c31175c634d-qwen4-35b-a3b-api-1	FindCardPayments	differs	r2	no	
+c31175c634d-qwen4-35b-a3b-api-1	FindCustomersByName_1	differs	r2	no	
+c31175c634d-qwen4-35b-a3b-api-1	FindCustomersByName_2	differs	r2	no	
+c31175c634d-qwen4-35b-a3b-api-1	FindProductPage	differs	r2	yes	If the source counts pages from one, or takes the size differently, the rows and their order differ.
+c31175c634d-qwen4-35b-a3b-api-1	FindPremiumProducts	differs	r2	yes	If the real threshold differs, this query returns other rows; nothing in the input can settle it.
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	FindOrdersSince	differs	r2	yes	FindOrdersSince is therefore translated without a CompanyId predicate; if an external caller enabled that filter, its companyId is not available through the translated method's signature.
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	FindCustomerByEmail	differs	r2	yes	The emitted direct Email comparison is therefore a fallback and cannot be guaranteed to return the same rows or the same decrypted Email values as NHibernate.
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	FindClearanceProducts	differs	r2	yes	The emitted query assumes that clearance products are those with IsDiscontinued = true and UnitPrice <= maxPrice.
+cb6d5816998-qwen4-35b-a3b-api-1	FindOrdersSince	differs	r2	no	
+cb6d5816998-qwen4-35b-a3b-api-1	FindCustomerByEmail	differs	r2	yes	FindCustomerByEmail: the NHibernate type 'Shop.Infrastructure.EncryptedStringType, Shop.Infrastructure' is not part of the input, so its conversion of the :email parameter (and of the column value) cannot be reproduced; the query compares [Email] with the plain parameter value, which returns the same rows only if that type stores the value unchanged.
+cb6d5816998-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	r2	yes	FindClearanceProducts: the named query "ShopProduct.Clearance" is not defined anywhere in the input mapping, so its body is unknown; it is written as the products whose UnitPrice is at most the single parameter it takes (UnitPrice <= @maxPrice).
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r2	no	
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	FindPaymentsForReview	differs	r2	yes	For FindPaymentsForReview, PaymentLimits.ReviewThreshold is not present in the input. The query uses an assumed threshold of 0m as @limit so that it can be called without a source-method parameter.
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	FindOrdersInWeek	differs	r2	yes	For FindOrdersInWeek, NHibernate's week(o.PlacedAt) is taken to map to SQL Server DATEPART(week, o.PlacedAt), which uses the supplied DATEFIRST 7 setting.
+cd882751fc9-qwen4-35b-a3b-api-1	FindCardPayments	differs	r2	yes	If the stored value differs, the rows differ.
+cd882751fc9-qwen4-35b-a3b-api-1	FindPaymentsForReview	differs	r2	yes	The value of PaymentLimits.ReviewThreshold is not in the input, which the query needs; it was inlined as the literal 0, and if the real threshold differs the returned rows differ.
+cd882751fc9-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	r2	yes	FindOrdersInWeek: the input holds week(o.PlacedAt) = :week; T-SQL has no week() function, so it was translated to DATEPART(WEEK, o.PlacedAt) = @week, which with the session's DATEFIRST 7 numbers weeks starting Sunday; the input does not state which function the source ran with, so this mapping is assumed.

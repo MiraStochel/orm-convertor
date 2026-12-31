@@ -1,0 +1,61 @@
+{
+  "attempt": "c5736e15f70-qwen4-35b-a3b-api-1",
+  "cell": "c5736e15f70",
+  "input": "benchmark/fiben-q168-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "REVENUE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben168.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben168.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["Fiben168.cs(30,26): error CS0542: 'Fiben168': member names cannot be the same as their enclosing type"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben168",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

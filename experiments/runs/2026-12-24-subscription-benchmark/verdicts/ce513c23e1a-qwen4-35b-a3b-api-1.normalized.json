@@ -1,0 +1,58 @@
+{
+  "attempt": "ce513c23e1a-qwen4-35b-a3b-api-1",
+  "cell": "ce513c23e1a",
+  "input": "benchmark/ldbc-ic6-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc6.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc6.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Message_hasTag_Tag.java(17,6): error: incompatible types: LdbcSnb.Message_hasTag_Tag.Id cannot be converted to java.lang.annotation.Annotation",
+    "Message_hasTag_Tag.java(21,6): error: incompatible types: LdbcSnb.Message_hasTag_Tag.Id cannot be converted to java.lang.annotation.Annotation",
+    "Person_knows_Person.java(18,6): error: incompatible types: LdbcSnb.Person_knows_Person.Id cannot be converted to java.lang.annotation.Annotation",
+    "Person_knows_Person.java(22,6): error: incompatible types: LdbcSnb.Person_knows_Person.Id cannot be converted to java.lang.annotation.Annotation"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc6",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

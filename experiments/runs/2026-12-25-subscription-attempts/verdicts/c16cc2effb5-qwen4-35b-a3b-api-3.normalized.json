@@ -1,0 +1,173 @@
+{
+  "attempt": "c16cc2effb5-qwen4-35b-a3b-api-3",
+  "cell": "c16cc2effb5",
+  "input": "adversarial-model/Dapper-Hibernate-M1",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Country.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Address.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAddressCountries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAddressCountries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCustomerCities.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerCities.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindCzechCustomers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCzechCustomers.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInvoiceAges.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindInvoiceAges.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOpenInvoices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoices.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Address, Country, Customer, Invoice"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [SELECT a.AddressId, a.City, co.Name FROM Address a INNER JOIN Country co ON co.CountryId = a.Country] ---> UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [SELECT a.AddressId, a.City, co.Name FROM Address a INNER JOIN Country co ON co.CountryId = a.Country] ---> TerminalPathException: Terminal path 'Country' has no attribute 'CountryId'",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindAddressCountries"]
+    },
+    {
+      "name": "findCustomerCities",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Address' has no attribute 'AddressId' [SELECT c.CustomerId, c.Name, a.City FROM Customer c LEFT JOIN Address a ON a.AddressId = c.Address] ---> UnknownPathException: Terminal path 'Address' has no attribute 'AddressId' [SELECT c.CustomerId, c.Name, a.City FROM Customer c LEFT JOIN Address a ON a.AddressId = c.Address] ---> TerminalPathException: Terminal path 'Address' has no attribute 'AddressId'",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindCustomerCities"]
+    },
+    {
+      "name": "findRevenueByCountry",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Customer' has no attribute 'CustomerId' [SELECT co.Name, SUM(i.Total) FROM Invoice i INNER JOIN Customer c ON c.CustomerId = i.Customer INNER JOIN Address a ON a.AddressId = c.Address INNER JOIN Country co ON co.CountryId = a.Country GROUP BY co.Name] ---> UnknownPathException: Terminal path 'Customer' has no attribute 'CustomerId' [SELECT co.Name, SUM(i.Total) FROM Invoice i INNER JOIN Customer c ON c.CustomerId = i.Customer INNER JOIN Address a ON a.AddressId = c.Address INNER JOIN Country co ON co.CountryId = a.Country GROUP BY co.Name] ---> TerminalPathException: Terminal path 'Customer' has no attribute 'CustomerId'",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindRevenueByCountry"]
+    },
+    {
+      "name": "findCzechCustomers",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [SELECT c.CustomerId, c.Name FROM Customer c WHERE c.Address IN (SELECT a.AddressId FROM Address a INNER JOIN Country co ON co.CountryId = a.Country WHERE co.IsoCode = 'CZ')] ---> UnknownPathException: Terminal path 'Country' has no attribute 'CountryId' [SELECT c.CustomerId, c.Name FROM Customer c WHERE c.Address IN (SELECT a.AddressId FROM Address a INNER JOIN Country co ON co.CountryId = a.Country WHERE co.IsoCode = 'CZ')] ---> TerminalPathException: Terminal path 'Country' has no attribute 'CountryId'",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindCzechCustomers"]
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.InvoiceId AS InvoiceId, i.Total AS Total FROM x_c16cc2effb5_qwen4_35b_a3b_api_3_n.Invoice AS i WHERE i.IssuedAt >= '2025-01-01' AND i.PaidAt IS NULL",
+      "seconds": 0,
+      "notes": ["the method is spelled FindOpenInvoicesOf2025"]
+    },
+    {
+      "name": "findInvoiceAges",
+      "status": "failed",
+      "expected": 7,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryParameterException: No argument for ordinal parameter '?1'",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindInvoiceAges"]
+    },
+    {
+      "name": "findOpenInvoices",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "IllegalArgumentException: org.hibernate.query.sqm.UnknownPathException: Terminal path 'Customer' has no attribute 'CustomerId' [SELECT i.InvoiceId, c.Name, i.Total FROM Invoice i INNER JOIN Customer c ON c.CustomerId = i.Customer WHERE i.PaidAt IS NULL] ---> UnknownPathException: Terminal path 'Customer' has no attribute 'CustomerId' [SELECT i.InvoiceId, c.Name, i.Total FROM Invoice i INNER JOIN Customer c ON c.CustomerId = i.Customer WHERE i.PaidAt IS NULL] ---> TerminalPathException: Terminal path 'Customer' has no attribute 'CustomerId'",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindOpenInvoices"]
+    }
+  ]
+}

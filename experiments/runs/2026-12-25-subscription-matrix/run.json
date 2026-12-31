@@ -1862,5 +1862,22 @@
       "kind": "model",
       "model": "claude-opus-5-6"
     }
-  }
+  },
+  "ratingSamples": [
+    {
+      "rater": "p1",
+      "date": "2026-12-30",
+      "seed": "20261218",
+      "of": 1,
+      "drawn": 1,
+      "strata": [
+        {
+          "producer": "claude-fable-5-2-subscription",
+          "population": "matrix",
+          "size": 1,
+          "drawn": 1
+        }
+      ]
+    }
+  ]
 }

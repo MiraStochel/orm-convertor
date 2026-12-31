@@ -1,0 +1,371 @@
+{
+  "attempt": "c7569e3e036-qwen4-35b-a3b-api-1",
+  "cell": "c7569e3e036",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Account.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPasswordQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetCategoryListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryListLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetItemListByProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetOrderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetProductListByCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategoryLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "SearchProductListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductListLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetSequenceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetSequenceLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: Property favouriteCategoryId, on class org.mybatis.jpetstore.domain.Account, Attempt_x_c7569e3e036_qwen4_35b_a3b_api_1, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null must be marked as unique to be joined to with a property-ref.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

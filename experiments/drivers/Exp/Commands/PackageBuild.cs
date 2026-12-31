@@ -9,15 +9,16 @@ namespace Experiments.Drivers;
 /// person can work from. It holds prompts, a ledger to fill and notices, and nothing else of the
 /// inputs. The package is recorded in `packages/`.
 /// With `--open` the package names no producer: it holds one attempt for every cell of the run
-/// whose prompt is one per cell, for a person who brings the model. `--open web` is made by hand
-/// in a chat, `--open api` by the driver `attempt`, which the package carries as a program.
+/// whose prompt is one per cell, for a person who brings the model. `--open manual` is made by a
+/// person or an agent, in a chat or with a command-line client; `--open api` by the driver
+/// `attempt`, which the package carries as a program.
 /// `exp package import --producer` takes it back under a producer of the run.
 /// </summary>
 internal static partial class PackageBuild
 {
     public static readonly Command Command = new(
         "package build",
-        "package build <run folder> (--producer <key> | --open web|api [--variants <v,v…>] [--driver <folder>]) --out <folder> [--zip] [--inputs <root>]",
+        "package build <run folder> (--producer <key> | --open manual|api [--variants <v,v…>] [--driver <folder>]) --out <folder> [--zip] [--inputs <root>]",
         ["producer", "out", "inputs", "open", "variants", "driver"],
         ["zip"],
         Run);
@@ -25,6 +26,9 @@ internal static partial class PackageBuild
     [GeneratedRegex(@"\{\{[A-Z_]+\}\}")]
     private static partial Regex Slot();
 
+    public const string Manual = "manual";
+
+    /// <summary>The form of 2026-12-30, made in a chat alone: no longer built, still imported.</summary>
     public const string Web = "web";
     public const string Api = "api";
 
@@ -38,9 +42,9 @@ internal static partial class PackageBuild
         var layout = Layout.Find(context, run.Folder);
         var manifest = run.ReadManifest();
         var kind = arguments.Option("open");
-        if (kind is not (null or Web or Api))
+        if (kind is not (null or Manual or Api))
         {
-            throw new ExpException($"--open is {Web} or {Api}, not '{kind}'.");
+            throw new ExpException($"--open is {Manual} or {Api}, not '{kind}'.");
         }
 
         if (kind is not null && arguments.Option("producer") is not null)
@@ -188,7 +192,8 @@ internal static partial class PackageBuild
         var producerFile = Path.Combine(layout.Producers, producer + ".json");
         var settings = kind switch
         {
-            Web => new JsonObject { ["channel"] = Web, ["protocol"] = "manual" },
+            // The channel is that of the way the attempts are made, a chat or a client: the form names it when the package comes back.
+            Manual => new JsonObject { ["protocol"] = "manual" },
             Api => Text.ReadJsonObject(layout.Template("package-model.json")),
             _ => File.Exists(producerFile) ? Text.ReadJsonObject(producerFile) : new JsonObject { ["key"] = producer },
         };
@@ -246,15 +251,19 @@ internal static partial class PackageBuild
         Text.WriteJson(Path.Combine(folder, "package.json"), package);
 
         // The form of the operator. A package of the API has none: the driver fills the ledger.
-        if (kind == Web)
+        if (kind == Manual)
         {
             Text.WriteJson(Path.Combine(folder, "environment.json"), new JsonObject
             {
+                ["way"] = string.Empty,
                 ["model"] = string.Empty,
+                ["effort"] = string.Empty,
                 ["client"] = string.Empty,
+                ["command"] = string.Empty,
                 ["account"] = string.Empty,
                 ["dates"] = new JsonArray(),
                 ["trainingCutoff"] = string.Empty,
+                ["operator"] = string.Empty,
                 ["notes"] = string.Empty,
             });
         }

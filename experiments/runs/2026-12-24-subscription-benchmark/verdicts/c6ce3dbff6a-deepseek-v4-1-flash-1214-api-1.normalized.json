@@ -1,0 +1,57 @@
+{
+  "attempt": "c6ce3dbff6a-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c6ce3dbff6a",
+  "input": "benchmark/fiben-q182-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben182.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben182.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben182",
+      "status": "agrees",
+      "expected": 159997,
+      "actual": 159997,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName, oSecuritiesTransaction.HASTYPE AS oSecuritiesTransaction_hasType, oSecuritiesTransaction.HASSETTLEMENTDATE AS oSecuritiesTransaction_hasSettlementDate\nFROM x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.SECURITIESTRANSACTION oSecuritiesTransaction\nINNER JOIN x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oListedSecurity ON oSecuritiesTransaction.REFERSTO=oListedSecurity.LISTEDSECURITYID\nINNER JOIN x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT oFinancialServiceAccount ON oSecuritiesTransaction.ISFACILITATEDBY=oFinancialServiceAccount.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.PERSON oPerson ON oFinancialServiceAccount.ISMANAGEDBY=oPerson.PERSONID\nWHERE oSecuritiesTransaction.HASTYPE = '1'\n  AND oSecuritiesTransaction.HASSETTLEMENTDATE >= '2015-01-01 00:00:00.000'\n  AND oSecuritiesTransaction.HASSETTLEMENTDATE <= '2018-12-31 23:59:00.000'\n  AND oListedSecurity.HASTICKERSYMBOL IN (\n    SELECT oInnerListedSecurity.HASTICKERSYMBOL AS oInnerListedSecurity_hasTickerSymbol\n    FROM x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.SECURITIESTRANSACTION oInnerSecuritiesTransaction\n    INNER JOIN x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    INNER JOIN x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT oInnerFinancialServiceAccount ON oInnerSecuritiesTransaction.ISFACILITATEDBY=oInnerFinancialServiceAccount.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_c6ce3dbff6a_deepseek_v4_1_flash_1214_api_1_n.PERSON oInnerPerson ON oInnerFinancialServiceAccount.ISMANAGEDBY=oInnerPerson.PERSONID\n    WHERE oInnerSecuritiesTransaction.HASTYPE = '2'\n      AND oInnerSecuritiesTransaction.HASSETTLEMENTDATE >= '2015-01-01 00:00:00.000'\n      AND oInnerSecuritiesTransaction.HASSETTLEMENTDATE <= '2018-12-31 23:59:00.000'\n      AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n)",
+      "seconds": 6.94,
+      "notes": []
+    }
+  ]
+}

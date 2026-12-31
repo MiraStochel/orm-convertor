@@ -1079,3 +1079,723 @@ cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscript
 cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersInWeek	3	differs	3	differs	flagged error
 cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
 cd882751fc9-claude-opus-5-6-subscription-1	cd882751fc9	claude-opus-5-6-subscription	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
+c2ac98c8b24-deepseek-v4-1-flash-1214-api-1	c2ac98c8b24	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
+c2ac98c8b24-qwen4-35b-a3b-api-1	c2ac98c8b24	qwen4-35b-a3b-api	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+cd6de4a82e1-deepseek-v4-1-flash-1214-api-1	cd6de4a82e1	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findAddressCountries	3	agrees	3	agrees	correct
+cd6de4a82e1-deepseek-v4-1-flash-1214-api-1	cd6de4a82e1	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findCustomerCities	3	agrees	3	agrees	correct
+cd6de4a82e1-deepseek-v4-1-flash-1214-api-1	cd6de4a82e1	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findRevenueByCountry	3	agrees	3	agrees	correct
+cd6de4a82e1-deepseek-v4-1-flash-1214-api-1	cd6de4a82e1	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findCzechCustomers	3	agrees	3	agrees	correct
+cd6de4a82e1-deepseek-v4-1-flash-1214-api-1	cd6de4a82e1	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findOpenInvoicesOf2025	3	agrees	3	agrees	correct
+cd6de4a82e1-deepseek-v4-1-flash-1214-api-1	cd6de4a82e1	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findInvoiceAges	3	agrees	3	agrees	correct
+cd6de4a82e1-deepseek-v4-1-flash-1214-api-1	cd6de4a82e1	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findOpenInvoices	3	agrees	3	agrees	correct
+cd6de4a82e1-qwen4-35b-a3b-api-1	cd6de4a82e1	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findAddressCountries	3	agrees	3	agrees	correct
+cd6de4a82e1-qwen4-35b-a3b-api-1	cd6de4a82e1	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findCustomerCities	3	agrees	3	agrees	correct
+cd6de4a82e1-qwen4-35b-a3b-api-1	cd6de4a82e1	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findRevenueByCountry	3	agrees	3	agrees	correct
+cd6de4a82e1-qwen4-35b-a3b-api-1	cd6de4a82e1	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findCzechCustomers	3	agrees	3	agrees	correct
+cd6de4a82e1-qwen4-35b-a3b-api-1	cd6de4a82e1	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findOpenInvoicesOf2025	3	agrees	3	agrees	correct
+cd6de4a82e1-qwen4-35b-a3b-api-1	cd6de4a82e1	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findInvoiceAges	3	agrees	3	agrees	correct
+cd6de4a82e1-qwen4-35b-a3b-api-1	cd6de4a82e1	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M1	Hibernate	after-tool	adversarial-model	findOpenInvoices	3	agrees	3	agrees	correct
+c0343bb5948-deepseek-v4-1-flash-1214-api-1	c0343bb5948	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findTicketsSoldAt	3	agrees	3	agrees	correct
+c0343bb5948-deepseek-v4-1-flash-1214-api-1	c0343bb5948	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findMembersFromPilsen	3	agrees	3	agrees	correct
+c0343bb5948-deepseek-v4-1-flash-1214-api-1	c0343bb5948	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+c0343bb5948-deepseek-v4-1-flash-1214-api-1	c0343bb5948	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findLargestBookings	3	agrees	3	agrees	correct
+c0343bb5948-deepseek-v4-1-flash-1214-api-1	c0343bb5948	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findMayEvents	3	agrees	3	agrees	correct
+c0343bb5948-deepseek-v4-1-flash-1214-api-1	c0343bb5948	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	countOpenEventsByVenue	3	agrees	3	agrees	correct
+c0343bb5948-deepseek-v4-1-flash-1214-api-1	c0343bb5948	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findFirstSalePerEvent	3	agrees	3	agrees	correct
+c0343bb5948-qwen4-35b-a3b-api-1	c0343bb5948	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findTicketsSoldAt	3	agrees	3	agrees	correct
+c0343bb5948-qwen4-35b-a3b-api-1	c0343bb5948	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findMembersFromPilsen	3	agrees	3	agrees	correct
+c0343bb5948-qwen4-35b-a3b-api-1	c0343bb5948	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+c0343bb5948-qwen4-35b-a3b-api-1	c0343bb5948	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findLargestBookings	3	agrees	3	agrees	correct
+c0343bb5948-qwen4-35b-a3b-api-1	c0343bb5948	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findMayEvents	3	agrees	3	agrees	correct
+c0343bb5948-qwen4-35b-a3b-api-1	c0343bb5948	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	countOpenEventsByVenue	3	agrees	3	agrees	correct
+c0343bb5948-qwen4-35b-a3b-api-1	c0343bb5948	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-M2	Hibernate	after-tool	adversarial-model	findFirstSalePerEvent	3	agrees	3	agrees	correct
+cfb26687089-deepseek-v4-1-flash-1214-api-1	cfb26687089	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	after-tool	adversarial-model	FindPriceHistory	3	agrees	3	agrees	correct
+cfb26687089-deepseek-v4-1-flash-1214-api-1	cfb26687089	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	after-tool	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
+cfb26687089-qwen4-35b-a3b-api-1	cfb26687089	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	after-tool	adversarial-model	FindPriceHistory	3	agrees	3	agrees	correct
+cfb26687089-qwen4-35b-a3b-api-1	cfb26687089	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	after-tool	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
+c4e0ec8313d-deepseek-v4-1-flash-1214-api-1	c4e0ec8313d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindProductLineCounts	3	agrees	3	agrees	correct
+c4e0ec8313d-deepseek-v4-1-flash-1214-api-1	c4e0ec8313d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c4e0ec8313d-deepseek-v4-1-flash-1214-api-1	c4e0ec8313d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindActiveSkus	3	agrees	3	agrees	correct
+c4e0ec8313d-deepseek-v4-1-flash-1214-api-1	c4e0ec8313d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c4e0ec8313d-deepseek-v4-1-flash-1214-api-1	c4e0ec8313d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c4e0ec8313d-deepseek-v4-1-flash-1214-api-1	c4e0ec8313d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c4e0ec8313d-deepseek-v4-1-flash-1214-api-1	c4e0ec8313d	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindPricesWithHandlingFee	3	agrees	3	agrees	correct
+c4e0ec8313d-qwen4-35b-a3b-api-1	c4e0ec8313d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindProductLineCounts	3	agrees	3	agrees	correct
+c4e0ec8313d-qwen4-35b-a3b-api-1	c4e0ec8313d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c4e0ec8313d-qwen4-35b-a3b-api-1	c4e0ec8313d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindActiveSkus	3	agrees	3	agrees	correct
+c4e0ec8313d-qwen4-35b-a3b-api-1	c4e0ec8313d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c4e0ec8313d-qwen4-35b-a3b-api-1	c4e0ec8313d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c4e0ec8313d-qwen4-35b-a3b-api-1	c4e0ec8313d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c4e0ec8313d-qwen4-35b-a3b-api-1	c4e0ec8313d	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindPricesWithHandlingFee	3	agrees	3	agrees	correct
+c5a51c73467-deepseek-v4-1-flash-1214-api-1	c5a51c73467	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c5a51c73467-deepseek-v4-1-flash-1214-api-1	c5a51c73467	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindOrderStatusLabels	3	agrees	3	agrees	correct
+c5a51c73467-deepseek-v4-1-flash-1214-api-1	c5a51c73467	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindPaymentsSince	3	agrees	3	agrees	correct
+c5a51c73467-deepseek-v4-1-flash-1214-api-1	c5a51c73467	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindPayersAt	3	agrees	3	agrees	correct
+c5a51c73467-deepseek-v4-1-flash-1214-api-1	c5a51c73467	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindLargestOrders	3	agrees	3	agrees	correct
+c5a51c73467-deepseek-v4-1-flash-1214-api-1	c5a51c73467	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindTopSpenders	3	agrees	3	agrees	correct
+c5a51c73467-deepseek-v4-1-flash-1214-api-1	c5a51c73467	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindCustomerOrderCounts	3	agrees	3	agrees	correct
+c5a51c73467-qwen4-35b-a3b-api-1	c5a51c73467	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c5a51c73467-qwen4-35b-a3b-api-1	c5a51c73467	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindOrderStatusLabels	3	agrees	3	agrees	correct
+c5a51c73467-qwen4-35b-a3b-api-1	c5a51c73467	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindPaymentsSince	3	agrees	3	agrees	correct
+c5a51c73467-qwen4-35b-a3b-api-1	c5a51c73467	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindPayersAt	3	agrees	3	agrees	correct
+c5a51c73467-qwen4-35b-a3b-api-1	c5a51c73467	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindLargestOrders	3	agrees	3	agrees	correct
+c5a51c73467-qwen4-35b-a3b-api-1	c5a51c73467	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindTopSpenders	3	agrees	3	agrees	correct
+c5a51c73467-qwen4-35b-a3b-api-1	c5a51c73467	qwen4-35b-a3b-api	adversarial-model/Dapper-NHibernate-M2	NHibernate	after-tool	adversarial-model	FindCustomerOrderCounts	3	agrees	3	agrees	correct
+cf7bd5a0c94-deepseek-v4-1-flash-1214-api-1	cf7bd5a0c94	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-Dapper-MF1	Dapper	after-tool	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+cf7bd5a0c94-qwen4-35b-a3b-api-1	cf7bd5a0c94	qwen4-35b-a3b-api	adversarial-model/EFCore-Dapper-MF1	Dapper	after-tool	adversarial-model	FindCustomersInCity	3	agrees	3	agrees	correct
+c5441b1a593-deepseek-v4-1-flash-1214-api-1	c5441b1a593	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindOrdersOfGroup	3	agrees	3	agrees	correct
+c5441b1a593-deepseek-v4-1-flash-1214-api-1	c5441b1a593	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindSettingValue	3	agrees	3	agrees	correct
+c5441b1a593-deepseek-v4-1-flash-1214-api-1	c5441b1a593	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindLineAmounts	3	agrees	3	agrees	correct
+c5441b1a593-deepseek-v4-1-flash-1214-api-1	c5441b1a593	deepseek-v4-1-flash-1214-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+c5441b1a593-qwen4-35b-a3b-api-1	c5441b1a593	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindOrdersOfGroup	3	agrees	3	agrees	correct
+c5441b1a593-qwen4-35b-a3b-api-1	c5441b1a593	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindSettingValue	3	agrees	3	agrees	correct
+c5441b1a593-qwen4-35b-a3b-api-1	c5441b1a593	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindLineAmounts	3	agrees	3	agrees	correct
+c5441b1a593-qwen4-35b-a3b-api-1	c5441b1a593	qwen4-35b-a3b-api	adversarial-model/EFCore-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+c5eee3b6bb3-deepseek-v4-1-flash-1214-api-1	c5eee3b6bb3	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersWithLargeOrders	3	agrees	3	agrees	correct
+c5eee3b6bb3-deepseek-v4-1-flash-1214-api-1	c5eee3b6bb3	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+c5eee3b6bb3-deepseek-v4-1-flash-1214-api-1	c5eee3b6bb3	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersWithSmallOrders	3	agrees	3	agrees	correct
+c5eee3b6bb3-deepseek-v4-1-flash-1214-api-1	c5eee3b6bb3	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+c5eee3b6bb3-deepseek-v4-1-flash-1214-api-1	c5eee3b6bb3	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrdersPlacedSince	3	agrees	3	agrees	correct
+c5eee3b6bb3-deepseek-v4-1-flash-1214-api-1	c5eee3b6bb3	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrdersPlacedAt	3	agrees	3	agrees	correct
+c5eee3b6bb3-deepseek-v4-1-flash-1214-api-1	c5eee3b6bb3	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderCountsPerCustomer	3	agrees	3	agrees	correct
+c5eee3b6bb3-qwen4-35b-a3b-api-1	c5eee3b6bb3	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersWithLargeOrders	3	agrees	3	agrees	correct
+c5eee3b6bb3-qwen4-35b-a3b-api-1	c5eee3b6bb3	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+c5eee3b6bb3-qwen4-35b-a3b-api-1	c5eee3b6bb3	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersWithSmallOrders	3	agrees	3	agrees	correct
+c5eee3b6bb3-qwen4-35b-a3b-api-1	c5eee3b6bb3	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+c5eee3b6bb3-qwen4-35b-a3b-api-1	c5eee3b6bb3	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrdersPlacedSince	3	agrees	3	agrees	correct
+c5eee3b6bb3-qwen4-35b-a3b-api-1	c5eee3b6bb3	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrdersPlacedAt	3	agrees	3	agrees	correct
+c5eee3b6bb3-qwen4-35b-a3b-api-1	c5eee3b6bb3	qwen4-35b-a3b-api	adversarial-model/Hibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderCountsPerCustomer	3	agrees	3	agrees	correct
+c657bfd7ae8-deepseek-v4-1-flash-1214-api-1	c657bfd7ae8	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c657bfd7ae8-deepseek-v4-1-flash-1214-api-1	c657bfd7ae8	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindProductLineDescriptions	3	agrees	3	agrees	correct
+c657bfd7ae8-deepseek-v4-1-flash-1214-api-1	c657bfd7ae8	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c657bfd7ae8-deepseek-v4-1-flash-1214-api-1	c657bfd7ae8	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomersByLabel	3	agrees	3	agrees	correct
+c657bfd7ae8-deepseek-v4-1-flash-1214-api-1	c657bfd7ae8	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindAllocationNotes	3	agrees	3	agrees	correct
+c657bfd7ae8-deepseek-v4-1-flash-1214-api-1	c657bfd7ae8	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindProductsAtOrAboveLinkSum	3	agrees	3	agrees	correct
+c657bfd7ae8-deepseek-v4-1-flash-1214-api-1	c657bfd7ae8	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDisplayNames	3	agrees	3	agrees	correct
+c657bfd7ae8-qwen4-35b-a3b-api-1	c657bfd7ae8	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c657bfd7ae8-qwen4-35b-a3b-api-1	c657bfd7ae8	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindProductLineDescriptions	3	agrees	3	agrees	correct
+c657bfd7ae8-qwen4-35b-a3b-api-1	c657bfd7ae8	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c657bfd7ae8-qwen4-35b-a3b-api-1	c657bfd7ae8	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomersByLabel	3	agrees	3	agrees	correct
+c657bfd7ae8-qwen4-35b-a3b-api-1	c657bfd7ae8	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindAllocationNotes	3	agrees	3	agrees	correct
+c657bfd7ae8-qwen4-35b-a3b-api-1	c657bfd7ae8	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindProductsAtOrAboveLinkSum	3	agrees	3	agrees	correct
+c657bfd7ae8-qwen4-35b-a3b-api-1	c657bfd7ae8	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDisplayNames	3	agrees	3	agrees	correct
+cd3121a98c1-deepseek-v4-1-flash-1214-api-1	cd3121a98c1	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindShipmentCarriers	3	agrees	3	agrees	correct
+cd3121a98c1-deepseek-v4-1-flash-1214-api-1	cd3121a98c1	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindPurchasesInState	3	agrees	3	agrees	correct
+cd3121a98c1-deepseek-v4-1-flash-1214-api-1	cd3121a98c1	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindClients	3	agrees	3	agrees	correct
+cd3121a98c1-deepseek-v4-1-flash-1214-api-1	cd3121a98c1	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindShipmentPurchases	3	agrees	3	agrees	correct
+cd3121a98c1-qwen4-35b-a3b-api-1	cd3121a98c1	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindShipmentCarriers	3	agrees	3	agrees	correct
+cd3121a98c1-qwen4-35b-a3b-api-1	cd3121a98c1	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindPurchasesInState	3	agrees	3	agrees	correct
+cd3121a98c1-qwen4-35b-a3b-api-1	cd3121a98c1	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindClients	3	agrees	3	agrees	correct
+cd3121a98c1-qwen4-35b-a3b-api-1	cd3121a98c1	qwen4-35b-a3b-api	adversarial-model/Hibernate-EFCore-MF1	EFCore	after-tool	adversarial-model	FindShipmentPurchases	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarrierCodes	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
+c3b48a48efc-deepseek-v4-1-flash-1214-api-1	c3b48a48efc	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findPremiumOrders	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarrierCodes	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCarriers	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
+c3b48a48efc-qwen4-35b-a3b-api-1	c3b48a48efc	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	after-tool	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
+cbf7c3357fe-deepseek-v4-1-flash-1214-api-1	cbf7c3357fe	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+cbf7c3357fe-deepseek-v4-1-flash-1214-api-1	cbf7c3357fe	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
+cbf7c3357fe-deepseek-v4-1-flash-1214-api-1	cbf7c3357fe	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findRegularBuyers	3	agrees	3	agrees	correct
+cbf7c3357fe-deepseek-v4-1-flash-1214-api-1	cbf7c3357fe	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findFeaturedNames	3	agrees	3	agrees	correct
+cbf7c3357fe-deepseek-v4-1-flash-1214-api-1	cbf7c3357fe	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
+cbf7c3357fe-deepseek-v4-1-flash-1214-api-1	cbf7c3357fe	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
+cbf7c3357fe-qwen4-35b-a3b-api-1	cbf7c3357fe	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
+cbf7c3357fe-qwen4-35b-a3b-api-1	cbf7c3357fe	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
+cbf7c3357fe-qwen4-35b-a3b-api-1	cbf7c3357fe	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findRegularBuyers	3	agrees	3	agrees	correct
+cbf7c3357fe-qwen4-35b-a3b-api-1	cbf7c3357fe	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findFeaturedNames	3	agrees	3	agrees	correct
+cbf7c3357fe-qwen4-35b-a3b-api-1	cbf7c3357fe	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
+cbf7c3357fe-qwen4-35b-a3b-api-1	cbf7c3357fe	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	after-tool	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
+cb6d7539acf-deepseek-v4-1-flash-1214-api-1	cb6d7539acf	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersWithLargeInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-deepseek-v4-1-flash-1214-api-1	cb6d7539acf	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+cb6d7539acf-deepseek-v4-1-flash-1214-api-1	cb6d7539acf	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersWithSmallInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-deepseek-v4-1-flash-1214-api-1	cb6d7539acf	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+cb6d7539acf-deepseek-v4-1-flash-1214-api-1	cb6d7539acf	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindLargestInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-deepseek-v4-1-flash-1214-api-1	cb6d7539acf	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindWeeksToPayment	3	agrees	3	agrees	correct
+cb6d7539acf-deepseek-v4-1-flash-1214-api-1	cb6d7539acf	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindInvoiceCountsPerCustomer	3	agrees	3	agrees	correct
+cb6d7539acf-qwen4-35b-a3b-api-1	cb6d7539acf	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersWithLargeInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-qwen4-35b-a3b-api-1	cb6d7539acf	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindProductsInBulkLines	3	agrees	3	agrees	correct
+cb6d7539acf-qwen4-35b-a3b-api-1	cb6d7539acf	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersWithSmallInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-qwen4-35b-a3b-api-1	cb6d7539acf	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindCustomersBuyingChisels	3	agrees	3	agrees	correct
+cb6d7539acf-qwen4-35b-a3b-api-1	cb6d7539acf	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindLargestInvoices	3	agrees	3	agrees	correct
+cb6d7539acf-qwen4-35b-a3b-api-1	cb6d7539acf	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindWeeksToPayment	3	agrees	3	agrees	correct
+cb6d7539acf-qwen4-35b-a3b-api-1	cb6d7539acf	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-M1	NHibernate	after-tool	adversarial-model	FindInvoiceCountsPerCustomer	3	agrees	3	agrees	correct
+c86c1062367-deepseek-v4-1-flash-1214-api-1	c86c1062367	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c86c1062367-deepseek-v4-1-flash-1214-api-1	c86c1062367	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c86c1062367-deepseek-v4-1-flash-1214-api-1	c86c1062367	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindOrderNotes	3	agrees	3	agrees	correct
+c86c1062367-deepseek-v4-1-flash-1214-api-1	c86c1062367	deepseek-v4-1-flash-1214-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindShipmentOrders	3	agrees	3	agrees	correct
+c86c1062367-qwen4-35b-a3b-api-1	c86c1062367	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c86c1062367-qwen4-35b-a3b-api-1	c86c1062367	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c86c1062367-qwen4-35b-a3b-api-1	c86c1062367	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindOrderNotes	3	agrees	3	agrees	correct
+c86c1062367-qwen4-35b-a3b-api-1	c86c1062367	qwen4-35b-a3b-api	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	after-tool	adversarial-model	FindShipmentOrders	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindLineTotals	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnder	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderTotals	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsBesideBranch	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindTopLineValues	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
+c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindLineTotals	3	differs	3	differs	unresolved
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnder	3	agrees	3	agrees	correct
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderTotals	3	differs	3	differs	unresolved
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsBesideBranch	3	agrees	3	agrees	correct
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindTopLineValues	3	differs	3	differs	unresolved
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindInstallments	3	differs	3	differs	unresolved
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindBulkQuantities	3	agrees	3	agrees	correct
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindBusyProducts	3	agrees	3	agrees	correct
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindLinesAtOrAboveAverage	3	agrees	3	agrees	correct
+c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindBulkQuantities	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindBusyProducts	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindLinesAtOrAboveAverage	3	agrees	3	agrees	correct
+c66023f782b-qwen4-35b-a3b-api-1	c66023f782b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
+cd7d048a1ff-deepseek-v4-1-flash-1214-api-1	cd7d048a1ff	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cd7d048a1ff-deepseek-v4-1-flash-1214-api-1	cd7d048a1ff	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
+cd7d048a1ff-deepseek-v4-1-flash-1214-api-1	cd7d048a1ff	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindItemCodes	3	agrees	3	agrees	correct
+cd7d048a1ff-deepseek-v4-1-flash-1214-api-1	cd7d048a1ff	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+cd7d048a1ff-qwen4-35b-a3b-api-1	cd7d048a1ff	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
+cd7d048a1ff-qwen4-35b-a3b-api-1	cd7d048a1ff	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
+cd7d048a1ff-qwen4-35b-a3b-api-1	cd7d048a1ff	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindItemCodes	3	agrees	3	agrees	correct
+cd7d048a1ff-qwen4-35b-a3b-api-1	cd7d048a1ff	qwen4-35b-a3b-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c3c85107703-deepseek-v4-1-flash-1214-api-1	c3c85107703	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	after-tool	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c3c85107703-deepseek-v4-1-flash-1214-api-1	c3c85107703	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+c3c85107703-qwen4-35b-a3b-api-1	c3c85107703	qwen4-35b-a3b-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	after-tool	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
+c3c85107703-qwen4-35b-a3b-api-1	c3c85107703	qwen4-35b-a3b-api	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	after-tool	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindOrderCountsWithSubtotals	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindUpperHalfByPrice	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindRunningQuantities	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindPreviousOrderDates	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindPriceQuartiles	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindLatestOrderPerCompany	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindMonthEnds	3	agrees	3	agrees	correct
+cc9ce7f672d-deepseek-v4-1-flash-1214-api-1	cc9ce7f672d	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindOrderCountsWithSubtotals	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindUpperHalfByPrice	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindRunningQuantities	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindPreviousOrderDates	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindPriceQuartiles	3	failed	3	failed	rejected
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindLatestOrderPerCompany	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindMonthEnds	3	agrees	3	agrees	correct
+cc9ce7f672d-qwen4-35b-a3b-api-1	cc9ce7f672d	qwen4-35b-a3b-api	adversarial-tool/Dapper-EFCore-T1	EFCore	after-tool	adversarial-tool	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+c9a1e1e1918-deepseek-v4-1-flash-1214-api-1	c9a1e1e1918	deepseek-v4-1-flash-1214-api	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindCoupon	3	agrees	3	agrees	correct
+c9a1e1e1918-qwen4-35b-a3b-api-1	c9a1e1e1918	qwen4-35b-a3b-api	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindCoupon	0	failed	0	failed	not delivered
+cffc39b0cac-deepseek-v4-1-flash-1214-api-1	cffc39b0cac	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindMostExpensiveLinePerProduct	3	agrees	3	agrees	correct
+cffc39b0cac-deepseek-v4-1-flash-1214-api-1	cffc39b0cac	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+cffc39b0cac-deepseek-v4-1-flash-1214-api-1	cffc39b0cac	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+cffc39b0cac-qwen4-35b-a3b-api-1	cffc39b0cac	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindMostExpensiveLinePerProduct	3	agrees	3	agrees	correct
+cffc39b0cac-qwen4-35b-a3b-api-1	cffc39b0cac	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindProductsMatching_1	3	agrees	3	agrees	correct
+cffc39b0cac-qwen4-35b-a3b-api-1	cffc39b0cac	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T1	Dapper	after-tool	adversarial-tool	FindProductsMatching_2	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindAllocationCounts	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindDepartmentsNearTop	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindLastCancelledOrder	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	HasCancelledOrders_1	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	HasCancelledOrders_2	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindLargeLineCounts	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindOrderAllocations	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindNameMarkers	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindAfternoonOrders	3	agrees	3	agrees	correct
+c9dd5e95cb2-deepseek-v4-1-flash-1214-api-1	c9dd5e95cb2	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindProductsBySku	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindAllocationCounts	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindDepartmentsNearTop	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindLastCancelledOrder	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	HasCancelledOrders_1	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	HasCancelledOrders_2	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindLargeLineCounts	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindOrderAllocations	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindNameMarkers	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindAfternoonOrders	3	agrees	3	agrees	correct
+c9dd5e95cb2-qwen4-35b-a3b-api-1	c9dd5e95cb2	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-T2	Dapper	after-tool	adversarial-tool	FindProductsBySku	3	agrees	3	agrees	correct
+c8cce70a50c-deepseek-v4-1-flash-1214-api-1	c8cce70a50c	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrderBuyers	3	agrees	3	agrees	correct
+c8cce70a50c-deepseek-v4-1-flash-1214-api-1	c8cce70a50c	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrdersPaidBy	3	agrees	3	agrees	correct
+c8cce70a50c-deepseek-v4-1-flash-1214-api-1	c8cce70a50c	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrdersShippedTo	3	agrees	3	agrees	correct
+c8cce70a50c-deepseek-v4-1-flash-1214-api-1	c8cce70a50c	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+c8cce70a50c-qwen4-35b-a3b-api-1	c8cce70a50c	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrderBuyers	3	agrees	3	agrees	correct
+c8cce70a50c-qwen4-35b-a3b-api-1	c8cce70a50c	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrdersPaidBy	3	agrees	3	agrees	correct
+c8cce70a50c-qwen4-35b-a3b-api-1	c8cce70a50c	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindOrdersShippedTo	3	agrees	3	agrees	correct
+c8cce70a50c-qwen4-35b-a3b-api-1	c8cce70a50c	qwen4-35b-a3b-api	adversarial-tool/EFCore-Dapper-TF1	Dapper	after-tool	adversarial-tool	FindCustomerLabels	3	agrees	3	agrees	correct
+c41183f0903-deepseek-v4-1-flash-1214-api-1	c41183f0903	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindShippedOrders	3	agrees	3	agrees	correct
+c41183f0903-deepseek-v4-1-flash-1214-api-1	c41183f0903	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindBuyerNames	3	agrees	3	agrees	correct
+c41183f0903-deepseek-v4-1-flash-1214-api-1	c41183f0903	deepseek-v4-1-flash-1214-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindNicknames	3	agrees	3	agrees	correct
+c41183f0903-qwen4-35b-a3b-api-1	c41183f0903	qwen4-35b-a3b-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindShippedOrders	3	agrees	3	agrees	correct
+c41183f0903-qwen4-35b-a3b-api-1	c41183f0903	qwen4-35b-a3b-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindBuyerNames	3	agrees	3	agrees	correct
+c41183f0903-qwen4-35b-a3b-api-1	c41183f0903	qwen4-35b-a3b-api	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	after-tool	adversarial-tool	FindNicknames	3	agrees	3	agrees	correct
+c906f6d45d5-deepseek-v4-1-flash-1214-api-1	c906f6d45d5	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindBuyers	3	agrees	3	agrees	correct
+c906f6d45d5-deepseek-v4-1-flash-1214-api-1	c906f6d45d5	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindCustomersInCity	3	agrees	3	agrees	correct
+c906f6d45d5-deepseek-v4-1-flash-1214-api-1	c906f6d45d5	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindInvoicesWithCustomer	3	agrees	3	agrees	correct
+c906f6d45d5-deepseek-v4-1-flash-1214-api-1	c906f6d45d5	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindProductsTagged	3	agrees	3	agrees	correct
+c906f6d45d5-deepseek-v4-1-flash-1214-api-1	c906f6d45d5	deepseek-v4-1-flash-1214-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindProductsAbovePrice	3	agrees	3	agrees	correct
+c906f6d45d5-qwen4-35b-a3b-api-1	c906f6d45d5	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindBuyers	1	failed	1	failed	rejected
+c906f6d45d5-qwen4-35b-a3b-api-1	c906f6d45d5	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindCustomersInCity	1	failed	1	failed	rejected
+c906f6d45d5-qwen4-35b-a3b-api-1	c906f6d45d5	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindInvoicesWithCustomer	1	failed	1	failed	rejected
+c906f6d45d5-qwen4-35b-a3b-api-1	c906f6d45d5	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindProductsTagged	1	failed	1	failed	rejected
+c906f6d45d5-qwen4-35b-a3b-api-1	c906f6d45d5	qwen4-35b-a3b-api	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	after-tool	adversarial-tool	FindProductsAbovePrice	1	failed	1	failed	rejected
+c081d86ea6a-deepseek-v4-1-flash-1214-api-1	c081d86ea6a	deepseek-v4-1-flash-1214-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsByIds_1	3	agrees	3	agrees	correct
+c081d86ea6a-deepseek-v4-1-flash-1214-api-1	c081d86ea6a	deepseek-v4-1-flash-1214-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsByIds_2	3	agrees	3	agrees	correct
+c081d86ea6a-deepseek-v4-1-flash-1214-api-1	c081d86ea6a	deepseek-v4-1-flash-1214-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching	3	agrees	3	agrees	correct
+c081d86ea6a-qwen4-35b-a3b-api-1	c081d86ea6a	qwen4-35b-a3b-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsByIds_1	3	agrees	3	agrees	correct
+c081d86ea6a-qwen4-35b-a3b-api-1	c081d86ea6a	qwen4-35b-a3b-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsByIds_2	3	agrees	3	agrees	correct
+c081d86ea6a-qwen4-35b-a3b-api-1	c081d86ea6a	qwen4-35b-a3b-api	adversarial-tool/MyBatis-EFCore-T1	EFCore	after-tool	adversarial-tool	FindProductsMatching	3	agrees	3	agrees	correct
+ce7742df557-deepseek-v4-1-flash-1214-api-1	ce7742df557	deepseek-v4-1-flash-1214-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	after-tool	adversarial-tool	FindOrderCounts	3	differs	3	differs	silent error
+ce7742df557-deepseek-v4-1-flash-1214-api-1	ce7742df557	deepseek-v4-1-flash-1214-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	after-tool	adversarial-tool	FindOpenOrderTotals	3	agrees	3	agrees	correct
+ce7742df557-qwen4-35b-a3b-api-1	ce7742df557	qwen4-35b-a3b-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	after-tool	adversarial-tool	FindOrderCounts	3	differs	3	differs	silent error
+ce7742df557-qwen4-35b-a3b-api-1	ce7742df557	qwen4-35b-a3b-api	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	after-tool	adversarial-tool	FindOpenOrderTotals	3	agrees	3	agrees	correct
+cd860b8550b-deepseek-v4-1-flash-1214-api-1	cd860b8550b	deepseek-v4-1-flash-1214-api	benchmark/fiben-q103-Dapper	NHibernate	after-tool	benchmark	Fiben103	3	agrees	3	agrees	correct
+cd860b8550b-qwen4-35b-a3b-api-1	cd860b8550b	qwen4-35b-a3b-api	benchmark/fiben-q103-Dapper	NHibernate	after-tool	benchmark	Fiben103	3	agrees	3	agrees	correct
+cf143946bff-deepseek-v4-1-flash-1214-api-1	cf143946bff	deepseek-v4-1-flash-1214-api	benchmark/fiben-q11-Dapper	Hibernate	after-tool	benchmark	Fiben11	3	agrees	3	agrees	correct
+cf143946bff-qwen4-35b-a3b-api-1	cf143946bff	qwen4-35b-a3b-api	benchmark/fiben-q11-Dapper	Hibernate	after-tool	benchmark	Fiben11	3	agrees	3	agrees	correct
+cef05ef3a31-deepseek-v4-1-flash-1214-api-1	cef05ef3a31	deepseek-v4-1-flash-1214-api	benchmark/fiben-q113-Dapper	EclipseLink	after-tool	benchmark	Fiben113	3	agrees	3	agrees	correct
+cef05ef3a31-qwen4-35b-a3b-api-1	cef05ef3a31	qwen4-35b-a3b-api	benchmark/fiben-q113-Dapper	EclipseLink	after-tool	benchmark	Fiben113	3	agrees	3	agrees	correct
+c27ada313e6-deepseek-v4-1-flash-1214-api-1	c27ada313e6	deepseek-v4-1-flash-1214-api	benchmark/fiben-q113-Dapper	MyBatis	after-tool	benchmark	Fiben113	3	agrees	3	agrees	correct
+c27ada313e6-qwen4-35b-a3b-api-1	c27ada313e6	qwen4-35b-a3b-api	benchmark/fiben-q113-Dapper	MyBatis	after-tool	benchmark	Fiben113	3	agrees	3	agrees	correct
+cd9c531b1d1-deepseek-v4-1-flash-1214-api-1	cd9c531b1d1	deepseek-v4-1-flash-1214-api	benchmark/fiben-q115-Dapper	EFCore	after-tool	benchmark	Fiben115	3	agrees	3	agrees	correct
+cd9c531b1d1-qwen4-35b-a3b-api-1	cd9c531b1d1	qwen4-35b-a3b-api	benchmark/fiben-q115-Dapper	EFCore	after-tool	benchmark	Fiben115	3	agrees	3	agrees	correct
+c19a1ac0eb3-deepseek-v4-1-flash-1214-api-1	c19a1ac0eb3	deepseek-v4-1-flash-1214-api	benchmark/fiben-q115-Dapper	MyBatis	after-tool	benchmark	Fiben115	3	agrees	3	agrees	correct
+c19a1ac0eb3-qwen4-35b-a3b-api-1	c19a1ac0eb3	qwen4-35b-a3b-api	benchmark/fiben-q115-Dapper	MyBatis	after-tool	benchmark	Fiben115	3	agrees	3	agrees	correct
+c3fb0a64253-deepseek-v4-1-flash-1214-api-1	c3fb0a64253	deepseek-v4-1-flash-1214-api	benchmark/fiben-q116-Dapper	EclipseLink	after-tool	benchmark	Fiben116	3	agrees	3	agrees	correct
+c3fb0a64253-qwen4-35b-a3b-api-1	c3fb0a64253	qwen4-35b-a3b-api	benchmark/fiben-q116-Dapper	EclipseLink	after-tool	benchmark	Fiben116	3	agrees	3	agrees	correct
+cd535fc2e8f-deepseek-v4-1-flash-1214-api-1	cd535fc2e8f	deepseek-v4-1-flash-1214-api	benchmark/fiben-q117-Dapper	EFCore	after-tool	benchmark	Fiben117	3	agrees	3	agrees	correct
+cd535fc2e8f-qwen4-35b-a3b-api-1	cd535fc2e8f	qwen4-35b-a3b-api	benchmark/fiben-q117-Dapper	EFCore	after-tool	benchmark	Fiben117	3	agrees	3	agrees	correct
+c9630ead318-deepseek-v4-1-flash-1214-api-1	c9630ead318	deepseek-v4-1-flash-1214-api	benchmark/fiben-q117-Dapper	NHibernate	after-tool	benchmark	Fiben117	3	agrees	3	agrees	correct
+c9630ead318-qwen4-35b-a3b-api-1	c9630ead318	qwen4-35b-a3b-api	benchmark/fiben-q117-Dapper	NHibernate	after-tool	benchmark	Fiben117	3	agrees	3	agrees	correct
+ca15620eea0-deepseek-v4-1-flash-1214-api-1	ca15620eea0	deepseek-v4-1-flash-1214-api	benchmark/fiben-q118-Dapper	Hibernate	after-tool	benchmark	Fiben118	3	agrees	3	agrees	correct
+ca15620eea0-qwen4-35b-a3b-api-1	ca15620eea0	qwen4-35b-a3b-api	benchmark/fiben-q118-Dapper	Hibernate	after-tool	benchmark	Fiben118	3	agrees	3	agrees	correct
+c343e06b0b9-deepseek-v4-1-flash-1214-api-1	c343e06b0b9	deepseek-v4-1-flash-1214-api	benchmark/fiben-q124-Dapper	EFCore	after-tool	benchmark	Fiben124	3	agrees	3	agrees	correct
+c343e06b0b9-qwen4-35b-a3b-api-1	c343e06b0b9	qwen4-35b-a3b-api	benchmark/fiben-q124-Dapper	EFCore	after-tool	benchmark	Fiben124	3	agrees	3	agrees	correct
+c2d93a04f3c-deepseek-v4-1-flash-1214-api-1	c2d93a04f3c	deepseek-v4-1-flash-1214-api	benchmark/fiben-q130-Dapper	EFCore	after-tool	benchmark	Fiben130	3	agrees	3	agrees	correct
+c2d93a04f3c-qwen4-35b-a3b-api-1	c2d93a04f3c	qwen4-35b-a3b-api	benchmark/fiben-q130-Dapper	EFCore	after-tool	benchmark	Fiben130	3	agrees	3	agrees	correct
+c2aa0d388a1-deepseek-v4-1-flash-1214-api-1	c2aa0d388a1	deepseek-v4-1-flash-1214-api	benchmark/fiben-q135-Dapper	NHibernate	after-tool	benchmark	Fiben135	3	agrees	3	agrees	correct
+c2aa0d388a1-qwen4-35b-a3b-api-1	c2aa0d388a1	qwen4-35b-a3b-api	benchmark/fiben-q135-Dapper	NHibernate	after-tool	benchmark	Fiben135	3	agrees	3	agrees	correct
+cc5cd451365-deepseek-v4-1-flash-1214-api-1	cc5cd451365	deepseek-v4-1-flash-1214-api	benchmark/fiben-q137-Dapper	EFCore	after-tool	benchmark	Fiben137	3	agrees	3	agrees	correct
+cc5cd451365-qwen4-35b-a3b-api-1	cc5cd451365	qwen4-35b-a3b-api	benchmark/fiben-q137-Dapper	EFCore	after-tool	benchmark	Fiben137	3	agrees	3	agrees	correct
+ca18bcfc916-deepseek-v4-1-flash-1214-api-1	ca18bcfc916	deepseek-v4-1-flash-1214-api	benchmark/fiben-q137-Dapper	NHibernate	after-tool	benchmark	Fiben137	3	agrees	3	agrees	correct
+ca18bcfc916-qwen4-35b-a3b-api-1	ca18bcfc916	qwen4-35b-a3b-api	benchmark/fiben-q137-Dapper	NHibernate	after-tool	benchmark	Fiben137	3	agrees	3	agrees	correct
+c29fd871392-deepseek-v4-1-flash-1214-api-1	c29fd871392	deepseek-v4-1-flash-1214-api	benchmark/fiben-q148-Dapper	MyBatis	after-tool	benchmark	Fiben148	3	agrees	3	agrees	correct
+c29fd871392-qwen4-35b-a3b-api-1	c29fd871392	qwen4-35b-a3b-api	benchmark/fiben-q148-Dapper	MyBatis	after-tool	benchmark	Fiben148	3	agrees	3	agrees	correct
+c6f45af26a2-deepseek-v4-1-flash-1214-api-1	c6f45af26a2	deepseek-v4-1-flash-1214-api	benchmark/fiben-q158-Dapper	MyBatis	after-tool	benchmark	Fiben158	3	agrees	3	agrees	correct
+c6f45af26a2-qwen4-35b-a3b-api-1	c6f45af26a2	qwen4-35b-a3b-api	benchmark/fiben-q158-Dapper	MyBatis	after-tool	benchmark	Fiben158	3	agrees	3	agrees	correct
+ca2a547ab2a-deepseek-v4-1-flash-1214-api-1	ca2a547ab2a	deepseek-v4-1-flash-1214-api	benchmark/fiben-q160-Dapper	NHibernate	after-tool	benchmark	Fiben160	3	agrees	3	agrees	correct
+ca2a547ab2a-qwen4-35b-a3b-api-1	ca2a547ab2a	qwen4-35b-a3b-api	benchmark/fiben-q160-Dapper	NHibernate	after-tool	benchmark	Fiben160	3	agrees	3	agrees	correct
+c24ba292645-deepseek-v4-1-flash-1214-api-1	c24ba292645	deepseek-v4-1-flash-1214-api	benchmark/fiben-q161-Dapper	EclipseLink	after-tool	benchmark	Fiben161	3	agrees	3	agrees	correct
+c24ba292645-qwen4-35b-a3b-api-1	c24ba292645	qwen4-35b-a3b-api	benchmark/fiben-q161-Dapper	EclipseLink	after-tool	benchmark	Fiben161	3	agrees	3	agrees	correct
+cfe2c9892f0-deepseek-v4-1-flash-1214-api-1	cfe2c9892f0	deepseek-v4-1-flash-1214-api	benchmark/fiben-q166-Dapper	MyBatis	after-tool	benchmark	Fiben166	3	agrees	3	agrees	correct
+cfe2c9892f0-qwen4-35b-a3b-api-1	cfe2c9892f0	qwen4-35b-a3b-api	benchmark/fiben-q166-Dapper	MyBatis	after-tool	benchmark	Fiben166	3	agrees	3	agrees	correct
+c3b33e68f27-deepseek-v4-1-flash-1214-api-1	c3b33e68f27	deepseek-v4-1-flash-1214-api	benchmark/fiben-q168-Dapper	NHibernate	after-tool	benchmark	Fiben168	3	agrees	3	agrees	correct
+c3b33e68f27-qwen4-35b-a3b-api-1	c3b33e68f27	qwen4-35b-a3b-api	benchmark/fiben-q168-Dapper	NHibernate	after-tool	benchmark	Fiben168	3	agrees	3	agrees	correct
+cb62e8815d3-deepseek-v4-1-flash-1214-api-1	cb62e8815d3	deepseek-v4-1-flash-1214-api	benchmark/fiben-q169-Dapper	MyBatis	after-tool	benchmark	Fiben169	3	agrees	3	agrees	correct
+cb62e8815d3-qwen4-35b-a3b-api-1	cb62e8815d3	qwen4-35b-a3b-api	benchmark/fiben-q169-Dapper	MyBatis	after-tool	benchmark	Fiben169	3	agrees	3	agrees	correct
+cdf31a6ce6c-deepseek-v4-1-flash-1214-api-1	cdf31a6ce6c	deepseek-v4-1-flash-1214-api	benchmark/fiben-q182-Dapper	MyBatis	after-tool	benchmark	Fiben182	3	agrees	3	agrees	correct
+cdf31a6ce6c-qwen4-35b-a3b-api-1	cdf31a6ce6c	qwen4-35b-a3b-api	benchmark/fiben-q182-Dapper	MyBatis	after-tool	benchmark	Fiben182	3	agrees	3	agrees	correct
+cdfa46c8859-deepseek-v4-1-flash-1214-api-1	cdfa46c8859	deepseek-v4-1-flash-1214-api	benchmark/fiben-q182-Dapper	NHibernate	after-tool	benchmark	Fiben182	3	agrees	3	agrees	correct
+cdfa46c8859-qwen4-35b-a3b-api-1	cdfa46c8859	qwen4-35b-a3b-api	benchmark/fiben-q182-Dapper	NHibernate	after-tool	benchmark	Fiben182	3	agrees	3	agrees	correct
+cd9e6ff653c-deepseek-v4-1-flash-1214-api-1	cd9e6ff653c	deepseek-v4-1-flash-1214-api	benchmark/fiben-q184-Dapper	EFCore	after-tool	benchmark	Fiben184	3	agrees	3	agrees	correct
+cd9e6ff653c-qwen4-35b-a3b-api-1	cd9e6ff653c	qwen4-35b-a3b-api	benchmark/fiben-q184-Dapper	EFCore	after-tool	benchmark	Fiben184	3	agrees	3	agrees	correct
+c525694d148-deepseek-v4-1-flash-1214-api-1	c525694d148	deepseek-v4-1-flash-1214-api	benchmark/fiben-q185-Dapper	EFCore	after-tool	benchmark	Fiben185	3	agrees	3	agrees	correct
+c525694d148-qwen4-35b-a3b-api-1	c525694d148	qwen4-35b-a3b-api	benchmark/fiben-q185-Dapper	EFCore	after-tool	benchmark	Fiben185	3	agrees	3	agrees	correct
+cf8f377e03f-deepseek-v4-1-flash-1214-api-1	cf8f377e03f	deepseek-v4-1-flash-1214-api	benchmark/fiben-q186-Dapper	Hibernate	after-tool	benchmark	Fiben186	3	agrees	3	agrees	correct
+cf8f377e03f-qwen4-35b-a3b-api-1	cf8f377e03f	qwen4-35b-a3b-api	benchmark/fiben-q186-Dapper	Hibernate	after-tool	benchmark	Fiben186	3	agrees	3	agrees	correct
+c2219ecaf61-deepseek-v4-1-flash-1214-api-1	c2219ecaf61	deepseek-v4-1-flash-1214-api	benchmark/fiben-q186-Dapper	NHibernate	after-tool	benchmark	Fiben186	3	agrees	3	agrees	correct
+c2219ecaf61-qwen4-35b-a3b-api-1	c2219ecaf61	qwen4-35b-a3b-api	benchmark/fiben-q186-Dapper	NHibernate	after-tool	benchmark	Fiben186	3	agrees	3	agrees	correct
+c166c03b951-deepseek-v4-1-flash-1214-api-1	c166c03b951	deepseek-v4-1-flash-1214-api	benchmark/fiben-q199-Dapper	Hibernate	after-tool	benchmark	Fiben199	3	agrees	3	agrees	correct
+c166c03b951-qwen4-35b-a3b-api-1	c166c03b951	qwen4-35b-a3b-api	benchmark/fiben-q199-Dapper	Hibernate	after-tool	benchmark	Fiben199	3	agrees	3	agrees	correct
+c2b56920545-deepseek-v4-1-flash-1214-api-1	c2b56920545	deepseek-v4-1-flash-1214-api	benchmark/fiben-q199-Dapper	MyBatis	after-tool	benchmark	Fiben199	3	agrees	3	agrees	correct
+c2b56920545-qwen4-35b-a3b-api-1	c2b56920545	qwen4-35b-a3b-api	benchmark/fiben-q199-Dapper	MyBatis	after-tool	benchmark	Fiben199	3	agrees	3	agrees	correct
+c7b2ffcc804-deepseek-v4-1-flash-1214-api-1	c7b2ffcc804	deepseek-v4-1-flash-1214-api	benchmark/fiben-q201-Dapper	NHibernate	after-tool	benchmark	Fiben201	3	agrees	3	agrees	correct
+c7b2ffcc804-qwen4-35b-a3b-api-1	c7b2ffcc804	qwen4-35b-a3b-api	benchmark/fiben-q201-Dapper	NHibernate	after-tool	benchmark	Fiben201	3	agrees	3	agrees	correct
+cfe7cc7006f-deepseek-v4-1-flash-1214-api-1	cfe7cc7006f	deepseek-v4-1-flash-1214-api	benchmark/fiben-q204-Dapper	Hibernate	after-tool	benchmark	Fiben204	3	agrees	3	agrees	correct
+cfe7cc7006f-qwen4-35b-a3b-api-1	cfe7cc7006f	qwen4-35b-a3b-api	benchmark/fiben-q204-Dapper	Hibernate	after-tool	benchmark	Fiben204	3	agrees	3	agrees	correct
+cdbf49511e2-deepseek-v4-1-flash-1214-api-1	cdbf49511e2	deepseek-v4-1-flash-1214-api	benchmark/fiben-q211-Dapper	EFCore	after-tool	benchmark	Fiben211	3	agrees	3	agrees	correct
+cdbf49511e2-qwen4-35b-a3b-api-1	cdbf49511e2	qwen4-35b-a3b-api	benchmark/fiben-q211-Dapper	EFCore	after-tool	benchmark	Fiben211	3	agrees	3	agrees	correct
+c7e6c7000d2-deepseek-v4-1-flash-1214-api-1	c7e6c7000d2	deepseek-v4-1-flash-1214-api	benchmark/fiben-q211-Dapper	MyBatis	after-tool	benchmark	Fiben211	3	agrees	3	agrees	correct
+c7e6c7000d2-qwen4-35b-a3b-api-1	c7e6c7000d2	qwen4-35b-a3b-api	benchmark/fiben-q211-Dapper	MyBatis	after-tool	benchmark	Fiben211	3	agrees	3	agrees	correct
+c2c3ed12171-deepseek-v4-1-flash-1214-api-1	c2c3ed12171	deepseek-v4-1-flash-1214-api	benchmark/fiben-q215-Dapper	EFCore	after-tool	benchmark	Fiben215	3	agrees	3	agrees	correct
+c2c3ed12171-qwen4-35b-a3b-api-1	c2c3ed12171	qwen4-35b-a3b-api	benchmark/fiben-q215-Dapper	EFCore	after-tool	benchmark	Fiben215	3	agrees	3	agrees	correct
+cc35d7caa8d-deepseek-v4-1-flash-1214-api-1	cc35d7caa8d	deepseek-v4-1-flash-1214-api	benchmark/fiben-q215-Dapper	NHibernate	after-tool	benchmark	Fiben215	3	agrees	3	agrees	correct
+cc35d7caa8d-qwen4-35b-a3b-api-1	cc35d7caa8d	qwen4-35b-a3b-api	benchmark/fiben-q215-Dapper	NHibernate	after-tool	benchmark	Fiben215	3	agrees	3	agrees	correct
+c8acf1cf460-deepseek-v4-1-flash-1214-api-1	c8acf1cf460	deepseek-v4-1-flash-1214-api	benchmark/fiben-q22-Dapper	Hibernate	after-tool	benchmark	Fiben22	3	agrees	3	agrees	correct
+c8acf1cf460-qwen4-35b-a3b-api-1	c8acf1cf460	qwen4-35b-a3b-api	benchmark/fiben-q22-Dapper	Hibernate	after-tool	benchmark	Fiben22	3	agrees	3	agrees	correct
+cd7f9975855-deepseek-v4-1-flash-1214-api-1	cd7f9975855	deepseek-v4-1-flash-1214-api	benchmark/fiben-q224-Dapper	Hibernate	after-tool	benchmark	Fiben224	3	agrees	3	agrees	correct
+cd7f9975855-qwen4-35b-a3b-api-1	cd7f9975855	qwen4-35b-a3b-api	benchmark/fiben-q224-Dapper	Hibernate	after-tool	benchmark	Fiben224	3	agrees	3	agrees	correct
+cd5eb639f5c-deepseek-v4-1-flash-1214-api-1	cd5eb639f5c	deepseek-v4-1-flash-1214-api	benchmark/fiben-q224-Dapper	MyBatis	after-tool	benchmark	Fiben224	3	agrees	3	agrees	correct
+cd5eb639f5c-qwen4-35b-a3b-api-1	cd5eb639f5c	qwen4-35b-a3b-api	benchmark/fiben-q224-Dapper	MyBatis	after-tool	benchmark	Fiben224	3	agrees	3	agrees	correct
+cb6d0ad2a47-deepseek-v4-1-flash-1214-api-1	cb6d0ad2a47	deepseek-v4-1-flash-1214-api	benchmark/fiben-q232-Dapper	EFCore	after-tool	benchmark	Fiben232	3	agrees	3	agrees	correct
+cb6d0ad2a47-qwen4-35b-a3b-api-1	cb6d0ad2a47	qwen4-35b-a3b-api	benchmark/fiben-q232-Dapper	EFCore	after-tool	benchmark	Fiben232	3	agrees	3	agrees	correct
+c133d53b7b2-deepseek-v4-1-flash-1214-api-1	c133d53b7b2	deepseek-v4-1-flash-1214-api	benchmark/fiben-q233-Dapper	MyBatis	after-tool	benchmark	Fiben233	3	agrees	3	agrees	correct
+c133d53b7b2-qwen4-35b-a3b-api-1	c133d53b7b2	qwen4-35b-a3b-api	benchmark/fiben-q233-Dapper	MyBatis	after-tool	benchmark	Fiben233	3	agrees	3	agrees	correct
+c5c040ad88c-deepseek-v4-1-flash-1214-api-1	c5c040ad88c	deepseek-v4-1-flash-1214-api	benchmark/fiben-q235-Dapper	EFCore	after-tool	benchmark	Fiben235	3	agrees	3	agrees	correct
+c5c040ad88c-qwen4-35b-a3b-api-1	c5c040ad88c	qwen4-35b-a3b-api	benchmark/fiben-q235-Dapper	EFCore	after-tool	benchmark	Fiben235	3	agrees	3	agrees	correct
+c344f65173e-deepseek-v4-1-flash-1214-api-1	c344f65173e	deepseek-v4-1-flash-1214-api	benchmark/fiben-q235-Dapper	Hibernate	after-tool	benchmark	Fiben235	3	agrees	3	agrees	correct
+c344f65173e-qwen4-35b-a3b-api-1	c344f65173e	qwen4-35b-a3b-api	benchmark/fiben-q235-Dapper	Hibernate	after-tool	benchmark	Fiben235	3	agrees	3	agrees	correct
+c992c744983-deepseek-v4-1-flash-1214-api-1	c992c744983	deepseek-v4-1-flash-1214-api	benchmark/fiben-q3-Dapper	EFCore	after-tool	benchmark	Fiben3	3	agrees	3	agrees	correct
+c992c744983-qwen4-35b-a3b-api-1	c992c744983	qwen4-35b-a3b-api	benchmark/fiben-q3-Dapper	EFCore	after-tool	benchmark	Fiben3	3	agrees	3	agrees	correct
+c5426ff0ac0-deepseek-v4-1-flash-1214-api-1	c5426ff0ac0	deepseek-v4-1-flash-1214-api	benchmark/fiben-q46-Dapper	MyBatis	after-tool	benchmark	Fiben46	3	agrees	3	agrees	correct
+c5426ff0ac0-qwen4-35b-a3b-api-1	c5426ff0ac0	qwen4-35b-a3b-api	benchmark/fiben-q46-Dapper	MyBatis	after-tool	benchmark	Fiben46	3	agrees	3	agrees	correct
+cfd71b48b50-deepseek-v4-1-flash-1214-api-1	cfd71b48b50	deepseek-v4-1-flash-1214-api	benchmark/fiben-q52-Dapper	NHibernate	after-tool	benchmark	Fiben52	3	agrees	3	agrees	correct
+cfd71b48b50-qwen4-35b-a3b-api-1	cfd71b48b50	qwen4-35b-a3b-api	benchmark/fiben-q52-Dapper	NHibernate	after-tool	benchmark	Fiben52	3	agrees	3	agrees	correct
+cdf2196bedc-deepseek-v4-1-flash-1214-api-1	cdf2196bedc	deepseek-v4-1-flash-1214-api	benchmark/fiben-q65-Dapper	Hibernate	after-tool	benchmark	Fiben65	3	agrees	3	agrees	correct
+cdf2196bedc-qwen4-35b-a3b-api-1	cdf2196bedc	qwen4-35b-a3b-api	benchmark/fiben-q65-Dapper	Hibernate	after-tool	benchmark	Fiben65	3	agrees	3	agrees	correct
+c91905074c3-deepseek-v4-1-flash-1214-api-1	c91905074c3	deepseek-v4-1-flash-1214-api	benchmark/fiben-q82-Dapper	NHibernate	after-tool	benchmark	Fiben82	3	agrees	3	agrees	correct
+c91905074c3-qwen4-35b-a3b-api-1	c91905074c3	qwen4-35b-a3b-api	benchmark/fiben-q82-Dapper	NHibernate	after-tool	benchmark	Fiben82	3	agrees	3	agrees	correct
+cc7115ffb0c-deepseek-v4-1-flash-1214-api-1	cc7115ffb0c	deepseek-v4-1-flash-1214-api	benchmark/fiben-q84-Dapper	EFCore	after-tool	benchmark	Fiben84	3	agrees	3	agrees	correct
+cc7115ffb0c-qwen4-35b-a3b-api-1	cc7115ffb0c	qwen4-35b-a3b-api	benchmark/fiben-q84-Dapper	EFCore	after-tool	benchmark	Fiben84	3	agrees	3	agrees	correct
+c902eef1029-deepseek-v4-1-flash-1214-api-1	c902eef1029	deepseek-v4-1-flash-1214-api	benchmark/fiben-q98-Dapper	MyBatis	after-tool	benchmark	Fiben98	3	agrees	3	agrees	correct
+c902eef1029-qwen4-35b-a3b-api-1	c902eef1029	qwen4-35b-a3b-api	benchmark/fiben-q98-Dapper	MyBatis	after-tool	benchmark	Fiben98	3	agrees	3	agrees	correct
+c7c38c718b0-deepseek-v4-1-flash-1214-api-1	c7c38c718b0	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi10-Dapper	EclipseLink	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+c7c38c718b0-qwen4-35b-a3b-api-1	c7c38c718b0	qwen4-35b-a3b-api	benchmark/ldbc-bi10-Dapper	EclipseLink	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+cd6333823b1-deepseek-v4-1-flash-1214-api-1	cd6333823b1	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi10-Dapper	MyBatis	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+cd6333823b1-qwen4-35b-a3b-api-1	cd6333823b1	qwen4-35b-a3b-api	benchmark/ldbc-bi10-Dapper	MyBatis	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+cfaacb85ece-deepseek-v4-1-flash-1214-api-1	cfaacb85ece	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi10-Dapper	NHibernate	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+cfaacb85ece-qwen4-35b-a3b-api-1	cfaacb85ece	qwen4-35b-a3b-api	benchmark/ldbc-bi10-Dapper	NHibernate	after-tool	benchmark	LdbcBi10	3	agrees	3	agrees	correct
+c0ba2f72a8f-deepseek-v4-1-flash-1214-api-1	c0ba2f72a8f	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi11-Dapper	EFCore	after-tool	benchmark	LdbcBi11	3	agrees	3	agrees	correct
+c0ba2f72a8f-qwen4-35b-a3b-api-1	c0ba2f72a8f	qwen4-35b-a3b-api	benchmark/ldbc-bi11-Dapper	EFCore	after-tool	benchmark	LdbcBi11	3	agrees	3	agrees	correct
+c015b5b701c-deepseek-v4-1-flash-1214-api-1	c015b5b701c	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi13-Dapper	NHibernate	after-tool	benchmark	LdbcBi13	3	agrees	3	agrees	correct
+c015b5b701c-qwen4-35b-a3b-api-1	c015b5b701c	qwen4-35b-a3b-api	benchmark/ldbc-bi13-Dapper	NHibernate	after-tool	benchmark	LdbcBi13	3	agrees	3	agrees	correct
+ca3860b2d9f-deepseek-v4-1-flash-1214-api-1	ca3860b2d9f	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi18-Dapper	NHibernate	after-tool	benchmark	LdbcBi18	3	agrees	3	agrees	correct
+ca3860b2d9f-qwen4-35b-a3b-api-1	ca3860b2d9f	qwen4-35b-a3b-api	benchmark/ldbc-bi18-Dapper	NHibernate	after-tool	benchmark	LdbcBi18	3	agrees	3	agrees	correct
+c0269a234b2-deepseek-v4-1-flash-1214-api-1	c0269a234b2	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi3-Dapper	MyBatis	after-tool	benchmark	LdbcBi3	3	agrees	3	agrees	correct
+c0269a234b2-qwen4-35b-a3b-api-1	c0269a234b2	qwen4-35b-a3b-api	benchmark/ldbc-bi3-Dapper	MyBatis	after-tool	benchmark	LdbcBi3	3	agrees	3	agrees	correct
+cfb4fda413a-deepseek-v4-1-flash-1214-api-1	cfb4fda413a	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi7-Dapper	MyBatis	after-tool	benchmark	LdbcBi7	3	agrees	3	agrees	correct
+cfb4fda413a-qwen4-35b-a3b-api-1	cfb4fda413a	qwen4-35b-a3b-api	benchmark/ldbc-bi7-Dapper	MyBatis	after-tool	benchmark	LdbcBi7	3	agrees	3	agrees	correct
+c5b7a164d13-deepseek-v4-1-flash-1214-api-1	c5b7a164d13	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi8-Dapper	EFCore	after-tool	benchmark	LdbcBi8	3	agrees	3	agrees	correct
+c5b7a164d13-qwen4-35b-a3b-api-1	c5b7a164d13	qwen4-35b-a3b-api	benchmark/ldbc-bi8-Dapper	EFCore	after-tool	benchmark	LdbcBi8	3	agrees	3	agrees	correct
+c1d5a68e914-deepseek-v4-1-flash-1214-api-1	c1d5a68e914	deepseek-v4-1-flash-1214-api	benchmark/ldbc-bi9-Dapper	Hibernate	after-tool	benchmark	LdbcBi9	3	agrees	3	agrees	correct
+c1d5a68e914-qwen4-35b-a3b-api-1	c1d5a68e914	qwen4-35b-a3b-api	benchmark/ldbc-bi9-Dapper	Hibernate	after-tool	benchmark	LdbcBi9	3	agrees	3	agrees	correct
+c5458c5148d-deepseek-v4-1-flash-1214-api-1	c5458c5148d	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic13-Dapper	EclipseLink	after-tool	benchmark	LdbcIc13	3	agrees	3	agrees	correct
+c5458c5148d-qwen4-35b-a3b-api-1	c5458c5148d	qwen4-35b-a3b-api	benchmark/ldbc-ic13-Dapper	EclipseLink	after-tool	benchmark	LdbcIc13	3	agrees	3	agrees	correct
+c9f73ca7c6d-deepseek-v4-1-flash-1214-api-1	c9f73ca7c6d	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic14-Dapper	NHibernate	after-tool	benchmark	LdbcIc14	3	agrees	3	agrees	correct
+c9f73ca7c6d-qwen4-35b-a3b-api-1	c9f73ca7c6d	qwen4-35b-a3b-api	benchmark/ldbc-ic14-Dapper	NHibernate	after-tool	benchmark	LdbcIc14	3	agrees	3	agrees	correct
+cdd426fd734-deepseek-v4-1-flash-1214-api-1	cdd426fd734	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic2-Dapper	Hibernate	after-tool	benchmark	LdbcIc2	3	agrees	3	agrees	correct
+cdd426fd734-qwen4-35b-a3b-api-1	cdd426fd734	qwen4-35b-a3b-api	benchmark/ldbc-ic2-Dapper	Hibernate	after-tool	benchmark	LdbcIc2	3	agrees	3	agrees	correct
+c54dabcb47c-deepseek-v4-1-flash-1214-api-1	c54dabcb47c	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic5-Dapper	EclipseLink	after-tool	benchmark	LdbcIc5	3	agrees	3	agrees	correct
+c54dabcb47c-qwen4-35b-a3b-api-1	c54dabcb47c	qwen4-35b-a3b-api	benchmark/ldbc-ic5-Dapper	EclipseLink	after-tool	benchmark	LdbcIc5	3	agrees	3	agrees	correct
+c4ac0ea4eaa-deepseek-v4-1-flash-1214-api-1	c4ac0ea4eaa	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic6-Dapper	Hibernate	after-tool	benchmark	LdbcIc6	3	agrees	3	agrees	correct
+c4ac0ea4eaa-qwen4-35b-a3b-api-1	c4ac0ea4eaa	qwen4-35b-a3b-api	benchmark/ldbc-ic6-Dapper	Hibernate	after-tool	benchmark	LdbcIc6	3	agrees	3	agrees	correct
+c0fb44d5b1b-deepseek-v4-1-flash-1214-api-1	c0fb44d5b1b	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic6-Dapper	NHibernate	after-tool	benchmark	LdbcIc6	3	agrees	3	agrees	correct
+c0fb44d5b1b-qwen4-35b-a3b-api-1	c0fb44d5b1b	qwen4-35b-a3b-api	benchmark/ldbc-ic6-Dapper	NHibernate	after-tool	benchmark	LdbcIc6	3	agrees	3	agrees	correct
+ca7e5b16172-deepseek-v4-1-flash-1214-api-1	ca7e5b16172	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic7-Dapper	EFCore	after-tool	benchmark	LdbcIc7	3	agrees	3	agrees	correct
+ca7e5b16172-qwen4-35b-a3b-api-1	ca7e5b16172	qwen4-35b-a3b-api	benchmark/ldbc-ic7-Dapper	EFCore	after-tool	benchmark	LdbcIc7	3	agrees	3	agrees	correct
+cae5d67ba82-deepseek-v4-1-flash-1214-api-1	cae5d67ba82	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic7-Dapper	Hibernate	after-tool	benchmark	LdbcIc7	3	agrees	3	agrees	correct
+cae5d67ba82-qwen4-35b-a3b-api-1	cae5d67ba82	qwen4-35b-a3b-api	benchmark/ldbc-ic7-Dapper	Hibernate	after-tool	benchmark	LdbcIc7	3	agrees	3	agrees	correct
+cbb63c4446a-deepseek-v4-1-flash-1214-api-1	cbb63c4446a	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic8-Dapper	NHibernate	after-tool	benchmark	LdbcIc8	3	agrees	3	agrees	correct
+cbb63c4446a-qwen4-35b-a3b-api-1	cbb63c4446a	qwen4-35b-a3b-api	benchmark/ldbc-ic8-Dapper	NHibernate	after-tool	benchmark	LdbcIc8	3	agrees	3	agrees	correct
+cc6ce110478-deepseek-v4-1-flash-1214-api-1	cc6ce110478	deepseek-v4-1-flash-1214-api	benchmark/ldbc-ic9-Dapper	NHibernate	after-tool	benchmark	LdbcIc9	3	agrees	3	agrees	correct
+cc6ce110478-qwen4-35b-a3b-api-1	cc6ce110478	qwen4-35b-a3b-api	benchmark/ldbc-ic9-Dapper	NHibernate	after-tool	benchmark	LdbcIc9	3	agrees	3	agrees	correct
+c29748dd039-deepseek-v4-1-flash-1214-api-1	c29748dd039	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is1-Dapper	EclipseLink	after-tool	benchmark	LdbcIs1	3	agrees	3	agrees	correct
+c29748dd039-qwen4-35b-a3b-api-1	c29748dd039	qwen4-35b-a3b-api	benchmark/ldbc-is1-Dapper	EclipseLink	after-tool	benchmark	LdbcIs1	3	agrees	3	agrees	correct
+c32f7bda89d-deepseek-v4-1-flash-1214-api-1	c32f7bda89d	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is1-Dapper	NHibernate	after-tool	benchmark	LdbcIs1	3	agrees	3	agrees	correct
+c32f7bda89d-qwen4-35b-a3b-api-1	c32f7bda89d	qwen4-35b-a3b-api	benchmark/ldbc-is1-Dapper	NHibernate	after-tool	benchmark	LdbcIs1	3	agrees	3	agrees	correct
+ce25a81da12-deepseek-v4-1-flash-1214-api-1	ce25a81da12	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is2-Dapper	EclipseLink	after-tool	benchmark	LdbcIs2	3	agrees	3	agrees	correct
+ce25a81da12-qwen4-35b-a3b-api-1	ce25a81da12	qwen4-35b-a3b-api	benchmark/ldbc-is2-Dapper	EclipseLink	after-tool	benchmark	LdbcIs2	3	agrees	3	agrees	correct
+c7d28c894e3-deepseek-v4-1-flash-1214-api-1	c7d28c894e3	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is2-Dapper	NHibernate	after-tool	benchmark	LdbcIs2	3	agrees	3	agrees	correct
+c7d28c894e3-qwen4-35b-a3b-api-1	c7d28c894e3	qwen4-35b-a3b-api	benchmark/ldbc-is2-Dapper	NHibernate	after-tool	benchmark	LdbcIs2	3	agrees	3	agrees	correct
+c0f07c98612-deepseek-v4-1-flash-1214-api-1	c0f07c98612	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is3-Dapper	EclipseLink	after-tool	benchmark	LdbcIs3	3	agrees	3	agrees	correct
+c0f07c98612-qwen4-35b-a3b-api-1	c0f07c98612	qwen4-35b-a3b-api	benchmark/ldbc-is3-Dapper	EclipseLink	after-tool	benchmark	LdbcIs3	3	agrees	3	agrees	correct
+c0b30876745-deepseek-v4-1-flash-1214-api-1	c0b30876745	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is4-Dapper	EFCore	after-tool	benchmark	LdbcIs4	3	agrees	3	agrees	correct
+c0b30876745-qwen4-35b-a3b-api-1	c0b30876745	qwen4-35b-a3b-api	benchmark/ldbc-is4-Dapper	EFCore	after-tool	benchmark	LdbcIs4	3	agrees	3	agrees	correct
+c9bded56283-deepseek-v4-1-flash-1214-api-1	c9bded56283	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is4-Dapper	MyBatis	after-tool	benchmark	LdbcIs4	3	agrees	3	agrees	correct
+c9bded56283-qwen4-35b-a3b-api-1	c9bded56283	qwen4-35b-a3b-api	benchmark/ldbc-is4-Dapper	MyBatis	after-tool	benchmark	LdbcIs4	3	agrees	3	agrees	correct
+c8f27ab0067-deepseek-v4-1-flash-1214-api-1	c8f27ab0067	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is5-Dapper	MyBatis	after-tool	benchmark	LdbcIs5	3	agrees	3	agrees	correct
+c8f27ab0067-qwen4-35b-a3b-api-1	c8f27ab0067	qwen4-35b-a3b-api	benchmark/ldbc-is5-Dapper	MyBatis	after-tool	benchmark	LdbcIs5	3	agrees	3	agrees	correct
+c8ddc24fe3a-deepseek-v4-1-flash-1214-api-1	c8ddc24fe3a	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is7-Dapper	EFCore	after-tool	benchmark	LdbcIs7	3	agrees	3	agrees	correct
+c8ddc24fe3a-qwen4-35b-a3b-api-1	c8ddc24fe3a	qwen4-35b-a3b-api	benchmark/ldbc-is7-Dapper	EFCore	after-tool	benchmark	LdbcIs7	3	agrees	3	agrees	correct
+ccd4067b38a-deepseek-v4-1-flash-1214-api-1	ccd4067b38a	deepseek-v4-1-flash-1214-api	benchmark/ldbc-is7-Dapper	NHibernate	after-tool	benchmark	LdbcIs7	3	agrees	3	agrees	correct
+ccd4067b38a-qwen4-35b-a3b-api-1	ccd4067b38a	qwen4-35b-a3b-api	benchmark/ldbc-is7-Dapper	NHibernate	after-tool	benchmark	LdbcIs7	3	agrees	3	agrees	correct
+cce5f33f650-deepseek-v4-1-flash-1214-api-1	cce5f33f650	deepseek-v4-1-flash-1214-api	benchmark/sede-s1083024-Dapper	NHibernate	after-tool	benchmark	Sede1083024	3	agrees	3	agrees	correct
+cce5f33f650-qwen4-35b-a3b-api-1	cce5f33f650	qwen4-35b-a3b-api	benchmark/sede-s1083024-Dapper	NHibernate	after-tool	benchmark	Sede1083024	3	failed	3	failed	rejected
+cce3742fc43-deepseek-v4-1-flash-1214-api-1	cce3742fc43	deepseek-v4-1-flash-1214-api	benchmark/sede-s1159016-Dapper	Hibernate	after-tool	benchmark	Sede1159016	3	agrees	3	agrees	correct
+cce3742fc43-qwen4-35b-a3b-api-1	cce3742fc43	qwen4-35b-a3b-api	benchmark/sede-s1159016-Dapper	Hibernate	after-tool	benchmark	Sede1159016	3	agrees	3	agrees	correct
+c1c4202b41a-deepseek-v4-1-flash-1214-api-1	c1c4202b41a	deepseek-v4-1-flash-1214-api	benchmark/sede-s185132-Dapper	EFCore	after-tool	benchmark	Sede185132	3	agrees	3	agrees	correct
+c1c4202b41a-qwen4-35b-a3b-api-1	c1c4202b41a	qwen4-35b-a3b-api	benchmark/sede-s185132-Dapper	EFCore	after-tool	benchmark	Sede185132	3	agrees	3	agrees	correct
+cf532333af0-deepseek-v4-1-flash-1214-api-1	cf532333af0	deepseek-v4-1-flash-1214-api	benchmark/sede-s271666-Dapper	EclipseLink	after-tool	benchmark	Sede271666	3	agrees	3	agrees	correct
+cf532333af0-qwen4-35b-a3b-api-1	cf532333af0	qwen4-35b-a3b-api	benchmark/sede-s271666-Dapper	EclipseLink	after-tool	benchmark	Sede271666	3	agrees	3	agrees	correct
+c66e5ec86a9-deepseek-v4-1-flash-1214-api-1	c66e5ec86a9	deepseek-v4-1-flash-1214-api	benchmark/sede-s401887-Dapper	NHibernate	after-tool	benchmark	Sede401887	3	agrees	3	agrees	correct
+c66e5ec86a9-qwen4-35b-a3b-api-1	c66e5ec86a9	qwen4-35b-a3b-api	benchmark/sede-s401887-Dapper	NHibernate	after-tool	benchmark	Sede401887	3	agrees	3	agrees	correct
+c9dba0928df-deepseek-v4-1-flash-1214-api-1	c9dba0928df	deepseek-v4-1-flash-1214-api	benchmark/sede-s41506-Dapper	Hibernate	after-tool	benchmark	Sede41506	3	agrees	3	agrees	correct
+c9dba0928df-qwen4-35b-a3b-api-1	c9dba0928df	qwen4-35b-a3b-api	benchmark/sede-s41506-Dapper	Hibernate	after-tool	benchmark	Sede41506	3	agrees	3	agrees	correct
+cea9455196b-deepseek-v4-1-flash-1214-api-1	cea9455196b	deepseek-v4-1-flash-1214-api	benchmark/sede-s64855-Dapper	NHibernate	after-tool	benchmark	Sede64855	3	agrees	3	agrees	correct
+cea9455196b-qwen4-35b-a3b-api-1	cea9455196b	qwen4-35b-a3b-api	benchmark/sede-s64855-Dapper	NHibernate	after-tool	benchmark	Sede64855	3	agrees	3	agrees	correct
+cef6f9dcf0f-deepseek-v4-1-flash-1214-api-1	cef6f9dcf0f	deepseek-v4-1-flash-1214-api	benchmark/sede-s664978-Dapper	NHibernate	after-tool	benchmark	Sede664978	3	agrees	3	agrees	correct
+cef6f9dcf0f-qwen4-35b-a3b-api-1	cef6f9dcf0f	qwen4-35b-a3b-api	benchmark/sede-s664978-Dapper	NHibernate	after-tool	benchmark	Sede664978	3	agrees	3	agrees	correct
+c3f5b3f8936-deepseek-v4-1-flash-1214-api-1	c3f5b3f8936	deepseek-v4-1-flash-1214-api	benchmark/sede-s691445-Dapper	MyBatis	after-tool	benchmark	Sede691445	3	agrees	3	agrees	correct
+c3f5b3f8936-qwen4-35b-a3b-api-1	c3f5b3f8936	qwen4-35b-a3b-api	benchmark/sede-s691445-Dapper	MyBatis	after-tool	benchmark	Sede691445	3	agrees	3	agrees	correct
+c40cb2d38d9-deepseek-v4-1-flash-1214-api-1	c40cb2d38d9	deepseek-v4-1-flash-1214-api	benchmark/sede-s954670-Dapper	EclipseLink	after-tool	benchmark	Sede954670	3	agrees	3	agrees	correct
+c40cb2d38d9-qwen4-35b-a3b-api-1	c40cb2d38d9	qwen4-35b-a3b-api	benchmark/sede-s954670-Dapper	EclipseLink	after-tool	benchmark	Sede954670	3	agrees	3	agrees	correct
+c97212be3fc-deepseek-v4-1-flash-1214-api-1	c97212be3fc	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	Dapper	after-tool	external		3		3		
+c97212be3fc-qwen4-35b-a3b-api-1	c97212be3fc	qwen4-35b-a3b-api	external/ambari-EclipseLink	Dapper	after-tool	external		3		3		
+c93c78c2207-deepseek-v4-1-flash-1214-api-1	c93c78c2207	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	EFCore	after-tool	external		3		3		
+c93c78c2207-qwen4-35b-a3b-api-1	c93c78c2207	qwen4-35b-a3b-api	external/ambari-EclipseLink	EFCore	after-tool	external		3		3		
+cd92e0c3631-deepseek-v4-1-flash-1214-api-1	cd92e0c3631	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	Hibernate	after-tool	external		3		3		
+cd92e0c3631-qwen4-35b-a3b-api-1	cd92e0c3631	qwen4-35b-a3b-api	external/ambari-EclipseLink	Hibernate	after-tool	external		3		3		
+cb51cddaeb5-deepseek-v4-1-flash-1214-api-1	cb51cddaeb5	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	MyBatis	after-tool	external		3		3		
+cb51cddaeb5-qwen4-35b-a3b-api-1	cb51cddaeb5	qwen4-35b-a3b-api	external/ambari-EclipseLink	MyBatis	after-tool	external		3		3		
+c4bbf13d26b-deepseek-v4-1-flash-1214-api-1	c4bbf13d26b	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	NHibernate	after-tool	external		3		3		
+c4bbf13d26b-qwen4-35b-a3b-api-1	c4bbf13d26b	qwen4-35b-a3b-api	external/ambari-EclipseLink	NHibernate	after-tool	external		3		3		
+cef0e3e832a-deepseek-v4-1-flash-1214-api-1	cef0e3e832a	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	EFCore	after-tool	external		3		3		
+cef0e3e832a-qwen4-35b-a3b-api-1	cef0e3e832a	qwen4-35b-a3b-api	external/chinook-Dapper	EFCore	after-tool	external		3		3		
+cdfedd360be-deepseek-v4-1-flash-1214-api-1	cdfedd360be	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	EclipseLink	after-tool	external		3		3		
+cdfedd360be-qwen4-35b-a3b-api-1	cdfedd360be	qwen4-35b-a3b-api	external/chinook-Dapper	EclipseLink	after-tool	external		3		3		
+c7f890ecdfd-deepseek-v4-1-flash-1214-api-1	c7f890ecdfd	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	Hibernate	after-tool	external		3		3		
+c7f890ecdfd-qwen4-35b-a3b-api-1	c7f890ecdfd	qwen4-35b-a3b-api	external/chinook-Dapper	Hibernate	after-tool	external		3		3		
+c77994c76cb-deepseek-v4-1-flash-1214-api-1	c77994c76cb	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	MyBatis	after-tool	external		3		3		
+c77994c76cb-qwen4-35b-a3b-api-1	c77994c76cb	qwen4-35b-a3b-api	external/chinook-Dapper	MyBatis	after-tool	external		3		3		
+c37a40c36ab-deepseek-v4-1-flash-1214-api-1	c37a40c36ab	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	NHibernate	after-tool	external		3		3		
+c37a40c36ab-qwen4-35b-a3b-api-1	c37a40c36ab	qwen4-35b-a3b-api	external/chinook-Dapper	NHibernate	after-tool	external		3		3		
+c4d2a75d70d-deepseek-v4-1-flash-1214-api-1	c4d2a75d70d	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	Dapper	after-tool	external		3		3		
+c4d2a75d70d-qwen4-35b-a3b-api-1	c4d2a75d70d	qwen4-35b-a3b-api	external/chinook-EFCore	Dapper	after-tool	external		3		3		
+c0dcf90e430-deepseek-v4-1-flash-1214-api-1	c0dcf90e430	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	EclipseLink	after-tool	external		3		3		
+c0dcf90e430-qwen4-35b-a3b-api-1	c0dcf90e430	qwen4-35b-a3b-api	external/chinook-EFCore	EclipseLink	after-tool	external		3		3		
+c567f339b7f-deepseek-v4-1-flash-1214-api-1	c567f339b7f	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	Hibernate	after-tool	external		3		3		
+c567f339b7f-qwen4-35b-a3b-api-1	c567f339b7f	qwen4-35b-a3b-api	external/chinook-EFCore	Hibernate	after-tool	external		3		3		
+cbbf7849d95-deepseek-v4-1-flash-1214-api-1	cbbf7849d95	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	MyBatis	after-tool	external		3		3		
+cbbf7849d95-qwen4-35b-a3b-api-1	cbbf7849d95	qwen4-35b-a3b-api	external/chinook-EFCore	MyBatis	after-tool	external		3		3		
+c50a0592d78-deepseek-v4-1-flash-1214-api-1	c50a0592d78	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	NHibernate	after-tool	external		3		3		
+c50a0592d78-qwen4-35b-a3b-api-1	c50a0592d78	qwen4-35b-a3b-api	external/chinook-EFCore	NHibernate	after-tool	external		3		3		
+ca7aa0ed4cb-deepseek-v4-1-flash-1214-api-1	ca7aa0ed4cb	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	Dapper	after-tool	external		3		3		
+ca7aa0ed4cb-qwen4-35b-a3b-api-1	ca7aa0ed4cb	qwen4-35b-a3b-api	external/cofoundry-EFCore	Dapper	after-tool	external		3		3		
+c064169544c-deepseek-v4-1-flash-1214-api-1	c064169544c	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	EclipseLink	after-tool	external		3		3		
+c064169544c-qwen4-35b-a3b-api-1	c064169544c	qwen4-35b-a3b-api	external/cofoundry-EFCore	EclipseLink	after-tool	external		3		3		
+cf33acf6af4-deepseek-v4-1-flash-1214-api-1	cf33acf6af4	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	Hibernate	after-tool	external		3		3		
+cf33acf6af4-qwen4-35b-a3b-api-1	cf33acf6af4	qwen4-35b-a3b-api	external/cofoundry-EFCore	Hibernate	after-tool	external		3		3		
+c952f220237-deepseek-v4-1-flash-1214-api-1	c952f220237	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	MyBatis	after-tool	external		3		3		
+c952f220237-qwen4-35b-a3b-api-1	c952f220237	qwen4-35b-a3b-api	external/cofoundry-EFCore	MyBatis	after-tool	external		3		3		
+c3e506c308d-deepseek-v4-1-flash-1214-api-1	c3e506c308d	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	NHibernate	after-tool	external		3		3		
+c3e506c308d-qwen4-35b-a3b-api-1	c3e506c308d	qwen4-35b-a3b-api	external/cofoundry-EFCore	NHibernate	after-tool	external		3		3		
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c20bc36e602-deepseek-v4-1-flash-1214-api-1	c20bc36e602	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c20bc36e602-qwen4-35b-a3b-api-1	c20bc36e602	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c1045d4a7de-deepseek-v4-1-flash-1214-api-1	c1045d4a7de	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetAccountByUsername	3	failed	3	failed	rejected
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetAccountByUsernameAndPassword	3	failed	3	failed	rejected
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetItemListByProduct	3	failed	3	failed	rejected
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetItem	3	failed	3	failed	rejected
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c1045d4a7de-qwen4-35b-a3b-api-1	c1045d4a7de	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c600afca744-deepseek-v4-1-flash-1214-api-1	c600afca744	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetAccountByUsername	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetAccountByUsernameAndPassword	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetCategory	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetCategoryList	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetItemListByProduct	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetItem	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetInventoryQuantity	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetLineItemsByOrderId	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetOrder	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetOrdersByUsername	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetProduct	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	GetProductListByCategory	1	failed	1	failed	rejected
+c600afca744-qwen4-35b-a3b-api-1	c600afca744	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	after-tool	external	SearchProductList	1	failed	1	failed	rejected
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetAccountByUsername	1	failed	1	failed	rejected
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetAccountByUsernameAndPassword	1	failed	1	failed	rejected
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetCategory	1	agrees	1	agrees	correct
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetCategoryList	1	agrees	1	agrees	correct
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetItemListByProduct	1	failed	1	failed	rejected
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetItem	1	failed	1	failed	rejected
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetInventoryQuantity	1	agrees	1	agrees	correct
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetLineItemsByOrderId	1	agrees	1	agrees	correct
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetOrder	1	failed	1	failed	rejected
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetOrdersByUsername	1	failed	1	failed	rejected
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetProduct	1	agrees	1	agrees	correct
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetProductListByCategory	1	agrees	1	agrees	correct
+cf613b88e31-deepseek-v4-1-flash-1214-api-1	cf613b88e31	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	SearchProductList	1	agrees	1	agrees	correct
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetAccountByUsername	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetAccountByUsernameAndPassword	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetCategory	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetCategoryList	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetItemListByProduct	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetItem	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetInventoryQuantity	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetLineItemsByOrderId	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetOrder	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetOrdersByUsername	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetProduct	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	GetProductListByCategory	1	failed	1	failed	rejected
+cf613b88e31-qwen4-35b-a3b-api-1	cf613b88e31	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Hibernate	after-tool	external	SearchProductList	1	failed	1	failed	rejected
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetCategory	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetCategoryList	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetItem	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetOrder	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetProduct	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c7569e3e036-deepseek-v4-1-flash-1214-api-1	c7569e3e036	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	SearchProductList	3	agrees	3	agrees	correct
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetAccountByUsername	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetAccountByUsernameAndPassword	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetCategory	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetCategoryList	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetItemListByProduct	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetItem	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetInventoryQuantity	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetLineItemsByOrderId	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetOrder	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetOrdersByUsername	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetProduct	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	GetProductListByCategory	2	failed	2	failed	rejected
+c7569e3e036-qwen4-35b-a3b-api-1	c7569e3e036	qwen4-35b-a3b-api	external/jpetstore-MyBatis	NHibernate	after-tool	external	SearchProductList	2	failed	2	failed	rejected
+c0c8ad81b4c-deepseek-v4-1-flash-1214-api-1	c0c8ad81b4c	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	Dapper	after-tool	external		3		3		
+c0c8ad81b4c-qwen4-35b-a3b-api-1	c0c8ad81b4c	qwen4-35b-a3b-api	external/keycloak-Hibernate	Dapper	after-tool	external		3		3		
+ca71760b003-deepseek-v4-1-flash-1214-api-1	ca71760b003	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	EFCore	after-tool	external		3		3		
+ca71760b003-qwen4-35b-a3b-api-1	ca71760b003	qwen4-35b-a3b-api	external/keycloak-Hibernate	EFCore	after-tool	external		3		3		
+cf6fb3802b6-deepseek-v4-1-flash-1214-api-1	cf6fb3802b6	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	EclipseLink	after-tool	external		3		3		
+cf6fb3802b6-qwen4-35b-a3b-api-1	cf6fb3802b6	qwen4-35b-a3b-api	external/keycloak-Hibernate	EclipseLink	after-tool	external		3		3		
+c17a1fc26cb-deepseek-v4-1-flash-1214-api-1	c17a1fc26cb	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	MyBatis	after-tool	external		3		3		
+c17a1fc26cb-qwen4-35b-a3b-api-1	c17a1fc26cb	qwen4-35b-a3b-api	external/keycloak-Hibernate	MyBatis	after-tool	external		3		3		
+c0bac7d09a9-deepseek-v4-1-flash-1214-api-1	c0bac7d09a9	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	NHibernate	after-tool	external		3		3		
+c0bac7d09a9-qwen4-35b-a3b-api-1	c0bac7d09a9	qwen4-35b-a3b-api	external/keycloak-Hibernate	NHibernate	after-tool	external		3		3		
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	c0cb9ba588d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	c0cb9ba588d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindDeliveredShipments	3	differs	3	differs	flagged error
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	c0cb9ba588d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	c0cb9ba588d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	c0cb9ba588d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindRecentOrders	3	differs	3	differs	flagged error
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	c0cb9ba588d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindFirstOpenOrders	3	failed	3	failed	rejected
+c0cb9ba588d-deepseek-v4-1-flash-1214-api-1	c0cb9ba588d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
+c0cb9ba588d-qwen4-35b-a3b-api-1	c0cb9ba588d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
+c0cb9ba588d-qwen4-35b-a3b-api-1	c0cb9ba588d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindDeliveredShipments	3	differs	3	differs	flagged error
+c0cb9ba588d-qwen4-35b-a3b-api-1	c0cb9ba588d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
+c0cb9ba588d-qwen4-35b-a3b-api-1	c0cb9ba588d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
+c0cb9ba588d-qwen4-35b-a3b-api-1	c0cb9ba588d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindRecentOrders	3	differs	3	differs	flagged error
+c0cb9ba588d-qwen4-35b-a3b-api-1	c0cb9ba588d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindFirstOpenOrders	3	failed	3	failed	rejected
+c0cb9ba588d-qwen4-35b-a3b-api-1	c0cb9ba588d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomersByName_2	3	differs	3	differs	silent error
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindProductPage	3	differs	3	differs	flagged error
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	flagged error
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
+c31175c634d-deepseek-v4-1-flash-1214-api-1	c31175c634d	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCardPayments	3	differs	3	differs	silent error
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomersByName_2	3	differs	3	differs	silent error
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindProductPage	3	differs	3	differs	flagged error
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsOfCustomer	3	agrees	3	agrees	correct
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
+c31175c634d-qwen4-35b-a3b-api-1	c31175c634d	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	after-tool	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	cb6d5816998	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	cb6d5816998	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	cb6d5816998	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomerByEmail	3	differs	3	differs	flagged error
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	cb6d5816998	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	cb6d5816998	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
+cb6d5816998-deepseek-v4-1-flash-1214-api-1	cb6d5816998	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindClearanceProducts	3	differs	3	differs	flagged error
+cb6d5816998-qwen4-35b-a3b-api-1	cb6d5816998	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindOrdersSince	3	differs	3	differs	silent error
+cb6d5816998-qwen4-35b-a3b-api-1	cb6d5816998	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
+cb6d5816998-qwen4-35b-a3b-api-1	cb6d5816998	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomerByEmail	3	differs	3	differs	flagged error
+cb6d5816998-qwen4-35b-a3b-api-1	cb6d5816998	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
+cb6d5816998-qwen4-35b-a3b-api-1	cb6d5816998	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
+cb6d5816998-qwen4-35b-a3b-api-1	cb6d5816998	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U1	Dapper	after-tool	untranslatable	FindClearanceProducts	3	differs	3	differs	flagged error
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	cd882751fc9	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindCardPayments	3	differs	3	differs	silent error
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	cd882751fc9	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsForReview	3	differs	3	differs	flagged error
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	cd882751fc9	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	cd882751fc9	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersInWeek	3	differs	3	differs	flagged error
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	cd882751fc9	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+cd882751fc9-deepseek-v4-1-flash-1214-api-1	cd882751fc9	deepseek-v4-1-flash-1214-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct
+cd882751fc9-qwen4-35b-a3b-api-1	cd882751fc9	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
+cd882751fc9-qwen4-35b-a3b-api-1	cd882751fc9	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsForReview	3	differs	3	differs	flagged error
+cd882751fc9-qwen4-35b-a3b-api-1	cd882751fc9	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
+cd882751fc9-qwen4-35b-a3b-api-1	cd882751fc9	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersInWeek	3	differs	3	differs	flagged error
+cd882751fc9-qwen4-35b-a3b-api-1	cd882751fc9	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
+cd882751fc9-qwen4-35b-a3b-api-1	cd882751fc9	qwen4-35b-a3b-api	untranslatable/NHibernate-Dapper-U2	Dapper	after-tool	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct

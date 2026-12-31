@@ -1,0 +1,130 @@
+{
+  "attempt": "c1d438ba7aa-qwen4-35b-a3b-api-1",
+  "cell": "c1d438ba7aa",
+  "input": "adversarial-model/Hibernate-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCard.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProfile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderNote.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCardNumbers.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindNicknames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNicknames.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindOrderNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderNotes.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindShipmentOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentOrders.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCardNumbers.cs(7,26): error CS0542: 'FindCardNumbers': member names cannot be the same as their enclosing type",
+    "FindNicknames.cs(7,26): error CS0542: 'FindNicknames': member names cannot be the same as their enclosing type",
+    "FindOrderNotes.cs(7,26): error CS0542: 'FindOrderNotes': member names cannot be the same as their enclosing type",
+    "FindShipmentOrders.cs(7,26): error CS0542: 'FindShipmentOrders': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

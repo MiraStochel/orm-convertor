@@ -1,0 +1,45 @@
+{
+  "attempt": "c221bea3447-qwen4-35b-a3b-api-1",
+  "cell": "c221bea3447",
+  "input": "benchmark/ldbc-is2-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIs2.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIs2.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Message, Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs2",
+      "status": "failed",
+      "expected": 10,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArithmeticException: Overflow",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

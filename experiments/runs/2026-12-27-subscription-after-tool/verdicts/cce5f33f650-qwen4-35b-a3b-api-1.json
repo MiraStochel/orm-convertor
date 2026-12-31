@@ -1,0 +1,61 @@
+{
+  "attempt": "cce5f33f650-qwen4-35b-a3b-api-1",
+  "cell": "cce5f33f650",
+  "input": "benchmark/sede-s1083024-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PostTags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PostTags.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Tags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tags.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede1083024Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede1083024.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede1083024",
+      "status": "failed",
+      "expected": 523,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "AssertionFailure: undefined join type 0",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": "c7b9565a10f-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c7b9565a10f",
+  "input": "benchmark/ldbc-ic5-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Forum.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Forum_hasMember_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ldbcIc5.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ldbcIc5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ldbcIc5.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Forum_hasMember_Person.java(17,6): error: incompatible types: Shop.Forum_hasMember_Person.Id cannot be converted to java.lang.annotation.Annotation",
+    "Forum_hasMember_Person.java(21,6): error: incompatible types: Shop.Forum_hasMember_Person.Id cannot be converted to java.lang.annotation.Annotation",
+    "Person_knows_Person.java(17,6): error: incompatible types: Shop.Person_knows_Person.Id cannot be converted to java.lang.annotation.Annotation",
+    "Person_knows_Person.java(21,6): error: incompatible types: Shop.Person_knows_Person.Id cannot be converted to java.lang.annotation.Annotation"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc5",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

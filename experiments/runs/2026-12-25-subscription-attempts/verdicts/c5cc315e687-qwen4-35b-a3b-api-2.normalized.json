@@ -1,0 +1,160 @@
+{
+  "attempt": "c5cc315e687-qwen4-35b-a3b-api-2",
+  "cell": "c5cc315e687",
+  "input": "untranslatable/EFCore-Dapper-U1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentsOfOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query-2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query-3.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUnshippedShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecentOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFirstOpenOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.query-2.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindAllOrdersOfCustomer.query.cs(10,35): error CS0542: 'FindAllOrdersOfCustomer': member names cannot be the same as their enclosing type",
+    "FindCustomersWithNotes.query-2.cs(8,21): error CS0101: The namespace 'Shop' already contains a definition for 'FindCustomersWithNotes'",
+    "FindCustomersWithNotes.query-2.cs(10,38): error CS0542: 'FindCustomersWithNotes': member names cannot be the same as their enclosing type",
+    "FindCustomersWithNotes.query.cs(10,38): error CS0542: 'FindCustomersWithNotes': member names cannot be the same as their enclosing type",
+    "FindDeliveredShipments.query-2.cs(8,21): error CS0101: The namespace 'Shop' already contains a definition for 'FindDeliveredShipments'",
+    "FindDeliveredShipments.query-2.cs(10,38): error CS0111: Type 'FindDeliveredShipments' already defines a member called 'FindDeliveredShipments' with the same parameter types",
+    "FindDeliveredShipments.query-2.cs(10,38): error CS0542: 'FindDeliveredShipments': member names cannot be the same as their enclosing type",
+    "FindDeliveredShipments.query-3.cs(8,21): error CS0101: The namespace 'Shop' already contains a definition for 'FindDeliveredShipments'",
+    "FindDeliveredShipments.query-3.cs(10,38): error CS0542: 'FindDeliveredShipments': member names cannot be the same as their enclosing type",
+    "FindDeliveredShipments.query.cs(10,38): error CS0542: 'FindDeliveredShipments': member names cannot be the same as their enclosing type",
+    "FindFirstOpenOrders.query.cs(10,35): error CS0542: 'FindFirstOpenOrders': member names cannot be the same as their enclosing type",
+    "FindRecentOrders.query.cs(11,35): error CS0542: 'FindRecentOrders': member names cannot be the same as their enclosing type",
+    "FindShipmentsOfOrder.query.cs(10,38): error CS0542: 'FindShipmentsOfOrder': member names cannot be the same as their enclosing type",
+    "FindUnshippedShipments.query.cs(10,38): error CS0542: 'FindUnshippedShipments': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindRecentOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

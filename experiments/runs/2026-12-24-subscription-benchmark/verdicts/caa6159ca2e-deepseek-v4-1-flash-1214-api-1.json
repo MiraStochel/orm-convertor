@@ -1,0 +1,49 @@
+{
+  "attempt": "caa6159ca2e-deepseek-v4-1-flash-1214-api-1",
+  "cell": "caa6159ca2e",
+  "input": "benchmark/ldbc-is3-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIs3.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ldbcIs3.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Person, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs3",
+      "status": "failed",
+      "expected": 80,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArithmeticException: Overflow",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

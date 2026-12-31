@@ -1,0 +1,63 @@
+{
+  "attempt": "c11dd1541e4-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c11dd1541e4",
+  "input": "benchmark/ldbc-is7-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs7.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: (string)(4,57): XML validation error: The 'not-null' attribute is not declared. ---> XmlSchemaValidationException: The 'not-null' attribute is not declared."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs7",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(4,57): XML validation error: The 'not-null' attribute is not declared. ---> XmlSchemaValidationException: The 'not-null' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

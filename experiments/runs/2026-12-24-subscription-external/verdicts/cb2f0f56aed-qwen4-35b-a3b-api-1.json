@@ -1,0 +1,15 @@
+{
+  "attempt": "cb2f0f56aed-qwen4-35b-a3b-api-1",
+  "cell": "cb2f0f56aed",
+  "input": "external/cofoundry-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

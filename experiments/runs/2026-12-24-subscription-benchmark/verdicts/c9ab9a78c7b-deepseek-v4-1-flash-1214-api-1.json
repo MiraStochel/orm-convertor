@@ -1,0 +1,45 @@
+{
+  "attempt": "c9ab9a78c7b-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c9ab9a78c7b",
+  "input": "benchmark/fiben-q11-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "fiben11.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "fiben11.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: LISTEDSECURITY, MONETARYAMOUNT"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben11",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select max(m1_0.HASAMOUNT) from x_c9ab9a78c7b_deepseek_v4_1_flash_1214_api_1.LISTEDSECURITY l1_0,x_c9ab9a78c7b_deepseek_v4_1_flash_1214_api_1.MONETARYAMOUNT m1_0 where l1_0.HASLASTTRADEDVALUE=m1_0.MONETARYAMOUNTID and l1_0.HASTICKERSYMBOL='MSFT'",
+      "seconds": 0.55,
+      "notes": []
+    }
+  ]
+}

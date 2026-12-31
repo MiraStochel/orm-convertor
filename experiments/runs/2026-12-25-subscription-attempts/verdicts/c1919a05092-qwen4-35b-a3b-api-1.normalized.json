@@ -1,0 +1,191 @@
+{
+  "attempt": "c1919a05092-qwen4-35b-a3b-api-1",
+  "cell": "c1919a05092",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindAllocationNotes.cs(12,38): error CS0542: 'FindAllocationNotes': member names cannot be the same as their enclosing type",
+    "FindAllocationNotes.cs(14,16): error CS1929: 'DbSet<ShopOrderLineAllocation>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<FindAllocationNotes.Row>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'",
+    "FindCustomerLabels.cs(10,38): error CS0542: 'FindCustomerLabels': member names cannot be the same as their enclosing type",
+    "FindCustomerLabels.cs(12,16): error CS1929: 'DbSet<ShopCustomer>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<FindCustomerLabels.Row>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'",
+    "FindCustomersByLabel.cs(11,38): error CS0542: 'FindCustomersByLabel': member names cannot be the same as their enclosing type",
+    "FindCustomersByLabel.cs(13,16): error CS1929: 'DbSet<ShopCustomer>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<FindCustomersByLabel.Row>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'",
+    "FindDisplayNames.cs(11,38): error CS0542: 'FindDisplayNames': member names cannot be the same as their enclosing type",
+    "FindDisplayNames.cs(13,16): error CS1929: 'DbSet<ShopCustomer>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<FindDisplayNames.Row>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'",
+    "FindParentSumByName.cs(7,38): error CS0542: 'FindParentSumByName': member names cannot be the same as their enclosing type",
+    "FindProductLineDescriptions.cs(14,38): error CS0542: 'FindProductLineDescriptions': member names cannot be the same as their enclosing type",
+    "FindProductLineDescriptions.cs(16,16): error CS1929: 'DbSet<ShopProduct>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<FindProductLineDescriptions.Row>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'",
+    "FindProductsAtOrAboveLinkSum.cs(13,38): error CS0542: 'FindProductsAtOrAboveLinkSum': member names cannot be the same as their enclosing type",
+    "FindProductsAtOrAboveLinkSum.cs(15,16): error CS1929: 'DbSet<ShopProduct>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<FindProductsAtOrAboveLinkSum.Row>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "attempt": "c214a5202ed-qwen4-35b-a3b-api-1",
+  "cell": "c214a5202ed",
+  "input": "external/keycloak-Hibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingIdsByClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CredentialEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindFederatedIdentityByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFederatedIdentityByUserAndProvider.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUserByFederatedIdentityAndRealm.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAlwaysDisplayInConsoleClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClientIdByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClientByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientScopeIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientScopesByProtocol.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CredentialByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetGroupAttributesByNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetGroupIdsByParent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetChildGroupIdsByParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProtocolMapperEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetClientRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchForClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchForRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleIdsFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleIdsByNameContainingFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetChildRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetChildRolesFromParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentByUserAndClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentByUserAndExternalClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentsByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetRealmUserByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByFirstLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUserByServiceAccount.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRealmUsersByAttributeNameAndLongValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserGroupMembershipEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserMemberOf.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserGroupMembership.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserCountInGroups.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userCountInGroups.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "UserRequiredActionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "UserCountInGroups.cs(13,16): error CS1929: 'DbSet<UserGroupMembershipEntity>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<int>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'",
+    "building the EF Core model: InvalidOperationException: The entity type 'ClientAttributeEntity' has multiple properties with the [Key] attribute. Composite primary keys can be configured by placing the [PrimaryKey] attribute on the entity type class, or by using 'HasKey' in 'OnModelCreating'."
+  ],
+  "notes": ["UserCountInGroups.cs does not compile and is left out; the items that do not depend on it are judged"],
+  "repairs": [],
+  "items": []
+}

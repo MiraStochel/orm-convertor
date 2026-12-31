@@ -1,0 +1,61 @@
+{
+  "attempt": "c14252c72a9-qwen4-35b-a3b-api-1",
+  "cell": "c14252c72a9",
+  "input": "benchmark/ldbc-bi18-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person_hasInterest_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_hasInterest_Tag.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi18.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi18",
+      "status": "failed",
+      "expected": 20,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "ArgumentException: Parameter tag does not exist as a named parameter in [SELECT TOP (20) k1.Person1Id AS Person1Id, k2.Person2Id AS Person2Id, COUNT(DISTINCT k1.Person2Id) AS MutualFriendCount\nFROM x_c14252c72a9_qwen4_35b_a3b_api_1_n.Tag AS t\nJOIN x_c14252c72a9_qwen4_35b_a3b_api_1_n.Person_hasInterest_Tag AS i1 ON i1.TagId = t.Id\nJOIN x_c14252c72a9_qwen4_35b_a3b_api_1_n.Person_knows_Person AS k1 ON k1.Person1Id = i1.PersonId\nJOIN x_c14252c72a9_qwen4_35b_a3b_api_1_n.Person_knows_Person AS k2 ON k2.Person1Id = k1.Person2Id\nJOIN x_c14252c72a9_qwen4_35b_a3b_api_1_n.Person_hasInterest_Tag AS i2 ON i2.PersonId = k2.Person2Id AND i2.TagId = t.Id\nWHERE t.Name = @tag\n  AND k2.Person2Id <> k1.Person1Id\n  AND NOT EXISTS (\n      SELECT k3.Person2Id FROM x_c14252c72a9_qwen4_35b_a3b_api_1_n.Person_knows_Person AS k3\n      WHERE k3.Person1Id = k1.Person1Id AND k3.Person2Id = k2.Person2Id)\nGROUP BY k1.Person1Id, k2.Person2Id\nORDER BY MutualFriendCount DESC, k1.Person1Id ASC, k2.Person2Id ASC]",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

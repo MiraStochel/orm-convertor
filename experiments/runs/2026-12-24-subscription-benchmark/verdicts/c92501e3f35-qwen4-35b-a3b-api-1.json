@@ -1,0 +1,49 @@
+{
+  "attempt": "c92501e3f35-qwen4-35b-a3b-api-1",
+  "cell": "c92501e3f35",
+  "input": "benchmark/fiben-q103-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "INDUSTRYSECTORCLASSIFIER.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben103.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben103.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["Fiben103.cs(12,26): error CS0542: 'Fiben103': member names cannot be the same as their enclosing type"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben103",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

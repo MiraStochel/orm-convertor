@@ -1,0 +1,11 @@
+{
+  "note": "GPT-6.2 Sol at the reasoning effort xhigh in OpenAI Codex, the command-line client, under a ChatGPT subscription, run by a person at another site through an open package (PACKAGE.md, The open package): one session of the client per prompt, read-only, its shell tool off, in a folder of the operator, with the instructions, the skill and tool listings and the approved command prefixes of the client in the context. The model and the effort are the operator's word: the client names no version, and the replies name GPT-6 in Codex. No time, tokens or cost came back. Nothing captures what reached the model: its rows are marked unverified context. The effort is not the high of gpt-6-2-sol-api (METHODOLOGY 9), so the producer is compared with a model at high with the effort named. The training cutoff is that of the page of the model, as gpt-6-2-sol-api records it (read 2026-12-22).",
+  "key": "gpt-6-2-sol-subscription-xhigh",
+  "kind": "model",
+  "channel": "subscription",
+  "protocol": "manual",
+  "model": "gpt-6.2-sol",
+  "version": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "trainingCutoff": "2026-06-01"
+}

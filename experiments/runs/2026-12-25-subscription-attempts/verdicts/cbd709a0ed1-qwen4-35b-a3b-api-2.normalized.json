@@ -1,0 +1,142 @@
+{
+  "attempt": "cbd709a0ed1-qwen4-35b-a3b-api-2",
+  "cell": "cbd709a0ed1",
+  "input": "untranslatable/NHibernate-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Payment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PaymentRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsForReview.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersInWeek.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOpenOrderCounts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCardPayments.cs(15,37): error CS0542: 'FindCardPayments': member names cannot be the same as their enclosing type",
+    "FindCardPayments.cs(16,12): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.CardPayment>' to 'System.Collections.Generic.List<Shop.CardPayment>'. An explicit conversion exists (are you missing a cast?)",
+    "FindOpenOrderCounts.cs(14,33): error CS0542: 'FindOpenOrderCounts': member names cannot be the same as their enclosing type",
+    "FindOpenOrderCounts.cs(15,12): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<dynamic>' to 'System.Collections.Generic.List<dynamic>'. An explicit conversion exists (are you missing a cast?)",
+    "FindOrdersInWeek.cs(15,35): error CS0542: 'FindOrdersInWeek': member names cannot be the same as their enclosing type",
+    "FindOrdersInWeek.cs(16,12): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.ShopOrder>' to 'System.Collections.Generic.List<Shop.ShopOrder>'. An explicit conversion exists (are you missing a cast?)",
+    "FindOrdersOfCustomer.cs(16,35): error CS0542: 'FindOrdersOfCustomer': member names cannot be the same as their enclosing type",
+    "FindOrdersOfCustomer.cs(17,12): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.ShopOrder>' to 'System.Collections.Generic.List<Shop.ShopOrder>'. An explicit conversion exists (are you missing a cast?)",
+    "FindPaymentsForReview.cs(17,36): error CS0542: 'FindPaymentsForReview': member names cannot be the same as their enclosing type",
+    "FindPaymentsForReview.cs(18,12): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.PaymentRow>' to 'System.Collections.Generic.List<Shop.PaymentRow>'. An explicit conversion exists (are you missing a cast?)",
+    "FindPaymentsOfOrder.cs(14,36): error CS0542: 'FindPaymentsOfOrder': member names cannot be the same as their enclosing type",
+    "FindPaymentsOfOrder.cs(15,12): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<Shop.PaymentRow>' to 'System.Collections.Generic.List<Shop.PaymentRow>'. An explicit conversion exists (are you missing a cast?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsForReview",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersInWeek",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

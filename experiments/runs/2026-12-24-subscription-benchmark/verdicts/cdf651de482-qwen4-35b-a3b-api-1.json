@@ -1,0 +1,28 @@
+{
+  "attempt": "cdf651de482-qwen4-35b-a3b-api-1",
+  "cell": "cdf651de482",
+  "input": "benchmark/fiben-q130-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben130",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply holds no file",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

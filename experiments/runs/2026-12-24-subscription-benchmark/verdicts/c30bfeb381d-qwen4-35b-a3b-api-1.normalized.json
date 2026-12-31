@@ -1,0 +1,53 @@
+{
+  "attempt": "c30bfeb381d-qwen4-35b-a3b-api-1",
+  "cell": "c30bfeb381d",
+  "input": "benchmark/sede-s401887-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Users.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Users.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede401887.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede401887.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede401887",
+      "status": "agrees",
+      "expected": 47629,
+      "actual": 47629,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT  p.Id, p.Title, p.PostTypeId, p.CreationDate, p.ClosedDate,\np.Score, p.ViewCount, p.AnswerCount, p.Tags,\np.OwnerUserId, p.OwnerDisplayName, owner.Location, owner.Reputation,\nc.Id as AnswerId, c.Score AnswerScore, \nresponseOwner.Id as ResponseOwnerId, \nresponseOwner.DisplayName as ResponseOwnerDisplayName,\nresponseOwner.Location as ResponseOwnerLocation,\nresponseOwner.UpVotes, responseOwner.DownVotes\nfrom x_c30bfeb381d_qwen4_35b_a3b_api_1_n.Posts p\nINNER JOIN x_c30bfeb381d_qwen4_35b_a3b_api_1_n.Posts c ON c.Id=p.AcceptedAnswerId\nINNER JOIN x_c30bfeb381d_qwen4_35b_a3b_api_1_n.Users owner ON p.OwnerUserId=owner.Id\nINNER JOIN x_c30bfeb381d_qwen4_35b_a3b_api_1_n.Users responseOwner ON c.OwnerUserId=responseOwner.Id",
+      "seconds": 3.65,
+      "notes": []
+    }
+  ]
+}

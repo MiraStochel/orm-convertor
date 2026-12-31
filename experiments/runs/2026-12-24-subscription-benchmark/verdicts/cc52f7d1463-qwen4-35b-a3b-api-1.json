@@ -1,0 +1,63 @@
+{
+  "attempt": "cc52f7d1463-qwen4-35b-a3b-api-1",
+  "cell": "cc52f7d1463",
+  "input": "benchmark/ldbc-ic9-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc9.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIc9.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): LdbcSnb.Person_knows_Person"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc9",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): LdbcSnb.Person_knows_Person",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "attempt": "c243eb99112-qwen4-35b-a3b-api-3",
+  "cell": "c243eb99112",
+  "input": "adversarial-model/EFCore-NHibernate-MF1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrdersOfGroup.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersOfGroup.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindSettingValue.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindSettingValue.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLineAmounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineAmounts.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductVersions.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductVersions.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrdersOfGroup",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.[OrderId], u.[Login]\nFROM [x_c243eb99112_qwen4_35b_a3b_api_3_n].[Order] AS o\nINNER JOIN [x_c243eb99112_qwen4_35b_a3b_api_3_n].[User] AS u ON o.[UserId] = u.[UserId]\nINNER JOIN [x_c243eb99112_qwen4_35b_a3b_api_3_n].[Group] AS g ON u.[GroupId] = g.[GroupId]\nWHERE g.[Name] = ?",
+      "seconds": 0.16,
+      "notes": []
+    },
+    {
+      "name": "FindSettingValue",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT s.[Key], s.[Value]\nFROM [x_c243eb99112_qwen4_35b_a3b_api_3_n].[Setting] AS s\nWHERE s.[Key] = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindLineAmounts",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT o.[OrderId], o.[Unit Price] * o.[Quantity] AS [Amount]\nFROM [x_c243eb99112_qwen4_35b_a3b_api_3_n].[Order] AS o",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.[ProductId], p.[Version]\nFROM [x_c243eb99112_qwen4_35b_a3b_api_3_n].[Products] AS p",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

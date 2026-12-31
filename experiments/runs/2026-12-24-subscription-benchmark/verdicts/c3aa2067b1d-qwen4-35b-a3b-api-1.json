@@ -1,0 +1,64 @@
+{
+  "attempt": "c3aa2067b1d-qwen4-35b-a3b-api-1",
+  "cell": "c3aa2067b1d",
+  "input": "benchmark/fiben-q186-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben186.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben186.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, LISTEDSECURITY, PERSON, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben186",
+      "status": "differs",
+      "expected": 42,
+      "actual": 97,
+      "missingRows": [],
+      "extraRows": [
+        ["1", 104199773, "IBM", "International Business Machines Corporation", "Hiroyuke Hallnas"],
+        ["1", 104144741, "IBM", "International Business Machines Corporation", "Jayaram Curthoys"],
+        ["1", 104225956, "IBM", "International Business Machines Corporation", "Gareth Vittorini"],
+        ["1", 104207735, "IBM", "International Business Machines Corporation", "Gareth Vittorini"],
+        ["1", 104189343, "IBM", "International Business Machines Corporation", "Gareth Vittorini"],
+        ["1", 104225398, "IBM", "International Business Machines Corporation", "Felipe Cornard"],
+        ["1", 104192178, "IBM", "International Business Machines Corporation", "Kerryn Ygge"],
+        ["1", 104192105, "IBM", "International Business Machines Corporation", "Kerryn Ygge"],
+        ["1", 104187068, "IBM", "International Business Machines Corporation", "Madanpal Porkaew"],
+        ["1", 104195481, "IBM", "International Business Machines Corporation", "Madanpal Porkaew"]
+      ],
+      "error": null,
+      "sql": "select s1_0.HASTYPE,f1_0.HASACCOUNTNUMBER,l1_0.HASTICKERSYMBOL,l1_0.HASLEGALNAME,p1_0.HASPERSONNAME from x_c3aa2067b1d_qwen4_35b_a3b_api_1.SECURITIESTRANSACTION s1_0,x_c3aa2067b1d_qwen4_35b_a3b_api_1.FINANCIALSERVICEACCOUNT f1_0,x_c3aa2067b1d_qwen4_35b_a3b_api_1.PERSON p1_0,x_c3aa2067b1d_qwen4_35b_a3b_api_1.LISTEDSECURITY l1_0 where s1_0.ISFACILITATEDBY=f1_0.FINANCIALSERVICEACCOUNTID and f1_0.ISMANAGEDBY=p1_0.PERSONID and s1_0.REFERSTO=l1_0.LISTEDSECURITYID and s1_0.HASTYPE='1' and l1_0.HASLEGALNAME='International Business Machines Corporation' and f1_0.HASACCOUNTNUMBER not in (select f2_0.HASACCOUNTNUMBER from x_c3aa2067b1d_qwen4_35b_a3b_api_1.SECURITIESTRANSACTION s2_0,x_c3aa2067b1d_qwen4_35b_a3b_api_1.FINANCIALSERVICEACCOUNT f2_0,x_c3aa2067b1d_qwen4_35b_a3b_api_1.PERSON p2_0,x_c3aa2067b1d_qwen4_35b_a3b_api_1.LISTEDSECURITY l2_0 where s2_0.ISFACILITATEDBY=f2_0.FINANCIALSERVICEACCOUNTID and f2_0.ISMANAGEDBY=p2_0.PERSONID and s2_0.REFERSTO=l2_0.LISTEDSECURITYID and s2_0.HASTYPE='2' and p2_0.HASPERSONNAME=p1_0.HASPERSONNAME and l2_0.HASTICKERSYMBOL=l1_0.HASTICKERSYMBOL)",
+      "seconds": 0.5,
+      "notes": ["0 rows missing and 55 extra in all; the first ten of each are listed"]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "cb80356ac52-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cb80356ac52",
+  "input": "benchmark/ldbc-bi9-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ldbcBi9.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Message, Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi9",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (?) p1_0.id,p1_0.firstname,p1_0.lastname,count_big(distinct m1_0.id),count_big(distinct m2_0.id) from x_cb80356ac52_deepseek_v4_1_flash_1214_api_1.person p1_0,x_cb80356ac52_deepseek_v4_1_flash_1214_api_1.message m1_0,x_cb80356ac52_deepseek_v4_1_flash_1214_api_1.message m2_0 where m1_0.creatorpersonid=p1_0.id and m2_0.rootpostid=m1_0.id and m1_0.parentmessageid is null and m1_0.creationdate>=? and m1_0.creationdate<=? and m2_0.creationdate>=? and m2_0.creationdate<=? group by p1_0.id,p1_0.firstname,p1_0.lastname order by count_big(distinct m2_0.id) desc,p1_0.id",
+      "seconds": 1.56,
+      "notes": []
+    }
+  ]
+}

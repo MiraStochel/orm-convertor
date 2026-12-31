@@ -1,0 +1,89 @@
+{
+  "attempt": "c8cce70a50c-qwen4-35b-a3b-api-1",
+  "cell": "c8cce70a50c",
+  "input": "adversarial-tool/EFCore-Dapper-TF1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderBuyers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPaidBy.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersShippedTo.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId,\n       c.Name AS BuyerName\nFROM x_c8cce70a50c_qwen4_35b_a3b_api_1.Orders AS o\nLEFT JOIN x_c8cce70a50c_qwen4_35b_a3b_api_1.Customers AS c\n    ON o.BuyerCustomerId = c.CustomerId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId,\n       o.Total AS Total\nFROM x_c8cce70a50c_qwen4_35b_a3b_api_1.Orders AS o\nINNER JOIN x_c8cce70a50c_qwen4_35b_a3b_api_1.Customers AS c\n    ON o.PayerCustomerId = c.CustomerId\nWHERE c.Name = @name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId,\n       o.ShipTo_Street AS Street\nFROM x_c8cce70a50c_qwen4_35b_a3b_api_1.Orders AS o\nWHERE o.ShipTo_City = @city",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId,\n       CONCAT(c.Name, ' (', c.City, ')') AS Label\nFROM x_c8cce70a50c_qwen4_35b_a3b_api_1.Customers AS c",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

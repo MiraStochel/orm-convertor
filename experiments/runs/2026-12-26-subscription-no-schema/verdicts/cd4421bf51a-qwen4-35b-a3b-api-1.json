@@ -1,0 +1,240 @@
+{
+  "attempt": "cd4421bf51a-qwen4-35b-a3b-api-1",
+  "cell": "cd4421bf51a",
+  "input": "adversarial-tool/Dapper-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopQueryResults.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderCountsWithSubtotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUpperHalfByPrice.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindRunningQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRunningQuantities.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPreviousOrderDates.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPriceQuartiles.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLatestOrderPerCompany.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindMonthEnds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindMonthEnds.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCustomerLabels.cs(11,45): error CS0542: 'FindCustomerLabels': member names cannot be the same as their enclosing type",
+    "FindLatestOrderPerCompany.cs(13,53): error CS0542: 'FindLatestOrderPerCompany': member names cannot be the same as their enclosing type",
+    "FindMonthEnds.cs(11,45): error CS0542: 'FindMonthEnds': member names cannot be the same as their enclosing type",
+    "FindOrderCountsWithSubtotals.cs(20,58): error CS0542: 'FindOrderCountsWithSubtotals': member names cannot be the same as their enclosing type",
+    "FindOrdersOfCustomer.cs(7,41): error CS0542: 'FindOrdersOfCustomer': member names cannot be the same as their enclosing type",
+    "FindPreviousOrderDates.cs(12,49): error CS0542: 'FindPreviousOrderDates': member names cannot be the same as their enclosing type",
+    "FindPriceQuartiles.cs(12,47): error CS0542: 'FindPriceQuartiles': member names cannot be the same as their enclosing type",
+    "FindProductsMatching.cs(7,44): error CS0542: 'FindProductsMatching': member names cannot be the same as their enclosing type",
+    "FindRunningQuantities.cs(14,51): error CS0542: 'FindRunningQuantities': member names cannot be the same as their enclosing type",
+    "FindUpperHalfByPrice.cs(10,48): error CS0542: 'FindUpperHalfByPrice': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCountsWithSubtotals",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUpperHalfByPrice",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindRunningQuantities",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPreviousOrderDates",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPriceQuartiles",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLatestOrderPerCompany",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindMonthEnds",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

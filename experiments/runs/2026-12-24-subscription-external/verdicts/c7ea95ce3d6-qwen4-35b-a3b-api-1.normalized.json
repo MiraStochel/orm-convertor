@@ -1,0 +1,352 @@
+{
+  "attempt": "c7ea95ce3d6-qwen4-35b-a3b-api-1",
+  "cell": "c7ea95ce3d6",
+  "input": "external/ambari-EclipseLink",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertGroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertTargetEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertCurrentEntityFindAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByClusterMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByDefinitionIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostAndNameMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByNameAndNoHostMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostComponentMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceNameMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindDisabledMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllInClusterMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllEnabledInClusterMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByNameMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceAndComponentMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByIdsMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionEntityFindBySourceTypeMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntityFindAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntityFindAllInClusterMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntityFindByNameInClusterMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntityFindServiceDefaultGroupMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupEntityFindByIdsMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterWithStateMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBetweenDatesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBeforeDateMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllIdsInClusterBeforeDateMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterAfterDateMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryEntityFindHistoryIdsByDefinitionIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntityFindAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntityFindByStateMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntityFindByUuidMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeEntityFindByHistoryIdsMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntityFindAllMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntityFindAllGlobalMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntityFindByNameMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetEntityFindByIdsMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentEntityFindAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByClusterMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByDefinitionIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostAndNameMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByNameAndNoHostMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostComponentMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceNameMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindDisabledMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllInClusterMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllEnabledInClusterMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByNameMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceAndComponentMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByIdsMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindBySourceTypeMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllInClusterMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByNameInClusterMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindServiceDefaultGroupMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByIdsMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterWithStateMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBetweenDatesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBeforeDateMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllIdsInClusterBeforeDateMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterAfterDateMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindHistoryIdsByDefinitionIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByStateMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByUuidMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByHistoryIdsMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllGlobalMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByNameMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByIdsMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

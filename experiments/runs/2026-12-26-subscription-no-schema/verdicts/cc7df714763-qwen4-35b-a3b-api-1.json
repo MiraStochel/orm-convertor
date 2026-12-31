@@ -1,0 +1,236 @@
+{
+  "attempt": "cc7df714763-qwen4-35b-a3b-api-1",
+  "cell": "cc7df714763",
+  "input": "external/ambari-EclipseLink",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertGroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertTargetEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertCurrentEntity.FindAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByDefinitionId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByService.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByHostAndName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByNameAndNoHost.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByHostComponent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByHost.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindByServiceName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertCurrentEntity.FindDisabled.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindAllInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindAllEnabledInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindByService.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindByServiceAndComponent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindByIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertDefinitionEntity.FindBySourceType.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.FindAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.FindAllInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.FindByNameInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.FindServiceDefaultGroup.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertGroupEntity.FindByIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindAllInCluster.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindAllInClusterWithState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindAllInClusterBetweenDates.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindAllInClusterBeforeDate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindAllIdsInClusterBeforeDate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindAllInClusterAfterDate.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertHistoryEntity.FindHistoryIdsByDefinitionId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.FindAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.FindByState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.FindByUuid.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertNoticeEntity.FindByHistoryIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.FindAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.FindAllGlobal.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.FindByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlertTargetEntity.FindByIds.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "AlertCurrentEntity.FindAll.cs(24,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByCluster.cs(26,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByDefinitionId.cs(26,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByHost.cs(26,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByHostAndName.cs(29,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByHostComponent.cs(28,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByNameAndNoHost.cs(29,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByService.cs(29,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindByServiceName.cs(26,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertCurrentEntity.FindDisabled.cs(26,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertCurrentEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertCurrentEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindAll.cs(32,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindAllEnabledInCluster.cs(34,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindAllInCluster.cs(33,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindByIds.cs(33,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindByName.cs(34,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindByService.cs(34,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindByServiceAndComponent.cs(35,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertDefinitionEntity.FindBySourceType.cs(34,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertDefinitionEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertGroupEntity.FindAll.cs(20,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertGroupEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertGroupEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertGroupEntity.FindAllInCluster.cs(21,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertGroupEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertGroupEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertGroupEntity.FindByIds.cs(21,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertGroupEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertGroupEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertGroupEntity.FindByNameInCluster.cs(22,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertGroupEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertGroupEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertGroupEntity.FindServiceDefaultGroup.cs(23,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertGroupEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertGroupEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindAll.cs(26,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertHistoryEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertHistoryEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindAllIdsInClusterBeforeDate.cs(17,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<long>' to 'System.Collections.Generic.List<long>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindAllInCluster.cs(27,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertHistoryEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertHistoryEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindAllInClusterAfterDate.cs(28,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertHistoryEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertHistoryEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindAllInClusterBeforeDate.cs(28,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertHistoryEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertHistoryEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindAllInClusterBetweenDates.cs(28,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertHistoryEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertHistoryEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindAllInClusterWithState.cs(28,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertHistoryEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertHistoryEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertHistoryEntity.FindHistoryIdsByDefinitionId.cs(17,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<long>' to 'System.Collections.Generic.List<long>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertNoticeEntity.FindAll.cs(19,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertNoticeEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertNoticeEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertNoticeEntity.FindByHistoryIds.cs(20,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertNoticeEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertNoticeEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertNoticeEntity.FindByState.cs(21,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertNoticeEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertNoticeEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertNoticeEntity.FindByUuid.cs(20,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertNoticeEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertNoticeEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertTargetEntity.FindAll.cs(22,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertTargetEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertTargetEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertTargetEntity.FindAllGlobal.cs(23,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertTargetEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertTargetEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertTargetEntity.FindByIds.cs(23,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertTargetEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertTargetEntity>'. An explicit conversion exists (are you missing a cast?)",
+    "AlertTargetEntity.FindByName.cs(23,16): error CS0266: Cannot implicitly convert type 'System.Collections.Generic.IEnumerable<org.apache.ambari.server.orm.entities.AlertTargetEntity>' to 'System.Collections.Generic.List<org.apache.ambari.server.orm.entities.AlertTargetEntity>'. An explicit conversion exists (are you missing a cast?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

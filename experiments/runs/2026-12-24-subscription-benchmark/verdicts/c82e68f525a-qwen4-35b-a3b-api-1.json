@@ -1,0 +1,49 @@
+{
+  "attempt": "c82e68f525a-qwen4-35b-a3b-api-1",
+  "cell": "c82e68f525a",
+  "input": "benchmark/ldbc-ic13-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc13.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Person, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc13",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near ':'.\nError Code: 102\nCall: WITH Step AS (\n    SELECT k.Person1Id AS FromPersonId, k.Person2Id AS ToPersonId, 1 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person_knows_Person AS k\n    UNION ALL\n    SELECT p.Id AS FromPersonId, p.Id AS ToPersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p),\nL0 AS (\n    SELECT p.Id AS PersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\n    WHERE p.Id = :person1Id),\nL1 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L0 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL2 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L1 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL3 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L2 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL4 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L3 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL5 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L4 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId)\nSELECT COALESCE(l.Steps, -1) AS ShortestPathLength\nFROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\nLEFT JOIN L5 AS l ON l.PersonId = p.Id\nWHERE p.Id = :person2Id\n\nQuery: DataReadQuery(sql=\"WITH Step AS (\n    SELECT k.Person1Id AS FromPersonId, k.Person2Id AS ToPersonId, 1 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person_knows_Person AS k\n    UNION ALL\n    SELECT p.Id AS FromPersonId, p.Id AS ToPersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p),\nL0 AS (\n    SELECT p.Id AS PersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\n    WHERE p.Id = :person1Id),\nL1 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L0 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL2 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L1 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL3 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L2 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL4 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L3 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL5 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L4 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId)\nSELECT COALESCE(l.Steps, -1) AS ShortestPathLength\nFROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\nLEFT JOIN L5 AS l ON l.PersonId = p.Id\nWHERE p.Id = :person2Id\n\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Incorrect syntax near ':'.\nError Code: 102\nCall: WITH Step AS (\n    SELECT k.Person1Id AS FromPersonId, k.Person2Id AS ToPersonId, 1 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person_knows_Person AS k\n    UNION ALL\n    SELECT p.Id AS FromPersonId, p.Id AS ToPersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p),\nL0 AS (\n    SELECT p.Id AS PersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\n    WHERE p.Id = :person1Id),\nL1 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L0 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL2 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L1 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL3 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L2 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL4 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L3 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL5 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L4 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId)\nSELECT COALESCE(l.Steps, -1) AS ShortestPathLength\nFROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\nLEFT JOIN L5 AS l ON l.PersonId = p.Id\nWHERE p.Id = :person2Id\n\nQuery: DataReadQuery(sql=\"WITH Step AS (\n    SELECT k.Person1Id AS FromPersonId, k.Person2Id AS ToPersonId, 1 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person_knows_Person AS k\n    UNION ALL\n    SELECT p.Id AS FromPersonId, p.Id AS ToPersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p),\nL0 AS (\n    SELECT p.Id AS PersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\n    WHERE p.Id = :person1Id),\nL1 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L0 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL2 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L1 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL3 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L2 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL4 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L3 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL5 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L4 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId)\nSELECT COALESCE(l.Steps, -1) AS ShortestPathLength\nFROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\nLEFT JOIN L5 AS l ON l.PersonId = p.Id\nWHERE p.Id = :person2Id\n\") ---> SQLServerException: Incorrect syntax near ':'. ---> next SQLServerException: Incorrect syntax near ','.",
+      "sql": "WITH Step AS (\n    SELECT k.Person1Id AS FromPersonId, k.Person2Id AS ToPersonId, 1 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person_knows_Person AS k\n    UNION ALL\n    SELECT p.Id AS FromPersonId, p.Id AS ToPersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p),\nL0 AS (\n    SELECT p.Id AS PersonId, 0 AS Steps\n    FROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\n    WHERE p.Id = :person1Id),\nL1 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L0 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL2 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L1 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL3 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L2 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL4 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L3 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId),\nL5 AS (\n    SELECT s.ToPersonId AS PersonId, MIN(l.Steps + s.Steps) AS Steps\n    FROM L4 AS l\n    JOIN Step AS s ON s.FromPersonId = l.PersonId\n    GROUP BY s.ToPersonId)\nSELECT COALESCE(l.Steps, -1) AS ShortestPathLength\nFROM x_c82e68f525a_qwen4_35b_a3b_api_1.Person AS p\nLEFT JOIN L5 AS l ON l.PersonId = p.Id\nWHERE p.Id = :person2Id",
+      "seconds": 0.24,
+      "notes": []
+    }
+  ]
+}

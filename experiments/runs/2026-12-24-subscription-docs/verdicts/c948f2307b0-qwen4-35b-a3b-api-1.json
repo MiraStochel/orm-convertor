@@ -1,0 +1,65 @@
+{
+  "attempt": "c948f2307b0-qwen4-35b-a3b-api-1",
+  "cell": "c948f2307b0",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["FindProductsMatching.query.cs(20,37): error CS0542: 'FindProductsMatching': member names cannot be the same as their enclosing type"],
+  "notes": ["FindProductsMatching.query.cs does not compile and is left out; the items that do not depend on it are judged"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [t].[CompanyId],\n       [t].[OrderId],\n       [t].[LineNumber],\n       [t].[ProductId],\n       [t].[Description],\n       [t].[Quantity],\n       [t].[UnitPrice]\nFROM (\n    SELECT [ol].[CompanyId],\n           [ol].[OrderId],\n           [ol].[LineNumber],\n           [ol].[ProductId],\n           [ol].[Description],\n           [ol].[Quantity],\n           [ol].[UnitPrice],\n           ROW_NUMBER() OVER (\n               PARTITION BY [ol].[ProductId]\n               ORDER BY [ol].[UnitPrice] DESC, [ol].[CompanyId] ASC, [ol].[OrderId] ASC, [ol].[LineNumber] ASC\n           ) AS [__row_number__]\n    FROM [x_c948f2307b0_qwen4_35b_a3b_api_1].[ShopOrderLines] AS [ol]\n) AS [t]\nWHERE [t].[__row_number__] = 1\nORDER BY [t].[ProductId];",
+      "seconds": 0.01,
+      "notes": ["the method is FindMostExpensiveLinePerProduct.FindMostExpensiveLinePerProductQuery"]
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "failed",
+      "expected": 0,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindProductsMatching.query.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindProductsMatching.query.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

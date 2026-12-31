@@ -1,0 +1,317 @@
+{
+  "attempt": "cb706197e76-gpt-6-2-sol-subscription-xhigh-1",
+  "cell": "cb706197e76",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SupportingEntities.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "JPetStore.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetSequence.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT s.username AS [username],\n       a.email AS [email],\n       a.firstname AS [firstName],\n       a.lastname AS [lastName],\n       a.status AS [status],\n       a.addr1 AS [address1],\n       a.addr2 AS [address2],\n       a.city AS [city],\n       a.state AS [state],\n       a.zip AS [zip],\n       a.country AS [country],\n       a.phone AS [phone],\n       p.langpref AS [languagePreference],\n       p.favcategory AS [favouriteCategoryId],\n       CAST(COALESCE(p.mylistopt, 0) AS bit) AS [listOption],\n       CAST(COALESCE(p.banneropt, 0) AS bit) AS [bannerOption],\n       b.bannername AS [bannerName]\nFROM [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[account] a\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[signon] s ON s.username = a.userid\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[profile] p ON p.userid = a.userid\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[bannerdata] b ON b.favcategory = p.favcategory\nWHERE a.userid = ?",
+      "seconds": 0.15,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT s.username AS [username],\n       a.email AS [email],\n       a.firstname AS [firstName],\n       a.lastname AS [lastName],\n       a.status AS [status],\n       a.addr1 AS [address1],\n       a.addr2 AS [address2],\n       a.city AS [city],\n       a.state AS [state],\n       a.zip AS [zip],\n       a.country AS [country],\n       a.phone AS [phone],\n       p.langpref AS [languagePreference],\n       p.favcategory AS [favouriteCategoryId],\n       CAST(COALESCE(p.mylistopt, 0) AS bit) AS [listOption],\n       CAST(COALESCE(p.banneropt, 0) AS bit) AS [bannerOption],\n       b.bannername AS [bannerName]\nFROM [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[account] a\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[signon] s ON s.username = a.userid\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[profile] p ON p.userid = a.userid\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[bannerdata] b ON b.favcategory = p.favcategory\nWHERE a.userid = ?\n  AND s.[password] = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_4_, category0_.name as name2_4_, category0_.descn as descn3_4_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[category] category0_ where category0_.catid=?",
+      "seconds": 0.23,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_4_, category0_.name as name2_4_, category0_.descn as descn3_4_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[category] category0_",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemid as itemid1_7_, product1_.productid as productid1_5_1_, item0_.listprice as listprice2_7_, item0_.unitcost as unitcost3_7_, item0_.status as status4_7_, item0_.attr1 as attr5_7_, item0_.attr2 as attr6_7_, item0_.attr3 as attr7_7_, item0_.attr4 as attr8_7_, item0_.attr5 as attr9_7_, item0_.productid as productid10_7_, coalesce(item0_.supplier, 0) as formula0_, product1_.category as category2_5_1_, product1_.name as name3_5_1_, product1_.descn as descn4_5_1_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[item] item0_ inner join x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[product] product1_ on item0_.productid=product1_.productid where item0_.productid=?",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.itemid AS [itemId],\n       i.listprice AS [listPrice],\n       i.unitcost AS [unitCost],\n       COALESCE(i.supplier, 0) AS [supplierId],\n       i.status AS [status],\n       i.attr1 AS [attribute1],\n       i.attr2 AS [attribute2],\n       i.attr3 AS [attribute3],\n       i.attr4 AS [attribute4],\n       i.attr5 AS [attribute5],\n       v.qty AS [quantity],\n       i.productid AS [productId],\n       p.name AS [productName],\n       p.descn AS [productDescription],\n       p.category AS [productCategoryId]\nFROM [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[item] i\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[inventory] v ON v.itemid = i.itemid\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[product] p ON p.productid = i.productid\nWHERE i.itemid = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select inventory0_.qty as col_0_0_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[inventory] inventory0_ where inventory0_.itemid=?",
+      "seconds": 0.2,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select lineitem0_.orderid as orderid1_9_, lineitem0_.linenum as linenum2_9_, lineitem0_.itemid as itemid3_9_, lineitem0_.quantity as quantity4_9_, lineitem0_.unitprice as unitprice5_9_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[lineitem] lineitem0_ where lineitem0_.orderid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.billaddr1 AS [billAddress1],\n       o.billaddr2 AS [billAddress2],\n       o.billcity AS [billCity],\n       o.billcountry AS [billCountry],\n       o.billstate AS [billState],\n       o.billtofirstname AS [billToFirstName],\n       o.billtolastname AS [billToLastName],\n       o.billzip AS [billZip],\n       o.shipaddr1 AS [shipAddress1],\n       o.shipaddr2 AS [shipAddress2],\n       o.shipcity AS [shipCity],\n       o.shipcountry AS [shipCountry],\n       o.shipstate AS [shipState],\n       o.shiptofirstname AS [shipToFirstName],\n       o.shiptolastname AS [shipToLastName],\n       o.shipzip AS [shipZip],\n       o.cardtype AS [cardType],\n       o.courier AS [courier],\n       o.creditcard AS [creditCard],\n       o.exprdate AS [expiryDate],\n       o.locale AS [locale],\n       o.orderdate AS [orderDate],\n       o.orderid AS [orderId],\n       o.totalprice AS [totalPrice],\n       o.userid AS [username],\n       s.status AS [status]\nFROM [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[orders] o\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[orderstatus] s ON s.orderid = o.orderid\nWHERE o.orderid = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.billaddr1 AS [billAddress1],\n       o.billaddr2 AS [billAddress2],\n       o.billcity AS [billCity],\n       o.billcountry AS [billCountry],\n       o.billstate AS [billState],\n       o.billtofirstname AS [billToFirstName],\n       o.billtolastname AS [billToLastName],\n       o.billzip AS [billZip],\n       o.shipaddr1 AS [shipAddress1],\n       o.shipaddr2 AS [shipAddress2],\n       o.shipcity AS [shipCity],\n       o.shipcountry AS [shipCountry],\n       o.shipstate AS [shipState],\n       o.shiptofirstname AS [shipToFirstName],\n       o.shiptolastname AS [shipToLastName],\n       o.shipzip AS [shipZip],\n       o.cardtype AS [cardType],\n       o.courier AS [courier],\n       o.creditcard AS [creditCard],\n       o.exprdate AS [expiryDate],\n       o.locale AS [locale],\n       o.orderdate AS [orderDate],\n       o.orderid AS [orderId],\n       o.totalprice AS [totalPrice],\n       o.userid AS [username],\n       s.status AS [status]\nFROM [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[orders] o\nINNER JOIN [x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1].[orderstatus] s ON s.orderid = o.orderid\nWHERE o.userid = ?\nORDER BY o.orderdate",
+      "seconds": 0.05,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.category as category2_5_, product0_.name as name3_5_, product0_.descn as descn4_5_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[product] product0_ where product0_.productid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.category as category2_5_, product0_.name as name3_5_, product0_.descn as descn4_5_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[product] product0_ where product0_.category=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_5_, product0_.category as category2_5_, product0_.name as name3_5_, product0_.descn as descn4_5_ from x_cb706197e76_gpt_6_2_sol_subscription_xhigh_1.[product] product0_ where lower(product0_.name) like ?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

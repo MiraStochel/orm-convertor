@@ -1,0 +1,57 @@
+{
+  "attempt": "ca27fe00123-deepseek-v4-1-flash-1214-api-1",
+  "cell": "ca27fe00123",
+  "input": "benchmark/fiben-q116-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben116.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "fiben116.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "Fiben116.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, LISTEDSECURITY, PERSON, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben116",
+      "status": "agrees",
+      "expected": 184,
+      "actual": 184,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName,\n       oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol,\n       oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName,\n       oSecuritiesTransaction.HASTYPE AS oSecuritiesTransaction_hasType,\n       oSecuritiesTransaction.HASSETTLEMENTDATE AS oSecuritiesTransaction_hasSettlementDate,\n       oSecuritiesTransaction.HASCOUNT AS oSecuritiesTransaction_hasCount\nFROM x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.SECURITIESTRANSACTION oSecuritiesTransaction\nINNER JOIN x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oListedSecurity\n    ON oSecuritiesTransaction.REFERSTO = oListedSecurity.LISTEDSECURITYID\nINNER JOIN x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT FinancialServiceAccount1\n    ON oSecuritiesTransaction.ISFACILITATEDBY = FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.PERSON oPerson\n    ON FinancialServiceAccount1.ISOWNEDBY = oPerson.PERSONID\nWHERE oSecuritiesTransaction.HASTYPE = '1'\n  AND oSecuritiesTransaction.HASSETTLEMENTDATE >= '2016-01-01 00:00:00.000'\n  AND oSecuritiesTransaction.HASSETTLEMENTDATE <= '2016-12-31 23:59:00.000'\n  AND oListedSecurity.HASLEGALNAME IN (\n      SELECT oInnerListedSecurity.HASLEGALNAME\n      FROM x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.SECURITIESTRANSACTION oInnerSecuritiesTransaction\n      INNER JOIN x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oInnerListedSecurity\n          ON oInnerSecuritiesTransaction.REFERSTO = oInnerListedSecurity.LISTEDSECURITYID\n      INNER JOIN x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT innerFinancialServiceAccount1\n          ON oInnerSecuritiesTransaction.ISFACILITATEDBY = innerFinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n      INNER JOIN x_ca27fe00123_deepseek_v4_1_flash_1214_api_1_n.PERSON oInnerPerson\n          ON innerFinancialServiceAccount1.ISOWNEDBY = oInnerPerson.PERSONID\n      WHERE oInnerSecuritiesTransaction.HASTYPE = '1'\n        AND oInnerPerson.HASPERSONNAME = 'Koji Lucas'\n        AND oInnerSecuritiesTransaction.HASSETTLEMENTDATE >= '2016-01-01 00:00:00.000'\n        AND oInnerSecuritiesTransaction.HASSETTLEMENTDATE <= '2016-12-31 23:59:00.000'\n  )",
+      "seconds": 0.19,
+      "notes": []
+    }
+  ]
+}

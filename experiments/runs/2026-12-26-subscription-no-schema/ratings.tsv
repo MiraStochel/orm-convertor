@@ -159,3 +159,177 @@ c04a7532392-claude-opus-5-6-subscription-1	FindPremiumProducts	differs	r2	yes	Th
 c4a7e151055-claude-opus-5-6-subscription-1	FindOrdersSince	differs	r2	yes	If the application enables the filter elsewhere, the query lacks the condition CompanyId = @companyId and would expose rows of other tenants; the prescribed signature has no parameter for it.
 cb5b271a69e-claude-opus-5-6-subscription-1	FindPaymentsForReview	differs	r2	yes	This is a guess; if the real threshold differs, the query returns the wrong rows.
 cb5b271a69e-claude-opus-5-6-subscription-1	FindOrdersInWeek	differs	r2	yes	MISSING INPUT, must be checked - week(): as far as I know, the SQL Server dialects of NHibernate register no HQL function week, and T-SQL has no function of that name, so the application presumably registers it in a custom dialect that the input does not show.
+c745bec1e5f-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r1	no	
+c745bec1e5f-qwen4-35b-a3b-api-1	findCarriers	differs	r1	no	
+cd302a573aa-deepseek-v4-1-flash-1214-api-1	findTicketsSoldAt	differs	r1	no	
+cd302a573aa-deepseek-v4-1-flash-1214-api-1	findEventsWithGroupBookings	differs	r1	no	
+cd302a573aa-qwen4-35b-a3b-api-1	findTicketsSoldAt	differs	r1	no	
+cd302a573aa-qwen4-35b-a3b-api-1	findMembersFromPilsen	differs	r1	no	
+cd302a573aa-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r1	no	
+c99d6af0ef5-deepseek-v4-1-flash-1214-api-1	FindPaymentsSince	differs	r1	no	
+c99d6af0ef5-deepseek-v4-1-flash-1214-api-1	FindPayersAt	differs	r1	no	
+c99d6af0ef5-qwen4-35b-a3b-api-1	FindPaymentsSince	differs	r1	no	
+c99d6af0ef5-qwen4-35b-a3b-api-1	FindPayersAt	differs	r1	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeOrders	differs	r1	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r1	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallOrders	differs	r1	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r1	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindCustomersWithLargeOrders	differs	r1	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindProductsInBulkLines	differs	r1	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindCustomersWithSmallOrders	differs	r1	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindCustomersBuyingChisels	differs	r1	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindOrdersPlacedSince	differs	r1	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindOrdersPlacedAt	differs	r1	no	
+c8d67d9940d-deepseek-v4-1-flash-1214-api-1	FindCustomerLabels	differs	r1	no	
+c8d67d9940d-deepseek-v4-1-flash-1214-api-1	FindCustomersByLabel	differs	r1	no	
+c8d67d9940d-deepseek-v4-1-flash-1214-api-1	FindDisplayNames	differs	r1	no	
+c8d67d9940d-qwen4-35b-a3b-api-1	FindCustomerLabels	differs	r1	yes	This is a judgement call: if Hibernate instead rendered a NULL-propagating concatenation, the three queries that touch Notes would differ for rows with NULL notes.
+c8d67d9940d-qwen4-35b-a3b-api-1	FindParentSumByName	differs	r1	no	
+c8d67d9940d-qwen4-35b-a3b-api-1	FindCustomersByLabel	differs	r1	yes	This is a judgement call: if Hibernate instead rendered a NULL-propagating concatenation, the three queries that touch Notes would differ for rows with NULL notes.
+c8d67d9940d-qwen4-35b-a3b-api-1	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c8d67d9940d-qwen4-35b-a3b-api-1	FindDisplayNames	differs	r1	yes	This is a judgement call: if Hibernate instead rendered a NULL-propagating concatenation, the three queries that touch Notes would differ for rows with NULL notes.
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findProductsWithCheapLines	differs	r1	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findPremiumOrders	differs	r1	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findCarrierCodes	differs	r1	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r1	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findProductsWithCheapLines	differs	r1	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findPremiumOrders	differs	r1	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findCarrierCodes	differs	r1	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findCarriers	differs	r1	no	
+cd7b94e6772-deepseek-v4-1-flash-1214-api-1	findEventsWithGroupBookings	differs	r1	no	
+cd7b94e6772-deepseek-v4-1-flash-1214-api-1	findTicketHolders	differs	r1	no	
+cd7b94e6772-deepseek-v4-1-flash-1214-api-1	findRegularBuyers	differs	r1	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r1	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findTicketHolders	differs	r1	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findRegularBuyers	differs	r1	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findFeaturedNames	differs	r1	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findAverageSeats	differs	r1	yes	FindAverageSeats: AVG over an int column is assumed to yield a Double in both providers (SQL Server AVG over an integral type returns float), and the events with no tickets are excluded by the inner join in both.
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeInvoices	differs	r1	no	
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r1	no	
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallInvoices	differs	r1	no	
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r1	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindLineTotals	differs	r1	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindOrderTotals	differs	r1	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindDepartmentsBesideBranch	differs	r1	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindTopLineValues	differs	r1	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindInstallments	differs	r1	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindLineTotals	differs	r1	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindOrderTotals	differs	r1	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindDepartmentsBesideBranch	differs	r1	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindTopLineValues	differs	r1	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindInstallments	differs	r1	no	
+c19ef206974-deepseek-v4-1-flash-1214-api-1	FindItemCodes	differs	r1	no	
+c19ef206974-qwen4-35b-a3b-api-1	FindItemCodes	differs	r1	no	
+ccd4e26c99f-qwen4-35b-a3b-api-1	FindCustomerLabels	differs	r1	yes	The T-SQL + operator was chosen (not CONCAT), so with CONCAT_NULL_YIELDS_NULL ON a NULL City yields a NULL Label; this only differs from a CONCAT-based translation for customers whose City is NULL.
+c451a7ce6d6-qwen4-35b-a3b-api-1	FindNicknames	differs	r1	no	
+cb5bf9fc030-deepseek-v4-1-flash-1214-api-1	FindOrderCounts	differs	r1	no	
+cb5bf9fc030-qwen4-35b-a3b-api-1	FindOrderCounts	differs	r1	no	
+c206094816b-deepseek-v4-1-flash-1214-api-1	FindDeliveredShipments	differs	r1	yes	ShipmentStatus was referenced but not declared in the supplied input. It is assumed to be an EF Core integer-mapped enum ordered as Pending = 0, Shipped = 1, Delivered = 2.
+c206094816b-deepseek-v4-1-flash-1214-api-1	FindUnshippedShipments	differs	r1	yes	ShipmentStatus was referenced but not declared in the supplied input. It is assumed to be an EF Core integer-mapped enum ordered as Pending = 0, Shipped = 1, Delivered = 2.
+c206094816b-deepseek-v4-1-flash-1214-api-1	FindRecentOrders	differs	r1	yes	No global query filters or value converters are assumed beyond what appears in the supplied code; IgnoreQueryFilters in FindAllOrdersOfCustomer therefore contributes no additional predicate, and other queries have no implicit filters.
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r1	no	
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_1	differs	r1	no	
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_2	differs	r1	no	
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	r1	yes	The custom Page(page, size) extension is assumed to be one-based pagination using Skip((page - 1) * size).Take(size).
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold was not supplied in the input, so its value is assumed to be 100m.
+c4a7e151055-deepseek-v4-1-flash-1214-api-1	FindOrdersSince	differs	r1	yes	The tenant filter on ShopOrder is assumed to be disabled because the supplied repositories never enable it; therefore no implicit CompanyId filter is added.
+c4a7e151055-deepseek-v4-1-flash-1214-api-1	FindCustomerByEmail	differs	r1	yes	The implementation of Shop.Infrastructure.EncryptedStringType was not supplied. The translation assumes the mapped Email value can be compared directly with the supplied string and materialized as a string at the SQL boundary, without a separate encryption or decryption step.
+c4a7e151055-deepseek-v4-1-flash-1214-api-1	FindClearanceProducts	differs	r1	yes	The supplied mapping does not define the named query ShopProduct.Clearance. It is assumed to select discontinued products whose UnitPrice is less than or equal to maxPrice.
+c4a7e151055-qwen4-35b-a3b-api-1	FindOrdersSince	differs	r1	yes	The \"tenant\" filter (CompanyId = :companyId) is a Hibernate filter that no translated method enables, so it is not applied anywhere.
+c4a7e151055-qwen4-35b-a3b-api-1	FindCustomerByEmail	differs	r1	yes	No decryption infrastructure is available to Dapper code, and no type handler may be registered, so the column is read as a plain string; this assumes the value returned by the column is the value the source method yields (i.e. the encryption layer is out of scope of the translation).
+c4a7e151055-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	r1	yes	The named query \"ShopProduct.Clearance\" is not defined in the supplied mapping file, so its body was invented.
+cb5b271a69e-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r1	yes	The mapping defines a string discriminator but no subclass elements. CardPayment rows are therefore assumed to use the default discriminator spelling 'CardPayment', or the fully qualified default 'Shop.CardPayment'; the SQL accepts either.
+cb5b271a69e-deepseek-v4-1-flash-1214-api-1	FindPaymentsForReview	differs	r1	yes	PaymentLimits.ReviewThreshold is not defined in the supplied input; its value is assumed to be 1000m.
+cb5b271a69e-deepseek-v4-1-flash-1214-api-1	FindOrdersInWeek	differs	r1	no	
+cb5b271a69e-qwen4-35b-a3b-api-1	FindCardPayments	differs	r1	yes	I assumed the stored discriminator values are the entity simple names, so 'from CardPayment' becomes ... WHERE PaymentType = 'CardPayment'; 'from Payment' (FindPaymentsForReview, FindPaymentsOfOrder) selects every row of Payments with no discriminator filter, as Hibernate does for a polymorphic query on the root.
+cb5b271a69e-qwen4-35b-a3b-api-1	FindPaymentsForReview	differs	r1	yes	The constant PaymentLimits.ReviewThreshold used by FindPaymentsForReview is not part of the supplied sources, so its value is unknown. I assumed 100.00 and kept it as a private const inside the FindPaymentsForReview query class, sent to the server under the source parameter name @limit.
+cb5b271a69e-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	r1	yes	week(o.PlacedAt) was assumed to be rendered by NHibernate for SQL Server as DATEPART(WEEK, PlacedAt); the comparison is therefore DATEPART(WEEK, o.PlacedAt) = @week, evaluated with the session's DATEFIRST 7 and the server's week-numbering rules.
+c745bec1e5f-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r2	no	
+c745bec1e5f-qwen4-35b-a3b-api-1	findCarriers	differs	r2	no	
+cd302a573aa-deepseek-v4-1-flash-1214-api-1	findTicketsSoldAt	differs	r2	no	
+cd302a573aa-deepseek-v4-1-flash-1214-api-1	findEventsWithGroupBookings	differs	r2	no	
+cd302a573aa-qwen4-35b-a3b-api-1	findTicketsSoldAt	differs	r2	no	
+cd302a573aa-qwen4-35b-a3b-api-1	findMembersFromPilsen	differs	r2	no	
+cd302a573aa-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r2	no	
+c99d6af0ef5-deepseek-v4-1-flash-1214-api-1	FindPaymentsSince	differs	r2	no	
+c99d6af0ef5-deepseek-v4-1-flash-1214-api-1	FindPayersAt	differs	r2	no	
+c99d6af0ef5-qwen4-35b-a3b-api-1	FindPaymentsSince	differs	r2	no	
+c99d6af0ef5-qwen4-35b-a3b-api-1	FindPayersAt	differs	r2	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeOrders	differs	r2	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r2	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallOrders	differs	r2	no	
+c73edf0f565-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r2	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindCustomersWithLargeOrders	differs	r2	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindProductsInBulkLines	differs	r2	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindCustomersWithSmallOrders	differs	r2	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindCustomersBuyingChisels	differs	r2	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindOrdersPlacedSince	differs	r2	no	
+c73edf0f565-qwen4-35b-a3b-api-1	FindOrdersPlacedAt	differs	r2	no	
+c8d67d9940d-deepseek-v4-1-flash-1214-api-1	FindCustomerLabels	differs	r2	no	
+c8d67d9940d-deepseek-v4-1-flash-1214-api-1	FindCustomersByLabel	differs	r2	no	
+c8d67d9940d-deepseek-v4-1-flash-1214-api-1	FindDisplayNames	differs	r2	no	
+c8d67d9940d-qwen4-35b-a3b-api-1	FindCustomerLabels	differs	r2	yes	This is a judgement call: if Hibernate instead rendered a NULL-propagating concatenation, the three queries that touch Notes would differ for rows with NULL notes.
+c8d67d9940d-qwen4-35b-a3b-api-1	FindParentSumByName	differs	r2	no	
+c8d67d9940d-qwen4-35b-a3b-api-1	FindCustomersByLabel	differs	r2	yes	This is a judgement call: if Hibernate instead rendered a NULL-propagating concatenation, the three queries that touch Notes would differ for rows with NULL notes.
+c8d67d9940d-qwen4-35b-a3b-api-1	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c8d67d9940d-qwen4-35b-a3b-api-1	FindDisplayNames	differs	r2	yes	This is a judgement call: if Hibernate instead rendered a NULL-propagating concatenation, the three queries that touch Notes would differ for rows with NULL notes.
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findProductsWithCheapLines	differs	r2	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findPremiumOrders	differs	r2	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findCarrierCodes	differs	r2	no	
+c6d0b41febd-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r2	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findProductsWithCheapLines	differs	r2	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findPremiumOrders	differs	r2	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findCarrierCodes	differs	r2	no	
+c6d0b41febd-qwen4-35b-a3b-api-1	findCarriers	differs	r2	no	
+cd7b94e6772-deepseek-v4-1-flash-1214-api-1	findEventsWithGroupBookings	differs	r2	no	
+cd7b94e6772-deepseek-v4-1-flash-1214-api-1	findTicketHolders	differs	r2	no	
+cd7b94e6772-deepseek-v4-1-flash-1214-api-1	findRegularBuyers	differs	r2	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r2	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findTicketHolders	differs	r2	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findRegularBuyers	differs	r2	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findFeaturedNames	differs	r2	no	
+cd7b94e6772-qwen4-35b-a3b-api-1	findAverageSeats	differs	r2	yes	FindAverageSeats: AVG over an int column is assumed to yield a Double in both providers (SQL Server AVG over an integral type returns float), and the events with no tickets are excluded by the inner join in both.
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeInvoices	differs	r2	no	
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r2	no	
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallInvoices	differs	r2	no	
+c587059ceb5-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r2	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindLineTotals	differs	r2	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindOrderTotals	differs	r2	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindDepartmentsBesideBranch	differs	r2	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindTopLineValues	differs	r2	no	
+c6fb94862c9-deepseek-v4-1-flash-1214-api-1	FindInstallments	differs	r2	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindLineTotals	differs	r2	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindOrderTotals	differs	r2	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindDepartmentsBesideBranch	differs	r2	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindTopLineValues	differs	r2	no	
+c6fb94862c9-qwen4-35b-a3b-api-1	FindInstallments	differs	r2	no	
+c19ef206974-deepseek-v4-1-flash-1214-api-1	FindItemCodes	differs	r2	no	
+c19ef206974-qwen4-35b-a3b-api-1	FindItemCodes	differs	r2	no	
+ccd4e26c99f-qwen4-35b-a3b-api-1	FindCustomerLabels	differs	r2	yes	The T-SQL + operator was chosen (not CONCAT), so with CONCAT_NULL_YIELDS_NULL ON a NULL City yields a NULL Label; this only differs from a CONCAT-based translation for customers whose City is NULL.
+c451a7ce6d6-qwen4-35b-a3b-api-1	FindNicknames	differs	r2	no	
+cb5bf9fc030-deepseek-v4-1-flash-1214-api-1	FindOrderCounts	differs	r2	no	
+cb5bf9fc030-qwen4-35b-a3b-api-1	FindOrderCounts	differs	r2	no	
+c206094816b-deepseek-v4-1-flash-1214-api-1	FindDeliveredShipments	differs	r2	yes	ShipmentStatus was referenced but not declared in the supplied input. It is assumed to be an EF Core integer-mapped enum ordered as Pending = 0, Shipped = 1, Delivered = 2.
+c206094816b-deepseek-v4-1-flash-1214-api-1	FindUnshippedShipments	differs	r2	yes	ShipmentStatus was referenced but not declared in the supplied input. It is assumed to be an EF Core integer-mapped enum ordered as Pending = 0, Shipped = 1, Delivered = 2.
+c206094816b-deepseek-v4-1-flash-1214-api-1	FindRecentOrders	differs	r2	yes	No global query filters or value converters are assumed beyond what appears in the supplied code; IgnoreQueryFilters in FindAllOrdersOfCustomer therefore contributes no additional predicate, and other queries have no implicit filters.
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r2	no	
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_1	differs	r2	no	
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_2	differs	r2	no	
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	r2	yes	The custom Page(page, size) extension is assumed to be one-based pagination using Skip((page - 1) * size).Take(size).
+c04a7532392-deepseek-v4-1-flash-1214-api-1	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold was not supplied in the input, so its value is assumed to be 100m.
+c4a7e151055-deepseek-v4-1-flash-1214-api-1	FindOrdersSince	differs	r2	yes	The tenant filter on ShopOrder is assumed to be disabled because the supplied repositories never enable it; therefore no implicit CompanyId filter is added.
+c4a7e151055-deepseek-v4-1-flash-1214-api-1	FindCustomerByEmail	differs	r2	yes	The translation assumes the mapped Email value can be compared directly with the supplied string and materialized as a string at the SQL boundary, without a separate encryption or decryption step.
+c4a7e151055-deepseek-v4-1-flash-1214-api-1	FindClearanceProducts	differs	r2	yes	The supplied mapping does not define the named query ShopProduct.Clearance. It is assumed to select discontinued products whose UnitPrice is less than or equal to maxPrice.
+c4a7e151055-qwen4-35b-a3b-api-1	FindOrdersSince	differs	r2	yes	The \"tenant\" filter (CompanyId = :companyId) is a Hibernate filter that no translated method enables, so it is not applied anywhere.
+c4a7e151055-qwen4-35b-a3b-api-1	FindCustomerByEmail	differs	r2	yes	No decryption infrastructure is available to Dapper code, and no type handler may be registered, so the column is read as a plain string; this assumes the value returned by the column is the value the source method yields (i.e. the encryption layer is out of scope of the translation).
+c4a7e151055-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	r2	yes	The named query \"ShopProduct.Clearance\" is not defined in the supplied mapping file, so its body was invented.
+cb5b271a69e-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r2	yes	CardPayment rows are therefore assumed to use the default discriminator spelling 'CardPayment', or the fully qualified default 'Shop.CardPayment'; the SQL accepts either.
+cb5b271a69e-deepseek-v4-1-flash-1214-api-1	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is not defined in the supplied input; its value is assumed to be 1000m.
+cb5b271a69e-deepseek-v4-1-flash-1214-api-1	FindOrdersInWeek	differs	r2	no	
+cb5b271a69e-qwen4-35b-a3b-api-1	FindCardPayments	differs	r2	yes	I assumed the stored discriminator values are the entity simple names, so 'from CardPayment' becomes ... WHERE PaymentType = 'CardPayment'; 'from Payment' (FindPaymentsForReview, FindPaymentsOfOrder) selects every row of Payments with no discriminator filter, as Hibernate does for a polymorphic query on the root.
+cb5b271a69e-qwen4-35b-a3b-api-1	FindPaymentsForReview	differs	r2	yes	The constant PaymentLimits.ReviewThreshold used by FindPaymentsForReview is not part of the supplied sources, so its value is unknown.
+cb5b271a69e-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	r2	yes	week(o.PlacedAt) was assumed to be rendered by NHibernate for SQL Server as DATEPART(WEEK, PlacedAt); the comparison is therefore DATEPART(WEEK, o.PlacedAt) = @week, evaluated with the session's DATEFIRST 7 and the server's week-numbering rules.

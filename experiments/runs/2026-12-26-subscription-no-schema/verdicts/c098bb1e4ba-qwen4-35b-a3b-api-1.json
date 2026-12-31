@@ -1,0 +1,323 @@
+{
+  "attempt": "c098bb1e4ba-qwen4-35b-a3b-api-1",
+  "cell": "c098bb1e4ba",
+  "input": "external/jpetstore-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetAccountByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAccountByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAccountByUsernameAndPassword.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategoryList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getCategoryList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getItemListByProduct.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetItem.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getItem.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getInventoryQuantity.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getLineItemsByOrderId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrder.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getOrder.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getOrdersByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getProductListByCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "SearchProductList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "searchProductList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetSequence.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getSequence.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "GetAccountByUsername.java(11,57): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Shop.Account>",
+    "GetAccountByUsernameAndPassword.java(11,57): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Shop.Account>",
+    "GetItemListByProduct.java(11,54): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Shop.Item>",
+    "GetItem.java(11,54): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Shop.Item>",
+    "GetOrder.java(11,55): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Shop.Order>",
+    "GetOrdersByUsername.java(11,55): error: incompatible types: no instance(s) of type variable(s) T exist so that jakarta.persistence.Query conforms to jakarta.persistence.TypedQuery<Shop.Order>"
+  ],
+  "notes": [
+    "GetAccountByUsername.java, GetAccountByUsernameAndPassword.java, GetItemListByProduct.java, GetItem.java, GetOrder.java, GetOrdersByUsername.java do not compile and are left out; the items that do not depend on them are judged",
+    "the persistence unit lists 7 classes: Account, Category, Item, LineItem, Order, Product, Sequence"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "GetAccountByUsername.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "GetAccountByUsernameAndPassword.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY'.] [select c1_0.CATID,c1_0.DESCN,c1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY] c1_0 where c1_0.CATID=?] ---> SQLServerException: Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY'.",
+      "sql": "select c1_0.CATID,c1_0.DESCN,c1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY] c1_0 where c1_0.CATID=?",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY'.] [select c1_0.CATID,c1_0.DESCN,c1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY] c1_0] ---> SQLServerException: Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY'.",
+      "sql": "select c1_0.CATID,c1_0.DESCN,c1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.CATEGORY] c1_0",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "GetItemListByProduct.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "GetItem.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT QTY AS value FROM x_c098bb1e4ba_qwen4_35b_a3b_api_1.INVENTORY WHERE ITEMID = ?",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.LINEITEM'.] [select li1_0.LINENUM,li1_0.ORDERID,li1_0.item,li1_0.ITEMID,li1_0.QUANTITY,li1_0.total,li1_0.UNITPRICE from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.LINEITEM] li1_0 where li1_0.ORDERID=?] ---> SQLServerException: Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.LINEITEM'.",
+      "sql": "select li1_0.LINENUM,li1_0.ORDERID,li1_0.item,li1_0.ITEMID,li1_0.QUANTITY,li1_0.total,li1_0.UNITPRICE from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.LINEITEM] li1_0 where li1_0.ORDERID=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "GetOrder.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "GetOrdersByUsername.java does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT'.] [select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT] p1_0 where p1_0.PRODUCTID=?] ---> SQLServerException: Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT'.",
+      "sql": "select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT] p1_0 where p1_0.PRODUCTID=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "failed",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT'.] [select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT] p1_0 where p1_0.CATEGORY=?] ---> SQLServerException: Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT'.",
+      "sql": "select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT] p1_0 where p1_0.CATEGORY=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SQLGrammarException: JDBC exception executing SQL [Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT'.] [select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT] p1_0 where lower(p1_0.NAME) like ?] ---> SQLServerException: Invalid object name 'x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT'.",
+      "sql": "select p1_0.PRODUCTID,p1_0.CATEGORY,p1_0.DESCN,p1_0.NAME from [x_c098bb1e4ba_qwen4_35b_a3b_api_1.PRODUCT] p1_0 where lower(p1_0.NAME) like ?",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

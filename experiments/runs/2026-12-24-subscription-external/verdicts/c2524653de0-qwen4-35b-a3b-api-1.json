@@ -1,0 +1,346 @@
+{
+  "attempt": "c2524653de0-qwen4-35b-a3b-api-1",
+  "cell": "c2524653de0",
+  "input": "external/chinook-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Artist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Employee.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Genre.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "InvoiceLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MediaType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Playlist.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrackId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PlaylistTrack.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Track.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlbumGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlbumGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "AlbumGetByArtistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlbumGetByArtistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ArtistGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ArtistGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ArtistGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CustomerGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CustomerGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "CustomerGetBySupportRepId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "CustomerGetBySupportRepId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeGetReportsTo.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetReportsTo.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "EmployeeGetDirectReports.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "EmployeeGetDirectReports.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GenreGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GenreGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GenreGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceGetByEmployeeId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceGetByEmployeeId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceGetByCustomerId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceGetByCustomerId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineGetByInvoiceId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetByInvoiceId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "InvoiceLineGetByTrackId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "InvoiceLineGetByTrackId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "MediaTypeGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "MediaTypeGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "MediaTypeGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "PlaylistGetByTrackId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "PlaylistGetByTrackId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetAll.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetById.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetByAlbumId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByAlbumId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetByGenreId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByGenreId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetByMediaTypeId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByMediaTypeId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetByPlaylistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByPlaylistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetByArtistId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByArtistId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "TrackGetByInvoiceId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "TrackGetByInvoiceId.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the entity manager factory: PersistenceException: Exception [EclipseLink-28018] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.jpa.exceptions.EntityManagerSetupException\nException Description: Predeployment of PersistenceUnit [experiments-7] failed.\nInternal Exception: Exception [EclipseLink-7154] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Tracks] in entity class [class Shop.Album] has a mappedBy value of [Artist] which does not exist in its owning entity class [class Shop.Track]. If the owning entity class is a @MappedSuperclass, this is invalid, and your attribute should reference the correct subclass. ---> EntityManagerSetupException: Exception Description: Predeployment of PersistenceUnit [experiments-7] failed.\nInternal Exception: Exception [EclipseLink-7154] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ValidationException\nException Description: The attribute [Tracks] in entity class [class Shop.Album] has a mappedBy value of [Artist] which does not exist in its owning entity class [class Shop.Track]. If the owning entity class is a @MappedSuperclass, this is invalid, and your attribute should reference the correct subclass. ---> ValidationException: Exception Description: The attribute [Tracks] in entity class [class Shop.Album] has a mappedBy value of [Artist] which does not exist in its owning entity class [class Shop.Track]. If the owning entity class is a @MappedSuperclass, this is invalid, and your attribute should reference the correct subclass."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

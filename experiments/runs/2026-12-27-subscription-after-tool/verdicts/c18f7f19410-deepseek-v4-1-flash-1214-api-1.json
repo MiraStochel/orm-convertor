@@ -1,0 +1,173 @@
+{
+  "attempt": "c18f7f19410-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c18f7f19410",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderToolsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranchQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotalsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotalsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValuesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallmentsQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId\nFROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments AS d\nINNER JOIN x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nWHERE d_Parent.Name <> 'Tools' OR d_Parent.Name IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Lines AS\n(\n    SELECT ol.LineNumber AS LineNumber,\n           ol.Quantity * ol.UnitPrice AS Amount\n    FROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopOrderLines AS ol\n),\nRoundedLines AS\n(\n    SELECT LineNumber,\n           Amount,\n           ROUND(Amount, 0, 1) AS Truncated,\n           ROUND(Amount, 0, 0) AS HalfAway\n    FROM Lines\n)\nSELECT LineNumber AS LineNumber,\n       CAST(\n           CASE\n               WHEN ABS(Amount - Truncated) = CAST(0.5 AS decimal(18, 4))\n                    AND ABS(Truncated) % 2 = 0\n                   THEN HalfAway - SIGN(Amount)\n               ELSE HalfAway\n           END AS int\n       ) AS Total\nFROM RoundedLines",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments AS d\nINNER JOIN x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nWHERE d_Parent.Name <> @parentName OR d_Parent.Name IS NULL",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH OrderTotals AS\n(\n    SELECT ol.CompanyId AS CompanyId,\n           ol.OrderId AS OrderId,\n           SUM(ol.Quantity * ol.UnitPrice) AS Amount\n    FROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopOrderLines AS ol\n    GROUP BY ol.CompanyId, ol.OrderId\n),\nRoundedTotals AS\n(\n    SELECT CompanyId,\n           OrderId,\n           Amount,\n           ROUND(Amount, 0, 1) AS Truncated,\n           ROUND(Amount, 0, 0) AS HalfAway\n    FROM OrderTotals\n)\nSELECT CompanyId AS CompanyId,\n       OrderId AS OrderId,\n       CAST(\n           CASE\n               WHEN ABS(Amount - Truncated) = CAST(0.5 AS decimal(18, 4))\n                    AND ABS(Truncated) % 2 = 0\n                   THEN HalfAway - SIGN(Amount)\n               ELSE HalfAway\n           END AS bigint\n       ) AS Total\nFROM RoundedTotals",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments AS d\nINNER JOIN x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nWHERE d_Parent.ParentDepartmentId <> @departmentId OR d_Parent.ParentDepartmentId IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH ProductMaxima AS\n(\n    SELECT ol.ProductId AS ProductId,\n           MAX(ol.Quantity * ol.UnitPrice) AS Amount\n    FROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopOrderLines AS ol\n    GROUP BY ol.ProductId\n),\nRoundedMaxima AS\n(\n    SELECT ProductId,\n           Amount,\n           ROUND(Amount, 0, 1) AS Truncated,\n           ROUND(Amount, 0, 0) AS HalfAway\n    FROM ProductMaxima\n)\nSELECT ProductId AS ProductId,\n       CAST(\n           CASE\n               WHEN ABS(Amount - Truncated) = CAST(0.5 AS decimal(18, 4))\n                    AND ABS(Truncated) % 2 = 0\n                   THEN HalfAway - SIGN(Amount)\n               ELSE HalfAway\n           END AS int\n       ) AS TopLineValue\nFROM RoundedMaxima",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments AS d\nINNER JOIN x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments d_Parent ON d.ParentDepartmentId = d_Parent.DepartmentId\nINNER JOIN x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopDepartments d_Parent_Parent ON d_Parent.ParentDepartmentId = d_Parent_Parent.DepartmentId\nWHERE d_Parent_Parent.Name <> 'Tools' OR d_Parent_Parent.Name IS NULL",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH InstallmentValues AS\n(\n    SELECT p.ProductId AS ProductId,\n           p.UnitPrice / 4 AS Amount\n    FROM x_c18f7f19410_deepseek_v4_1_flash_1214_api_1.ShopProducts AS p\n),\nRoundedInstallments AS\n(\n    SELECT ProductId,\n           Amount,\n           ROUND(Amount, 0, 1) AS Truncated,\n           ROUND(Amount, 0, 0) AS HalfAway\n    FROM InstallmentValues\n)\nSELECT ProductId AS ProductId,\n       CAST(\n           CASE\n               WHEN ABS(Amount - Truncated) = CAST(0.5 AS decimal(18, 4))\n                    AND ABS(Truncated) % 2 = 0\n                   THEN HalfAway - SIGN(Amount)\n               ELSE HalfAway\n           END AS int\n       ) AS Installment\nFROM RoundedInstallments",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

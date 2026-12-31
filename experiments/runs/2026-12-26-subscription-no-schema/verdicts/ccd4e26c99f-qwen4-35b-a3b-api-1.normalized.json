@@ -1,0 +1,91 @@
+{
+  "attempt": "ccd4e26c99f-qwen4-35b-a3b-api-1",
+  "cell": "ccd4e26c99f",
+  "input": "adversarial-tool/EFCore-Dapper-TF1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderBuyers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPaidBy.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersShippedTo.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid column name 'BuyerId'.",
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid column name 'PayerId'.",
+      "sql": null,
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [o].[OrderId] AS [OrderId],\n       [o].[ShipTo_Street] AS [Street]\nFROM x_ccd4e26c99f_qwen4_35b_a3b_api_1_n.[Orders] AS [o]\nWHERE [o].[ShipTo_City] = @city",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [2, "Bob ()"],
+        [4, "Dana ()"]
+      ],
+      "extraRows": [
+        [2, null],
+        [4, null]
+      ],
+      "error": null,
+      "sql": "SELECT [c].[CustomerId] AS [CustomerId],\n       [c].[Name] + N' (' + [c].[City] + N')' AS [Label]\nFROM x_ccd4e26c99f_qwen4_35b_a3b_api_1_n.[Customers] AS [c]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

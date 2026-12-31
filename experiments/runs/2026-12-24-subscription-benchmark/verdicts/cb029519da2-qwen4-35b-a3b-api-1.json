@@ -1,0 +1,37 @@
+{
+  "attempt": "cb029519da2-qwen4-35b-a3b-api-1",
+  "cell": "cb029519da2",
+  "input": "benchmark/ldbc-is4-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcIs4.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs4",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: OverflowException: Value was either too large or too small for an Int32.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

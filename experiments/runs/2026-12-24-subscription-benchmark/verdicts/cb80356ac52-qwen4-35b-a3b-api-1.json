@@ -1,0 +1,45 @@
+{
+  "attempt": "cb80356ac52-qwen4-35b-a3b-api-1",
+  "cell": "cb80356ac52",
+  "input": "benchmark/ldbc-bi9-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi9.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcBi9.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Message, Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi9",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (100) p.Id AS PersonId, p.FirstName AS PersonFirstName, p.LastName AS PersonLastName,\n       COUNT(DISTINCT r.Id) AS ThreadCount, COUNT(DISTINCT m.Id) AS MessageCount\nFROM x_cb80356ac52_qwen4_35b_a3b_api_1.Person AS p\nJOIN x_cb80356ac52_qwen4_35b_a3b_api_1.Message AS r ON r.CreatorPersonId = p.Id\nJOIN x_cb80356ac52_qwen4_35b_a3b_api_1.Message AS m ON m.RootPostId = r.Id\nWHERE r.ParentMessageId IS NULL\n  AND r.CreationDate >= ? AND r.CreationDate <= ?\n  AND m.CreationDate >= ? AND m.CreationDate <= ?\nGROUP BY p.Id, p.FirstName, p.LastName\nORDER BY MessageCount DESC, p.Id ASC",
+      "seconds": 0.7,
+      "notes": []
+    }
+  ]
+}

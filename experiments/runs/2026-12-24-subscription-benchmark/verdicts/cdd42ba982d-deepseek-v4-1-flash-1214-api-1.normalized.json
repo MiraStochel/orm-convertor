@@ -1,0 +1,51 @@
+{
+  "attempt": "cdd42ba982d-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cdd42ba982d",
+  "input": "benchmark/ldbc-ic7-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_likes_Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcIc7.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "LdbcIc7.cs(24,30): error CS1061: 'DbFunctions' does not contain a definition for 'DateAddMinute' and no accessible extension method 'DateAddMinute' accepting a first argument of type 'DbFunctions' could be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc7",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

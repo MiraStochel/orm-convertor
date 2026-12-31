@@ -1,0 +1,65 @@
+{
+  "attempt": "c081d86ea6a-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c081d86ea6a",
+  "input": "adversarial-tool/MyBatis-EFCore-T1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindProductsByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatchingQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductsByIds_1",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @idList1 int = 1;\nDECLARE @idList2 int = 3;\n\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\nFROM [x_c081d86ea6a_deepseek_v4_1_flash_1214_api_1].[ShopProducts] AS [s]\nWHERE [s].[ProductId] IN (@idList1, @idList2)",
+      "seconds": 0.13,
+      "notes": []
+    },
+    {
+      "name": "FindProductsByIds_2",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\nFROM [x_c081d86ea6a_deepseek_v4_1_flash_1214_api_1].[ShopProducts] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @pattern nvarchar(100) = N'%W_%';\n\nSELECT [s].[ProductId], [s].[IsDiscontinued], [s].[ProductName], [s].[Sku], [s].[UnitPrice]\nFROM [x_c081d86ea6a_deepseek_v4_1_flash_1214_api_1].[ShopProducts] AS [s]\nWHERE [s].[ProductName] LIKE @pattern",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

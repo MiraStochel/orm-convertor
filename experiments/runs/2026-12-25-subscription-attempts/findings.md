@@ -36,10 +36,42 @@ No attempt can be wholly correct by design; the bad answer is a silent error.
 
 Opus 5.6 names what the input lacks every time. Fable 5.2 gives a guess as a fact in 6 items, which its single attempt of `2026-12-23-subscription` does not show.
 
+## Two models with published weights
+
+DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B joined the run on 2026-12-30 over `api`, through OpenRouter, each pinned to one host, three attempts a cell under the same prompts. Their numbers are pooled with none of those above: another channel, another week.
+
+**Three attempts confirm the one of `2026-12-23-subscription`: on hard inputs both are far behind the Claude models, DeepSeek V4.1 Flash by silent errors, Qwen4 by replies that do not run.**
+
+| `adversarial-model` | Better is | DeepSeek V4.1 Flash | Qwen4 |
+|---|---|---|---|
+| Correct attempts | more | 15/57 | 6/57 |
+| by attempt number, of 19 | more | 3, 7, 5 | 1, 2, 3 |
+| Cells correct in every attempt | more | 3 | 1 |
+| Cells correct in some attempt | more | 8 | 4 |
+| Correct items | more | 198/333 | 73/333 |
+| **Silent errors** | **fewer** | 77 | 46 |
+| Flagged errors | fewer, but better than silent | 0 | 7 |
+| Not compiled, rejected or not delivered | fewer, but better than silent | 58 | 207 |
+
+Correct attempts: Fable 5.2 minus DeepSeek V4.1 Flash +42.1 [22.8, 61.4], Opus 5.6 minus DeepSeek V4.1 Flash +42.1 [22.8, 59.6], DeepSeek V4.1 Flash minus Qwen4 +15.8 [3.5, 29.8].
+
+- **DeepSeek V4.1 Flash is wrong without saying so.** 77 of its 135 wrong items return other rows, twice the 40 and 33 of the Claude models, and none of the 77 is named in a report.
+- **Qwen4 seldom gets as far as rows.** 30 of its 57 replies do not compile, and 207 of 333 items do not run; of the 126 that run, 46 are silent errors.
+- **The outcome of a cell is as stable as with the Claude models.** The three attempts differ in 5 and in 3 of the 19 cells; 11 and 15 cells are wrong every time.
+
+| `untranslatable`, 81 items | Better is | DeepSeek V4.1 Flash | Qwen4 |
+|---|---|---|---|
+| Silent errors | fewer | 10 | 4 |
+| Flagged errors | - | 33 | 14 |
+| Items with the reference rows | - | 35 | 15 |
+| Not compiled, rejected or not delivered | - | 3 | 48 |
+
+The 69 attempts cost 0.43 and 0.70 USD at the list price, in 2.11 and 2.52 hours of requests.
+
 ## Time and cost
 
 **Fewer is better.** Over the 69 attempts Fable 5.2 costs 95.89 USD at the list price and Opus 5.6 18.76, a fifth, for the same number of correct attempts.
 
 ## Limits
 
-19 inputs chosen to be hard for models: the lead of the tool is one on these inputs. The 157 items with other rows were read by two agents running Opus 5.6, one of the measured models, and by no person.
+19 inputs chosen to be hard for models: the lead of the tool is one on these inputs. The 157 items with other rows were read by two agents running Opus 5.6, one of the measured models, and by no person; so were the 191 of the two models with published weights.

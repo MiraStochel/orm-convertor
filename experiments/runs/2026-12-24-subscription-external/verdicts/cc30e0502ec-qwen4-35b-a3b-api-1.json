@@ -1,0 +1,340 @@
+{
+  "attempt": "cc30e0502ec-qwen4-35b-a3b-api-1",
+  "cell": "cc30e0502ec",
+  "input": "external/keycloak-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CredentialEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "getClientById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getAlwaysDisplayInConsoleClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findClientIdByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findClientByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "clientScopeClientMappingIdsByClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientScopeIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientScopesByProtocol.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "credentialByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findFederatedIdentityByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findFederatedIdentityByUserAndProvider.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "findUserByFederatedIdentityAndRealm.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getGroupAttributesByNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getGroupIdsByParent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getChildGroupIdsByParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "groupHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "groupRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "groupRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getClientRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "searchForClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "searchForRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRoleIdsFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRoleIdsByNameContainingFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getChildRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getChildRolesFromParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userConsentByUserAndClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userConsentByUserAndExternalClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userConsentsByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByFirstLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUserByServiceAccount.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUsersByAttributeNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "getRealmUsersByAttributeNameAndLongValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userMemberOf.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userGroupMembership.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userCountInGroups.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "userRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "clientScopeClientMappingIdsByClient.cs(8,33): error CS0542: 'clientScopeClientMappingIdsByClient': member names cannot be the same as their enclosing type",
+    "credentialByUser.cs(10,42): error CS0542: 'credentialByUser': member names cannot be the same as their enclosing type",
+    "findClientByClientId.cs(10,38): error CS0542: 'findClientByClientId': member names cannot be the same as their enclosing type",
+    "findClientIdByClientId.cs(8,33): error CS0542: 'findClientIdByClientId': member names cannot be the same as their enclosing type",
+    "findFederatedIdentityByUser.cs(10,49): error CS0542: 'findFederatedIdentityByUser': member names cannot be the same as their enclosing type",
+    "findFederatedIdentityByUserAndProvider.cs(10,49): error CS0542: 'findFederatedIdentityByUserAndProvider': member names cannot be the same as their enclosing type",
+    "findUserByFederatedIdentityAndRealm.cs(10,36): error CS0542: 'findUserByFederatedIdentityAndRealm': member names cannot be the same as their enclosing type",
+    "getAlwaysDisplayInConsoleClients.cs(8,33): error CS0542: 'getAlwaysDisplayInConsoleClients': member names cannot be the same as their enclosing type",
+    "getChildGroupIdsByParentIds.cs(8,33): error CS0542: 'getChildGroupIdsByParentIds': member names cannot be the same as their enclosing type",
+    "getChildRoles.cs(10,36): error CS0542: 'getChildRoles': member names cannot be the same as their enclosing type",
+    "getChildRolesFromParentIds.cs(10,36): error CS0542: 'getChildRolesFromParentIds': member names cannot be the same as their enclosing type",
+    "getClientById.cs(10,38): error CS0542: 'getClientById': member names cannot be the same as their enclosing type",
+    "getClientRoleByName.cs(10,36): error CS0542: 'getClientRoleByName': member names cannot be the same as their enclosing type",
+    "getClientRoleIdByName.cs(8,33): error CS0542: 'getClientRoleIdByName': member names cannot be the same as their enclosing type",
+    "getClientRoleIds.cs(8,33): error CS0542: 'getClientRoleIds': member names cannot be the same as their enclosing type",
+    "getClientRoles.cs(10,36): error CS0542: 'getClientRoles': member names cannot be the same as their enclosing type",
+    "getClientScopeIds.cs(8,33): error CS0542: 'getClientScopeIds': member names cannot be the same as their enclosing type",
+    "getClientScopesByProtocol.cs(10,43): error CS0542: 'getClientScopesByProtocol': member names cannot be the same as their enclosing type",
+    "getGroupAttributesByNameAndValue.cs(10,46): error CS0542: 'getGroupAttributesByNameAndValue': member names cannot be the same as their enclosing type",
+    "getGroupIdsByParent.cs(8,33): error CS0542: 'getGroupIdsByParent': member names cannot be the same as their enclosing type",
+    "getRealmRoleByName.cs(10,36): error CS0542: 'getRealmRoleByName': member names cannot be the same as their enclosing type",
+    "getRealmRoleIdByName.cs(8,33): error CS0542: 'getRealmRoleIdByName': member names cannot be the same as their enclosing type",
+    "getRealmRoleIds.cs(8,33): error CS0542: 'getRealmRoleIds': member names cannot be the same as their enclosing type",
+    "getRealmRoles.cs(10,36): error CS0542: 'getRealmRoles': member names cannot be the same as their enclosing type",
+    "getRealmUserByEmail.cs(10,36): error CS0542: 'getRealmUserByEmail': member names cannot be the same as their enclosing type",
+    "getRealmUserByFirstLastName.cs(10,36): error CS0542: 'getRealmUserByFirstLastName': member names cannot be the same as their enclosing type",
+    "getRealmUserByLastName.cs(10,36): error CS0542: 'getRealmUserByLastName': member names cannot be the same as their enclosing type",
+    "getRealmUserByServiceAccount.cs(10,36): error CS0542: 'getRealmUserByServiceAccount': member names cannot be the same as their enclosing type",
+    "getRealmUserByUsername.cs(10,36): error CS0542: 'getRealmUserByUsername': member names cannot be the same as their enclosing type",
+    "getRealmUsersByAttributeNameAndLongValue.cs(10,36): error CS0542: 'getRealmUsersByAttributeNameAndLongValue': member names cannot be the same as their enclosing type",
+    "getRealmUsersByAttributeNameAndValue.cs(10,36): error CS0542: 'getRealmUsersByAttributeNameAndValue': member names cannot be the same as their enclosing type",
+    "getRoleIdsByNameContainingFromIdList.cs(8,33): error CS0542: 'getRoleIdsByNameContainingFromIdList': member names cannot be the same as their enclosing type",
+    "getRoleIdsFromIdList.cs(8,33): error CS0542: 'getRoleIdsFromIdList': member names cannot be the same as their enclosing type",
+    "groupHasRole.cs(10,48): error CS0542: 'groupHasRole': member names cannot be the same as their enclosing type",
+    "groupRoleMappingIds.cs(8,33): error CS0542: 'groupRoleMappingIds': member names cannot be the same as their enclosing type",
+    "groupRoleMappings.cs(10,48): error CS0542: 'groupRoleMappings': member names cannot be the same as their enclosing type",
+    "searchForClientRoles.cs(10,36): error CS0542: 'searchForClientRoles': member names cannot be the same as their enclosing type",
+    "searchForRealmRoles.cs(10,36): error CS0542: 'searchForRealmRoles': member names cannot be the same as their enclosing type",
+    "userConsentByUserAndClient.cs(10,43): error CS0542: 'userConsentByUserAndClient': member names cannot be the same as their enclosing type",
+    "userConsentByUserAndExternalClient.cs(10,43): error CS0542: 'userConsentByUserAndExternalClient': member names cannot be the same as their enclosing type",
+    "userConsentsByUser.cs(10,43): error CS0542: 'userConsentsByUser': member names cannot be the same as their enclosing type",
+    "userCountInGroups.cs(8,33): error CS0542: 'userCountInGroups': member names cannot be the same as their enclosing type",
+    "userGroupMembership.cs(10,51): error CS0542: 'userGroupMembership': member names cannot be the same as their enclosing type",
+    "userHasRole.cs(10,47): error CS0542: 'userHasRole': member names cannot be the same as their enclosing type",
+    "userMemberOf.cs(10,51): error CS0542: 'userMemberOf': member names cannot be the same as their enclosing type",
+    "userRoleMappingIds.cs(8,33): error CS0542: 'userRoleMappingIds': member names cannot be the same as their enclosing type",
+    "userRoleMappings.cs(10,47): error CS0542: 'userRoleMappings': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

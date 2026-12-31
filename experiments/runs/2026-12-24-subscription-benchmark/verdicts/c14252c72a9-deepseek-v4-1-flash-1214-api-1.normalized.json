@@ -1,0 +1,55 @@
+{
+  "attempt": "c14252c72a9-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c14252c72a9",
+  "input": "benchmark/ldbc-bi18-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person_hasInterest_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi18.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi18.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): LdbcSnb.Person_hasInterest_Tag"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi18",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): LdbcSnb.Person_hasInterest_Tag",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

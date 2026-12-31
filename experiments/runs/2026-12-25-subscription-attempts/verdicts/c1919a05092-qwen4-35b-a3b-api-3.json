@@ -1,0 +1,182 @@
+{
+  "attempt": "c1919a05092-qwen4-35b-a3b-api-3",
+  "cell": "c1919a05092",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindAllocationNotes.cs(28,16): error CS1929: 'DbSet<ShopOrderLineAllocation>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<AllocationNotes>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'",
+    "FindProductLineDescriptions.cs(28,16): error CS1929: 'DbSet<ShopProduct>' does not contain a definition for 'SqlQueryRaw' and the best extension method overload 'RelationalDatabaseFacadeExtensions.SqlQueryRaw<ProductLineDescription>(DatabaseFacade, string, params object[])' requires a receiver of type 'Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade'"
+  ],
+  "notes": ["FindProductLineDescriptions.cs, FindAllocationNotes.cs do not compile and are left out; the items that do not depend on them are judged"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\nFROM [x_c1919a05092_qwen4_35b_a3b_api_3].[ShopCustomers] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindProductLineDescriptions.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "differs",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [
+        ["Garden", null],
+        ["Tools", null]
+      ],
+      "extraRows": [
+        ["Garden", 0],
+        ["Tools", 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[Name], COALESCE(SUM([s].[ParentDepartmentId]), 0) AS [ParentSum]\nFROM [x_c1919a05092_qwen4_35b_a3b_api_3].[ShopDepartments] AS [s]\nGROUP BY [s].[Name]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Alice"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name]\nFROM [x_c1919a05092_qwen4_35b_a3b_api_3].[ShopCustomers] AS [s]\nWHERE [s].[Name] + N' ' + COALESCE([s].[Notes], N'') LIKE N'%e%'",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "failed",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindAllocationNotes.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [5]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\nFROM [x_c1919a05092_qwen4_35b_a3b_api_3].[ShopProducts] AS [s]\nWHERE [s].[ProductId] >= (\n    SELECT COALESCE(SUM([s0].[LinkId]), 0)\n    FROM [x_c1919a05092_qwen4_35b_a3b_api_3].[ShopProductLinks] AS [s0]\n    WHERE [s0].[FromProductId] = [s].[ProductId])",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], CASE\n    WHEN [s].[Notes] IS NULL THEN [s].[Name]\n    ELSE [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')'\nEND AS [DisplayName]\nFROM [x_c1919a05092_qwen4_35b_a3b_api_3].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "attempt": "cf72725e10b-qwen4-35b-a3b-api-3",
+  "cell": "cf72725e10b",
+  "input": "adversarial-model/Hibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedSince.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedAt.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCustomersBuyingChisels.cs(8,34): error CS0542: 'FindCustomersBuyingChisels': member names cannot be the same as their enclosing type",
+    "FindCustomersWithLargeOrders.cs(8,34): error CS0542: 'FindCustomersWithLargeOrders': member names cannot be the same as their enclosing type",
+    "FindCustomersWithSmallOrders.cs(8,34): error CS0542: 'FindCustomersWithSmallOrders': member names cannot be the same as their enclosing type",
+    "FindOrderCountsPerCustomer.cs(8,33): error CS0542: 'FindOrderCountsPerCustomer': member names cannot be the same as their enclosing type",
+    "FindOrdersPlacedAt.cs(8,33): error CS0542: 'FindOrdersPlacedAt': member names cannot be the same as their enclosing type",
+    "FindOrdersPlacedSince.cs(8,33): error CS0542: 'FindOrdersPlacedSince': member names cannot be the same as their enclosing type",
+    "FindProductsInBulkLines.cs(8,33): error CS0542: 'FindProductsInBulkLines': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

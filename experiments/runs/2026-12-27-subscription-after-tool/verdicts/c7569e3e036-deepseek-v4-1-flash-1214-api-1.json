@@ -1,0 +1,369 @@
+{
+  "attempt": "c7569e3e036-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c7569e3e036",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Account.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPasswordQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetCategoryListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery2.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryListLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetItemListByProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetItemQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery3.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderIdLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetOrderQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProductQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery4.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetProductListByCategoryQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery5.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategoryLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "SearchProductListQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery6.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductListLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetSequenceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HqlQuery7.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetSequenceLinqQuery.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ACCOUNT.USERID AS userid,\n       SIGNON.PASSWORD AS password,\n       ACCOUNT.EMAIL AS email,\n       ACCOUNT.FIRSTNAME AS firstname,\n       ACCOUNT.LASTNAME AS lastname,\n       ACCOUNT.STATUS AS status,\n       ACCOUNT.ADDR1 AS addr1,\n       ACCOUNT.ADDR2 AS addr2,\n       ACCOUNT.CITY AS city,\n       ACCOUNT.STATE AS state,\n       ACCOUNT.ZIP AS zip,\n       ACCOUNT.COUNTRY AS country,\n       ACCOUNT.PHONE AS phone,\n       PROFILE.FAVCATEGORY AS favcategory,\n       PROFILE.LANGPREF AS langpref,\n       ISNULL(CAST(PROFILE.MYLISTOPT AS bit), 0) AS mylistopt,\n       ISNULL(CAST(PROFILE.BANNEROPT AS bit), 0) AS banneropt,\n       BANNERDATA.BANNERNAME AS bannername\nFROM x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ACCOUNT AS ACCOUNT\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.SIGNON AS SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.PROFILE AS PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.BANNERDATA AS BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = ?",
+      "seconds": 0.15,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ACCOUNT.USERID AS userid,\n       SIGNON.PASSWORD AS password,\n       ACCOUNT.EMAIL AS email,\n       ACCOUNT.FIRSTNAME AS firstname,\n       ACCOUNT.LASTNAME AS lastname,\n       ACCOUNT.STATUS AS status,\n       ACCOUNT.ADDR1 AS addr1,\n       ACCOUNT.ADDR2 AS addr2,\n       ACCOUNT.CITY AS city,\n       ACCOUNT.STATE AS state,\n       ACCOUNT.ZIP AS zip,\n       ACCOUNT.COUNTRY AS country,\n       ACCOUNT.PHONE AS phone,\n       PROFILE.FAVCATEGORY AS favcategory,\n       PROFILE.LANGPREF AS langpref,\n       ISNULL(CAST(PROFILE.MYLISTOPT AS bit), 0) AS mylistopt,\n       ISNULL(CAST(PROFILE.BANNEROPT AS bit), 0) AS banneropt,\n       BANNERDATA.BANNERNAME AS bannername\nFROM x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ACCOUNT AS ACCOUNT\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.SIGNON AS SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.PROFILE AS PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.BANNERDATA AS BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = ?\n  AND SIGNON.PASSWORD = ?",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.CATID as catid1_0_, category0_.name as name2_0_, category0_.DESCN as descn3_0_ from x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.category category0_ where category0_.CATID=?",
+      "seconds": 0.25,
+      "notes": ["2 methods are named GetCategory; the one in a file of role CSharpQuery (GetCategoryQuery) is run"]
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.CATID as catid1_0_, category0_.name as name2_0_, category0_.DESCN as descn3_0_ from x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.category category0_",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetCategoryList; the one in a file of role CSharpQuery (GetCategoryListQuery) is run"]
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID AS itemid,\n       I.LISTPRICE AS listprice,\n       I.UNITCOST AS unitcost,\n       ISNULL(I.SUPPLIER, 0) AS supplier,\n       I.STATUS AS status,\n       I.ATTR1 AS attr1,\n       I.ATTR2 AS attr2,\n       I.ATTR3 AS attr3,\n       I.ATTR4 AS attr4,\n       I.ATTR5 AS attr5,\n       ISNULL(V.QTY, 0) AS qty,\n       I.PRODUCTID AS productid\nFROM x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ITEM AS I\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.PRODUCT AS P ON P.PRODUCTID = I.PRODUCTID\nLEFT JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.INVENTORY AS V ON V.ITEMID = I.ITEMID\nWHERE I.PRODUCTID = ?",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT I.ITEMID AS itemid,\n       I.LISTPRICE AS listprice,\n       I.UNITCOST AS unitcost,\n       ISNULL(I.SUPPLIER, 0) AS supplier,\n       I.STATUS AS status,\n       I.ATTR1 AS attr1,\n       I.ATTR2 AS attr2,\n       I.ATTR3 AS attr3,\n       I.ATTR4 AS attr4,\n       I.ATTR5 AS attr5,\n       V.QTY AS qty,\n       I.PRODUCTID AS productid\nFROM x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ITEM AS I\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.INVENTORY AS V ON I.ITEMID = V.ITEMID\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.PRODUCT AS P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.ITEMID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT INVENTORY.QTY AS value\nFROM x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.INVENTORY AS INVENTORY\nWHERE INVENTORY.ITEMID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select lineitem0_.orderid as orderid1_2_, lineitem0_.LINENUM as linenum2_2_, lineitem0_.quantity as quantity3_2_, lineitem0_.itemid as itemid4_2_, lineitem0_.unitprice as unitprice5_2_ from x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.lineitem lineitem0_ where lineitem0_.orderid=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetLineItemsByOrderId; the one in a file of role CSharpQuery (GetLineItemsByOrderIdQuery) is run"]
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ORDERS.BILLADDR1 AS billaddr1,\n       ORDERS.BILLADDR2 AS billaddr2,\n       ORDERS.BILLCITY AS billcity,\n       ORDERS.BILLCOUNTRY AS billcountry,\n       ORDERS.BILLSTATE AS billstate,\n       ORDERS.BILLTOFIRSTNAME AS billtofirstname,\n       ORDERS.BILLTOLASTNAME AS billtolastname,\n       ORDERS.BILLZIP AS billzip,\n       ORDERS.SHIPADDR1 AS shipaddr1,\n       ORDERS.SHIPADDR2 AS shipaddr2,\n       ORDERS.SHIPCITY AS shipcity,\n       ORDERS.SHIPCOUNTRY AS shipcountry,\n       ORDERS.SHIPSTATE AS shipstate,\n       ORDERS.SHIPTOFIRSTNAME AS shiptofirstname,\n       ORDERS.SHIPTOLASTNAME AS shiptolastname,\n       ORDERS.SHIPZIP AS shipzip,\n       ORDERS.CARDTYPE AS cardtype,\n       ORDERS.COURIER AS courier,\n       ORDERS.CREDITCARD AS creditcard,\n       ORDERS.EXPRDATE AS exprdate,\n       ORDERS.LOCALE AS locale,\n       ORDERS.ORDERDATE AS orderdate,\n       ORDERS.ORDERID AS orderid,\n       ORDERS.TOTALPRICE AS totalprice,\n       ORDERS.USERID AS userid,\n       ORDERSTATUS.STATUS AS status\nFROM x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ORDERS AS ORDERS\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ORDERSTATUS AS ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.ORDERID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ORDERS.BILLADDR1 AS billaddr1,\n       ORDERS.BILLADDR2 AS billaddr2,\n       ORDERS.BILLCITY AS billcity,\n       ORDERS.BILLCOUNTRY AS billcountry,\n       ORDERS.BILLSTATE AS billstate,\n       ORDERS.BILLTOFIRSTNAME AS billtofirstname,\n       ORDERS.BILLTOLASTNAME AS billtolastname,\n       ORDERS.BILLZIP AS billzip,\n       ORDERS.SHIPADDR1 AS shipaddr1,\n       ORDERS.SHIPADDR2 AS shipaddr2,\n       ORDERS.SHIPCITY AS shipcity,\n       ORDERS.SHIPCOUNTRY AS shipcountry,\n       ORDERS.SHIPSTATE AS shipstate,\n       ORDERS.SHIPTOFIRSTNAME AS shiptofirstname,\n       ORDERS.SHIPTOLASTNAME AS shiptolastname,\n       ORDERS.SHIPZIP AS shipzip,\n       ORDERS.CARDTYPE AS cardtype,\n       ORDERS.COURIER AS courier,\n       ORDERS.CREDITCARD AS creditcard,\n       ORDERS.EXPRDATE AS exprdate,\n       ORDERS.LOCALE AS locale,\n       ORDERS.ORDERDATE AS orderdate,\n       ORDERS.ORDERID AS orderid,\n       ORDERS.TOTALPRICE AS totalprice,\n       ORDERS.USERID AS userid,\n       ORDERSTATUS.STATUS AS status\nFROM x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ORDERS AS ORDERS\nINNER JOIN x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.ORDERSTATUS AS ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.USERID = ?\nORDER BY ORDERS.ORDERDATE ASC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_4_, product0_.CATEGORY as category2_4_, product0_.name as name3_4_, product0_.DESCN as descn4_4_ from x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.product product0_ where product0_.productid=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetProduct; the one in a file of role CSharpQuery (GetProductQuery) is run"]
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_4_, product0_.CATEGORY as category2_4_, product0_.name as name3_4_, product0_.DESCN as descn4_4_ from x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.product product0_ where product0_.CATEGORY=?",
+      "seconds": 0.01,
+      "notes": ["2 methods are named GetProductListByCategory; the one in a file of role CSharpQuery (GetProductListByCategoryQuery) is run"]
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_4_, product0_.CATEGORY as category2_4_, product0_.name as name3_4_, product0_.DESCN as descn4_4_ from x_c7569e3e036_deepseek_v4_1_flash_1214_api_1.product product0_ where lower(product0_.name) like ?",
+      "seconds": 0.02,
+      "notes": ["2 methods are named SearchProductList; the one in a file of role CSharpQuery (SearchProductListQuery) is run"]
+    }
+  ]
+}

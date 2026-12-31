@@ -1,0 +1,45 @@
+{
+  "attempt": "c0ea54c137d-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c0ea54c137d",
+  "input": "benchmark/fiben-q148-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben148Mapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben148Mapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben148",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MIN(oMonetaryAmount.HASAMOUNT) AS AggResult1, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_HASTICKERSYMBOL\nFROM x_c0ea54c137d_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oListedSecurity\nINNER JOIN x_c0ea54c137d_deepseek_v4_1_flash_1214_api_1_n.MONETARYAMOUNT oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE=oMonetaryAmount.MONETARYAMOUNTID\nGROUP BY oListedSecurity.HASTICKERSYMBOL\nHAVING MIN(oMonetaryAmount.HASAMOUNT) = (\n    SELECT MIN(oInnerMonetaryAmount.HASAMOUNT)\n    FROM x_c0ea54c137d_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oInnerListedSecurity\n    INNER JOIN x_c0ea54c137d_deepseek_v4_1_flash_1214_api_1_n.MONETARYAMOUNT oInnerMonetaryAmount ON oInnerListedSecurity.HASLASTTRADEDVALUE=oInnerMonetaryAmount.MONETARYAMOUNTID\n)",
+      "seconds": 0.05,
+      "notes": []
+    }
+  ]
+}

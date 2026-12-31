@@ -2,6 +2,13 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry is brief: what changed and why, in a sentence or two. The results and the numbers of a run are in its folder, not here.
 
+## 2026-12-31
+
+- DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B over `api` joined six more runs, those of `external`, `after-tool`, three attempts, `docs`, `benchmark` and `no-schema`, with the attempts each run gives a cell; each `findings.md`, `README.md` (*State*) and `drivers/README.md` have their results and their measured cost. Reason: the two models had `schema`, `few-shot`, `repair` and `tools` alone, so every other variant and population compared models of one vendor.
+- GPT-6.2 Sol at the effort `xhigh` joined `runs/2026-12-23-subscription` in `schema`, one attempt a cell, as the producer `gpt-6-2-sol-subscription-xhigh`: the first open package that came back, made at another site with OpenAI Codex in place of a chat. Reason: a model of a second vendor over the cells of the subscription run. What the operator did otherwise than the rules ask is in `deviations` of its `run.json`.
+- The open package made by hand has one form, `manual` (`exp package build --open manual`), in place of `web`: for a chat or a command-line client, operated by a person or by an agent that is shown the folder, with the rules of both ways in its README, the measured values of an attempt in `attempts.tsv`, and the way, the effort, the command and the operator in `environment.json` (`PACKAGE.md`, *The open package*; `METHODOLOGY.md` 5.4 and 9). Reason: the first package came back made with a client, a way its README did not describe, without its tokens and with the context of the client in every attempt.
+- `exp package import --producer`: an open package of `web` is taken for a producer of the protocol `manual` in another channel, and its rows get that channel (`PACKAGE.md`, *The open package*). Reason: the form of a chat came back filled with a command-line client, whose attempts are of the channel `subscription`.
+
 ## 2026-12-30
 
 - The open package (`PACKAGE.md`, `METHODOLOGY.md` 9; `exp package build --open web|api`, `exp package import --producer`): a package that names no producer, with a one-page README, made by hand in a chat or by the driver it carries as a program. Reason: attempts by other people, who have a model and not this repository; a package was built for one named producer and held no program.

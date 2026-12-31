@@ -1,0 +1,53 @@
+{
+  "attempt": "cc52f7d1463-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cc52f7d1463",
+  "input": "benchmark/ldbc-ic9-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Mappings.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIc9Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIc9.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc9",
+      "status": "failed",
+      "expected": 20,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: OverflowException: Value was either too large or too small for an Int32.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

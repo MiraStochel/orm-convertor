@@ -1,0 +1,277 @@
+{
+  "attempt": "cdcdca05fd1-deepseek-v4-1-flash-1214-api-1",
+  "cell": "cdcdca05fd1",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Signon.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Profile.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "BannerData.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Inventory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "OrderStatus.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetSequence.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "InvalidCastException: Unable to cast object of type 'System.Int32' to type 'System.Boolean'.",
+      "sql": null,
+      "seconds": 0.93,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "InvalidCastException: Unable to cast object of type 'System.Int32' to type 'System.Boolean'.",
+      "sql": null,
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @categoryId nvarchar(450) = N'REPTILES';\n\nSELECT [c].[CATID], [c].[DESCN], [c].[NAME]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[CATEGORY] AS [c]\nWHERE [c].[CATID] = @categoryId",
+      "seconds": 0.14,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[CATID], [c].[DESCN], [c].[NAME]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[CATEGORY] AS [c]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @productId nvarchar(4000) = N'K9-RT-02';\n\nSELECT [i].[ITEMID] AS [itemId], [i].[LISTPRICE] AS [listPrice], [i].[UNITCOST] AS [unitCost], [i].[SUPPLIER] AS [supplierId], [i].[STATUS] AS [status], [i].[ATTR1] AS [attribute1], [i].[ATTR2] AS [attribute2], [i].[ATTR3] AS [attribute3], [i].[ATTR4] AS [attribute4], [i].[ATTR5] AS [attribute5], [i].[PRODUCTID] AS [productId], 0 AS [quantity]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[ITEM] AS [i]\nINNER JOIN [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[PRODUCT] AS [p] ON [i].[PRODUCTID] = [p].[PRODUCTID]\nWHERE [i].[PRODUCTID] = @productId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @itemId nvarchar(450) = N'EST-14';\n\nSELECT [i].[ITEMID] AS [itemId], [i].[LISTPRICE] AS [listPrice], [i].[UNITCOST] AS [unitCost], [i].[SUPPLIER] AS [supplierId], [i].[STATUS] AS [status], [i].[ATTR1] AS [attribute1], [i].[ATTR2] AS [attribute2], [i].[ATTR3] AS [attribute3], [i].[ATTR4] AS [attribute4], [i].[ATTR5] AS [attribute5], [i].[PRODUCTID] AS [productId], [i0].[QTY] AS [quantity]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[ITEM] AS [i]\nINNER JOIN [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[INVENTORY] AS [i0] ON [i].[ITEMID] = [i0].[ITEMID]\nINNER JOIN [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[PRODUCT] AS [p] ON [i].[PRODUCTID] = [p].[PRODUCTID]\nWHERE [i].[ITEMID] = @itemId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @itemId nvarchar(450) = N'EST-14';\n\nSELECT [i].[QTY] AS [value]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[INVENTORY] AS [i]\nWHERE [i].[ITEMID] = @itemId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @orderId int = 1000;\n\nSELECT [l].[ORDERID], [l].[LINENUM], [l].[ITEMID], [l].[QUANTITY], [l].[UNITPRICE]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[LINEITEM] AS [l]\nWHERE [l].[ORDERID] = @orderId",
+      "seconds": 0.06,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @orderId int = 1001;\n\nSELECT [o].[BILLADDR1] AS [billAddress1], [o].[BILLADDR2] AS [billAddress2], [o].[BILLCITY] AS [billCity], [o].[BILLCOUNTRY] AS [billCountry], [o].[BILLSTATE] AS [billState], [o].[BILLTOFIRSTNAME] AS [billToFirstName], [o].[BILLTOLASTNAME] AS [billToLastName], [o].[BILLZIP] AS [billZip], [o].[SHIPADDR1] AS [shipAddress1], [o].[SHIPADDR2] AS [shipAddress2], [o].[SHIPCITY] AS [shipCity], [o].[SHIPCOUNTRY] AS [shipCountry], [o].[SHIPSTATE] AS [shipState], [o].[SHIPTOFIRSTNAME] AS [shipToFirstName], [o].[SHIPTOLASTNAME] AS [shipToLastName], [o].[SHIPZIP] AS [shipZip], [o].[CARDTYPE] AS [cardType], [o].[COURIER] AS [courier], [o].[CREDITCARD] AS [creditCard], [o].[EXPRDATE] AS [expiryDate], [o].[LOCALE] AS [locale], [o].[ORDERDATE] AS [orderDate], [o].[ORDERID] AS [orderId], [o].[TOTALPRICE] AS [totalPrice], [o].[USERID] AS [username], [o0].[STATUS] AS [status]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[ORDERS] AS [o]\nINNER JOIN [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[ORDERSTATUS] AS [o0] ON [o].[ORDERID] = [o0].[ORDERID]\nWHERE [o].[ORDERID] = @orderId",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @username nvarchar(4000) = N'j2ee';\n\nSELECT [o].[BILLADDR1] AS [billAddress1], [o].[BILLADDR2] AS [billAddress2], [o].[BILLCITY] AS [billCity], [o].[BILLCOUNTRY] AS [billCountry], [o].[BILLSTATE] AS [billState], [o].[BILLTOFIRSTNAME] AS [billToFirstName], [o].[BILLTOLASTNAME] AS [billToLastName], [o].[BILLZIP] AS [billZip], [o].[SHIPADDR1] AS [shipAddress1], [o].[SHIPADDR2] AS [shipAddress2], [o].[SHIPCITY] AS [shipCity], [o].[SHIPCOUNTRY] AS [shipCountry], [o].[SHIPSTATE] AS [shipState], [o].[SHIPTOFIRSTNAME] AS [shipToFirstName], [o].[SHIPTOLASTNAME] AS [shipToLastName], [o].[SHIPZIP] AS [shipZip], [o].[CARDTYPE] AS [cardType], [o].[COURIER] AS [courier], [o].[CREDITCARD] AS [creditCard], [o].[EXPRDATE] AS [expiryDate], [o].[LOCALE] AS [locale], [o].[ORDERDATE] AS [orderDate], [o].[ORDERID] AS [orderId], [o].[TOTALPRICE] AS [totalPrice], [o].[USERID] AS [username], [o0].[STATUS] AS [status]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[ORDERS] AS [o]\nINNER JOIN [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[ORDERSTATUS] AS [o0] ON [o].[ORDERID] = [o0].[ORDERID]\nWHERE [o].[USERID] = @username\nORDER BY [o].[ORDERDATE]",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @productId nvarchar(450) = N'AV-CB-01';\n\nSELECT [p].[PRODUCTID], [p].[CATEGORY], [p].[DESCN], [p].[NAME]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[PRODUCT] AS [p]\nWHERE [p].[PRODUCTID] = @productId",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @categoryId nvarchar(4000) = N'DOGS';\n\nSELECT [p].[PRODUCTID], [p].[CATEGORY], [p].[DESCN], [p].[NAME]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[PRODUCT] AS [p]\nWHERE [p].[CATEGORY] IS NOT NULL AND [p].[CATEGORY] = @categoryId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @keywords nvarchar(4000) = N'%fish%';\n\nSELECT [p].[PRODUCTID], [p].[CATEGORY], [p].[DESCN], [p].[NAME]\nFROM [x_cdcdca05fd1_deepseek_v4_1_flash_1214_api_1].[PRODUCT] AS [p]\nWHERE LOWER([p].[NAME]) LIKE @keywords",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

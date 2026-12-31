@@ -1,0 +1,153 @@
+{
+  "attempt": "c206094816b-qwen4-35b-a3b-api-1",
+  "cell": "c206094816b",
+  "input": "untranslatable/EFCore-Dapper-U1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentsOfOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUnshippedShipments.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecentOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFirstOpenOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": [
+    "FindDeliveredShipments.query.cs(19,26): error CS1002: ; expected",
+    "FindDeliveredShipments.query.cs(19,26): error CS1513: } expected",
+    "FindUnshippedShipments.query.cs(19,26): error CS1002: ; expected",
+    "FindUnshippedShipments.query.cs(19,26): error CS1513: } expected",
+    "FindCustomersWithNotes.query.cs(19,26): error CS1002: ; expected",
+    "FindCustomersWithNotes.query.cs(19,26): error CS1513: } expected",
+    "FindAllOrdersOfCustomer.query.cs(11,35): error CS0542: 'FindAllOrdersOfCustomer': member names cannot be the same as their enclosing type",
+    "FindCustomersWithNotes.query.cs(11,38): error CS0542: 'FindCustomersWithNotes': member names cannot be the same as their enclosing type",
+    "FindCustomersWithNotes.query.cs(19,16): error CS0103: The name 'connection' does not exist in the current context",
+    "FindCustomersWithNotes.query.cs(19,28): error CS0201: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement",
+    "FindDeliveredShipments.query.cs(11,38): error CS0542: 'FindDeliveredShipments': member names cannot be the same as their enclosing type",
+    "FindDeliveredShipments.query.cs(19,16): error CS0103: The name 'connection' does not exist in the current context",
+    "FindDeliveredShipments.query.cs(19,28): error CS0201: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement",
+    "FindFirstOpenOrders.query.cs(11,35): error CS0542: 'FindFirstOpenOrders': member names cannot be the same as their enclosing type",
+    "FindRecentOrders.query.cs(11,35): error CS0542: 'FindRecentOrders': member names cannot be the same as their enclosing type",
+    "FindShipmentsOfOrder.query.cs(11,38): error CS0542: 'FindShipmentsOfOrder': member names cannot be the same as their enclosing type",
+    "FindUnshippedShipments.query.cs(11,38): error CS0542: 'FindUnshippedShipments': member names cannot be the same as their enclosing type",
+    "FindUnshippedShipments.query.cs(19,16): error CS0103: The name 'connection' does not exist in the current context",
+    "FindUnshippedShipments.query.cs(19,28): error CS0201: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: FindDeliveredShipments.query.cs, FindUnshippedShipments.query.cs, FindCustomersWithNotes.query.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: FindDeliveredShipments.query.cs, FindUnshippedShipments.query.cs, FindCustomersWithNotes.query.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: FindDeliveredShipments.query.cs, FindUnshippedShipments.query.cs, FindCustomersWithNotes.query.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: FindDeliveredShipments.query.cs, FindUnshippedShipments.query.cs, FindCustomersWithNotes.query.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindRecentOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: FindDeliveredShipments.query.cs, FindUnshippedShipments.query.cs, FindCustomersWithNotes.query.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: FindDeliveredShipments.query.cs, FindUnshippedShipments.query.cs, FindCustomersWithNotes.query.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "a file of the reply is not read: FindDeliveredShipments.query.cs, FindUnshippedShipments.query.cs, FindCustomersWithNotes.query.cs",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

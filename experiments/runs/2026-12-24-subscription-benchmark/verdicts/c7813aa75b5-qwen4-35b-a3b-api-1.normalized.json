@@ -1,0 +1,52 @@
+{
+  "attempt": "c7813aa75b5-qwen4-35b-a3b-api-1",
+  "cell": "c7813aa75b5",
+  "input": "benchmark/fiben-q124-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben124.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Fiben124.cs(43,27): error CS1937: The name 'oFinancialServiceAccount' is not in scope on the left side of 'equals'.  Consider swapping the expressions on either side of 'equals'.",
+    "Fiben124.cs(44,31): error CS1938: The name 'oPerson' is not in scope on the right side of 'equals'.  Consider swapping the expressions on either side of 'equals'."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben124",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

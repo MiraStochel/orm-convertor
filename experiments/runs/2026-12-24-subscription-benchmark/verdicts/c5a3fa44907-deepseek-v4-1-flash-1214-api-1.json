@@ -1,0 +1,43 @@
+{
+  "attempt": "c5a3fa44907-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c5a3fa44907",
+  "input": "benchmark/fiben-q3-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben3.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben3",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [0]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(CASE\n    WHEN [s].[HASLEGALNAME] IS NOT NULL THEN 1\nEND) AS [AggResult1]\nFROM (\n    SELECT [l].[HASLEGALNAME], 1 AS [Key]\n    FROM [x_c5a3fa44907_deepseek_v4_1_flash_1214_api_1].[LISTEDSECURITY] AS [l]\n    INNER JOIN [x_c5a3fa44907_deepseek_v4_1_flash_1214_api_1].[MONETARYAMOUNT] AS [m] ON [l].[HASLASTTRADEDVALUE] = [m].[MONETARYAMOUNTID]\n    WHERE [m].[HASAMOUNT] <= 1.0E0\n) AS [s]\nGROUP BY [s].[Key]",
+      "seconds": 0.07,
+      "notes": []
+    }
+  ]
+}

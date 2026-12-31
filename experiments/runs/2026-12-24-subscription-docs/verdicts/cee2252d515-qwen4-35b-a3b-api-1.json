@@ -1,0 +1,167 @@
+{
+  "attempt": "cee2252d515-qwen4-35b-a3b-api-1",
+  "cell": "cee2252d515",
+  "input": "adversarial-model/NHibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentParents.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAverageByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBulkQuantities.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBusyProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindAverageByProduct.cs(12,30): error CS0542: 'FindAverageByProduct': member names cannot be the same as their enclosing type",
+    "FindBulkQuantities.cs(13,30): error CS0542: 'FindBulkQuantities': member names cannot be the same as their enclosing type",
+    "FindBusyProducts.cs(11,30): error CS0542: 'FindBusyProducts': member names cannot be the same as their enclosing type",
+    "FindCustomerLabels.cs(10,30): error CS0542: 'FindCustomerLabels': member names cannot be the same as their enclosing type",
+    "FindDepartmentParents.cs(10,30): error CS0542: 'FindDepartmentParents': member names cannot be the same as their enclosing type",
+    "FindDepartmentsNotUnderTools.cs(11,30): error CS0542: 'FindDepartmentsNotUnderTools': member names cannot be the same as their enclosing type",
+    "FindLinesAtOrAboveAverage.cs(11,30): error CS0542: 'FindLinesAtOrAboveAverage': member names cannot be the same as their enclosing type",
+    "FindParentSumByName.cs(11,30): error CS0542: 'FindParentSumByName': member names cannot be the same as their enclosing type",
+    "Shop.cs(27,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(30,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(66,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(69,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(72,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(113,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(116,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(119,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'",
+    "Shop.cs(122,6): error CS7036: There is no argument given that corresponds to the required parameter 'propertyName' of 'PrimaryKeyAttribute.PrimaryKeyAttribute(string, params string[])'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentParents",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAverageByProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindBulkQuantities",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindBusyProducts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLinesAtOrAboveAverage",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

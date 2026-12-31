@@ -329,7 +329,8 @@
     "claude-fable-5-2-subscription",
     "claude-opus-5-6-subscription",
     "deepseek-v4-1-flash-1214-api",
-    "qwen4-35b-a3b-api"
+    "qwen4-35b-a3b-api",
+    "gpt-6-2-sol-subscription-xhigh"
   ],
   "producerSettings": {
     "orm-convertor-2-5-1-tool": {
@@ -600,6 +601,17 @@
         "timeoutSeconds": 7200,
         "maxToolCalls": 10
       }
+    },
+    "gpt-6-2-sol-subscription-xhigh": {
+      "note": "GPT-6.2 Sol at the reasoning effort xhigh in OpenAI Codex, the command-line client, under a ChatGPT subscription, run by a person at another site through an open package (PACKAGE.md, The open package): one session of the client per prompt, read-only, its shell tool off, in a folder of the operator, with the instructions, the skill and tool listings and the approved command prefixes of the client in the context. The model and the effort are the operator's word: the client names no version, and the replies name GPT-6 in Codex. No time, tokens or cost came back. Nothing captures what reached the model: its rows are marked unverified context. The effort is not the high of gpt-6-2-sol-api (METHODOLOGY 9), so the producer is compared with a model at high with the effort named. The training cutoff is that of the page of the model, as gpt-6-2-sol-api records it (read 2026-12-22).",
+      "key": "gpt-6-2-sol-subscription-xhigh",
+      "kind": "model",
+      "channel": "subscription",
+      "protocol": "manual",
+      "model": "gpt-6.2-sol",
+      "version": "gpt-6.2-sol",
+      "effort": "xhigh",
+      "trainingCutoff": "2026-06-01"
     }
   },
   "assistance": [
@@ -651,10 +663,24 @@
         }
       ],
       "judges": {
-
         "dotnet": "image experiments-judge-dotnet, service judge-dotnet of judge/compose.yml",
         "java": "image experiments-judge-java, service judge-java of judge/compose.yml",
-        "date": "2026-12-23 and 2026-12-24, after each round, by one judge tree; the attempts of claude-opus-5-6-subscription on 2026-12-25, by the same judge tree; those of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api on 2026-12-30, by the same judge tree"
+        "date": "2026-12-23 and 2026-12-24, after each round, by one judge tree; the attempts of claude-opus-5-6-subscription on 2026-12-25, by the same judge tree; those of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api on 2026-12-30, by the same judge tree; those of gpt-6-2-sol-subscription-xhigh on 2026-12-31, by the same judge tree"
+      }
+    },
+    {
+      "site": "site-b",
+      "package": "p67e4b8865b",
+      "imported": "2026-12-31",
+      "environment": {
+        "model": "gpt-6.2-sol (xhigh)",
+        "client": "OpenAI Codex CLI v0.180.0-alpha.5.1",
+        "account": "Pro",
+        "dates": [
+          "2026-12-31"
+        ],
+        "trainingCutoff": "2026-06-01",
+        "notes": "Separate ephemeral Codex CLI session per prompt, read-only sandbox, shell tool disabled, no prior chat history. Codex system and environment context present. CLI run using the web package layout. Pilot c281b5da252 executed first. Added at the import: the operator's word that the command of a call held nothing about the prompts beyond the prompt; trainingCutoff, the one the page of the model states, as producers/gpt-6-2-sol-api.json records it; the path of the operator's working folder replaced by [redacted] in eight replies."
       }
     }
   ],
@@ -685,7 +711,6 @@
     }
   ],
   "deviations": [
-
     "Five rows of the first round of claude-fable-5-2-subscription were made twice: three had failed and two were refused (the next three entries). The first requests stand at the head of the notes, and their tokens and cost are in the sums.",
     "external/cofoundry-EFCore -> EclipseLink (c0bc6cdbf09 schema, c6ed20a7858 few-shot) reached the output cap of 128 000 tokens in both of its requests, so both rows are truncated. Claude Code then asks the model to go on by itself. The driver refused the first request of each for it; it was changed on 2026-12-23, and of the second request it keeps the text up to the cap, as over the channel api. The seconds, tokens and cost of the two rows are of the whole call, with the part that is left out of the reply. refused-1.md holds the text the model wrote after the cap in the first request.",
     "The three failed requests met the end of the five-hour usage window. The driver reads a window after an attempt and stopped at 0.9; the attempt before had left it at 0.89, and c791469ec07 used up the rest. The two after it were turned away within two seconds. The bound is 0.85 for the attempts from 2026-12-23T22:53Z on; the copy of the producer file in this manifest holds 0.9.",
@@ -700,14 +725,18 @@
     "deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api were added on 2026-12-30 (addedProducers), over the API through OpenRouter, each pinned to one host. Their rehearsal is runs/2026-12-30-rehearsal-open-weights, of three cells and one repair; external and the targets EFCore, EclipseLink and MyBatis were not rehearsed for them. No number of theirs is pooled with one of the channel subscription.",
     "Three requests of qwen4-35b-a3b-api failed with an error event of the stream after the output began (Upstream error from CoreWeave: Service temporarily unavailable): c13778c333d, cd676401513 and the repair attempt c8924b51730. Each was made again (--retry-failed) and is ok; its row holds the earlier request.",
     "Six replies of qwen4-35b-a3b-api are empty, with the status ok and a verdict at level 0: c1ec7e01598, c975b870c32, cb706197e76, cc1e875b866, cca86e78074 and cd676401513, four of them of external/jpetstore-MyBatis. They count as wrong translations.",
-    "The 222 items of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api that returned other rows were read on 2026-12-30 by two agents running Claude Opus 5.6 (r1, r2), and by no person. Their readings are the same for 214; the other 8 are unresolved."
+    "The 222 items of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api that returned other rows were read on 2026-12-30 by two agents running Claude Opus 5.6 (r1, r2), and by no person. Their readings are the same for 214; the other 8 are unresolved.",
+    "gpt-6-2-sol-subscription-xhigh was added on 2026-12-31 (addedProducers) with changes in the working tree: attempts of other runs in progress, and its producer file not committed. Its 42 attempts of schema were made at site-b on 2026-12-31 by another person with OpenAI Codex CLI 0.180.0-alpha.5.1, through the open package p67e4b8865b, which was built for a chat. It has no rehearsal, no attempt of few-shot (its 42 rows wait) and no repair round. No time, tokens or cost came back. No number of it is pooled with one measured at site-a.",
+    "The attempts of gpt-6-2-sol-subscription-xhigh do not keep the rules for a client run by hand (PACKAGE.md): each ran in a folder of the operator, not in a fresh empty one, and all 42 reports name, as context the interface supplied, instructions of the client, listings of skills and tools, approved command prefixes and the working folder. No report lists a tool used or a source consulted. The options of the call did not come back; by the operator's word the command held nothing about the prompts. The model and the effort are the operator's word: 40 replies name GPT-6, two name Codex or ChatGPT alone, none a version. The effort xhigh is not the high of the other models of the run (METHODOLOGY 9).",
+    "The operator stated no training cutoff for gpt-6-2-sol-subscription-xhigh: 2026-06-01 is the one producers/gpt-6-2-sol-api.json holds, read from the page of the model on 2026-12-22. In eight replies the path of the operator's working folder was replaced by [redacted] at the import; the notes of their rows say so."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-1-tool": null,
     "claude-fable-5-2-subscription": "2026-06",
     "claude-opus-5-6-subscription": "2026-10",
     "deepseek-v4-1-flash-1214-api": null,
-    "qwen4-35b-a3b-api": null
+    "qwen4-35b-a3b-api": null,
+    "gpt-6-2-sol-subscription-xhigh": "2026-06-01"
   },
   "judgings": [
     {
@@ -757,6 +786,12 @@
       "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
       "judgeUncommitted": false,
       "verdicts": 168
+    },
+    {
+      "date": "2026-12-31",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 84
     }
   ],
   "repair": {
@@ -766,34 +801,100 @@
   "ratingSamples": [
     {
       "rater": "p1",
-      "date": "2026-12-24",
+      "date": "2026-12-31",
       "seed": "20261218",
-      "of": 132,
+      "of": 441,
       "drawn": 100,
       "strata": [
         {
           "producer": "claude-fable-5-2-subscription",
           "population": "adversarial-model",
           "size": 39,
-          "drawn": 26
+          "drawn": 8
         },
         {
           "producer": "claude-fable-5-2-subscription",
           "population": "untranslatable",
           "size": 33,
-          "drawn": 25
+          "drawn": 8
+        },
+        {
+          "producer": "claude-opus-5-6-subscription",
+          "population": "adversarial-model",
+          "size": 21,
+          "drawn": 8
+        },
+        {
+          "producer": "claude-opus-5-6-subscription",
+          "population": "untranslatable",
+          "size": 38,
+          "drawn": 8
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "adversarial-model",
+          "size": 61,
+          "drawn": 8
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "adversarial-tool",
+          "size": 2,
+          "drawn": 2
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "untranslatable",
+          "size": 44,
+          "drawn": 8
+        },
+        {
+          "producer": "gpt-6-2-sol-subscription-xhigh",
+          "population": "adversarial-model",
+          "size": 14,
+          "drawn": 8
+        },
+        {
+          "producer": "gpt-6-2-sol-subscription-xhigh",
+          "population": "untranslatable",
+          "size": 14,
+          "drawn": 8
         },
         {
           "producer": "orm-convertor-2-5-1-tool",
           "population": "adversarial-tool",
           "size": 36,
-          "drawn": 25
+          "drawn": 8
         },
         {
           "producer": "orm-convertor-2-5-1-tool",
           "population": "external",
           "size": 24,
-          "drawn": 24
+          "drawn": 8
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "adversarial-model",
+          "size": 80,
+          "drawn": 8
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "adversarial-tool",
+          "size": 2,
+          "drawn": 2
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "external",
+          "size": 1,
+          "drawn": 1
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "untranslatable",
+          "size": 32,
+          "drawn": 7
         }
       ]
     }
@@ -831,6 +932,13 @@
       "date": "2026-12-30",
       "commit": "b8e69162ded97fc6aa75d524e2c66e0caf5859c0",
       "treeClean": true,
+      "attempts": 1
+    },
+    {
+      "producer": "gpt-6-2-sol-subscription-xhigh",
+      "date": "2026-12-31",
+      "commit": "b0db830c3864ca7bdb2c463a53fd68da3c4db462",
+      "treeClean": false,
       "attempts": 1
     }
   ]

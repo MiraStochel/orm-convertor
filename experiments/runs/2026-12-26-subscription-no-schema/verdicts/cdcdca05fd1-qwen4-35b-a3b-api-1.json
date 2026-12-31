@@ -1,0 +1,285 @@
+{
+  "attempt": "cdcdca05fd1-qwen4-35b-a3b-api-1",
+  "cell": "cdcdca05fd1",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Inventory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AccountMapperGetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AccountMapperGetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CategoryMapperGetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CategoryMapperGetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapperGetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapperGetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ItemMapperGetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LineItemMapperGetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "OrderMapperGetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "OrderMapperGetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapperGetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapperGetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ProductMapperSearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SequenceMapperGetSequence.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AccountMapperGetAccountByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AccountMapperGetAccountByUsernameAndPassword.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ItemMapperGetItemListByProduct.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "ItemMapperGetItem.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "OrderMapperGetOrder.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "OrderMapperGetOrdersByUsername.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["LineItem.cs(13,6): error CS0592: Attribute 'PrimaryKey' is not valid on this declaration type. It is only valid on 'class' declarations."],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

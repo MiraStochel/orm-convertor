@@ -1,0 +1,53 @@
+{
+  "attempt": "c3aa2067b1d-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c3aa2067b1d",
+  "input": "benchmark/fiben-q186-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben186.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben186.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, LISTEDSECURITY, PERSON, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben186",
+      "status": "agrees",
+      "expected": 42,
+      "actual": 42,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oSecuritiesTransaction.HASTYPE AS oSecuritiesTransaction_hasType, oFinancialServiceAccount.HASACCOUNTNUMBER AS oFinancialServiceAccount_hasAccountNumber, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName, oPerson.HASPERSONNAME AS oPerson_hasPersonName\nFROM x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.SECURITIESTRANSACTION oSecuritiesTransaction\nINNER JOIN x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT oFinancialServiceAccount ON oSecuritiesTransaction.ISFACILITATEDBY=oFinancialServiceAccount.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.PERSON oPerson ON oFinancialServiceAccount.ISMANAGEDBY=oPerson.PERSONID\nINNER JOIN x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oListedSecurity ON oSecuritiesTransaction.REFERSTO=oListedSecurity.LISTEDSECURITYID\nWHERE oSecuritiesTransaction.HASTYPE = '1'\n  AND oListedSecurity.HASLEGALNAME = 'International Business Machines Corporation'\n  AND oFinancialServiceAccount.HASACCOUNTNUMBER NOT IN (\n    SELECT oFinancialServiceAccount.HASACCOUNTNUMBER AS oFinancialServiceAccount_hasAccountNumber\n    FROM x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.SECURITIESTRANSACTION oInnerSecuritiesTransaction\n    INNER JOIN x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.FINANCIALSERVICEACCOUNT oInnerFinancialServiceAccount ON oInnerSecuritiesTransaction.ISFACILITATEDBY=oInnerFinancialServiceAccount.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.PERSON oInnerPerson ON oInnerFinancialServiceAccount.ISMANAGEDBY=oInnerPerson.PERSONID\n    INNER JOIN x_c3aa2067b1d_deepseek_v4_1_flash_1214_api_1_n.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    WHERE oInnerSecuritiesTransaction.HASTYPE = '2'\n      AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n      AND oListedSecurity.HASTICKERSYMBOL = oInnerListedSecurity.HASTICKERSYMBOL\n)",
+      "seconds": 0.09,
+      "notes": []
+    }
+  ]
+}

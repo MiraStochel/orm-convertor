@@ -1,0 +1,102 @@
+{
+  "attempt": "cbcee29b660-qwen4-35b-a3b-api-1",
+  "cell": "cbcee29b660",
+  "input": "adversarial-model/Hibernate-EFCore-MF1",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopClient.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCarrier.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopPurchase.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentCarriers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPurchasesInState.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindShipmentPurchases.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindClients.cs(7,30): error CS0542: 'FindClients': member names cannot be the same as their enclosing type",
+    "FindPurchasesInState.cs(7,30): error CS0542: 'FindPurchasesInState': member names cannot be the same as their enclosing type",
+    "FindShipmentCarriers.cs(7,30): error CS0542: 'FindShipmentCarriers': member names cannot be the same as their enclosing type",
+    "FindShipmentPurchases.cs(7,30): error CS0542: 'FindShipmentPurchases': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentCarriers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindPurchasesInState",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindClients",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindShipmentPurchases",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

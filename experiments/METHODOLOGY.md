@@ -194,7 +194,7 @@ A model can be reached five ways. Each channel is allowed. A summary never mixes
 
 ### 5.4 Running elsewhere
 
-A step of a run can be made at another site: by another person through a package ([`PACKAGE.md`](PACKAGE.md)), or by the same driver on another machine.
+A step of a run can be made at another site: by another person, or an agent that person starts, through a package ([`PACKAGE.md`](PACKAGE.md)), or by the same driver on another machine.
 
 | What | Portable between sites |
 |---|---|
@@ -343,7 +343,7 @@ Fixed and written into `producers/` before the first attempt: the exact identifi
 - One reasoning effort for every model of a vendor that takes it: `high` for the models of Anthropic. Another effort of a model is a producer of its own, with its own file and key: it is compared with the same model at `high` over the same cells and enters no comparison between models. A model that does not take a level, or whose reasoning is a mode of its own, runs at its default, named. Qwen3.5-9B runs without its thinking mode, at the settings its model card gives for that mode, so that a run of it ends in about a night on the site's processor (`producers/README.md`, *The local server*): a stated limit of what its numbers say about the model.
 - The set of producers is open. A file is written for a new model, channel or protocol whenever one is to be measured (`producers/README.md`, *Adding a method*), and the producer joins a run before its freeze, or after it by 10.1.
 - A model a person operates (a frontend, a client no driver serves) has a file of the protocol `manual`, with the operator's rules in it. The model identifier and its version are what the frontend or the client names at the time of the attempt, in the ledger.
-- A model another person brings is attempted through an open package (`PACKAGE.md`), which names no producer. Its settings are fixed at the site of the attempts before the first of them and come back with the replies; the producer file is written from them, and the producer joins the run by 10.1.
+- A model another person brings is attempted through an open package (`PACKAGE.md`), which names no producer. Its operator is that person, or an agent the person shows the folder: the agent gives each prompt to the model in a conversation of its own and answers none itself. Its settings are fixed at the site of the attempts before the first of them and come back with the replies; the producer file is written from them, and the producer joins the run by 10.1.
 
 ## 10. Order of a run and integrity
 

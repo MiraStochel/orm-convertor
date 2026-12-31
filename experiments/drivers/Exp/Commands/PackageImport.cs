@@ -9,7 +9,7 @@ namespace Experiments.Drivers;
 /// checked, each reply becomes `attempts/&lt;attempt&gt;/reply.md`, the operator's columns are merged
 /// into the ledger, and the status of each attempt is set.
 /// An open package names no producer: `--producer` names the producer of the run whose rows its
-/// attempts become, cell by cell. Its replies of a chat are read as those of any package; the rows
+/// attempts become, cell by cell. Its replies made by hand, in a chat or with a client, are read as those of any package; the rows
 /// and replies its driver made over an API are taken as the driver wrote them.
 /// </summary>
 internal static partial class PackageImport
@@ -156,23 +156,46 @@ internal static partial class PackageImport
                 throw new ExpException($"The ledger of {run.Name} has no row of the producer '{named}'. `exp run add-producer` gives it the cells of the run.");
             }
 
-            if (ProducerFile.Channel(layout, named!) is { } own && own != channel)
+            if (open is PackageBuild.Manual or PackageBuild.Web)
             {
-                throw new ExpException($"The package is of the channel {channel}, the producer '{named}' of the channel {own}.");
-            }
+                // Made by a person or an agent, in a chat or with a client: its rows are those of a producer a person operates, in the channel of that producer.
+                if (ProducerFile.Protocol(layout, named!) is { } protocol && protocol != "manual")
+                {
+                    throw new ExpException($"The package was made by hand: the producer '{named}' is of the protocol {protocol}, not manual.");
+                }
 
-            if (open == PackageBuild.Web)
-            {
-                // The operator of a chat fills one form, not a row per attempt.
+                if (ProducerFile.Channel(layout, named!) is { Length: > 0 } own)
+                {
+                    channel = own;
+                }
+
+                // The operator fills one form for all attempts.
                 var environmentFile = Path.Combine(package, "environment.json");
                 environment = File.Exists(environmentFile) ? Text.ReadJsonObject(environmentFile) : null;
                 if (environment?["model"]?.ToString() is not { Length: > 0 })
                 {
-                    throw new ExpException("environment.json names no model: the operator writes the model the site showed into its field `model`. Nothing was imported.");
+                    throw new ExpException("environment.json names no model: the operator writes the model the site or the client showed into its field `model`. Nothing was imported.");
+                }
+
+                // A chat is of the channel web, a command-line client of another one.
+                var way = environment["way"]?.ToString() ?? string.Empty;
+                if (way is not ("" or "chat" or "client"))
+                {
+                    throw new ExpException($"environment.json: `way` is chat or client, not '{way}'. Nothing was imported.");
+                }
+
+                if ((way == "chat" && channel != "web") || (way == "client" && channel == "web"))
+                {
+                    throw new ExpException($"environment.json names the way {way}, the producer '{named}' is of the channel {channel}. Nothing was imported.");
                 }
             }
             else
             {
+                if (ProducerFile.Channel(layout, named!) is { } own && own != channel)
+                {
+                    throw new ExpException($"The package is of the channel {channel}, the producer '{named}' of the channel {own}.");
+                }
+
                 // The requests were made with the settings that came back. They are the settings of the producer, or the rows are not its rows.
                 var settingsFile = Path.Combine(package, PackageBuild.OpenKey + ".json");
                 returnedSettings = File.Exists(settingsFile)
@@ -326,9 +349,14 @@ internal static partial class PackageImport
                 target["note"] = target["note"].Length == 0 ? earlier.ToString() : $"{earlier}; {target["note"]}";
             }
 
-            // The form of an open package of a chat stands for the columns its operator fills once.
+            // The form of an open package made by hand stands for the columns its operator fills once.
             if (environment is not null)
             {
+                if (environment["effort"]?.ToString() is { Length: > 0 } effort)
+                {
+                    Note(target, "effort " + Tsv.Clean(effort));
+                }
+
                 var days = environment["dates"] is JsonArray dates ? dates.Select(date => date?.ToString() ?? string.Empty).Where(date => date.Length > 0).ToList() : [];
                 foreach (var (column, value) in new[] { ("model", environment["model"]?.ToString()), ("frontend", environment["client"]?.ToString()), ("version", days.Count == 1 ? days[0] : null) })
                 {

@@ -1,0 +1,173 @@
+{
+  "attempt": "c73276da704-qwen4-35b-a3b-api-1",
+  "cell": "c73276da704",
+  "input": "adversarial-model/Dapper-Hibernate-M1",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Country.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Address.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Customer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Invoice.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindAddressCountries.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindAddressCountries.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerCities.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCustomerCities.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindRevenueByCountry.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCzechCustomers.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindCzechCustomers.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoicesOf2025.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInvoiceAges.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindInvoiceAges.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOpenInvoices.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenInvoices.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Address, Country, Customer, Invoice"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "findAddressCountries",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT a.AddressId AS AddressId, a.City AS City, co.Name AS CountryName\nFROM x_c73276da704_qwen4_35b_a3b_api_1.Address AS a\nINNER JOIN x_c73276da704_qwen4_35b_a3b_api_1.Country AS co ON co.CountryId = a.Country",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindAddressCountries"]
+    },
+    {
+      "name": "findCustomerCities",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name, a.City AS City\nFROM x_c73276da704_qwen4_35b_a3b_api_1.Customer AS c\nLEFT JOIN x_c73276da704_qwen4_35b_a3b_api_1.Address AS a ON a.AddressId = c.Address",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindCustomerCities"]
+    },
+    {
+      "name": "findRevenueByCountry",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT co.Name AS CountryName, SUM(i.Total) AS Revenue\nFROM x_c73276da704_qwen4_35b_a3b_api_1.Invoice AS i\nINNER JOIN x_c73276da704_qwen4_35b_a3b_api_1.Customer AS c ON c.CustomerId = i.Customer\nINNER JOIN x_c73276da704_qwen4_35b_a3b_api_1.Address AS a ON a.AddressId = c.Address\nINNER JOIN x_c73276da704_qwen4_35b_a3b_api_1.Country AS co ON co.CountryId = a.Country\nGROUP BY co.Name",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindRevenueByCountry"]
+    },
+    {
+      "name": "findCzechCustomers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name\nFROM x_c73276da704_qwen4_35b_a3b_api_1.Customer AS c\nWHERE c.Address IN (SELECT a.AddressId\n                     FROM x_c73276da704_qwen4_35b_a3b_api_1.Address AS a\n                     INNER JOIN x_c73276da704_qwen4_35b_a3b_api_1.Country AS co ON co.CountryId = a.Country\n                     WHERE co.IsoCode = 'CZ')",
+      "seconds": 0.02,
+      "notes": ["the method is spelled FindCzechCustomers"]
+    },
+    {
+      "name": "findOpenInvoicesOf2025",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.InvoiceId AS InvoiceId, i.Total AS Total\nFROM x_c73276da704_qwen4_35b_a3b_api_1.Invoice AS i\nWHERE i.IssuedAt >= '2025-01-01' AND i.PaidAt IS NULL",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindOpenInvoicesOf2025"]
+    },
+    {
+      "name": "findInvoiceAges",
+      "status": "failed",
+      "expected": 7,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "QueryParameterException: No argument for ordinal parameter '?1'",
+      "sql": null,
+      "seconds": 0,
+      "notes": ["the method is spelled FindInvoiceAges"]
+    },
+    {
+      "name": "findOpenInvoices",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.InvoiceId AS InvoiceId, c.Name AS CustomerName, i.Total AS Total\nFROM x_c73276da704_qwen4_35b_a3b_api_1.Invoice AS i\nINNER JOIN x_c73276da704_qwen4_35b_a3b_api_1.Customer AS c ON c.CustomerId = i.Customer\nWHERE i.PaidAt IS NULL",
+      "seconds": 0.01,
+      "notes": ["the method is spelled FindOpenInvoices"]
+    }
+  ]
+}

@@ -167,3 +167,115 @@ cbbed772bc3-claude-opus-5-6-subscription-1	cbbed772bc3	claude-opus-5-6-subscript
 cc30e0502ec-claude-opus-5-6-subscription-1	cc30e0502ec	claude-opus-5-6-subscription	external/keycloak-Hibernate	Dapper	schema	external		3		3		
 c09dd61bc48-claude-opus-5-6-subscription-1	c09dd61bc48	claude-opus-5-6-subscription	external/keycloak-Hibernate	EFCore	schema	external		3		3		
 cb4c1cfec02-claude-opus-5-6-subscription-1	cb4c1cfec02	claude-opus-5-6-subscription	external/keycloak-Hibernate	EclipseLink	schema	external		3		3		
+c1cb52437c8-deepseek-v4-1-flash-1214-api-1	c1cb52437c8	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	EFCore	schema	external		3		3		
+c1cb52437c8-qwen4-35b-a3b-api-1	c1cb52437c8	qwen4-35b-a3b-api	external/ambari-EclipseLink	EFCore	schema	external		3		3		
+c7ea95ce3d6-deepseek-v4-1-flash-1214-api-1	c7ea95ce3d6	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+c7ea95ce3d6-qwen4-35b-a3b-api-1	c7ea95ce3d6	qwen4-35b-a3b-api	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+ca57f6f8acd-deepseek-v4-1-flash-1214-api-1	ca57f6f8acd	deepseek-v4-1-flash-1214-api	external/ambari-EclipseLink	NHibernate	schema	external		3		3		
+ca57f6f8acd-qwen4-35b-a3b-api-1	ca57f6f8acd	qwen4-35b-a3b-api	external/ambari-EclipseLink	NHibernate	schema	external		2		2		
+ccdd35f8309-deepseek-v4-1-flash-1214-api-1	ccdd35f8309	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	EFCore	schema	external		3		3		
+ccdd35f8309-qwen4-35b-a3b-api-1	ccdd35f8309	qwen4-35b-a3b-api	external/chinook-Dapper	EFCore	schema	external		2		2		
+c371f244274-deepseek-v4-1-flash-1214-api-1	c371f244274	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	Hibernate	schema	external		3		3		
+c371f244274-qwen4-35b-a3b-api-1	c371f244274	qwen4-35b-a3b-api	external/chinook-Dapper	Hibernate	schema	external		3		3		
+cea819e11b9-deepseek-v4-1-flash-1214-api-1	cea819e11b9	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	MyBatis	schema	external		3		3		
+cea819e11b9-qwen4-35b-a3b-api-1	cea819e11b9	qwen4-35b-a3b-api	external/chinook-Dapper	MyBatis	schema	external		3		3		
+cca36e87de0-deepseek-v4-1-flash-1214-api-1	cca36e87de0	deepseek-v4-1-flash-1214-api	external/chinook-Dapper	NHibernate	schema	external		2		2		
+cca36e87de0-qwen4-35b-a3b-api-1	cca36e87de0	qwen4-35b-a3b-api	external/chinook-Dapper	NHibernate	schema	external		2		2		
+ce25aaa6182-deepseek-v4-1-flash-1214-api-1	ce25aaa6182	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	Dapper	schema	external		3		3		
+ce25aaa6182-qwen4-35b-a3b-api-1	ce25aaa6182	qwen4-35b-a3b-api	external/chinook-EFCore	Dapper	schema	external		1		1		
+c2524653de0-deepseek-v4-1-flash-1214-api-1	c2524653de0	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	EclipseLink	schema	external		3		3		
+c2524653de0-qwen4-35b-a3b-api-1	c2524653de0	qwen4-35b-a3b-api	external/chinook-EFCore	EclipseLink	schema	external		2		2		
+c3d0101ff1f-deepseek-v4-1-flash-1214-api-1	c3d0101ff1f	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	Hibernate	schema	external		3		3		
+c3d0101ff1f-qwen4-35b-a3b-api-1	c3d0101ff1f	qwen4-35b-a3b-api	external/chinook-EFCore	Hibernate	schema	external		3		3		
+c731477b188-deepseek-v4-1-flash-1214-api-1	c731477b188	deepseek-v4-1-flash-1214-api	external/chinook-EFCore	MyBatis	schema	external		3		3		
+c731477b188-qwen4-35b-a3b-api-1	c731477b188	qwen4-35b-a3b-api	external/chinook-EFCore	MyBatis	schema	external		3		3		
+cf47e35625f-deepseek-v4-1-flash-1214-api-1	cf47e35625f	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	Hibernate	schema	external		3		3		
+cf47e35625f-qwen4-35b-a3b-api-1	cf47e35625f	qwen4-35b-a3b-api	external/cofoundry-EFCore	Hibernate	schema	external		0		0		
+cf8fa523c96-deepseek-v4-1-flash-1214-api-1	cf8fa523c96	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+cf8fa523c96-qwen4-35b-a3b-api-1	cf8fa523c96	qwen4-35b-a3b-api	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+cb2f0f56aed-deepseek-v4-1-flash-1214-api-1	cb2f0f56aed	deepseek-v4-1-flash-1214-api	external/cofoundry-EFCore	NHibernate	schema	external		2		2		
+cb2f0f56aed-qwen4-35b-a3b-api-1	cb2f0f56aed	qwen4-35b-a3b-api	external/cofoundry-EFCore	NHibernate	schema	external		0		0		
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-deepseek-v4-1-flash-1214-api-1	ccbb933c2f2	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-qwen4-35b-a3b-api-1	ccbb933c2f2	qwen4-35b-a3b-api	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c63c994efce-deepseek-v4-1-flash-1214-api-1	c63c994efce	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	1	failed	1	failed	rejected
+c63c994efce-qwen4-35b-a3b-api-1	c63c994efce	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	1	failed	1	failed	rejected
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-deepseek-v4-1-flash-1214-api-1	cbbed772bc3	deepseek-v4-1-flash-1214-api	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	failed	3	failed	rejected
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-qwen4-35b-a3b-api-1	cbbed772bc3	qwen4-35b-a3b-api	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cc30e0502ec-deepseek-v4-1-flash-1214-api-1	cc30e0502ec	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	Dapper	schema	external		3		3		
+cc30e0502ec-qwen4-35b-a3b-api-1	cc30e0502ec	qwen4-35b-a3b-api	external/keycloak-Hibernate	Dapper	schema	external		1		1		
+c09dd61bc48-deepseek-v4-1-flash-1214-api-1	c09dd61bc48	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	EFCore	schema	external		3		3		
+c09dd61bc48-qwen4-35b-a3b-api-1	c09dd61bc48	qwen4-35b-a3b-api	external/keycloak-Hibernate	EFCore	schema	external		3		3		
+cb4c1cfec02-deepseek-v4-1-flash-1214-api-1	cb4c1cfec02	deepseek-v4-1-flash-1214-api	external/keycloak-Hibernate	EclipseLink	schema	external		2		2		
+cb4c1cfec02-qwen4-35b-a3b-api-1	cb4c1cfec02	qwen4-35b-a3b-api	external/keycloak-Hibernate	EclipseLink	schema	external		2		2		

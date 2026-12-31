@@ -1,0 +1,45 @@
+{
+  "attempt": "c0c5a0e7de3-qwen4-35b-a3b-api-1",
+  "cell": "c0c5a0e7de3",
+  "input": "benchmark/sede-s664978-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Users.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Users.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede664978.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede664978.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["Sede664978.cs(7,26): error CS0542: 'Sede664978': member names cannot be the same as their enclosing type"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede664978",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

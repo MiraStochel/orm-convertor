@@ -1,0 +1,187 @@
+{
+  "attempt": "c9fe5d246c2-qwen4-35b-a3b-api-1",
+  "cell": "c9fe5d246c2",
+  "input": "adversarial-tool/EFCore-Dapper-T2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAllocationCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNearTop.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLastCancelledOrder.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "HasCancelledOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargeLineCounts.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderAllocations.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindNameMarkers.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAfternoonOrders.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsBySku.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindAfternoonOrders.query.cs(19,35): error CS0542: 'FindAfternoonOrders': member names cannot be the same as their enclosing type",
+    "FindAllocationCounts.query.cs(19,33): error CS0542: 'FindAllocationCounts': member names cannot be the same as their enclosing type",
+    "FindDepartmentsNearTop.query.cs(17,40): error CS0542: 'FindDepartmentsNearTop': member names cannot be the same as their enclosing type",
+    "FindLargeLineCounts.query.cs(16,33): error CS0542: 'FindLargeLineCounts': member names cannot be the same as their enclosing type",
+    "FindLastCancelledOrder.query.cs(19,35): error CS0542: 'FindLastCancelledOrder': member names cannot be the same as their enclosing type",
+    "FindNameMarkers.query.cs(15,33): error CS0542: 'FindNameMarkers': member names cannot be the same as their enclosing type",
+    "FindOrderAllocations.query.cs(20,33): error CS0542: 'FindOrderAllocations': member names cannot be the same as their enclosing type",
+    "FindProductsBySku.query.cs(19,37): error CS0542: 'FindProductsBySku': member names cannot be the same as their enclosing type",
+    "HasCancelledOrders.query.cs(20,33): error CS0542: 'HasCancelledOrders': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAllocationCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNearTop",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLastCancelledOrder",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "HasCancelledOrders_1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "HasCancelledOrders_2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLargeLineCounts",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindOrderAllocations",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindNameMarkers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindAfternoonOrders",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsBySku",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

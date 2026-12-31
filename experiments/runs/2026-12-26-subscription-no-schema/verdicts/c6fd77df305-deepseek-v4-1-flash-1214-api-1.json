@@ -1,0 +1,498 @@
+{
+  "attempt": "c6fd77df305-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c6fd77df305",
+  "input": "external/cofoundry-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CofoundryMappings.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AuthenticateUserCredentialsQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQuery_MapInheritedRules.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetDetailsByPageIdQuery_MapInheritedRules.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageDetailsByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDetailsByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQuery_MapInheritedRules.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessDetailsByPageDirectoryIdQuery_MapInheritedRules.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQuery_GetPageVersionBlocksAsync.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRegionDetailsByPageVersionIdQuery_GetPageVersionBlocksAsync.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQuery_GetPageBlocksAsync.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdQuery_GetPageBlocksAsync.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdRangeQuery_GetPageBlocksAsync.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsByIdRangeQuery_GetPageBlocksAsync.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRenderSummaryByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRenderSummaryByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery_GetPageVersionsAsync.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery_GetPageVersionsAsync.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery_GetPageTemplatesAsync.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery_GetPageTemplatesAsync.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery_GetAccessRulesAsync.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupQuery_GetAccessRulesAsync.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageTemplateDetailsByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageTemplateDetailsByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRangeQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQuery_GetOrderedBlockIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQuery_GetOrderedBlockIds.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRangeQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRoleDetailsByRoleCodeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleDetailsByRoleCodeQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdateCurrentUserCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdateCurrentUserCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdatePageAccessRuleSetCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdatePageAccessRuleSetCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdatePageCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdatePageCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryAccessRuleSetCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryAccessRuleSetCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdatePageDirectoryCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdatePageDraftVersionCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdatePageDraftVersionCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdatePageVersionBlockCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdatePageVersionBlockCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUpdateUserCommandByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUpdateUserCommandByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUserDetailsByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserDetailsByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByEmailQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByEmailQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByUsernameQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUserSummaryByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserSummaryByIdQuery.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ValidateUserAccountVerificationByEmailQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ValidateUserAccountVerificationByEmailQuery.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> InvalidOperationException: There is an error in XML document (1, 2). ---> InvalidOperationException: <hibernate-mapping xmlns='urn:hibernate-mapping-2.2'> was not expected."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,61 @@
+{
+  "attempt": "c5736e15f70-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c5736e15f70",
+  "input": "benchmark/fiben-q168-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "REVENUE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben168.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben168.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben168",
+      "status": "agrees",
+      "expected": 1581,
+      "actual": 1581,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MAX(ElementOfFinancialStatement1.HASMETRICVALUE) AS AggResult1, oCorporation.HASLEGALNAME\nFROM x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.REVENUE oRevenue\nINNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.ELEMENTOFFINANCIALSTATEMENT ElementOfFinancialStatement1 ON oRevenue.REVENUEID=ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\nINNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\nINNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF=FinancialReport1.FINANCIALREPORTID\nINNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY=oCorporation.CORPORATIONID\nWHERE ElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n  AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2016\n  AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2019\nGROUP BY oCorporation.HASLEGALNAME\nHAVING MAX(ElementOfFinancialStatement1.HASMETRICVALUE) < (\n    SELECT MIN(innerElementOfFinancialStatement1.HASMETRICVALUE) AS oInnerAggResult1\n    FROM x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.REVENUE oInnerRevenue\n    INNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.ELEMENTOFFINANCIALSTATEMENT innerElementOfFinancialStatement1 ON oInnerRevenue.REVENUEID=innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n    INNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.ELEMENTSOFFINANCIALREPORT innerElementsOfFinancialReport1 ON innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=innerElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n    INNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.FINANCIALREPORT innerFinancialReport1 ON innerElementsOfFinancialReport1.ISMEMBEROF=innerFinancialReport1.FINANCIALREPORTID\n    INNER JOIN x_c5736e15f70_deepseek_v4_1_flash_1214_api_1_n.CORPORATION oInnerCorporation ON innerFinancialReport1.ISPROVIDEDBY=oInnerCorporation.CORPORATIONID\n    WHERE innerElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n      AND oInnerCorporation.HASLEGALNAME = 'Broadcom'\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2018\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2019\n)",
+      "seconds": 1.29,
+      "notes": []
+    }
+  ]
+}

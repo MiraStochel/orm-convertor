@@ -1,0 +1,123 @@
+{
+  "attempt": "c92bfab8b2d-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c92bfab8b2d",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductVersions.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindProductVersions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindUserByKey.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindUserByKey.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindItemCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindItemCodes.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindNicknames.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 5 classes: ShopCustomer, ShopItem, ShopProduct, ShopProfile, ShopUser"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId], p.[Version] FROM [x_c92bfab8b2d_deepseek_v4_1_flash_1214_api_1].[ShopProducts] p",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT u.[UserId], u.[Login] FROM [x_c92bfab8b2d_deepseek_v4_1_flash_1214_api_1].[User] u WHERE u.[Key] = ?\n\tbind => [k-200]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "differs",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [
+        [1, "AB    "],
+        [3, "Q 7   "]
+      ],
+      "extraRows": [
+        [1, "AB"],
+        [3, "Q 7"]
+      ],
+      "error": null,
+      "sql": "SELECT i.[ItemId], i.[Code] FROM [x_c92bfab8b2d_deepseek_v4_1_flash_1214_api_1].[ShopItems] i",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name], p.[Nickname] FROM [x_c92bfab8b2d_deepseek_v4_1_flash_1214_api_1].[ShopCustomers] c INNER JOIN [x_c92bfab8b2d_deepseek_v4_1_flash_1214_api_1].[ShopProfiles] p ON c.[CustomerId] = p.[CustomerId]",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

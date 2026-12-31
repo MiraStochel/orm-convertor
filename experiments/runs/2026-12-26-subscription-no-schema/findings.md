@@ -70,6 +70,38 @@ Judged later over tables with rows ([`analyses/2026-12-28-content`](../../analys
 - **`findCarriers` does not depend on the schema for Opus 5.6:** it is correct under both variants, where Fable 5.2 loses it without the DDL.
 - **Where the input itself lacks a fact, it says so:** in `untranslatable` all 12 items with other rows are flagged.
 
+## Two models with published weights
+
+DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B joined the run on 2026-12-30 over `api`, through OpenRouter, each pinned to one host, one attempt a cell on 2026-12-31; their `schema` over the same 62 pairs is in the two runs named above, of 2026-12-30 and 2026-12-31. Their numbers are pooled with none of those above.
+
+**Neither is measurably right more often with the schema. Without it more of their replies run, and more of them return other rows without a word.**
+
+A positive difference means that the schema helps.
+
+| Population | Producer | Attempts `schema` | Attempts `no-schema` | Items `schema` | Items `no-schema` | Difference of items |
+|---|---|---|---|---|---|---|
+| `external` | DeepSeek V4.1 Flash | 23/30 | 21/30 | 46/65 | 63/65 | -26.2 pp, one project |
+| `external` | Qwen4 | 14/30 | 15/30 | 25/65 | 26/65 | -1.5 pp, one project |
+| `adversarial-model` | DeepSeek V4.1 Flash | 5/19 | 4/19 | 50/111 | 59/111 | -8.1 pp (-25.9 to 8.2) |
+| `adversarial-model` | Qwen4 | 1/19 | 2/19 | 19/111 | 38/111 | -17.1 pp (-36.2 to -0.9) |
+| `adversarial-tool` | DeepSeek V4.1 Flash | 6/9 | 6/9 | 35/42 | 35/42 | 0.0 pp (0.0 to 0.0) |
+| `adversarial-tool` | Qwen4 | 3/9 | 1/9 | 8/42 | 4/42 | +9.5 pp (-4.2 to 36.0) |
+| `untranslatable` | DeepSeek V4.1 Flash | 0/4 | 0/4 | 12/27 | 12/27 | 0.0 pp (0.0 to 0.0) |
+| `untranslatable` | Qwen4 | 0/4 | 0/4 | 3/27 | 6/27 | -11.1 pp (-36.0 to 0.0) |
+
+Items of `adversarial-model` that do not run, then silent errors. Fewer is better for both.
+
+| Variant | DeepSeek V4.1 Flash | Qwen4 |
+|---|---|---|
+| `schema` | 36, 25 | 73, 17 |
+| `no-schema` | 22, 30 | 40, 29 |
+
+- **For DeepSeek V4.1 Flash the difference lies within the spread between attempts.** Its three further attempts of `schema` over `adversarial-model` ([`2026-12-25-subscription-attempts`](../2026-12-25-subscription-attempts/findings.md)) have 59, 72 and 67 correct items and 32, 25 and 20 silent errors; `no-schema` has 59 and 30.
+- **Qwen4 has more without the schema than in any of its four attempts with it:** 38 correct items against 19, 27, 25 and 21, and 12 of 19 replies accepted by the framework against 6, 7, 9 and 8. One attempt of `no-schema` does not say why. More replies that run are also more silent errors: 29 against 17, 11, 19 and 16.
+- **The gain of DeepSeek V4.1 Flash in `external` is two replies:** `jpetstore-MyBatis` into Hibernate, with 7 of its 13 items in `schema`, and into NHibernate, refused there, have all 13 here; into EF Core it loses 2.
+- **A missing schema is not what they name.** Of their 67 items with other rows over `adversarial-model` and `adversarial-tool`, 62 are silent errors.
+- The 62 cells cost 0.57 and 0.90 USD at the list price, in 2.16 and 2.80 hours of requests.
+
 ## Time, cost and the output cap
 
 **Fewer is better.** Sums over the 62 cells:
@@ -87,6 +119,6 @@ Judged later over tables with rows ([`analyses/2026-12-28-content`](../../analys
 
 ## Limits
 
-One attempt a cell of each model: a difference of a few cells of a model cannot be told from chance. The tool gives the same output for the same input (23 of 23 cells made twice in `schema`), so its differences are effects of the schema. The variants of Fable 5.2 were run three days apart (two for the 20 cells of `external`), those of Opus 5.6 four days apart, and Opus 5.6 was added after the results of Fable 5.2 were known, without a rehearsal. The items with other rows were read by two agents and no person; for the 22 of Opus 5.6 the agents ran the model they read (`deviations` of `run.json`).
+One attempt a cell of each model: a difference of a few cells of a model cannot be told from chance. The tool gives the same output for the same input (23 of 23 cells made twice in `schema`), so its differences are effects of the schema. The variants of Fable 5.2 were run three days apart (two for the 20 cells of `external`), those of Opus 5.6 four days apart, and Opus 5.6 was added after the results of Fable 5.2 were known, without a rehearsal. The items with other rows were read by two agents and no person; for the 22 of Opus 5.6 the agents ran the model they read (`deviations` of `run.json`). The two models with published weights were added after the results of the others were known.
 
 A correct attempt need not deliver every class and query of its input: [`analyses/2026-12-28-delivered`](../../analyses/2026-12-28-delivered/findings.md) counts them.

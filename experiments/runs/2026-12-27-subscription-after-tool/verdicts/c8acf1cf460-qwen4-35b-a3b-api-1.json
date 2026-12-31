@@ -1,0 +1,45 @@
+{
+  "attempt": "c8acf1cf460-qwen4-35b-a3b-api-1",
+  "cell": "c8acf1cf460",
+  "input": "benchmark/fiben-q22-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben22Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: FINANCIALSERVICEACCOUNT, PERSON"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben22",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select top (?) count_big(f1_0.HASACCOUNTNUMBER),p1_0.HASPERSONNAME from x_c8acf1cf460_qwen4_35b_a3b_api_1.FINANCIALSERVICEACCOUNT f1_0 join x_c8acf1cf460_qwen4_35b_a3b_api_1.PERSON p1_0 on f1_0.ISOWNEDBY=p1_0.PERSONID group by p1_0.HASPERSONNAME order by 1 desc,p1_0.HASPERSONNAME",
+      "seconds": 0.15,
+      "notes": []
+    }
+  ]
+}

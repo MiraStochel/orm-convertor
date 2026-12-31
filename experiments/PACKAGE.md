@@ -73,26 +73,28 @@ Nothing captures what reached the model, so the import marks every row of a prod
 
 ## The open package
 
-A package for a person who brings the model: it names no producer. It holds one attempt for every cell of the chosen variants of a run, named after its cell, under the prompt and the hash the run holds for the cell. A derived prompt (`repair`, `after-tool`) belongs to one attempt of one producer, and `tools` needs the judges, so it carries neither. Its README is one page. It has two forms:
+A package for a person who brings the model: it names no producer. It holds one attempt for every cell of the chosen variants of a run, named after its cell, under the prompt and the hash the run holds for the cell. A derived prompt (`repair`, `after-tool`) belongs to one attempt of one producer, and `tools` needs the judges, so it carries neither. Its README is the whole instruction, written for a person and for an agent that is shown the folder. It has two forms:
 
-| | `web` | `api` |
+| | `manual` | `api` |
 |---|---|---|
-| Made by | a person, in a chat, by rules 1 to 5 and 8; an attempt that broke a rule is noted and made again | the driver `attempt`, which the package carries as a program for Windows, Linux and macOS, started by `run.cmd` or `run.sh` |
-| The operator writes | the replies, as `replies/<name of the prompt file>`, and once `environment.json`: `model`, `client`, `account`, `dates`, `trainingCutoff`, `notes` | `url`, `model` and `maxTokens` of `model.json`, the settings of the producer in the form of a producer file with the key `model`; the API key into the variable `API_KEY` |
-| Beside the prompts | `attempts.tsv`, not touched by the operator | `attempts.tsv` and `run.json`, which make the folder one the driver takes for a run; `bin/<system>/` with the program |
+| Made by | a person or an agent, in a chat by rules 1 to 5 and 8 or with a command-line client by the rules of *A command-line client by hand*; an attempt that broke a rule is kept as `replies/<name>.refused-<k>.md`, noted and made again | the driver `attempt`, which the package carries as a program for Windows, Linux and macOS, started by `run.cmd` or `run.sh` |
+| The operator writes | the replies, as `replies/<name of the prompt file>`; in `attempts.tsv` the start, the seconds and the tokens of an attempt where the client prints them, `failed` for a prompt without a reply, and a note; once `environment.json`: `way` (`chat` or `client`), `model`, `effort`, `client`, `command`, `account`, `dates`, `trainingCutoff`, `operator`, `notes` | `url`, `model` and `maxTokens` of `model.json`, the settings of the producer in the form of a producer file with the key `model`; the API key into the variable `API_KEY` |
+| Beside the prompts | `attempts.tsv`, one row per prompt | `attempts.tsv` and `run.json`, which make the folder one the driver takes for a run; `bin/<system>/` with the program |
 | Comes back | the folder | the folder without `bin/`: the ledger as the driver filled it, `attempts/<cell>/reply.md`, `model.json` |
 
 ```
-package-<id>-web/   README.md  package.json  prompts/  attempts.tsv  replies/  environment.json  NOTICES/
-package-<id>-api/   README.md  package.json  prompts/  attempts.tsv  run.json  model.json  run.cmd  run.sh
-                    bin/<system>/attempt  NOTICES/
+package-<id>-manual/   README.md  package.json  prompts/  attempts.tsv  replies/  environment.json  NOTICES/
+package-<id>-api/      README.md  package.json  prompts/  attempts.tsv  run.json  model.json  run.cmd  run.sh
+                       bin/<system>/attempt  NOTICES/
 ```
 
 `package.json` names the form in `open` and has no producer; for `api` it lists the programs with their hashes (`driver`).
 
-The producer is named when the package comes back. Its file is written then: for `web` a file of the protocol `manual` for the model the form names, for `api` the returned `model.json` under the key of the producer, with the price list and the training cutoff added. The producer joins the run (`exp run add-producer`), and `exp package import --producer <key>` gives its rows the attempts of the package, cell by cell.
+The operator of the form `manual` may be an agent. It starts every attempt as a new process of a client, never as a sub-agent or a turn of its own conversation, which would carry its context to the model, and it answers no prompt itself; `operator` of the form names the model that ran the folder. The package holds no instruction file a client reads by itself: it would stand in the context of every attempt made in the folder. An attempt with a client runs in a fresh empty folder outside the package.
 
-- `web`: the model, the client and, where the form names one day, the date fill the columns `model`, `frontend` and `version` of every row. A form without a model is refused. The rest is the import of any package.
+The producer is named when the package comes back. Its file is written then: for `manual` a file of the protocol `manual` for the model the form names, of the channel `web` for a chat and of `subscription` for a client, for `api` the returned `model.json` under the key of the producer, with the price list and the training cutoff added. The producer joins the run (`exp run add-producer`), and `exp package import --producer <key>` gives its rows the attempts of the package, cell by cell.
+
+- `manual`: the model, the client and, where the form names one day, the date fill the columns `model`, `frontend` and `version` of every row, and the effort its note. A form without a model is refused, and so is a way that is not the channel of the producer: a chat is of the channel `web`, a client of another. The rows take the channel of the producer and are marked `unverified context`. The rest is the import of any package. The form `web` of 2026-12-30, for a chat alone, is no longer built; one that comes back is imported the same way.
 - `api`: the row and the files of an attempt are taken as the driver wrote them, its status included; `site` is the name the import is given. The returned `model.json` must define the request the settings of the producer define (every field but the key, the note, the price list, the name of the key variable, the version and the training cutoff), or nothing is imported. It is kept in `sites` of `run.json`.
 - The cost of a row of `api` is priced by the driver where `model.json` carries a price list before the first request. Without one the row has tokens and no cost.
 - A setting the model needs beyond the three values (`extra.outputCapField`, sampling, a pinned host) is written into `model.json` before the package is handed over, by the rules of `producers/README.md`.

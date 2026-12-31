@@ -1,0 +1,53 @@
+{
+  "attempt": "c82e68f525a-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c82e68f525a",
+  "input": "benchmark/ldbc-ic13-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ldbcIc13.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Person.java(6,27): error: cannot find symbol   symbol:   class Nationalized   location: package jakarta.persistence",
+    "Person.java(19,6): error: cannot find symbol   symbol:   class Nationalized   location: class Shop.Person",
+    "Person.java(23,6): error: cannot find symbol   symbol:   class Nationalized   location: class Shop.Person"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc13",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

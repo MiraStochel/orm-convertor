@@ -313,3 +313,385 @@ ce102934ced-claude-opus-5-6-subscription-3	FindCustomersByName_1	differs	r2	yes	
 ce102934ced-claude-opus-5-6-subscription-3	FindCustomersByName_2	differs	r2	yes	In that case FindCustomersByName must select [DisplayName] AS [Name] and filter on [DisplayName].
 ce102934ced-claude-opus-5-6-subscription-3	FindProductPage	differs	r2	yes	It is assumed to count pages from 1, i.e. Skip((page - 1) * size).Take(size), with no clamping of the arguments.
 ce102934ced-claude-opus-5-6-subscription-3	FindPremiumProducts	differs	r2	yes	The query returns the right rows only if the constant PremiumThreshold in FindPremiumProducts.cs is set to the real value.
+c27ac0948e8-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r1	no	
+c27ac0948e8-deepseek-v4-1-flash-1214-api-3	findCarriers	differs	r1	no	
+ca38f9ba0a7-deepseek-v4-1-flash-1214-api-1	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-deepseek-v4-1-flash-1214-api-2	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-deepseek-v4-1-flash-1214-api-3	findEventsWithGroupBookings	differs	r1	no	
+c975b870c32-deepseek-v4-1-flash-1214-api-1	FindPriceHistory	differs	r1	no	
+c975b870c32-deepseek-v4-1-flash-1214-api-1	FindPricesOf	differs	r1	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-1	FindPaymentsSince	differs	r1	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-1	FindPayersAt	differs	r1	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-2	FindPaymentsSince	differs	r1	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-2	FindPayersAt	differs	r1	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-3	FindPaymentsSince	differs	r1	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-3	FindPayersAt	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindCustomersWithLargeOrders	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindProductsInBulkLines	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindCustomersWithSmallOrders	differs	r1	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindCustomersBuyingChisels	differs	r1	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-1	FindParentSumByName	differs	r1	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-1	FindProductsAtOrAboveLinkSum	differs	r1	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-2	FindParentSumByName	differs	r1	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-2	FindProductsAtOrAboveLinkSum	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findCarrierCodes	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findPremiumOrders	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findCarrierCodes	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findCarriers	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-3	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-3	findPremiumOrders	differs	r1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-3	findProductsWithVaryingPrices	differs	r1	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-1	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-1	findFeaturedNames	differs	r1	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-2	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-2	findRegularBuyers	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindCustomersWithSmallInvoices	differs	r1	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindCustomersBuyingChisels	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindLineTotals	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindOrderTotals	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindTopLineValues	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindInstallments	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindLineTotals	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindOrderTotals	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindTopLineValues	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindInstallments	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindLineTotals	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindOrderTotals	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindDepartmentsBesideBranch	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindTopLineValues	differs	r1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindInstallments	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-1	FindBulkQuantities	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-1	FindCustomerLabels	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-1	FindParentSumByName	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-2	FindBulkQuantities	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-2	FindCustomerLabels	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-2	FindParentSumByName	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-3	FindBulkQuantities	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-3	FindCustomerLabels	differs	r1	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-3	FindParentSumByName	differs	r1	no	
+c5266d0198c-deepseek-v4-1-flash-1214-api-1	FindItemCodes	differs	r1	no	
+c5266d0198c-deepseek-v4-1-flash-1214-api-2	FindItemCodes	differs	r1	no	
+c5266d0198c-deepseek-v4-1-flash-1214-api-3	FindItemCodes	differs	r1	no	
+c5cc315e687-deepseek-v4-1-flash-1214-api-1	FindDeliveredShipments	differs	r1	yes	I assumed the conventional zero-based ordering Pending/Unshipped = 0, Shipped = 1, Delivered = 2; therefore Delivered is matched with 2 and Status < Shipped with Status < 1.
+c5cc315e687-deepseek-v4-1-flash-1214-api-1	FindUnshippedShipments	differs	r1	yes	I assumed the conventional zero-based ordering Pending/Unshipped = 0, Shipped = 1, Delivered = 2; therefore Delivered is matched with 2 and Status < Shipped with Status < 1.
+c5cc315e687-deepseek-v4-1-flash-1214-api-1	FindRecentOrders	differs	r1	yes	No global query filters were supplied in the input, so queries that do not call IgnoreQueryFilters are translated as direct table queries.
+c5cc315e687-deepseek-v4-1-flash-1214-api-2	FindDeliveredShipments	differs	r1	yes	The missing ShipmentStatus definition was assumed to have numeric values with Shipped = 1 and Delivered = 2, with earlier unshipped states below 1, so the TINYINT Status column is represented as byte.
+c5cc315e687-deepseek-v4-1-flash-1214-api-2	FindUnshippedShipments	differs	r1	yes	The missing ShipmentStatus definition was assumed to have numeric values with Shipped = 1 and Delivered = 2, with earlier unshipped states below 1, so the TINYINT Status column is represented as byte.
+c5cc315e687-deepseek-v4-1-flash-1214-api-2	FindRecentOrders	differs	r1	yes	No EF Core global query filters were assumed beyond what is visible in the supplied input; IgnoreQueryFilters therefore has no additional effect, and direct SQL returns all matching orders.
+c5cc315e687-deepseek-v4-1-flash-1214-api-3	FindDeliveredShipments	differs	r1	yes	It is assumed to be a byte-backed enum consistent with the TINYINT column, with Pending = 0, Shipped = 1, and Delivered = 2.
+c5cc315e687-deepseek-v4-1-flash-1214-api-3	FindUnshippedShipments	differs	r1	yes	It is assumed to be a byte-backed enum consistent with the TINYINT column, with Pending = 0, Shipped = 1, and Delivered = 2.
+c5cc315e687-deepseek-v4-1-flash-1214-api-3	FindRecentOrders	differs	r1	yes	No global EF Core query filters are in force because no DbContext configuration was supplied; consequently IgnoreQueryFilters has no additional SQL effect beyond querying ShopOrders.
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r1	yes	EF Core TPH convention was assumed to use the short CLR type name CardPayment as the discriminator value.
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_1	differs	r1	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_2	differs	r1	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	r1	yes	The unspecified Page extension was assumed to be one-based and equivalent to Skip((page - 1) * size).Take(size), translated to OFFSET/FETCH.
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold was not defined in the supplied input; its value was assumed to be 100m.
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindCardPayments	differs	r1	yes	EF Core's default TPH discriminator column name Discriminator and short type-name discriminator values CardPayment and BankTransfer were assumed.
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindCustomersByName_1	differs	r1	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindCustomersByName_2	differs	r1	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindProductPage	differs	r1	yes	The Shop.Infrastructure Page extension was assumed to be one-based and equivalent to Skip((page - 1) * size).Take(size).
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold is not defined in the supplied input; its value was assumed to be 1000m.
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindPaymentsOfCustomer	differs	r1	yes	EF Core's default TPH discriminator column name Discriminator and short type-name discriminator values CardPayment and BankTransfer were assumed.
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindCardPayments	differs	r1	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindCustomersByName_1	differs	r1	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindCustomersByName_2	differs	r1	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindProductPage	differs	r1	yes	The Page extension was not defined in the supplied input; it was assumed to be one-based pagination using Skip((page - 1) * size) and Take(size).
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindPremiumProducts	differs	r1	yes	PricingPolicy.PremiumThreshold was not defined in the supplied input; 100m was chosen as the premium threshold.
+c281b5da252-deepseek-v4-1-flash-1214-api-1	FindOrdersSince	differs	r1	yes	The NHibernate tenant filter on ShopOrder is not enabled by the supplied repository code, so FindOrdersSince does not add a CompanyId predicate.
+c281b5da252-deepseek-v4-1-flash-1214-api-1	FindCustomerByEmail	differs	r1	yes	The translation assumes Email can be passed and read as an ordinary string through the database column; no client-side encryption or decryption is added.
+c281b5da252-deepseek-v4-1-flash-1214-api-1	FindClearanceProducts	differs	r1	yes	It is assumed to select discontinued products with UnitPrice <= maxPrice, i.e. IsDiscontinued = true and UnitPrice <= :maxPrice.
+c281b5da252-deepseek-v4-1-flash-1214-api-2	FindOrdersSince	differs	r1	yes	The NHibernate tenant filter is not enabled by the supplied code and no tenant/companyId parameter is supplied to FindOrdersSince, so no CompanyId predicate is added.
+c281b5da252-deepseek-v4-1-flash-1214-api-2	FindCustomerByEmail	differs	r1	yes	It is therefore assumed to be transparent for this translation, with plaintext values stored in and compared against Email; no application-side decryption is performed.
+c281b5da252-deepseek-v4-1-flash-1214-api-2	FindClearanceProducts	differs	r1	yes	It is assumed to select products where IsDiscontinued is true and UnitPrice is less than or equal to maxPrice, returning all ShopProduct columns.
+c281b5da252-deepseek-v4-1-flash-1214-api-3	FindOrdersSince	differs	r1	yes	The NHibernate tenant filter on ShopOrder is not enabled by the supplied repository code, so FindOrdersSince does not add a CompanyId predicate.
+c281b5da252-deepseek-v4-1-flash-1214-api-3	FindCustomerByEmail	differs	r1	yes	Direct SQL comparison and string materialization are assumed to reproduce its database behavior; a non-identity application-level encryption implementation could not be replicated under the stated compilation and package constraints.
+c281b5da252-deepseek-v4-1-flash-1214-api-3	FindClearanceProducts	differs	r1	yes	It is assumed to select discontinued products whose UnitPrice is less than or equal to maxPrice.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r1	yes	The discriminator mapping for Payment was assumed to use NHibernate's default unqualified class names, so CardPayment rows have PaymentType = 'CardPayment' and BankTransfer rows would have PaymentType = 'BankTransfer'.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-1	FindPaymentsForReview	differs	r1	yes	PaymentLimits.ReviewThreshold is not defined in the supplied input; it was assumed to be 1000m.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-1	FindOrdersInWeek	differs	r1	no	
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-2	FindCardPayments	differs	r1	yes	The omitted subclass mappings are taken to use NHibernate's default unqualified discriminator values, so card payments have PaymentType = N'CardPayment' and bank transfers have PaymentType = N'BankTransfer'.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-2	FindPaymentsForReview	differs	r1	yes	The input does not define PaymentLimits.ReviewThreshold; I assumed it is 1000m for FindPaymentsForReview.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-2	FindOrdersInWeek	differs	r1	no	
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-3	FindCardPayments	differs	r1	yes	The hbm.xml file declares the abstract Payment discriminator mapping but no subclass mappings; the subclass discriminator values are assumed to be the unqualified class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-3	FindPaymentsForReview	differs	r1	yes	The source of PaymentLimits.ReviewThreshold was not included in the input, so FindPaymentsForReview assumes a threshold of 1000m.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-3	FindOrdersInWeek	differs	r1	no	
+c27ac0948e8-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r2	no	
+c27ac0948e8-deepseek-v4-1-flash-1214-api-3	findCarriers	differs	r2	no	
+ca38f9ba0a7-deepseek-v4-1-flash-1214-api-1	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-deepseek-v4-1-flash-1214-api-2	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-deepseek-v4-1-flash-1214-api-3	findEventsWithGroupBookings	differs	r2	no	
+c975b870c32-deepseek-v4-1-flash-1214-api-1	FindPriceHistory	differs	r2	no	
+c975b870c32-deepseek-v4-1-flash-1214-api-1	FindPricesOf	differs	r2	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-1	FindPaymentsSince	differs	r2	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-1	FindPayersAt	differs	r2	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-2	FindPaymentsSince	differs	r2	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-2	FindPayersAt	differs	r2	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-3	FindPaymentsSince	differs	r2	no	
+ca087e2e882-deepseek-v4-1-flash-1214-api-3	FindPayersAt	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindCustomersWithLargeOrders	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindProductsInBulkLines	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindCustomersWithSmallOrders	differs	r2	no	
+cf72725e10b-deepseek-v4-1-flash-1214-api-3	FindCustomersBuyingChisels	differs	r2	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-1	FindParentSumByName	differs	r2	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-1	FindProductsAtOrAboveLinkSum	differs	r2	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-2	FindParentSumByName	differs	r2	no	
+c1919a05092-deepseek-v4-1-flash-1214-api-2	FindProductsAtOrAboveLinkSum	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findCarrierCodes	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findPremiumOrders	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findCarrierCodes	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-2	findCarriers	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-3	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-3	findPremiumOrders	differs	r2	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-3	findProductsWithVaryingPrices	differs	r2	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-1	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-1	findFeaturedNames	differs	r2	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-2	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-deepseek-v4-1-flash-1214-api-2	findRegularBuyers	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-1	FindCustomersBuyingChisels	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindCustomersWithSmallInvoices	differs	r2	no	
+c97d2616a48-deepseek-v4-1-flash-1214-api-2	FindCustomersBuyingChisels	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindLineTotals	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindOrderTotals	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindTopLineValues	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindInstallments	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindLineTotals	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindOrderTotals	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindTopLineValues	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-2	FindInstallments	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindLineTotals	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindOrderTotals	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindDepartmentsBesideBranch	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindTopLineValues	differs	r2	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-3	FindInstallments	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-1	FindBulkQuantities	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-1	FindCustomerLabels	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-1	FindParentSumByName	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-2	FindBulkQuantities	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-2	FindCustomerLabels	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-2	FindParentSumByName	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-3	FindBulkQuantities	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-3	FindCustomerLabels	differs	r2	no	
+c1392eb1922-deepseek-v4-1-flash-1214-api-3	FindParentSumByName	differs	r2	no	
+c5266d0198c-deepseek-v4-1-flash-1214-api-1	FindItemCodes	differs	r2	no	
+c5266d0198c-deepseek-v4-1-flash-1214-api-2	FindItemCodes	differs	r2	no	
+c5266d0198c-deepseek-v4-1-flash-1214-api-3	FindItemCodes	differs	r2	no	
+c5cc315e687-deepseek-v4-1-flash-1214-api-1	FindDeliveredShipments	differs	r2	yes	I assumed the conventional zero-based ordering Pending/Unshipped = 0, Shipped = 1, Delivered = 2; therefore Delivered is matched with 2 and Status < Shipped with Status < 1.
+c5cc315e687-deepseek-v4-1-flash-1214-api-1	FindUnshippedShipments	differs	r2	yes	I assumed the conventional zero-based ordering Pending/Unshipped = 0, Shipped = 1, Delivered = 2; therefore Delivered is matched with 2 and Status < Shipped with Status < 1.
+c5cc315e687-deepseek-v4-1-flash-1214-api-1	FindRecentOrders	differs	r2	yes	No global query filters were supplied in the input, so queries that do not call IgnoreQueryFilters are translated as direct table queries.
+c5cc315e687-deepseek-v4-1-flash-1214-api-2	FindDeliveredShipments	differs	r2	yes	The missing ShipmentStatus definition was assumed to have numeric values with Shipped = 1 and Delivered = 2, with earlier unshipped states below 1, so the TINYINT Status column is represented as byte.
+c5cc315e687-deepseek-v4-1-flash-1214-api-2	FindUnshippedShipments	differs	r2	yes	The missing ShipmentStatus definition was assumed to have numeric values with Shipped = 1 and Delivered = 2, with earlier unshipped states below 1, so the TINYINT Status column is represented as byte.
+c5cc315e687-deepseek-v4-1-flash-1214-api-2	FindRecentOrders	differs	r2	yes	No EF Core global query filters were assumed beyond what is visible in the supplied input; IgnoreQueryFilters therefore has no additional effect, and direct SQL returns all matching orders.
+c5cc315e687-deepseek-v4-1-flash-1214-api-3	FindDeliveredShipments	differs	r2	yes	It is assumed to be a byte-backed enum consistent with the TINYINT column, with Pending = 0, Shipped = 1, and Delivered = 2.
+c5cc315e687-deepseek-v4-1-flash-1214-api-3	FindUnshippedShipments	differs	r2	yes	It is assumed to be a byte-backed enum consistent with the TINYINT column, with Pending = 0, Shipped = 1, and Delivered = 2.
+c5cc315e687-deepseek-v4-1-flash-1214-api-3	FindRecentOrders	differs	r2	yes	No global EF Core query filters are in force because no DbContext configuration was supplied; consequently IgnoreQueryFilters has no additional SQL effect beyond querying ShopOrders.
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r2	yes	EF Core TPH convention was assumed to use the short CLR type name CardPayment as the discriminator value.
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_1	differs	r2	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindCustomersByName_2	differs	r2	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	r2	yes	The unspecified Page extension was assumed to be one-based and equivalent to Skip((page - 1) * size).Take(size), translated to OFFSET/FETCH.
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold was not defined in the supplied input; its value was assumed to be 100m.
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindCardPayments	differs	r2	yes	EF Core's default TPH discriminator column name Discriminator and short type-name discriminator values CardPayment and BankTransfer were assumed.
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindCustomersByName_1	differs	r2	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindCustomersByName_2	differs	r2	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindProductPage	differs	r2	yes	The Shop.Infrastructure Page extension was assumed to be one-based and equivalent to Skip((page - 1) * size).Take(size).
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold is not defined in the supplied input; its value was assumed to be 1000m.
+ce102934ced-deepseek-v4-1-flash-1214-api-2	FindPaymentsOfCustomer	differs	r2	yes	EF Core's default TPH discriminator column name Discriminator and short type-name discriminator values CardPayment and BankTransfer were assumed.
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindCardPayments	differs	r2	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindCustomersByName_1	differs	r2	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindCustomersByName_2	differs	r2	no	
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindProductPage	differs	r2	yes	The Page extension was not defined in the supplied input; it was assumed to be one-based pagination using Skip((page - 1) * size) and Take(size).
+ce102934ced-deepseek-v4-1-flash-1214-api-3	FindPremiumProducts	differs	r2	yes	PricingPolicy.PremiumThreshold was not defined in the supplied input; 100m was chosen as the premium threshold.
+c281b5da252-deepseek-v4-1-flash-1214-api-1	FindOrdersSince	differs	r2	yes	The NHibernate tenant filter on ShopOrder is not enabled by the supplied repository code, so FindOrdersSince does not add a CompanyId predicate.
+c281b5da252-deepseek-v4-1-flash-1214-api-1	FindCustomerByEmail	differs	r2	yes	The translation assumes Email can be passed and read as an ordinary string through the database column; no client-side encryption or decryption is added.
+c281b5da252-deepseek-v4-1-flash-1214-api-1	FindClearanceProducts	differs	r2	yes	It is assumed to select discontinued products with UnitPrice <= maxPrice, i.e. IsDiscontinued = true and UnitPrice <= :maxPrice.
+c281b5da252-deepseek-v4-1-flash-1214-api-2	FindOrdersSince	differs	r2	yes	The NHibernate tenant filter is not enabled by the supplied code and no tenant/companyId parameter is supplied to FindOrdersSince, so no CompanyId predicate is added.
+c281b5da252-deepseek-v4-1-flash-1214-api-2	FindCustomerByEmail	differs	r2	yes	It is therefore assumed to be transparent for this translation, with plaintext values stored in and compared against Email; no application-side decryption is performed.
+c281b5da252-deepseek-v4-1-flash-1214-api-2	FindClearanceProducts	differs	r2	yes	It is assumed to select products where IsDiscontinued is true and UnitPrice is less than or equal to maxPrice, returning all ShopProduct columns.
+c281b5da252-deepseek-v4-1-flash-1214-api-3	FindOrdersSince	differs	r2	yes	The NHibernate tenant filter on ShopOrder is not enabled by the supplied repository code, so FindOrdersSince does not add a CompanyId predicate.
+c281b5da252-deepseek-v4-1-flash-1214-api-3	FindCustomerByEmail	differs	r2	yes	Direct SQL comparison and string materialization are assumed to reproduce its database behavior; a non-identity application-level encryption implementation could not be replicated under the stated compilation and package constraints.
+c281b5da252-deepseek-v4-1-flash-1214-api-3	FindClearanceProducts	differs	r2	yes	It is assumed to select discontinued products whose UnitPrice is less than or equal to maxPrice.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	r2	yes	The discriminator mapping for Payment was assumed to use NHibernate's default unqualified class names, so CardPayment rows have PaymentType = 'CardPayment' and BankTransfer rows would have PaymentType = 'BankTransfer'.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-1	FindPaymentsForReview	differs	r2	yes	PaymentLimits.ReviewThreshold is not defined in the supplied input; it was assumed to be 1000m.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-1	FindOrdersInWeek	differs	r2	no	
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-2	FindCardPayments	differs	r2	yes	The omitted subclass mappings are taken to use NHibernate's default unqualified discriminator values, so card payments have PaymentType = N'CardPayment' and bank transfers have PaymentType = N'BankTransfer'.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-2	FindPaymentsForReview	differs	r2	yes	The input does not define PaymentLimits.ReviewThreshold; I assumed it is 1000m for FindPaymentsForReview.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-2	FindOrdersInWeek	differs	r2	no	
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-3	FindCardPayments	differs	r2	yes	The hbm.xml file declares the abstract Payment discriminator mapping but no subclass mappings; the subclass discriminator values are assumed to be the unqualified class names 'CardPayment' and 'BankTransfer'.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-3	FindPaymentsForReview	differs	r2	yes	The source of PaymentLimits.ReviewThreshold was not included in the input, so FindPaymentsForReview assumes a threshold of 1000m.
+cbd709a0ed1-deepseek-v4-1-flash-1214-api-3	FindOrdersInWeek	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findPremiumOrders	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findCarriers	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findPremiumOrders	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findCarriers	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findProductsWithCheapLines	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findPremiumOrders	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findProductsWithVaryingPrices	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findCarriers	differs	r1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-1	findTicketsSoldAt	differs	r1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-2	findTicketsSoldAt	differs	r1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-2	findEventsWithGroupBookings	differs	r1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-3	findTicketsSoldAt	differs	r1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-3	findMembersFromPilsen	differs	r1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-3	findEventsWithGroupBookings	differs	r1	no	
+c975b870c32-qwen4-35b-a3b-api-2	FindPriceHistory	differs	r1	no	
+c975b870c32-qwen4-35b-a3b-api-2	FindPricesOf	differs	r1	no	
+c1919a05092-qwen4-35b-a3b-api-3	FindCustomerLabels	differs	r1	yes	EF Core's C# string '+' is assumed to be translated by the SQL Server provider to the T-SQL '+' operator, so the same null semantics hold.
+c1919a05092-qwen4-35b-a3b-api-3	FindParentSumByName	differs	r1	no	
+c1919a05092-qwen4-35b-a3b-api-3	FindCustomersByLabel	differs	r1	yes	EF Core's C# string '+' is assumed to be translated by the SQL Server provider to the T-SQL '+' operator, so the same null semantics hold.
+c1919a05092-qwen4-35b-a3b-api-3	FindProductsAtOrAboveLinkSum	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-1	findCarrierCodes	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-1	findCarriers	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findPremiumOrders	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findCarrierCodes	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findCarriers	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findPremiumOrders	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findCarrierCodes	differs	r1	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findCarriers	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-1	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-1	findFeaturedNames	differs	r1	yes	Its semantics were read as: union all of the venue names in city 'Brno' and the titles of events with capacity >= 500, ordered descending on that single result column, then the first two rows.
+c44b3c9cc13-qwen4-35b-a3b-api-1	findAverageSeats	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-2	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-2	findRegularBuyers	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-2	findFeaturedNames	differs	r1	yes	FindFeaturedNames semantics assumed: the ORDER BY applies to the whole union (ordering the single result column descending under the database's case-insensitive collation) and 'limit 2' means the first two rows of that ordering; T-SQL 'offset 0 rows fetch next 2 rows only' is used for it.
+c44b3c9cc13-qwen4-35b-a3b-api-2	findAverageSeats	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-3	findEventsWithGroupBookings	differs	r1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-3	findTicketHolders	differs	r1	yes	For FindTicketHolders ('t.member.memberId') and FindRegularBuyers ('select t.member') it is assumed that EclipseLink, like Hibernate, renders an inner join through the nullable ManyToOne, so tickets without a member are dropped by both; duplicate rows (several qualifying tickets of the same member) are kept by both.
+c44b3c9cc13-qwen4-35b-a3b-api-3	findRegularBuyers	differs	r1	yes	For FindTicketHolders ('t.member.memberId') and FindRegularBuyers ('select t.member') it is assumed that EclipseLink, like Hibernate, renders an inner join through the nullable ManyToOne, so tickets without a member are dropped by both; duplicate rows (several qualifying tickets of the same member) are kept by both.
+c44b3c9cc13-qwen4-35b-a3b-api-3	findFeaturedNames	differs	r1	yes	If instead Hibernate had applied the order/limit only to the second branch, the row set would differ; this could not be verified.
+c44b3c9cc13-qwen4-35b-a3b-api-3	findAverageSeats	differs	r1	no	
+c97d2616a48-qwen4-35b-a3b-api-2	FindCustomersWithLargeInvoices	differs	r1	no	
+c97d2616a48-qwen4-35b-a3b-api-2	FindProductsInBulkLines	differs	r1	no	
+c97d2616a48-qwen4-35b-a3b-api-2	FindCustomersBuyingChisels	differs	r1	no	
+c5cc315e687-qwen4-35b-a3b-api-1	FindDeliveredShipments	differs	r1	yes	If the real enum numbers the members differently, the numbers in those two queries follow the assumed values.
+c5cc315e687-qwen4-35b-a3b-api-1	FindUnshippedShipments	differs	r1	yes	If the real enum numbers the members differently, the numbers in those two queries follow the assumed values.
+c5cc315e687-qwen4-35b-a3b-api-1	FindRecentOrders	differs	r1	no	
+c5cc315e687-qwen4-35b-a3b-api-1	FindFirstOpenOrders	differs	r1	yes	That parameter only names the query source (the ShopOrders table) and has no Dapper counterpart, so it was dropped; the translated method is FindFirstOpenOrders(IDbConnection connection, int count) and queries {{schema}}.[ShopOrders] directly.
+ce102934ced-qwen4-35b-a3b-api-3	FindCardPayments	differs	r1	yes	The TPH discriminator value for CardPayment is assumed to be the entity short name 'CardPayment' (EF Core's default), so FindCardPayments filters on [Discriminator] = N'CardPayment' in addition to the amount predicate; otherwise bank-transfer rows would also be returned.
+ce102934ced-qwen4-35b-a3b-api-3	FindCustomersByName_1	differs	r1	no	
+ce102934ced-qwen4-35b-a3b-api-3	FindCustomersByName_2	differs	r1	no	
+ce102934ced-qwen4-35b-a3b-api-3	FindProductPage	differs	r1	yes	Shop.Infrastructure.Page(page, size) is assumed to be the common 0-based paging extension, i.e. Skip(page * size).Take(size), rendered as OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY with @offset = page * size computed in C# (SQL Server does not accept an expression there).
+ce102934ced-qwen4-35b-a3b-api-3	FindPremiumProducts	differs	r1	yes	Shop.Infrastructure.PricingPolicy.PremiumThreshold is not part of the input, so its numeric value cannot be known.
+c281b5da252-qwen4-35b-a3b-api-1	FindOrdersSince	differs	r1	yes	The 'tenant' filter definition is not enabled by any source method (Hibernate filters are opt-in), so no CompanyId predicate was added beyond the one FindOrderLines states explicitly.
+c281b5da252-qwen4-35b-a3b-api-1	FindCustomerByEmail	differs	r1	yes	The custom column type Shop.Infrastructure.EncryptedStringType on ShopCustomers.Email has no counterpart in Dapper (no type handler is registered and the assembly is not available), so Email is mapped as a plain string read directly from the Email column; the stored value is assumed to be the plain text that the entity exposes.
+c281b5da252-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	r1	yes	The named query 'ShopProduct.Clearance' is not defined anywhere in the input (the .hbm.xml contains no <query>/<sql-query> element).
+c281b5da252-qwen4-35b-a3b-api-2	FindOrdersSince	differs	r1	yes	The 'tenant' filter (CompanyId = :companyId) is only applied in Hibernate when a session explicitly enables it; no source query enables it, so no filtering was added to FindOrdersSince or FindOrderLines.
+c281b5da252-qwen4-35b-a3b-api-2	FindCustomerByEmail	differs	r1	yes	If the stored values were encrypted by the NHibernate type, the input itself is not reproducible without that library; the table column is VARCHAR(200) and is treated as plaintext.
+c281b5da252-qwen4-35b-a3b-api-2	FindClearanceProducts	differs	r1	yes	The named query 'ShopProduct.Clearance' referenced by GetNamedQuery is not defined in the input, so its body is unknown; I assumed a clearance query selects discontinued products with UnitPrice <= maxPrice: WHERE IsDiscontinued = 1 AND UnitPrice <= @maxPrice.
+cbd709a0ed1-qwen4-35b-a3b-api-1	FindCardPayments	differs	r1	yes	The discriminator column PaymentType carries no discriminator values in the input mapping, so no literal value could be known for 'card' rows.
+cbd709a0ed1-qwen4-35b-a3b-api-1	FindPaymentsForReview	differs	r1	yes	If the real threshold differs, that single query returns a different set of rows; no value could be derived from the input.
+cbd709a0ed1-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	r1	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findPremiumOrders	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-1	findCarriers	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findPremiumOrders	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-2	findCarriers	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findProductsWithCheapLines	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findPremiumOrders	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findProductsWithVaryingPrices	differs	r2	no	
+c27ac0948e8-qwen4-35b-a3b-api-3	findCarriers	differs	r2	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-1	findTicketsSoldAt	differs	r2	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-2	findTicketsSoldAt	differs	r2	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-2	findEventsWithGroupBookings	differs	r2	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-3	findTicketsSoldAt	differs	r2	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-3	findMembersFromPilsen	differs	r2	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-3	findEventsWithGroupBookings	differs	r2	no	
+c975b870c32-qwen4-35b-a3b-api-2	FindPriceHistory	differs	r2	no	
+c975b870c32-qwen4-35b-a3b-api-2	FindPricesOf	differs	r2	no	
+c1919a05092-qwen4-35b-a3b-api-3	FindCustomerLabels	differs	r2	yes	EF Core's C# string '+' is assumed to be translated by the SQL Server provider to the T-SQL '+' operator, so the same null semantics hold.
+c1919a05092-qwen4-35b-a3b-api-3	FindParentSumByName	differs	r2	no	
+c1919a05092-qwen4-35b-a3b-api-3	FindCustomersByLabel	differs	r2	yes	EF Core's C# string '+' is assumed to be translated by the SQL Server provider to the T-SQL '+' operator, so the same null semantics hold.
+c1919a05092-qwen4-35b-a3b-api-3	FindProductsAtOrAboveLinkSum	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-1	findCarrierCodes	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-1	findCarriers	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findPremiumOrders	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findCarrierCodes	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-2	findCarriers	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findPremiumOrders	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findCarrierCodes	differs	r2	no	
+cb9d41029a4-qwen4-35b-a3b-api-3	findCarriers	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-1	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-1	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-1	findFeaturedNames	differs	r2	yes	Its semantics were read as: union all of the venue names in city 'Brno' and the titles of events with capacity >= 500, ordered descending on that single result column, then the first two rows.
+c44b3c9cc13-qwen4-35b-a3b-api-1	findAverageSeats	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-2	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-2	findRegularBuyers	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-2	findFeaturedNames	differs	r2	yes	FindFeaturedNames semantics assumed: the ORDER BY applies to the whole union (ordering the single result column descending under the database's case-insensitive collation) and 'limit 2' means the first two rows of that ordering; T-SQL 'offset 0 rows fetch next 2 rows only' is used for it.
+c44b3c9cc13-qwen4-35b-a3b-api-2	findAverageSeats	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-3	findEventsWithGroupBookings	differs	r2	no	
+c44b3c9cc13-qwen4-35b-a3b-api-3	findTicketHolders	differs	r2	yes	For FindTicketHolders ('t.member.memberId') and FindRegularBuyers ('select t.member') it is assumed that EclipseLink, like Hibernate, renders an inner join through the nullable ManyToOne, so tickets without a member are dropped by both; duplicate rows (several qualifying tickets of the same member) are kept by both.
+c44b3c9cc13-qwen4-35b-a3b-api-3	findRegularBuyers	differs	r2	yes	For FindTicketHolders ('t.member.memberId') and FindRegularBuyers ('select t.member') it is assumed that EclipseLink, like Hibernate, renders an inner join through the nullable ManyToOne, so tickets without a member are dropped by both; duplicate rows (several qualifying tickets of the same member) are kept by both.
+c44b3c9cc13-qwen4-35b-a3b-api-3	findFeaturedNames	differs	r2	yes	It is assumed that the source HQL's 'order by e.title desc limit 2' governs the whole compound query (standard SQL reading: trailing ORDER BY / row limit belong to the union, and 'e.title' resolves to the union's single output column).
+c44b3c9cc13-qwen4-35b-a3b-api-3	findAverageSeats	differs	r2	no	
+c97d2616a48-qwen4-35b-a3b-api-2	FindCustomersWithLargeInvoices	differs	r2	no	
+c97d2616a48-qwen4-35b-a3b-api-2	FindProductsInBulkLines	differs	r2	no	
+c97d2616a48-qwen4-35b-a3b-api-2	FindCustomersBuyingChisels	differs	r2	no	
+c5cc315e687-qwen4-35b-a3b-api-1	FindDeliveredShipments	differs	r2	yes	The enum ShipmentStatus is used by the input but never defined in it, so it had to be invented.
+c5cc315e687-qwen4-35b-a3b-api-1	FindUnshippedShipments	differs	r2	yes	The enum ShipmentStatus is used by the input but never defined in it, so it had to be invented.
+c5cc315e687-qwen4-35b-a3b-api-1	FindRecentOrders	differs	r2	no	
+c5cc315e687-qwen4-35b-a3b-api-1	FindFirstOpenOrders	differs	r2	yes	That parameter only names the query source (the ShopOrders table) and has no Dapper counterpart, so it was dropped; the translated method is FindFirstOpenOrders(IDbConnection connection, int count) and queries {{schema}}.[ShopOrders] directly.
+ce102934ced-qwen4-35b-a3b-api-3	FindCardPayments	differs	r2	yes	The TPH discriminator value for CardPayment is assumed to be the entity short name 'CardPayment' (EF Core's default), so FindCardPayments filters on [Discriminator] = N'CardPayment' in addition to the amount predicate; otherwise bank-transfer rows would also be returned.
+ce102934ced-qwen4-35b-a3b-api-3	FindCustomersByName_1	differs	r2	no	
+ce102934ced-qwen4-35b-a3b-api-3	FindCustomersByName_2	differs	r2	no	
+ce102934ced-qwen4-35b-a3b-api-3	FindProductPage	differs	r2	yes	Shop.Infrastructure.Page(page, size) is assumed to be the common 0-based paging extension, i.e. Skip(page * size).Take(size), rendered as OFFSET @offset ROWS FETCH NEXT @size ROWS ONLY with @offset = page * size computed in C# (SQL Server does not accept an expression there).
+ce102934ced-qwen4-35b-a3b-api-3	FindPremiumProducts	differs	r2	yes	Shop.Infrastructure.PricingPolicy.PremiumThreshold is not part of the input, so its numeric value cannot be known.
+c281b5da252-qwen4-35b-a3b-api-1	FindOrdersSince	differs	r2	yes	The 'tenant' filter definition is not enabled by any source method (Hibernate filters are opt-in), so no CompanyId predicate was added beyond the one FindOrderLines states explicitly.
+c281b5da252-qwen4-35b-a3b-api-1	FindCustomerByEmail	differs	r2	yes	The custom column type Shop.Infrastructure.EncryptedStringType on ShopCustomers.Email has no counterpart in Dapper (no type handler is registered and the assembly is not available), so Email is mapped as a plain string read directly from the Email column; the stored value is assumed to be the plain text that the entity exposes.
+c281b5da252-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	r2	yes	The named query 'ShopProduct.Clearance' is not defined anywhere in the input (the .hbm.xml contains no <query>/<sql-query> element).
+c281b5da252-qwen4-35b-a3b-api-2	FindOrdersSince	differs	r2	yes	The 'tenant' filter (CompanyId = :companyId) is only applied in Hibernate when a session explicitly enables it; no source query enables it, so no filtering was added to FindOrdersSince or FindOrderLines.
+c281b5da252-qwen4-35b-a3b-api-2	FindCustomerByEmail	differs	r2	yes	The custom Hibernate type Shop.Infrastructure.EncryptedStringType for ShopCustomers.Email cannot be reproduced in Dapper (the encryption implementation is not given); the translation compares the Email column to the parameter as a plain string.
+c281b5da252-qwen4-35b-a3b-api-2	FindClearanceProducts	differs	r2	yes	The named query 'ShopProduct.Clearance' referenced by GetNamedQuery is not defined in the input, so its body is unknown; I assumed a clearance query selects discontinued products with UnitPrice <= maxPrice: WHERE IsDiscontinued = 1 AND UnitPrice <= @maxPrice.
+cbd709a0ed1-qwen4-35b-a3b-api-1	FindCardPayments	differs	r2	yes	The discriminator column PaymentType carries no discriminator values in the input mapping, so no literal value could be known for 'card' rows.
+cbd709a0ed1-qwen4-35b-a3b-api-1	FindPaymentsForReview	differs	r2	yes	If the real threshold differs, that single query returns a different set of rows; no value could be derived from the input.
+cbd709a0ed1-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	r2	no	

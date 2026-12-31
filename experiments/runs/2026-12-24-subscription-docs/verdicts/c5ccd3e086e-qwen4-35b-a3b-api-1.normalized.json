@@ -1,0 +1,45 @@
+{
+  "attempt": "c5ccd3e086e-qwen4-35b-a3b-api-1",
+  "cell": "c5ccd3e086e",
+  "input": "adversarial-model/EFCore-Dapper-MF1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Address.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersInCity.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [c].[CustomerId] AS [CustomerId], [c].[Name] AS [Name]\nFROM x_c5ccd3e086e_qwen4_35b_a3b_api_1_n.[Customers] AS [c]\nWHERE [c].[City] = @city",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

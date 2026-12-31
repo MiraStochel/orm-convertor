@@ -1,0 +1,45 @@
+{
+  "attempt": "c9e3346666f-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c9e3346666f",
+  "input": "benchmark/sede-s41506-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "PostHistory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede41506.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Sede41506.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: PostHistory, Posts"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede41506",
+      "status": "agrees",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH  TotalAnswers AS (\n    SELECT Cast(Count(*) AS FLOAT) AS Count\n    FROM x_c9e3346666f_deepseek_v4_1_flash_1214_api_1_n.Posts\n    WHERE PostTypeId = 2\n      AND CommunityOwnedDate IS NULL\n)\nSELECT\n  a.Authors AS [Authors],\n  Count(*) AS [Answers],\n  Round(Count(*) / (SELECT Count FROM TotalAnswers) * 100, 1) As [Percent]\nFROM (\n    SELECT\n      PostId, Count(DISTINCT UserId) As [Authors]\n    FROM x_c9e3346666f_deepseek_v4_1_flash_1214_api_1_n.PostHistory\n    WHERE PostHistoryTypeId = 5\n       OR PostHistoryTypeId = 2\n    GROUP BY PostId\n  ) AS a\nINNER JOIN x_c9e3346666f_deepseek_v4_1_flash_1214_api_1_n.Posts p ON p.Id = a.PostId\nWHERE p.PostTypeId = 2\n  AND p.CommunityOwnedDate IS NULL\nGROUP BY a.Authors\nORDER BY Authors",
+      "seconds": 3.78,
+      "notes": []
+    }
+  ]
+}

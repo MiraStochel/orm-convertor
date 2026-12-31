@@ -1,0 +1,53 @@
+{
+  "attempt": "c8db13dbbc2-qwen4-35b-a3b-api-1",
+  "cell": "c8db13dbbc2",
+  "input": "benchmark/fiben-q52-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben52.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben52.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["Fiben52.cs(18,26): error CS0542: 'Fiben52': member names cannot be the same as their enclosing type"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben52",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

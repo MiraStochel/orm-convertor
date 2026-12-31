@@ -1,0 +1,97 @@
+{
+  "attempt": "ce7742df557-deepseek-v4-1-flash-1214-api-1",
+  "cell": "ce7742df557",
+  "input": "adversarial-tool/NHibernate-MyBatis-TF1",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrderCounts.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOrderCounts.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "FindOpenOrderTotals.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindOpenOrderTotals.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderCounts",
+      "status": "differs",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [
+        ["Alice", 2],
+        ["Bob", 1],
+        ["Cyril", 1]
+      ],
+      "extraRows": [
+        ["Alice", 4],
+        ["Bob", 4],
+        ["Cyril", 4]
+      ],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name],\n               (SELECT COUNT(*)\n                FROM [x_ce7742df557_deepseek_v4_1_flash_1214_api_1].[ShopOrders] o\n                WHERE o.[CustomerId] = [CustomerId]) AS [OrderCount]\n        FROM [x_ce7742df557_deepseek_v4_1_flash_1214_api_1].[ShopCustomers] c",
+      "seconds": 0.07,
+      "notes": []
+    },
+    {
+      "name": "FindOpenOrderTotals",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[Name] AS [Name],\n               SUM(o.[Amount]) AS [Total]\n        FROM [x_ce7742df557_deepseek_v4_1_flash_1214_api_1].[ShopCustomers] c\n        INNER JOIN [x_ce7742df557_deepseek_v4_1_flash_1214_api_1].[ShopOrders] o\n                ON o.[CustomerId] = c.[CustomerId]\n        WHERE o.[IsCancelled] = 0\n        GROUP BY c.[Name]",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

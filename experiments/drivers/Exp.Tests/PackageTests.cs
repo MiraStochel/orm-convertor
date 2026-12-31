@@ -242,14 +242,14 @@ public class PackageTests
 
     /// <summary>An open package names no model: a person brings one, and the import names the producer of the run the replies belong to.</summary>
     [Fact]
-    public void OpenPackageOfAChatNamesNoProducerAndComesBackUnderOne()
+    public void OpenPackageMadeByHandNamesNoProducerAndComesBackUnderOne()
     {
         using var workspace = new Workspace();
         var run = new RunFolder(workspace.Run());
         var cells = SchemaCells(run);
         Assert.Equal(4, cells.Count);
-        var package = BuildOpen(workspace, run.Folder, "--open", "web");
-        var id = Path.GetFileName(package)["package-".Length..^"-web".Length];
+        var package = BuildOpen(workspace, run.Folder, "--open", "manual");
+        var id = Path.GetFileName(package)["package-".Length..^"-manual".Length];
         Assert.Matches("^p[0-9a-f]{10}$", id);
 
         Assert.Equal(
@@ -267,18 +267,23 @@ public class PackageTests
         });
 
         var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(package, "package.json")))!;
-        Assert.Equal(("web", (JsonNode?)null, 4, "web", "manual"),
-            (manifest["open"]!.ToString(), manifest["producer"], manifest["attempts"]!.GetValue<int>(), manifest["settings"]!["channel"]!.ToString(), manifest["settings"]!["protocol"]!.ToString()));
+        // The channel is that of the way the attempts are made: the package names none.
+        Assert.Equal(("manual", (JsonNode?)null, 4, (JsonNode?)null, "manual"),
+            (manifest["open"]!.ToString(), manifest["producer"], manifest["attempts"]!.GetValue<int>(), manifest["settings"]!["channel"], manifest["settings"]!["protocol"]!.ToString()));
+        Assert.Equal(
+            new[] { "way", "model", "effort", "client", "command", "account", "dates", "trainingCutoff", "operator", "notes" },
+            JsonNode.Parse(File.ReadAllText(Path.Combine(package, "environment.json")))!.AsObject().Select(field => field.Key));
         var readme = File.ReadAllText(Path.Combine(package, "README.md"));
-        Assert.Contains("# Attempts in a web chat", readme);
+        Assert.Contains("# Attempts with a model you bring", readme);
+        Assert.Contains("replies/` has 4 files", readme);
         Assert.Contains("holds 4 prompts", readme);
         Assert.DoesNotContain("{{", readme);
         var record = JsonNode.Parse(File.ReadAllText(workspace.PathOf("packages", id + ".json")))!;
-        Assert.Equal(("web", (JsonNode?)null, 4), (record["open"]!.ToString(), record["producer"], record["attempts"]!.GetValue<int>()));
+        Assert.Equal(("manual", (JsonNode?)null, 4), (record["open"]!.ToString(), record["producer"], record["attempts"]!.GetValue<int>()));
 
         // A derived prompt belongs to one attempt of one producer, and an open package names none.
-        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "web", "--variants", "repair", "--out", workspace.PathOf("out")));
-        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "web", "--producer", "model-a", "--out", workspace.PathOf("out")));
+        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "manual", "--variants", "repair", "--out", workspace.PathOf("out")));
+        Assert.Equal(2, workspace.Exp("package", "build", run.Folder, "--open", "manual", "--producer", "model-a", "--out", workspace.PathOf("out")));
 
         // The operator saves replies under the names of the prompts and fills one form.
         File.WriteAllText(Path.Combine(package, "replies", cells[0] + ".md"), Good);
@@ -287,12 +292,16 @@ public class PackageTests
         Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b"));
         Assert.Contains("The package is open", workspace.Error.ToString());
         Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-b"));
-        Assert.Contains("The package is of the channel web, the producer 'model-b' of the channel api.", workspace.Error.ToString());
+        Assert.Contains("The package was made by hand: the producer 'model-b' is of the protocol openai, not manual.", workspace.Error.ToString());
         Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-a"));
         Assert.Contains("environment.json names no model", workspace.Error.ToString());
+        // The way the form names is the channel of the producer: model-a is a chat.
+        File.WriteAllText(Path.Combine(package, "environment.json"), """{ "way": "client", "model": "Example Chat 5 Thinking", "client": "chat.example", "dates": ["2026-12-09"] }""");
+        Assert.Equal(2, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-a"));
+        Assert.Contains("environment.json names the way client, the producer 'model-a' is of the channel web.", workspace.Error.ToString());
         Assert.Equal(before, File.ReadAllText(run.LedgerFile));
 
-        File.WriteAllText(Path.Combine(package, "environment.json"), """{ "model": "Example Chat 5 Thinking", "client": "chat.example", "account": "free", "dates": ["2026-12-09"], "trainingCutoff": "2026-06", "notes": "" }""");
+        File.WriteAllText(Path.Combine(package, "environment.json"), """{ "way": "chat", "model": "Example Chat 5 Thinking", "effort": "", "client": "chat.example", "command": "", "account": "free", "dates": ["2026-12-09"], "trainingCutoff": "2026-06", "operator": "person", "notes": "" }""");
         Assert.Equal(0, workspace.Exp("package", "import", package, run.Folder, "--site", "site-b", "--producer", "model-a"));
         Assert.Contains("2 not made, 1 ok, 1 truncated.", workspace.Out.ToString());
 
@@ -307,6 +316,20 @@ public class PackageTests
         var site = Assert.Single(run.ReadManifest()["sites"]!.AsArray())!;
         Assert.Equal(("site-b", id, "chat.example"), (site["site"]!.ToString(), site["package"]!.ToString(), site["environment"]!["client"]!.ToString()));
         Assert.Equal("2026-06", run.ReadManifest()["trainingCutoffs"]!["model-a"]!.ToString());
+
+        // The same folder filled with a command-line client comes back under a producer of that client, in its channel, with the values the client printed.
+        File.WriteAllText(workspace.PathOf("producers", "model-c.json"), """{ "key": "model-c", "kind": "model", "channel": "subscription", "protocol": "manual" }""");
+        Assert.Equal(0, workspace.Exp("run", "add-producer", run.Folder, "--producers", "model-c", "--attempts", "1"));
+        File.WriteAllText(Path.Combine(package, "environment.json"), """{ "way": "client", "model": "example-model-1", "effort": "xhigh", "client": "example-cli 1.2.3", "command": "example-cli run --no-tools < PROMPT > REPLY", "account": "Pro", "dates": ["2026-12-09"], "trainingCutoff": "", "operator": "agent: example-model-1", "notes": "" }""");
+        var filled = Tsv.Read(Path.Combine(package, "attempts.tsv"));
+        var measured = filled.Rows.Single(row => row["attempt"] == cells[0]);
+        (measured["startedUtc"], measured["seconds"], measured["tokensIn"], measured["tokensOut"]) = ("2026-12-09T10:00:00Z", "83,5", "1200", "3400");
+        filled.Write(Path.Combine(package, "attempts.tsv"));
+        Assert.Equal(0, workspace.Exp("package", "import", package, run.Folder, "--site", "site-c", "--producer", "model-c"));
+        var byHand = run.ReadLedger().Rows.Single(row => row["attempt"] == cells[0] + "-model-c-1");
+        Assert.Equal(("ok", "site-c", "subscription", "example-model-1", "example-cli 1.2.3", "83.5", "1200", "3400", "effort xhigh; unverified context"),
+            (byHand["status"], byHand["site"], byHand["channel"], byHand["model"], byHand["frontend"], byHand["seconds"], byHand["tokensIn"], byHand["tokensOut"], byHand["note"]));
+        Assert.Equal("example-cli run --no-tools < PROMPT > REPLY", run.ReadManifest()["sites"]!.AsArray().Single(site => site!["site"]!.ToString() == "site-c")!["environment"]!["command"]!.ToString());
 
         // A package built for a producer takes no other.
         var closed = Build(workspace, run.Folder);

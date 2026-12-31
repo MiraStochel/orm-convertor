@@ -1,0 +1,171 @@
+{
+  "attempt": "c906f6d45d5-qwen4-35b-a3b-api-1",
+  "cell": "c906f6d45d5",
+  "input": "adversarial-tool/Hibernate-NHibernate-T1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "ShopParty.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopParty.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopBuyer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopAddress.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopInvoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopInvoice.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindBuyers.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindBuyers.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersInCity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersInCity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindInvoicesWithCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoicesWithCustomer.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsTagged.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsTagged.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAbovePrice.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindBuyers.cs(7,26): error CS0542: 'FindBuyers': member names cannot be the same as their enclosing type",
+    "FindCustomersInCity.cs(7,26): error CS0542: 'FindCustomersInCity': member names cannot be the same as their enclosing type",
+    "FindInvoicesWithCustomer.cs(7,26): error CS0542: 'FindInvoicesWithCustomer': member names cannot be the same as their enclosing type",
+    "FindProductsAbovePrice.cs(7,26): error CS0542: 'FindProductsAbovePrice': member names cannot be the same as their enclosing type",
+    "FindProductsTagged.cs(7,26): error CS0542: 'FindProductsTagged': member names cannot be the same as their enclosing type"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindBuyers",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersInCity",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindInvoicesWithCustomer",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsTagged",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAbovePrice",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "attempt": "c03ae35dc64-qwen4-35b-a3b-api-1",
+  "cell": "c03ae35dc64",
+  "input": "external/chinook-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Chinook.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlbumRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "AlbumRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlbumRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "AlbumRepository.GetByArtistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ArtistRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ArtistRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "ArtistRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CustomerRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CustomerRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CustomerRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "CustomerRepository.GetBySupportRepId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "EmployeeRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository.GetReportsTo.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "EmployeeRepository.GetDirectReports.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GenreRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GenreRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GenreRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceRepository.GetByCustomerId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLineRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository.GetByInvoiceId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "InvoiceLineRepository.GetByTrackId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "MediaTypeRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaTypeRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "MediaTypeRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository.GetTrackByPlaylistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistRepository.GetByTrackId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository.GetByPlaylistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "PlaylistTrackRepository.GetByTrackId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "TrackRepository.GetAll.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.GetById.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.GetByInvoiceId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.GetByPlaylistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.GetByArtistId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.GetByAlbumId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.GetByGenreId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "TrackRepository.GetByMediaTypeId.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: (string)(9,39): XML validation error: The 'key' attribute is not declared. ---> XmlSchemaValidationException: The 'key' attribute is not declared."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

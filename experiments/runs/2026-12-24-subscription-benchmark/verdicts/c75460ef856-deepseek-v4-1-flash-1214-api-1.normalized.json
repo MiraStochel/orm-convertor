@@ -1,0 +1,45 @@
+{
+  "attempt": "c75460ef856-deepseek-v4-1-flash-1214-api-1",
+  "cell": "c75460ef856",
+  "input": "benchmark/sede-s64855-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede64855.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede64855.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede64855",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT CASE WHEN q.body LIKE '%<code>%' THEN 'yes'\n            ELSE 'no'\n       END AS IncludesCode\n     , COUNT(*) AS Count\n  FROM x_c75460ef856_deepseek_v4_1_flash_1214_api_1_n.posts q\n WHERE q.posttypeid = 1\n   AND q.viewcount > 10\n   AND (q.score < 0 OR q.closeddate IS NOT NULL)\n   AND q.answercount > 0\n   AND q.creationdate > (SELECT MAX(creationdate)\n                           FROM x_c75460ef856_deepseek_v4_1_flash_1214_api_1_n.posts) - 30\n   AND NOT EXISTS (SELECT 1\n                     FROM x_c75460ef856_deepseek_v4_1_flash_1214_api_1_n.posts\n                    WHERE parentid = q.id\n                      AND posttypeid = 2\n                      AND (score > 0\n                           OR id = q.acceptedanswerid))\n GROUP BY CASE WHEN q.body LIKE '%<code>%' THEN 'yes'\n               ELSE 'no'\n          END",
+      "seconds": 2.54,
+      "notes": []
+    }
+  ]
+}

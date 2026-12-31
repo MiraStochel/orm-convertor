@@ -1,0 +1,59 @@
+{
+  "attempt": "cd0d0d46943-qwen4-35b-a3b-api-1",
+  "cell": "cd0d0d46943",
+  "input": "benchmark/fiben-q117-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben117.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben117.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: could not find PropertyAccessor type: property.room ---> TypeLoadException: Could not load type property.room. Possible cause: no assembly name specified."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben117",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: could not find PropertyAccessor type: property.room ---> TypeLoadException: Could not load type property.room. Possible cause: no assembly name specified.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

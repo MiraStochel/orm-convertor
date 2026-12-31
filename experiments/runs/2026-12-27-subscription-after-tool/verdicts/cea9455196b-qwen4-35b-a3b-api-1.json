@@ -1,0 +1,45 @@
+{
+  "attempt": "cea9455196b-qwen4-35b-a3b-api-1",
+  "cell": "cea9455196b",
+  "input": "benchmark/sede-s64855-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede64855Query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede64855.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede64855",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT  case when q.body like '%<code>%' then 'yes'\n            else 'no' end as IncludesCode\n     , count(*) as Count\n  from x_cea9455196b_qwen4_35b_a3b_api_1.Posts q\n where q.posttypeid = 1\n   and q.viewcount > 10\n   and ( q.score < 0\n         or q.closeddate is not null )\n   and q.answercount > 0\n   and q.creationdate > ( SELECT max(creationdate)\n                           from x_cea9455196b_qwen4_35b_a3b_api_1.Posts ) - 30\n   and not exists ( SELECT 1\n                      from x_cea9455196b_qwen4_35b_a3b_api_1.Posts\n                     where parentid = q.id\n                       and posttypeid = 2\n                       and ( score > 0\n                            or id = q.acceptedanswerid )\n                            )\n group by case when q.body like '%<code>%' then 'yes'\n               else 'no' end",
+      "seconds": 2.6,
+      "notes": []
+    }
+  ]
+}
