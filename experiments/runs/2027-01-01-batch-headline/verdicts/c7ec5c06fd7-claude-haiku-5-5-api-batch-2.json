@@ -1,0 +1,69 @@
+{
+  "attempt": "c7ec5c06fd7-claude-haiku-5-5-api-batch-2",
+  "cell": "c7ec5c06fd7",
+  "input": "matrix/ListAggregation-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId,\n       STRING_AGG(ol.Description, '; ') WITHIN GROUP (ORDER BY ol.LineNumber) AS Descriptions\nFROM x_c7ec5c06fd7_claude_haiku_5_5_api_batch_2.ShopOrderLines AS ol\nWHERE ol.Quantity > 1\nGROUP BY ol.ProductId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

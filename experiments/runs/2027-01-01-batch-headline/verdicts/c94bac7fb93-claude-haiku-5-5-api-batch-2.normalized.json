@@ -1,0 +1,37 @@
+{
+  "attempt": "c94bac7fb93-claude-haiku-5-5-api-batch-2",
+  "cell": "c94bac7fb93",
+  "input": "matrix/NativeSqlInCode-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, p.ProductName AS ProductName FROM x_c94bac7fb93_claude_haiku_5_5_api_batch_2_n.ShopProducts AS p WHERE p.UnitPrice > @minPrice ORDER BY p.UnitPrice DESC, p.ProductId ASC",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

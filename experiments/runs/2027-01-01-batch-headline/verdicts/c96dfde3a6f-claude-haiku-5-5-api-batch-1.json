@@ -1,0 +1,45 @@
+{
+  "attempt": "c96dfde3a6f-claude-haiku-5-5-api-batch-1",
+  "cell": "c96dfde3a6f",
+  "input": "matrix/DistinctProjection-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select distinct shoporderl0_.ProductId as col_0_0_ from x_c96dfde3a6f_claude_haiku_5_5_api_batch_1.ShopOrderLines shoporderl0_",
+      "seconds": 0.22,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "attempt": "cfe62770c93-claude-haiku-5-5-api-batch-3",
+  "cell": "cfe62770c93",
+  "input": "matrix/LikeWithAnAnchoredPattern-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Shop.ShopOrder",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

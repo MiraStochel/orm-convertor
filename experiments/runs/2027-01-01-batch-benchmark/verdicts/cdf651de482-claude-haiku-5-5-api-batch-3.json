@@ -1,0 +1,77 @@
+{
+  "attempt": "cdf651de482-claude-haiku-5-5-api-batch-3",
+  "cell": "cdf651de482",
+  "input": "benchmark/fiben-q130-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AUTONOMOUSAGENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CONTRACTPARTY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "COUNTRY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "EMAILADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "POSTALADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "VIRTUALADDRESS.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben130.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben130",
+      "status": "agrees",
+      "expected": 49320,
+      "actual": 49320,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [e].[HASVALUE] AS [oEmailAddress_hasValue]\nFROM [x_cdf651de482_claude_haiku_5_5_api_batch_3].[POSTALADDRESS] AS [p]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[COUNTRY] AS [c]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[PERSON] AS [p0]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[AUTONOMOUSAGENT] AS [a]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[ADDRESS] AS [a0]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[VIRTUALADDRESS] AS [v]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[EMAILADDRESS] AS [e]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[FINANCIALSERVICEACCOUNT] AS [f]\nWHERE [p].[HASCOUNTRY] = [c].[COUNTRYID] AND [c].[COUNTRYID] = [p0].[HASPLACEOFBIRTH] AND [p0].[PERSONID] = [a].[AUTONOMOUSAGENTID] AND [a].[AUTONOMOUSAGENTID] = [a0].[ISINDEXTO] AND [a0].[VIRTUALADDRESS] = [v].[VIRTUALADDRESSID] AND [v].[VIRTUALADDRESSID] = [e].[EMAILADDRESSID] AND [p0].[PERSONID] = [f].[ISOWNEDBY] AND [p].[HASSTATE] = N'Texas'\nUNION\nSELECT [e0].[HASVALUE] AS [oEmailAddress_hasValue]\nFROM [x_cdf651de482_claude_haiku_5_5_api_batch_3].[EMAILADDRESS] AS [e0]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[VIRTUALADDRESS] AS [v0]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[ADDRESS] AS [a1]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[AUTONOMOUSAGENT] AS [a2]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[CORPORATION] AS [c0]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[CONTRACT] AS [c1]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[CONTRACTPARTY] AS [c2]\nCROSS JOIN [x_cdf651de482_claude_haiku_5_5_api_batch_3].[PERSON] AS [p1]\nWHERE [e0].[EMAILADDRESSID] = [v0].[VIRTUALADDRESSID] AND [v0].[VIRTUALADDRESSID] = [a1].[VIRTUALADDRESS] AND [a1].[ISINDEXTO] = [a2].[AUTONOMOUSAGENTID] AND [a2].[AUTONOMOUSAGENTID] = [c0].[CORPORATIONID] AND [c0].[CORPORATIONID] = [c1].[ISMANAGEDBY] AND [c1].[HASCONTRACTPARTY] = [c2].[CONTRACTPARTYID] AND [c2].[CONTRACTPARTYID] = [p1].[PERSONID] AND [c0].[HASLEGALNAME] = N'Alphabet Inc.' AND [c1].[HASEFFECTIVEDATE] >= '2011-01-01T00:00:00.000000' AND [c1].[HASEFFECTIVEDATE] <= '2100-12-31T00:00:00.000000'",
+      "seconds": 0.66,
+      "notes": []
+    }
+  ]
+}

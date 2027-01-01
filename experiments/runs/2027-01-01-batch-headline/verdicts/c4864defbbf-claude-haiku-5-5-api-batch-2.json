@@ -1,0 +1,69 @@
+{
+  "attempt": "c4864defbbf-claude-haiku-5-5-api-batch-2",
+  "cell": "c4864defbbf",
+  "input": "matrix/ListAggregation-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindResult.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": ["ShopCustomer.java(3,8): error: duplicate class: Shop.ShopCustomer"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

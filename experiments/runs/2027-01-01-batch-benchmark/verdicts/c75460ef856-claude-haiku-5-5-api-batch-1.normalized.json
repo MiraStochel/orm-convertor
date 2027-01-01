@@ -1,0 +1,45 @@
+{
+  "attempt": "c75460ef856-claude-haiku-5-5-api-batch-1",
+  "cell": "c75460ef856",
+  "input": "benchmark/sede-s64855-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Posts.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede64855.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede64855.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede64855",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT  case when q.body like '%<code>%' then 'yes'\n            else 'no' end as IncludesCode\n     , count(*) as Count\n  from x_c75460ef856_claude_haiku_5_5_api_batch_1_n.posts q\n where q.posttypeid = 1\n   and q.viewcount > 10\n   and ( q.score < 0\n         or q.closeddate is not null )\n   and q.answercount > 0\n   and q.creationdate > ( SELECT max(creationdate)\n                           from x_c75460ef856_claude_haiku_5_5_api_batch_1_n.posts ) - 30\n   and not exists ( SELECT 1\n                      from x_c75460ef856_claude_haiku_5_5_api_batch_1_n.posts\n                     where parentid = q.id\n                       and posttypeid = 2\n                       and ( score > 0\n                            or id = q.acceptedanswerid )\n                            )\n group by case when q.body like '%<code>%' then 'yes'\n               else 'no' end",
+      "seconds": 2.56,
+      "notes": []
+    }
+  ]
+}

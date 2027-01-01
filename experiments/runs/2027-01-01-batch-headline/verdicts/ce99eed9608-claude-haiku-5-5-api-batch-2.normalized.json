@@ -1,0 +1,43 @@
+{
+  "attempt": "ce99eed9608-claude-haiku-5-5-api-batch-2",
+  "cell": "ce99eed9608",
+  "input": "matrix/LikeWithABoundPrefix-EFCore",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpLinqQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindResult.cs(17,39): error CS1061: 'string' does not contain a definition for 'IsLike' and no accessible extension method 'IsLike' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

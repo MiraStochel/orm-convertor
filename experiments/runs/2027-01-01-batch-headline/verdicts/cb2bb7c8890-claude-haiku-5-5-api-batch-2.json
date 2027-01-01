@@ -1,0 +1,61 @@
+{
+  "attempt": "cb2bb7c8890-claude-haiku-5-5-api-batch-2",
+  "cell": "cb2bb7c8890",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [u8].[ToProductId] AS [ProductId]\nFROM (\n    SELECT [s].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s]\n    WHERE [s].[FromProductId] = 1\n    UNION\n    SELECT [s1].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s0]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s1] ON [s0].[ToProductId] = [s1].[FromProductId]\n    WHERE [s0].[FromProductId] = 1\n    UNION\n    SELECT [s4].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s2]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s3] ON [s2].[ToProductId] = [s3].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s4] ON [s3].[ToProductId] = [s4].[FromProductId]\n    WHERE [s2].[FromProductId] = 1\n    UNION\n    SELECT [s8].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s5]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s6] ON [s5].[ToProductId] = [s6].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s7] ON [s6].[ToProductId] = [s7].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s8] ON [s7].[ToProductId] = [s8].[FromProductId]\n    WHERE [s5].[FromProductId] = 1\n    UNION\n    SELECT [s13].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s9]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s10] ON [s9].[ToProductId] = [s10].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s11] ON [s10].[ToProductId] = [s11].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s12] ON [s11].[ToProductId] = [s12].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s13] ON [s12].[ToProductId] = [s13].[FromProductId]\n    WHERE [s9].[FromProductId] = 1\n    UNION\n    SELECT [s19].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s14]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s15] ON [s14].[ToProductId] = [s15].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s16] ON [s15].[ToProductId] = [s16].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s17] ON [s16].[ToProductId] = [s17].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s18] ON [s17].[ToProductId] = [s18].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s19] ON [s18].[ToProductId] = [s19].[FromProductId]\n    WHERE [s14].[FromProductId] = 1\n    UNION\n    SELECT [s26].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s20]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s21] ON [s20].[ToProductId] = [s21].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s22] ON [s21].[ToProductId] = [s22].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s23] ON [s22].[ToProductId] = [s23].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s24] ON [s23].[ToProductId] = [s24].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s25] ON [s24].[ToProductId] = [s25].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s26] ON [s25].[ToProductId] = [s26].[FromProductId]\n    WHERE [s20].[FromProductId] = 1\n    UNION\n    SELECT [s34].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s27]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s28] ON [s27].[ToProductId] = [s28].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s29] ON [s28].[ToProductId] = [s29].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s30] ON [s29].[ToProductId] = [s30].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s31] ON [s30].[ToProductId] = [s31].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s32] ON [s31].[ToProductId] = [s32].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s33] ON [s32].[ToProductId] = [s33].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s34] ON [s33].[ToProductId] = [s34].[FromProductId]\n    WHERE [s27].[FromProductId] = 1\n    UNION\n    SELECT [s43].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s35]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s36] ON [s35].[ToProductId] = [s36].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s37] ON [s36].[ToProductId] = [s37].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s38] ON [s37].[ToProductId] = [s38].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s39] ON [s38].[ToProductId] = [s39].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s40] ON [s39].[ToProductId] = [s40].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s41] ON [s40].[ToProductId] = [s41].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s42] ON [s41].[ToProductId] = [s42].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s43] ON [s42].[ToProductId] = [s43].[FromProductId]\n    WHERE [s35].[FromProductId] = 1\n    UNION\n    SELECT [s53].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s44]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s45] ON [s44].[ToProductId] = [s45].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s46] ON [s45].[ToProductId] = [s46].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s47] ON [s46].[ToProductId] = [s47].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s48] ON [s47].[ToProductId] = [s48].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s49] ON [s48].[ToProductId] = [s49].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s50] ON [s49].[ToProductId] = [s50].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s51] ON [s50].[ToProductId] = [s51].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s52] ON [s51].[ToProductId] = [s52].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s53] ON [s52].[ToProductId] = [s53].[FromProductId]\n    WHERE [s44].[FromProductId] = 1\n    UNION\n    SELECT [s64].[ToProductId]\n    FROM [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s54]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s55] ON [s54].[ToProductId] = [s55].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s56] ON [s55].[ToProductId] = [s56].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s57] ON [s56].[ToProductId] = [s57].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s58] ON [s57].[ToProductId] = [s58].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s59] ON [s58].[ToProductId] = [s59].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s60] ON [s59].[ToProductId] = [s60].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s61] ON [s60].[ToProductId] = [s61].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s62] ON [s61].[ToProductId] = [s62].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s63] ON [s62].[ToProductId] = [s63].[FromProductId]\n    INNER JOIN [x_cb2bb7c8890_claude_haiku_5_5_api_batch_2].[ShopProductLinks] AS [s64] ON [s63].[ToProductId] = [s64].[FromProductId]\n    WHERE [s54].[FromProductId] = 1\n) AS [u8]\nWHERE [u8].[ToProductId] <> 1",
+      "seconds": 0.34,
+      "notes": []
+    }
+  ]
+}

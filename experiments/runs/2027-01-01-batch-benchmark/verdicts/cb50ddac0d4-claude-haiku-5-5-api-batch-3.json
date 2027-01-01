@@ -1,0 +1,61 @@
+{
+  "attempt": "cb50ddac0d4-claude-haiku-5-5-api-batch-3",
+  "cell": "cb50ddac0d4",
+  "input": "benchmark/fiben-q135-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "CORPORATION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "REVENUE.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben135.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben135.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben135",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(oOuterCorporation.HASLEGALNAME) AS AggResult1\nFROM x_cb50ddac0d4_claude_haiku_5_5_api_batch_3.CORPORATION oOuterCorporation\nWHERE oOuterCorporation.HASLEGALNAME IN (\n    SELECT oCorporation.HASLEGALNAME\n    FROM x_cb50ddac0d4_claude_haiku_5_5_api_batch_3.REVENUE oRevenue\n    INNER JOIN x_cb50ddac0d4_claude_haiku_5_5_api_batch_3.ELEMENTOFFINANCIALSTATEMENT ElementOfFinancialStatement1 ON oRevenue.REVENUEID=ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n    INNER JOIN x_cb50ddac0d4_claude_haiku_5_5_api_batch_3.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON ElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n    INNER JOIN x_cb50ddac0d4_claude_haiku_5_5_api_batch_3.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF=FinancialReport1.FINANCIALREPORTID\n    INNER JOIN x_cb50ddac0d4_claude_haiku_5_5_api_batch_3.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY=oCorporation.CORPORATIONID\n    WHERE ElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n      AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2016\n      AND ElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2016\n    GROUP BY oCorporation.HASLEGALNAME\n    HAVING AVG(ElementOfFinancialStatement1.HASMETRICVALUE) > 1.0E6)",
+      "seconds": 0.17,
+      "notes": []
+    }
+  ]
+}

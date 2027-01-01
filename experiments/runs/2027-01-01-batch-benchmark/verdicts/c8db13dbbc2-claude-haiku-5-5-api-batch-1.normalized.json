@@ -1,0 +1,49 @@
+{
+  "attempt": "c8db13dbbc2-claude-haiku-5-5-api-batch-1",
+  "cell": "c8db13dbbc2",
+  "input": "benchmark/fiben-q52-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben52.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben52.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben52",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SUM(oSecuritiesTransaction.HASCOUNT) AS AggResult1, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName\nFROM x_c8db13dbbc2_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION oSecuritiesTransaction\nINNER JOIN x_c8db13dbbc2_claude_haiku_5_5_api_batch_1_n.LISTEDSECURITY oListedSecurity ON oSecuritiesTransaction.REFERSTO=oListedSecurity.LISTEDSECURITYID\nWHERE oSecuritiesTransaction.HASTYPE = '1'\n  AND oListedSecurity.HASLEGALNAME = 'International Business Machines Corporation'\n  AND oSecuritiesTransaction.HASSETTLEMENTDATE >= '2016-01-01 00:00:00.000'\n  AND oSecuritiesTransaction.HASSETTLEMENTDATE <= '2016-12-31 23:59:00.000'\nGROUP BY oListedSecurity.HASTICKERSYMBOL,oListedSecurity.HASLEGALNAME",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

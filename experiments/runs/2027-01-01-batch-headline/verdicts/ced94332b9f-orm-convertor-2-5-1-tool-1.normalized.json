@@ -1,0 +1,93 @@
+{
+  "attempt": "ced94332b9f-orm-convertor-2-5-1-tool-1",
+  "cell": "ced94332b9f",
+  "input": "matrix/RoundingAndSquareRoot-Hibernate",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId, ROUND(p.UnitPrice, 0) AS RoundedPrice, SQRT(p.UnitPrice) AS PriceRoot\n        FROM x_ced94332b9f_orm_convertor_2_5_1_tool_1_n.ShopProducts AS p\n        WHERE ROUND(p.UnitPrice, 0) > 50",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

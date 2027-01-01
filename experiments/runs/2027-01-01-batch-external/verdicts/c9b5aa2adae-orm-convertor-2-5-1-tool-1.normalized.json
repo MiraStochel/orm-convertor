@@ -1,0 +1,48 @@
+{
+  "attempt": "c9b5aa2adae-orm-convertor-2-5-1-tool-1",
+  "cell": "c9b5aa2adae",
+  "input": "external/chinook-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "GetByTrackId02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetByInvoiceId02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetByPlaylistId02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetByArtistId02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [],
+  "items": []
+}

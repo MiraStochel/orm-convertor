@@ -1,0 +1,65 @@
+{
+  "attempt": "cc3b8f0ca10-claude-haiku-5-5-api-batch-3",
+  "cell": "cc3b8f0ca10",
+  "input": "matrix/SubqueryAsTheRightSideOfIn-NHibernate",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/FindResult.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Shop/FindResult.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId, ol.Description, ol.Quantity, ol.UnitPrice\n    FROM x_cc3b8f0ca10_claude_haiku_5_5_api_batch_3.ShopOrderLines ol\n    WHERE ol.ProductId IN (SELECT p.ProductId FROM x_cc3b8f0ca10_claude_haiku_5_5_api_batch_3.ShopProducts p WHERE p.UnitPrice > 100)",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "attempt": "c763bdd0730-orm-convertor-2-5-1-tool-1",
+  "cell": "c763bdd0730",
+  "input": "matrix/CollectionParameterOverAnIntermediateResult-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH LineCount AS (\n    SELECT ol.CompanyId AS CompanyId, ol.OrderId AS OrderId, COUNT(*) AS Lines\n    FROM x_c763bdd0730_orm_convertor_2_5_1_tool_1_n.ShopOrderLines AS ol\n    WHERE ol.ProductId IN (?, ?)\n    GROUP BY ol.CompanyId, ol.OrderId\n)\nSELECT o.CompanyId AS CompanyId, o.OrderId AS OrderId, lc.Lines AS Lines\nFROM x_c763bdd0730_orm_convertor_2_5_1_tool_1_n.ShopOrders AS o\nINNER JOIN LineCount lc ON lc.CompanyId = o.CompanyId AND lc.OrderId = o.OrderId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

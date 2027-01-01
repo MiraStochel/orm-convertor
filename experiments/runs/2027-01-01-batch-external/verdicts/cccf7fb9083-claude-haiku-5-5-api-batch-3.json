@@ -1,0 +1,238 @@
+{
+  "attempt": "cccf7fb9083-claude-haiku-5-5-api-batch-3",
+  "cell": "cccf7fb9083",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetAllActiveLocalesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllActiveLocales.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByUsernameQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserMicroSummaryByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByEmailQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserMicroSummaryByEmail.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetUserSummaryByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserSummaryById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetUserForAuthenticationQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserForAuthentication.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageDirectoryTree.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageBlockTypeSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageTemplateMicroSummaries.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getAllPageDirectoryRoutes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getPageSummariesByIdRange.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetUpdatePageCommandByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUpdatePageCommandById.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetInheritedPageDirectoryAccessRulesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getInheritedPageDirectoryAccessRules.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetUserEmailByIdQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "getUserEmailById.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "the persistence unit lists 29 classes: EmailDomain, ImageAsset, ImageAssetGroup, ImageAssetGroupItem, ImageAssetTag, Locale, Page, PageAccessRule, PageBlockType, PageBlockTypeTemplate, PageDirectory, PageDirectoryAccessRule, PageDirectoryClosure, PageDirectoryLocale, PageDirectoryPath, PageGroup, PageGroupItem, PagePublishStatusQuery, PageTag, PageTemplate, PageTemplateRegion, PageVersion, PageVersionBlock, Permission, Role, RolePermission, Tag, User, UserArea"
+  ],
+  "repairs": [],
+  "items": []
+}

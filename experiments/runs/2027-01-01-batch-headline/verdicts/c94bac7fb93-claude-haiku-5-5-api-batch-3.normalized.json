@@ -1,0 +1,44 @@
+{
+  "attempt": "c94bac7fb93-claude-haiku-5-5-api-batch-3",
+  "cell": "c94bac7fb93",
+  "input": "matrix/NativeSqlInCode-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "Shop.cs(17,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop.cs(17,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop.cs(28,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop.cs(28,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop.cs(41,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "Shop.cs(41,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

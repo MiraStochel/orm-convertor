@@ -1,0 +1,216 @@
+{
+  "attempt": "c2c77c49985-claude-haiku-5-5-api-batch-1",
+  "cell": "c2c77c49985",
+  "input": "external/chinook-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Album.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Artist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Employee.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Genre.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "MediaType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Playlist.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PlaylistTrack.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Track.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Album.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Album.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Album.GetByArtistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Artist.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Artist.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Customer.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Customer.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Customer.GetBySupportRepId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee.GetReportsTo.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Employee.GetDirectReports.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Genre.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Genre.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice.GetByCustomerId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Invoice.GetByEmployeeId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine.GetByInvoiceId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "InvoiceLine.GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaType.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "MediaType.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Playlist.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Playlist.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Playlist.GetTrackByPlaylistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Playlist.GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistTrack.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistTrack.GetByPlaylistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "PlaylistTrack.GetByTrackId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetAll.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetByInvoiceId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetByPlaylistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetByArtistId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetByAlbumId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetByGenreId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Track.GetByMediaTypeId.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

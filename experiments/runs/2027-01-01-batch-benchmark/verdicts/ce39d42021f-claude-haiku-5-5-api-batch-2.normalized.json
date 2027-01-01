@@ -1,0 +1,55 @@
+{
+  "attempt": "ce39d42021f-claude-haiku-5-5-api-batch-2",
+  "cell": "ce39d42021f",
+  "input": "benchmark/ldbc-is2-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs2.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs2.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not determine type for: NHibernate.Type.DateOnlyType, NHibernate, for columns: NHibernate.Mapping.Column(Birthday)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs2",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: NHibernate.Type.DateOnlyType, NHibernate, for columns: NHibernate.Mapping.Column(Birthday)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

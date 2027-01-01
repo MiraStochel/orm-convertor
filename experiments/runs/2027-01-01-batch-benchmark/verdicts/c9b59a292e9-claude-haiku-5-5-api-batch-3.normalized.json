@@ -1,0 +1,67 @@
+{
+  "attempt": "c9b59a292e9-claude-haiku-5-5-api-batch-3",
+  "cell": "c9b59a292e9",
+  "input": "benchmark/ldbc-bi8-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_hasInterest_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcBi8Row.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcBi8.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi8.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "LdbcSnb.LdbcBi8Row is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi8",
+      "status": "agrees",
+      "expected": 47,
+      "actual": 47,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @tag nvarchar(10) = N'Sammy_Sosa';\nDECLARE @startDate datetime = '2011-01-01T00:00:00.000';\nDECLARE @endDate datetime = '2011-06-01T00:00:00.000';\n\nSELECT TOP (100) ps.PersonId AS PersonId, ps.Score AS Score, COALESCE(SUM(fs.Score), 0) AS FriendsScore\nFROM (\n    SELECT p.Id AS PersonId,\n           CASE WHEN i.PersonId IS NULL THEN 0 ELSE 100 END + COUNT(DISTINCT mt.MessageId) AS Score\n    FROM x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Person AS p\n    JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Tag AS t ON t.Name = @tag\n    LEFT JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Person_hasInterest_Tag AS i ON i.PersonId = p.Id AND i.TagId = t.Id\n    LEFT JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Message AS m ON m.CreatorPersonId = p.Id AND m.CreationDate > @startDate AND m.CreationDate < @endDate\n    LEFT JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag AS mt ON mt.MessageId = m.Id AND mt.TagId = t.Id\n    WHERE i.PersonId IS NOT NULL OR mt.MessageId IS NOT NULL\n    GROUP BY p.Id, i.PersonId) AS ps\nLEFT JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Person_knows_Person AS k ON k.Person1Id = ps.PersonId\nLEFT JOIN (\n    SELECT p.Id AS PersonId,\n           CASE WHEN i.PersonId IS NULL THEN 0 ELSE 100 END + COUNT(DISTINCT mt.MessageId) AS Score\n    FROM x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Person AS p\n    JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Tag AS t ON t.Name = @tag\n    LEFT JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Person_hasInterest_Tag AS i ON i.PersonId = p.Id AND i.TagId = t.Id\n    LEFT JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Message AS m ON m.CreatorPersonId = p.Id AND m.CreationDate > @startDate AND m.CreationDate < @endDate\n    LEFT JOIN x_c9b59a292e9_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag AS mt ON mt.MessageId = m.Id AND mt.TagId = t.Id\n    WHERE i.PersonId IS NOT NULL OR mt.MessageId IS NOT NULL\n    GROUP BY p.Id, i.PersonId) AS fs ON fs.PersonId = k.Person2Id\nGROUP BY ps.PersonId, ps.Score\nORDER BY ps.Score + COALESCE(SUM(fs.Score), 0) DESC, ps.PersonId ASC\n",
+      "seconds": 2.59,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "attempt": "c0adad30f11-claude-haiku-5-5-api-batch-2",
+  "cell": "c0adad30f11",
+  "input": "benchmark/fiben-q158-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben158.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben158.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben158",
+      "status": "agrees",
+      "expected": 1489,
+      "actual": 1489,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SUM(oHolding.HASCOUNT) AS AggResult1, oPerson.HASPERSONNAME AS oPerson_hasPersonName\nFROM x_c0adad30f11_claude_haiku_5_5_api_batch_2.HOLDING oHolding\nINNER JOIN x_c0adad30f11_claude_haiku_5_5_api_batch_2.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_c0adad30f11_claude_haiku_5_5_api_batch_2.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY=oPerson.PERSONID\nINNER JOIN x_c0adad30f11_claude_haiku_5_5_api_batch_2.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO=oListedSecurity.LISTEDSECURITYID\nWHERE oListedSecurity.HASLEGALNAME = 'Citigroup Inc.'\nGROUP BY oPerson.HASPERSONNAME\nHAVING SUM(oHolding.HASCOUNT) < (\n    SELECT SUM(oInnerSecuritiesTransaction.HASCOUNT) AS AggResult1\n    FROM x_c0adad30f11_claude_haiku_5_5_api_batch_2.SECURITIESTRANSACTION oInnerSecuritiesTransaction\n    INNER JOIN x_c0adad30f11_claude_haiku_5_5_api_batch_2.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oInnerSecuritiesTransaction.ISFACILITATEDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_c0adad30f11_claude_haiku_5_5_api_batch_2.PERSON oInnerPerson ON FinancialServiceAccount1.ISOWNEDBY=oInnerPerson.PERSONID\n    INNER JOIN x_c0adad30f11_claude_haiku_5_5_api_batch_2.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    WHERE oInnerPerson.HASPERSONNAME = 'Aad Heyker'\n)",
+      "seconds": 0.12,
+      "notes": []
+    }
+  ]
+}

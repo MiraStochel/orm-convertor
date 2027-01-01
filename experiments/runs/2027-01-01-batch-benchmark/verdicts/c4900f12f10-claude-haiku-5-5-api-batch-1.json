@@ -1,0 +1,69 @@
+{
+  "attempt": "c4900f12f10-claude-haiku-5-5-api-batch-1",
+  "cell": "c4900f12f10",
+  "input": "benchmark/fiben-q186-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FINANCIALSERVICEACCOUNT.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LISTEDSECURITY.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "PERSON.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben186.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben186.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben186",
+      "status": "agrees",
+      "expected": 42,
+      "actual": 42,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oSecuritiesTransaction.HASTYPE AS oSecuritiesTransaction_hasType, oFinancialServiceAccount.HASACCOUNTNUMBER AS oFinancialServiceAccount_hasAccountNumber, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_hasTickerSymbol, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName, oPerson.HASPERSONNAME AS oPerson_hasPersonName\nFROM x_c4900f12f10_claude_haiku_5_5_api_batch_1.SECURITIESTRANSACTION oSecuritiesTransaction\nINNER JOIN x_c4900f12f10_claude_haiku_5_5_api_batch_1.FINANCIALSERVICEACCOUNT oFinancialServiceAccount ON oSecuritiesTransaction.ISFACILITATEDBY=oFinancialServiceAccount.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_c4900f12f10_claude_haiku_5_5_api_batch_1.PERSON oPerson ON oFinancialServiceAccount.ISMANAGEDBY=oPerson.PERSONID\nINNER JOIN x_c4900f12f10_claude_haiku_5_5_api_batch_1.LISTEDSECURITY oListedSecurity ON oSecuritiesTransaction.REFERSTO=oListedSecurity.LISTEDSECURITYID\nWHERE oSecuritiesTransaction.HASTYPE = '1'\n  AND oListedSecurity.HASLEGALNAME = 'International Business Machines Corporation'\n  AND oFinancialServiceAccount.HASACCOUNTNUMBER NOT IN (\n    SELECT oFinancialServiceAccount.HASACCOUNTNUMBER AS oFinancialServiceAccount_hasAccountNumber\n    FROM x_c4900f12f10_claude_haiku_5_5_api_batch_1.SECURITIESTRANSACTION oInnerSecuritiesTransaction\n    INNER JOIN x_c4900f12f10_claude_haiku_5_5_api_batch_1.FINANCIALSERVICEACCOUNT oInnerFinancialServiceAccount ON oInnerSecuritiesTransaction.ISFACILITATEDBY=oInnerFinancialServiceAccount.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_c4900f12f10_claude_haiku_5_5_api_batch_1.PERSON oInnerPerson ON oInnerFinancialServiceAccount.ISMANAGEDBY=oInnerPerson.PERSONID\n    INNER JOIN x_c4900f12f10_claude_haiku_5_5_api_batch_1.LISTEDSECURITY oInnerListedSecurity ON oInnerSecuritiesTransaction.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    WHERE oInnerSecuritiesTransaction.HASTYPE = '2'\n      AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n      AND oListedSecurity.HASTICKERSYMBOL = oInnerListedSecurity.HASTICKERSYMBOL\n)",
+      "seconds": 0.32,
+      "notes": []
+    }
+  ]
+}

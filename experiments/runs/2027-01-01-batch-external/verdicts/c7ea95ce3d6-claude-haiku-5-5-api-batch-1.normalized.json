@@ -1,0 +1,352 @@
+{
+  "attempt": "c7ea95ce3d6-claude-haiku-5-5-api-batch-1",
+  "cell": "c7ea95ce3d6",
+  "input": "external/ambari-EclipseLink",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertGroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertTargetEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertCurrentFindAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByDefinitionId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByDefinitionId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByService.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByService.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByHostAndName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByHostAndName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByNameAndNoHost.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByNameAndNoHost.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByHostComponent.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByHostComponent.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByHost.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByHost.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindByServiceName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindByServiceName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertCurrentFindDisabled.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertCurrentFindDisabled.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindAllInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindAllInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindAllEnabledInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindAllEnabledInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindByName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindByName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindByService.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindByService.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindByServiceAndComponent.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindByServiceAndComponent.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindByIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindByIds.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertDefinitionFindBySourceType.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertDefinitionFindBySourceType.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupFindAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupFindAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupFindAllInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupFindAllInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupFindByNameInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupFindByNameInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupFindServiceDefaultGroup.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupFindServiceDefaultGroup.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertGroupFindByIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertGroupFindByIds.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindAllInCluster.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindAllInCluster.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterWithState.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterWithState.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterBetweenDates.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterBetweenDates.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterBeforeDate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterBeforeDate.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindAllIdsInClusterBeforeDate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindAllIdsInClusterBeforeDate.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterAfterDate.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindAllInClusterAfterDate.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertHistoryFindHistoryIdsByDefinitionId.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertHistoryFindHistoryIdsByDefinitionId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeFindAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeFindAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeFindByState.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeFindByState.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeFindByUuid.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeFindByUuid.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertNoticeFindByHistoryIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertNoticeFindByHistoryIds.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetFindAll.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetFindAll.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetFindAllGlobal.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetFindAllGlobal.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetFindByName.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetFindByName.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "AlertTargetFindByIds.xml",
+      "role": "XML"
+    },
+    {
+      "name": "AlertTargetFindByIds.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

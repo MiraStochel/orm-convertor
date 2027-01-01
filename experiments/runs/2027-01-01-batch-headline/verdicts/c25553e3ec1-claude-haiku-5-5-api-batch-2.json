@@ -1,0 +1,37 @@
+{
+  "attempt": "c25553e3ec1-claude-haiku-5-5-api-batch-2",
+  "cell": "c25553e3ec1",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT DISTINCT [s].[ProductId], [s].[LineNumber], [s].[Quantity]\nFROM [x_c25553e3ec1_claude_haiku_5_5_api_batch_2].[ShopOrderLines] AS [s]\nWHERE [s].[Quantity] = (\n    SELECT MAX([s0].[Quantity])\n    FROM [x_c25553e3ec1_claude_haiku_5_5_api_batch_2].[ShopOrderLines] AS [s0]\n    WHERE [s0].[ProductId] = [s].[ProductId]) AND [s].[LineNumber] = (\n    SELECT MIN([s1].[LineNumber])\n    FROM [x_c25553e3ec1_claude_haiku_5_5_api_batch_2].[ShopOrderLines] AS [s1]\n    WHERE [s1].[ProductId] = [s].[ProductId] AND [s1].[Quantity] = [s].[Quantity])",
+      "seconds": 0.3,
+      "notes": []
+    }
+  ]
+}

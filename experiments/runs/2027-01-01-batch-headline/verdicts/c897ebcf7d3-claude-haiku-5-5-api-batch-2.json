@@ -1,0 +1,43 @@
+{
+  "attempt": "c897ebcf7d3-claude-haiku-5-5-api-batch-2",
+  "cell": "c897ebcf7d3",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.FindResultRow is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Incorrect syntax near ')'.",
+      "sql": null,
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

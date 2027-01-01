@@ -1,0 +1,43 @@
+{
+  "attempt": "c167dfc9294-claude-haiku-5-5-api-batch-2",
+  "cell": "c167dfc9294",
+  "input": "matrix/AggregateOverTheWholeResult-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.FindResultRow is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(*) AS Lines, SUM(ol.Quantity) AS Quantity FROM x_c167dfc9294_claude_haiku_5_5_api_batch_2_n.ShopOrderLines AS ol WHERE ol.Quantity > 5\n",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "attempt": "c6fd77df305-claude-haiku-5-5-api-batch-3",
+  "cell": "c6fd77df305",
+  "input": "external/cofoundry-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAsset.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ImageAssetTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Page.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectoryPath.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroup.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageGroupItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Permission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RolePermission.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserArea.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CofoundryDomainData.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserForSignIn.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserForSignIn.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllActiveLocales.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummaries.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummaries.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummaries.cs",
+      "role": "CSharpLinqQuery"
+    },
+    {
+      "name": "GetPageWithAccessRulesByPageId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageWithAccessRulesByPageId.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetInheritedPageDirectoryAccessRules.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInheritedPageDirectoryAccessRules.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetPageDirectoryTitlesByIdRange.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryTitlesByIdRange.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetRoleIdsByRoleCode.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleIdsByRoleCode.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetUserEmailById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserEmailById.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Cofoundry.Domain.Data.ImageAssetGroupItem"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

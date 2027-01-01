@@ -1,0 +1,26 @@
+[
+  {
+    "kind": 4,
+    "framework": 30,
+    "artifact": null,
+    "entity": null,
+    "property": null,
+    "category": null,
+    "feature": null,
+    "unit": null,
+    "query": null,
+    "reason": "No database connection is configured, so the catalog cannot supply the facts the target could express; missing facts fall back to conventions (decision 015)."
+  },
+  {
+    "kind": 3,
+    "framework": 30,
+    "artifact": null,
+    "entity": "ShopOrder",
+    "property": null,
+    "category": 1,
+    "feature": null,
+    "unit": "FindResult.sql",
+    "query": null,
+    "reason": "The source maps the entity to no table; it was mapped to 'exp.ShopOrders', the table its queries name and the naming rule pairs with the entity (decisions 050 and 264)."
+  }
+]

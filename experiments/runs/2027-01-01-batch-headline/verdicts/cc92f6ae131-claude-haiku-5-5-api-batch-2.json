@@ -1,0 +1,69 @@
+{
+  "attempt": "cc92f6ae131-claude-haiku-5-5-api-batch-2",
+  "cell": "cc92f6ae131",
+  "input": "matrix/CaseOverExistsInAProjection-EclipseLink",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber,\n       CASE WHEN EXISTS (SELECT a.AllocationId FROM x_cc92f6ae131_claude_haiku_5_5_api_batch_2.ShopOrderLineAllocations a WHERE a.CompanyId = ol.CompanyId AND a.OrderId = ol.OrderId AND a.LineNumber = ol.LineNumber) THEN 1 ELSE 0 END AS IsAllocated\nFROM x_cc92f6ae131_claude_haiku_5_5_api_batch_2.ShopOrderLines ol\nWHERE ol.Quantity > 1",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

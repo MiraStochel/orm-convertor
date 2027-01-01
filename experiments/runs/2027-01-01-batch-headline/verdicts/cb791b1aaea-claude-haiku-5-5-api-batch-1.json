@@ -1,0 +1,65 @@
+{
+  "attempt": "cb791b1aaea-claude-haiku-5-5-api-batch-1",
+  "cell": "cb791b1aaea",
+  "input": "matrix/RecursiveWalkOfACyclicGraph-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Walk AS (\n    SELECT l.ToProductId AS ProductId,\n           CONCAT(',1,', CAST(l.ToProductId AS NVARCHAR(MAX)), ',') AS [Path]\n    FROM [x_cb791b1aaea_claude_haiku_5_5_api_batch_1].[ShopProductLinks] AS l\n    WHERE l.FromProductId = 1\n    UNION ALL\n    SELECT n.ToProductId,\n           CONCAT(w.[Path], CAST(n.ToProductId AS NVARCHAR(MAX)), ',')\n    FROM Walk AS w\n    INNER JOIN [x_cb791b1aaea_claude_haiku_5_5_api_batch_1].[ShopProductLinks] AS n ON n.FromProductId = w.ProductId\n    WHERE w.[Path] NOT LIKE CONCAT('%,', CAST(n.ToProductId AS NVARCHAR(MAX)), ',%')\n)\nSELECT DISTINCT w.ProductId AS ProductId\nFROM Walk AS w\n",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

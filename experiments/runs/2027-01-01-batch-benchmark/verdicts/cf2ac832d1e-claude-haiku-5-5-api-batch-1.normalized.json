@@ -1,0 +1,49 @@
+{
+  "attempt": "cf2ac832d1e-claude-haiku-5-5-api-batch-1",
+  "cell": "cf2ac832d1e",
+  "input": "benchmark/ldbc-bi11-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcBi11.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi11.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi11",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "SqlException: Invalid column name 'Value'.",
+      "sql": null,
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

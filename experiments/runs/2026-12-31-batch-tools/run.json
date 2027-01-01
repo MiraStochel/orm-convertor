@@ -353,7 +353,7 @@
           "made": "64 of 64 attempts ok and 8 of 8 second requests of repair ok, none truncated, failed or refused: 136 requests, 66 calls of check, 18 of search_documentation; 11.40 USD at the batch list price (schema 3.79, tools 6.78, repair 0.83), 22.81 USD at the standard list price"
         }
       ],
-      "billed": "The Console showed 10.57 USD for claude-opus-5-6 on 2026-12-31, the cost of schema and tools in the ledger to the cent (3.79 and 6.78 USD); the 0.83 USD of the second requests of repair were not in it.",
+      "billed": "The Console showed 11.40 USD for claude-opus-5-6, the cost in the ledger (schema 3.79, tools 6.78, repair 0.83), read on 2027-01-01. A first reading on 2026-12-31 showed 10.57 USD, without the second requests of repair.",
       "judges": {
         "dotnet": "image experiments-judge-dotnet (sha256:77269198955e19f9765ed986f14f36ceb64047020ad7cc222105b329bac8c190), service judge-dotnet of judge/compose.yml",
         "java": "image experiments-judge-java (sha256:69a94a84bbc2034296e701c5f1f46151306124c373dddd0815c2508f74bf1b44), service judge-java of judge/compose.yml",

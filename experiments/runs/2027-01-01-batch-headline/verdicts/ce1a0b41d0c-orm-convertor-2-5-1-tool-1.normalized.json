@@ -1,0 +1,37 @@
+{
+  "attempt": "ce1a0b41d0c-orm-convertor-2-5-1-tool-1",
+  "cell": "ce1a0b41d0c",
+  "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\nFROM x_ce1a0b41d0c_orm_convertor_2_5_1_tool_1_n.ShopProducts AS p\nLEFT JOIN x_ce1a0b41d0c_orm_convertor_2_5_1_tool_1_n.ShopOrderLines ol ON ol.ProductId = p.ProductId AND ol.Quantity > 5",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

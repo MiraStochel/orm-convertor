@@ -1,0 +1,268 @@
+{
+  "attempt": "cf8fa523c96-claude-haiku-5-5-api-batch-3",
+  "cell": "cf8fa523c96",
+  "input": "external/cofoundry-EFCore",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetUserForAuthenticationMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetUserForAuthenticationMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllActiveLocalesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageBlockTypesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageDirectoriesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageDirectoriesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageTemplatesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageTemplatesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAllPageGroupSummariesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageAccessRulesByPageIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageAccessRulesByPageIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageForAccessRuleSetMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageForAccessRuleSetMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryForAccessRuleSetMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryForAccessRuleSetMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessRulesByPageDirectoryIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryAccessRulesByPageDirectoryIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetInheritedAccessDirectoriesForPageMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetInheritedAccessDirectoriesForPageMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetInheritedAccessDirectoriesForPageDirectoryMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetInheritedAccessDirectoriesForPageDirectoryMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDetailsByIdMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDetailsByIdMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryTreeMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeMapper.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeMapper.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

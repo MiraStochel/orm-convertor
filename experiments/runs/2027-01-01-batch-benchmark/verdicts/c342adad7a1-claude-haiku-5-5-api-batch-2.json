@@ -1,0 +1,71 @@
+{
+  "attempt": "c342adad7a1-claude-haiku-5-5-api-batch-2",
+  "cell": "c342adad7a1",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Place.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tag.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "TagClass.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LdbcSnb.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi10.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcBi10.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): LdbcSnb.Message_hasTag_Tag"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): LdbcSnb.Message_hasTag_Tag",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

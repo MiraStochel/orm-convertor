@@ -1,0 +1,71 @@
+{
+  "attempt": "c479b62a617-claude-haiku-5-5-api-batch-1",
+  "cell": "c479b62a617",
+  "input": "matrix/OuterJoinWithAFilterInOn-EclipseLink",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: (string)(15,65): XML validation error: The 'sql-type' attribute is not declared. ---> XmlSchemaValidationException: The 'sql-type' attribute is not declared."
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: (string)(15,65): XML validation error: The 'sql-type' attribute is not declared. ---> XmlSchemaValidationException: The 'sql-type' attribute is not declared.",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

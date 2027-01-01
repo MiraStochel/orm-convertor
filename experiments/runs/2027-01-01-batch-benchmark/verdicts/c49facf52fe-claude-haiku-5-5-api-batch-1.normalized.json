@@ -1,0 +1,52 @@
+{
+  "attempt": "c49facf52fe-claude-haiku-5-5-api-batch-1",
+  "cell": "c49facf52fe",
+  "input": "benchmark/ldbc-is1-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "DateOnlyUserType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs1.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs1.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "DateOnlyUserType.cs(8,33): error CS0535: 'DateOnlyUserType' does not implement interface member 'IUserType.NullSafeGet(DbDataReader, string[], ISessionImplementor, object)'",
+    "DateOnlyUserType.cs(8,33): error CS0535: 'DateOnlyUserType' does not implement interface member 'IUserType.NullSafeSet(DbCommand, object, int, ISessionImplementor)'"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "the reply does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

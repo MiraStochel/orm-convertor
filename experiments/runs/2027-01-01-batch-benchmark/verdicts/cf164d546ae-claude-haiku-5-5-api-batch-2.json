@@ -1,0 +1,57 @@
+{
+  "attempt": "cf164d546ae-claude-haiku-5-5-api-batch-2",
+  "cell": "cf164d546ae",
+  "input": "benchmark/fiben-q160-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben160.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben160.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben160",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(oOuterPerson.HASPERSONNAME) AS AggResult1\nFROM x_cf164d546ae_claude_haiku_5_5_api_batch_2.PERSON oOuterPerson\nWHERE oOuterPerson.HASPERSONNAME IN(\n    SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName\n    FROM x_cf164d546ae_claude_haiku_5_5_api_batch_2.HOLDING oHolding\n    INNER JOIN x_cf164d546ae_claude_haiku_5_5_api_batch_2.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO=oListedSecurity.LISTEDSECURITYID\n    INNER JOIN x_cf164d546ae_claude_haiku_5_5_api_batch_2.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_cf164d546ae_claude_haiku_5_5_api_batch_2.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY=oPerson.PERSONID\n    GROUP BY oPerson.HASPERSONNAME,oListedSecurity.HASTICKERSYMBOL,oListedSecurity.HASLEGALNAME\n    HAVING SUM(oHolding.HASCOUNT) > 1000.0)",
+      "seconds": 1.67,
+      "notes": []
+    }
+  ]
+}

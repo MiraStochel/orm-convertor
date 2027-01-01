@@ -1,0 +1,97 @@
+cell	input	target	variant	population	stratum
+c27ac0948e8	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c7df2a17cd2	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	tools	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c16cc2effb5	adversarial-model/Dapper-Hibernate-M1	Hibernate	schema	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+c98fd7a2c87	adversarial-model/Dapper-Hibernate-M1	Hibernate	tools	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+ca38f9ba0a7	adversarial-model/Dapper-Hibernate-M2	Hibernate	schema	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+ca7696d9388	adversarial-model/Dapper-Hibernate-M2	Hibernate	tools	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+c975b870c32	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	model trap|dotnet>java|tables without a primary key
+cbfe02bc0c3	adversarial-model/Dapper-Hibernate-MF1	Hibernate	tools	adversarial-model	model trap|dotnet>java|tables without a primary key
+c6d8d6b2f96	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+c0a6e6e181d	adversarial-model/Dapper-NHibernate-M1	NHibernate	tools	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+ca087e2e882	adversarial-model/Dapper-NHibernate-M2	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+c9a20817b26	adversarial-model/Dapper-NHibernate-M2	NHibernate	tools	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+c46c660a71c	adversarial-model/EFCore-Dapper-MF1	Dapper	schema	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+ca4c053a321	adversarial-model/EFCore-Dapper-MF1	Dapper	tools	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c243eb99112	adversarial-model/EFCore-NHibernate-MF1	NHibernate	schema	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+cae170de41f	adversarial-model/EFCore-NHibernate-MF1	NHibernate	tools	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+cf72725e10b	adversarial-model/Hibernate-Dapper-M1	Dapper	schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+c6a1d1e5011	adversarial-model/Hibernate-Dapper-M1	Dapper	tools	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+c1919a05092	adversarial-model/Hibernate-EFCore-M1	EFCore	schema	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+c352aed5145	adversarial-model/Hibernate-EFCore-M1	EFCore	tools	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+c8f76e0d8c7	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+cf2391eeddb	adversarial-model/Hibernate-EFCore-MF1	EFCore	tools	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+cb9d41029a4	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+c88856d22ac	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+c44b3c9cc13	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	schema	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+c95bb7be1e4	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+c97d2616a48	adversarial-model/Hibernate-NHibernate-M1	NHibernate	schema	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+cd0b258f306	adversarial-model/Hibernate-NHibernate-M1	NHibernate	tools	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+c1d438ba7aa	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+c0aeb7131fb	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	tools	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+c59180cd987	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c040bea6fb7	adversarial-model/NHibernate-Dapper-M1	Dapper	tools	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+c1392eb1922	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+c215dd6ebb6	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+c5266d0198c	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+cae7308daea	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	tools	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+ca74f1aa699	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	schema	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c0f02851798	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	tools	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c7b360e3ebb	adversarial-tool/Dapper-EFCore-T1	EFCore	schema	adversarial-tool	tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry
+c7f6f579fe1	adversarial-tool/Dapper-EFCore-T1	EFCore	tools	adversarial-tool	tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry
+c6d1eb1b9ca	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	schema	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+c62d8a29818	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	tools	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+c983424a00d	adversarial-tool/EFCore-Dapper-T1	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|a whole row per group and code before the query
+c025c7959a8	adversarial-tool/EFCore-Dapper-T1	Dapper	tools	adversarial-tool	tool limit|dotnet>dotnet|a whole row per group and code before the query
+ca8be6bdf82	adversarial-tool/EFCore-Dapper-T2	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|LINQ shapes the tool does not carry
+cc913099d90	adversarial-tool/EFCore-Dapper-T2	Dapper	tools	adversarial-tool	tool limit|dotnet>dotnet|LINQ shapes the tool does not carry
+c0c98c3c2e3	adversarial-tool/EFCore-Dapper-TF1	Dapper	schema	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+c66a53d612a	adversarial-tool/EFCore-Dapper-TF1	Dapper	tools	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+cbe3d8bf18a	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	schema	adversarial-tool	tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key
+c19079bff66	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	tools	adversarial-tool	tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key
+c8d3461ce21	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	schema	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+cfdb207d56a	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	tools	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+cc1e06cb500	adversarial-tool/MyBatis-EFCore-T1	EFCore	schema	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+c0f7d6cf61c	adversarial-tool/MyBatis-EFCore-T1	EFCore	tools	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+c59ffe0787b	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	schema	adversarial-tool	tool limit|dotnet>java|a formula and a filtered collection
+c32b324043a	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	tools	adversarial-tool	tool limit|dotnet>java|a formula and a filtered collection
+c5cc315e687	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+c7822f874bc	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+ce102934ced	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+c8a4d2440d9	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+c281b5da252	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+cfbe16670d6	untranslatable/NHibernate-Dapper-U1	Dapper	tools	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+cbd709a0ed1	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input
+cad27eaf941	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input
+c74ab70dfd3	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from
+c1d921efd2f	adversarial-model/Dapper-Hibernate-M1	Hibernate	repair	adversarial-model	model trap|dotnet>java|entity names shadowed by attributes in HQL joins
+c6aeb174e06	adversarial-model/Dapper-Hibernate-M2	Hibernate	repair	adversarial-model	model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL
+c409874dc99	adversarial-model/Dapper-Hibernate-MF1	Hibernate	repair	adversarial-model	model trap|dotnet>java|tables without a primary key
+c84f4c6460f	adversarial-model/Dapper-NHibernate-M1	NHibernate	repair	adversarial-model	model trap|dotnet>dotnet|decimal arithmetic in HQL
+c97caedadb8	adversarial-model/Dapper-NHibernate-M2	NHibernate	repair	adversarial-model	model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties
+cae93cabf6c	adversarial-model/EFCore-Dapper-MF1	Dapper	repair	adversarial-model	model trap|dotnet>dotnet|the table name of a context's set
+c981e2b5ce7	adversarial-model/EFCore-NHibernate-MF1	NHibernate	repair	adversarial-model	model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version
+c8924b51730	adversarial-model/Hibernate-Dapper-M1	Dapper	repair	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments
+cdb86880a9f	adversarial-model/Hibernate-EFCore-M1	EFCore	repair	adversarial-model	model trap|java>dotnet|aggregates and concatenation over NULL and over nothing
+cb4aab58f0d	adversarial-model/Hibernate-EFCore-MF1	EFCore	repair	adversarial-model	model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order
+c55a89bccb2	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate
+c4269f1c755	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	model trap|java>java|HQL whose rows EclipseLink returns otherwise
+c31e3cbaff0	adversarial-model/Hibernate-NHibernate-M1	NHibernate	repair	adversarial-model	model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences
+c583097dfde	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	repair	adversarial-model	model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order
+c5ce96e00c0	adversarial-model/NHibernate-Dapper-M1	Dapper	repair	adversarial-model	model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic
+cdb8cf6f78b	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them
+c50a3da6410	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	repair	adversarial-model	model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key
+cadf4588a3a	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	repair	adversarial-model	model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key
+c80692443c0	adversarial-tool/Dapper-EFCore-T1	EFCore	repair	adversarial-tool	tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry
+c9710d4c84e	adversarial-tool/Dapper-Hibernate-TF1	Hibernate	repair	adversarial-tool	tool limit|dotnet>java|tables without a primary key
+cec21ed9a11	adversarial-tool/EFCore-Dapper-T1	Dapper	repair	adversarial-tool	tool limit|dotnet>dotnet|a whole row per group and code before the query
+c869c3c10f6	adversarial-tool/EFCore-Dapper-T2	Dapper	repair	adversarial-tool	tool limit|dotnet>dotnet|LINQ shapes the tool does not carry
+c17eb47e7eb	adversarial-tool/EFCore-Dapper-TF1	Dapper	repair	adversarial-tool	tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter
+c6c29429c88	adversarial-tool/EFCore-Hibernate-TF1	Hibernate	repair	adversarial-tool	tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key
+c626e424653	adversarial-tool/Hibernate-NHibernate-T1	NHibernate	repair	adversarial-tool	tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys
+c8d32f0e997	adversarial-tool/MyBatis-EFCore-T1	EFCore	repair	adversarial-tool	tool limit|java>dotnet|dynamic statements over a list test and a bound value
+ce46bdae9f5	adversarial-tool/NHibernate-MyBatis-TF1	MyBatis	repair	adversarial-tool	tool limit|dotnet>java|a formula and a filtered collection
+c4861e3d96d	untranslatable/EFCore-Dapper-U1	Dapper	repair	untranslatable	missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input
+ca4f4090701	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input
+ce55b8b00a6	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input
+cd503e608c6	untranslatable/NHibernate-Dapper-U2	Dapper	repair	untranslatable	missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input

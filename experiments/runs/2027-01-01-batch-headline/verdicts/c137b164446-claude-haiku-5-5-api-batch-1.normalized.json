@@ -1,0 +1,77 @@
+{
+  "attempt": "c137b164446-claude-haiku-5-5-api-batch-1",
+  "cell": "c137b164446",
+  "input": "matrix/WindowAggregate-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/FindResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Shop/FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH Averaged AS (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.UnitPrice AS UnitPrice,\n           AVG(ol.UnitPrice) OVER (PARTITION BY ol.ProductId) AS AveragePrice\n    FROM x_c137b164446_claude_haiku_5_5_api_batch_1_n.ShopOrderLines AS ol)\nSELECT a.ProductId AS ProductId, a.LineNumber AS LineNumber, a.UnitPrice AS UnitPrice, a.AveragePrice AS AveragePrice\nFROM Averaged AS a\nWHERE a.UnitPrice > a.AveragePrice",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

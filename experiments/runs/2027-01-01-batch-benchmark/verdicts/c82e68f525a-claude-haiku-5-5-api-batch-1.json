@@ -1,0 +1,45 @@
+{
+  "attempt": "c82e68f525a-claude-haiku-5-5-api-batch-1",
+  "cell": "c82e68f525a",
+  "input": "benchmark/ldbc-ic13-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc13.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc13.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 2 classes: Person, Person_knows_Person"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc13",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "binding the arguments: ArithmeticException: Overflow",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

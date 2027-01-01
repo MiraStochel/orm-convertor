@@ -1,0 +1,145 @@
+{
+  "attempt": "c99d6af0ef5-orm-convertor-2-5-1-tool-1",
+  "cell": "c99d6af0ef5",
+  "input": "adversarial-model/Dapper-NHibernate-M2",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindCustomersInCityQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindOrderStatusLabelsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindLargestOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindTopSpendersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindCustomerOrderCountsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersInCity",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, c.Name AS Name\nFROM x_c99d6af0ef5_orm_convertor_2_5_1_tool_1.Customers AS c\nWHERE c.City = N'Plzeň'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderStatusLabels",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId, CASE WHEN o.Status = 1 THEN N'Přijatá' WHEN o.Status = 2 THEN N'Vyřízená' ELSE N'Stornovaná' END AS StatusLabel\nFROM x_c99d6af0ef5_orm_convertor_2_5_1_tool_1.Orders AS o",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsSince",
+      "status": "missing",
+      "expected": 5,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindCustomersInCityQuery.FindCustomersInCity, FindOrderStatusLabelsQuery.FindOrderStatusLabels, FindLargestOrdersQuery.FindLargestOrders, FindTopSpendersQuery.FindTopSpenders, FindCustomerOrderCountsQuery.FindCustomerOrderCounts"
+      ]
+    },
+    {
+      "name": "FindPayersAt",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": [
+        "the query methods of the reply: FindCustomersInCityQuery.FindCustomersInCity, FindOrderStatusLabelsQuery.FindOrderStatusLabels, FindLargestOrdersQuery.FindLargestOrders, FindTopSpendersQuery.FindTopSpenders, FindCustomerOrderCountsQuery.FindCustomerOrderCounts"
+      ]
+    },
+    {
+      "name": "FindLargestOrders",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\nFROM x_c99d6af0ef5_orm_convertor_2_5_1_tool_1.Orders AS o\nORDER BY o.Total DESC",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopSpenders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\nFROM x_c99d6af0ef5_orm_convertor_2_5_1_tool_1.Customers AS c\nINNER JOIN x_c99d6af0ef5_orm_convertor_2_5_1_tool_1.Orders o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId, c.Name\nORDER BY SUM(o.Total) DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerOrderCounts",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\nFROM x_c99d6af0ef5_orm_convertor_2_5_1_tool_1.Customers AS c\nLEFT JOIN x_c99d6af0ef5_orm_convertor_2_5_1_tool_1.Orders o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

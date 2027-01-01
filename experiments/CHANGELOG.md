@@ -2,6 +2,13 @@
 
 Every change of the method, the inputs, the prompts and the code of this folder. Newest first. An entry is brief: what changed and why, in a sentence or two. The results and the numbers of a run are in its folder, not here.
 
+## 2027-01-01
+
+- `runs/2027-01-01-batch-tools-attempts`: the cells and the variants of `runs/2026-12-31-batch-tools` with three attempts a cell of Claude Opus 5.6 over `api-batch`, with its `findings.md`. Reason: what the variant `tools` gives this model stood on one attempt a cell.
+- `runs/2027-01-01-batch-headline`, `runs/2027-01-01-batch-external` and `runs/2027-01-01-batch-benchmark`: the headline, external and benchmark runs of `METHODOLOGY.md` 12 with the tool `2.5.1` and Claude Haiku 5.5 over `api-batch`, three attempts a cell, each with its `findings.md`. Reason: the runs `METHODOLOGY.md` 12 plans over `api-batch` had no attempt but those of the further run, and the earlier numbers of this model over an API are those of protocol 1 and of the tool at `2.5.0`.
+- The billed amounts of the two runs of 2026-12-31 were read from the Console again: they equal the ledgers, so `billed` of each `run.json`, the two `findings.md` and `drivers/README.md` no longer say that the pricing of long requests is not known. Reason: the first reading was taken before the Console had the whole day.
+- None of the four has a rehearsal, by the operator's decision (`deviations` of each `run.json`). `README.md` (*State*) and `drivers/README.md` have their results and their measured cost.
+
 ## 2026-12-31
 
 - `runs/2026-12-31-batch-tools`: `schema` and `tools`, then `repair`, over the 32 cells of `adversarial-model`, `adversarial-tool` and `untranslatable`, with the tool `2.5.1` and Claude Opus 5.6 over `api-batch`, one attempt a cell, with its `findings.md`. Reason: the variant `tools` had no attempt of a Claude model, and Opus 5.6 has the other variants over these cells through Claude Code.

@@ -1,0 +1,60 @@
+{
+  "attempt": "c064be91a68-claude-haiku-5-5-api-batch-2",
+  "cell": "c064be91a68",
+  "input": "benchmark/fiben-q211-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben211.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben211",
+      "status": "differs",
+      "expected": 36,
+      "actual": 49,
+      "missingRows": [],
+      "extraRows": [
+        [1903.832, "Gradimir Masuhara"],
+        [4855.258, "Ryouji Karasan"],
+        [882.007, "Gjalt Picci"],
+        [519.431, "Gongzhu Clemm"],
+        [4044.441, "Lorraine Bos"],
+        [11643.701000000001, "Annette Heinen"],
+        [2293.442, "Kamaljit Kavi"],
+        [3837.75, "Yossi Beylin"],
+        [2201.998, "Aditya Fujisaki"],
+        [1065.869, "Aija Middelburg"]
+      ],
+      "error": null,
+      "sql": "SELECT COALESCE(SUM([h].[HASCOUNT]), 0.0E0) AS [AggResult1], [p].[HASPERSONNAME] AS [oPerson_hasPersonName]\nFROM [x_c064be91a68_claude_haiku_5_5_api_batch_2].[HOLDING] AS [h]\nINNER JOIN [x_c064be91a68_claude_haiku_5_5_api_batch_2].[LISTEDSECURITY] AS [l] ON [h].[REFERSTO] = [l].[LISTEDSECURITYID]\nINNER JOIN [x_c064be91a68_claude_haiku_5_5_api_batch_2].[FINANCIALSERVICEACCOUNT] AS [f] ON [h].[ISHELDBY] = [f].[FINANCIALSERVICEACCOUNTID]\nINNER JOIN [x_c064be91a68_claude_haiku_5_5_api_batch_2].[PERSON] AS [p] ON [f].[ISMANAGEDBY] = [p].[PERSONID]\nWHERE [l].[HASLEGALNAME] = N'International Business Machines Corporation' AND [p].[HASPERSONNAME] IS NOT NULL\nGROUP BY [p].[HASPERSONNAME]\nHAVING COALESCE(SUM([h].[HASCOUNT]), 0.0E0) > (\n    SELECT COALESCE(SUM([h0].[HASCOUNT]), 0.0E0)\n    FROM [x_c064be91a68_claude_haiku_5_5_api_batch_2].[HOLDING] AS [h0]\n    INNER JOIN [x_c064be91a68_claude_haiku_5_5_api_batch_2].[LISTEDSECURITY] AS [l0] ON [h0].[REFERSTO] = [l0].[LISTEDSECURITYID]\n    INNER JOIN [x_c064be91a68_claude_haiku_5_5_api_batch_2].[FINANCIALSERVICEACCOUNT] AS [f0] ON [h0].[ISHELDBY] = [f0].[FINANCIALSERVICEACCOUNTID]\n    INNER JOIN [x_c064be91a68_claude_haiku_5_5_api_batch_2].[PERSON] AS [p0] ON [f0].[ISMANAGEDBY] = [p0].[PERSONID]\n    WHERE [l0].[HASTICKERSYMBOL] = N'MSFT' AND ([p0].[HASPERSONNAME] = [p].[HASPERSONNAME] OR ([p0].[HASPERSONNAME] IS NULL AND [p].[HASPERSONNAME] IS NULL)))",
+      "seconds": 0.18,
+      "notes": ["0 rows missing and 13 extra in all; the first ten of each are listed"]
+    }
+  ]
+}

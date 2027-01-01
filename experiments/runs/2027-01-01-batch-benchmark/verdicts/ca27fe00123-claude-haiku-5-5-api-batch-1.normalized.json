@@ -1,0 +1,53 @@
+{
+  "attempt": "ca27fe00123-claude-haiku-5-5-api-batch-1",
+  "cell": "ca27fe00123",
+  "input": "benchmark/fiben-q116-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITIESTRANSACTION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben116.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "fiben116.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, LISTEDSECURITY, PERSON, SECURITIESTRANSACTION"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben116",
+      "status": "failed",
+      "expected": 184,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'HASLEGALNAME'.\nError Code: 207\nCall: SELECT t0.HASPERSONNAME, t1.HASTICKERSYMBOL, t1.HASLEGALNAME, t2.HASTYPE, t2.HASSETTLEMENTDATE, t2.HASCOUNT FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t3, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t2, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.LISTEDSECURITY t1, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t0 WHERE (((((t2.HASTYPE = ?) AND (t2.HASSETTLEMENTDATE >= ?)) AND (t2.HASSETTLEMENTDATE <= ?)) AND t1.HASLEGALNAME IN (SELECT t4.HASLEGALNAME FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t5, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t4, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t6 WHERE (((((t6.HASTYPE = ?) AND (t5.HASPERSONNAME = ?)) AND (t6.HASSETTLEMENTDATE >= ?)) AND (t6.HASSETTLEMENTDATE <= ?)) AND ((t6.ISFACILITATEDBY = t4.FINANCIALSERVICEACCOUNTID) AND (t4.ISOWNEDBY = t5.PERSONID))))) AND (((t2.REFERSTO = t1.LISTEDSECURITYID) AND (t2.ISFACILITATEDBY = t3.FINANCIALSERVICEACCOUNTID)) AND (t3.ISOWNEDBY = t0.PERSONID)))\n\tbind => [1, 2016-01-01T00:00, 2016-12-31T23:59, 1, Koji Lucas, 2016-01-01T00:00, 2016-12-31T23:59]\nQuery: ReportQuery(referenceClass=SECURITIESTRANSACTION sql=\"SELECT t0.HASPERSONNAME, t1.HASTICKERSYMBOL, t1.HASLEGALNAME, t2.HASTYPE, t2.HASSETTLEMENTDATE, t2.HASCOUNT FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t3, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t2, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.LISTEDSECURITY t1, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t0 WHERE (((((t2.HASTYPE = ?) AND (t2.HASSETTLEMENTDATE >= ?)) AND (t2.HASSETTLEMENTDATE <= ?)) AND t1.HASLEGALNAME IN (SELECT t4.HASLEGALNAME FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t5, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t4, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t6 WHERE (((((t6.HASTYPE = ?) AND (t5.HASPERSONNAME = ?)) AND (t6.HASSETTLEMENTDATE >= ?)) AND (t6.HASSETTLEMENTDATE <= ?)) AND ((t6.ISFACILITATEDBY = t4.FINANCIALSERVICEACCOUNTID) AND (t4.ISOWNEDBY = t5.PERSONID))))) AND (((t2.REFERSTO = t1.LISTEDSECURITYID) AND (t2.ISFACILITATEDBY = t3.FINANCIALSERVICEACCOUNTID)) AND (t3.ISOWNEDBY = t0.PERSONID)))\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'HASLEGALNAME'.\nError Code: 207\nCall: SELECT t0.HASPERSONNAME, t1.HASTICKERSYMBOL, t1.HASLEGALNAME, t2.HASTYPE, t2.HASSETTLEMENTDATE, t2.HASCOUNT FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t3, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t2, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.LISTEDSECURITY t1, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t0 WHERE (((((t2.HASTYPE = ?) AND (t2.HASSETTLEMENTDATE >= ?)) AND (t2.HASSETTLEMENTDATE <= ?)) AND t1.HASLEGALNAME IN (SELECT t4.HASLEGALNAME FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t5, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t4, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t6 WHERE (((((t6.HASTYPE = ?) AND (t5.HASPERSONNAME = ?)) AND (t6.HASSETTLEMENTDATE >= ?)) AND (t6.HASSETTLEMENTDATE <= ?)) AND ((t6.ISFACILITATEDBY = t4.FINANCIALSERVICEACCOUNTID) AND (t4.ISOWNEDBY = t5.PERSONID))))) AND (((t2.REFERSTO = t1.LISTEDSECURITYID) AND (t2.ISFACILITATEDBY = t3.FINANCIALSERVICEACCOUNTID)) AND (t3.ISOWNEDBY = t0.PERSONID)))\n\tbind => [1, 2016-01-01T00:00, 2016-12-31T23:59, 1, Koji Lucas, 2016-01-01T00:00, 2016-12-31T23:59]\nQuery: ReportQuery(referenceClass=SECURITIESTRANSACTION sql=\"SELECT t0.HASPERSONNAME, t1.HASTICKERSYMBOL, t1.HASLEGALNAME, t2.HASTYPE, t2.HASSETTLEMENTDATE, t2.HASCOUNT FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t3, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t2, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.LISTEDSECURITY t1, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t0 WHERE (((((t2.HASTYPE = ?) AND (t2.HASSETTLEMENTDATE >= ?)) AND (t2.HASSETTLEMENTDATE <= ?)) AND t1.HASLEGALNAME IN (SELECT t4.HASLEGALNAME FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t5, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t4, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t6 WHERE (((((t6.HASTYPE = ?) AND (t5.HASPERSONNAME = ?)) AND (t6.HASSETTLEMENTDATE >= ?)) AND (t6.HASSETTLEMENTDATE <= ?)) AND ((t6.ISFACILITATEDBY = t4.FINANCIALSERVICEACCOUNTID) AND (t4.ISOWNEDBY = t5.PERSONID))))) AND (((t2.REFERSTO = t1.LISTEDSECURITYID) AND (t2.ISFACILITATEDBY = t3.FINANCIALSERVICEACCOUNTID)) AND (t3.ISOWNEDBY = t0.PERSONID)))\") ---> SQLServerException: Invalid column name 'HASLEGALNAME'.",
+      "sql": "SELECT t0.HASPERSONNAME, t1.HASTICKERSYMBOL, t1.HASLEGALNAME, t2.HASTYPE, t2.HASSETTLEMENTDATE, t2.HASCOUNT FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t3, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t2, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.LISTEDSECURITY t1, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t0 WHERE (((((t2.HASTYPE = ?) AND (t2.HASSETTLEMENTDATE >= ?)) AND (t2.HASSETTLEMENTDATE <= ?)) AND t1.HASLEGALNAME IN (SELECT t4.HASLEGALNAME FROM x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.PERSON t5, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.FINANCIALSERVICEACCOUNT t4, x_ca27fe00123_claude_haiku_5_5_api_batch_1_n.SECURITIESTRANSACTION t6 WHERE (((((t6.HASTYPE = ?) AND (t5.HASPERSONNAME = ?)) AND (t6.HASSETTLEMENTDATE >= ?)) AND (t6.HASSETTLEMENTDATE <= ?)) AND ((t6.ISFACILITATEDBY = t4.FINANCIALSERVICEACCOUNTID) AND (t4.ISOWNEDBY = t5.PERSONID))))) AND (((t2.REFERSTO = t1.LISTEDSECURITYID) AND (t2.ISFACILITATEDBY = t3.FINANCIALSERVICEACCOUNTID)) AND (t3.ISOWNEDBY = t0.PERSONID)))\n\tbind => [1, 2016-01-01T00:00, 2016-12-31T23:59, 1, Koji Lucas, 2016-01-01T00:00, 2016-12-31T23:59]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

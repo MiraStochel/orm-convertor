@@ -1,0 +1,49 @@
+{
+  "attempt": "c49facf52fe-claude-haiku-5-5-api-batch-3",
+  "cell": "c49facf52fe",
+  "input": "benchmark/ldbc-is1-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "DateOnlyUserType.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs1.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs1.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": ["building the session factory: MappingException: Could not determine type for: LdbcSnb.DateOnlyUserType, for columns: NHibernate.Mapping.Column(Birthday)"],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs1",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not determine type for: LdbcSnb.DateOnlyUserType, for columns: NHibernate.Mapping.Column(Birthday)",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

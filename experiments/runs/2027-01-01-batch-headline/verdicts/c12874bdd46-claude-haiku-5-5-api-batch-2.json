@@ -1,0 +1,69 @@
+{
+  "attempt": "c12874bdd46-claude-haiku-5-5-api-batch-2",
+  "cell": "c12874bdd46",
+  "input": "matrix/SetOperation-EclipseLink",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[Description] AS [Text]\nFROM x_c12874bdd46_claude_haiku_5_5_api_batch_2.[ShopOrderLines] ol\nWHERE ol.[Quantity] > 5\nUNION\nSELECT p.[ProductName] AS [Text]\nFROM x_c12874bdd46_claude_haiku_5_5_api_batch_2.[ShopProducts] p\nWHERE p.[UnitPrice] > 100",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

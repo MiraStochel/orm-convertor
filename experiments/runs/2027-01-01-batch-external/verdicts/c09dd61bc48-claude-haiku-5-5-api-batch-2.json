@@ -1,0 +1,341 @@
+{
+  "attempt": "c09dd61bc48-claude-haiku-5-5-api-batch-2",
+  "cell": "c09dd61bc48",
+  "input": "external/keycloak-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "ClientAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientScopeRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CompositeRoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "CredentialEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FederatedIdentityEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GroupRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ProtocolMapperEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RedirectUriEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "RoleEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserAttributeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentClientScopeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserConsentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserGroupMembershipEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRequiredActionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "UserRoleMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "WebOriginEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ScopeMappingEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ClientAttributeEntity.clientAttributesByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientEntity.getClientById.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientEntity.getAlwaysDisplayInConsoleClients.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientEntity.findClientIdByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientEntity.findClientByClientId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientScopeClientMappingEntity.clientScopeClientMappingIdsByClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientScopeEntity.getClientScopeIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "ClientScopeEntity.getClientScopesByProtocol.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "CredentialEntity.credentialByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FederatedIdentityEntity.findFederatedIdentityByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FederatedIdentityEntity.findFederatedIdentityByUserAndProvider.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FederatedIdentityEntity.findUserByFederatedIdentityAndRealm.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupAttributeEntity.getGroupAttributesByNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupEntity.getGroupIdsByParent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupEntity.getChildGroupIdsByParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappingEntity.groupHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappingEntity.groupRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GroupRoleMappingEntity.groupRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getClientRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getClientRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getClientRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.searchForClientRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getRealmRoleIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getRealmRoleByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getRealmRoleIdByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.searchForRealmRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getRoleIdsFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getRoleIdsByNameContainingFromIdList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getChildRoles.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "RoleEntity.getChildRolesFromParentIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.getRealmUserByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.getRealmUserByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.getRealmUserByLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.getRealmUserByFirstLastName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.getRealmUserByServiceAccount.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.getRealmUsersByAttributeNameAndValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserEntity.getRealmUsersByAttributeNameAndLongValue.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentEntity.userConsentByUserAndClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentEntity.userConsentByUserAndExternalClient.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserConsentEntity.userConsentsByUser.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserGroupMembershipEntity.userMemberOf.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserGroupMembershipEntity.userGroupMembership.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserGroupMembershipEntity.userCountInGroups.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserRoleMappingEntity.userHasRole.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserRoleMappingEntity.userRoleMappings.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserRoleMappingEntity.userRoleMappingIds.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "UserGroupMembershipEntity.userCountInGroups.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "ClientAttributeEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "ClientAttributeEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "ClientScopeAttributeEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "ClientScopeAttributeEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "ClientScopeClientMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "ClientScopeClientMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "ClientScopeRoleMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "ClientScopeRoleMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "CompositeRoleEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "CompositeRoleEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "FederatedIdentityEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "FederatedIdentityEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "GroupRoleMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "GroupRoleMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "RedirectUriEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "RedirectUriEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "ScopeMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "ScopeMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserConsentClientScopeEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserConsentClientScopeEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserGroupMembershipEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserGroupMembershipEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserRequiredActionEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserRequiredActionEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserRoleMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "UserRoleMappingEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)",
+    "WebOriginEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKey' could not be found (are you missing a using directive or an assembly reference?)",
+    "WebOriginEntity.cs(6,2): error CS0246: The type or namespace name 'PrimaryKeyAttribute' could not be found (are you missing a using directive or an assembly reference?)"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

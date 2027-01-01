@@ -1,0 +1,45 @@
+{
+  "attempt": "c0ea54c137d-claude-haiku-5-5-api-batch-3",
+  "cell": "c0ea54c137d",
+  "input": "benchmark/fiben-q148-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben148.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben148.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben148",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MIN(oMonetaryAmount.HASAMOUNT) AS AggResult1, oListedSecurity.HASTICKERSYMBOL AS oListedSecurity_HASTICKERSYMBOL\nFROM x_c0ea54c137d_claude_haiku_5_5_api_batch_3.LISTEDSECURITY oListedSecurity\nINNER JOIN x_c0ea54c137d_claude_haiku_5_5_api_batch_3.MONETARYAMOUNT oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE=oMonetaryAmount.MONETARYAMOUNTID\nGROUP BY oListedSecurity.HASTICKERSYMBOL\nHAVING MIN(oMonetaryAmount.HASAMOUNT) = (\n    SELECT MIN(oInnerMonetaryAmount.HASAMOUNT)\n    FROM x_c0ea54c137d_claude_haiku_5_5_api_batch_3.LISTEDSECURITY oInnerListedSecurity\n    INNER JOIN x_c0ea54c137d_claude_haiku_5_5_api_batch_3.MONETARYAMOUNT oInnerMonetaryAmount ON oInnerListedSecurity.HASLASTTRADEDVALUE=oInnerMonetaryAmount.MONETARYAMOUNTID\n)",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "attempt": "c11dd1541e4-claude-haiku-5-5-api-batch-2",
+  "cell": "c11dd1541e4",
+  "input": "benchmark/ldbc-is7-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Person_knows_Person.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Message.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Person_knows_Person.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcIs7.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "LdbcIs7.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIs7",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT c.Id AS CommentId, c.Content AS CommentContent, c.CreationDate AS CommentCreationDate,\n       ra.Id AS ReplyAuthorId, ra.FirstName AS ReplyAuthorFirstName, ra.LastName AS ReplyAuthorLastName,\n       CASE WHEN EXISTS (SELECT k.Person1Id FROM x_c11dd1541e4_claude_haiku_5_5_api_batch_2_n.Person_knows_Person AS k\n                         WHERE k.Person1Id = m.CreatorPersonId AND k.Person2Id = c.CreatorPersonId)\n            THEN 1 ELSE 0 END AS ReplyAuthorKnowsOriginalMessageAuthor\nFROM x_c11dd1541e4_claude_haiku_5_5_api_batch_2_n.Message AS m\nJOIN x_c11dd1541e4_claude_haiku_5_5_api_batch_2_n.Message AS c ON c.ParentMessageId = m.Id\nJOIN x_c11dd1541e4_claude_haiku_5_5_api_batch_2_n.Person AS ra ON ra.Id = c.CreatorPersonId\nWHERE m.Id = ?\nORDER BY c.CreationDate DESC, ra.Id ASC\n",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

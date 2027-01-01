@@ -95,7 +95,7 @@ Read from the subscription runs, over the same 19 cells of `adversarial-model`. 
 
 - **The loop costs 1.8 times `schema`**, three requests an attempt: the input grows eightfold, the output hardly. Without `untranslatable` it is 1.4 times, 4.96 against 3.44 USD.
 - **`schema` with `repair` costs 4.62 USD**, two thirds of `tools`, for the same items but one of `untranslatable`.
-- The Console showed 10.57 USD for the model, the cost of `schema` and `tools` in the ledger to the cent; the 0.83 USD of `repair` were not in it when it was read.
+- The Console showed 11.40 USD for the model, the cost in the ledger.
 - The first round took 34 minutes for its ten batches, the checks between them included.
 
 ## Limits

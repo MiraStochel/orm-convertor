@@ -1,0 +1,76 @@
+{
+  "attempt": "c1bb1a9f2a8-claude-haiku-5-5-api-batch-2",
+  "cell": "c1bb1a9f2a8",
+  "input": "matrix/FunctionInAFilter-NHibernate",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop/ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopOrderLineAllocationKey.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Shop/FindResult.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Shop/FindResult.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "the file Shop/ShopCustomer.java is not followed by a code block",
+    "the persistence unit lists 6 classes: ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, IsDiscontinued, ProductName, Sku, UnitPrice FROM x_c1bb1a9f2a8_claude_haiku_5_5_api_batch_2_n.ShopProducts WHERE (LEN(ProductName) = ?)\n\tbind => [6]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

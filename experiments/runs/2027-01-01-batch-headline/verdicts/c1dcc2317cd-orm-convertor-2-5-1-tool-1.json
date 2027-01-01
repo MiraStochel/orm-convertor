@@ -1,0 +1,37 @@
+{
+  "attempt": "c1dcc2317cd-orm-convertor-2-5-1-tool-1",
+  "cell": "c1dcc2317cd",
+  "input": "matrix/AverageInAProjection-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId, AVG(ol.Quantity) AS AverageQuantity, AVG(ol.UnitPrice) AS AveragePrice\nFROM x_c1dcc2317cd_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol\nGROUP BY ol.ProductId",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "attempt": "cbc3c1064e5-claude-haiku-5-5-api-batch-2",
+  "cell": "cbc3c1064e5",
+  "input": "benchmark/fiben-q161-Dapper",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben161.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "fiben161.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, HOLDING, LISTEDSECURITY, PERSON"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben161",
+      "status": "failed",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'HASPERSONNAME'.\nError Code: 207\nCall: SELECT COUNT(t0.HASPERSONNAME) FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.PERSON t0 WHERE t0.HASPERSONNAME IN (SELECT t1.HASPERSONNAME FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.HOLDING t1 GROUP BY t1.HASPERSONNAME, t2.HASTICKERSYMBOL, t2.HASLEGALNAME HAVING (SUM(t1.HASCOUNT) < ?))\n\tbind => [100.0]\nQuery: ReportQuery(referenceClass=PERSON sql=\"SELECT COUNT(t0.HASPERSONNAME) FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.PERSON t0 WHERE t0.HASPERSONNAME IN (SELECT t1.HASPERSONNAME FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.HOLDING t1 GROUP BY t1.HASPERSONNAME, t2.HASTICKERSYMBOL, t2.HASLEGALNAME HAVING (SUM(t1.HASCOUNT) < ?))\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'HASPERSONNAME'.\nError Code: 207\nCall: SELECT COUNT(t0.HASPERSONNAME) FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.PERSON t0 WHERE t0.HASPERSONNAME IN (SELECT t1.HASPERSONNAME FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.HOLDING t1 GROUP BY t1.HASPERSONNAME, t2.HASTICKERSYMBOL, t2.HASLEGALNAME HAVING (SUM(t1.HASCOUNT) < ?))\n\tbind => [100.0]\nQuery: ReportQuery(referenceClass=PERSON sql=\"SELECT COUNT(t0.HASPERSONNAME) FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.PERSON t0 WHERE t0.HASPERSONNAME IN (SELECT t1.HASPERSONNAME FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.HOLDING t1 GROUP BY t1.HASPERSONNAME, t2.HASTICKERSYMBOL, t2.HASLEGALNAME HAVING (SUM(t1.HASCOUNT) < ?))\") ---> SQLServerException: Invalid column name 'HASPERSONNAME'. ---> next SQLServerException: The multi-part identifier \"t2.HASTICKERSYMBOL\" could not be bound.",
+      "sql": "SELECT COUNT(t0.HASPERSONNAME) FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.PERSON t0 WHERE t0.HASPERSONNAME IN (SELECT t1.HASPERSONNAME FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_2.HOLDING t1 GROUP BY t1.HASPERSONNAME, t2.HASTICKERSYMBOL, t2.HASLEGALNAME HAVING (SUM(t1.HASCOUNT) < ?))\n\tbind => [100.0]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "attempt": "cce0aa7fead-claude-haiku-5-5-api-batch-1",
+  "cell": "cce0aa7fead",
+  "input": "benchmark/sede-s1083024-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PostTags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Tags.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sede.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Sede1083024.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Sede1083024.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Sede.PostTags"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede1083024",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: composite-id class must override Equals(): Sede.PostTags",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

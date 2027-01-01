@@ -1,0 +1,71 @@
+{
+  "attempt": "c744ecdb3b3-claude-haiku-5-5-api-batch-3",
+  "cell": "c744ecdb3b3",
+  "input": "matrix/FunctionInAFilter-Hibernate",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopMappings.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.ShopCustomer, Shop not found ---> FileNotFoundException: Could not load file or assembly 'Shop, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.ShopCustomer, Shop not found ---> FileNotFoundException: Could not load file or assembly 'Shop, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

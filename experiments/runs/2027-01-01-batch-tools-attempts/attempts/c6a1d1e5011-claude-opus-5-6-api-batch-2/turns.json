@@ -1,0 +1,136 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 5821,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3597,
+        "output_tokens_details": {
+          "thinking_tokens": 959
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_01VhQXAKDHs12ru6oHYtFsTT",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Customer.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; } = null!;\\n    public string? City { get; set; }\\n}\\n```\\n\\nFILE: Product.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Product\\n{\\n    public int ProductId { get; set; }\\n    public string Name { get; set; } = null!;\\n    public decimal UnitPrice { get; set; }\\n}\\n```\\n\\nFILE: Order.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Order\\n{\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public decimal Total { get; set; }\\n}\\n```\\n\\nFILE: OrderLine.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class OrderLine\\n{\\n    public int LineId { get; set; }\\n    public int OrderId { get; set; }\\n    public int ProductId { get; set; }\\n    public int Quantity { get; set; }\\n}\\n```\\n\\nFILE: FindCustomersWithLargeOrders.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithLargeOrdersQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name], c.[City]\\n        FROM [{{schema}}].[Customers] AS c\\n        INNER JOIN [{{schema}}].[Orders] AS o ON o.[CustomerId] = c.[CustomerId]\\n        WHERE o.[Total] >= 1000\\n        \\\"\\\"\\\";\\n\\n    public static List<Customer> FindCustomersWithLargeOrders(IDbConnection connection)\\n    {\\n        return connection.Query<Customer>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindProductsInBulkLines.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsInBulkLinesQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT p.[ProductId], p.[Name], p.[UnitPrice]\\n        FROM [{{schema}}].[OrderLines] AS l\\n        INNER JOIN [{{schema}}].[Products] AS p ON p.[ProductId] = l.[ProductId]\\n        WHERE l.[Quantity] >= 5\\n        \\\"\\\"\\\";\\n\\n    public static List<Product> FindProductsInBulkLines(IDbConnection connection)\\n    {\\n        return connection.Query<Product>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithSmallOrders.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithSmallOrdersQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name], c.[City]\\n        FROM [{{schema}}].[Customers] AS c\\n        INNER JOIN [{{schema}}].[Orders] AS o ON o.[CustomerId] = c.[CustomerId]\\n        WHERE o.[Total] < 500\\n        \\\"\\\"\\\";\\n\\n    public static List<Customer> FindCustomersWithSmallOrders(IDbConnection connection)\\n    {\\n        return connection.Query<Customer>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersBuyingChisels.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersBuyingChiselsQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name], c.[City]\\n        FROM [{{schema}}].[OrderLines] AS l\\n        INNER JOIN [{{schema}}].[Orders] AS o ON o.[OrderId] = l.[OrderId]\\n        INNER JOIN [{{schema}}].[Customers] AS c ON c.[CustomerId] = o.[CustomerId]\\n        INNER JOIN [{{schema}}].[Products] AS p ON p.[ProductId] = l.[ProductId]\\n        WHERE p.[Name] = N'Chisel'\\n        \\\"\\\"\\\";\\n\\n    public static List<Customer> FindCustomersBuyingChisels(IDbConnection connection)\\n    {\\n        return connection.Query<Customer>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindOrdersPlacedSince.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrdersPlacedSinceQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT o.[OrderId] AS [orderId], o.[Total] AS [total]\\n        FROM [{{schema}}].[Orders] AS o\\n        WHERE o.[PlacedAt] >= @since\\n        \\\"\\\"\\\";\\n\\n    public static List<dynamic> FindOrdersPlacedSince(IDbConnection connection, DateTime since)\\n    {\\n        // Dapper sends a DateTime as datetime by default; the column is datetime2(7).\\n        var parameters = new DynamicParameters();\\n        parameters.Add(\\\"since\\\", since, DbType.DateTime2);\\n        return connection.Query<dynamic>(Sql, parameters).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindOrdersPlacedAt.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrdersPlacedAtQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT o.[OrderId] AS [orderId], c.[Name] AS [customerName]\\n        FROM [{{schema}}].[Orders] AS o\\n        INNER JOIN [{{schema}}].[Customers] AS c ON c.[CustomerId] = o.[CustomerId]\\n        WHERE o.[PlacedAt] = @placedAt\\n        \\\"\\\"\\\";\\n\\n    public static List<dynamic> FindOrdersPlacedAt(IDbConnection connection, DateTime placedAt)\\n    {\\n        // Dapper sends a DateTime as datetime by default; the column is datetime2(7).\\n        var parameters = new DynamicParameters();\\n        parameters.Add(\\\"placedAt\\\", placedAt, DbType.DateTime2);\\n        return connection.Query<dynamic>(Sql, parameters).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindOrderCountsPerCustomer.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderCountsPerCustomerQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId] AS [customerId], COUNT_BIG(o.[OrderId]) AS [orderCount]\\n        FROM [{{schema}}].[Customers] AS c\\n        LEFT JOIN [{{schema}}].[Orders] AS o ON o.[CustomerId] = c.[CustomerId]\\n        GROUP BY c.[CustomerId]\\n        \\\"\\\"\\\";\\n\\n    public static List<dynamic> FindOrderCountsPerCustomer(IDbConnection connection)\\n    {\\n        return connection.Query<dynamic>(Sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\\n\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_01VhQXAKDHs12ru6oHYtFsTT",
+          "name": "check",
+          "seconds": 4.53,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersWithLargeOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindProductsInBulkLines`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersWithSmallOrders`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomersBuyingChisels`: differs. It returned other rows than the source query returns over the same data.\n- `FindOrdersPlacedSince`: agrees. It returned the same rows as the source query.\n- `FindOrdersPlacedAt`: agrees. It returned the same rows as the source query.\n- `FindOrderCountsPerCustomer`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 9762,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3424,
+        "output_tokens_details": {
+          "thinking_tokens": 611
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_013CyG1TGmNvkeNXTMCfE6Ly",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Customer.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; } = null!;\\n    public string? City { get; set; }\\n}\\n```\\n\\nFILE: Product.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Product\\n{\\n    public int ProductId { get; set; }\\n    public string Name { get; set; } = null!;\\n    public decimal UnitPrice { get; set; }\\n}\\n```\\n\\nFILE: Order.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class Order\\n{\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public decimal Total { get; set; }\\n}\\n```\\n\\nFILE: OrderLine.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class OrderLine\\n{\\n    public int LineId { get; set; }\\n    public int OrderId { get; set; }\\n    public int ProductId { get; set; }\\n    public int Quantity { get; set; }\\n}\\n```\\n\\nFILE: FindCustomersWithLargeOrders.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithLargeOrdersQuery\\n{\\n    // Hibernate returns each selected entity once, however many joined rows match.\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name], c.[City]\\n        FROM [{{schema}}].[Customers] AS c\\n        WHERE EXISTS (\\n            SELECT 1\\n            FROM [{{schema}}].[Orders] AS o\\n            WHERE o.[CustomerId] = c.[CustomerId]\\n              AND o.[Total] >= 1000)\\n        \\\"\\\"\\\";\\n\\n    public static List<Customer> FindCustomersWithLargeOrders(IDbConnection connection)\\n    {\\n        return connection.Query<Customer>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindProductsInBulkLines.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsInBulkLinesQuery\\n{\\n    // Hibernate returns each selected entity once, however many joined rows match.\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT p.[ProductId], p.[Name], p.[UnitPrice]\\n        FROM [{{schema}}].[Products] AS p\\n        WHERE EXISTS (\\n            SELECT 1\\n            FROM [{{schema}}].[OrderLines] AS l\\n            WHERE l.[ProductId] = p.[ProductId]\\n              AND l.[Quantity] >= 5)\\n        \\\"\\\"\\\";\\n\\n    public static List<Product> FindProductsInBulkLines(IDbConnection connection)\\n    {\\n        return connection.Query<Product>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersWithSmallOrders.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersWithSmallOrdersQuery\\n{\\n    // Hibernate returns each selected entity once, however many joined rows match.\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name], c.[City]\\n        FROM [{{schema}}].[Customers] AS c\\n        WHERE EXISTS (\\n            SELECT 1\\n            FROM [{{schema}}].[Orders] AS o\\n            WHERE o.[CustomerId] = c.[CustomerId]\\n              AND o.[Total] < 500)\\n        \\\"\\\"\\\";\\n\\n    public static List<Customer> FindCustomersWithSmallOrders(IDbConnection connection)\\n    {\\n        return connection.Query<Customer>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomersBuyingChisels.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersBuyingChiselsQuery\\n{\\n    // Hibernate returns each selected entity once, however many joined rows match.\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name], c.[City]\\n        FROM [{{schema}}].[Customers] AS c\\n        WHERE EXISTS (\\n            SELECT 1\\n            FROM [{{schema}}].[OrderLines] AS l\\n            INNER JOIN [{{schema}}].[Orders] AS o ON o.[OrderId] = l.[OrderId]\\n            INNER JOIN [{{schema}}].[Products] AS p ON p.[ProductId] = l.[ProductId]\\n            WHERE o.[CustomerId] = c.[CustomerId]\\n              AND p.[Name] = N'Chisel')\\n        \\\"\\\"\\\";\\n\\n    public static List<Customer> FindCustomersBuyingChisels(IDbConnection connection)\\n    {\\n        return connection.Query<Customer>(Sql).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindOrdersPlacedSince.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrdersPlacedSinceQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT o.[OrderId] AS [orderId], o.[Total] AS [total]\\n        FROM [{{schema}}].[Orders] AS o\\n        WHERE o.[PlacedAt] >= @since\\n        \\\"\\\"\\\";\\n\\n    public static List<dynamic> FindOrdersPlacedSince(IDbConnection connection, DateTime since)\\n    {\\n        // Dapper sends a DateTime as datetime by default; the column is datetime2(7).\\n        var parameters = new DynamicParameters();\\n        parameters.Add(\\\"since\\\", since, DbType.DateTime2);\\n        return connection.Query<dynamic>(Sql, parameters).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindOrdersPlacedAt.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrdersPlacedAtQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT o.[OrderId] AS [orderId], c.[Name] AS [customerName]\\n        FROM [{{schema}}].[Orders] AS o\\n        INNER JOIN [{{schema}}].[Customers] AS c ON c.[CustomerId] = o.[CustomerId]\\n        WHERE o.[PlacedAt] = @placedAt\\n        \\\"\\\"\\\";\\n\\n    public static List<dynamic> FindOrdersPlacedAt(IDbConnection connection, DateTime placedAt)\\n    {\\n        // Dapper sends a DateTime as datetime by default; the column is datetime2(7).\\n        var parameters = new DynamicParameters();\\n        parameters.Add(\\\"placedAt\\\", placedAt, DbType.DateTime2);\\n        return connection.Query<dynamic>(Sql, parameters).AsList();\\n    }\\n}\\n```\\n\\nFILE: FindOrderCountsPerCustomer.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderCountsPerCustomerQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId] AS [customerId], COUNT_BIG(o.[OrderId]) AS [orderCount]\\n        FROM [{{schema}}].[Customers] AS c\\n        LEFT JOIN [{{schema}}].[Orders] AS o ON o.[CustomerId] = c.[CustomerId]\\n        GROUP BY c.[CustomerId]\\n        \\\"\\\"\\\";\\n\\n    public static List<dynamic> FindOrderCountsPerCustomer(IDbConnection connection)\\n    {\\n        return connection.Query<dynamic>(Sql).AsList();\\n    }\\n}\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\\n\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_013CyG1TGmNvkeNXTMCfE6Ly",
+          "name": "check",
+          "seconds": 8.544,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersWithLargeOrders`: agrees. It returned the same rows as the source query.\n- `FindProductsInBulkLines`: agrees. It returned the same rows as the source query.\n- `FindCustomersWithSmallOrders`: agrees. It returned the same rows as the source query.\n- `FindCustomersBuyingChisels`: agrees. It returned the same rows as the source query.\n- `FindOrdersPlacedSince`: agrees. It returned the same rows as the source query.\n- `FindOrdersPlacedAt`: agrees. It returned the same rows as the source query.\n- `FindOrderCountsPerCustomer`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "seconds": null,
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 13514,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3197,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "FILE: Customer.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class Customer\n{\n    public int CustomerId { get; set; }\n    public string Name { get; set; } = null!;\n    public string? City { get; set; }\n}\n```\n\nFILE: Product.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class Product\n{\n    public int ProductId { get; set; }\n    public string Name { get; set; } = null!;\n    public decimal UnitPrice { get; set; }\n}\n```\n\nFILE: Order.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class Order\n{\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public DateTime PlacedAt { get; set; }\n    public decimal Total { get; set; }\n}\n```\n\nFILE: OrderLine.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class OrderLine\n{\n    public int LineId { get; set; }\n    public int OrderId { get; set; }\n    public int ProductId { get; set; }\n    public int Quantity { get; set; }\n}\n```\n\nFILE: FindCustomersWithLargeOrders.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomersWithLargeOrdersQuery\n{\n    // Hibernate returns each selected entity once, however many joined rows match.\n    private const string Sql = \"\"\"\n        SELECT c.[CustomerId], c.[Name], c.[City]\n        FROM [{{schema}}].[Customers] AS c\n        WHERE EXISTS (\n            SELECT 1\n            FROM [{{schema}}].[Orders] AS o\n            WHERE o.[CustomerId] = c.[CustomerId]\n              AND o.[Total] >= 1000)\n        \"\"\";\n\n    public static List<Customer> FindCustomersWithLargeOrders(IDbConnection connection)\n    {\n        return connection.Query<Customer>(Sql).AsList();\n    }\n}\n```\n\nFILE: FindProductsInBulkLines.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindProductsInBulkLinesQuery\n{\n    // Hibernate returns each selected entity once, however many joined rows match.\n    private const string Sql = \"\"\"\n        SELECT p.[ProductId], p.[Name], p.[UnitPrice]\n        FROM [{{schema}}].[Products] AS p\n        WHERE EXISTS (\n            SELECT 1\n            FROM [{{schema}}].[OrderLines] AS l\n            WHERE l.[ProductId] = p.[ProductId]\n              AND l.[Quantity] >= 5)\n        \"\"\";\n\n    public static List<Product> FindProductsInBulkLines(IDbConnection connection)\n    {\n        return connection.Query<Product>(Sql).AsList();\n    }\n}\n```\n\nFILE: FindCustomersWithSmallOrders.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomersWithSmallOrdersQuery\n{\n    // Hibernate returns each selected entity once, however many joined rows match.\n    private const string Sql = \"\"\"\n        SELECT c.[CustomerId], c.[Name], c.[City]\n        FROM [{{schema}}].[Customers] AS c\n        WHERE EXISTS (\n            SELECT 1\n            FROM [{{schema}}].[Orders] AS o\n            WHERE o.[CustomerId] = c.[CustomerId]\n              AND o.[Total] < 500)\n        \"\"\";\n\n    public static List<Customer> FindCustomersWithSmallOrders(IDbConnection connection)\n    {\n        return connection.Query<Customer>(Sql).AsList();\n    }\n}\n```\n\nFILE: FindCustomersBuyingChisels.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomersBuyingChiselsQuery\n{\n    // Hibernate returns each selected entity once, however many joined rows match.\n    private const string Sql = \"\"\"\n        SELECT c.[CustomerId], c.[Name], c.[City]\n        FROM [{{schema}}].[Customers] AS c\n        WHERE EXISTS (\n            SELECT 1\n            FROM [{{schema}}].[OrderLines] AS l\n            INNER JOIN [{{schema}}].[Orders] AS o ON o.[OrderId] = l.[OrderId]\n            INNER JOIN [{{schema}}].[Products] AS p ON p.[ProductId] = l.[ProductId]\n            WHERE o.[CustomerId] = c.[CustomerId]\n              AND p.[Name] = N'Chisel')\n        \"\"\";\n\n    public static List<Customer> FindCustomersBuyingChisels(IDbConnection connection)\n    {\n        return connection.Query<Customer>(Sql).AsList();\n    }\n}\n```\n\nFILE: FindOrdersPlacedSince.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindOrdersPlacedSinceQuery\n{\n    private const string Sql = \"\"\"\n        SELECT o.[OrderId] AS [orderId], o.[Total] AS [total]\n        FROM [{{schema}}].[Orders] AS o\n        WHERE o.[PlacedAt] >= @since\n        \"\"\";\n\n    public static List<dynamic> FindOrdersPlacedSince(IDbConnection connection, DateTime since)\n    {\n        // Dapper sends a DateTime as datetime by default; the column is datetime2(7).\n        var parameters = new DynamicParameters();\n        parameters.Add(\"since\", since, DbType.DateTime2);\n        return connection.Query<dynamic>(Sql, parameters).AsList();\n    }\n}\n```\n\nFILE: FindOrdersPlacedAt.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindOrdersPlacedAtQuery\n{\n    private const string Sql = \"\"\"\n        SELECT o.[OrderId] AS [orderId], c.[Name] AS [customerName]\n        FROM [{{schema}}].[Orders] AS o\n        INNER JOIN [{{schema}}].[Customers] AS c ON c.[CustomerId] = o.[CustomerId]\n        WHERE o.[PlacedAt] = @placedAt\n        \"\"\";\n\n    public static List<dynamic> FindOrdersPlacedAt(IDbConnection connection, DateTime placedAt)\n    {\n        // Dapper sends a DateTime as datetime by default; the column is datetime2(7).\n        var parameters = new DynamicParameters();\n        parameters.Add(\"placedAt\", placedAt, DbType.DateTime2);\n        return connection.Query<dynamic>(Sql, parameters).AsList();\n    }\n}\n```\n\nFILE: FindOrderCountsPerCustomer.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindOrderCountsPerCustomerQuery\n{\n    private const string Sql = \"\"\"\n        SELECT c.[CustomerId] AS [customerId], COUNT_BIG(o.[OrderId]) AS [orderCount]\n        FROM [{{schema}}].[Customers] AS c\n        LEFT JOIN [{{schema}}].[Orders] AS o ON o.[CustomerId] = c.[CustomerId]\n        GROUP BY c.[CustomerId]\n        \"\"\";\n\n    public static List<dynamic> FindOrderCountsPerCustomer(IDbConnection connection)\n    {\n        return connection.Query<dynamic>(Sql).AsList();\n    }\n}\n```\n\nREPORT:\n```json\n{\n  \"model\": \"Claude (Anthropic); the exact version is not known to me\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"The four queries that select an entity through a join return each entity once: Hibernate removes the duplicates from the result list of such a query. A first version with plain joins, which kept the duplicates, differed from the source in the check; the joins were therefore written as EXISTS, and the check then reported the same rows for all seven queries.\",\n    \"The source queries have no ORDER BY, so the order of the rows is taken as unspecified and none was added.\",\n    \"The DateTime parameters are sent explicitly as DbType.DateTime2, because Dapper sends a DateTime as datetime by default, which would round the value compared with the datetime2(7) column.\",\n    \"count(o) is a Long in Hibernate, so it is translated to COUNT_BIG over the primary key of Orders, which yields a long and 0 for customers without orders.\",\n    \"The entity classes hold the columns only: the associations Order.customer, OrderLine.order and OrderLine.product are represented by the foreign key properties CustomerId, OrderId and ProductId, and the collections Customer.orders and Order.lines are left out, because Dapper does not load associations by itself and no query returns them.\",\n    \"Property names are written in PascalCase after the columns; the aliases of the projections keep the spelling of the source.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

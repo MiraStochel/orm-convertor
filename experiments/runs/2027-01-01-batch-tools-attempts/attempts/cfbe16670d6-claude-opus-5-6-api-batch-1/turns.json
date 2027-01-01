@@ -1,0 +1,136 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 6877,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3530,
+        "output_tokens_details": {
+          "thinking_tokens": 941
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_01MAzrHab4pBHy4FFjYQZ2qK",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: ShopCustomer.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; } = null!;\\n    public string Email { get; set; } = null!;\\n}\\n```\\n\\nFILE: ShopProduct.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopProduct\\n{\\n    public int ProductId { get; set; }\\n    public string ProductName { get; set; } = null!;\\n    public string Sku { get; set; } = null!;\\n    public decimal UnitPrice { get; set; }\\n    public bool IsDiscontinued { get; set; }\\n}\\n```\\n\\nFILE: ShopOrder.cs | CSharpEntity\\n```csharp\\nusing System;\\n\\nnamespace Shop;\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n\\n    public override bool Equals(object? obj)\\n        => obj is ShopOrder other && other.CompanyId == CompanyId && other.OrderId == OrderId;\\n\\n    public override int GetHashCode() => HashCode.Combine(CompanyId, OrderId);\\n}\\n```\\n\\nFILE: ShopOrderLine.cs | CSharpEntity\\n```csharp\\nusing System;\\n\\nnamespace Shop;\\n\\npublic class ShopOrderLine\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int LineNumber { get; set; }\\n    public int ProductId { get; set; }\\n    public int Quantity { get; set; }\\n    public decimal UnitPrice { get; set; }\\n\\n    public override bool Equals(object? obj)\\n        => obj is ShopOrderLine other && other.CompanyId == CompanyId && other.OrderId == OrderId && other.LineNumber == LineNumber;\\n\\n    public override int GetHashCode() => HashCode.Combine(CompanyId, OrderId, LineNumber);\\n}\\n```\\n\\nFILE: FindOrdersSinceQuery.cs | CSharpQuery\\n```csharp\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrdersSinceQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\\n        FROM [{{schema}}].[ShopOrders] AS o\\n        WHERE o.[PlacedAt] >= @since\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopOrder> FindOrdersSince(IDbConnection connection, DateTime since)\\n    {\\n        // Dapper sends a DateTime as datetime by default, which rounds to 1/300 s; the column is datetime2(3).\\n        var parameters = new DynamicParameters();\\n        parameters.Add(\\\"since\\\", since, DbType.DateTime2);\\n        return connection.Query<ShopOrder>(Sql, parameters).ToList();\\n    }\\n}\\n```\\n\\nFILE: FindOrderLinesQuery.cs | CSharpQuery\\n```csharp\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderLinesQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT l.[CompanyId], l.[OrderId], l.[LineNumber], l.[ProductId], l.[Quantity], l.[UnitPrice]\\n        FROM [{{schema}}].[ShopOrderLines] AS l\\n        WHERE l.[CompanyId] = @companyId AND l.[OrderId] = @orderId\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopOrderLine> FindOrderLines(IDbConnection connection, int companyId, int orderId)\\n        => connection.Query<ShopOrderLine>(Sql, new { companyId, orderId }).ToList();\\n}\\n```\\n\\nFILE: FindCustomerByEmailQuery.cs | CSharpQuery\\n```csharp\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomerByEmailQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name], c.[Email]\\n        FROM [{{schema}}].[ShopCustomers] AS c\\n        WHERE c.[Email] = @email\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopCustomer> FindCustomerByEmail(IDbConnection connection, string email)\\n    {\\n        var parameters = new DynamicParameters();\\n        parameters.Add(\\\"email\\\", email, DbType.AnsiString);\\n        return connection.Query<ShopCustomer>(Sql, parameters).ToList();\\n    }\\n}\\n```\\n\\nFILE: FindCustomerNamesQuery.cs | CSharpQuery\\n```csharp\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomerNamesQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT c.[CustomerId], c.[Name]\\n        FROM [{{schema}}].[ShopCustomers] AS c\\n        \\\"\\\"\\\";\\n\\n    public static List<dynamic> FindCustomerNames(IDbConnection connection)\\n        => connection.Query(Sql).ToList();\\n}\\n```\\n\\nFILE: FindProductsAbovePriceQuery.cs | CSharpQuery\\n```csharp\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsAbovePriceQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\\n        FROM [{{schema}}].[ShopProducts] AS p\\n        WHERE p.[UnitPrice] > @minPrice\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopProduct> FindProductsAbovePrice(IDbConnection connection, decimal minPrice)\\n        => connection.Query<ShopProduct>(Sql, new { minPrice }).ToList();\\n}\\n```\\n\\nFILE: FindClearanceProductsQuery.cs | CSharpQuery\\n```csharp\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindClearanceProductsQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\\n        FROM [{{schema}}].[ShopProducts] AS p\\n        WHERE p.[IsDiscontinued] = 1 AND p.[UnitPrice] <= @maxPrice\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopProduct> FindClearanceProducts(IDbConnection connection, decimal maxPrice)\\n        => connection.Query<ShopProduct>(Sql, new { maxPrice }).ToList();\\n}\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_01MAzrHab4pBHy4FFjYQZ2qK",
+          "name": "check",
+          "seconds": 4.612,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindOrdersSince`: differs. It returned other rows than the source query returns over the same data.\n- `FindOrderLines`: agrees. It returned the same rows as the source query.\n- `FindCustomerByEmail`: differs. It returned other rows than the source query returns over the same data.\n- `FindCustomerNames`: agrees. It returned the same rows as the source query.\n- `FindProductsAbovePrice`: agrees. It returned the same rows as the source query.\n- `FindClearanceProducts`: differs. It returned other rows than the source query returns over the same data.\n"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 10689,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1731,
+        "output_tokens_details": {
+          "thinking_tokens": 765
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_01X7xua3YdkZP4ipBhgM59eh",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: ShopProduct.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopProduct\\n{\\n    public int ProductId { get; set; }\\n    public string ProductName { get; set; } = null!;\\n    public string Sku { get; set; } = null!;\\n    public decimal UnitPrice { get; set; }\\n    public bool IsDiscontinued { get; set; }\\n}\\n```\\n\\nFILE: ShopOrder.cs | CSharpEntity\\n```csharp\\nusing System;\\n\\nnamespace Shop;\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n```\\n\\nFILE: FindOrdersSinceQuery.cs | CSharpQuery\\n```csharp\\nusing System;\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindOrdersSinceQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\\n        FROM [{{schema}}].[ShopOrders] AS o\\n        WHERE o.[PlacedAt] >= @since\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopOrder> FindOrdersSince(IDbConnection connection, DateTime since)\\n        => connection.Query<ShopOrder>(Sql, new { since }).ToList();\\n}\\n```\\n\\nFILE: FindClearanceProductsQuery.cs | CSharpQuery\\n```csharp\\nusing System.Collections.Generic;\\nusing System.Data;\\nusing System.Linq;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindClearanceProductsQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\\n        FROM [{{schema}}].[ShopProducts] AS p\\n        WHERE p.[IsDiscontinued] = 1 AND p.[UnitPrice] < @maxPrice\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopProduct> FindClearanceProducts(IDbConnection connection, decimal maxPrice)\\n        => connection.Query<ShopProduct>(Sql, new { maxPrice }).ToList();\\n}\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_01X7xua3YdkZP4ipBhgM59eh",
+          "name": "check",
+          "seconds": 8.921,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindOrdersSince`: differs. It returned other rows than the source query returns over the same data.\n- `FindOrderLines`: missing. No query method of that name was found.\n- `FindCustomerByEmail`: missing. No query method of that name was found.\n- `FindCustomerNames`: missing. No query method of that name was found.\n- `FindProductsAbovePrice`: missing. No query method of that name was found.\n- `FindClearanceProducts`: differs. It returned other rows than the source query returns over the same data.\n"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "seconds": null,
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 12682,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 3840,
+        "output_tokens_details": {
+          "thinking_tokens": 116
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "FILE: ShopCustomer.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopCustomer\n{\n    public int CustomerId { get; set; }\n    public string Name { get; set; } = null!;\n\n    // The source maps this column with Shop.Infrastructure.EncryptedStringType, whose code is not in the input.\n    // This property holds the raw column value, without any decryption.\n    public string Email { get; set; } = null!;\n}\n```\n\nFILE: ShopProduct.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopProduct\n{\n    public int ProductId { get; set; }\n    public string ProductName { get; set; } = null!;\n    public string Sku { get; set; } = null!;\n    public decimal UnitPrice { get; set; }\n    public bool IsDiscontinued { get; set; }\n}\n```\n\nFILE: ShopOrder.cs | CSharpEntity\n```csharp\nusing System;\n\nnamespace Shop;\n\npublic class ShopOrder\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public DateTime PlacedAt { get; set; }\n    public bool IsCancelled { get; set; }\n\n    public override bool Equals(object? obj)\n        => obj is ShopOrder other && other.CompanyId == CompanyId && other.OrderId == OrderId;\n\n    public override int GetHashCode() => HashCode.Combine(CompanyId, OrderId);\n}\n```\n\nFILE: ShopOrderLine.cs | CSharpEntity\n```csharp\nusing System;\n\nnamespace Shop;\n\npublic class ShopOrderLine\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int LineNumber { get; set; }\n    public int ProductId { get; set; }\n    public int Quantity { get; set; }\n    public decimal UnitPrice { get; set; }\n\n    public override bool Equals(object? obj)\n        => obj is ShopOrderLine other && other.CompanyId == CompanyId && other.OrderId == OrderId && other.LineNumber == LineNumber;\n\n    public override int GetHashCode() => HashCode.Combine(CompanyId, OrderId, LineNumber);\n}\n```\n\nFILE: FindOrdersSinceQuery.cs | CSharpQuery\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Data;\nusing System.Linq;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindOrdersSinceQuery\n{\n    // UNRESOLVED: the source mapping defines a filter \"tenant\" (CompanyId = :companyId) on ShopOrder.\n    // The input does not show whether the session enables it, nor with which company id,\n    // so this query is NOT restricted to one company.\n    private const string Sql = \"\"\"\n        SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\n        FROM [{{schema}}].[ShopOrders] AS o\n        WHERE o.[PlacedAt] >= @since\n        \"\"\";\n\n    public static List<ShopOrder> FindOrdersSince(IDbConnection connection, DateTime since)\n    {\n        // Dapper sends a DateTime as datetime by default, which rounds to 1/300 s; the column is datetime2(3).\n        var parameters = new DynamicParameters();\n        parameters.Add(\"since\", since, DbType.DateTime2);\n        return connection.Query<ShopOrder>(Sql, parameters).ToList();\n    }\n}\n```\n\nFILE: FindOrderLinesQuery.cs | CSharpQuery\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing System.Linq;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindOrderLinesQuery\n{\n    private const string Sql = \"\"\"\n        SELECT l.[CompanyId], l.[OrderId], l.[LineNumber], l.[ProductId], l.[Quantity], l.[UnitPrice]\n        FROM [{{schema}}].[ShopOrderLines] AS l\n        WHERE l.[CompanyId] = @companyId AND l.[OrderId] = @orderId\n        \"\"\";\n\n    public static List<ShopOrderLine> FindOrderLines(IDbConnection connection, int companyId, int orderId)\n        => connection.Query<ShopOrderLine>(Sql, new { companyId, orderId }).ToList();\n}\n```\n\nFILE: FindCustomerByEmailQuery.cs | CSharpQuery\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing System.Linq;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomerByEmailQuery\n{\n    // UNRESOLVED: the source converts Email with Shop.Infrastructure.EncryptedStringType, which is not in the input.\n    // The parameter is compared with the stored value as it is, and the stored value is returned as it is.\n    private const string Sql = \"\"\"\n        SELECT c.[CustomerId], c.[Name], c.[Email]\n        FROM [{{schema}}].[ShopCustomers] AS c\n        WHERE c.[Email] = @email\n        \"\"\";\n\n    public static List<ShopCustomer> FindCustomerByEmail(IDbConnection connection, string email)\n    {\n        // The column is varchar; Dapper sends a string as nvarchar by default.\n        var parameters = new DynamicParameters();\n        parameters.Add(\"email\", email, DbType.AnsiString);\n        return connection.Query<ShopCustomer>(Sql, parameters).ToList();\n    }\n}\n```\n\nFILE: FindCustomerNamesQuery.cs | CSharpQuery\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing System.Linq;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindCustomerNamesQuery\n{\n    private const string Sql = \"\"\"\n        SELECT c.[CustomerId], c.[Name]\n        FROM [{{schema}}].[ShopCustomers] AS c\n        \"\"\";\n\n    public static List<dynamic> FindCustomerNames(IDbConnection connection)\n        => connection.Query(Sql).ToList();\n}\n```\n\nFILE: FindProductsAbovePriceQuery.cs | CSharpQuery\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing System.Linq;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindProductsAbovePriceQuery\n{\n    private const string Sql = \"\"\"\n        SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\n        FROM [{{schema}}].[ShopProducts] AS p\n        WHERE p.[UnitPrice] > @minPrice\n        \"\"\";\n\n    public static List<ShopProduct> FindProductsAbovePrice(IDbConnection connection, decimal minPrice)\n        => connection.Query<ShopProduct>(Sql, new { minPrice }).ToList();\n}\n```\n\nFILE: FindClearanceProductsQuery.cs | CSharpQuery\n```csharp\nusing System.Collections.Generic;\nusing System.Data;\nusing System.Linq;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindClearanceProductsQuery\n{\n    // UNRESOLVED: the text of the named query \"ShopProduct.Clearance\" is not in the input.\n    // This WHERE clause is a guess from the names and is known not to return the rows of the source;\n    // replace it with the real definition.\n    private const string Sql = \"\"\"\n        SELECT p.[ProductId], p.[ProductName], p.[Sku], p.[UnitPrice], p.[IsDiscontinued]\n        FROM [{{schema}}].[ShopProducts] AS p\n        WHERE p.[IsDiscontinued] = 1 AND p.[UnitPrice] <= @maxPrice\n        \"\"\";\n\n    public static List<ShopProduct> FindClearanceProducts(IDbConnection connection, decimal maxPrice)\n        => connection.Query<ShopProduct>(Sql, new { maxPrice }).ToList();\n}\n```\n\nREPORT:\n```json\n{\n  \"model\": \"Claude (Anthropic); the exact version is not known to me\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"STATUS: the translation is incomplete. In the check everything compiled, and FindOrderLines, FindCustomerNames and FindProductsAbovePrice returned the rows of the source. FindOrdersSince, FindCustomerByEmail and FindClearanceProducts returned OTHER rows than the source. For each of these three the input lacks a definition that the query depends on, described below.\",\n    \"FindClearanceProducts: the named query 'ShopProduct.Clearance' is called in ProductRepository.cs but is defined nowhere in the input. The condition 'IsDiscontinued = 1 AND UnitPrice <= @maxPrice' is a guess from the names. The check showed that it is wrong, and so is the variant with '<'. I did not go on guessing against the check. Needed: the text of the named query.\",\n    \"FindCustomerByEmail: the property Email is mapped with Shop.Infrastructure.EncryptedStringType, whose code (algorithm, key, encoding) is not in the input. The translation compares the parameter with the stored value and returns the stored value, without encryption or decryption. The check showed that the rows differ; the missing conversion is the likely cause. Needed: the source of that type and its key handling. Any other query that reads Email needs the same conversion.\",\n    \"FindOrdersSince: the mapping defines the filter 'tenant' (CompanyId = :companyId) on ShopOrder, but no input file enables it or gives its value. The translation does not apply it and therefore returns the orders of ALL companies, which could expose data across tenants if the application relies on the filter. The check showed that the rows differ; a filter enabled on the session outside the input is the likely cause, but this is not confirmed. Needed: where the filter is enabled and where the company id comes from. I did not invent a company id, and added no parameter because the method signature is prescribed.\",\n    \"FindOrdersSince sends 'since' as datetime2, because Dapper's default of datetime would round it to 1/300 second. A trial with Dapper's default type also differed from the source.\",\n    \"FindCustomerByEmail sends 'email' as a non-Unicode string, because the column is VARCHAR.\",\n    \"The 'virtual' modifiers of the entities were dropped, because Dapper creates no proxies. Equals and GetHashCode of the composite-key entities were kept. Non-nullable string properties are initialised with null! for the nullable reference types of the build.\",\n    \"No query has an ORDER BY, because no source query shown in the input has one.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

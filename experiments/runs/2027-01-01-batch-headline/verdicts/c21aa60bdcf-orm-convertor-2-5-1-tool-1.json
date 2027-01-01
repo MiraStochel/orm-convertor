@@ -1,0 +1,37 @@
+{
+  "attempt": "c21aa60bdcf-orm-convertor-2-5-1-tool-1",
+  "cell": "c21aa60bdcf",
+  "input": "matrix/AggregateOverTheWholeResult-MyBatis",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindResultQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(*) AS Lines, SUM(ol.Quantity) AS Quantity\nFROM x_c21aa60bdcf_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol\nWHERE ol.Quantity > 5",
+      "seconds": 0.09,
+      "notes": []
+    }
+  ]
+}

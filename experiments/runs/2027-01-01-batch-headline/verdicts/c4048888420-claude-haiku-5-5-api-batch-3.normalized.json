@@ -1,0 +1,37 @@
+{
+  "attempt": "c4048888420-claude-haiku-5-5-api-batch-3",
+  "cell": "c4048888420",
+  "input": "matrix/QuantifiedComparisonOverAny-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.[DepartmentId], d.[ParentDepartmentId], d.[Name]\nFROM [x_c4048888420_claude_haiku_5_5_api_batch_3_n].[ShopDepartments] AS d\nWHERE EXISTS (\n    SELECT 1\n    FROM [x_c4048888420_claude_haiku_5_5_api_batch_3_n].[ShopDepartments] AS c\n    WHERE c.[ParentDepartmentId] = d.[DepartmentId]\n      AND d.[ParentDepartmentId] < c.[DepartmentId])",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

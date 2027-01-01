@@ -1,0 +1,49 @@
+{
+  "attempt": "c2e1eccf07d-claude-haiku-5-5-api-batch-1",
+  "cell": "c2e1eccf07d",
+  "input": "benchmark/sede-s1159016-Dapper",
+  "target": "Hibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Posts.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Users.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Votes.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sede1159016.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Sede1159016.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 3 classes: Posts, Users, Votes"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Sede1159016",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP 100\nRANK() OVER (ORDER BY SUM(Votes.BountyAmount) DESC) AS Rank,\nSUM(Votes.BountyAmount) AS BountyTotal\nFROM\nx_c2e1eccf07d_claude_haiku_5_5_api_batch_1.Votes\nINNER JOIN x_c2e1eccf07d_claude_haiku_5_5_api_batch_1.Users ON Votes.UserId = Users.Id\nLEFT JOIN x_c2e1eccf07d_claude_haiku_5_5_api_batch_1.Posts questions ON Votes.PostId = questions.Id\nWHERE\nVotes.VoteTypeId = 8\nAND Votes.UserId > -1\nAND Users.Reputation > ?\nGROUP BY\nVotes.UserId,\nUsers.Id\nHAVING\nCOUNT(Votes.BountyAmount) >= ?\nORDER BY\nSUM(Votes.BountyAmount) DESC",
+      "seconds": 0.12,
+      "notes": []
+    }
+  ]
+}

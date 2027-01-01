@@ -1,0 +1,37 @@
+{
+  "attempt": "c35905d10cb-claude-haiku-5-5-api-batch-2",
+  "cell": "c35905d10cb",
+  "input": "matrix/QuantifiedComparisonOverAll-NHibernate",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[DepartmentId], [s].[Name], [s].[ParentDepartmentId]\nFROM [x_c35905d10cb_claude_haiku_5_5_api_batch_2_n].[ShopDepartments] AS [s]\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM [x_c35905d10cb_claude_haiku_5_5_api_batch_2_n].[ShopDepartments] AS [s0]\n    WHERE [s0].[DepartmentId] > [s].[DepartmentId] AND ([s0].[ParentDepartmentId] IS NULL OR [s].[DepartmentId] >= [s0].[ParentDepartmentId]))",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

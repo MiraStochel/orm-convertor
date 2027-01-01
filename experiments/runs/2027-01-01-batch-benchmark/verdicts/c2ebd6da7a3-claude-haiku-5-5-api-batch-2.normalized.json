@@ -1,0 +1,61 @@
+{
+  "attempt": "c2ebd6da7a3-claude-haiku-5-5-api-batch-2",
+  "cell": "c2ebd6da7a3",
+  "input": "benchmark/ldbc-ic7-Dapper",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_PersonId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_likes_Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_likes_MessageId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcIc7.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "LdbcIc7.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: Message, Person, Person_knows_Person, Person_likes_Message"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcIc7",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (20) f.Id AS PersonId, f.FirstName AS PersonFirstName, f.LastName AS PersonLastName,\n       l.CreationDate AS LikeCreationDate, m.Id AS MessageId,\n       COALESCE(m.Content, m.ImageFile) AS MessageContent,\n       DATEDIFF(minute, m.CreationDate, l.CreationDate)\n           - CASE WHEN DATEADD(minute, DATEDIFF(minute, m.CreationDate, l.CreationDate), m.CreationDate) > l.CreationDate\n                  THEN 1 ELSE 0 END AS MinutesLatency,\n       CASE WHEN k.Person1Id IS NULL THEN 1 ELSE 0 END AS IsNew\nFROM x_c2ebd6da7a3_claude_haiku_5_5_api_batch_2_n.Message AS m\nJOIN x_c2ebd6da7a3_claude_haiku_5_5_api_batch_2_n.Person_likes_Message AS l ON l.MessageId = m.Id\nJOIN x_c2ebd6da7a3_claude_haiku_5_5_api_batch_2_n.Person AS f ON f.Id = l.PersonId\nLEFT JOIN x_c2ebd6da7a3_claude_haiku_5_5_api_batch_2_n.Person_knows_Person AS k ON k.Person1Id = m.CreatorPersonId AND k.Person2Id = f.Id\nWHERE m.CreatorPersonId = ?\n  AND NOT EXISTS (\n      SELECT later.MessageId\n      FROM x_c2ebd6da7a3_claude_haiku_5_5_api_batch_2_n.Person_likes_Message AS later\n      JOIN x_c2ebd6da7a3_claude_haiku_5_5_api_batch_2_n.Message AS lm ON lm.Id = later.MessageId\n      WHERE later.PersonId = l.PersonId\n        AND lm.CreatorPersonId = ?\n        AND (later.CreationDate > l.CreationDate\n             OR (later.CreationDate = l.CreationDate AND later.MessageId < l.MessageId)))\nORDER BY l.CreationDate DESC, f.Id ASC",
+      "seconds": 0.1,
+      "notes": []
+    }
+  ]
+}

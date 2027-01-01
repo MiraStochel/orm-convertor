@@ -1,0 +1,65 @@
+{
+  "attempt": "c619025e9d4-orm-convertor-2-5-1-tool-1",
+  "cell": "c619025e9d4",
+  "input": "matrix/AverageInAProjection-EFCore",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLine.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopDepartment.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProductLink.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "QueryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: ShopCustomer, ShopDepartment, ShopOrder, ShopOrderLine, ShopOrderLineAllocation, ShopProduct, ShopProductLink"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select sol1_0.ProductId,cast(avg(cast(sol1_0.Quantity as float(53))) as int),cast(avg(sol1_0.UnitPrice) as numeric(38,6)) from x_c619025e9d4_orm_convertor_2_5_1_tool_1_n.ShopOrderLines sol1_0 group by sol1_0.ProductId",
+      "seconds": 0.01,
+      "notes": ["the method is QueryQuery.query, the only query of the reply for the only item of the input"]
+    }
+  ]
+}

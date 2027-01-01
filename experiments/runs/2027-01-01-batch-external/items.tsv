@@ -1,0 +1,721 @@
+attempt	cell	producer	input	target	variant	population	item	reached	status	reachedNormalized	statusNormalized	outcome
+c65fe417841-orm-convertor-2-5-1-tool-1	c65fe417841	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	Dapper	schema	external		3		3		
+c65fe417841-claude-haiku-5-5-api-batch-1	c65fe417841	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Dapper	schema	external		3		3		
+c65fe417841-claude-haiku-5-5-api-batch-2	c65fe417841	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Dapper	schema	external		3		3		
+c65fe417841-claude-haiku-5-5-api-batch-3	c65fe417841	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Dapper	schema	external		3		3		
+cc7df714763-orm-convertor-2-5-1-tool-1	cc7df714763	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	Dapper	no-schema	external		3		3		
+cc7df714763-claude-haiku-5-5-api-batch-1	cc7df714763	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Dapper	no-schema	external		3		3		
+cc7df714763-claude-haiku-5-5-api-batch-2	cc7df714763	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Dapper	no-schema	external		3		3		
+cc7df714763-claude-haiku-5-5-api-batch-3	cc7df714763	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Dapper	no-schema	external		3		3		
+c1cb52437c8-orm-convertor-2-5-1-tool-1	c1cb52437c8	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	EFCore	schema	external		3		3		
+c1cb52437c8-claude-haiku-5-5-api-batch-1	c1cb52437c8	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	EFCore	schema	external		3		3		
+c1cb52437c8-claude-haiku-5-5-api-batch-2	c1cb52437c8	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	EFCore	schema	external		3		3		
+c1cb52437c8-claude-haiku-5-5-api-batch-3	c1cb52437c8	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	EFCore	schema	external		3		3		
+cb73b79a66d-orm-convertor-2-5-1-tool-1	cb73b79a66d	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	EFCore	no-schema	external		3		3		
+cb73b79a66d-claude-haiku-5-5-api-batch-1	cb73b79a66d	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	EFCore	no-schema	external		3		3		
+cb73b79a66d-claude-haiku-5-5-api-batch-2	cb73b79a66d	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	EFCore	no-schema	external		3		3		
+cb73b79a66d-claude-haiku-5-5-api-batch-3	cb73b79a66d	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	EFCore	no-schema	external		3		3		
+cf08d97c986-orm-convertor-2-5-1-tool-1	cf08d97c986	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	Hibernate	schema	external		3		3		
+cf08d97c986-claude-haiku-5-5-api-batch-1	cf08d97c986	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Hibernate	schema	external		3		3		
+cf08d97c986-claude-haiku-5-5-api-batch-2	cf08d97c986	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Hibernate	schema	external		3		3		
+cf08d97c986-claude-haiku-5-5-api-batch-3	cf08d97c986	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Hibernate	schema	external		3		3		
+c19fcfd9910-orm-convertor-2-5-1-tool-1	c19fcfd9910	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	Hibernate	no-schema	external		3		3		
+c19fcfd9910-claude-haiku-5-5-api-batch-1	c19fcfd9910	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Hibernate	no-schema	external		3		3		
+c19fcfd9910-claude-haiku-5-5-api-batch-2	c19fcfd9910	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Hibernate	no-schema	external		3		3		
+c19fcfd9910-claude-haiku-5-5-api-batch-3	c19fcfd9910	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	Hibernate	no-schema	external		3		3		
+c7ea95ce3d6-orm-convertor-2-5-1-tool-1	c7ea95ce3d6	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+c7ea95ce3d6-claude-haiku-5-5-api-batch-1	c7ea95ce3d6	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+c7ea95ce3d6-claude-haiku-5-5-api-batch-2	c7ea95ce3d6	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+c7ea95ce3d6-claude-haiku-5-5-api-batch-3	c7ea95ce3d6	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	MyBatis	schema	external		3		3		
+c5b5472fdfb-orm-convertor-2-5-1-tool-1	c5b5472fdfb	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	MyBatis	no-schema	external		3		3		
+c5b5472fdfb-claude-haiku-5-5-api-batch-1	c5b5472fdfb	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	MyBatis	no-schema	external		3		3		
+c5b5472fdfb-claude-haiku-5-5-api-batch-2	c5b5472fdfb	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	MyBatis	no-schema	external		3		3		
+c5b5472fdfb-claude-haiku-5-5-api-batch-3	c5b5472fdfb	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	MyBatis	no-schema	external		3		3		
+ca57f6f8acd-orm-convertor-2-5-1-tool-1	ca57f6f8acd	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	NHibernate	schema	external		3		3		
+ca57f6f8acd-claude-haiku-5-5-api-batch-1	ca57f6f8acd	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	NHibernate	schema	external		2		2		
+ca57f6f8acd-claude-haiku-5-5-api-batch-2	ca57f6f8acd	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	NHibernate	schema	external		3		3		
+ca57f6f8acd-claude-haiku-5-5-api-batch-3	ca57f6f8acd	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	NHibernate	schema	external		2		2		
+ca49c90e46a-orm-convertor-2-5-1-tool-1	ca49c90e46a	orm-convertor-2-5-1-tool	external/ambari-EclipseLink	NHibernate	no-schema	external		3		3		
+ca49c90e46a-claude-haiku-5-5-api-batch-1	ca49c90e46a	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	NHibernate	no-schema	external		3		3		
+ca49c90e46a-claude-haiku-5-5-api-batch-2	ca49c90e46a	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	NHibernate	no-schema	external		2		2		
+ca49c90e46a-claude-haiku-5-5-api-batch-3	ca49c90e46a	claude-haiku-5-5-api-batch	external/ambari-EclipseLink	NHibernate	no-schema	external		3		3		
+ccdd35f8309-orm-convertor-2-5-1-tool-1	ccdd35f8309	orm-convertor-2-5-1-tool	external/chinook-Dapper	EFCore	schema	external		3		3		
+ccdd35f8309-claude-haiku-5-5-api-batch-1	ccdd35f8309	claude-haiku-5-5-api-batch	external/chinook-Dapper	EFCore	schema	external		3		3		
+ccdd35f8309-claude-haiku-5-5-api-batch-2	ccdd35f8309	claude-haiku-5-5-api-batch	external/chinook-Dapper	EFCore	schema	external		3		3		
+ccdd35f8309-claude-haiku-5-5-api-batch-3	ccdd35f8309	claude-haiku-5-5-api-batch	external/chinook-Dapper	EFCore	schema	external		3		3		
+c2c77c49985-orm-convertor-2-5-1-tool-1	c2c77c49985	orm-convertor-2-5-1-tool	external/chinook-Dapper	EFCore	no-schema	external		3		3		
+c2c77c49985-claude-haiku-5-5-api-batch-1	c2c77c49985	claude-haiku-5-5-api-batch	external/chinook-Dapper	EFCore	no-schema	external		3		3		
+c2c77c49985-claude-haiku-5-5-api-batch-2	c2c77c49985	claude-haiku-5-5-api-batch	external/chinook-Dapper	EFCore	no-schema	external		3		3		
+c2c77c49985-claude-haiku-5-5-api-batch-3	c2c77c49985	claude-haiku-5-5-api-batch	external/chinook-Dapper	EFCore	no-schema	external		3		3		
+c638dd2f89d-orm-convertor-2-5-1-tool-1	c638dd2f89d	orm-convertor-2-5-1-tool	external/chinook-Dapper	EclipseLink	schema	external		3		3		
+c638dd2f89d-claude-haiku-5-5-api-batch-1	c638dd2f89d	claude-haiku-5-5-api-batch	external/chinook-Dapper	EclipseLink	schema	external		3		3		
+c638dd2f89d-claude-haiku-5-5-api-batch-2	c638dd2f89d	claude-haiku-5-5-api-batch	external/chinook-Dapper	EclipseLink	schema	external		3		3		
+c638dd2f89d-claude-haiku-5-5-api-batch-3	c638dd2f89d	claude-haiku-5-5-api-batch	external/chinook-Dapper	EclipseLink	schema	external		3		3		
+c66b0fdeef8-orm-convertor-2-5-1-tool-1	c66b0fdeef8	orm-convertor-2-5-1-tool	external/chinook-Dapper	EclipseLink	no-schema	external		3		3		
+c66b0fdeef8-claude-haiku-5-5-api-batch-1	c66b0fdeef8	claude-haiku-5-5-api-batch	external/chinook-Dapper	EclipseLink	no-schema	external		3		3		
+c66b0fdeef8-claude-haiku-5-5-api-batch-2	c66b0fdeef8	claude-haiku-5-5-api-batch	external/chinook-Dapper	EclipseLink	no-schema	external		3		3		
+c66b0fdeef8-claude-haiku-5-5-api-batch-3	c66b0fdeef8	claude-haiku-5-5-api-batch	external/chinook-Dapper	EclipseLink	no-schema	external		3		3		
+c371f244274-orm-convertor-2-5-1-tool-1	c371f244274	orm-convertor-2-5-1-tool	external/chinook-Dapper	Hibernate	schema	external		3		3		
+c371f244274-claude-haiku-5-5-api-batch-1	c371f244274	claude-haiku-5-5-api-batch	external/chinook-Dapper	Hibernate	schema	external		3		3		
+c371f244274-claude-haiku-5-5-api-batch-2	c371f244274	claude-haiku-5-5-api-batch	external/chinook-Dapper	Hibernate	schema	external		3		3		
+c371f244274-claude-haiku-5-5-api-batch-3	c371f244274	claude-haiku-5-5-api-batch	external/chinook-Dapper	Hibernate	schema	external		3		3		
+c9b5aa2adae-orm-convertor-2-5-1-tool-1	c9b5aa2adae	orm-convertor-2-5-1-tool	external/chinook-Dapper	Hibernate	no-schema	external		3		3		
+c9b5aa2adae-claude-haiku-5-5-api-batch-1	c9b5aa2adae	claude-haiku-5-5-api-batch	external/chinook-Dapper	Hibernate	no-schema	external		3		3		
+c9b5aa2adae-claude-haiku-5-5-api-batch-2	c9b5aa2adae	claude-haiku-5-5-api-batch	external/chinook-Dapper	Hibernate	no-schema	external		3		3		
+c9b5aa2adae-claude-haiku-5-5-api-batch-3	c9b5aa2adae	claude-haiku-5-5-api-batch	external/chinook-Dapper	Hibernate	no-schema	external		3		3		
+cea819e11b9-orm-convertor-2-5-1-tool-1	cea819e11b9	orm-convertor-2-5-1-tool	external/chinook-Dapper	MyBatis	schema	external		3		3		
+cea819e11b9-claude-haiku-5-5-api-batch-1	cea819e11b9	claude-haiku-5-5-api-batch	external/chinook-Dapper	MyBatis	schema	external		3		3		
+cea819e11b9-claude-haiku-5-5-api-batch-2	cea819e11b9	claude-haiku-5-5-api-batch	external/chinook-Dapper	MyBatis	schema	external		3		3		
+cea819e11b9-claude-haiku-5-5-api-batch-3	cea819e11b9	claude-haiku-5-5-api-batch	external/chinook-Dapper	MyBatis	schema	external		3		3		
+c7519aa1a31-orm-convertor-2-5-1-tool-1	c7519aa1a31	orm-convertor-2-5-1-tool	external/chinook-Dapper	MyBatis	no-schema	external		3		3		
+c7519aa1a31-claude-haiku-5-5-api-batch-1	c7519aa1a31	claude-haiku-5-5-api-batch	external/chinook-Dapper	MyBatis	no-schema	external		3		3		
+c7519aa1a31-claude-haiku-5-5-api-batch-2	c7519aa1a31	claude-haiku-5-5-api-batch	external/chinook-Dapper	MyBatis	no-schema	external		3		3		
+c7519aa1a31-claude-haiku-5-5-api-batch-3	c7519aa1a31	claude-haiku-5-5-api-batch	external/chinook-Dapper	MyBatis	no-schema	external		3		3		
+cca36e87de0-orm-convertor-2-5-1-tool-1	cca36e87de0	orm-convertor-2-5-1-tool	external/chinook-Dapper	NHibernate	schema	external		3		3		
+cca36e87de0-claude-haiku-5-5-api-batch-1	cca36e87de0	claude-haiku-5-5-api-batch	external/chinook-Dapper	NHibernate	schema	external		3		3		
+cca36e87de0-claude-haiku-5-5-api-batch-2	cca36e87de0	claude-haiku-5-5-api-batch	external/chinook-Dapper	NHibernate	schema	external		3		3		
+cca36e87de0-claude-haiku-5-5-api-batch-3	cca36e87de0	claude-haiku-5-5-api-batch	external/chinook-Dapper	NHibernate	schema	external		3		3		
+c03ae35dc64-orm-convertor-2-5-1-tool-1	c03ae35dc64	orm-convertor-2-5-1-tool	external/chinook-Dapper	NHibernate	no-schema	external		3		3		
+c03ae35dc64-claude-haiku-5-5-api-batch-1	c03ae35dc64	claude-haiku-5-5-api-batch	external/chinook-Dapper	NHibernate	no-schema	external		2		2		
+c03ae35dc64-claude-haiku-5-5-api-batch-2	c03ae35dc64	claude-haiku-5-5-api-batch	external/chinook-Dapper	NHibernate	no-schema	external		3		3		
+c03ae35dc64-claude-haiku-5-5-api-batch-3	c03ae35dc64	claude-haiku-5-5-api-batch	external/chinook-Dapper	NHibernate	no-schema	external		3		3		
+ce25aaa6182-orm-convertor-2-5-1-tool-1	ce25aaa6182	orm-convertor-2-5-1-tool	external/chinook-EFCore	Dapper	schema	external		3		3		
+ce25aaa6182-claude-haiku-5-5-api-batch-1	ce25aaa6182	claude-haiku-5-5-api-batch	external/chinook-EFCore	Dapper	schema	external		3		3		
+ce25aaa6182-claude-haiku-5-5-api-batch-2	ce25aaa6182	claude-haiku-5-5-api-batch	external/chinook-EFCore	Dapper	schema	external		3		3		
+ce25aaa6182-claude-haiku-5-5-api-batch-3	ce25aaa6182	claude-haiku-5-5-api-batch	external/chinook-EFCore	Dapper	schema	external		3		3		
+cb9c4fb3a91-orm-convertor-2-5-1-tool-1	cb9c4fb3a91	orm-convertor-2-5-1-tool	external/chinook-EFCore	Dapper	no-schema	external		3		3		
+cb9c4fb3a91-claude-haiku-5-5-api-batch-1	cb9c4fb3a91	claude-haiku-5-5-api-batch	external/chinook-EFCore	Dapper	no-schema	external		3		3		
+cb9c4fb3a91-claude-haiku-5-5-api-batch-2	cb9c4fb3a91	claude-haiku-5-5-api-batch	external/chinook-EFCore	Dapper	no-schema	external		3		3		
+cb9c4fb3a91-claude-haiku-5-5-api-batch-3	cb9c4fb3a91	claude-haiku-5-5-api-batch	external/chinook-EFCore	Dapper	no-schema	external		3		3		
+c2524653de0-orm-convertor-2-5-1-tool-1	c2524653de0	orm-convertor-2-5-1-tool	external/chinook-EFCore	EclipseLink	schema	external		3		3		
+c2524653de0-claude-haiku-5-5-api-batch-1	c2524653de0	claude-haiku-5-5-api-batch	external/chinook-EFCore	EclipseLink	schema	external		3		3		
+c2524653de0-claude-haiku-5-5-api-batch-2	c2524653de0	claude-haiku-5-5-api-batch	external/chinook-EFCore	EclipseLink	schema	external		3		3		
+c2524653de0-claude-haiku-5-5-api-batch-3	c2524653de0	claude-haiku-5-5-api-batch	external/chinook-EFCore	EclipseLink	schema	external		3		3		
+c289d303e0e-orm-convertor-2-5-1-tool-1	c289d303e0e	orm-convertor-2-5-1-tool	external/chinook-EFCore	EclipseLink	no-schema	external		3		3		
+c289d303e0e-claude-haiku-5-5-api-batch-1	c289d303e0e	claude-haiku-5-5-api-batch	external/chinook-EFCore	EclipseLink	no-schema	external		3		3		
+c289d303e0e-claude-haiku-5-5-api-batch-2	c289d303e0e	claude-haiku-5-5-api-batch	external/chinook-EFCore	EclipseLink	no-schema	external		3		3		
+c289d303e0e-claude-haiku-5-5-api-batch-3	c289d303e0e	claude-haiku-5-5-api-batch	external/chinook-EFCore	EclipseLink	no-schema	external		3		3		
+c3d0101ff1f-orm-convertor-2-5-1-tool-1	c3d0101ff1f	orm-convertor-2-5-1-tool	external/chinook-EFCore	Hibernate	schema	external		3		3		
+c3d0101ff1f-claude-haiku-5-5-api-batch-1	c3d0101ff1f	claude-haiku-5-5-api-batch	external/chinook-EFCore	Hibernate	schema	external		3		3		
+c3d0101ff1f-claude-haiku-5-5-api-batch-2	c3d0101ff1f	claude-haiku-5-5-api-batch	external/chinook-EFCore	Hibernate	schema	external		3		3		
+c3d0101ff1f-claude-haiku-5-5-api-batch-3	c3d0101ff1f	claude-haiku-5-5-api-batch	external/chinook-EFCore	Hibernate	schema	external		3		3		
+cf69cbffc68-orm-convertor-2-5-1-tool-1	cf69cbffc68	orm-convertor-2-5-1-tool	external/chinook-EFCore	Hibernate	no-schema	external		3		3		
+cf69cbffc68-claude-haiku-5-5-api-batch-1	cf69cbffc68	claude-haiku-5-5-api-batch	external/chinook-EFCore	Hibernate	no-schema	external		3		3		
+cf69cbffc68-claude-haiku-5-5-api-batch-2	cf69cbffc68	claude-haiku-5-5-api-batch	external/chinook-EFCore	Hibernate	no-schema	external		3		3		
+cf69cbffc68-claude-haiku-5-5-api-batch-3	cf69cbffc68	claude-haiku-5-5-api-batch	external/chinook-EFCore	Hibernate	no-schema	external		3		3		
+c731477b188-orm-convertor-2-5-1-tool-1	c731477b188	orm-convertor-2-5-1-tool	external/chinook-EFCore	MyBatis	schema	external		3		3		
+c731477b188-claude-haiku-5-5-api-batch-1	c731477b188	claude-haiku-5-5-api-batch	external/chinook-EFCore	MyBatis	schema	external		3		3		
+c731477b188-claude-haiku-5-5-api-batch-2	c731477b188	claude-haiku-5-5-api-batch	external/chinook-EFCore	MyBatis	schema	external		3		3		
+c731477b188-claude-haiku-5-5-api-batch-3	c731477b188	claude-haiku-5-5-api-batch	external/chinook-EFCore	MyBatis	schema	external		3		3		
+c046c74bf0e-orm-convertor-2-5-1-tool-1	c046c74bf0e	orm-convertor-2-5-1-tool	external/chinook-EFCore	MyBatis	no-schema	external		3		3		
+c046c74bf0e-claude-haiku-5-5-api-batch-1	c046c74bf0e	claude-haiku-5-5-api-batch	external/chinook-EFCore	MyBatis	no-schema	external		3		3		
+c046c74bf0e-claude-haiku-5-5-api-batch-2	c046c74bf0e	claude-haiku-5-5-api-batch	external/chinook-EFCore	MyBatis	no-schema	external		3		3		
+c046c74bf0e-claude-haiku-5-5-api-batch-3	c046c74bf0e	claude-haiku-5-5-api-batch	external/chinook-EFCore	MyBatis	no-schema	external		3		3		
+c66d1b3a549-orm-convertor-2-5-1-tool-1	c66d1b3a549	orm-convertor-2-5-1-tool	external/chinook-EFCore	NHibernate	schema	external		3		3		
+c66d1b3a549-claude-haiku-5-5-api-batch-1	c66d1b3a549	claude-haiku-5-5-api-batch	external/chinook-EFCore	NHibernate	schema	external		3		3		
+c66d1b3a549-claude-haiku-5-5-api-batch-2	c66d1b3a549	claude-haiku-5-5-api-batch	external/chinook-EFCore	NHibernate	schema	external		3		3		
+c66d1b3a549-claude-haiku-5-5-api-batch-3	c66d1b3a549	claude-haiku-5-5-api-batch	external/chinook-EFCore	NHibernate	schema	external		3		3		
+cfa90bda7fa-orm-convertor-2-5-1-tool-1	cfa90bda7fa	orm-convertor-2-5-1-tool	external/chinook-EFCore	NHibernate	no-schema	external		3		3		
+cfa90bda7fa-claude-haiku-5-5-api-batch-1	cfa90bda7fa	claude-haiku-5-5-api-batch	external/chinook-EFCore	NHibernate	no-schema	external		3		3		
+cfa90bda7fa-claude-haiku-5-5-api-batch-2	cfa90bda7fa	claude-haiku-5-5-api-batch	external/chinook-EFCore	NHibernate	no-schema	external		3		3		
+cfa90bda7fa-claude-haiku-5-5-api-batch-3	cfa90bda7fa	claude-haiku-5-5-api-batch	external/chinook-EFCore	NHibernate	no-schema	external		3		3		
+ce52419fe2d-orm-convertor-2-5-1-tool-1	ce52419fe2d	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	Dapper	schema	external		3		3		
+ce52419fe2d-claude-haiku-5-5-api-batch-1	ce52419fe2d	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Dapper	schema	external		3		3		
+ce52419fe2d-claude-haiku-5-5-api-batch-2	ce52419fe2d	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Dapper	schema	external		3		3		
+ce52419fe2d-claude-haiku-5-5-api-batch-3	ce52419fe2d	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Dapper	schema	external		3		3		
+cdbe54f6eee-orm-convertor-2-5-1-tool-1	cdbe54f6eee	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	Dapper	no-schema	external		3		3		
+cdbe54f6eee-claude-haiku-5-5-api-batch-1	cdbe54f6eee	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Dapper	no-schema	external		3		3		
+cdbe54f6eee-claude-haiku-5-5-api-batch-2	cdbe54f6eee	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Dapper	no-schema	external		3		3		
+cdbe54f6eee-claude-haiku-5-5-api-batch-3	cdbe54f6eee	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Dapper	no-schema	external		3		3		
+c0bc6cdbf09-orm-convertor-2-5-1-tool-1	c0bc6cdbf09	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	EclipseLink	schema	external		3		3		
+c0bc6cdbf09-claude-haiku-5-5-api-batch-1	c0bc6cdbf09	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	EclipseLink	schema	external		0		0		
+c0bc6cdbf09-claude-haiku-5-5-api-batch-2	c0bc6cdbf09	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	EclipseLink	schema	external		0		0		
+c0bc6cdbf09-claude-haiku-5-5-api-batch-3	c0bc6cdbf09	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	EclipseLink	schema	external		3		3		
+cccf7fb9083-orm-convertor-2-5-1-tool-1	cccf7fb9083	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	EclipseLink	no-schema	external		3		3		
+cccf7fb9083-claude-haiku-5-5-api-batch-1	cccf7fb9083	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	EclipseLink	no-schema	external		0		0		
+cccf7fb9083-claude-haiku-5-5-api-batch-2	cccf7fb9083	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	EclipseLink	no-schema	external		3		3		
+cccf7fb9083-claude-haiku-5-5-api-batch-3	cccf7fb9083	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	EclipseLink	no-schema	external		3		3		
+cf47e35625f-orm-convertor-2-5-1-tool-1	cf47e35625f	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	Hibernate	schema	external		3		3		
+cf47e35625f-claude-haiku-5-5-api-batch-1	cf47e35625f	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Hibernate	schema	external		0		0		
+cf47e35625f-claude-haiku-5-5-api-batch-2	cf47e35625f	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Hibernate	schema	external		3		3		
+cf47e35625f-claude-haiku-5-5-api-batch-3	cf47e35625f	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Hibernate	schema	external		0		0		
+c360f0a095d-orm-convertor-2-5-1-tool-1	c360f0a095d	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	Hibernate	no-schema	external		3		3		
+c360f0a095d-claude-haiku-5-5-api-batch-1	c360f0a095d	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Hibernate	no-schema	external		0		0		
+c360f0a095d-claude-haiku-5-5-api-batch-2	c360f0a095d	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Hibernate	no-schema	external		0		0		
+c360f0a095d-claude-haiku-5-5-api-batch-3	c360f0a095d	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	Hibernate	no-schema	external		3		3		
+cf8fa523c96-orm-convertor-2-5-1-tool-1	cf8fa523c96	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+cf8fa523c96-claude-haiku-5-5-api-batch-1	cf8fa523c96	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+cf8fa523c96-claude-haiku-5-5-api-batch-2	cf8fa523c96	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+cf8fa523c96-claude-haiku-5-5-api-batch-3	cf8fa523c96	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	MyBatis	schema	external		3		3		
+c47db40f711-orm-convertor-2-5-1-tool-1	c47db40f711	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	MyBatis	no-schema	external		3		3		
+c47db40f711-claude-haiku-5-5-api-batch-1	c47db40f711	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	MyBatis	no-schema	external		3		3		
+c47db40f711-claude-haiku-5-5-api-batch-2	c47db40f711	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	MyBatis	no-schema	external		3		3		
+c47db40f711-claude-haiku-5-5-api-batch-3	c47db40f711	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	MyBatis	no-schema	external		3		3		
+cb2f0f56aed-orm-convertor-2-5-1-tool-1	cb2f0f56aed	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	NHibernate	schema	external		3		3		
+cb2f0f56aed-claude-haiku-5-5-api-batch-1	cb2f0f56aed	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	NHibernate	schema	external		2		2		
+cb2f0f56aed-claude-haiku-5-5-api-batch-2	cb2f0f56aed	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	NHibernate	schema	external		2		2		
+cb2f0f56aed-claude-haiku-5-5-api-batch-3	cb2f0f56aed	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	NHibernate	schema	external		0		0		
+c6fd77df305-orm-convertor-2-5-1-tool-1	c6fd77df305	orm-convertor-2-5-1-tool	external/cofoundry-EFCore	NHibernate	no-schema	external		3		3		
+c6fd77df305-claude-haiku-5-5-api-batch-1	c6fd77df305	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	NHibernate	no-schema	external		2		2		
+c6fd77df305-claude-haiku-5-5-api-batch-2	c6fd77df305	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	NHibernate	no-schema	external		2		2		
+c6fd77df305-claude-haiku-5-5-api-batch-3	c6fd77df305	claude-haiku-5-5-api-batch	external/cofoundry-EFCore	NHibernate	no-schema	external		2		2		
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-orm-convertor-2-5-1-tool-1	ccbb933c2f2	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-1	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-2	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetItem	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetOrder	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetProduct	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+ccbb933c2f2-claude-haiku-5-5-api-batch-3	ccbb933c2f2	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c7c06ea8825-orm-convertor-2-5-1-tool-1	c7c06ea8825	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Dapper	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-1	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-2	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c7c06ea8825-claude-haiku-5-5-api-batch-3	c7c06ea8825	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Dapper	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	3	missing	3	missing	not delivered
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c63c994efce-orm-convertor-2-5-1-tool-1	c63c994efce	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-1	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-2	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetItem	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetOrder	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetProduct	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c63c994efce-claude-haiku-5-5-api-batch-3	c63c994efce	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsername	3	missing	3	missing	not delivered
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsernameAndPassword	3	missing	3	missing	not delivered
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItemListByProduct	3	missing	3	missing	not delivered
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItem	3	missing	3	missing	not delivered
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetInventoryQuantity	3	missing	3	missing	not delivered
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrder	3	missing	3	missing	not delivered
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrdersByUsername	3	missing	3	missing	not delivered
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-orm-convertor-2-5-1-tool-1	cdcdca05fd1	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EFCore	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItem	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-1	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItem	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-2	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetItem	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cdcdca05fd1-claude-haiku-5-5-api-batch-3	cdcdca05fd1	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EFCore	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	differs	3	differs	flagged error
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-orm-convertor-2-5-1-tool-1	cbbed772bc3	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-1	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-2	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetItem	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrder	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProduct	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cbbed772bc3-claude-haiku-5-5-api-batch-3	cbbed772bc3	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItemListByProduct	3	differs	3	differs	flagged error
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItem	3	differs	3	differs	flagged error
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c8189cad8b0-orm-convertor-2-5-1-tool-1	c8189cad8b0	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	EclipseLink	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsername	3	differs	3	differs	silent error
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	silent error
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-1	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-2	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c8189cad8b0-claude-haiku-5-5-api-batch-3	c8189cad8b0	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	EclipseLink	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategory	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetItemListByProduct	3	differs	3	differs	flagged error
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetItem	3	differs	3	differs	flagged error
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrder	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetProduct	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c715be1a631-orm-convertor-2-5-1-tool-1	c715be1a631	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsername	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsernameAndPassword	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategory	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategoryList	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetItemListByProduct	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetItem	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetInventoryQuantity	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetLineItemsByOrderId	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrder	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrdersByUsername	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetProduct	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetProductListByCategory	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-1	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	SearchProductList	1	failed	1	failed	rejected
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategory	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetItem	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrder	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetProduct	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-2	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategory	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetItem	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrder	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetProduct	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c715be1a631-claude-haiku-5-5-api-batch-3	c715be1a631	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	schema	external	SearchProductList	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItemListByProduct	3	differs	3	differs	flagged error
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItem	3	differs	3	differs	flagged error
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-orm-convertor-2-5-1-tool-1	c098bb1e4ba	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	Hibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-1	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-2	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetItem	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+c098bb1e4ba-claude-haiku-5-5-api-batch-3	c098bb1e4ba	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	Hibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategory	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetItemListByProduct	3	differs	3	differs	flagged error
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetItem	3	differs	3	differs	flagged error
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrder	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetProduct	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cb706197e76-orm-convertor-2-5-1-tool-1	cb706197e76	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsername	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsernameAndPassword	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategory	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategoryList	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetItemListByProduct	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetItem	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetInventoryQuantity	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetLineItemsByOrderId	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrder	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrdersByUsername	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetProduct	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetProductListByCategory	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-1	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	SearchProductList	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsername	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsernameAndPassword	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategory	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategoryList	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetItemListByProduct	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetItem	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetInventoryQuantity	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetLineItemsByOrderId	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrder	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrdersByUsername	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetProduct	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetProductListByCategory	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-2	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	SearchProductList	2	failed	2	failed	rejected
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategory	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetItem	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrder	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetProduct	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cb706197e76-claude-haiku-5-5-api-batch-3	cb706197e76	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	schema	external	SearchProductList	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsername	3	differs	3	differs	flagged error
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsernameAndPassword	3	differs	3	differs	flagged error
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItemListByProduct	3	differs	3	differs	flagged error
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItem	3	differs	3	differs	flagged error
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cd170618167-orm-convertor-2-5-1-tool-1	cd170618167	orm-convertor-2-5-1-tool	external/jpetstore-MyBatis	NHibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsername	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsernameAndPassword	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategory	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategoryList	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItemListByProduct	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItem	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetInventoryQuantity	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetLineItemsByOrderId	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrder	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrdersByUsername	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProduct	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProductListByCategory	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-1	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	SearchProductList	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsername	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsernameAndPassword	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategory	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategoryList	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItemListByProduct	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItem	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetInventoryQuantity	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetLineItemsByOrderId	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrder	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrdersByUsername	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProduct	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProductListByCategory	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-2	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	SearchProductList	3	agrees	3	agrees	correct
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsername	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetAccountByUsernameAndPassword	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategory	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetCategoryList	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItemListByProduct	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetItem	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetInventoryQuantity	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetLineItemsByOrderId	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrder	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetOrdersByUsername	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProduct	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	GetProductListByCategory	2	failed	2	failed	rejected
+cd170618167-claude-haiku-5-5-api-batch-3	cd170618167	claude-haiku-5-5-api-batch	external/jpetstore-MyBatis	NHibernate	no-schema	external	SearchProductList	2	failed	2	failed	rejected
+cc30e0502ec-orm-convertor-2-5-1-tool-1	cc30e0502ec	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	Dapper	schema	external		3		3		
+cc30e0502ec-claude-haiku-5-5-api-batch-1	cc30e0502ec	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	Dapper	schema	external		3		3		
+cc30e0502ec-claude-haiku-5-5-api-batch-2	cc30e0502ec	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	Dapper	schema	external		3		3		
+cc30e0502ec-claude-haiku-5-5-api-batch-3	cc30e0502ec	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	Dapper	schema	external		1		1		
+cfdafa33914-orm-convertor-2-5-1-tool-1	cfdafa33914	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	Dapper	no-schema	external		3		3		
+cfdafa33914-claude-haiku-5-5-api-batch-1	cfdafa33914	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	Dapper	no-schema	external		3		3		
+cfdafa33914-claude-haiku-5-5-api-batch-2	cfdafa33914	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	Dapper	no-schema	external		3		3		
+cfdafa33914-claude-haiku-5-5-api-batch-3	cfdafa33914	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	Dapper	no-schema	external		3		3		
+c09dd61bc48-orm-convertor-2-5-1-tool-1	c09dd61bc48	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	EFCore	schema	external		3		3		
+c09dd61bc48-claude-haiku-5-5-api-batch-1	c09dd61bc48	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EFCore	schema	external		3		3		
+c09dd61bc48-claude-haiku-5-5-api-batch-2	c09dd61bc48	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EFCore	schema	external		1		3		
+c09dd61bc48-claude-haiku-5-5-api-batch-3	c09dd61bc48	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EFCore	schema	external		3		3		
+c214a5202ed-orm-convertor-2-5-1-tool-1	c214a5202ed	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	EFCore	no-schema	external		3		3		
+c214a5202ed-claude-haiku-5-5-api-batch-1	c214a5202ed	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EFCore	no-schema	external		3		3		
+c214a5202ed-claude-haiku-5-5-api-batch-2	c214a5202ed	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EFCore	no-schema	external		3		3		
+c214a5202ed-claude-haiku-5-5-api-batch-3	c214a5202ed	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EFCore	no-schema	external		1		3		
+cb4c1cfec02-orm-convertor-2-5-1-tool-1	cb4c1cfec02	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	EclipseLink	schema	external		3		3		
+cb4c1cfec02-claude-haiku-5-5-api-batch-1	cb4c1cfec02	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EclipseLink	schema	external		3		3		
+cb4c1cfec02-claude-haiku-5-5-api-batch-2	cb4c1cfec02	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EclipseLink	schema	external		3		3		
+cb4c1cfec02-claude-haiku-5-5-api-batch-3	cb4c1cfec02	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EclipseLink	schema	external		3		3		
+c1104b4e1c8-orm-convertor-2-5-1-tool-1	c1104b4e1c8	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	EclipseLink	no-schema	external		3		3		
+c1104b4e1c8-claude-haiku-5-5-api-batch-1	c1104b4e1c8	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EclipseLink	no-schema	external		3		3		
+c1104b4e1c8-claude-haiku-5-5-api-batch-2	c1104b4e1c8	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EclipseLink	no-schema	external		3		3		
+c1104b4e1c8-claude-haiku-5-5-api-batch-3	c1104b4e1c8	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	EclipseLink	no-schema	external		2		2		
+cca15376304-orm-convertor-2-5-1-tool-1	cca15376304	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	MyBatis	schema	external		3		3		
+cca15376304-claude-haiku-5-5-api-batch-1	cca15376304	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	MyBatis	schema	external		3		3		
+cca15376304-claude-haiku-5-5-api-batch-2	cca15376304	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	MyBatis	schema	external		3		3		
+cca15376304-claude-haiku-5-5-api-batch-3	cca15376304	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	MyBatis	schema	external		3		3		
+c73f1316315-orm-convertor-2-5-1-tool-1	c73f1316315	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	MyBatis	no-schema	external		3		3		
+c73f1316315-claude-haiku-5-5-api-batch-1	c73f1316315	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	MyBatis	no-schema	external		3		3		
+c73f1316315-claude-haiku-5-5-api-batch-2	c73f1316315	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	MyBatis	no-schema	external		3		3		
+c73f1316315-claude-haiku-5-5-api-batch-3	c73f1316315	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	MyBatis	no-schema	external		3		3		
+c54ddf58c55-orm-convertor-2-5-1-tool-1	c54ddf58c55	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	NHibernate	schema	external		3		3		
+c54ddf58c55-claude-haiku-5-5-api-batch-1	c54ddf58c55	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	NHibernate	schema	external		3		3		
+c54ddf58c55-claude-haiku-5-5-api-batch-2	c54ddf58c55	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	NHibernate	schema	external		3		3		
+c54ddf58c55-claude-haiku-5-5-api-batch-3	c54ddf58c55	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	NHibernate	schema	external		2		2		
+cb724c14a7c-orm-convertor-2-5-1-tool-1	cb724c14a7c	orm-convertor-2-5-1-tool	external/keycloak-Hibernate	NHibernate	no-schema	external		3		3		
+cb724c14a7c-claude-haiku-5-5-api-batch-1	cb724c14a7c	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	NHibernate	no-schema	external		3		3		
+cb724c14a7c-claude-haiku-5-5-api-batch-2	cb724c14a7c	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	NHibernate	no-schema	external		3		3		
+cb724c14a7c-claude-haiku-5-5-api-batch-3	cb724c14a7c	claude-haiku-5-5-api-batch	external/keycloak-Hibernate	NHibernate	no-schema	external		2		2		

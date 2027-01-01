@@ -1,0 +1,45 @@
+{
+  "attempt": "cb62a5bcc52-claude-haiku-5-5-api-batch-1",
+  "cell": "cb62a5bcc52",
+  "input": "matrix/ScalarSubqueryAgainstABoundValue-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select shoporder0_.CompanyId as companyid1_1_, shoporder0_.OrderId as orderid2_1_, shoporder0_.CustomerId as customerid3_1_, shoporder0_.PlacedAt as placedat4_1_, shoporder0_.IsCancelled as iscancelled5_1_ from x_cb62a5bcc52_claude_haiku_5_5_api_batch_1.ShopOrders shoporder0_ where (select count(shoporderl1_.LineNumber) from x_cb62a5bcc52_claude_haiku_5_5_api_batch_1.ShopOrderLines shoporderl1_ where shoporderl1_.CompanyId=shoporder0_.CompanyId and shoporderl1_.OrderId=shoporder0_.OrderId)>=?",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

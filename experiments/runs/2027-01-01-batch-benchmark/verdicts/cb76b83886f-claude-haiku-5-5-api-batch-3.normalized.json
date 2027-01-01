@@ -1,0 +1,59 @@
+{
+  "attempt": "cb76b83886f-claude-haiku-5-5-api-batch-3",
+  "cell": "cb76b83886f",
+  "input": "benchmark/fiben-q215-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "HOLDING.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PERSON.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben215Result.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Fiben215.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "Fiben215.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Fiben.Fiben215Result is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben215",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT SUM(oHolding.HASCOUNT) AS AggResult1, oPerson.HASPERSONNAME AS oPerson_hasPersonName\nFROM x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.HOLDING oHolding\nINNER JOIN x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO=oListedSecurity.LISTEDSECURITYID\nINNER JOIN x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\nINNER JOIN x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY=oPerson.PERSONID\nWHERE oListedSecurity.HASLEGALNAME = 'Alphabet Inc.'\nGROUP BY oPerson.HASPERSONNAME\nHAVING SUM(oHolding.HASCOUNT) < (\n    SELECT SUM(oInnerHolding.HASCOUNT)\n    FROM x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.HOLDING oInnerHolding\n    INNER JOIN x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.LISTEDSECURITY oInnerListedSecurity ON oInnerHolding.REFERSTO=oInnerListedSecurity.LISTEDSECURITYID\n    INNER JOIN x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.FINANCIALSERVICEACCOUNT innerFinancialServiceAccount1 ON oInnerHolding.ISHELDBY=innerFinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_cb76b83886f_claude_haiku_5_5_api_batch_3_n.PERSON oInnerPerson ON innerFinancialServiceAccount1.ISOWNEDBY=oInnerPerson.PERSONID\n    WHERE oInnerListedSecurity.HASTICKERSYMBOL = 'MSFT'\n      AND oPerson.HASPERSONNAME = oInnerPerson.HASPERSONNAME\n)\n",
+      "seconds": 0.16,
+      "notes": []
+    }
+  ]
+}

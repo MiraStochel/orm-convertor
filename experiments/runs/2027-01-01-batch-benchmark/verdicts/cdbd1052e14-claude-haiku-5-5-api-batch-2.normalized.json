@@ -1,0 +1,53 @@
+{
+  "attempt": "cdbd1052e14-claude-haiku-5-5-api-batch-2",
+  "cell": "cdbd1052e14",
+  "input": "benchmark/fiben-q113-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALMARKET.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben113.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "fiben113.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALMARKET, LISTEDSECURITY, MONETARYAMOUNT, SECURITY"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben113",
+      "status": "failed",
+      "expected": 2021,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'HASAMOUNT'.\nError Code: 207\nCall: SELECT t0.HASAMOUNT, t1.HASTICKERSYMBOL, t1.HASLEGALNAME FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.MONETARYAMOUNT t0, x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t1 WHERE ((t0.HASAMOUNT > (SELECT t2.HASAMOUNT FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t2 WHERE (t2.HASTICKERSYMBOL = ?))) AND (t1.HASLASTTRADEDVALUE = t0.MONETARYAMOUNTID))\n\tbind => [ADBE]\nQuery: ReportQuery(referenceClass=LISTEDSECURITY sql=\"SELECT t0.HASAMOUNT, t1.HASTICKERSYMBOL, t1.HASLEGALNAME FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.MONETARYAMOUNT t0, x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t1 WHERE ((t0.HASAMOUNT > (SELECT t2.HASAMOUNT FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t2 WHERE (t2.HASTICKERSYMBOL = ?))) AND (t1.HASLASTTRADEDVALUE = t0.MONETARYAMOUNTID))\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'HASAMOUNT'.\nError Code: 207\nCall: SELECT t0.HASAMOUNT, t1.HASTICKERSYMBOL, t1.HASLEGALNAME FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.MONETARYAMOUNT t0, x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t1 WHERE ((t0.HASAMOUNT > (SELECT t2.HASAMOUNT FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t2 WHERE (t2.HASTICKERSYMBOL = ?))) AND (t1.HASLASTTRADEDVALUE = t0.MONETARYAMOUNTID))\n\tbind => [ADBE]\nQuery: ReportQuery(referenceClass=LISTEDSECURITY sql=\"SELECT t0.HASAMOUNT, t1.HASTICKERSYMBOL, t1.HASLEGALNAME FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.MONETARYAMOUNT t0, x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t1 WHERE ((t0.HASAMOUNT > (SELECT t2.HASAMOUNT FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t2 WHERE (t2.HASTICKERSYMBOL = ?))) AND (t1.HASLASTTRADEDVALUE = t0.MONETARYAMOUNTID))\") ---> SQLServerException: Invalid column name 'HASAMOUNT'.",
+      "sql": "SELECT t0.HASAMOUNT, t1.HASTICKERSYMBOL, t1.HASLEGALNAME FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.MONETARYAMOUNT t0, x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t1 WHERE ((t0.HASAMOUNT > (SELECT t2.HASAMOUNT FROM x_cdbd1052e14_claude_haiku_5_5_api_batch_2_n.LISTEDSECURITY t2 WHERE (t2.HASTICKERSYMBOL = ?))) AND (t1.HASLASTTRADEDVALUE = t0.MONETARYAMOUNTID))\n\tbind => [ADBE]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

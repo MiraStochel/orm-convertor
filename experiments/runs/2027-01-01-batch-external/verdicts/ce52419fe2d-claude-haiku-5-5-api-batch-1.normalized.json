@@ -1,0 +1,216 @@
+{
+  "attempt": "ce52419fe2d-claude-haiku-5-5-api-batch-1",
+  "cell": "ce52419fe2d",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "User.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Locale.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplate.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageTemplateRegion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageAccessRule.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersion.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageVersionBlock.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "PageDirectory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Role.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "GetUserForAuthenticationQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllActiveLocalesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageBlockTypeSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageDirectoryRoutesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageGroupMicroSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageGroupSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAllPageTemplateMicroSummariesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageAccessRuleSetByPageIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInheritedPageAccessRulesByPageIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryAccessByPageDirectoryIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInheritedPageDirectoryAccessRulesByPageDirectoryIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryEntityMicroSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryTreeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRegionsByPageVersionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlocksByPageVersionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionWithPageDetailsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRenderDetailsSpecificVersionQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRenderSummarySpecificVersionQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupPagesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupVersionsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupTemplatesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageRouteLookupAccessRulesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageTemplateDetailsByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockEntityMicroSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockRenderDetailsByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionBlockForUpdateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrderedPageVersionBlockIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionEntityMicroSummariesByIdRangeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageVersionSummariesByPageIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetRoleByRoleCodeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCurrentUserContactDetailsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageTagsByPageIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserForUpdateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserWithRoleAndCreatorByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserByEmailQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserMicroSummaryByUniqueUsernameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetUserEmailByIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetDraftPageVersionQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetPageDirectoryByIdQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

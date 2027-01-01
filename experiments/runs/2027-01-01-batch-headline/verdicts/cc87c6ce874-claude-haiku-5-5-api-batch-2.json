@@ -1,0 +1,61 @@
+{
+  "attempt": "cc87c6ce874-claude-haiku-5-5-api-batch-2",
+  "cell": "cc87c6ce874",
+  "input": "matrix/CaseNestedInAnElseInAProjection-Hibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select ol.LineNumber as LineNumber, case when ol.Quantity > 10 then 'bulk' else case when ol.Quantity > 5 then 'several' else 'single' end end as Volume from x_cc87c6ce874_claude_haiku_5_5_api_batch_2.ShopOrderLines ol",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

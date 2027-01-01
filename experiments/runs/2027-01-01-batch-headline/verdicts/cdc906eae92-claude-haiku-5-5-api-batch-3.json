@@ -1,0 +1,47 @@
+{
+  "attempt": "cdc906eae92-claude-haiku-5-5-api-batch-3",
+  "cell": "cdc906eae92",
+  "input": "matrix/CollectionParameterOverAnIntermediateResult-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 2,
+  "verdict": "not accepted",
+  "errors": [
+    "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.ShopCustomer, Shop not found ---> FileNotFoundException: Could not load file or assembly 'Shop, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n"
+  ],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "failed",
+      "expected": null,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "building the session factory: MappingException: Could not compile the mapping document: (string) ---> MappingException: persistent class Shop.ShopCustomer, Shop not found ---> FileNotFoundException: Could not load file or assembly 'Shop, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.\n",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    }
+  ]
+}

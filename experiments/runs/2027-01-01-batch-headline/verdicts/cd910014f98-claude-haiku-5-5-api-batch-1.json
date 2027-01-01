@@ -1,0 +1,61 @@
+{
+  "attempt": "cd910014f98-claude-haiku-5-5-api-batch-1",
+  "cell": "cd910014f98",
+  "input": "matrix/SubqueryWithAJoinAsTheRightSideOfIn-NHibernate",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 8,
+      "actual": 8,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId], ol.[Description], ol.[Quantity], ol.[UnitPrice]\nFROM [x_cd910014f98_claude_haiku_5_5_api_batch_1].[ShopOrderLines] AS ol\nWHERE ol.[ProductId] IN (\n    SELECT ol2.[ProductId]\n    FROM [x_cd910014f98_claude_haiku_5_5_api_batch_1].[ShopOrderLines] AS ol2\n    INNER JOIN [x_cd910014f98_claude_haiku_5_5_api_batch_1].[ShopOrders] AS o\n        ON o.[CompanyId] = ol2.[CompanyId] AND o.[OrderId] = ol2.[OrderId]\n    WHERE o.[CustomerId] > 1)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

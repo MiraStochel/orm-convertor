@@ -1,0 +1,61 @@
+{
+  "attempt": "c849b768e9c-claude-haiku-5-5-api-batch-2",
+  "cell": "c849b768e9c",
+  "input": "matrix/ScalarSubquery-MyBatis",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[CompanyId], ol.[OrderId], ol.[LineNumber], ol.[ProductId],\n       ol.[Description], ol.[Quantity], ol.[UnitPrice]\nFROM [x_c849b768e9c_claude_haiku_5_5_api_batch_2].[ShopOrderLines] AS ol\nWHERE ol.[UnitPrice] > (SELECT AVG(p.[UnitPrice]) FROM [x_c849b768e9c_claude_haiku_5_5_api_batch_2].[ShopProducts] AS p WHERE p.[UnitPrice] > 1)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

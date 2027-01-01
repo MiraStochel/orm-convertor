@@ -1,0 +1,37 @@
+{
+  "attempt": "cc804f30149-claude-haiku-5-5-api-batch-3",
+  "cell": "cc804f30149",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[LineNumber], [s].[Quantity]\nFROM [x_cc804f30149_claude_haiku_5_5_api_batch_3_n].[ShopOrderLines] AS [s]\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM [x_cc804f30149_claude_haiku_5_5_api_batch_3_n].[ShopOrderLines] AS [s0]\n    WHERE [s0].[ProductId] = [s].[ProductId] AND ([s0].[Quantity] > [s].[Quantity] OR ([s0].[Quantity] = [s].[Quantity] AND ([s0].[LineNumber] < [s].[LineNumber] OR ([s0].[LineNumber] = [s].[LineNumber] AND ([s0].[CompanyId] < [s].[CompanyId] OR ([s0].[CompanyId] = [s].[CompanyId] AND [s0].[OrderId] < [s].[OrderId])))))))",
+      "seconds": 0.19,
+      "notes": []
+    }
+  ]
+}

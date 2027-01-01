@@ -1,0 +1,65 @@
+{
+  "attempt": "c04662c06ba-claude-haiku-5-5-api-batch-3",
+  "cell": "c04662c06ba",
+  "input": "benchmark/ldbc-bi10-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person_knows_Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi10.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "ldbcBi10.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 7 classes: Message, Message_hasTag_Tag, Person, Person_knows_Person, Place, Tag, TagClass"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi10",
+      "status": "failed",
+      "expected": 100,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "PersistenceException: Exception [EclipseLink-4002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.DatabaseException\nInternal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: The multi-part identifier \"t10.Person2Id\" could not be bound.\nError Code: 4104\nCall: SELECT t0.Id, t1.Name, COUNT(DISTINCT(t2.Id)) FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t5, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t4, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t3, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message t2, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t1, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person t0 WHERE (((((((t4.Name = ?) AND (t0.Id <> ?)) AND (t0.Id IN (SELECT t6.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t6 WHERE (t6.Person1Id = ?)) OR t0.Id IN (SELECT t10.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t7 WHERE (t7.Person1Id = ?)))) AND t0.Id NOT IN (SELECT t8.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t8 WHERE (t8.Person1Id = ?))) AND t0.Id NOT IN (SELECT t16.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t9 WHERE (t9.Person1Id = ?))) AND EXISTS (SELECT ? FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.TagClass t11, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t10, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t12 WHERE (((t12.MessageId = t2.Id) AND (t11.Name = ?)) AND ((t10.Id = t12.TagId) AND (t11.Id = t10.TypeTagClassId))))) AND (((((t3.Id = t0.LocationCityId) AND (t4.Id = t3.PartOfPlaceId)) AND (t2.CreatorPersonId = t0.Id)) AND (t5.MessageId = t2.Id)) AND (t1.Id = t5.TagId))) GROUP BY t0.Id, t1.Name ORDER BY COUNT(DISTINCT(t2.Id)) DESC, t1.Name ASC, t0.Id ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [China, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 1, MusicalArtist, 0, 100]\nQuery: ReportQuery(referenceClass=Person sql=\"SELECT t0.Id, t1.Name, COUNT(DISTINCT(t2.Id)) FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t5, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t4, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t3, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message t2, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t1, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person t0 WHERE (((((((t4.Name = ?) AND (t0.Id <> ?)) AND (t0.Id IN (SELECT t6.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t6 WHERE (t6.Person1Id = ?)) OR t0.Id IN (SELECT t10.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t7 WHERE (t7.Person1Id = ?)))) AND t0.Id NOT IN (SELECT t8.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t8 WHERE (t8.Person1Id = ?))) AND t0.Id NOT IN (SELECT t16.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t9 WHERE (t9.Person1Id = ?))) AND EXISTS (SELECT ? FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.TagClass t11, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t10, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t12 WHERE (((t12.MessageId = t2.Id) AND (t11.Name = ?)) AND ((t10.Id = t12.TagId) AND (t11.Id = t10.TypeTagClassId))))) AND (((((t3.Id = t0.LocationCityId) AND (t4.Id = t3.PartOfPlaceId)) AND (t2.CreatorPersonId = t0.Id)) AND (t5.MessageId = t2.Id)) AND (t1.Id = t5.TagId))) GROUP BY t0.Id, t1.Name ORDER BY COUNT(DISTINCT(t2.Id)) DESC, t1.Name ASC, t0.Id ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\") ---> DatabaseException: Internal Exception: com.microsoft.sqlserver.jdbc.SQLServerException: The multi-part identifier \"t10.Person2Id\" could not be bound.\nError Code: 4104\nCall: SELECT t0.Id, t1.Name, COUNT(DISTINCT(t2.Id)) FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t5, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t4, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t3, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message t2, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t1, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person t0 WHERE (((((((t4.Name = ?) AND (t0.Id <> ?)) AND (t0.Id IN (SELECT t6.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t6 WHERE (t6.Person1Id = ?)) OR t0.Id IN (SELECT t10.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t7 WHERE (t7.Person1Id = ?)))) AND t0.Id NOT IN (SELECT t8.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t8 WHERE (t8.Person1Id = ?))) AND t0.Id NOT IN (SELECT t16.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t9 WHERE (t9.Person1Id = ?))) AND EXISTS (SELECT ? FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.TagClass t11, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t10, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t12 WHERE (((t12.MessageId = t2.Id) AND (t11.Name = ?)) AND ((t10.Id = t12.TagId) AND (t11.Id = t10.TypeTagClassId))))) AND (((((t3.Id = t0.LocationCityId) AND (t4.Id = t3.PartOfPlaceId)) AND (t2.CreatorPersonId = t0.Id)) AND (t5.MessageId = t2.Id)) AND (t1.Id = t5.TagId))) GROUP BY t0.Id, t1.Name ORDER BY COUNT(DISTINCT(t2.Id)) DESC, t1.Name ASC, t0.Id ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [China, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 1, MusicalArtist, 0, 100]\nQuery: ReportQuery(referenceClass=Person sql=\"SELECT t0.Id, t1.Name, COUNT(DISTINCT(t2.Id)) FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t5, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t4, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t3, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message t2, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t1, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person t0 WHERE (((((((t4.Name = ?) AND (t0.Id <> ?)) AND (t0.Id IN (SELECT t6.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t6 WHERE (t6.Person1Id = ?)) OR t0.Id IN (SELECT t10.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t7 WHERE (t7.Person1Id = ?)))) AND t0.Id NOT IN (SELECT t8.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t8 WHERE (t8.Person1Id = ?))) AND t0.Id NOT IN (SELECT t16.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t9 WHERE (t9.Person1Id = ?))) AND EXISTS (SELECT ? FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.TagClass t11, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t10, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t12 WHERE (((t12.MessageId = t2.Id) AND (t11.Name = ?)) AND ((t10.Id = t12.TagId) AND (t11.Id = t10.TypeTagClassId))))) AND (((((t3.Id = t0.LocationCityId) AND (t4.Id = t3.PartOfPlaceId)) AND (t2.CreatorPersonId = t0.Id)) AND (t5.MessageId = t2.Id)) AND (t1.Id = t5.TagId))) GROUP BY t0.Id, t1.Name ORDER BY COUNT(DISTINCT(t2.Id)) DESC, t1.Name ASC, t0.Id ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\") ---> SQLServerException: The multi-part identifier \"t10.Person2Id\" could not be bound. ---> next SQLServerException: The multi-part identifier \"t16.Person2Id\" could not be bound.",
+      "sql": "SELECT t0.Id, t1.Name, COUNT(DISTINCT(t2.Id)) FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t5, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t4, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Place t3, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message t2, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t1, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person t0 WHERE (((((((t4.Name = ?) AND (t0.Id <> ?)) AND (t0.Id IN (SELECT t6.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t6 WHERE (t6.Person1Id = ?)) OR t0.Id IN (SELECT t10.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t7 WHERE (t7.Person1Id = ?)))) AND t0.Id NOT IN (SELECT t8.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t8 WHERE (t8.Person1Id = ?))) AND t0.Id NOT IN (SELECT t16.Person2Id FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Person_knows_Person t9 WHERE (t9.Person1Id = ?))) AND EXISTS (SELECT ? FROM x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.TagClass t11, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Tag t10, x_c04662c06ba_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag t12 WHERE (((t12.MessageId = t2.Id) AND (t11.Name = ?)) AND ((t10.Id = t12.TagId) AND (t11.Id = t10.TypeTagClassId))))) AND (((((t3.Id = t0.LocationCityId) AND (t4.Id = t3.PartOfPlaceId)) AND (t2.CreatorPersonId = t0.Id)) AND (t5.MessageId = t2.Id)) AND (t1.Id = t5.TagId))) GROUP BY t0.Id, t1.Name ORDER BY COUNT(DISTINCT(t2.Id)) DESC, t1.Name ASC, t0.Id ASC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY\n\tbind => [China, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 4398046513938, 1, MusicalArtist, 0, 100]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

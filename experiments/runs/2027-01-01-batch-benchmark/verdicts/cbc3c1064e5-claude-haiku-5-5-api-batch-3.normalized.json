@@ -1,0 +1,53 @@
+{
+  "attempt": "cbc3c1064e5-claude-haiku-5-5-api-batch-3",
+  "cell": "cbc3c1064e5",
+  "input": "benchmark/fiben-q161-Dapper",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALSERVICEACCOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "HOLDING.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PERSON.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben161.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "Fiben161.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 4 classes: FINANCIALSERVICEACCOUNT, HOLDING, LISTEDSECURITY, PERSON"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben161",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT COUNT(oOuterPerson.HASPERSONNAME) AS AggResult1\nFROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_3_n.PERSON oOuterPerson\nWHERE oOuterPerson.HASPERSONNAME IN(\n    SELECT oPerson.HASPERSONNAME AS oPerson_hasPersonName\n    FROM x_cbc3c1064e5_claude_haiku_5_5_api_batch_3_n.HOLDING oHolding\n    INNER JOIN x_cbc3c1064e5_claude_haiku_5_5_api_batch_3_n.LISTEDSECURITY oListedSecurity ON oHolding.REFERSTO=oListedSecurity.LISTEDSECURITYID\n    INNER JOIN x_cbc3c1064e5_claude_haiku_5_5_api_batch_3_n.FINANCIALSERVICEACCOUNT FinancialServiceAccount1 ON oHolding.ISHELDBY=FinancialServiceAccount1.FINANCIALSERVICEACCOUNTID\n    INNER JOIN x_cbc3c1064e5_claude_haiku_5_5_api_batch_3_n.PERSON oPerson ON FinancialServiceAccount1.ISOWNEDBY=oPerson.PERSONID\n    GROUP BY oPerson.HASPERSONNAME,oListedSecurity.HASTICKERSYMBOL,oListedSecurity.HASLEGALNAME\n    HAVING SUM(oHolding.HASCOUNT) < 100.0)",
+      "seconds": 1.2,
+      "notes": []
+    }
+  ]
+}

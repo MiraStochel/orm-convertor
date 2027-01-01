@@ -1,0 +1,41 @@
+{
+  "attempt": "c25553e3ec1-claude-haiku-5-5-api-batch-3",
+  "cell": "c25553e3ec1",
+  "input": "matrix/BestRowPerGroup-Dapper",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT r.ProductId AS ProductId, r.LineNumber AS LineNumber, r.Quantity AS Quantity\nFROM (\n    SELECT ol.ProductId AS ProductId, ol.LineNumber AS LineNumber, ol.Quantity AS Quantity,\n           ROW_NUMBER() OVER (PARTITION BY ol.ProductId ORDER BY ol.Quantity DESC, ol.LineNumber ASC) AS RowNumber\n    FROM [x_c25553e3ec1_claude_haiku_5_5_api_batch_3_n].[ShopOrderLines] AS ol\n) AS r\nWHERE r.RowNumber = 1\n",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

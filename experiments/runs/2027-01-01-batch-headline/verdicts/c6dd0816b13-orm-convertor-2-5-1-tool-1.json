@@ -1,0 +1,61 @@
+{
+  "attempt": "c6dd0816b13-orm-convertor-2-5-1-tool-1",
+  "cell": "c6dd0816b13",
+  "input": "matrix/ListAggregationOverACorrelatedSubquery-Dapper",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [s].[ProductId], [s].[ProductName], (\n    SELECT MAX([s2].[c])\n    FROM (\n        SELECT COALESCE(STRING_AGG([s1].[Description], N'; ') WITHIN GROUP (ORDER BY [s1].[LineNumber]), N'') AS [c]\n        FROM (\n            SELECT [s0].[LineNumber], [s0].[Description], 1 AS [Key]\n            FROM [x_c6dd0816b13_orm_convertor_2_5_1_tool_1].[ShopOrderLines] AS [s0]\n            WHERE [s0].[ProductId] = [s].[ProductId] AND [s0].[Quantity] > 2\n        ) AS [s1]\n        GROUP BY [s1].[Key]\n    ) AS [s2]) AS [Descriptions]\nFROM [x_c6dd0816b13_orm_convertor_2_5_1_tool_1].[ShopProducts] AS [s]\nWHERE [s].[UnitPrice] > 20.0",
+      "seconds": 0.03,
+      "notes": []
+    }
+  ]
+}

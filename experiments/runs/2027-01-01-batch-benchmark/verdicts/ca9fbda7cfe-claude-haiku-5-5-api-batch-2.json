@@ -1,0 +1,53 @@
+{
+  "attempt": "ca9fbda7cfe-claude-haiku-5-5-api-batch-2",
+  "cell": "ca9fbda7cfe",
+  "input": "benchmark/fiben-q46-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FINANCIALMARKET.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LISTEDSECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "MONETARYAMOUNT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "SECURITY.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben46.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben46.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben46",
+      "status": "agrees",
+      "expected": 1548,
+      "actual": 1548,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT MIN(oMonetaryAmount.HASAMOUNT) AS AggResult1, oListedSecurity.HASLEGALNAME AS oListedSecurity_hasLegalName\nFROM [x_ca9fbda7cfe_claude_haiku_5_5_api_batch_2].[LISTEDSECURITY] oListedSecurity\nINNER JOIN [x_ca9fbda7cfe_claude_haiku_5_5_api_batch_2].[MONETARYAMOUNT] oMonetaryAmount ON oListedSecurity.HASLASTTRADEDVALUE=oMonetaryAmount.MONETARYAMOUNTID\nINNER JOIN [x_ca9fbda7cfe_claude_haiku_5_5_api_batch_2].[SECURITY] Security1 ON oListedSecurity.LISTEDSECURITYID=Security1.SECURITYID\nINNER JOIN [x_ca9fbda7cfe_claude_haiku_5_5_api_batch_2].[FINANCIALMARKET] oFinancialMarket ON Security1.ISTRADEDON=oFinancialMarket.FINANCIALMARKETID\nWHERE oFinancialMarket.HASNAME = 'NYSE'\nGROUP BY oListedSecurity.HASLEGALNAME",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

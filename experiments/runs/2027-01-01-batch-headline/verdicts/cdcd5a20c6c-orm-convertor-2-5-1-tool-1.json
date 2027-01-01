@@ -1,0 +1,37 @@
+{
+  "attempt": "cdcd5a20c6c-orm-convertor-2-5-1-tool-1",
+  "cell": "cdcd5a20c6c",
+  "input": "matrix/CaseInAProjection-MyBatis",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindResultQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 0 classes: "],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.LineNumber AS LineNumber, CASE WHEN ol.Quantity > 5 THEN 'bulk' ELSE 'single' END AS Volume\nFROM x_cdcd5a20c6c_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

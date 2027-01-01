@@ -1,0 +1,325 @@
+{
+  "attempt": "cbbed772bc3-claude-haiku-5-5-api-batch-1",
+  "cell": "cbbed772bc3",
+  "input": "external/jpetstore-MyBatis",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "BannerData.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Category.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Inventory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Item.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LineItemId.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Order.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Product.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Sequence.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetAccountByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAccountByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetCategoryList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetCategoryList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetItemListByProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetItem.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetItem.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrder.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetOrder.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProduct.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetProduct.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetProductListByCategory.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "SearchProductList.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "SearchProductList.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetSequence.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "GetSequence.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 9 classes: Account, BannerData, Category, Inventory, Item, LineItem, Order, Product, Sequence"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.userid, t1.userid, t2.username, t0.favcategory, t3.favcategory, t1.addr1, t1.addr2, t3.bannername, t0.banneropt, t1.city, t1.country, t1.email, t1.firstname, t0.langpref, t1.lastname, t0.mylistopt, t2.password, t1.phone, t1.state, t1.status, t1.zip FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.bannerdata t3, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.signon t2, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.account t1, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.profile t0 WHERE (((((t0.userid = ?) AND (t2.password IS NOT NULL)) AND (t1.email IS NOT NULL)) AND EXISTS (SELECT ? FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.bannerdata t4 WHERE (t4.favcategory = t0.favcategory))) AND ((t3.favcategory = t0.favcategory) AND ((t2.username = t0.userid) AND (t1.userid = t0.userid))))\n\tbind => [j2ee, 1]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.userid, t1.userid, t2.username, t0.favcategory, t3.favcategory, t1.addr1, t1.addr2, t3.bannername, t0.banneropt, t1.city, t1.country, t1.email, t1.firstname, t0.langpref, t1.lastname, t0.mylistopt, t2.password, t1.phone, t1.state, t1.status, t1.zip FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.bannerdata t3, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.signon t2, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.account t1, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.profile t0 WHERE (((((t0.userid = ?) AND (t2.password = ?)) AND (t1.email IS NOT NULL)) AND EXISTS (SELECT ? FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.bannerdata t4 WHERE (t4.favcategory = t0.favcategory))) AND ((t3.favcategory = t0.favcategory) AND ((t2.username = t0.userid) AND (t1.userid = t0.userid))))\n\tbind => [ACID, ACID, 1]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT catid, descn, name FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.category WHERE (catid = ?)\n\tbind => [REPTILES]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT catid, descn, name FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.category",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.itemid, t1.itemid, t0.attr1, t0.attr2, t0.attr3, t0.attr4, t0.attr5, t0.listprice, t1.qty, t0.status, t0.supplier, t0.unitcost, t0.productid FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.item t0, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.inventory t1 WHERE ((t0.productid = ?) AND (t1.itemid = t0.itemid))\n\tbind => [K9-RT-02]\n;\nSELECT productid, category, descn, name FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.product WHERE (productid = ?)\n\tbind => [K9-RT-02]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.itemid, t1.itemid, t0.attr1, t0.attr2, t0.attr3, t0.attr4, t0.attr5, t0.listprice, t1.qty, t0.status, t0.supplier, t0.unitcost, t0.productid FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.item t0, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.inventory t1 WHERE (((t0.itemid = ?) AND (t1.qty IS NOT NULL)) AND (t1.itemid = t0.itemid))\n\tbind => [EST-14]\n;\nSELECT productid, category, descn, name FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.product WHERE (productid = ?)\n\tbind => [FL-DSH-01]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT qty FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.inventory WHERE (itemid = ?)\n\tbind => [EST-14]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT orderid, linenum, itemid, quantity, unitprice FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.lineitem WHERE (orderid = ?)\n\tbind => [1000]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.orderid, t1.orderid, t0.billaddr1, t0.billaddr2, t0.billcity, t0.billcountry, t0.billstate, t0.billtofirstname, t0.billtolastname, t0.billzip, t0.cardtype, t0.courier, t0.creditcard, t0.exprdate, t0.locale, t0.orderdate, t0.shipaddr1, t0.shipaddr2, t0.shipcity, t0.shipcountry, t0.shipstate, t0.shiptofirstname, t0.shiptolastname, t0.shipzip, t1.status, t0.totalprice, t0.userid FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.orders t0, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.orderstatus t1 WHERE (((t0.orderid = ?) AND (t1.status IS NOT NULL)) AND (t1.orderid = t0.orderid))\n\tbind => [1001]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.orderid, t1.orderid, t0.billaddr1, t0.billaddr2, t0.billcity, t0.billcountry, t0.billstate, t0.billtofirstname, t0.billtolastname, t0.billzip, t0.cardtype, t0.courier, t0.creditcard, t0.exprdate, t0.locale, t0.orderdate, t0.shipaddr1, t0.shipaddr2, t0.shipcity, t0.shipcountry, t0.shipstate, t0.shiptofirstname, t0.shiptolastname, t0.shipzip, t1.status, t0.totalprice, t0.userid FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.orders t0, x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.orderstatus t1 WHERE (((t0.userid = ?) AND (t1.status IS NOT NULL)) AND (t1.orderid = t0.orderid)) ORDER BY t0.orderdate\n\tbind => [j2ee]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.product WHERE (productid = ?)\n\tbind => [AV-CB-01]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.product WHERE (category = ?)\n\tbind => [DOGS]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT productid, category, descn, name FROM x_cbbed772bc3_claude_haiku_5_5_api_batch_1_n.product WHERE LOWER(name) LIKE ?\n\tbind => [%fish%]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

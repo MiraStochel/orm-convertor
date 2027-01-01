@@ -1,0 +1,37 @@
+{
+  "attempt": "cd308ff4b1d-claude-haiku-5-5-api-batch-3",
+  "cell": "cd308ff4b1d",
+  "input": "matrix/InListWithABoundValue-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT [ol].[CompanyId], [ol].[OrderId], [ol].[LineNumber], [ol].[ProductId], [ol].[Description], [ol].[Quantity], [ol].[UnitPrice]\nFROM [x_cd308ff4b1d_claude_haiku_5_5_api_batch_3_n].[ShopOrderLines] AS [ol]\nWHERE [ol].[ProductId] IN (1, 2, @extra)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

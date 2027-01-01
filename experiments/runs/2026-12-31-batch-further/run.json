@@ -433,7 +433,7 @@
           "made": "474 of 477 attempts ok and 3 truncated at the output cap, 60 of 60 second requests of repair ok, none failed or refused: 892 requests, 265 calls of check, 210 of search_documentation; 9.89 USD at the batch list price (schema 1.86, few-shot 1.84, docs 1.56, tools 4.07, repair 0.55), 19.78 USD at the standard list price"
         }
       ],
-      "billed": "The Console showed 8.24 USD for claude-haiku-5-5 on 2026-12-31, against 9.89 USD in the ledger. The ledger prices the 54 requests of more than 100 000 input tokens whole at the tier above of the price list, 3.89 USD more than at the base prices; how the vendor priced them is not known.",
+      "billed": "The Console showed 9.89 USD for claude-haiku-5-5, the cost in the ledger, read on 2027-01-01. A first reading on 2026-12-31 showed 8.24 USD. The ledger prices the 54 requests of more than 100 000 input tokens whole at the tier above of the price list, 3.89 USD more than at the base prices, and the vendor bills them so.",
       "judges": {
         "dotnet": "image experiments-judge-dotnet (sha256:77269198955e19f9765ed986f14f36ceb64047020ad7cc222105b329bac8c190), service judge-dotnet of judge/compose.yml",
         "java": "image experiments-judge-java (sha256:69a94a84bbc2034296e701c5f1f46151306124c373dddd0815c2508f74bf1b44), service judge-java of judge/compose.yml",

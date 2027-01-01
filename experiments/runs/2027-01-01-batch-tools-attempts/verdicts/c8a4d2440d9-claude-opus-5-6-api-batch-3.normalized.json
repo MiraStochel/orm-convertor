@@ -1,0 +1,147 @@
+{
+  "attempt": "c8a4d2440d9-claude-opus-5-6-api-batch-3",
+  "cell": "c8a4d2440d9",
+  "input": "untranslatable/EFCore-Dapper-U2",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCardPayments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductPage.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPremiumProducts.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindPaymentsOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomerIdsByEmail.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDiscontinuedProducts.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardPayments",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [PaymentId], [CustomerId], [Amount], [PaidAt], [CardLast4]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[Payments]\nWHERE [Discriminator] = N'M31' AND [Amount] >= @minAmount",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_1",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId], [DisplayName] AS [Name], [Email]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[ShopCustomers]\nWHERE [DisplayName] = @name",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByName_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId], [DisplayName] AS [Name], [Email]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[ShopCustomers]\nWHERE [DisplayName] = @name",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductPage",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[ShopProducts]\nORDER BY [ProductName], [ProductId]\nOFFSET @skip ROWS FETCH NEXT @take ROWS ONLY",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindPremiumProducts",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [7, "Caliper", "SKU-C7", 410.0000, false]
+      ],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[ShopProducts]\nWHERE [IsDiscontinued] = CAST(0 AS bit) AND [UnitPrice] >= @premiumThreshold",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindPaymentsOfCustomer",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [PaymentId], [CustomerId], [Amount], [PaidAt]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[Payments]\nWHERE [CustomerId] = @customerId\nORDER BY [PaidAt]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomerIdsByEmail",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [CustomerId]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[ShopCustomers]\nWHERE [Email] LIKE @pattern ESCAPE N'\\'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDiscontinuedProducts",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\nFROM [x_c8a4d2440d9_claude_opus_5_6_api_batch_3_n].[ShopProducts]\nWHERE [IsDiscontinued] = CAST(1 AS bit)",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

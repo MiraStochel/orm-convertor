@@ -1,0 +1,121 @@
+{
+  "attempt": "cae7308daea-claude-opus-5-6-api-batch-3",
+  "cell": "cae7308daea",
+  "input": "adversarial-model/NHibernate-EclipseLink-MF1",
+  "target": "EclipseLink",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProduct.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopUser.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Char6Converter.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FindProductVersions.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "findProductVersions.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindUserByKey.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "findUserByKey.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindItemCodes.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "findItemCodes.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "FindNicknames.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "findNicknames.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 6 classes: Char6Converter, ShopCustomer, ShopItem, ShopProduct, ShopProfile, ShopUser"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindProductVersions",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ProductId, Version FROM x_cae7308daea_claude_opus_5_6_api_batch_3.ShopProducts",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindUserByKey",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT UserId, Login FROM \"x_cae7308daea_claude_opus_5_6_api_batch_3\".\"User\" WHERE (\"Key\" = ?)\n\tbind => [k-200]",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindItemCodes",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ItemId, Code FROM x_cae7308daea_claude_opus_5_6_api_batch_3.ShopItems",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t0.Name, t1.Nickname FROM x_cae7308daea_claude_opus_5_6_api_batch_3.ShopCustomers t0, x_cae7308daea_claude_opus_5_6_api_batch_3.ShopProfiles t1 WHERE (t1.CustomerId = t0.CustomerId)",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

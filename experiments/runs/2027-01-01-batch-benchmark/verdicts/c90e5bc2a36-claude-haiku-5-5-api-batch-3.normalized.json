@@ -1,0 +1,65 @@
+{
+  "attempt": "c90e5bc2a36-claude-haiku-5-5-api-batch-3",
+  "cell": "c90e5bc2a36",
+  "input": "benchmark/ldbc-bi3-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Forum.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Person.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Place.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "TagClass.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi3.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi3.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi3",
+      "status": "agrees",
+      "expected": 20,
+      "actual": 20,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (20) f.Id AS ForumId, f.Title AS ForumTitle, f.CreationDate AS ForumCreationDate,\n       f.ModeratorPersonId AS PersonId, COUNT(DISTINCT m.Id) AS MessageCount\nFROM x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.Place AS co\nJOIN x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.Place AS ci ON ci.PartOfPlaceId = co.Id\nJOIN x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.Person AS p ON p.LocationCityId = ci.Id\nJOIN x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.Forum AS f ON f.ModeratorPersonId = p.Id\nJOIN x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.Message AS m ON m.ContainerForumId = f.Id\nJOIN x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag AS mt ON mt.MessageId = m.Id\nJOIN x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.Tag AS t ON t.Id = mt.TagId\nJOIN x_c90e5bc2a36_claude_haiku_5_5_api_batch_3_n.TagClass AS tc ON tc.Id = t.TypeTagClassId\nWHERE co.Name = ? AND tc.Name = ?\nGROUP BY f.Id, f.Title, f.CreationDate, f.ModeratorPersonId\nORDER BY MessageCount DESC, f.Id ASC",
+      "seconds": 0.47,
+      "notes": []
+    }
+  ]
+}

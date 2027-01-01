@@ -1,0 +1,37 @@
+{
+  "attempt": "c665fcd28fa-orm-convertor-2-5-1-tool-1",
+  "cell": "c665fcd28fa",
+  "input": "matrix/OrderingByAnUnprojectedKeyUnderASlice-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (3) p.ProductName AS ProductName, COUNT(*) AS Lines\nFROM x_c665fcd28fa_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol\nINNER JOIN x_c665fcd28fa_orm_convertor_2_5_1_tool_1.ShopProducts p ON p.ProductId = ol.ProductId\nGROUP BY p.ProductId, p.ProductName\nORDER BY Lines DESC, p.ProductId ASC",
+      "seconds": 0.11,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "ce1a0b41d0c-claude-haiku-5-5-api-batch-3",
+  "cell": "ce1a0b41d0c",
+  "input": "matrix/OuterJoinWithAFilterInOn-Dapper",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductName AS ProductName, ol.Description AS Description\nFROM x_ce1a0b41d0c_claude_haiku_5_5_api_batch_3_n.ShopProducts AS p\nLEFT JOIN x_ce1a0b41d0c_claude_haiku_5_5_api_batch_3_n.ShopOrderLines AS ol ON ol.ProductId = p.ProductId AND ol.Quantity > 5",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

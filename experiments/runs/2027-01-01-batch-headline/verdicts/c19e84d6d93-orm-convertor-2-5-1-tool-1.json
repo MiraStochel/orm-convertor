@@ -1,0 +1,37 @@
+{
+  "attempt": "c19e84d6d93-orm-convertor-2-5-1-tool-1",
+  "cell": "c19e84d6d93",
+  "input": "matrix/JoinOverTwoColumns-Dapper",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "FindResultQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.Description AS Text, o.CustomerId AS CustomerId\nFROM x_c19e84d6d93_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol\nINNER JOIN x_c19e84d6d93_orm_convertor_2_5_1_tool_1.ShopOrders o ON o.CompanyId = ol.CompanyId AND o.OrderId = ol.OrderId\nWHERE o.CustomerId > 0",
+      "seconds": 0.1,
+      "notes": []
+    }
+  ]
+}

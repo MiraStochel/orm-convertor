@@ -1,0 +1,61 @@
+{
+  "attempt": "ce4947da5d8-claude-haiku-5-5-api-batch-1",
+  "cell": "ce4947da5d8",
+  "input": "matrix/CrossJoinWithTheConditionInWhere-NHibernate",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 7,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.[Description] AS [Text],\n       o.[CustomerId] AS [CustomerId]\nFROM [x_ce4947da5d8_claude_haiku_5_5_api_batch_1_n].[ShopOrderLines] AS ol,\n     [x_ce4947da5d8_claude_haiku_5_5_api_batch_1_n].[ShopOrders] AS o\nWHERE o.[CompanyId] = ol.[CompanyId]\n  AND o.[OrderId] = ol.[OrderId]\n  AND o.[CustomerId] > 0",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -109,7 +109,7 @@ The inputs lack a fact, so no producer can be wholly correct. A query that refus
 - **The loop costs 2.2 times `schema`,** 3.8 requests an attempt and ten times the input. Over `adversarial-model` it is 4.6 times, 1.47 against 0.32 USD, for 48 correct attempts against 14: 3 cents a correct attempt against 2.
 - **`schema` with `repair` costs 2.41 USD,** 1.3 times `schema`, and over `adversarial-model` 0.59 USD for 34 correct attempts.
 - **The three attempts over `external` take most of one request:** 1.36 of the 1.86 USD of `schema`. Three attempts of `cofoundry-EFCore` into EclipseLink, one in each of `schema`, `few-shot` and `docs`, wrote 128 000 output tokens to the cap, 0.19 USD each.
-- **Long prompts are a third of the bill.** The ledger prices a request of more than 100 000 input tokens whole at the higher prices of the model: 54 of the 892 requests, 3.89 of the 9.89 USD. The Console showed 8.24 USD for the model; how the vendor priced these requests is not known.
+- **Long prompts are a third of the bill.** The ledger prices a request of more than 100 000 input tokens whole at the higher prices of the model: 54 of the 892 requests, 3.89 of the 9.89 USD. The Console showed 9.89 USD for the model: the vendor bills them the same way.
 - The first round took 74 minutes for its fifteen batches, the checks between them included; the batch of 469 requests ended within eight minutes.
 
 ## Beside the other runs

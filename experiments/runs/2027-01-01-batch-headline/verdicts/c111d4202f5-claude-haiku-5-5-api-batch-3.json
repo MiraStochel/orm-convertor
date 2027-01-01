@@ -1,0 +1,65 @@
+{
+  "attempt": "c111d4202f5-claude-haiku-5-5-api-batch-3",
+  "cell": "c111d4202f5",
+  "input": "matrix/ScalarParameter-Hibernate",
+  "target": "EFCore",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.ShopOrder+CustomerOrderId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLine+OrderLineId is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.ShopOrderLineAllocation+OrderLineAllocationId is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "DECLARE @minQuantity int = 5;\n\nSELECT [s].[CompanyId], [s].[OrderId], [s].[LineNumber], [s].[Description], [s].[ProductId], [s].[Quantity], [s].[UnitPrice]\nFROM [x_c111d4202f5_claude_haiku_5_5_api_batch_3].[ShopOrderLines] AS [s]\nWHERE [s].[Quantity] >= @minQuantity",
+      "seconds": 0.04,
+      "notes": []
+    }
+  ]
+}

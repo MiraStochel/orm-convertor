@@ -1,0 +1,57 @@
+{
+  "attempt": "ce0765f0eb7-claude-haiku-5-5-api-batch-3",
+  "cell": "ce0765f0eb7",
+  "input": "benchmark/fiben-q224-Dapper",
+  "target": "MyBatis",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "CORPORATION.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTOFFINANCIALSTATEMENT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ELEMENTSOFFINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "EXPENSE.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "FINANCIALREPORT.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Fiben224.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Fiben224.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "Fiben224",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT oElementOfFinancialStatement.HASMETRICYEARFISCAL AS oEXPENSE_hasMetricYearFiscal, oElementOfFinancialStatement.HASMETRICVALUE AS oEXPENSE_hasMetricValue, oElementOfFinancialStatement.HASMETRICSTARTQUARTER AS oElementOfFinancialStatement_hasMetricStartQuarter, oCorporation.HASLEGALNAME AS oCorporation_hasLegalName\nFROM x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.EXPENSE oEXPENSE\nINNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.ELEMENTOFFINANCIALSTATEMENT oElementOfFinancialStatement ON oEXPENSE.EXPENSEID=oElementOfFinancialStatement.ELEMENTOFFINANCIALSTATEMENTID\nINNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.ELEMENTSOFFINANCIALREPORT ElementsOfFinancialReport1 ON oElementOfFinancialStatement.ELEMENTOFFINANCIALSTATEMENTID=ElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\nINNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.FINANCIALREPORT FinancialReport1 ON ElementsOfFinancialReport1.ISMEMBEROF=FinancialReport1.FINANCIALREPORTID\nINNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.CORPORATION oCorporation ON FinancialReport1.ISPROVIDEDBY=oCorporation.CORPORATIONID\nWHERE oElementOfFinancialStatement.APPLICABLEPERIOD = 'yearly'\n  AND oElementOfFinancialStatement.HASMETRICYEARFISCAL >= 2019\n  AND oElementOfFinancialStatement.HASMETRICYEARFISCAL <= 2019\n  AND oElementOfFinancialStatement.HASMETRICYEARFISCAL > (\n    SELECT AVG(innerElementOfFinancialStatement1.HASMETRICVALUE) AS innerAggResult1\n    FROM x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.EXPENSE oInnerEXPENSE\n    INNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.ELEMENTOFFINANCIALSTATEMENT innerElementOfFinancialStatement1 ON oInnerEXPENSE.EXPENSEID=innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID\n    INNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.ELEMENTSOFFINANCIALREPORT innerElementsOfFinancialReport1 ON innerElementOfFinancialStatement1.ELEMENTOFFINANCIALSTATEMENTID=innerElementsOfFinancialReport1.ELEMENTSOFFINANCIALREPORTID\n    INNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.FINANCIALREPORT innerFinancialReport1 ON innerElementsOfFinancialReport1.ISMEMBEROF=innerFinancialReport1.FINANCIALREPORTID\n    INNER JOIN x_ce0765f0eb7_claude_haiku_5_5_api_batch_3.CORPORATION oInnerCorporation ON innerFinancialReport1.ISPROVIDEDBY=oInnerCorporation.CORPORATIONID\n    WHERE innerElementOfFinancialStatement1.APPLICABLEPERIOD = 'yearly'\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL >= 2017\n      AND innerElementOfFinancialStatement1.HASMETRICYEARFISCAL <= 2019\n      AND oCorporation.HASLEGALNAME = oInnerCorporation.HASLEGALNAME\n)",
+      "seconds": 0.8,
+      "notes": []
+    }
+  ]
+}

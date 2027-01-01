@@ -1,0 +1,45 @@
+{
+  "attempt": "c90220d89fe-claude-haiku-5-5-api-batch-3",
+  "cell": "c90220d89fe",
+  "input": "matrix/SetOperationChain-EFCore",
+  "target": "NHibernate",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindResult.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindResult.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindResult",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT u.[Text]\nFROM (\n    SELECT ol.Description AS [Text]\n    FROM x_c90220d89fe_claude_haiku_5_5_api_batch_3.ShopOrderLines ol\n    WHERE ol.Quantity > 5\n    UNION\n    SELECT p.ProductName\n    FROM x_c90220d89fe_claude_haiku_5_5_api_batch_3.ShopProducts p\n    WHERE p.UnitPrice > 100\n) u\nEXCEPT\nSELECT p2.ProductName\nFROM x_c90220d89fe_claude_haiku_5_5_api_batch_3.ShopProducts p2\nWHERE p2.UnitPrice < 20",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "protocol": "2",
+  "created": "2027-01-01",
+  "commit": "bfb3493903a32e44a7bfcb0175abda0c0aadbe21",
+  "treeClean": true,
+  "isRehearsal": false,
+  "templates": {
+    "schema": "schema-2"
+  },
+  "attemptsPerCell": 3,
+  "attemptsOf": {
+    "orm-convertor-2-5-1-tool": 1
+  },
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "seed": 20261218,
+  "sampling": {
+    "draw": "per stratum: pairs sorted ordinally, Fisher-Yates with SplitMix64 seeded by the SHA-256 of `<seed>|<population>|<stratum>`, the first `quota` pairs",
+    "strata": [
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|FIBEN nested, type A",
+        "size": 52,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|FIBEN nested, type J",
+        "size": 22,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|FIBEN nested, type JA",
+        "size": 20,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|FIBEN nested, type N",
+        "size": 44,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|FIBEN non-nested",
+        "size": 140,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|LDBC SNB business intelligence",
+        "size": 36,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|LDBC SNB interactive complex",
+        "size": 26,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|LDBC SNB interactive short",
+        "size": 14,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>dotnet|SEDE",
+        "size": 550,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|FIBEN nested, type A",
+        "size": 78,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|FIBEN nested, type J",
+        "size": 33,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|FIBEN nested, type JA",
+        "size": 30,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|FIBEN nested, type N",
+        "size": 66,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|FIBEN non-nested",
+        "size": 210,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|LDBC SNB business intelligence",
+        "size": 54,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|LDBC SNB interactive complex",
+        "size": 39,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|LDBC SNB interactive short",
+        "size": 21,
+        "quota": 5,
+        "drawn": 5
+      },
+      {
+        "population": "benchmark",
+        "stratum": "benchmark query|dotnet>java|SEDE",
+        "size": 825,
+        "quota": 5,
+        "drawn": 5
+      }
+    ]
+  },
+  "producers": [
+    "orm-convertor-2-5-1-tool",
+    "claude-haiku-5-5-api-batch"
+  ],
+  "producerSettings": {
+    "orm-convertor-2-5-1-tool": {
+      "note": "The tool at the release 2.5.1, through its HTTP interface: two containers of the image tool/compose.yml builds from the release commit of the public repository, which EXPERIMENTS_TOOL_COMMIT names (producers/README.md, The build of the instances), the first with its catalog on the database ExperimentsCatalog of the SQL Server of the judges, which the variable below names for the driver, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns, and restarts a container with docker for --cold. The machine block is the site's: 30 W is an upper bound of the power draw of the machine under load (producers/README.md, The machine rate), and 0.2 USD per kWh is its price of electricity. extra.wholeFiles asks for every query as a whole file with its namespace, its imports and a type around the method.",
+      "key": "orm-convertor-2-5-1-tool",
+      "kind": "tool",
+      "channel": "tool",
+      "protocol": "orm-convertor-http",
+      "url": "http://localhost:5072/orm",
+      "version": "2.5.1",
+      "machine": {
+        "watts": 30,
+        "usdPerKwh": 0.2
+      },
+      "extra": {
+        "wholeFiles": true,
+        "urlNoSchema": "http://localhost:5073/orm",
+        "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",
+        "catalogSchema": "exp",
+        "readyUrl": "http://localhost:5072/orm/required-content",
+        "readyUrlNoSchema": "http://localhost:5073/orm/required-content",
+        "stopCommand": [
+          "docker",
+          "stop",
+          "experiments-tool-schema"
+        ],
+        "startCommand": [
+          "docker",
+          "start",
+          "experiments-tool-schema"
+        ],
+        "stopCommandNoSchema": [
+          "docker",
+          "stop",
+          "experiments-tool-no-schema"
+        ],
+        "startCommandNoSchema": [
+          "docker",
+          "start",
+          "experiments-tool-no-schema"
+        ],
+        "timeoutSeconds": 600
+      }
+    },
+    "claude-haiku-5-5-api-batch": {
+      "note": "Claude Haiku 5.5 over the Message Batches API under an API key: the request of claude-haiku-5-5-api, sent in a batch at half its price. A row has no time (METHODOLOGY 5.5, 7). Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model, effort high, adaptive thinking. No temperature: the API version below rejects the field on every model, and the run records the temperature as the default. The model id is a pinned snapshot. The training cutoff is the training data cutoff the vendor states (month). Prices: list prices of the Claude API for batches per million tokens, read on the date below. Haiku 5.5 is priced by the length of the prompt: a request of more than 100 000 tokens of input is priced at the tier `above`, as a whole. A refusal by the model's classifier is a reply; no fallback model is named.",
+      "key": "claude-haiku-5-5-api-batch",
+      "kind": "model",
+      "channel": "api-batch",
+      "protocol": "anthropic-batch",
+      "url": "https://api.anthropic.com",
+      "model": "claude-haiku-5-5",
+      "version": "claude-haiku-5-5",
+      "trainingCutoff": "2026-06",
+      "maxTokens": 128000,
+      "effort": "high",
+      "apiKeyVariable": "ANTHROPIC_API_KEY",
+      "prices": {
+        "date": "2026-12-28",
+        "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "usdPerMillionIn": 0.05,
+        "usdPerMillionOut": 0.25,
+        "above": {
+          "inputTokens": 100000,
+          "usdPerMillionIn": 0.25,
+          "usdPerMillionOut": 1.25
+        }
+      },
+      "extra": {
+        "anthropicVersion": "2026-10-21",
+        "thinking": {
+          "type": "adaptive"
+        },
+        "maxToolCalls": 10
+      }
+    }
+  },
+  "assistance": [
+    "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2027-01-01",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power; Docker VM with 4 processors and 11.7 GiB",
+      "tool": {
+        "producer": "orm-convertor-2-5-1-tool",
+        "version": "2.5.1",
+        "commit": "0f407fdcadc16f17336d77249e1ead721a4521b0",
+        "build": "image experiments-tool:2.5.1 (sha256:a30bbe17af9f3686ba338f5366bad9c1feedf482d798bf617086914126ee743c) built by tool/compose.yml from the release commit of the public repository",
+        "instances": "two containers of tool/compose.yml: tool-schema with its catalog in ExperimentsCatalog on the SQL Server of the judges, tool-no-schema without a catalog",
+        "attempts": "2027-01-01T02:16Z to 2027-01-01T02:23Z, before the attempts of a model, with --cold"
+      },
+      "models": [
+        {
+          "producer": "claude-haiku-5-5-api-batch",
+          "driver": "attempt 1.0.0, protocol anthropic-batch: the attempts of a call at once, their waiting requests as one batch a round, the tools check and search_documentation run one at a time between two rounds, the thinking blocks of a turn sent back unchanged",
+          "endpoint": "the Message Batches API of the vendor (https://api.anthropic.com/v1/messages/batches), API version 2026-10-21; every result names the model claude-haiku-5-5",
+          "attempts": "2027-01-01T04:23Z to 2027-01-01T04:29Z, two batches in two calls of the driver, the first of 18 attempts",
+          "made": "270 of 270 attempts ok, none truncated, failed or refused: 270 requests; 1.02 USD at the batch list price, 2.05 USD at the standard list price"
+        }
+      ],
+      "billed": "The Console showed 12.34 USD for claude-haiku-5-5 on 2027-01-01, the cost of the three runs of the day in the ledgers together: 5.95 USD of runs/2027-01-01-batch-headline, 1.02 of runs/2027-01-01-batch-benchmark and 5.37 of runs/2027-01-01-batch-external, whose 15 requests of more than 100 000 input tokens the ledger prices whole at the tier above of the price list. This run is 1.02 USD of it.",
+      "judges": {
+        "dotnet": "image experiments-judge-dotnet (sha256:77269198955e19f9765ed986f14f36ceb64047020ad7cc222105b329bac8c190), service judge-dotnet of judge/compose.yml",
+        "java": "image experiments-judge-java (sha256:69a94a84bbc2034296e701c5f1f46151306124c373dddd0815c2508f74bf1b44), service judge-java of judge/compose.yml",
+        "date": "by one judge tree on 2027-01-01, after the last attempt of the model; the four attempts of one cell again without a batch (deviations)"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "before",
+      "date": "2027-01-01",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on, read before the first attempt of the tool. The system stack of the tool on the machine was stopped."
+    },
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2027-01-01",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on, read after the last judging. The attempts of the tool were made in the four runs of the day one after another (runs/2027-01-01-batch-tools-attempts, runs/2027-01-01-batch-headline, runs/2027-01-01-batch-benchmark, runs/2027-01-01-batch-external), before the first request to a model; an assistant session was open on the machine when they started. The runs were then made at the same time: the judges that the tool check of runs/2027-01-01-batch-tools-attempts starts ran beside the judging of runs/2027-01-01-batch-headline, and every other judging ran alone."
+    }
+  ],
+  "deviations": [
+    "The run had no rehearsal (METHODOLOGY 11): No rehearsal, by decision of the operator of 2027-01-01. The producer claude-haiku-5-5-api-batch and the protocol anthropic-batch have attempts in runs/2026-12-31-batch-further; the templates of the run have attempts of other producers in the rehearsals and runs of version 2.",
+    "One model, Claude Haiku 5.5, where METHODOLOGY 12 gives the benchmark run three over api-batch.",
+    "benchmark/fiben-q201-Dapper -> NHibernate (c1739ae8dcc) returns 534 460 rows. Judged in a batch, the .NET judge ran out of memory on the reply of the tool and on the three replies of claude-haiku-5-5-api-batch and gave them level 0. Their verdicts are those of a judging without a batch (judge/judges.json without `batch`): level 3, the item agrees, for all four.",
+    "The one item that returned other rows, Fiben211 of benchmark/fiben-q211-Dapper into EFCore in the second attempt of claude-haiku-5-5-api-batch, was read on 2027-01-01 by two agents running Claude Opus 5.6, under the aliases r1 and r2, with the same reading: no. No person read it."
+  ],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-1-tool": null,
+    "claude-haiku-5-5-api-batch": "2026-06"
+  },
+  "judgings": [
+    {
+      "date": "2027-01-01",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 720
+    },
+    {
+      "date": "2027-01-01",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 2
+    },
+    {
+      "date": "2027-01-01",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 2
+    },
+    {
+      "date": "2027-01-01",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 2
+    },
+    {
+      "date": "2027-01-01",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 2
+    }
+  ],
+  "raters": {
+    "r1": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    },
+    "r2": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    }
+  }
+}

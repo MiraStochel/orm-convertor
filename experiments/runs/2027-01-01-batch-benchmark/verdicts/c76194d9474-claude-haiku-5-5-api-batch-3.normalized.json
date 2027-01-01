@@ -1,0 +1,49 @@
+{
+  "attempt": "c76194d9474-claude-haiku-5-5-api-batch-3",
+  "cell": "c76194d9474",
+  "input": "benchmark/ldbc-bi7-Dapper",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Message.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Message_hasTag_Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "LdbcBi7.xml",
+      "role": "XML"
+    },
+    {
+      "name": "LdbcBi7.java",
+      "role": "JavaQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "LdbcBi7",
+      "status": "agrees",
+      "expected": 100,
+      "actual": 100,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (100) rt.Name AS RelatedTagName, COUNT(DISTINCT c.Id) AS ReplyCount\nFROM x_c76194d9474_claude_haiku_5_5_api_batch_3_n.Tag AS t\nJOIN x_c76194d9474_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag AS mt ON mt.TagId = t.Id\nJOIN x_c76194d9474_claude_haiku_5_5_api_batch_3_n.Message AS c ON c.ParentMessageId = mt.MessageId\nJOIN x_c76194d9474_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag AS ct ON ct.MessageId = c.Id\nJOIN x_c76194d9474_claude_haiku_5_5_api_batch_3_n.Tag AS rt ON rt.Id = ct.TagId\nWHERE t.Name = ?\n  AND NOT EXISTS (\n      SELECT own.TagId FROM x_c76194d9474_claude_haiku_5_5_api_batch_3_n.Message_hasTag_Tag AS own\n      WHERE own.MessageId = c.Id AND own.TagId = t.Id)\nGROUP BY rt.Name\nORDER BY ReplyCount DESC, rt.Name ASC",
+      "seconds": 0.19,
+      "notes": []
+    }
+  ]
+}
