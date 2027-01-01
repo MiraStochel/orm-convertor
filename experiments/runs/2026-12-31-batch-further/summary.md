@@ -23,7 +23,7 @@ As `deviations` of `run.json` lists them.
 - The run had no rehearsal (METHODOLOGY 11): No rehearsal, by decision of the operator of 2026-12-31. The producer claude-haiku-5-5-api-batch and the protocol anthropic-batch have their first requests to the API of the vendor in this run; the templates of the run have attempts of other producers in the rehearsals and runs of version 2.
 - One model, Claude Haiku 5.5, where METHODOLOGY 12 gives the further run three over api-batch.
 - Three attempts of external/cofoundry-EFCore into EclipseLink stopped at the output cap of 128 000 tokens (truncated), one in each of schema, few-shot and docs; each is judged as it stands.
-- The 707 items that returned other rows (611 of claude-haiku-5-5-api-batch, 96 of orm-convertor-2-5-1-tool) were read on 2026-12-31 by two agents running Claude Opus 5.6, under the aliases r1 and r2, each quarter of the items by its own pair. They agree on 666: 309 yes and 357 no. No person read them. On 41 they differ, and the items are unresolved: 37 of them, in tools and repair, are reports that say the item still returned other rows at a check or after the judging and that the cause was not found, read as yes by one rater and as no by the other, 34 one way and 3 the other. The 96 items of the tool are 20 items of 8 replies that its attempts hold byte for byte in several variants: each was read once and the reading given to the copies.
+- The 707 items that returned other rows (611 of claude-haiku-5-5-api-batch, 96 of orm-convertor-2-5-1-tool) were read on 2026-12-31 by two agents running Claude Opus 5.6, under the aliases r1 and r2, each quarter of the items by its own pair. They agree on 666: 309 yes and 357 no. No person read those. On 41 they differ: 37 of them, in tools and repair, are reports that say the item still returned other rows at a check or after the judging and that the cause was not found, read as yes by one rater and as no by the other, 34 one way and 3 the other. p1, a person, read the 41 on 2027-01-01, from a sheet that held such items alone: 10 yes and 31 no, so 10 are flagged and 31 silent errors by two of three readings (METHODOLOGY 6.3 as changed that day). The sheet of 100 drawn for p1 before (ratingSamples) is not answered. The 96 items of the tool are 20 items of 8 replies that its attempts hold byte for byte in several variants: each was read once and the reading given to the copies.
 
 ## Help of a model in what measures the run
 
@@ -187,13 +187,14 @@ The readings of the items that returned other rows: whether the report of the at
 
 | Rater | Who | Items read | `yes` | `no` | Sample |
 |---|---|---|---|---|---|
+| `p1` | a person | 41 | 10 | 31 | 100 of 707 items, seed 20261218 |
 | `r1` | a model, claude-opus-5-6 | 707 | 345 | 362 | not recorded as a sample |
 | `r2` | a model, claude-opus-5-6 | 707 | 314 | 393 | not recorded as a sample |
 
-No rater is recorded as a person: a deviation from METHODOLOGY 6.3.
-
 | Raters | Items both read | Both `yes` | Both `no` | Only the first `yes` | Only the second `yes` | Same reading | Cohen's kappa |
 |---|---|---|---|---|---|---|---|
+| `p1`, `r1` | 41 | 5 | 0 | 5 | 31 | 5/41 (12.2 %) | -0.27 |
+| `p1`, `r2` | 41 | 5 | 31 | 5 | 0 | 36/41 (87.8 %) | 0.60 |
 | `r1`, `r2` | 707 | 309 | 357 | 36 | 5 | 666/707 (94.2 %) | 0.88 |
 
 Kappa is the agreement beyond what the shares of `yes` of the two raters give by chance; it is undefined where chance alone gives full agreement.
@@ -1526,7 +1527,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 107/111 (96.4 %) | 4/111 (3.6 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 179/333 (53.8 %) | 0/333 (0.0 %) | 36/333 (10.8 %) | 10/333 (3.0 %) | 107/333 (32.1 %) | 1/333 (0.3 %) | 0/333 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 179/333 (53.8 %) | 0/333 (0.0 %) | 36/333 (10.8 %) | 10/333 (3.0 %) | 108/333 (32.4 %) | 0/333 (0.0 %) | 0/333 (0.0 %) |
 
 ### Time
 
@@ -1909,7 +1910,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 107/111 (96.4 %) | 4/111 (3.6 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 315/333 (94.6 %) | 0/333 (0.0 %) | 0/333 (0.0 %) | 5/333 (1.5 %) | 0/333 (0.0 %) | 13/333 (3.9 %) | 0/333 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 315/333 (94.6 %) | 0/333 (0.0 %) | 0/333 (0.0 %) | 5/333 (1.5 %) | 13/333 (3.9 %) | 0/333 (0.0 %) | 0/333 (0.0 %) |
 
 ### Time
 
@@ -2105,7 +2106,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 107/111 (96.4 %) | 4/111 (3.6 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 280/333 (84.1 %) | 0/333 (0.0 %) | 11/333 (3.3 %) | 16/333 (4.8 %) | 18/333 (5.4 %) | 8/333 (2.4 %) | 0/333 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 280/333 (84.1 %) | 0/333 (0.0 %) | 11/333 (3.3 %) | 16/333 (4.8 %) | 26/333 (7.8 %) | 0/333 (0.0 %) | 0/333 (0.0 %) |
 
 ### Tokens of the first and the later attempts of a cell
 
@@ -3413,7 +3414,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 10/27 (37.0 %) | 13/27 (48.1 %) | 4/27 (14.8 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 34/81 (42.0 %) | 0/81 (0.0 %) | 3/81 (3.7 %) | 31/81 (38.3 %) | 12/81 (14.8 %) | 1/81 (1.2 %) | 0/81 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 34/81 (42.0 %) | 0/81 (0.0 %) | 3/81 (3.7 %) | 31/81 (38.3 %) | 13/81 (16.0 %) | 0/81 (0.0 %) | 0/81 (0.0 %) |
 
 ### Time
 
@@ -3595,7 +3596,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 10/27 (37.0 %) | 13/27 (48.1 %) | 4/27 (14.8 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 32/81 (39.5 %) | 0/81 (0.0 %) | 5/81 (6.2 %) | 29/81 (35.8 %) | 13/81 (16.0 %) | 2/81 (2.5 %) | 0/81 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 32/81 (39.5 %) | 0/81 (0.0 %) | 5/81 (6.2 %) | 31/81 (38.3 %) | 13/81 (16.0 %) | 0/81 (0.0 %) | 0/81 (0.0 %) |
 
 ### Time
 
@@ -3955,7 +3956,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 10/27 (37.0 %) | 13/27 (48.1 %) | 4/27 (14.8 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 34/81 (42.0 %) | 0/81 (0.0 %) | 0/81 (0.0 %) | 34/81 (42.0 %) | 0/81 (0.0 %) | 13/81 (16.0 %) | 0/81 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 34/81 (42.0 %) | 0/81 (0.0 %) | 0/81 (0.0 %) | 39/81 (48.1 %) | 8/81 (9.9 %) | 0/81 (0.0 %) | 0/81 (0.0 %) |
 
 ### Time
 
@@ -4142,7 +4143,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 10/27 (37.0 %) | 13/27 (48.1 %) | 4/27 (14.8 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 33/81 (40.7 %) | 0/81 (0.0 %) | 5/81 (6.2 %) | 27/81 (33.3 %) | 13/81 (16.0 %) | 3/81 (3.7 %) | 0/81 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 33/81 (40.7 %) | 0/81 (0.0 %) | 5/81 (6.2 %) | 30/81 (37.0 %) | 13/81 (16.0 %) | 0/81 (0.0 %) | 0/81 (0.0 %) |
 
 ### Tokens of the first and the later attempts of a cell
 

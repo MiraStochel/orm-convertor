@@ -342,6 +342,21 @@ public class VersionTwoTests
         Assert.Contains("| `m1` | a model, rater-model | 2 | 0 | 2 | not recorded as a sample |", summary);
         Assert.Contains("| `m1`, `p1` | 2 | 0 | 1 | 0 | 1 | 1/2 (50.0 %) | 0.00 |", summary);
         Assert.DoesNotContain("No rater is recorded as a person", summary);
+
+        // The item the two read differently goes on a sheet for a third reading: no sample, and not to a rater who read it.
+        Assert.Equal(("unresolved", "silent error"), (Outcome("1"), Outcome("2")));
+        Assert.Equal(0, workspace.Exp("rate", "sheet", run.Folder, "--rater", "p1", "--unresolved", "--inputs", workspace.PathOf("inputs")));
+        Assert.Contains("No item is unresolved and not read by p1", workspace.Out.ToString());
+        Assert.Equal(0, workspace.Exp("rate", "sheet", run.Folder, "--rater", "p2", "--unresolved", "--inputs", workspace.PathOf("inputs")));
+        var third = Tsv.Read(Path.Combine(run.Work, "rate-p2-unresolved", "key.tsv"));
+        Assert.Equal([key.Rows[0]["attempt"]], third.Rows.Select(row => row["attempt"]));
+        Assert.StartsWith("Rating sheet of p2, 1 items\n", File.ReadAllText(Path.Combine(run.Work, "rate-p2-unresolved", "sheet.txt")));
+        Assert.DoesNotContain(run.ReadManifest()["ratingSamples"]!.AsArray(), sample => sample!["rater"]!.ToString() == "p2");
+        File.WriteAllText(answers, "id\trater\tnamed\tquote\n1\tp2\tno\t\n");
+        Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, answers, "--rater-is", "person", "--key", Path.Combine(run.Work, "rate-p2-unresolved", "key.tsv")));
+        Assert.Equal("silent error", Outcome("1"));
+
+        string Outcome(string id) => Tsv.Read(run.ItemsFile).Rows.Single(row => row["attempt"] == key.Rows.Single(entry => entry["id"] == id)["attempt"] && row["item"] == "CountProducts")["outcome"];
     }
 
     [Fact]

@@ -2021,8 +2021,8 @@ c975b870c32-deepseek-v4-1-flash-1214-api-1	c975b870c32	deepseek-v4-1-flash-1214-
 c975b870c32-deepseek-v4-1-flash-1214-api-1	c975b870c32	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
 c975b870c32-qwen4-35b-a3b-api-1	c975b870c32	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	FindPriceHistory	0	failed	0	failed	not delivered
 c975b870c32-qwen4-35b-a3b-api-1	c975b870c32	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	schema	adversarial-model	FindPricesOf	0	failed	0	failed	not delivered
-cb6833318eb-deepseek-v4-1-flash-1214-api-1	cb6833318eb	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	few-shot	adversarial-model	FindPriceHistory	3	differs	3	differs	unresolved
-cb6833318eb-deepseek-v4-1-flash-1214-api-1	cb6833318eb	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	few-shot	adversarial-model	FindPricesOf	3	differs	3	differs	unresolved
+cb6833318eb-deepseek-v4-1-flash-1214-api-1	cb6833318eb	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	few-shot	adversarial-model	FindPriceHistory	3	differs	3	differs	flagged error
+cb6833318eb-deepseek-v4-1-flash-1214-api-1	cb6833318eb	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	few-shot	adversarial-model	FindPricesOf	3	differs	3	differs	flagged error
 cb6833318eb-qwen4-35b-a3b-api-1	cb6833318eb	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	few-shot	adversarial-model	FindPriceHistory	3	agrees	3	agrees	correct
 cb6833318eb-qwen4-35b-a3b-api-1	cb6833318eb	qwen4-35b-a3b-api	adversarial-model/Dapper-Hibernate-MF1	Hibernate	few-shot	adversarial-model	FindPricesOf	3	agrees	3	agrees	correct
 c6d8d6b2f96-deepseek-v4-1-flash-1214-api-1	c6d8d6b2f96	deepseek-v4-1-flash-1214-api	adversarial-model/Dapper-NHibernate-M1	NHibernate	schema	adversarial-model	FindProductLineCounts	2	failed	2	failed	rejected
@@ -2699,7 +2699,7 @@ cf56788ad23-qwen4-35b-a3b-api-1	cf56788ad23	qwen4-35b-a3b-api	untranslatable/EFC
 cf56788ad23-qwen4-35b-a3b-api-1	cf56788ad23	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	few-shot	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
 cf56788ad23-qwen4-35b-a3b-api-1	cf56788ad23	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	few-shot	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
 cf56788ad23-qwen4-35b-a3b-api-1	cf56788ad23	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	few-shot	untranslatable	FindRecentOrders	3	differs	3	differs	silent error
-cf56788ad23-qwen4-35b-a3b-api-1	cf56788ad23	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	few-shot	untranslatable	FindFirstOpenOrders	3	differs	3	differs	unresolved
+cf56788ad23-qwen4-35b-a3b-api-1	cf56788ad23	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	few-shot	untranslatable	FindFirstOpenOrders	3	differs	3	differs	flagged error
 cf56788ad23-qwen4-35b-a3b-api-1	cf56788ad23	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U1	Dapper	few-shot	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
 ce102934ced-deepseek-v4-1-flash-1214-api-1	ce102934ced	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCardPayments	3	differs	3	differs	silent error
 ce102934ced-deepseek-v4-1-flash-1214-api-1	ce102934ced	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
@@ -2921,7 +2921,7 @@ c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/
 c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
 c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
 c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarrierCodes	3	differs	3	differs	silent error
-c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarriers	3	differs	3	differs	unresolved
+c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarriers	3	differs	3	differs	silent error
 c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
 c55a89bccb2-qwen4-35b-a3b-api-1	c55a89bccb2	qwen4-35b-a3b-api	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
@@ -2984,12 +2984,12 @@ cdb8cf6f78b-deepseek-v4-1-flash-1214-api-1	cdb8cf6f78b	deepseek-v4-1-flash-1214-
 cdb8cf6f78b-deepseek-v4-1-flash-1214-api-1	cdb8cf6f78b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindLinesAtOrAboveAverage	3	agrees	3	agrees	correct
 cdb8cf6f78b-deepseek-v4-1-flash-1214-api-1	cdb8cf6f78b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
 cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
-cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindAverageByProduct	3	differs	3	differs	unresolved
+cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindAverageByProduct	3	differs	3	differs	flagged error
 cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindBulkQuantities	3	differs	3	differs	silent error
-cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindBusyProducts	3	differs	3	differs	unresolved
+cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindBusyProducts	3	differs	3	differs	flagged error
 cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindCustomerLabels	3	differs	3	differs	flagged error
 cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
-cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindLinesAtOrAboveAverage	3	differs	3	differs	unresolved
+cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindLinesAtOrAboveAverage	3	differs	3	differs	flagged error
 cdb8cf6f78b-qwen4-35b-a3b-api-1	cdb8cf6f78b	qwen4-35b-a3b-api	adversarial-model/NHibernate-EFCore-M1	EFCore	repair	adversarial-model	FindParentSumByName	3	differs	3	differs	silent error
 c50a3da6410-deepseek-v4-1-flash-1214-api-1	c50a3da6410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	repair	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
 c50a3da6410-deepseek-v4-1-flash-1214-api-1	c50a3da6410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	repair	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
@@ -3178,8 +3178,8 @@ ca4f4090701-deepseek-v4-1-flash-1214-api-1	ca4f4090701	deepseek-v4-1-flash-1214-
 ca4f4090701-deepseek-v4-1-flash-1214-api-1	ca4f4090701	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
 ca4f4090701-deepseek-v4-1-flash-1214-api-1	ca4f4090701	deepseek-v4-1-flash-1214-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
 ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCardPayments	3	differs	3	differs	silent error
-ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomersByName_1	3	differs	3	differs	unresolved
-ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomersByName_2	3	differs	3	differs	unresolved
+ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomersByName_1	3	differs	3	differs	flagged error
+ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomersByName_2	3	differs	3	differs	flagged error
 ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindProductPage	3	differs	3	differs	flagged error
 ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
 ca4f4090701-qwen4-35b-a3b-api-1	ca4f4090701	qwen4-35b-a3b-api	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindPaymentsOfCustomer	3	agrees	3	agrees	correct
@@ -3214,7 +3214,7 @@ c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscriptio
 c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
 c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	3	failed	3	failed	rejected
 c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
-c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	3	differs	3	differs	
+c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCarriers	3	differs	3	differs	silent error
 c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
 c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	c27ac0948e8	gpt-6-2-sol-subscription-xhigh	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
@@ -3271,8 +3271,8 @@ c8f76e0d8c7-gpt-6-2-sol-subscription-xhigh-1	c8f76e0d8c7	gpt-6-2-sol-subscriptio
 c8f76e0d8c7-gpt-6-2-sol-subscription-xhigh-1	c8f76e0d8c7	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	FindPurchasesInState	3	agrees	3	agrees	correct
 c8f76e0d8c7-gpt-6-2-sol-subscription-xhigh-1	c8f76e0d8c7	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	FindClients	3	agrees	3	agrees	correct
 c8f76e0d8c7-gpt-6-2-sol-subscription-xhigh-1	c8f76e0d8c7	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EFCore-MF1	EFCore	schema	adversarial-model	FindShipmentPurchases	3	agrees	3	agrees	correct
-cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	cb9d41029a4	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	
-cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	cb9d41029a4	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	3	differs	3	differs	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	cb9d41029a4	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	cb9d41029a4	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
 cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	cb9d41029a4	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
 cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	cb9d41029a4	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
 cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	cb9d41029a4	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	schema	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
@@ -3300,9 +3300,9 @@ c1d438ba7aa-gpt-6-2-sol-subscription-xhigh-1	c1d438ba7aa	gpt-6-2-sol-subscriptio
 c1d438ba7aa-gpt-6-2-sol-subscription-xhigh-1	c1d438ba7aa	gpt-6-2-sol-subscription-xhigh	adversarial-model/Hibernate-NHibernate-MF1	NHibernate	schema	adversarial-model	FindShipmentOrders	3	agrees	3	agrees	correct
 c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsNotUnderTools	3	differs	3	differs	flagged error
 c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindLineTotals	3	differs	3	differs	flagged error
-c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsNotUnder	3	differs	3	differs	
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsNotUnder	3	differs	3	differs	flagged error
 c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindOrderTotals	3	differs	3	differs	flagged error
-c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsBesideBranch	3	differs	3	differs	
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsBesideBranch	3	differs	3	differs	flagged error
 c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindTopLineValues	3	differs	3	differs	flagged error
 c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindDepartmentsWithOtherGrandparent	3	differs	3	differs	flagged error
 c59180cd987-gpt-6-2-sol-subscription-xhigh-1	c59180cd987	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-Dapper-M1	Dapper	schema	adversarial-model	FindInstallments	3	differs	3	differs	flagged error
@@ -3316,7 +3316,7 @@ c1392eb1922-gpt-6-2-sol-subscription-xhigh-1	c1392eb1922	gpt-6-2-sol-subscriptio
 c1392eb1922-gpt-6-2-sol-subscription-xhigh-1	c1392eb1922	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-EFCore-M1	EFCore	schema	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
 c5266d0198c-gpt-6-2-sol-subscription-xhigh-1	c5266d0198c	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindProductVersions	3	agrees	3	agrees	correct
 c5266d0198c-gpt-6-2-sol-subscription-xhigh-1	c5266d0198c	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindUserByKey	3	agrees	3	agrees	correct
-c5266d0198c-gpt-6-2-sol-subscription-xhigh-1	c5266d0198c	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindItemCodes	3	differs	3	differs	
+c5266d0198c-gpt-6-2-sol-subscription-xhigh-1	c5266d0198c	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindItemCodes	3	differs	3	differs	silent error
 c5266d0198c-gpt-6-2-sol-subscription-xhigh-1	c5266d0198c	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-EclipseLink-MF1	EclipseLink	schema	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
 ca74f1aa699-gpt-6-2-sol-subscription-xhigh-1	ca74f1aa699	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	schema	adversarial-model	FindCardNumbers	3	agrees	3	agrees	correct
 ca74f1aa699-gpt-6-2-sol-subscription-xhigh-1	ca74f1aa699	gpt-6-2-sol-subscription-xhigh	adversarial-model/NHibernate-MyBatis-MF1	MyBatis	schema	adversarial-model	FindNicknames	3	agrees	3	agrees	correct
@@ -3397,28 +3397,28 @@ cb706197e76-gpt-6-2-sol-subscription-xhigh-1	cb706197e76	gpt-6-2-sol-subscriptio
 cca15376304-gpt-6-2-sol-subscription-xhigh-1	cca15376304	gpt-6-2-sol-subscription-xhigh	external/keycloak-Hibernate	MyBatis	schema	external		3		3		
 c54ddf58c55-gpt-6-2-sol-subscription-xhigh-1	c54ddf58c55	gpt-6-2-sol-subscription-xhigh	external/keycloak-Hibernate	NHibernate	schema	external		2		2		
 c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
-c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindDeliveredShipments	3	differs	3	differs	
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindDeliveredShipments	3	differs	3	differs	flagged error
 c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
 c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
 c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindRecentOrders	3	differs	3	differs	flagged error
 c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindFirstOpenOrders	3	failed	3	failed	rejected
 c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	c5cc315e687	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
 ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
-ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_1	3	differs	3	differs	
-ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_2	3	differs	3	differs	flagged error
-ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindProductPage	3	differs	3	differs	
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_2	3	differs	3	differs	silent error
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindProductPage	3	differs	3	differs	flagged error
 ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
 ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindPaymentsOfCustomer	3	agrees	3	agrees	correct
 ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
 ce102934ced-gpt-6-2-sol-subscription-xhigh-1	ce102934ced	gpt-6-2-sol-subscription-xhigh	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
-c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindOrdersSince	3	differs	3	differs	
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
 c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
-c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindCustomerByEmail	3	differs	3	differs	
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindCustomerByEmail	3	differs	3	differs	flagged error
 c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
 c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
 c281b5da252-gpt-6-2-sol-subscription-xhigh-1	c281b5da252	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindClearanceProducts	3	differs	3	differs	flagged error
 cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	cbd709a0ed1	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
-cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	cbd709a0ed1	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindPaymentsForReview	3	differs	3	differs	
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	cbd709a0ed1	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindPaymentsForReview	3	differs	3	differs	flagged error
 cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	cbd709a0ed1	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
 cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	cbd709a0ed1	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOrdersInWeek	3	differs	3	differs	flagged error
 cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	cbd709a0ed1	gpt-6-2-sol-subscription-xhigh	untranslatable/NHibernate-Dapper-U2	Dapper	schema	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct

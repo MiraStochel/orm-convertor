@@ -389,6 +389,7 @@ exp rate sheet runs/2026-12-26-headline --rater p1
 exp rate import runs/2026-12-26-headline p1.tsv --rater-is person
 exp rate export runs/2026-12-26-headline
 exp rate import runs/2026-12-26-headline second-rater.tsv --rater r1 --rater-is model:<model id>
+exp rate sheet runs/2026-12-26-headline --rater p1 --unresolved
 exp summary runs/2026-12-26-headline
 exp check runs/2026-12-26-headline
 ```
@@ -400,6 +401,8 @@ exp check runs/2026-12-26-headline
 
 The sheet names no producer, no attempt and no other reading: an item has a number, and `key.tsv` beside the sheet, which stays with the operator, says which attempt it is. `--sample <n>|all` (default 100) draws the items: the strata are a producer and a population, taken in turn until the number is reached, each stratum shuffled with `--seed` (default `seed` of `run.json`). `ratingSamples` of `run.json` records the draw. The sheet shows the domain and the reply as they are, so the style of the tool's diagnostic records can give it away.
 
+`--unresolved` takes, in place of a sample, every item whose outcome is `unresolved` and which the rater has not read: the sheet of the third reading (METHODOLOGY 6.3). It is written into `work/rate-<alias>-unresolved/`, it is no sample, so `ratingSamples` stays as it is, and its answers are imported with `--key` of that folder.
+
 **`exp rate export`** writes `work/rating-form.tsv` (or `--out <file>`): one row for every item whose status is not `agrees`, or whose artifact did not reach level 3, under the verdict the run reads the outcome from (`outcomeBasis`: after normalization, or as received where the run states that deviation). The form shows both verdicts. `said` holds the assumptions of the report, or `records.json` of the attempt where the tool wrote one. The rater fills `rater` (an alias, not a name), `named` (`yes` or `no`: does the report name the cause of the other rows) and `quote` (the sentence, required with `yes`).
 
 **`exp rate import <run folder> <file> [<file>]`** takes the filled rows into `ratings.tsv`, one row per attempt, item and rater. A second reading of the same rater replaces the first. `--rater <alias>` names the rater of rows without one. `--rater-is person` or `--rater-is model:<model id>` says who the one rater of the files is, and `raters` of `run.json` keeps it; a rater the run does not know yet is refused without it. The answers of a sheet have the column `id` and are resolved by `key.tsv` of the rater, or by `--key <file>`. A filled `sheet.txt` is named like any other file and read as such answers: its first line names the rater, and an answer is what stands after the colon of `ANSWER` or `SENTENCE`, on that line or on the lines under it. A row without `named` is skipped, and so is an item of the text sheet without an answer. With a problem nothing is written. Then `outcome` of every row of `items.tsv` is filled:
@@ -409,9 +412,9 @@ The sheet names no producer, no attempt and no other reading: an item has a numb
 | `agrees` | any | `correct` |
 | `missing`, and `failed` where the reply holds no file | any | `not delivered` |
 | `failed` | any | `rejected` |
-| `differs` | every rater `yes` | `flagged error` |
-| `differs` | every rater `no` | `silent error` |
-| `differs` | raters disagree | `unresolved` |
+| `differs` | at least two raters `yes`, and more than `no` | `flagged error` |
+| `differs` | at least two raters `no`, and more than `yes` | `silent error` |
+| `differs` | one reading, or as many `yes` as `no` | `unresolved` |
 | `differs` | none | empty |
 
 A run of protocol `1` keeps `loud failure` for both. The status is that of the verdict after normalization (`"outcomeBasis": "normalized"`, which `exp run init` writes and which a manifest without the field is read as). With `"outcomeBasis": "received"`, a deviation, it is that of the verdict as received. `ratings.tsv` keeps the status under that basis.

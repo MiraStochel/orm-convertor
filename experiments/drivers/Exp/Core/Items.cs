@@ -53,9 +53,10 @@ internal static class Items
     /// The outcome of an item. Reference rows are correct. An item the reply does not deliver (its
     /// query is not found, or the reply holds no file) is not delivered; an item that failed in an
     /// artifact that was given - the compiler, the framework, the database or the call refused it -
-    /// is rejected. Other rows are a flagged error when the raters found the cause named in the
-    /// report, a silent error when they did not, and unresolved when they disagree. Other rows
-    /// without a rating have no outcome yet.
+    /// is rejected. Other rows are a flagged error when at least two raters, and more than said
+    /// otherwise, found the cause named in the report, and a silent error when as many did not.
+    /// One reading alone, or as many of one answer as of the other, leaves the item unresolved.
+    /// Other rows without a rating have no outcome yet.
     /// </summary>
     public static string Outcome(string status, IReadOnlyCollection<string> named, bool withoutFile = false, bool oneWord = false) => status switch
     {
@@ -64,11 +65,13 @@ internal static class Items
         Missing => NotDelivered,
         Failed => withoutFile ? NotDelivered : Rejected,
         Differs when named.Count == 0 => string.Empty,
-        Differs when named.All(value => value == "yes") => FlaggedError,
-        Differs when named.All(value => value == "no") => SilentError,
-        Differs => Unresolved,
+        Differs => Majority(named.Count(value => value == "yes"), named.Count(value => value == "no")),
         _ => string.Empty,
     };
+
+    /// <summary>The answer at least two raters gave, and more raters than gave the other (METHODOLOGY 6.3).</summary>
+    private static string Majority(int yes, int no) =>
+        yes >= 2 && yes > no ? FlaggedError : no >= 2 && no > yes ? SilentError : Unresolved;
 
     /// <summary>The verdict file as far as the items need it, or null where there is none.</summary>
     private static (string Reached, List<(string Name, string Status)> Items, bool WithoutFile)? Verdict(string file)

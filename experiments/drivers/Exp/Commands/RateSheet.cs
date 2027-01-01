@@ -11,15 +11,16 @@ namespace Experiments.Drivers;
 /// the reference SQL, the reply with its report and the verdict of the item - in a random order and
 /// without the producer or another rater's reading, and saves the answers as the form `exp rate
 /// import` takes. The same sheet is written in plain text, answered in the file itself. The key from
-/// the numbers of the sheet to the attempts stands in a file beside it.
+/// the numbers of the sheet to the attempts stands in a file beside it. With `--unresolved` the
+/// sheet holds the items the readings so far do not decide, for a further reading, and is no sample.
 /// </summary>
 internal static partial class RateSheet
 {
     public static readonly Command Command = new(
         "rate sheet",
-        "rate sheet <run folder> --rater <alias> [--sample <n>|all] [--seed <seed>] [--out <folder>] [--inputs <root>]",
+        "rate sheet <run folder> --rater <alias> [--sample <n>|all | --unresolved] [--seed <seed>] [--out <folder>] [--inputs <root>]",
         ["rater", "sample", "seed", "out", "inputs"],
-        [],
+        ["unresolved"],
         Run);
 
     public const int DefaultSample = 100;
@@ -74,7 +75,27 @@ internal static partial class RateSheet
             return 0;
         }
 
-        var size = arguments.Option("sample") == "all" ? rateable.Count : arguments.Integer("sample", DefaultSample);
+        // The items whose readings do not decide them (one reading, or as many yes as no), but those this rater has read.
+        var unresolved = arguments.Flag("unresolved");
+        if (unresolved)
+        {
+            if (arguments.Option("sample") is not null)
+            {
+                throw new ExpException("--unresolved takes every unresolved item: it has no --sample.");
+            }
+
+            var read = File.Exists(run.RatingsFile)
+                ? Tsv.Read(run.RatingsFile).Rows.Where(row => row["rater"] == rater).Select(row => (row["attempt"], row["item"])).ToHashSet()
+                : [];
+            rateable = [.. rateable.Where(row => row["outcome"] == Items.Unresolved && !read.Contains((row["attempt"], row["item"])))];
+            if (rateable.Count == 0)
+            {
+                context.Out.WriteLine($"No item is unresolved and not read by {rater}: there is nothing to read.");
+                return 0;
+            }
+        }
+
+        var size = unresolved || arguments.Option("sample") == "all" ? rateable.Count : arguments.Integer("sample", DefaultSample);
         if (size < 1)
         {
             throw new ExpException("The sample is at least 1 item, or `all`.");
@@ -104,7 +125,7 @@ internal static partial class RateSheet
             plain.Append(Plain(page, drawn.Count, shown));
         }
 
-        var folder = arguments.Option("out") ?? Folder(run, rater);
+        var folder = arguments.Option("out") ?? (unresolved ? Folder(run, rater) + "-unresolved" : Folder(run, rater));
         var count = drawn.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
         var html = Text.Read(layout.Template("rate-sheet.html"))
             .Replace("%%STORE%%", JsonSerializer.Serialize($"{run.Name}|{rater}|{seed}|{drawn.Count}"), StringComparison.Ordinal)
@@ -118,6 +139,14 @@ internal static partial class RateSheet
             .Replace("%%ITEMS%%", plain.ToString(), StringComparison.Ordinal);
         Text.Write(Path.Combine(folder, TextFile), text);
         key.Write(Path.Combine(folder, KeyFile));
+
+        if (unresolved)
+        {
+            // Not a sample: the manifest keeps the draw of the rater, if there was one.
+            context.Out.WriteLine($"{drawn.Count} unresolved items. The sheet: {Text.RelativeTo(run.Folder, Path.Combine(folder, HtmlFile))}, and the same in plain text: {Text.RelativeTo(run.Folder, Path.Combine(folder, TextFile))}.");
+            context.Out.WriteLine($"Then: exp rate import <run folder> <the saved answers or the filled text file> --rater {rater} --rater-is person --key {Text.RelativeTo(run.Folder, Path.Combine(folder, KeyFile))}");
+            return 0;
+        }
 
         if (manifest["ratingSamples"] is not JsonArray samples)
         {

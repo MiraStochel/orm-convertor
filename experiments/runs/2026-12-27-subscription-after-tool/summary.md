@@ -33,7 +33,7 @@ As `deviations` of `run.json` lists them.
 - deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api were added on 2026-12-30 (addedProducers), over the API through OpenRouter, each pinned to one host, with the records of the rating samples of p1 uncommitted in the working tree. Their rehearsal is runs/2026-12-30-rehearsal-open-weights, of three cells and one repair; the variant after-tool with its template after-tool-1, the populations external and benchmark and the targets EFCore, EclipseLink and MyBatis were not rehearsed for them. They were added after the results of claude-fable-5-2-subscription and claude-opus-5-6-subscription in this run were known, and get the 24 prompts the run holds, made from the attempts of the tool of 2026-12-27, and the other 128 cells carried. No number of theirs is pooled with one of the channel subscription.
 - One reply of qwen4-35b-a3b-api is empty, with the status ok and a verdict at level 0: c9a1e1e1918, adversarial-tool/Dapper-Hibernate-TF1 into Hibernate; every output token is reasoning. It counts as a wrong translation.
 - The .NET judge ran out of memory on the rows of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api carried from the tool for benchmark/fiben-q201-Dapper into NHibernate, as on the other rows of that reply. Their verdicts are from a judging without a batch.
-- The 35 items of deepseek-v4-1-flash-1214-api (16) and qwen4-35b-a3b-api (19) that returned other rows were read on 2026-12-31 by two agents running Claude Opus 5.6 (r1, r2), and by no person: 22 yes and 9 no from both. The other 4, of one reply of qwen4-35b-a3b-api (c18f7f19410), are unresolved: its report repeats the rounding the tool recorded and says it did not follow that claim. Both had one-line notes on earlier runs in their context.
+- The 35 items of deepseek-v4-1-flash-1214-api (16) and qwen4-35b-a3b-api (19) that returned other rows were read on 2026-12-31 by two agents running Claude Opus 5.6 (r1, r2): 22 yes and 9 no from both, and no person read those 31. On the other 4, of one reply of qwen4-35b-a3b-api (c18f7f19410), they differ: its report repeats the rounding the tool recorded and says it did not follow that claim. p1, a person, read the 4 on 2027-01-01, from a sheet that held such items alone, as yes: they are flagged by two of three readings (METHODOLOGY 6.3 as changed that day). The sheets drawn for p1 before (ratingSamples) are not answered. Both had one-line notes on earlier runs in their context.
 
 ## Help of a model in what measures the run
 
@@ -155,13 +155,14 @@ The readings of the items that returned other rows: whether the report of the at
 
 | Rater | Who | Items read | `yes` | `no` | Sample |
 |---|---|---|---|---|---|
+| `p1` | a person | 4 | 4 | 0 | 81 of 81 items, seed 1 |
 | `r1` | a model, claude-opus-5-6 | 81 | 68 | 13 | not recorded as a sample |
 | `r2` | a model, claude-opus-5-6 | 81 | 72 | 9 | not recorded as a sample |
 
-No rater is recorded as a person: a deviation from METHODOLOGY 6.3.
-
 | Raters | Items both read | Both `yes` | Both `no` | Only the first `yes` | Only the second `yes` | Same reading | Cohen's kappa |
 |---|---|---|---|---|---|---|---|
+| `p1`, `r1` | 4 | 0 | 0 | 4 | 0 | 0/4 (0.0 %) | 0.00 |
+| `p1`, `r2` | 4 | 4 | 0 | 0 | 0 | 4/4 (100.0 %) | undefined |
 | `r1`, `r2` | 81 | 68 | 9 | 0 | 4 | 77/81 (95.1 %) | 0.79 |
 
 Kappa is the agreement beyond what the shares of `yes` of the two raters give by chance; it is undefined where chance alone gives full agreement.
@@ -1327,7 +1328,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | `claude-fable-5-2-subscription` | 111/111 (100.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
 | `claude-opus-5-6-subscription` | 111/111 (100.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
 | `deepseek-v4-1-flash-1214-api` | 111/111 (100.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
-| `qwen4-35b-a3b-api` | 107/111 (96.4 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 4/111 (3.6 %) | 0/111 (0.0 %) |
+| `qwen4-35b-a3b-api` | 107/111 (96.4 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 4/111 (3.6 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
 
 ### Time
 

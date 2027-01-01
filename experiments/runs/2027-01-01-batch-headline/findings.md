@@ -67,8 +67,7 @@ Fewer is better for every row but the first.
 | Correct | 158 | 145 | 34 | 36 |
 | Rejected by the compiler, the framework or the database | 62 | 69 | 4 | 2 |
 | Not delivered | 0 | 2 | 0 | 0 |
-| Other rows, flagged | 14 | 20 | 32 | 29 |
-| Other rows, the raters differ | 0 | 0 | 0 | 1 |
+| Other rows, flagged | 14 | 20 | 32 | 30 |
 | Silent error | 99 | 97 | 11 | 13 |
 
 - **Over `adversarial-model` 30 % of the items are silent errors,** and of the 113 items with other rows in `schema` the report flags 14.
@@ -106,4 +105,4 @@ Claude Haiku 5.5 in `schema`. More correct is better, fewer silent errors are be
 - **One model,** where METHODOLOGY 12 gives the headline run three.
 - `matrix` is the development set of the tool, and its cells share one schema: the interval says how a figure moves with the drawn categories, not with other schemas. `adversarial-model` was chosen after trial attempts of Claude models, Haiku 5.5 among them (METHODOLOGY 11).
 - No rehearsal (`deviations` of `run.json`).
-- The 358 items with other rows were read by two agents running Claude Opus 5.6, the items of each variant by its own pair, and by no person. They differ on one item of `untranslatable`, which is `unresolved`.
+- The 358 items with other rows were read by two agents running Claude Opus 5.6, the items of each variant by its own pair, with the same reading for 357. On one item of `untranslatable` they differ; a person read it, as flagged (METHODOLOGY 6.3). No person read the other 357.

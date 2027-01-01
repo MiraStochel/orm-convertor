@@ -3235,7 +3235,7 @@ c4a7e151055-claude-haiku-5-5-api-batch-1	c4a7e151055	claude-haiku-5-5-api-batch	
 c4a7e151055-claude-haiku-5-5-api-batch-1	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
 c4a7e151055-claude-haiku-5-5-api-batch-1	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
 c4a7e151055-claude-haiku-5-5-api-batch-1	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindClearanceProducts	3	differs	3	differs	flagged error
-c4a7e151055-claude-haiku-5-5-api-batch-2	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindOrdersSince	3	differs	3	differs	unresolved
+c4a7e151055-claude-haiku-5-5-api-batch-2	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
 c4a7e151055-claude-haiku-5-5-api-batch-2	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
 c4a7e151055-claude-haiku-5-5-api-batch-2	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindCustomerByEmail	3	differs	3	differs	flagged error
 c4a7e151055-claude-haiku-5-5-api-batch-2	c4a7e151055	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	no-schema	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct

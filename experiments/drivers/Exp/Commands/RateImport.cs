@@ -2,7 +2,7 @@ namespace Experiments.Drivers;
 
 /// <summary>
 /// `exp rate import`: takes the filled forms of the raters (of `exp rate export`, of the page of `exp rate sheet` or its text sheet, filled)
-/// into `ratings.tsv` and fills the outcome of every item in `items.tsv`. Two raters who disagree leave the item unresolved.
+/// into `ratings.tsv` and fills the outcome of every item in `items.tsv`: the answer at least two raters share. One reading, or two that differ, leave the item unresolved.
 /// </summary>
 internal static class RateImport
 {

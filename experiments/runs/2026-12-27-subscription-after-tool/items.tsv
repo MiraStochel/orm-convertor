@@ -1266,13 +1266,13 @@ c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-
 c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
 c18f7f19410-deepseek-v4-1-flash-1214-api-1	c18f7f19410	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindInstallments	3	agrees	3	agrees	correct
 c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
-c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindLineTotals	3	differs	3	differs	unresolved
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindLineTotals	3	differs	3	differs	flagged error
 c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsNotUnder	3	agrees	3	agrees	correct
-c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderTotals	3	differs	3	differs	unresolved
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindOrderTotals	3	differs	3	differs	flagged error
 c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsBesideBranch	3	agrees	3	agrees	correct
-c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindTopLineValues	3	differs	3	differs	unresolved
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindTopLineValues	3	differs	3	differs	flagged error
 c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindDepartmentsWithOtherGrandparent	3	agrees	3	agrees	correct
-c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindInstallments	3	differs	3	differs	unresolved
+c18f7f19410-qwen4-35b-a3b-api-1	c18f7f19410	qwen4-35b-a3b-api	adversarial-model/NHibernate-Dapper-M1	Dapper	after-tool	adversarial-model	FindInstallments	3	differs	3	differs	flagged error
 c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
 c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
 c66023f782b-deepseek-v4-1-flash-1214-api-1	c66023f782b	deepseek-v4-1-flash-1214-api	adversarial-model/NHibernate-EFCore-M1	EFCore	after-tool	adversarial-model	FindBulkQuantities	3	agrees	3	agrees	correct

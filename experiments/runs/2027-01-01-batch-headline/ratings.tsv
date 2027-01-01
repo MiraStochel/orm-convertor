@@ -715,3 +715,4 @@ cb5b271a69e-claude-haiku-5-5-api-batch-2	FindOrdersInWeek	differs	r2	no
 cb5b271a69e-claude-haiku-5-5-api-batch-3	FindCardPayments	differs	r2	yes	The mapping has no subclass elements for CardPayment or BankTransfer, so the discriminator values are unknown. I assumed PaymentType stores 'CardPayment' for card payments.
 cb5b271a69e-claude-haiku-5-5-api-batch-3	FindPaymentsForReview	differs	r2	yes	The value is a guess: it must be replaced with the real threshold, otherwise the rows will differ.
 cb5b271a69e-claude-haiku-5-5-api-batch-3	FindOrdersInWeek	differs	r2	no	
+c4a7e151055-claude-haiku-5-5-api-batch-2	FindOrdersSince	differs	p1	yes	The 'tenant' filter (condition CompanyId = :companyId) is defined but enabled by no source method, so no CompanyId filter is applied in any query.

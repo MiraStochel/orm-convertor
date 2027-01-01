@@ -2002,7 +2002,7 @@
   "deviations": [
     "The run had no rehearsal (METHODOLOGY 11): No rehearsal, by decision of the operator of 2027-01-01. The producer claude-haiku-5-5-api-batch and the protocol anthropic-batch have attempts in runs/2026-12-31-batch-further; the templates of the run have attempts of other producers in the rehearsals and runs of version 2.",
     "One model, Claude Haiku 5.5, where METHODOLOGY 12 gives the headline run three over api-batch.",
-    "The 358 items that returned other rows (332 of claude-haiku-5-5-api-batch: 164 in schema, 168 in no-schema; 26 of orm-convertor-2-5-1-tool) were read on 2027-01-01 by two agents running Claude Opus 5.6, under the aliases r1 and r2, the items of each variant by its own pair. They agree on 357: 129 yes and 228 no. No person read them. On one they differ, and the item is unresolved: FindOrdersSince of untranslatable/NHibernate-Dapper-U1 in no-schema, in its second attempt, whose report names the tenant filter of the source and says it is not applied."
+    "The 358 items that returned other rows (332 of claude-haiku-5-5-api-batch: 164 in schema, 168 in no-schema; 26 of orm-convertor-2-5-1-tool) were read on 2027-01-01 by two agents running Claude Opus 5.6, under the aliases r1 and r2, the items of each variant by its own pair. They agree on 357: 129 yes and 228 no. No person read those. On one they differ: FindOrdersSince of untranslatable/NHibernate-Dapper-U1 in no-schema, in its second attempt, whose report names the tenant filter of the source and says it is not applied. p1, a person, read it on 2027-01-01 as yes: it is flagged by two of three readings (METHODOLOGY 6.3 as changed that day)."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-1-tool": null,
@@ -2024,6 +2024,9 @@
     "r2": {
       "kind": "model",
       "model": "claude-opus-5-6"
+    },
+    "p1": {
+      "kind": "person"
     }
   }
 }

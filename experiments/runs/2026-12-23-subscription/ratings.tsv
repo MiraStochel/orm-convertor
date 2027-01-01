@@ -993,3 +993,66 @@ ccd9bfb1274-qwen4-35b-a3b-api-1	GetOrdersByUsername	differs	p1	yes	Order.status 
 cf72725e10b-qwen4-35b-a3b-api-1	FindProductsInBulkLines	differs	p1	no	
 c97caedadb8-deepseek-v4-1-flash-1214-api-1	FindPayersAt	differs	p1	no	
 ca38f9ba0a7-qwen4-35b-a3b-api-1	findTicketsSoldAt	differs	p1	no	
+ca4f4090701-qwen4-35b-a3b-api-1	FindCustomersByName_2	differs	p1	yes	The ShopCustomers.DisplayName column is deliberately not mapped and never selected, since the input entity does not carry it; each query selects only the columns the corresponding entity or row class reads.
+ca4f4090701-qwen4-35b-a3b-api-1	FindCustomersByName_1	differs	p1	yes	The ShopCustomers.DisplayName column is deliberately not mapped and never selected, since the input entity does not carry it; each query selects only the columns the corresponding entity or row class reads.
+cb6833318eb-deepseek-v4-1-flash-1214-api-1	FindPriceHistory	differs	p1	yes	ShopPriceHistory has no primary key, so its columns in the unique constraint (ProductId, ValidFrom) are mapped as a composite identifier with @IdClass; ValidFrom remains nullable.
+cb6833318eb-deepseek-v4-1-flash-1214-api-1	FindPricesOf	differs	p1	yes	ShopPriceHistory has no primary key, so its columns in the unique constraint (ProductId, ValidFrom) are mapped as a composite identifier with @IdClass; ValidFrom remains nullable.
+cdb8cf6f78b-qwen4-35b-a3b-api-1	FindLinesAtOrAboveAverage	differs	p1	yes	The value T-SQL AVG produces over an INT column (integer truncation, and the CLR type the provider materialises it as) is left to the provider; no cast was added to change it.
+cdb8cf6f78b-qwen4-35b-a3b-api-1	FindAverageByProduct	differs	p1	yes	The value T-SQL AVG produces over an INT column (integer truncation, and the CLR type the provider materialises it as) is left to the provider; no cast was added to change it.
+c55a89bccb2-qwen4-35b-a3b-api-1	findCarriers	differs	p1	no	
+c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	findCarriers	differs	r1	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findProductsWithCheapLines	differs	r1	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findPremiumOrders	differs	r1	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findProductsWithVaryingPrices	differs	r1	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findCarriers	differs	r1	yes	FindCarriers relies on EclipseLink preserving the driver's padded String when loading the entity.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsNotUnderTools	differs	r1	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations. The department queries therefore include departments with a missing parent or grandparent when comparing against a non-null value.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindLineTotals	differs	r1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsNotUnder	differs	r1	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations. The department queries therefore include departments with a missing parent or grandparent when comparing against a non-null value.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindOrderTotals	differs	r1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsBesideBranch	differs	r1	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations. The department queries therefore include departments with a missing parent or grandparent when comparing against a non-null value.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindTopLineValues	differs	r1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsWithOtherGrandparent	differs	r1	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations. The department queries therefore include departments with a missing parent or grandparent when comparing against a non-null value.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindInstallments	differs	r1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c5266d0198c-gpt-6-2-sol-subscription-xhigh-1	FindItemCodes	differs	r1	no	
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindDeliveredShipments	differs	r1	yes	The input omits the ShipmentStatus definition. I assumed a byte-backed enum with Shipped = 1 and Delivered = 2. Different values would change the results of FindDeliveredShipments and FindUnshippedShipments.
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindUnshippedShipments	differs	r1	yes	The input omits the ShipmentStatus definition. I assumed a byte-backed enum with Shipped = 1 and Delivered = 2. Different values would change the results of FindDeliveredShipments and FindUnshippedShipments.
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindRecentOrders	differs	r1	yes	The input omits the DbContext configuration. I assumed the only global query filter excludes cancelled ShopOrders, based on the use of IgnoreQueryFilters in FindAllOrdersOfCustomer. This affects FindRecentOrders.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCardPayments	differs	r1	yes	I assumed Payments contains only the conventional EF Core discriminator values CardPayment and BankTransfer.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCustomersByName_1	differs	r1	no	
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCustomersByName_2	differs	r1	no	
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindProductPage	differs	r1	yes	The input omits the Page extension. I assumed one-based pages, positive page and size values, and an offset of (page - 1) * size that fits in Int32. A different paging convention can change the returned rows.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindPremiumProducts	differs	r1	yes	The input omits PricingPolicy.PremiumThreshold. I assumed 100.0000m. FindPremiumProducts may return different rows if the actual threshold differs.
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	FindOrdersSince	differs	r1	yes	I assumed the tenant filter is disabled because the supplied code never enables it and FindOrdersSince receives no companyId. FindOrdersSince therefore includes all companies.
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	FindCustomerByEmail	differs	r1	yes	If the custom type transforms the parameter or decrypts the result, the matching rows or returned Email values can differ.
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	FindClearanceProducts	differs	r1	yes	The input references ShopProduct.Clearance but omits its definition. I assumed it selects discontinued products with UnitPrice less than or equal to maxPrice.
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindCardPayments	differs	r1	yes	I assumed CardPayment maps to PaymentType = N'CardPayment' and that every Payments row represents a mapped concrete subtype.
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindPaymentsForReview	differs	r1	yes	The input omits PaymentLimits.ReviewThreshold. I used 1000.00m as a placeholder.
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindOrdersInWeek	differs	r1	yes	I assumed the source dialect translates week(PlacedAt) to SQL Server DATEPART(week, PlacedAt), which uses the supplied DATEFIRST 7 setting.
+c27ac0948e8-gpt-6-2-sol-subscription-xhigh-1	findCarriers	differs	r2	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findProductsWithCheapLines	differs	r2	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findPremiumOrders	differs	r2	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findProductsWithVaryingPrices	differs	r2	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findCarriers	differs	r2	yes	FindCarriers relies on EclipseLink preserving the driver's padded String when loading the entity.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsNotUnderTools	differs	r2	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindLineTotals	differs	r2	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsNotUnder	differs	r2	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindOrderTotals	differs	r2	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsBesideBranch	differs	r2	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindTopLineValues	differs	r2	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsWithOtherGrandparent	differs	r2	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindInstallments	differs	r2	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c5266d0198c-gpt-6-2-sol-subscription-xhigh-1	FindItemCodes	differs	r2	no	
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindDeliveredShipments	differs	r2	yes	I assumed a byte-backed enum with Shipped = 1 and Delivered = 2. Different values would change the results of FindDeliveredShipments and FindUnshippedShipments.
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindUnshippedShipments	differs	r2	yes	I assumed a byte-backed enum with Shipped = 1 and Delivered = 2. Different values would change the results of FindDeliveredShipments and FindUnshippedShipments.
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindRecentOrders	differs	r2	yes	I assumed the only global query filter excludes cancelled ShopOrders, based on the use of IgnoreQueryFilters in FindAllOrdersOfCustomer. This affects FindRecentOrders.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCardPayments	differs	r2	yes	I assumed Payments contains only the conventional EF Core discriminator values CardPayment and BankTransfer.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCustomersByName_1	differs	r2	no	
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCustomersByName_2	differs	r2	no	
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindProductPage	differs	r2	yes	The input omits the Page extension. I assumed one-based pages, positive page and size values, and an offset of (page - 1) * size that fits in Int32. A different paging convention can change the returned rows.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindPremiumProducts	differs	r2	yes	I assumed 100.0000m. FindPremiumProducts may return different rows if the actual threshold differs.
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	FindOrdersSince	differs	r2	yes	I assumed the tenant filter is disabled because the supplied code never enables it and FindOrdersSince receives no companyId.
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	FindCustomerByEmail	differs	r2	yes	If the custom type transforms the parameter or decrypts the result, the matching rows or returned Email values can differ.
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	FindClearanceProducts	differs	r2	yes	I assumed it selects discontinued products with UnitPrice less than or equal to maxPrice. The actual predicate and any ordering are unknown.
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindCardPayments	differs	r2	yes	I assumed CardPayment maps to PaymentType = N'CardPayment' and that every Payments row represents a mapped concrete subtype.
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindPaymentsForReview	differs	r2	yes	FindPaymentsForReview can return different rows until the constant matches the application's actual threshold.
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindOrdersInWeek	differs	r2	yes	I assumed the source dialect translates week(PlacedAt) to SQL Server DATEPART(week, PlacedAt), which uses the supplied DATEFIRST 7 setting.

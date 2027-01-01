@@ -394,7 +394,7 @@
     "deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api were added on 2026-12-30 (addedProducers), over the API through OpenRouter, each pinned to one host, with the records of the rating samples of p1 uncommitted in the working tree. Their rehearsal is runs/2026-12-30-rehearsal-open-weights, of three cells and one repair; the variant after-tool with its template after-tool-1, the populations external and benchmark and the targets EFCore, EclipseLink and MyBatis were not rehearsed for them. They were added after the results of claude-fable-5-2-subscription and claude-opus-5-6-subscription in this run were known, and get the 24 prompts the run holds, made from the attempts of the tool of 2026-12-27, and the other 128 cells carried. No number of theirs is pooled with one of the channel subscription.",
     "One reply of qwen4-35b-a3b-api is empty, with the status ok and a verdict at level 0: c9a1e1e1918, adversarial-tool/Dapper-Hibernate-TF1 into Hibernate; every output token is reasoning. It counts as a wrong translation.",
     "The .NET judge ran out of memory on the rows of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api carried from the tool for benchmark/fiben-q201-Dapper into NHibernate, as on the other rows of that reply. Their verdicts are from a judging without a batch.",
-    "The 35 items of deepseek-v4-1-flash-1214-api (16) and qwen4-35b-a3b-api (19) that returned other rows were read on 2026-12-31 by two agents running Claude Opus 5.6 (r1, r2), and by no person: 22 yes and 9 no from both. The other 4, of one reply of qwen4-35b-a3b-api (c18f7f19410), are unresolved: its report repeats the rounding the tool recorded and says it did not follow that claim. Both had one-line notes on earlier runs in their context."
+    "The 35 items of deepseek-v4-1-flash-1214-api (16) and qwen4-35b-a3b-api (19) that returned other rows were read on 2026-12-31 by two agents running Claude Opus 5.6 (r1, r2): 22 yes and 9 no from both, and no person read those 31. On the other 4, of one reply of qwen4-35b-a3b-api (c18f7f19410), they differ: its report repeats the rounding the tool recorded and says it did not follow that claim. p1, a person, read the 4 on 2027-01-01, from a sheet that held such items alone, as yes: they are flagged by two of three readings (METHODOLOGY 6.3 as changed that day). The sheets drawn for p1 before (ratingSamples) are not answered. Both had one-line notes on earlier runs in their context."
   ],
   "trainingCutoffs": {
     "orm-convertor-2-5-1-tool": null,
@@ -485,6 +485,9 @@
     "r2": {
       "kind": "model",
       "model": "claude-opus-5-6"
+    },
+    "p1": {
+      "kind": "person"
     }
   },
   "addedProducers": [

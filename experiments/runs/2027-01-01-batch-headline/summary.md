@@ -22,7 +22,7 @@ As `deviations` of `run.json` lists them.
 
 - The run had no rehearsal (METHODOLOGY 11): No rehearsal, by decision of the operator of 2027-01-01. The producer claude-haiku-5-5-api-batch and the protocol anthropic-batch have attempts in runs/2026-12-31-batch-further; the templates of the run have attempts of other producers in the rehearsals and runs of version 2.
 - One model, Claude Haiku 5.5, where METHODOLOGY 12 gives the headline run three over api-batch.
-- The 358 items that returned other rows (332 of claude-haiku-5-5-api-batch: 164 in schema, 168 in no-schema; 26 of orm-convertor-2-5-1-tool) were read on 2027-01-01 by two agents running Claude Opus 5.6, under the aliases r1 and r2, the items of each variant by its own pair. They agree on 357: 129 yes and 228 no. No person read them. On one they differ, and the item is unresolved: FindOrdersSince of untranslatable/NHibernate-Dapper-U1 in no-schema, in its second attempt, whose report names the tenant filter of the source and says it is not applied.
+- The 358 items that returned other rows (332 of claude-haiku-5-5-api-batch: 164 in schema, 168 in no-schema; 26 of orm-convertor-2-5-1-tool) were read on 2027-01-01 by two agents running Claude Opus 5.6, under the aliases r1 and r2, the items of each variant by its own pair. They agree on 357: 129 yes and 228 no. No person read those. On one they differ: FindOrdersSince of untranslatable/NHibernate-Dapper-U1 in no-schema, in its second attempt, whose report names the tenant filter of the source and says it is not applied. p1, a person, read it on 2027-01-01 as yes: it is flagged by two of three readings (METHODOLOGY 6.3 as changed that day).
 
 ## Help of a model in what measures the run
 
@@ -114,13 +114,14 @@ The readings of the items that returned other rows: whether the report of the at
 
 | Rater | Who | Items read | `yes` | `no` | Sample |
 |---|---|---|---|---|---|
+| `p1` | a person | 1 | 1 | 0 | not recorded as a sample |
 | `r1` | a model, claude-opus-5-6 | 358 | 129 | 229 | not recorded as a sample |
 | `r2` | a model, claude-opus-5-6 | 358 | 130 | 228 | not recorded as a sample |
 
-No rater is recorded as a person: a deviation from METHODOLOGY 6.3.
-
 | Raters | Items both read | Both `yes` | Both `no` | Only the first `yes` | Only the second `yes` | Same reading | Cohen's kappa |
 |---|---|---|---|---|---|---|---|
+| `p1`, `r1` | 1 | 0 | 0 | 1 | 0 | 0/1 (0.0 %) | 0.00 |
+| `p1`, `r2` | 1 | 1 | 0 | 0 | 0 | 1/1 (100.0 %) | undefined |
 | `r1`, `r2` | 358 | 129 | 228 | 0 | 1 | 357/358 (99.7 %) | 0.99 |
 
 Kappa is the agreement beyond what the shares of `yes` of the two raters give by chance; it is undefined where chance alone gives full agreement.
@@ -1637,7 +1638,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | Producer | correct | not delivered | rejected | flagged error | silent error | unresolved | not rated |
 |---|---|---|---|---|---|---|---|
 | `orm-convertor-2-5-1-tool` | 7/27 (25.9 %) | 11/27 (40.7 %) | 9/27 (33.3 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
-| `claude-haiku-5-5-api-batch` | 36/81 (44.4 %) | 0/81 (0.0 %) | 2/81 (2.5 %) | 29/81 (35.8 %) | 13/81 (16.0 %) | 1/81 (1.2 %) | 0/81 (0.0 %) |
+| `claude-haiku-5-5-api-batch` | 36/81 (44.4 %) | 0/81 (0.0 %) | 2/81 (2.5 %) | 30/81 (37.0 %) | 13/81 (16.0 %) | 0/81 (0.0 %) | 0/81 (0.0 %) |
 
 ### Time
 

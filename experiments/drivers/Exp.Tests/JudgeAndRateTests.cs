@@ -197,7 +197,7 @@ public class JudgeAndRateTests
         Assert.Contains($"{other}: no verdict was written.", workspace.Out.ToString());
     }
 
-    /// <summary>The outcome of every item by the table of the method, from a hand-made `items.tsv` and the forms of two raters.</summary>
+    /// <summary>The outcome of every item by the table of the method, from a hand-made `items.tsv` and the forms of two raters, then of a third.</summary>
     [Fact]
     public void RatingsGiveTheOutcomeOfEveryItem()
     {
@@ -243,13 +243,13 @@ public class JudgeAndRateTests
         Assert.Contains("3 ratings taken.", workspace.Out.ToString());
         var outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
         Assert.Equal("correct", outcome["Correct"]);
-        Assert.Equal("silent error", outcome["Rejected"]);
+        Assert.Equal("unresolved", outcome["Rejected"]);
         Assert.Equal("not delivered", outcome["Absent"]);
         Assert.Equal("flagged error", outcome["Flagged"]);
         Assert.Equal("correct", outcome["Silent"]);
         Assert.Equal("unresolved", outcome["Disputed"]);
         Assert.Equal(string.Empty, outcome["Unrated"]);
-        Assert.Equal("silent error", outcome["OneRater"]);
+        Assert.Equal("unresolved", outcome["OneRater"]);
 
         var ratings = Tsv.Read(run.RatingsFile);
         Assert.Equal(Items.RatingColumns, ratings.Header);
@@ -272,7 +272,12 @@ public class JudgeAndRateTests
         run.WriteManifest(manifest);
         Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, Form("fifth.tsv", "A", ("Rejected", "no", ""))));
         outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
-        Assert.Equal(("silent error", "correct"), (outcome["Rejected"], outcome["Silent"]));
+        Assert.Equal(("unresolved", "correct"), (outcome["Rejected"], outcome["Silent"]));
+
+        // The answer two raters share is the outcome, whatever a third says; one reading alone decides nothing.
+        Assert.Equal(0, workspace.Exp("rate", "import", run.Folder, Form("third-rater.tsv", "C", ("Disputed", "no", ""), ("OneRater", "no", ""), ("Rejected", "yes", "Rows are not ordered.")), "--rater-is", "person"));
+        outcome = Tsv.Read(run.ItemsFile).Rows.ToDictionary(row => row["item"], row => row["outcome"]);
+        Assert.Equal(("flagged error", "silent error", "unresolved"), (outcome["Disputed"], outcome["OneRater"], outcome["Rejected"]));
 
         // The run may read the outcome from the verdict as received instead, a deviation.
         manifest["outcomeBasis"] = "received";

@@ -249,7 +249,7 @@ Not in git, under `runs/<run>/work/`: files extracted from replies, client trans
 
 ### 6.3 Items
 
-`items.tsv`: `attempt`, `cell`, `producer`, `input`, `target`, `variant`, `population`, `item`, `reached`, `status`, `reachedNormalized`, `statusNormalized`, `outcome`. `outcome` is `correct`, `not delivered`, `rejected`, `flagged error` or `silent error` (in a run of protocol `1`, `loud failure` for the second and the third), `unresolved` where two raters disagree, and empty until the report is rated. It is read from `statusNormalized`, or from `status` where `outcomeBasis` is `received` (6).
+`items.tsv`: `attempt`, `cell`, `producer`, `input`, `target`, `variant`, `population`, `item`, `reached`, `status`, `reachedNormalized`, `statusNormalized`, `outcome`. `outcome` is `correct`, `not delivered`, `rejected`, `flagged error` or `silent error` (in a run of protocol `1`, `loud failure` for the second and the third), `unresolved` where no answer is that of two raters and of more raters than the other, and empty until the report is rated. It is read from `statusNormalized`, or from `status` where `outcomeBasis` is `received` (6).
 
 ### 6.4 The feedback and the turns
 

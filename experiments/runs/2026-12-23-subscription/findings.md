@@ -1,6 +1,6 @@
 # Findings: worked examples and a second request
 
-42 pairs of an input and a target in `schema`, `few-shot` and `repair`, one attempt a cell: the tool 2.5.1, Claude Fable 5.2 and Claude Opus 5.6. Two models with published weights over `api` joined later and have a section of their own. Intervals are 95 % bootstrap intervals over inputs, in percentage points.
+42 pairs of an input and a target in `schema`, `few-shot` and `repair`, one attempt a cell: the tool 2.5.1, Claude Fable 5.2 and Claude Opus 5.6. Two models with published weights over `api` joined later and have a section of their own, and so has a model of a second vendor, attempted at another site. Intervals are 95 % bootstrap intervals over inputs, in percentage points.
 
 **On inputs chosen to be hard for models the tool is ahead of both, and worked examples do not change that measurably. One second request that names what the judge found brings both models to 111 of 111 items. On inputs chosen for what the tool lacks the models are complete and the tool has 4 of 42.**
 
@@ -21,7 +21,7 @@
 | | `few-shot` | 10 | 13 | 14 |
 | | `repair` | | 16 | 15 |
 
-**Silent errors: fewer is better.** All are in `adversarial-model`; the other populations have none, by any producer.
+**Silent errors: fewer is better.** All are in `adversarial-model`; the other populations have none, by any of the three.
 
 | Variant | Tool 2.5.1 | Fable 5.2 | Opus 5.6 |
 |---|---|---|---|
@@ -82,16 +82,33 @@ Items of `adversarial-model` that do not run (rejected or not delivered), then s
 |---|---|---|
 | `schema` | 36, 25 | 73, 17 |
 | `few-shot` | 27, 26 | 47, 26 |
-| `repair` | 0, 7 | 16, 22 |
+| `repair` | 0, 7 | 16, 23 |
 
 - **The replies fail before any rows are compared.** In `schema` 10 of the 42 replies of DeepSeek V4.1 Flash and 26 of Qwen4 are not read, not compiled or refused by the framework: 36 and 73 of the 111 items of `adversarial-model`, against 3 and 6 of the Claude models.
 - **Qwen4 names a query class as its method**, which C# does not compile: 16 of its 26 replies into a .NET framework in `schema`, 7 in `few-shot`. The prompt asks for one static class around one static method and names the method alone.
 - **Worked examples show the form, not the facts.** The replies that do not run fall from 10 to 6 and from 26 to 12 of 42. Correct cells of `adversarial-model` stay at 5 for DeepSeek V4.1 Flash and go from 1 to 4 for Qwen4; items, `schema` minus `few-shot`: -5.4 [-33.3, 18.4] and -13.5 [-34.4, 4.0]. The silent errors do not fall.
 - **The second request repairs DeepSeek V4.1 Flash:** 16 of its 25 second requests end in a correct cell, `adversarial-model` goes from 5 to 15 of 19 with every item running, and all 26 items of `external` agree. Items, `schema` minus `repair`: -47.7 [-63.6, -31.6]. Seven silent errors stay.
-- **It does not repair Qwen4:** 10 of 33 second requests end in a correct cell, and `adversarial-model` goes from 1 to 5 of 19. As more of its replies run, more items return other rows: 22 silent errors against 17.
+- **It does not repair Qwen4:** 10 of 33 second requests end in a correct cell, and `adversarial-model` goes from 1 to 5 of 19. As more of its replies run, more items return other rows: 23 silent errors against 17.
 - **Six replies of Qwen4 are empty**, four of them for `external/jpetstore-MyBatis`, which holds all 26 items of `external`.
 - **The reports name other models.** In `schema` 41 of the 42 reports of DeepSeek V4.1 Flash name a model of OpenAI as their author, and 28 of the 42 of Qwen4 a Claude model. The ledger has the model the pinned host names in its stream.
 - With a check by the judge and a search of the documentation the same two models have 13 and 14 of the 19 cells of `adversarial-model`: [`2026-12-30-tools`](../2026-12-30-tools/findings.md).
+
+## A model of a second vendor
+
+GPT-6.2 Sol at the effort `xhigh` joined the run on 2026-12-31 in `schema` alone: 42 attempts made by another person at another site with OpenAI Codex, through the open package. Its rows are `unverified context`, without time, tokens or cost, and its numbers are pooled with none of those above (`deviations` of `run.json`).
+
+Correct cells and items: more is better. Items that do not run and silent errors: fewer is better.
+
+| Population | Correct cells, items | Do not run | Other rows, flagged | Silent errors |
+|---|---|---|---|---|
+| `adversarial-model`, 19 cells, 111 items | 13, 87 | 10 | 9 | 5 |
+| `adversarial-tool`, 9 cells, 42 items | 9, 42 | 0 | 0 | 0 |
+| `external`, 10 cells, 26 items | 9, 26 | 0 | 0 | 0 |
+| `untranslatable`, 27 items | 12 | 1 | 12 | 2 |
+
+- **In one request it stands with the two Claude models over `adversarial-model`:** 13 of 19 cells and 5 silent errors, against 11 and 23 of Fable 5.2 and 13 and 7 of Opus 5.6. One attempt a cell, at another effort and another site: a difference of two cells cannot be told from chance.
+- **It is complete where the tool is not:** all 42 items of `adversarial-tool`, as both Claude models.
+- **Two silent errors in `untranslatable`**, where both Claude models have none in `schema`.
 
 ## Time and cost
 
@@ -110,4 +127,4 @@ Items of `adversarial-model` that do not run (rejected or not delivered), then s
 
 Five of the six projects of `external` are judged without rows; [`analyses/2026-12-28-content`](../../analyses/2026-12-28-content/findings.md) judges them with rows.
 
-One attempt a cell and 19 hard inputs: a difference of two or three cells cannot be told from chance. `adversarial-model` and `adversarial-tool` are chosen for what one side gets wrong, so their shares describe no real workload. The 59 items of Opus 5.6 with other rows were read by two agents running that model, and 16 of them by a person, with the same reading. The 222 items of DeepSeek V4.1 Flash and Qwen4 with other rows were read by two such agents, with the same reading for 214, and 36 of them by a person, who reads one otherwise than both agents; those 9 are unresolved and count as neither a flagged nor a silent error. Each of the two models was served by one host at one precision, and three requests of Qwen4 failed at its host and were made again.
+One attempt a cell and 19 hard inputs: a difference of two or three cells cannot be told from chance. `adversarial-model` and `adversarial-tool` are chosen for what one side gets wrong, so their shares describe no real workload. The 59 items of Opus 5.6 with other rows were read by two agents running that model, and 16 of them by a person, with the same reading. The 222 items of DeepSeek V4.1 Flash and Qwen4 with other rows were read by two such agents, with the same reading for 214; a person read the 8 they differ on, and two of the three readings decide each (METHODOLOGY 6.3): 7 are flagged and one is a silent error. The person read 35 more of the 222, one of them otherwise than both agents, whose reading stands. The 28 items of GPT-6.2 Sol with other rows were read by two such agents, with the same reading: 21 are flagged and 7 are silent errors; a person read 16 of them, 15 as both agents. Each of the two models was served by one host at one precision, and three requests of Qwen4 failed at its host and were made again.

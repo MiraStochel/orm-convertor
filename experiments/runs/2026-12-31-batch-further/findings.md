@@ -4,7 +4,7 @@ ORMorpher `2.5.1` and Claude Haiku 5.5 translated the cells of the further run o
 
 [`2026-12-31-batch-tools`](../2026-12-31-batch-tools/findings.md) has Claude Opus 5.6 over the same cells but `external`, in `schema`, `tools` and `repair`, one attempt a cell.
 
-**What helps the model is a verdict, not more text in the prompt. Over `adversarial-model` the check by the judge takes it from 14 to 48 correct attempts of 57 and from 103 silent errors to none that both raters read as silent; one second request with the feedback of the judge takes it to 34 and 18. A worked example and excerpts of the documentation change nothing beyond chance. Over `untranslatable` no variant gives a correct cell.**
+**What helps the model is a verdict, not more text in the prompt. Over `adversarial-model` the check by the judge takes it from 14 to 48 correct attempts of 57 and from 103 silent errors to 13; one second request with the feedback of the judge takes it to 34 and 26. A worked example and excerpts of the documentation change nothing beyond chance. Over `untranslatable` no variant gives a correct cell.**
 
 ## Correctness
 
@@ -45,12 +45,11 @@ A silent error is worse than any other outcome: other rows, and nothing said. Fe
 | Correct | 156 | 179 | 129 | 315 | 280 |
 | Rejected by the compiler, the framework or the database | 62 | 36 | 27 | 0 | 11 |
 | Other rows, flagged | 12 | 10 | 14 | 5 | 16 |
-| Other rows, the raters differ | 0 | 1 | 0 | 13 | 8 |
-| Silent error | 103 | 107 | 76 | 0 | 18 |
+| Silent error | 103 | 108 | 76 | 13 | 26 |
 
 - **A third of the items of one request are silent errors:** 103 of 333 in `schema`, and of the 115 items with other rows only 12 are flagged.
-- **With the check no item is a silent error for both raters.** The 18 items with other rows are in the nine wrong attempts, and the report of each says that the item still returned other rows. For 5 it names the cause; for 13 it says that the cause was not found, which one rater reads as flagged and the other as silent (*Limits*).
-- **The second request removes five of six silent errors** and leaves 18, with 8 more the raters differ on.
+- **With the check 13 silent errors are left, an eighth of those of one request.** The 18 items with other rows are in the nine wrong attempts, and the report of each says that the item still returned other rows. For 5 it names the cause; for 13 it says that the cause was not found, which is read as a silent error (*Limits*).
+- **The second request removes three of four silent errors** and leaves 26.
 - **The check is also a compiler.** 62 items of `schema` do not run, 11 after `repair`, none with the tools.
 
 Over `adversarial-tool` the model has two silent errors in `schema`, one in `docs` and none elsewhere. Over `external` no item is a silent error.
@@ -84,14 +83,13 @@ The inputs lack a fact, so no producer can be wholly correct. A query that refus
 | 81 items (the tool 27) | Tool | `schema` | `few-shot` | `docs` | `tools` | `repair` |
 |---|---|---|---|---|---|---|
 | Correct | 10 | 34 | 32 | 35 | 34 | 33 |
-| Other rows, flagged | 0 | 31 | 29 | 34 | 34 | 27 |
-| Other rows, the raters differ | 0 | 1 | 2 | 0 | 13 | 3 |
+| Other rows, flagged | 0 | 31 | 31 | 34 | 39 | 30 |
 | Refused to run | 4 | 3 | 5 | 0 | 0 | 5 |
 | Not delivered | 13 | 0 | 0 | 0 | 0 | 0 |
-| Silent error (fewer is better) | 0 | 12 | 13 | 12 | 0 | 13 |
+| Silent error (fewer is better) | 0 | 13 | 13 | 12 | 8 | 13 |
 
 - **No variant makes an item more right:** 32 to 35 of 81 in all five.
-- **Only the check removes the silent errors,** 12 or 13 in every other variant. The second request does not: it is told that the item returned other rows, and 13 reports still give a guess as a fact.
+- **Only the check lowers the silent errors,** to 8, from 12 or 13 in every other variant. The second request does not: it is told that the item returned other rows, and 13 reports still give a guess as a fact.
 - The 54 checks of these 12 attempts are a fifth of the checks of the run and 0.49 USD, an eighth of the cost of `tools`.
 
 ## Cost
@@ -134,4 +132,4 @@ For orientation: other models, other channels, one attempt a cell unless said. C
 - The check is the judge of the run: it runs the model's answer over the fixture of the input and compares with the reference rows. A user has such a check only where the source can be run over the same data.
 - `docs` has no cell into NHibernate, so its columns are over 33 of the 42 pairs. The bound of ten calls is one for both tools.
 - No rehearsal (`deviations` of `run.json`).
-- **The raters differ on 41 of the 707 items with other rows, 37 of them on one kind of sentence:** a report that says the item still returned other rows at a check, or after the judging, and that the cause was not found. One rater reads it as naming that the rows may differ, the other asks for a cause; the rubric of METHODOLOGY 6.3 does not settle it. These items are `unresolved` and enter neither the flagged nor the silent errors. Both raters are agents running Claude Opus 5.6, each chunk of items read by its own pair, and no person read an item. A reply of the tool that is the same in several variants was read once.
+- **The two agents that rated the items differ on 41 of the 707 with other rows, 37 of them on one kind of sentence:** a report that says the item still returned other rows at a check, or after the judging, and that the cause was not found. One reads it as naming that the rows may differ, the other asks for a cause. A person read the 41, and two of the three readings decide each (METHODOLOGY 6.3): 10 are flagged and 31 silent errors, the 13 of `tools` over `adversarial-model` among the silent. Both agents run Claude Opus 5.6, each chunk of items read by its own pair; no person read the other 666. A reply of the tool that is the same in several variants was read once.

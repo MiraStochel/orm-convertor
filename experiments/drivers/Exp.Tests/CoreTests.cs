@@ -119,11 +119,15 @@ public class CoreTests
     [InlineData("failed", "", "rejected")]
     [InlineData("missing", "yes", "not delivered")]
     [InlineData("differs", "", "")]
-    [InlineData("differs", "yes", "flagged error")]
+    [InlineData("differs", "yes", "unresolved")]
     [InlineData("differs", "yes,yes", "flagged error")]
-    [InlineData("differs", "no", "silent error")]
+    [InlineData("differs", "no", "unresolved")]
     [InlineData("differs", "no,no", "silent error")]
     [InlineData("differs", "yes,no", "unresolved")]
+    [InlineData("differs", "yes,no,yes", "flagged error")]
+    [InlineData("differs", "yes,no,no", "silent error")]
+    [InlineData("differs", "no,no,yes", "silent error")]
+    [InlineData("differs", "yes,yes,no,no", "unresolved")]
     [InlineData("", "", "")]
     public void OutcomeFollowsTheTableOfTheMethod(string status, string named, string outcome) =>
         Assert.Equal(outcome, Items.Outcome(status, Arguments.Split(named)));

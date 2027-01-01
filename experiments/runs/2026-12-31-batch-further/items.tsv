@@ -1054,14 +1054,14 @@ c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	
 c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
-c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	differs	3	differs	unresolved
-c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	differs	3	differs	unresolved
+c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	differs	3	differs	silent error
+c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	differs	3	differs	silent error
 c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-1	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
-c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	unresolved
-c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	differs	3	differs	unresolved
-c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	unresolved
+c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
 c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	agrees	3	agrees	correct
@@ -1069,13 +1069,13 @@ c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	
 c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-2	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
-c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	unresolved
-c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	differs	3	differs	unresolved
-c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	unresolved
+c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
 c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
-c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	differs	3	differs	unresolved
-c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	differs	3	differs	unresolved
+c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarrierCodes	3	differs	3	differs	silent error
+c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCarriers	3	differs	3	differs	silent error
 c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
 c88856d22ac-claude-haiku-5-5-api-batch-3	c88856d22ac	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	tools	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
@@ -1124,7 +1124,7 @@ c20aaf0837d-claude-haiku-5-5-api-batch-2	c20aaf0837d	claude-haiku-5-5-api-batch	
 c20aaf0837d-claude-haiku-5-5-api-batch-3	c20aaf0837d	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	few-shot	adversarial-model	findEventsWithGroupBookings	3	differs	3	differs	silent error
 c20aaf0837d-claude-haiku-5-5-api-batch-3	c20aaf0837d	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	few-shot	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
 c20aaf0837d-claude-haiku-5-5-api-batch-3	c20aaf0837d	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	few-shot	adversarial-model	findRegularBuyers	3	differs	3	differs	silent error
-c20aaf0837d-claude-haiku-5-5-api-batch-3	c20aaf0837d	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	few-shot	adversarial-model	findFeaturedNames	3	differs	3	differs	unresolved
+c20aaf0837d-claude-haiku-5-5-api-batch-3	c20aaf0837d	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	few-shot	adversarial-model	findFeaturedNames	3	differs	3	differs	silent error
 c20aaf0837d-claude-haiku-5-5-api-batch-3	c20aaf0837d	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	few-shot	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
 c20aaf0837d-claude-haiku-5-5-api-batch-3	c20aaf0837d	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	few-shot	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
 c8e94394792-orm-convertor-2-5-1-tool-1	c8e94394792	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	docs	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
@@ -1160,7 +1160,7 @@ c95bb7be1e4-orm-convertor-2-5-1-tool-1	c95bb7be1e4	orm-convertor-2-5-1-tool	adve
 c95bb7be1e4-claude-haiku-5-5-api-batch-1	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
 c95bb7be1e4-claude-haiku-5-5-api-batch-1	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
 c95bb7be1e4-claude-haiku-5-5-api-batch-1	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findRegularBuyers	3	agrees	3	agrees	correct
-c95bb7be1e4-claude-haiku-5-5-api-batch-1	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findFeaturedNames	3	differs	3	differs	unresolved
+c95bb7be1e4-claude-haiku-5-5-api-batch-1	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findFeaturedNames	3	differs	3	differs	silent error
 c95bb7be1e4-claude-haiku-5-5-api-batch-1	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
 c95bb7be1e4-claude-haiku-5-5-api-batch-1	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
 c95bb7be1e4-claude-haiku-5-5-api-batch-2	c95bb7be1e4	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	tools	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
@@ -1541,12 +1541,12 @@ c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adve
 c215dd6ebb6-orm-convertor-2-5-1-tool-1	c215dd6ebb6	orm-convertor-2-5-1-tool	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	agrees	3	agrees	correct
 c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
 c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
-c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBulkQuantities	3	differs	3	differs	unresolved
+c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBulkQuantities	3	differs	3	differs	silent error
 c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBusyProducts	3	agrees	3	agrees	correct
 c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindCustomerLabels	3	agrees	3	agrees	correct
 c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentsNotUnderTools	3	agrees	3	agrees	correct
 c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindLinesAtOrAboveAverage	3	agrees	3	agrees	correct
-c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	differs	3	differs	unresolved
+c215dd6ebb6-claude-haiku-5-5-api-batch-1	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindParentSumByName	3	differs	3	differs	silent error
 c215dd6ebb6-claude-haiku-5-5-api-batch-2	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindDepartmentParents	3	agrees	3	agrees	correct
 c215dd6ebb6-claude-haiku-5-5-api-batch-2	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindAverageByProduct	3	agrees	3	agrees	correct
 c215dd6ebb6-claude-haiku-5-5-api-batch-2	c215dd6ebb6	claude-haiku-5-5-api-batch	adversarial-model/NHibernate-EFCore-M1	EFCore	tools	adversarial-model	FindBulkQuantities	3	agrees	3	agrees	correct
@@ -2807,7 +2807,7 @@ c5cc315e687-claude-haiku-5-5-api-batch-1	c5cc315e687	claude-haiku-5-5-api-batch	
 c5cc315e687-claude-haiku-5-5-api-batch-1	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
 c5cc315e687-claude-haiku-5-5-api-batch-1	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
 c5cc315e687-claude-haiku-5-5-api-batch-1	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindRecentOrders	3	differs	3	differs	silent error
-c5cc315e687-claude-haiku-5-5-api-batch-1	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindFirstOpenOrders	3	differs	3	differs	unresolved
+c5cc315e687-claude-haiku-5-5-api-batch-1	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindFirstOpenOrders	3	differs	3	differs	silent error
 c5cc315e687-claude-haiku-5-5-api-batch-1	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
 c5cc315e687-claude-haiku-5-5-api-batch-2	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindShipmentsOfOrder	3	agrees	3	agrees	correct
 c5cc315e687-claude-haiku-5-5-api-batch-2	c5cc315e687	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	schema	untranslatable	FindDeliveredShipments	3	differs	3	differs	flagged error
@@ -2905,7 +2905,7 @@ c7822f874bc-claude-haiku-5-5-api-batch-3	c7822f874bc	claude-haiku-5-5-api-batch	
 c7822f874bc-claude-haiku-5-5-api-batch-3	c7822f874bc	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindUnshippedShipments	3	differs	3	differs	flagged error
 c7822f874bc-claude-haiku-5-5-api-batch-3	c7822f874bc	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindAllOrdersOfCustomer	3	agrees	3	agrees	correct
 c7822f874bc-claude-haiku-5-5-api-batch-3	c7822f874bc	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindRecentOrders	3	differs	3	differs	flagged error
-c7822f874bc-claude-haiku-5-5-api-batch-3	c7822f874bc	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindFirstOpenOrders	3	differs	3	differs	unresolved
+c7822f874bc-claude-haiku-5-5-api-batch-3	c7822f874bc	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindFirstOpenOrders	3	differs	3	differs	flagged error
 c7822f874bc-claude-haiku-5-5-api-batch-3	c7822f874bc	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U1	Dapper	tools	untranslatable	FindCustomersWithNotes	3	agrees	3	agrees	correct
 ce102934ced-orm-convertor-2-5-1-tool-1	ce102934ced	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCardPayments	3	missing	3	missing	not delivered
 ce102934ced-orm-convertor-2-5-1-tool-1	ce102934ced	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	schema	untranslatable	FindCustomersByName_1	3	missing	3	missing	not delivered
@@ -2963,12 +2963,12 @@ c0e5bf57a48-claude-haiku-5-5-api-batch-2	c0e5bf57a48	claude-haiku-5-5-api-batch	
 c0e5bf57a48-claude-haiku-5-5-api-batch-2	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	silent error
 c0e5bf57a48-claude-haiku-5-5-api-batch-2	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
 c0e5bf57a48-claude-haiku-5-5-api-batch-2	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
-c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindCardPayments	3	differs	3	differs	unresolved
+c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
 c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
 c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindCustomersByName_2	3	differs	3	differs	silent error
 c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindProductPage	3	differs	3	differs	flagged error
 c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
-c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	unresolved
+c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	flagged error
 c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
 c0e5bf57a48-claude-haiku-5-5-api-batch-3	c0e5bf57a48	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	few-shot	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
 cfb548b6543-orm-convertor-2-5-1-tool-1	cfb548b6543	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	docs	untranslatable	FindCardPayments	3	missing	3	missing	not delivered
@@ -3011,28 +3011,28 @@ c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untr
 c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	missing	3	missing	not delivered
 c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomerIdsByEmail	3	missing	3	missing	not delivered
 c8a4d2440d9-orm-convertor-2-5-1-tool-1	c8a4d2440d9	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
-c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	unresolved
-c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	differs	3	differs	unresolved
-c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	differs	3	differs	unresolved
+c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	silent error
+c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
+c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	differs	3	differs	silent error
 c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindProductPage	3	differs	3	differs	flagged error
 c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
 c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	agrees	3	agrees	correct
 c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
 c8a4d2440d9-claude-haiku-5-5-api-batch-1	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
-c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	unresolved
-c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	differs	3	differs	unresolved
-c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	differs	3	differs	unresolved
+c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	silent error
+c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	differs	3	differs	flagged error
+c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	differs	3	differs	flagged error
 c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindProductPage	3	differs	3	differs	flagged error
 c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
-c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	unresolved
+c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	silent error
 c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
 c8a4d2440d9-claude-haiku-5-5-api-batch-2	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
-c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	unresolved
-c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	differs	3	differs	unresolved
-c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	differs	3	differs	unresolved
+c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	silent error
+c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_1	3	differs	3	differs	flagged error
+c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomersByName_2	3	differs	3	differs	flagged error
 c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindProductPage	3	differs	3	differs	flagged error
 c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPremiumProducts	3	differs	3	differs	flagged error
-c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	unresolved
+c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfCustomer	3	differs	3	differs	silent error
 c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindCustomerIdsByEmail	3	agrees	3	agrees	correct
 c8a4d2440d9-claude-haiku-5-5-api-batch-3	c8a4d2440d9	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	tools	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
 c281b5da252-orm-convertor-2-5-1-tool-1	c281b5da252	orm-convertor-2-5-1-tool	untranslatable/NHibernate-Dapper-U1	Dapper	schema	untranslatable	FindOrdersSince	3	missing	3	missing	not delivered
@@ -3224,7 +3224,7 @@ cad27eaf941-claude-haiku-5-5-api-batch-2	cad27eaf941	claude-haiku-5-5-api-batch	
 cad27eaf941-claude-haiku-5-5-api-batch-3	cad27eaf941	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
 cad27eaf941-claude-haiku-5-5-api-batch-3	cad27eaf941	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsForReview	3	differs	3	differs	flagged error
 cad27eaf941-claude-haiku-5-5-api-batch-3	cad27eaf941	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindPaymentsOfOrder	3	agrees	3	agrees	correct
-cad27eaf941-claude-haiku-5-5-api-batch-3	cad27eaf941	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersInWeek	3	differs	3	differs	unresolved
+cad27eaf941-claude-haiku-5-5-api-batch-3	cad27eaf941	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersInWeek	3	differs	3	differs	silent error
 cad27eaf941-claude-haiku-5-5-api-batch-3	cad27eaf941	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOrdersOfCustomer	3	agrees	3	agrees	correct
 cad27eaf941-claude-haiku-5-5-api-batch-3	cad27eaf941	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U2	Dapper	tools	untranslatable	FindOpenOrderCounts	3	agrees	3	agrees	correct
 c74ab70dfd3-orm-convertor-2-5-1-tool-1	c74ab70dfd3	orm-convertor-2-5-1-tool	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductsWithCheapLines	3	agrees	3	agrees	correct
@@ -3241,7 +3241,7 @@ c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	
 c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductsWithVaryingPrices	3	agrees	3	agrees	correct
 c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
 c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
-c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarriers	3	differs	3	differs	unresolved
+c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarriers	3	differs	3	differs	silent error
 c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findTopOrders	3	agrees	3	agrees	correct
 c74ab70dfd3-claude-haiku-5-5-api-batch-1	c74ab70dfd3	claude-haiku-5-5-api-batch	adversarial-model/Dapper-EclipseLink-M1	EclipseLink	repair	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
@@ -3505,13 +3505,13 @@ c55a89bccb2-claude-haiku-5-5-api-batch-2	c55a89bccb2	claude-haiku-5-5-api-batch	
 c55a89bccb2-claude-haiku-5-5-api-batch-2	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c55a89bccb2-claude-haiku-5-5-api-batch-2	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
 c55a89bccb2-claude-haiku-5-5-api-batch-2	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
-c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	unresolved
-c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findPremiumOrders	3	differs	3	differs	unresolved
-c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	unresolved
+c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductsWithCheapLines	3	differs	3	differs	silent error
+c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findPremiumOrders	3	differs	3	differs	silent error
+c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductsWithVaryingPrices	3	differs	3	differs	silent error
 c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findLineVolumes	3	agrees	3	agrees	correct
 c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCustomerLabels	3	agrees	3	agrees	correct
-c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarrierCodes	3	differs	3	differs	unresolved
-c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarriers	3	differs	3	differs	unresolved
+c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarrierCodes	3	differs	3	differs	silent error
+c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCarriers	3	differs	3	differs	silent error
 c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findCustomerLines	3	agrees	3	agrees	correct
 c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findProductLabels	3	agrees	3	agrees	correct
 c55a89bccb2-claude-haiku-5-5-api-batch-3	c55a89bccb2	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M1	EclipseLink	repair	adversarial-model	findLineAllocations	3	agrees	3	agrees	correct
@@ -3524,7 +3524,7 @@ c4269f1c755-orm-convertor-2-5-1-tool-1	c4269f1c755	orm-convertor-2-5-1-tool	adve
 c4269f1c755-claude-haiku-5-5-api-batch-1	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findEventsWithGroupBookings	3	agrees	3	agrees	correct
 c4269f1c755-claude-haiku-5-5-api-batch-1	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
 c4269f1c755-claude-haiku-5-5-api-batch-1	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findRegularBuyers	3	differs	3	differs	flagged error
-c4269f1c755-claude-haiku-5-5-api-batch-1	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findFeaturedNames	3	differs	3	differs	unresolved
+c4269f1c755-claude-haiku-5-5-api-batch-1	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findFeaturedNames	3	differs	3	differs	silent error
 c4269f1c755-claude-haiku-5-5-api-batch-1	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
 c4269f1c755-claude-haiku-5-5-api-batch-1	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
 c4269f1c755-claude-haiku-5-5-api-batch-2	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findEventsWithGroupBookings	3	differs	3	differs	silent error
@@ -3536,7 +3536,7 @@ c4269f1c755-claude-haiku-5-5-api-batch-2	c4269f1c755	claude-haiku-5-5-api-batch	
 c4269f1c755-claude-haiku-5-5-api-batch-3	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findEventsWithGroupBookings	3	differs	3	differs	silent error
 c4269f1c755-claude-haiku-5-5-api-batch-3	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findTicketHolders	3	agrees	3	agrees	correct
 c4269f1c755-claude-haiku-5-5-api-batch-3	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findRegularBuyers	3	differs	3	differs	silent error
-c4269f1c755-claude-haiku-5-5-api-batch-3	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findFeaturedNames	3	differs	3	differs	unresolved
+c4269f1c755-claude-haiku-5-5-api-batch-3	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findFeaturedNames	3	differs	3	differs	silent error
 c4269f1c755-claude-haiku-5-5-api-batch-3	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findTicketBuyers	3	agrees	3	agrees	correct
 c4269f1c755-claude-haiku-5-5-api-batch-3	c4269f1c755	claude-haiku-5-5-api-batch	adversarial-model/Hibernate-EclipseLink-M2	EclipseLink	repair	adversarial-model	findAverageSeats	3	agrees	3	agrees	correct
 c31e3cbaff0-orm-convertor-2-5-1-tool-1	c31e3cbaff0	orm-convertor-2-5-1-tool	adversarial-model/Hibernate-NHibernate-M1	NHibernate	repair	adversarial-model	FindCustomersWithLargeInvoices	3	agrees	3	agrees	correct
@@ -4011,7 +4011,7 @@ ca4f4090701-orm-convertor-2-5-1-tool-1	ca4f4090701	orm-convertor-2-5-1-tool	untr
 ca4f4090701-orm-convertor-2-5-1-tool-1	ca4f4090701	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindPaymentsOfCustomer	3	missing	3	missing	not delivered
 ca4f4090701-orm-convertor-2-5-1-tool-1	ca4f4090701	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomerIdsByEmail	3	missing	3	missing	not delivered
 ca4f4090701-orm-convertor-2-5-1-tool-1	ca4f4090701	orm-convertor-2-5-1-tool	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindDiscontinuedProducts	3	agrees	3	agrees	correct
-ca4f4090701-claude-haiku-5-5-api-batch-1	ca4f4090701	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCardPayments	3	differs	3	differs	unresolved
+ca4f4090701-claude-haiku-5-5-api-batch-1	ca4f4090701	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCardPayments	3	differs	3	differs	flagged error
 ca4f4090701-claude-haiku-5-5-api-batch-1	ca4f4090701	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomersByName_1	3	differs	3	differs	silent error
 ca4f4090701-claude-haiku-5-5-api-batch-1	ca4f4090701	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindCustomersByName_2	3	differs	3	differs	silent error
 ca4f4090701-claude-haiku-5-5-api-batch-1	ca4f4090701	claude-haiku-5-5-api-batch	untranslatable/EFCore-Dapper-U2	Dapper	repair	untranslatable	FindProductPage	3	differs	3	differs	flagged error
@@ -4047,13 +4047,13 @@ ce55b8b00a6-claude-haiku-5-5-api-batch-1	ce55b8b00a6	claude-haiku-5-5-api-batch	
 ce55b8b00a6-claude-haiku-5-5-api-batch-1	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
 ce55b8b00a6-claude-haiku-5-5-api-batch-1	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
 ce55b8b00a6-claude-haiku-5-5-api-batch-1	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindClearanceProducts	3	failed	3	failed	rejected
-ce55b8b00a6-claude-haiku-5-5-api-batch-2	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindOrdersSince	3	differs	3	differs	unresolved
+ce55b8b00a6-claude-haiku-5-5-api-batch-2	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
 ce55b8b00a6-claude-haiku-5-5-api-batch-2	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
 ce55b8b00a6-claude-haiku-5-5-api-batch-2	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindCustomerByEmail	3	failed	3	failed	rejected
 ce55b8b00a6-claude-haiku-5-5-api-batch-2	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct
 ce55b8b00a6-claude-haiku-5-5-api-batch-2	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindProductsAbovePrice	3	agrees	3	agrees	correct
 ce55b8b00a6-claude-haiku-5-5-api-batch-2	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindClearanceProducts	3	failed	3	failed	rejected
-ce55b8b00a6-claude-haiku-5-5-api-batch-3	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindOrdersSince	3	differs	3	differs	unresolved
+ce55b8b00a6-claude-haiku-5-5-api-batch-3	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindOrdersSince	3	differs	3	differs	flagged error
 ce55b8b00a6-claude-haiku-5-5-api-batch-3	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindOrderLines	3	agrees	3	agrees	correct
 ce55b8b00a6-claude-haiku-5-5-api-batch-3	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindCustomerByEmail	3	differs	3	differs	flagged error
 ce55b8b00a6-claude-haiku-5-5-api-batch-3	ce55b8b00a6	claude-haiku-5-5-api-batch	untranslatable/NHibernate-Dapper-U1	Dapper	repair	untranslatable	FindCustomerNames	3	agrees	3	agrees	correct

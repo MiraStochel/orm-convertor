@@ -238,7 +238,7 @@ internal static partial class Summary
             md.Append($"| `{rater}` | {who} | {readings.Count} | {readings.Values.Count(named => named)} | {readings.Values.Count(named => !named)} | {sample} |\n");
         }
 
-        md.Append(people > 0 ? "\n" : "\nNo rater is recorded as a person: a deviation from METHODOLOGY 6.3.\n\n");
+        md.Append(people > 0 ? "\n" : "\nNo rater is recorded as a person.\n\n");
         var names = ratings.Keys.ToList();
         if (names.Count < 2)
         {
