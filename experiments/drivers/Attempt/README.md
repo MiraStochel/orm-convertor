@@ -311,7 +311,7 @@ A catalog database that cannot be reached, or that rejects the schema of an inpu
 |---|---|
 | ledger file, order, history of a row, cost, normalization, placeholder | nothing |
 | `openai`, `anthropic` | stub HTTP servers inside the test process that stream events |
-| `anthropic-batch` | a stub of the Message Batches API: rounds, results out of order, the loop of `tools`, a call that ended before its batch, a batch whose creation got no answer, requests without a reply. The vendor's API has answered none of its requests |
+| `anthropic-batch` | a stub of the Message Batches API: rounds, results out of order, the loop of `tools`, a call that ended before its batch, a batch whose creation got no answer, requests without a reply. |
 | `client` | `StubClient`, a small console program run through `dotnet`, with the capture proxy in front of a stub server |
 | `orm-convertor-http` | a stub of `/convert` that answers in the shape of the tool's response |
 | database work of the variant `schema`, and cells of `few-shot`, `tools`, `docs` and `caution` taken as ones of `schema` | SQL Server LocalDB, database `ExperimentsCatalogTest`, created and dropped by the test. Skipped with a message where LocalDB is absent |

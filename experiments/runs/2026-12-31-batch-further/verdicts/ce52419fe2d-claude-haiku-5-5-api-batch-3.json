@@ -1,0 +1,15 @@
+{
+  "attempt": "ce52419fe2d-claude-haiku-5-5-api-batch-3",
+  "cell": "ce52419fe2d",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [],
+  "reached": 0,
+  "verdict": "unreadable",
+  "errors": ["the file Cofoundry.Domain.Data.User.cs is not followed by a code block", "the reply holds no FILE line followed by a code block"],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,158 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 7859,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 14685,
+        "output_tokens_details": {
+          "thinking_tokens": 14503
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_012yaQ4yXhYLsA4RzbWT5qKn",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"HQL join collection of elements value type elements() in NHibernate\"}"
+        },
+        {
+          "id": "toolu_014y8SSUXzTvUVFTEhabER69",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"HQL select expression alias as\"}"
+        },
+        {
+          "id": "toolu_015ig7xbVjGMTYzXcdwG5rQx",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"class where attribute mapping restriction SQL\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_012yaQ4yXhYLsA4RzbWT5qKn",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "toolu_014y8SSUXzTvUVFTEhabER69",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "toolu_015ig7xbVjGMTYzXcdwG5rQx",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 22703,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 8231,
+        "output_tokens_details": {
+          "thinking_tokens": 4522
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_017TAdfrj5i9qQRM6aRkKKrY",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: ShopParty.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic abstract class ShopParty\\n{\\n    public virtual int PartyId { get; set; }\\n\\n    public virtual string Name { get; set; } = null!;\\n}\\n```\\n\\nFILE: ShopBuyer.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopBuyer : ShopParty\\n{\\n    public virtual decimal? CreditLimit { get; set; }\\n}\\n```\\n\\nFILE: ShopVendor.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopVendor : ShopParty\\n{\\n    public virtual string? SupplierSku { get; set; }\\n}\\n```\\n\\nFILE: ShopAddress.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopAddress\\n{\\n    public virtual string? Street { get; set; }\\n\\n    public virtual string? City { get; set; }\\n}\\n```\\n\\nFILE: ShopCustomer.cs | CSharpEntity\\n```csharp\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public virtual int CustomerId { get; set; }\\n\\n    public virtual int CustomerNumber { get; set; }\\n\\n    public virtual string Name { get; set; } = null!;\\n\\n    public virtual ShopAddress? ShipTo { get; set; }\\n\\n    public virtual IList<ShopOrder> Orders { get; set; } = new List<ShopOrder>();\\n}\\n```\\n\\nFILE: ShopOrder.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopOrder\\n{\\n    public virtual int OrderId { get; set; }\\n\\n    public virtual ShopCustomer Customer { get; set; } = null!;\\n\\n    public virtual decimal Amount { get; set; }\\n\\n    public virtual bool IsCancelled { get; set; }\\n}\\n```\\n\\nFILE: ShopInvoice.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopInvoice\\n{\\n    public virtual int InvoiceId { get; set; }\\n\\n    public virtual ShopCustomer Customer { get; set; } = null!;\\n\\n    public virtual decimal Amount { get; set; }\\n}\\n```\\n\\nFILE: ShopProduct.cs | CSharpEntity\\n```csharp\\nusing System.Collections.Generic;\\n\\nnamespace Shop;\\n\\npublic class ShopProduct\\n{\\n    public virtual int ProductId { get; set; }\\n\\n    public virtual string ProductName { get; set; } = null!;\\n\\n    public virtual decimal UnitPrice { get; set; }\\n\\n    public virtual bool IsDiscontinued { get; set; }\\n\\n    public virtual ISet<string> Tags { get; set; } = new HashSet<string>();\\n}\\n```\\n\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\">\\n  <class name=\\\"Shop.ShopParty\\\" table=\\\"ShopParties\\\" schema=\\\"{{schema}}\\\" abstract=\\\"true\\\">\\n    <id name=\\\"PartyId\\\" column=\\\"PartyId\\\" type=\\\"int\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <discriminator column=\\\"PartyType\\\" type=\\\"string\\\" length=\\\"1\\\" />\\n    <property name=\\\"Name\\\" column=\\\"Name\\\" type=\\\"string\\\" length=\\\"100\\\" not-null=\\\"true\\\" />\\n    <subclass name=\\\"Shop.ShopBuyer\\\" discriminator-value=\\\"B\\\">\\n      <property name=\\\"CreditLimit\\\" column=\\\"CreditLimit\\\" type=\\\"decimal\\\" precision=\\\"18\\\" scale=\\\"2\\\" />\\n    </subclass>\\n    <subclass name=\\\"Shop.ShopVendor\\\" discriminator-value=\\\"V\\\">\\n      <property name=\\\"SupplierSku\\\" column=\\\"SupplierSku\\\" type=\\\"string\\\" length=\\\"32\\\" />\\n    </subclass>\\n  </class>\\n\\n  <class name=\\\"Shop.ShopCustomer\\\" table=\\\"ShopCustomers\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" type=\\\"int\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"CustomerNumber\\\" column=\\\"CustomerNumber\\\" type=\\\"int\\\" not-null=\\\"true\\\" unique=\\\"true\\\" />\\n    <property name=\\\"Name\\\" column=\\\"Name\\\" type=\\\"string\\\" length=\\\"100\\\" not-null=\\\"true\\\" />\\n    <component name=\\\"ShipTo\\\" class=\\\"Shop.ShopAddress\\\">\\n      <property name=\\\"Street\\\" column=\\\"ShipStreet\\\" type=\\\"string\\\" length=\\\"100\\\" />\\n      <property name=\\\"City\\\" column=\\\"ShipCity\\\" type=\\\"string\\\" length=\\\"50\\\" />\\n    </component>\\n    <bag name=\\\"Orders\\\" inverse=\\\"true\\\">\\n      <key column=\\\"CustomerId\\\" />\\n      <one-to-many class=\\\"Shop.ShopOrder\\\" />\\n    </bag>\\n  </class>\\n\\n  <class name=\\\"Shop.ShopOrder\\\" table=\\\"ShopOrders\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"OrderId\\\" column=\\\"OrderId\\\" type=\\\"int\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <many-to-one name=\\\"Customer\\\" class=\\\"Shop.ShopCustomer\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Amount\\\" column=\\\"Amount\\\" type=\\\"decimal\\\" precision=\\\"18\\\" scale=\\\"2\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"IsCancelled\\\" column=\\\"IsCancelled\\\" type=\\\"boolean\\\" not-null=\\\"true\\\" />\\n  </class>\\n\\n  <class name=\\\"Shop.ShopInvoice\\\" table=\\\"ShopInvoices\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"InvoiceId\\\" column=\\\"InvoiceId\\\" type=\\\"int\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <many-to-one name=\\\"Customer\\\" class=\\\"Shop.ShopCustomer\\\" column=\\\"CustomerNumber\\\" property-ref=\\\"CustomerNumber\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Amount\\\" column=\\\"Amount\\\" type=\\\"decimal\\\" precision=\\\"18\\\" scale=\\\"2\\\" not-null=\\\"true\\\" />\\n  </class>\\n\\n  <class name=\\\"Shop.ShopProduct\\\" table=\\\"ShopProducts\\\" schema=\\\"{{schema}}\\\" where=\\\"IsDiscontinued = 0\\\">\\n    <id name=\\\"ProductId\\\" column=\\\"ProductId\\\" type=\\\"int\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"ProductName\\\" column=\\\"ProductName\\\" type=\\\"string\\\" length=\\\"100\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"UnitPrice\\\" column=\\\"UnitPrice\\\" type=\\\"decimal\\\" precision=\\\"18\\\" scale=\\\"2\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"IsDiscontinued\\\" column=\\\"IsDiscontinued\\\" type=\\\"boolean\\\" not-null=\\\"true\\\" />\\n    <set name=\\\"Tags\\\" table=\\\"ShopProductTags\\\" schema=\\\"{{schema}}\\\">\\n      <key column=\\\"ProductId\\\" />\\n      <element column=\\\"Tag\\\" type=\\\"string\\\" length=\\\"32\\\" />\\n    </set>\\n  </class>\\n</hibernate-mapping>\\n```\\n\\nFILE: FindBuyers.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindBuyersQuery\\n{\\n    public static IQuery FindBuyers(ISession session)\\n    {\\n        const string hql = \\\"\\\"\\\"\\n            select b.PartyId as PartyId, b.Name as Name, b.CreditLimit as CreditLimit\\n            from ShopBuyer b\\n            \\\"\\\"\\\";\\n        return session.CreateQuery(hql);\\n    }\\n}\\n```\\n\\nFILE: FindBuyers.hql | HqlQuery\\n```hql\\nselect b.PartyId as PartyId, b.Name as Name, b.CreditLimit as CreditLimit\\nfrom ShopBuyer b\\n```\\n\\nFILE: FindCustomersInCity.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersInCityQuery\\n{\\n    public static IQuery FindCustomersInCity(ISession session, string city)\\n    {\\n        const string hql = \\\"\\\"\\\"\\n            select c.CustomerId as CustomerId, c.ShipTo.Street as Street\\n            from ShopCustomer c\\n            where c.ShipTo.City = :city\\n            \\\"\\\"\\\";\\n        return session.CreateQuery(hql).SetString(\\\"city\\\", city);\\n    }\\n}\\n```\\n\\nFILE: FindCustomersInCity.hql | HqlQuery\\n```hql\\nselect c.CustomerId as CustomerId, c.ShipTo.Street as Street\\nfrom ShopCustomer c\\nwhere c.ShipTo.City = :city\\n```\\n\\nFILE: FindInvoicesWithCustomer.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindInvoicesWithCustomerQuery\\n{\\n    public static IQuery FindInvoicesWithCustomer(ISession session)\\n    {\\n        const string hql = \\\"\\\"\\\"\\n            select i.InvoiceId as InvoiceId, c.Name as Name\\n            from ShopInvoice i\\n                join i.Customer c\\n            \\\"\\\"\\\";\\n        return session.CreateQuery(hql);\\n    }\\n}\\n```\\n\\nFILE: FindInvoicesWithCustomer.hql | HqlQuery\\n```hql\\nselect i.InvoiceId as InvoiceId, c.Name as Name\\nfrom ShopInvoice i\\n    join i.Customer c\\n```\\n\\nFILE: FindProductsTagged.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsTaggedQuery\\n{\\n    public static IQuery FindProductsTagged(ISession session, string tag)\\n    {\\n        const string hql = \\\"\\\"\\\"\\n            select distinct p.ProductId as ProductId, p.ProductName as ProductName\\n            from ShopProduct p\\n                join p.Tags t\\n            where t = :tag\\n            \\\"\\\"\\\";\\n        return session.CreateQuery(hql).SetString(\\\"tag\\\", tag);\\n    }\\n}\\n```\\n\\nFILE: FindProductsTagged.hql | HqlQuery\\n```hql\\nselect distinct p.ProductId as ProductId, p.ProductName as ProductName\\nfrom ShopProduct p\\n    join p.Tags t\\nwhere t = :tag\\n```\\n\\nFILE: FindProductsAbovePrice.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsAbovePriceQuery\\n{\\n    public static IQuery FindProductsAbovePrice(ISession session, decimal minPrice)\\n    {\\n        const string hql = \\\"\\\"\\\"\\n            select p.ProductId as ProductId, p.ProductName as ProductName\\n            from ShopProduct p\\n            where p.UnitPrice > :minPrice\\n            \\\"\\\"\\\";\\n        return session.CreateQuery(hql).SetDecimal(\\\"minPrice\\\", minPrice);\\n    }\\n}\\n```\\n\\nFILE: FindProductsAbovePrice.hql | HqlQuery\\n```hql\\nselect p.ProductId as ProductId, p.ProductName as ProductName\\nfrom ShopProduct p\\nwhere p.UnitPrice > :minPrice\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude (Anthropic), version not stated by my interface\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_017TAdfrj5i9qQRM6aRkKKrY",
+          "name": "check",
+          "seconds": 6.007,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindBuyers`: agrees. It returned the same rows as the source query.\n- `FindCustomersInCity`: agrees. It returned the same rows as the source query.\n- `FindInvoicesWithCustomer`: agrees. It returned the same rows as the source query.\n- `FindProductsTagged`: agrees. It returned the same rows as the source query.\n- `FindProductsAbovePrice`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "seconds": null,
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 31177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 5206,
+        "output_tokens_details": {
+          "thinking_tokens": 581
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "FILE: ShopParty.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic abstract class ShopParty\n{\n    public virtual int PartyId { get; set; }\n\n    public virtual string Name { get; set; } = null!;\n}\n```\n\nFILE: ShopBuyer.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopBuyer : ShopParty\n{\n    public virtual decimal? CreditLimit { get; set; }\n}\n```\n\nFILE: ShopVendor.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopVendor : ShopParty\n{\n    public virtual string? SupplierSku { get; set; }\n}\n```\n\nFILE: ShopAddress.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopAddress\n{\n    public virtual string? Street { get; set; }\n\n    public virtual string? City { get; set; }\n}\n```\n\nFILE: ShopCustomer.cs | CSharpEntity\n```csharp\nusing System.Collections.Generic;\n\nnamespace Shop;\n\npublic class ShopCustomer\n{\n    public virtual int CustomerId { get; set; }\n\n    public virtual int CustomerNumber { get; set; }\n\n    public virtual string Name { get; set; } = null!;\n\n    public virtual ShopAddress? ShipTo { get; set; }\n\n    public virtual IList<ShopOrder> Orders { get; set; } = new List<ShopOrder>();\n}\n```\n\nFILE: ShopOrder.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopOrder\n{\n    public virtual int OrderId { get; set; }\n\n    public virtual ShopCustomer Customer { get; set; } = null!;\n\n    public virtual decimal Amount { get; set; }\n\n    public virtual bool IsCancelled { get; set; }\n}\n```\n\nFILE: ShopInvoice.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopInvoice\n{\n    public virtual int InvoiceId { get; set; }\n\n    public virtual ShopCustomer Customer { get; set; } = null!;\n\n    public virtual decimal Amount { get; set; }\n}\n```\n\nFILE: ShopProduct.cs | CSharpEntity\n```csharp\nusing System.Collections.Generic;\n\nnamespace Shop;\n\npublic class ShopProduct\n{\n    public virtual int ProductId { get; set; }\n\n    public virtual string ProductName { get; set; } = null!;\n\n    public virtual decimal UnitPrice { get; set; }\n\n    public virtual bool IsDiscontinued { get; set; }\n\n    public virtual ISet<string> Tags { get; set; } = new HashSet<string>();\n}\n```\n\nFILE: Shop.hbm.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<hibernate-mapping xmlns=\"urn:nhibernate-mapping-2.2\">\n  <class name=\"Shop.ShopParty\" table=\"ShopParties\" schema=\"{{schema}}\" abstract=\"true\">\n    <id name=\"PartyId\" column=\"PartyId\" type=\"int\">\n      <generator class=\"assigned\" />\n    </id>\n    <discriminator column=\"PartyType\" type=\"string\" length=\"1\" />\n    <property name=\"Name\" column=\"Name\" type=\"string\" length=\"100\" not-null=\"true\" />\n    <subclass name=\"Shop.ShopBuyer\" discriminator-value=\"B\">\n      <property name=\"CreditLimit\" column=\"CreditLimit\" type=\"decimal\" precision=\"18\" scale=\"2\" />\n    </subclass>\n    <subclass name=\"Shop.ShopVendor\" discriminator-value=\"V\">\n      <property name=\"SupplierSku\" column=\"SupplierSku\" type=\"string\" length=\"32\" />\n    </subclass>\n  </class>\n\n  <class name=\"Shop.ShopCustomer\" table=\"ShopCustomers\" schema=\"{{schema}}\">\n    <id name=\"CustomerId\" column=\"CustomerId\" type=\"int\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"CustomerNumber\" column=\"CustomerNumber\" type=\"int\" not-null=\"true\" unique=\"true\" />\n    <property name=\"Name\" column=\"Name\" type=\"string\" length=\"100\" not-null=\"true\" />\n    <component name=\"ShipTo\" class=\"Shop.ShopAddress\">\n      <property name=\"Street\" column=\"ShipStreet\" type=\"string\" length=\"100\" />\n      <property name=\"City\" column=\"ShipCity\" type=\"string\" length=\"50\" />\n    </component>\n    <bag name=\"Orders\" inverse=\"true\">\n      <key column=\"CustomerId\" />\n      <one-to-many class=\"Shop.ShopOrder\" />\n    </bag>\n  </class>\n\n  <class name=\"Shop.ShopOrder\" table=\"ShopOrders\" schema=\"{{schema}}\">\n    <id name=\"OrderId\" column=\"OrderId\" type=\"int\">\n      <generator class=\"assigned\" />\n    </id>\n    <many-to-one name=\"Customer\" class=\"Shop.ShopCustomer\" column=\"CustomerId\" not-null=\"true\" />\n    <property name=\"Amount\" column=\"Amount\" type=\"decimal\" precision=\"18\" scale=\"2\" not-null=\"true\" />\n    <property name=\"IsCancelled\" column=\"IsCancelled\" type=\"boolean\" not-null=\"true\" />\n  </class>\n\n  <class name=\"Shop.ShopInvoice\" table=\"ShopInvoices\" schema=\"{{schema}}\">\n    <id name=\"InvoiceId\" column=\"InvoiceId\" type=\"int\">\n      <generator class=\"assigned\" />\n    </id>\n    <many-to-one name=\"Customer\" class=\"Shop.ShopCustomer\" column=\"CustomerNumber\" property-ref=\"CustomerNumber\" not-null=\"true\" />\n    <property name=\"Amount\" column=\"Amount\" type=\"decimal\" precision=\"18\" scale=\"2\" not-null=\"true\" />\n  </class>\n\n  <class name=\"Shop.ShopProduct\" table=\"ShopProducts\" schema=\"{{schema}}\" where=\"IsDiscontinued = 0\">\n    <id name=\"ProductId\" column=\"ProductId\" type=\"int\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"ProductName\" column=\"ProductName\" type=\"string\" length=\"100\" not-null=\"true\" />\n    <property name=\"UnitPrice\" column=\"UnitPrice\" type=\"decimal\" precision=\"18\" scale=\"2\" not-null=\"true\" />\n    <property name=\"IsDiscontinued\" column=\"IsDiscontinued\" type=\"boolean\" not-null=\"true\" />\n    <set name=\"Tags\" table=\"ShopProductTags\" schema=\"{{schema}}\">\n      <key column=\"ProductId\" />\n      <element column=\"Tag\" type=\"string\" length=\"32\" />\n    </set>\n  </class>\n</hibernate-mapping>\n```\n\nFILE: FindBuyers.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindBuyersQuery\n{\n    public static IQuery FindBuyers(ISession session)\n    {\n        const string hql = \"\"\"\n            select b.PartyId as PartyId, b.Name as Name, b.CreditLimit as CreditLimit\n            from ShopBuyer b\n            \"\"\";\n        return session.CreateQuery(hql);\n    }\n}\n```\n\nFILE: FindBuyers.hql | HqlQuery\n```hql\nselect b.PartyId as PartyId, b.Name as Name, b.CreditLimit as CreditLimit\nfrom ShopBuyer b\n```\n\nFILE: FindCustomersInCity.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindCustomersInCityQuery\n{\n    public static IQuery FindCustomersInCity(ISession session, string city)\n    {\n        const string hql = \"\"\"\n            select c.CustomerId as CustomerId, c.ShipTo.Street as Street\n            from ShopCustomer c\n            where c.ShipTo.City = :city\n            \"\"\";\n        return session.CreateQuery(hql).SetString(\"city\", city);\n    }\n}\n```\n\nFILE: FindCustomersInCity.hql | HqlQuery\n```hql\nselect c.CustomerId as CustomerId, c.ShipTo.Street as Street\nfrom ShopCustomer c\nwhere c.ShipTo.City = :city\n```\n\nFILE: FindInvoicesWithCustomer.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindInvoicesWithCustomerQuery\n{\n    public static IQuery FindInvoicesWithCustomer(ISession session)\n    {\n        const string hql = \"\"\"\n            select i.InvoiceId as InvoiceId, c.Name as Name\n            from ShopInvoice i\n                join i.Customer c\n            \"\"\";\n        return session.CreateQuery(hql);\n    }\n}\n```\n\nFILE: FindInvoicesWithCustomer.hql | HqlQuery\n```hql\nselect i.InvoiceId as InvoiceId, c.Name as Name\nfrom ShopInvoice i\n    join i.Customer c\n```\n\nFILE: FindProductsTagged.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindProductsTaggedQuery\n{\n    public static IQuery FindProductsTagged(ISession session, string tag)\n    {\n        const string hql = \"\"\"\n            select distinct p.ProductId as ProductId, p.ProductName as ProductName\n            from ShopProduct p\n                join p.Tags t\n            where t = :tag\n            \"\"\";\n        return session.CreateQuery(hql).SetString(\"tag\", tag);\n    }\n}\n```\n\nFILE: FindProductsTagged.hql | HqlQuery\n```hql\nselect distinct p.ProductId as ProductId, p.ProductName as ProductName\nfrom ShopProduct p\n    join p.Tags t\nwhere t = :tag\n```\n\nFILE: FindProductsAbovePrice.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindProductsAbovePriceQuery\n{\n    public static IQuery FindProductsAbovePrice(ISession session, decimal minPrice)\n    {\n        const string hql = \"\"\"\n            select p.ProductId as ProductId, p.ProductName as ProductName\n            from ShopProduct p\n            where p.UnitPrice > :minPrice\n            \"\"\";\n        return session.CreateQuery(hql).SetDecimal(\"minPrice\", minPrice);\n    }\n}\n```\n\nFILE: FindProductsAbovePrice.hql | HqlQuery\n```hql\nselect p.ProductId as ProductId, p.ProductName as ProductName\nfrom ShopProduct p\nwhere p.UnitPrice > :minPrice\n```\n\nREPORT:\n```json\n{\n  \"model\": \"Claude (Anthropic), version not stated by my interface\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"The check verdict reached level 3 of 3 with no compiler or framework errors, and all five queries returned the same rows as the source queries.\",\n    \"search_documentation returned no NHibernate documentation, so the mapping and HQL choices rest on my own knowledge of NHibernate 5.7 and were confirmed only by the check.\",\n    \"The Java Serializable interface of ShopCustomer is dropped, since the entity files carry no attributes and nothing in the queries depends on it.\",\n    \"Entity classes use nullable reference types: required reference properties are initialised with null!, optional ones (ShipTo, SupplierSku) are nullable; CreditLimit is decimal? because its column is nullable.\",\n    \"Entity files carry their own using System.Collections.Generic where IList or ISet is used, so they do not depend on the caller's implicit usings.\",\n    \"Each query class is named <MethodName>Query, because a C# class cannot carry a member of the same name; the method is named after the file as required.\",\n    \"Each method declares its HQL as a local constant identical to the .hql file, and returns session.CreateQuery(hql) with its parameters set, without calling List().\",\n    \"HQL uses the unqualified entity names ShopBuyer, ShopCustomer, ShopInvoice and ShopProduct, relying on NHibernate's default auto-import of the class names.\",\n    \"The Java @SQLRestriction(\\\"IsDiscontinued = 0\\\") is mapped as the where attribute of the ShopProduct class, which applies to loads and HQL queries of the entity; as in Hibernate it does not apply to the ShopProductTags collection table.\",\n    \"ShopParty is mapped as an abstract single-table hierarchy with a string discriminator column PartyType of length 1, with subclasses ShopBuyer (discriminator B) and ShopVendor (discriminator V).\",\n    \"ShopCustomer.Orders is an inverse bag keyed on CustomerId, with the default lazy loading of Hibernate's one-to-many.\",\n    \"ShopInvoice.Customer is a many-to-one on CustomerNumber with property-ref to the unique CustomerNumber property of ShopCustomer, as the Java referencedColumnName requires.\",\n    \"ShopProduct.Tags is a set of strings in the schema-qualified table ShopProductTags, keyed on ProductId, with element column Tag.\",\n    \"FindProductsTagged keeps the explicit join on the element collection and the distinct of the JPQL; the parameter tag is bound as a string.\",\n    \"FindProductsAbovePrice binds minPrice with SetDecimal, which is assumed to compare equally to the decimal(18,2) column for the test data.\",\n    \"The mapping file is a single Shop.hbm.xml covering all entities, with no assembly attribute on its root element, and every table name carries the {{schema}} placeholder.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

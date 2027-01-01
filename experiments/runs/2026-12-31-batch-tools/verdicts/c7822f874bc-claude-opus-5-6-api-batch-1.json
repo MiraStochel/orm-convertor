@@ -1,0 +1,155 @@
+{
+  "attempt": "c7822f874bc-claude-opus-5-6-api-batch-1",
+  "cell": "c7822f874bc",
+  "input": "untranslatable/EFCore-Dapper-U1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShipmentStatus.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopShipment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindShipmentsOfOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDeliveredShipments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindUnshippedShipments.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllOrdersOfCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindRecentOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindFirstOpenOrders.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithNotes.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindShipmentsOfOrder",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT s.[ShipmentId], s.[CompanyId], s.[OrderId], s.[Status], s.[ShippedAt]\nFROM [x_c7822f874bc_claude_opus_5_6_api_batch_1].[ShopShipments] AS s\nWHERE s.[CompanyId] = @companyId AND s.[OrderId] = @orderId",
+      "seconds": 0.01,
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
+    },
+    {
+      "name": "FindDeliveredShipments",
+      "status": "differs",
+      "expected": 2,
+      "actual": 0,
+      "missingRows": [
+        [1, 1, 1, 26, "2025-01-12T08:00:00.000"],
+        [4, 2, 1, 26, "2025-02-03T09:00:00.000"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT s.[ShipmentId], s.[CompanyId], s.[OrderId], s.[Status], s.[ShippedAt]\nFROM [x_c7822f874bc_claude_opus_5_6_api_batch_1].[ShopShipments] AS s\nWHERE s.[Status] = @status",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindUnshippedShipments",
+      "status": "differs",
+      "expected": 3,
+      "actual": 9,
+      "missingRows": [],
+      "extraRows": [
+        [1, 1, 1, "26", "2025-01-12T08:00:00.000"],
+        [2, 1, 2, "19", "2025-03-07T07:30:00.000"],
+        [4, 2, 1, "26", "2025-02-03T09:00:00.000"],
+        [6, 1, 1, "33", "2025-01-20T13:00:00.000"],
+        [7, 2, 2, "19", "2025-05-17T10:00:00.000"],
+        [8, 1, 2, "19", null]
+      ],
+      "error": null,
+      "sql": "SELECT s.[ShipmentId], s.[CompanyId], s.[OrderId], s.[Status], s.[ShippedAt]\nFROM [x_c7822f874bc_claude_opus_5_6_api_batch_1].[ShopShipments] AS s\nWHERE s.[Status] < @status",
+      "seconds": 0,
+      "notes": ["Status: the reference gives integer (Byte), the query enum (ShipmentStatus)"]
+    },
+    {
+      "name": "FindAllOrdersOfCustomer",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c7822f874bc_claude_opus_5_6_api_batch_1].[ShopOrders] AS o\nWHERE o.[CustomerId] = @customerId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindRecentOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c7822f874bc_claude_opus_5_6_api_batch_1].[ShopOrders] AS o\nWHERE o.[CompanyId] = @filterCompanyId AND o.[PlacedAt] >= @since",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindFirstOpenOrders",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (@count) o.[CompanyId], o.[OrderId], o.[CustomerId], o.[PlacedAt], o.[IsCancelled]\nFROM [x_c7822f874bc_claude_opus_5_6_api_batch_1].[ShopOrders] AS o\nWHERE o.[CompanyId] = @filterCompanyId AND o.[IsCancelled] = CAST(0 AS bit)\nORDER BY o.[PlacedAt]",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithNotes",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.[CustomerId], c.[Name], c.[Notes]\nFROM [x_c7822f874bc_claude_opus_5_6_api_batch_1].[ShopCustomers] AS c\nWHERE c.[Notes] IS NOT NULL",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

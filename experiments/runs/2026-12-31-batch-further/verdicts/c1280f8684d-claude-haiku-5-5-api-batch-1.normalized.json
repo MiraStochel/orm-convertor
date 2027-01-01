@@ -1,0 +1,40 @@
+{
+  "attempt": "c1280f8684d-claude-haiku-5-5-api-batch-1",
+  "cell": "c1280f8684d",
+  "input": "external/ambari-EclipseLink",
+  "target": "Hibernate",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertGroupEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "AlertTargetEntity.java",
+      "role": "JavaEntity"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["the persistence unit lists 6 classes: AlertCurrentEntity, AlertDefinitionEntity, AlertGroupEntity, AlertHistoryEntity, AlertNoticeEntity, AlertTargetEntity"],
+  "repairs": [],
+  "items": []
+}

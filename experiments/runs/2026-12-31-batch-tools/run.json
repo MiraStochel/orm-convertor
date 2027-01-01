@@ -1,0 +1,442 @@
+{
+  "protocol": "2",
+  "created": "2026-12-31",
+  "commit": "80707ff9b759cc963e4c50cbaf3af2f066a40355",
+  "treeClean": false,
+  "isRehearsal": false,
+  "templates": {
+    "schema": "schema-2",
+    "tools": "tools-1",
+    "repair": "repair-1"
+  },
+  "attemptsPerCell": 1,
+  "outcomeBasis": "normalized",
+  "inputs": "inputs",
+  "seed": 20261218,
+  "sampling": {
+    "draw": "per stratum: pairs sorted ordinally, Fisher-Yates with SplitMix64 seeded by the SHA-256 of `<seed>|<population>|<stratum>`, the first `quota` pairs",
+    "strata": [
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|HQL averages, sums and paths as NHibernate computes them",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|decimal arithmetic in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|moments against a datetime column, national literals and slices with ties",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|reserved words as names, a column name with a space and a row version",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|the table name of a context's set",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>dotnet|what NHibernate computes for LINQ navigations under an inequality and for HQL decimal arithmetic",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|JPQL that EclipseLink renders otherwise than the SQL it was written from",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|a row version, delimited names, a fixed-width column and one-to-one over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|entity names shadowed by attributes in HQL joins",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|moments against a datetime column, national literals and repeated entities in HQL",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|one-to-one over a unique foreign key and over a shared key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|a default join column, an enumeration stored by name, a table named by the entity name and a composite foreign key out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|aggregates and concatenation over NULL and over nothing",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, and moments",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|an entity selected alone over a join that repeats it, slices with ties and week differences",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>dotnet|one-to-one over a unique foreign key and over a shared key, and composite foreign keys out of key order",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|HQL whose rows EclipseLink returns otherwise",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-model",
+        "stratum": "model trap|java>java|JPQL that EclipseLink renders otherwise than Hibernate",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|LINQ shapes the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|a whole row per group and code before the query",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|conventional foreign keys, an owned type and a property without a setter",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>dotnet|grouping sets, windows, pivots and other T-SQL the tool does not carry",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|a formula and a filtered collection",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|stored enumeration values, a shared key and a conventional foreign key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|dotnet>java|tables without a primary key",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|components, inheritance, value collections, restrictions and alternate keys",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "adversarial-tool",
+        "stratum": "tool limit|java>dotnet|dynamic statements over a list test and a bound value",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a configuration, an extension method and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a session filter, a user type and a named query defined outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|a subclass mapping, a dialect function and a constant declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      },
+      {
+        "population": "untranslatable",
+        "stratum": "missing information|dotnet>dotnet|an enumeration, a query filter and a base query declared outside the input",
+        "size": 1,
+        "quota": "all",
+        "drawn": 1
+      }
+    ]
+  },
+  "corpus": {
+    "manifest": "prompts/corpus.json",
+    "sha256": "c72230dca2a19eeacfa57279bd976b25d04d93f213e5503fa475f2c32b8ef8f0",
+    "frameworks": [
+      "Dapper",
+      "EFCore",
+      "Hibernate",
+      "EclipseLink",
+      "MyBatis"
+    ]
+  },
+  "producers": [
+    "orm-convertor-2-5-1-tool",
+    "claude-opus-5-6-api-batch"
+  ],
+  "producerSettings": {
+    "orm-convertor-2-5-1-tool": {
+      "note": "The tool at the release 2.5.1, through its HTTP interface: two containers of the image tool/compose.yml builds from the release commit of the public repository, which EXPERIMENTS_TOOL_COMMIT names (producers/README.md, The build of the instances), the first with its catalog on the database ExperimentsCatalog of the SQL Server of the judges, which the variable below names for the driver, the second without one. The driver drops and creates tables in the schema exp of that database, which it owns, and restarts a container with docker for --cold. The machine block is the site's: 30 W is an upper bound of the power draw of the machine under load (producers/README.md, The machine rate), and 0.2 USD per kWh is its price of electricity. extra.wholeFiles asks for every query as a whole file with its namespace, its imports and a type around the method.",
+      "key": "orm-convertor-2-5-1-tool",
+      "kind": "tool",
+      "channel": "tool",
+      "protocol": "orm-convertor-http",
+      "url": "http://localhost:5072/orm",
+      "version": "2.5.1",
+      "machine": {
+        "watts": 30,
+        "usdPerKwh": 0.2
+      },
+      "extra": {
+        "wholeFiles": true,
+        "urlNoSchema": "http://localhost:5073/orm",
+        "catalogConnectionVariable": "EXPERIMENTS_CATALOG_CONNECTION",
+        "catalogSchema": "exp",
+        "readyUrl": "http://localhost:5072/orm/required-content",
+        "readyUrlNoSchema": "http://localhost:5073/orm/required-content",
+        "stopCommand": [
+          "docker",
+          "stop",
+          "experiments-tool-schema"
+        ],
+        "startCommand": [
+          "docker",
+          "start",
+          "experiments-tool-schema"
+        ],
+        "stopCommandNoSchema": [
+          "docker",
+          "stop",
+          "experiments-tool-no-schema"
+        ],
+        "startCommandNoSchema": [
+          "docker",
+          "start",
+          "experiments-tool-no-schema"
+        ],
+        "timeoutSeconds": 600
+      }
+    },
+    "claude-opus-5-6-api-batch": {
+      "note": "Claude Opus 5.6 over the Message Batches API under an API key: the request of the protocol anthropic for the model, sent in a batch at half its price. A row has no time (METHODOLOGY 5.5, 7). Settings of METHODOLOGY 9: no system prompt, the output cap at the maximum of the model, effort high, adaptive thinking. No temperature: the API version below rejects the field on every model, and the run records the temperature as the default. The model id is a pinned snapshot. The training cutoff is the training data cutoff the vendor states (month). Prices: list prices of the Claude API for batches per million tokens, read on the date below. A refusal by the model's classifier is a reply; no fallback model is named.",
+      "key": "claude-opus-5-6-api-batch",
+      "kind": "model",
+      "channel": "api-batch",
+      "protocol": "anthropic-batch",
+      "url": "https://api.anthropic.com",
+      "model": "claude-opus-5-6",
+      "version": "claude-opus-5-6",
+      "trainingCutoff": "2026-10",
+      "maxTokens": 128000,
+      "effort": "high",
+      "apiKeyVariable": "ANTHROPIC_API_KEY",
+      "prices": {
+        "date": "2026-12-31",
+        "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "usdPerMillionIn": 2,
+        "usdPerMillionOut": 10
+      },
+      "extra": {
+        "anthropicVersion": "2026-10-21",
+        "thinking": {
+          "type": "adaptive"
+        },
+        "maxToolCalls": 10
+      }
+    }
+  },
+  "assistance": [
+    "The tool, the judges, the drivers and the inputs of this folder were written with the help of models of Anthropic (Claude), a vendor whose models a run may measure, and the inputs of adversarial-model were chosen after trial attempts of Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5."
+  ],
+  "sites": [
+    {
+      "site": "site-a",
+      "date": "2026-12-31",
+      "hardware": "laptop, Intel Core i7-1065G7 (4 cores, 8 threads), 16 GB, Windows 11 Pro, on AC power; Docker VM with 4 processors and 11.7 GiB",
+      "tool": {
+        "producer": "orm-convertor-2-5-1-tool",
+        "version": "2.5.1",
+        "commit": "0f407fdcadc16f17336d77249e1ead721a4521b0",
+        "build": "image experiments-tool:2.5.1 (sha256:a30bbe17af9f3686ba338f5366bad9c1feedf482d798bf617086914126ee743c) built by tool/compose.yml from the release commit of the public repository",
+        "instances": "two containers of tool/compose.yml: tool-schema with its catalog in ExperimentsCatalog on the SQL Server of the judges, tool-no-schema without a catalog",
+        "attempts": "2026-12-31T19:01Z to 2026-12-31T19:06Z, before the attempts of the model, with --cold"
+      },
+      "models": [
+        {
+          "producer": "claude-opus-5-6-api-batch",
+          "driver": "attempt 1.0.0, protocol anthropic-batch: the attempts of a call at once, their waiting requests as one batch a round, the tools check and search_documentation run one at a time between two rounds, the thinking blocks of a turn sent back unchanged",
+          "endpoint": "the Message Batches API of the vendor (https://api.anthropic.com/v1/messages/batches), API version 2026-10-21; every result names the model claude-opus-5-6",
+          "attempts": "2026-12-31T19:32Z to 2026-12-31T20:06Z, 10 batches; the second requests of repair 2026-12-31T20:13Z to 2026-12-31T20:17Z, one batch",
+          "made": "64 of 64 attempts ok and 8 of 8 second requests of repair ok, none truncated, failed or refused: 136 requests, 66 calls of check, 18 of search_documentation; 11.40 USD at the batch list price (schema 3.79, tools 6.78, repair 0.83), 22.81 USD at the standard list price"
+        }
+      ],
+      "billed": "The Console showed 10.57 USD for claude-opus-5-6 on 2026-12-31, the cost of schema and tools in the ledger to the cent (3.79 and 6.78 USD); the 0.83 USD of the second requests of repair were not in it.",
+      "judges": {
+        "dotnet": "image experiments-judge-dotnet (sha256:77269198955e19f9765ed986f14f36ceb64047020ad7cc222105b329bac8c190), service judge-dotnet of judge/compose.yml",
+        "java": "image experiments-judge-java (sha256:69a94a84bbc2034296e701c5f1f46151306124c373dddd0815c2508f74bf1b44), service judge-java of judge/compose.yml",
+        "date": "by one judge tree on 2026-12-31: the first round after the last attempt of the model, whose tool check starts the same judges, and the repair round after its second requests"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "site": "site-a",
+      "reading": "after",
+      "date": "2026-12-31",
+      "processorMaxState": "100 %",
+      "processorMinState": "5 %",
+      "note": "turbo on, read after the last judging; no reading was taken before the attempts. The system stack of the tool on the machine was stopped. The attempts of the tool were made before the first request to a model, while an assistant session ran on the machine. runs/2026-12-31-batch-tools and runs/2026-12-31-batch-further were made at the same time: the judges that the tool check of each starts ran beside each other, and the judging of the first beside the tool checks of the second."
+    }
+  ],
+  "deviations": [
+    "The run had no rehearsal (METHODOLOGY 11): No rehearsal, by decision of the operator of 2026-12-31. The producer claude-opus-5-6-api-batch and the protocol anthropic-batch have their first requests to the API of the vendor in this run and in runs/2026-12-31-batch-further; the templates of the run have attempts of other producers in the rehearsals and runs of version 2.",
+    "Frozen with changes in the working tree (treeClean false): the producer file claude-opus-5-6-api-batch.json, its row in producers/README.md, the entry of CHANGELOG.md and the folder of runs/2026-12-31-batch-further were not committed. No input, template, judge or driver differed from the commit.",
+    "One attempt a cell for the model, where METHODOLOGY 12 gives a model over api-batch three: by decision of the operator. The spread between the attempts of a cell is not measured.",
+    "The model and the list of cells are not those of a run of METHODOLOGY 12: Claude Opus 5.6, over adversarial-model, adversarial-tool and untranslatable whole in schema and tools, without external.",
+    "The 79 items that returned other rows (43 of claude-opus-5-6-api-batch, 36 of orm-convertor-2-5-1-tool) were read on 2026-12-31 by two agents running Claude Opus 5.6, the model the run measures, under the aliases r1 and r2, with the same readings: 70 yes and 9 no. No person read them. The 36 items of the tool are 12 items of 6 replies that its attempts hold byte for byte in schema, tools and repair: each was read once and the reading given to the copies."
+  ],
+  "trainingCutoffs": {
+    "orm-convertor-2-5-1-tool": null,
+    "claude-opus-5-6-api-batch": "2026-10"
+  },
+  "judgings": [
+    {
+      "date": "2026-12-31",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 256
+    },
+    {
+      "date": "2026-12-31",
+      "judgeTree": "6c3ba5058ca308eded5f7900e0d69104982bf4bb",
+      "judgeUncommitted": false,
+      "verdicts": 128
+    }
+  ],
+  "repair": {
+    "from": "schema",
+    "template": "repair-1"
+  },
+  "raters": {
+    "r1": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    },
+    "r2": {
+      "kind": "model",
+      "model": "claude-opus-5-6"
+    }
+  },
+  "ratingSamples": [
+    {
+      "rater": "p1",
+      "date": "2026-12-31",
+      "seed": "20261218",
+      "of": 79,
+      "drawn": 79,
+      "strata": [
+        {
+          "producer": "claude-opus-5-6-api-batch",
+          "population": "adversarial-model",
+          "size": 9,
+          "drawn": 9
+        },
+        {
+          "producer": "claude-opus-5-6-api-batch",
+          "population": "untranslatable",
+          "size": 34,
+          "drawn": 34
+        },
+        {
+          "producer": "orm-convertor-2-5-1-tool",
+          "population": "adversarial-tool",
+          "size": 36,
+          "drawn": 36
+        }
+      ]
+    }
+  ]
+}

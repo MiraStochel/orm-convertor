@@ -1,0 +1,189 @@
+{
+  "attempt": "ca8be6bdf82-orm-convertor-2-5-1-tool-1",
+  "cell": "ca8be6bdf82",
+  "input": "adversarial-tool/EFCore-Dapper-T2",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindLargeLineCountsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindNameMarkersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindProductsBySkuQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindAllocationCounts",
+      "status": "missing",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindLargeLineCountsQuery.FindLargeLineCounts, FindNameMarkersQuery.FindNameMarkers, FindProductsBySkuQuery.FindProductsBySku"]
+    },
+    {
+      "name": "FindDepartmentsNearTop",
+      "status": "missing",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindLargeLineCountsQuery.FindLargeLineCounts, FindNameMarkersQuery.FindNameMarkers, FindProductsBySkuQuery.FindProductsBySku"]
+    },
+    {
+      "name": "FindLastCancelledOrder",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindLargeLineCountsQuery.FindLargeLineCounts, FindNameMarkersQuery.FindNameMarkers, FindProductsBySkuQuery.FindProductsBySku"]
+    },
+    {
+      "name": "HasCancelledOrders_1",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindLargeLineCountsQuery.FindLargeLineCounts, FindNameMarkersQuery.FindNameMarkers, FindProductsBySkuQuery.FindProductsBySku"]
+    },
+    {
+      "name": "HasCancelledOrders_2",
+      "status": "missing",
+      "expected": 1,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindLargeLineCountsQuery.FindLargeLineCounts, FindNameMarkersQuery.FindNameMarkers, FindProductsBySkuQuery.FindProductsBySku"]
+    },
+    {
+      "name": "FindLargeLineCounts",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT ol.ProductId AS ProductId\nFROM x_ca8be6bdf82_orm_convertor_2_5_1_tool_1.ShopOrderLines AS ol\nGROUP BY ol.ProductId",
+      "seconds": 0.01,
+      "notes": ["the row has no column \"LargeLines\"; it has ProductId"]
+    },
+    {
+      "name": "FindOrderAllocations",
+      "status": "missing",
+      "expected": 8,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindLargeLineCountsQuery.FindLargeLineCounts, FindNameMarkersQuery.FindNameMarkers, FindProductsBySkuQuery.FindProductsBySku"]
+    },
+    {
+      "name": "FindNameMarkers",
+      "status": "differs",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.ProductId AS ProductId\nFROM x_ca8be6bdf82_orm_convertor_2_5_1_tool_1.ShopProducts AS p",
+      "seconds": 0,
+      "notes": ["the row has no column \"FirstE\"; it has ProductId"]
+    },
+    {
+      "name": "FindAfternoonOrders",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindLargeLineCountsQuery.FindLargeLineCounts, FindNameMarkersQuery.FindNameMarkers, FindProductsBySkuQuery.FindProductsBySku"]
+    },
+    {
+      "name": "FindProductsBySku",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\nFROM x_ca8be6bdf82_orm_convertor_2_5_1_tool_1.ShopProducts AS p\nWHERE p.Sku = @sku",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

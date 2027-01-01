@@ -1,0 +1,65 @@
+{
+  "attempt": "c948f2307b0-claude-haiku-5-5-api-batch-1",
+  "cell": "c948f2307b0",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT ranked.CompanyId, ranked.OrderId, ranked.LineNumber, ranked.ProductId,\n       ranked.Description, ranked.Quantity, ranked.UnitPrice\nFROM (\n    SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId,\n           ol.Description, ol.Quantity, ol.UnitPrice,\n           ROW_NUMBER() OVER (PARTITION BY ol.ProductId\n                              ORDER BY ol.UnitPrice DESC, ol.CompanyId ASC, ol.OrderId ASC, ol.LineNumber ASC) AS RowNumber\n    FROM [x_c948f2307b0_claude_haiku_5_5_api_batch_1].[ShopOrderLines] AS ol\n) AS ranked\nWHERE ranked.RowNumber = 1\nORDER BY ranked.ProductId;",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\nSELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\nFROM [x_c948f2307b0_claude_haiku_5_5_api_batch_1].[ShopProducts] AS p\nWHERE p.ProductName LIKE @pattern\nORDER BY p.ProductId;",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

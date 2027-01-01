@@ -25,6 +25,7 @@ Every method tried before this method has a file: the channels of the runs [`PRE
 | [`claude-fable-5-2-api-batch`](claude-fable-5-2-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-fable-5-2` | no: no request was sent with the file |
 | [`claude-sonnet-5-5-api-batch`](claude-sonnet-5-5-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-sonnet-5-5` | no: no request was sent with the file |
 | [`claude-haiku-5-5-api-batch`](claude-haiku-5-5-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-haiku-5-5` | no: no request was sent with the file |
+| [`claude-opus-5-6-api-batch`](claude-opus-5-6-api-batch.json) | `api-batch` | `anthropic-batch` | `claude-opus-5-6` | not over the API; through Claude Code, below |
 | [`gpt-6-2-sol-api`](gpt-6-2-sol-api.json) | `api` | `openai` | `gpt-6.2-sol` | no: no request was sent with the file |
 | [`deepseek-v4-1-flash-1214-api`](deepseek-v4-1-flash-1214-api.json) | `api` | `openai` | DeepSeek V4.1 Flash 1214, published weights, through OpenRouter on one host | no: no request was sent with the file |
 | [`qwen4-35b-a3b-api`](qwen4-35b-a3b-api.json) | `api` | `openai` | Qwen4-35B-A3B, published weights, through OpenRouter on one host | no: no request was sent with the file |
@@ -47,7 +48,7 @@ The files of the Anthropic models of `api` take their values from the vendor's d
 | `extra.thinking` | `{ "type": "adaptive" }` | the mode each of the four runs when the field is omitted; written so that the request says it. Fable 5.2 and Opus 5.5 reject any other mode |
 | `trainingCutoff` | `2026-06` for every model | the training data cutoff the overview states for each of the four ("Jun 2026"), as a month |
 | `temperature` | left out | the API version `2026-10-21` rejects it on every model; the run records the default |
-| Claude Opus 5.6 (`claude-opus-5-6-subscription`) | `maxTokens` 128000, `effort` `high`, `trainingCutoff` `2026-10`, prices 4 / 20 | read from the same pages on 2026-12-25: the output maximum "128K tokens", the training data cutoff "Oct 2026", the default effort `medium`, so `high` is written as for the others. `claude-opus-5-6-subscription-low`, `-medium` and `-max` differ from it in `effort` alone (METHODOLOGY 9) |
+| Claude Opus 5.6 (`claude-opus-5-6-subscription`) | `maxTokens` 128000, `effort` `high`, `trainingCutoff` `2026-10`, prices 4 / 20 | read from the same pages on 2026-12-25: the output maximum "128K tokens", the training data cutoff "Oct 2026", the default effort `medium`, so `high` is written as for the others. `claude-opus-5-6-subscription-low`, `-medium` and `-max` differ from it in `effort` alone (METHODOLOGY 9). `claude-opus-5-6-api-batch` has the same values with the prices for batches, 2 / 10, read on 2026-12-31 |
 | `prices` | Fable 5.2 8 / 40, Opus 5.5 4 / 20, Sonnet 5.5 2 / 10, Haiku 5.5 0.10 / 0.50 USD per million tokens in / out | Haiku 5.5 is priced by the length of the prompt: 0.50 / 2.50 for a prompt of more than 100 000 tokens, which the file holds as the tier `prices.above`. The longest prompt of a cell of 2026-12-17 has about 70 000 tokens by the estimate of four characters per token, but a request of the loop of `tools` carries the turns before it |
 
 ### The second vendor

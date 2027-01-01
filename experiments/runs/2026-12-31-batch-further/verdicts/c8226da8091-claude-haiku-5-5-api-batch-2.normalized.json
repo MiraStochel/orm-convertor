@@ -1,0 +1,313 @@
+{
+  "attempt": "c8226da8091-claude-haiku-5-5-api-batch-2",
+  "cell": "c8226da8091",
+  "input": "external/jpetstore-MyBatis",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Account.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Category.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Item.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "LineItem.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Sequence.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Inventory.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Mapping.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "GetAccountByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetCategoryList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetCategoryList.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItemListByProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItemListByProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetItem.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetItem.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetInventoryQuantity.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetLineItemsByOrderId.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrder.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetOrdersByUsername.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "GetProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProduct.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "GetProductListByCategory.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "GetProductListByCategory.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "SearchProductList.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SearchProductList.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "GetAccountByUsername",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n      SIGNON.USERNAME AS username,\n      ACCOUNT.EMAIL AS email,\n      ACCOUNT.FIRSTNAME AS firstName,\n      ACCOUNT.LASTNAME AS lastName,\n      ACCOUNT.STATUS AS status,\n      ACCOUNT.ADDR1 AS address1,\n      ACCOUNT.ADDR2 AS address2,\n      ACCOUNT.CITY AS city,\n      ACCOUNT.STATE AS state,\n      ACCOUNT.ZIP AS zip,\n      ACCOUNT.COUNTRY AS country,\n      ACCOUNT.PHONE AS phone,\n      PROFILE.LANGPREF AS languagePreference,\n      PROFILE.FAVCATEGORY AS favouriteCategoryId,\n      CAST(ISNULL(PROFILE.MYLISTOPT, 0) AS bit) AS listOption,\n      CAST(ISNULL(PROFILE.BANNEROPT, 0) AS bit) AS bannerOption,\n      BANNERDATA.BANNERNAME AS bannerName\nFROM x_c8226da8091_claude_haiku_5_5_api_batch_2_n.ACCOUNT\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = ?",
+      "seconds": 0.04,
+      "notes": []
+    },
+    {
+      "name": "GetAccountByUsernameAndPassword",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n      SIGNON.USERNAME AS username,\n      ACCOUNT.EMAIL AS email,\n      ACCOUNT.FIRSTNAME AS firstName,\n      ACCOUNT.LASTNAME AS lastName,\n      ACCOUNT.STATUS AS status,\n      ACCOUNT.ADDR1 AS address1,\n      ACCOUNT.ADDR2 AS address2,\n      ACCOUNT.CITY AS city,\n      ACCOUNT.STATE AS state,\n      ACCOUNT.ZIP AS zip,\n      ACCOUNT.COUNTRY AS country,\n      ACCOUNT.PHONE AS phone,\n      PROFILE.LANGPREF AS languagePreference,\n      PROFILE.FAVCATEGORY AS favouriteCategoryId,\n      CAST(ISNULL(PROFILE.MYLISTOPT, 0) AS bit) AS listOption,\n      CAST(ISNULL(PROFILE.BANNEROPT, 0) AS bit) AS bannerOption,\n      BANNERDATA.BANNERNAME AS bannerName\nFROM x_c8226da8091_claude_haiku_5_5_api_batch_2_n.ACCOUNT\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.SIGNON ON SIGNON.USERNAME = ACCOUNT.USERID\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.PROFILE ON PROFILE.USERID = ACCOUNT.USERID\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.BANNERDATA ON PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY\nWHERE ACCOUNT.USERID = ?\n  AND SIGNON.PASSWORD = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategory",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_1_, category0_.name as name2_1_, category0_.descn as descn3_1_ from x_c8226da8091_claude_haiku_5_5_api_batch_2_n.category category0_ where category0_.catid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetCategoryList",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select category0_.catid as catid1_1_, category0_.name as name2_1_, category0_.descn as descn3_1_ from x_c8226da8091_claude_haiku_5_5_api_batch_2_n.category category0_",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetItemListByProduct",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select item0_.itemid as itemid1_3_, item0_.productid as productid2_3_, item0_.listprice as listprice3_3_, item0_.unitcost as unitcost4_3_, item0_.supplier as supplier5_3_, item0_.status as status6_3_, item0_.attr1 as attr7_3_, item0_.attr2 as attr8_3_, item0_.attr3 as attr9_3_, item0_.attr4 as attr10_3_, item0_.attr5 as attr11_3_ from x_c8226da8091_claude_haiku_5_5_api_batch_2_n.item item0_ where item0_.productid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetItem",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n      I.ITEMID AS itemId,\n      I.LISTPRICE AS listPrice,\n      I.UNITCOST AS unitCost,\n      I.SUPPLIER AS supplierId,\n      I.STATUS AS status,\n      I.ATTR1 AS attribute1,\n      I.ATTR2 AS attribute2,\n      I.ATTR3 AS attribute3,\n      I.ATTR4 AS attribute4,\n      I.ATTR5 AS attribute5,\n      V.QTY AS quantity\nFROM x_c8226da8091_claude_haiku_5_5_api_batch_2_n.ITEM I\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.INVENTORY V ON I.ITEMID = V.ITEMID\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.PRODUCT P ON P.PRODUCTID = I.PRODUCTID\nWHERE I.ITEMID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetInventoryQuantity",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select inventory0_.qty as col_0_0_ from x_c8226da8091_claude_haiku_5_5_api_batch_2_n.inventory inventory0_ where inventory0_.itemid=?",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "GetLineItemsByOrderId",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n      ORDERID AS orderId,\n      LINENUM AS lineNumber,\n      ITEMID AS itemId,\n      QUANTITY AS quantity,\n      UNITPRICE AS unitPrice\nFROM x_c8226da8091_claude_haiku_5_5_api_batch_2_n.LINEITEM\nWHERE ORDERID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrder",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n      ORDERS.BILLADDR1 AS billAddress1,\n      ORDERS.BILLADDR2 AS billAddress2,\n      ORDERS.BILLCITY AS billCity,\n      ORDERS.BILLCOUNTRY AS billCountry,\n      ORDERS.BILLSTATE AS billState,\n      ORDERS.BILLTOFIRSTNAME AS billToFirstName,\n      ORDERS.BILLTOLASTNAME AS billToLastName,\n      ORDERS.BILLZIP AS billZip,\n      ORDERS.SHIPADDR1 AS shipAddress1,\n      ORDERS.SHIPADDR2 AS shipAddress2,\n      ORDERS.SHIPCITY AS shipCity,\n      ORDERS.SHIPCOUNTRY AS shipCountry,\n      ORDERS.SHIPSTATE AS shipState,\n      ORDERS.SHIPTOFIRSTNAME AS shipToFirstName,\n      ORDERS.SHIPTOLASTNAME AS shipToLastName,\n      ORDERS.SHIPZIP AS shipZip,\n      ORDERS.CARDTYPE AS cardType,\n      ORDERS.COURIER AS courier,\n      ORDERS.CREDITCARD AS creditCard,\n      ORDERS.EXPRDATE AS expiryDate,\n      ORDERS.LOCALE AS locale,\n      ORDERS.ORDERDATE AS orderDate,\n      ORDERS.ORDERID AS orderId,\n      ORDERS.TOTALPRICE AS totalPrice,\n      ORDERS.USERID AS username,\n      ORDERSTATUS.STATUS AS status\nFROM x_c8226da8091_claude_haiku_5_5_api_batch_2_n.ORDERS\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.ORDERID = ?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetOrdersByUsername",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT\n      ORDERS.BILLADDR1 AS billAddress1,\n      ORDERS.BILLADDR2 AS billAddress2,\n      ORDERS.BILLCITY AS billCity,\n      ORDERS.BILLCOUNTRY AS billCountry,\n      ORDERS.BILLSTATE AS billState,\n      ORDERS.BILLTOFIRSTNAME AS billToFirstName,\n      ORDERS.BILLTOLASTNAME AS billToLastName,\n      ORDERS.BILLZIP AS billZip,\n      ORDERS.SHIPADDR1 AS shipAddress1,\n      ORDERS.SHIPADDR2 AS shipAddress2,\n      ORDERS.SHIPCITY AS shipCity,\n      ORDERS.SHIPCOUNTRY AS shipCountry,\n      ORDERS.SHIPSTATE AS shipState,\n      ORDERS.SHIPTOFIRSTNAME AS shipToFirstName,\n      ORDERS.SHIPTOLASTNAME AS shipToLastName,\n      ORDERS.SHIPZIP AS shipZip,\n      ORDERS.CARDTYPE AS cardType,\n      ORDERS.COURIER AS courier,\n      ORDERS.CREDITCARD AS creditCard,\n      ORDERS.EXPRDATE AS expiryDate,\n      ORDERS.LOCALE AS locale,\n      ORDERS.ORDERDATE AS orderDate,\n      ORDERS.ORDERID AS orderId,\n      ORDERS.TOTALPRICE AS totalPrice,\n      ORDERS.USERID AS username,\n      ORDERSTATUS.STATUS AS status\nFROM x_c8226da8091_claude_haiku_5_5_api_batch_2_n.ORDERS\nINNER JOIN x_c8226da8091_claude_haiku_5_5_api_batch_2_n.ORDERSTATUS ON ORDERS.ORDERID = ORDERSTATUS.ORDERID\nWHERE ORDERS.USERID = ?\nORDER BY ORDERS.ORDERDATE",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProduct",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_2_, product0_.category as category2_2_, product0_.name as name3_2_, product0_.descn as descn4_2_ from x_c8226da8091_claude_haiku_5_5_api_batch_2_n.product product0_ where product0_.productid=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "GetProductListByCategory",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_2_, product0_.category as category2_2_, product0_.name as name3_2_, product0_.descn as descn4_2_ from x_c8226da8091_claude_haiku_5_5_api_batch_2_n.product product0_ where product0_.category=?",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "SearchProductList",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select product0_.productid as productid1_2_, product0_.category as category2_2_, product0_.name as name3_2_, product0_.descn as descn4_2_ from x_c8226da8091_claude_haiku_5_5_api_batch_2_n.product product0_ where lower(product0_.name) like ?",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

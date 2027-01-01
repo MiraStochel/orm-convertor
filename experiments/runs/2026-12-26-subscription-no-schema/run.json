@@ -765,22 +765,22 @@
   "ratingSamples": [
     {
       "rater": "p1",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "seed": "20261218",
-      "of": 80,
-      "drawn": 80,
+      "of": 167,
+      "drawn": 100,
       "strata": [
         {
           "producer": "claude-fable-5-2-subscription",
           "population": "adversarial-model",
           "size": 17,
-          "drawn": 17
+          "drawn": 10
         },
         {
           "producer": "claude-fable-5-2-subscription",
           "population": "untranslatable",
           "size": 13,
-          "drawn": 13
+          "drawn": 10
         },
         {
           "producer": "claude-opus-5-6-subscription",
@@ -792,7 +792,25 @@
           "producer": "claude-opus-5-6-subscription",
           "population": "untranslatable",
           "size": 12,
-          "drawn": 12
+          "drawn": 10
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "adversarial-model",
+          "size": 30,
+          "drawn": 10
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "adversarial-tool",
+          "size": 1,
+          "drawn": 1
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "untranslatable",
+          "size": 14,
+          "drawn": 10
         },
         {
           "producer": "orm-convertor-2-5-1-tool",
@@ -804,13 +822,31 @@
           "producer": "orm-convertor-2-5-1-tool",
           "population": "adversarial-tool",
           "size": 13,
-          "drawn": 13
+          "drawn": 10
         },
         {
           "producer": "orm-convertor-2-5-1-tool",
           "population": "external",
           "size": 14,
-          "drawn": 14
+          "drawn": 10
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "adversarial-model",
+          "size": 33,
+          "drawn": 9
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "adversarial-tool",
+          "size": 3,
+          "drawn": 3
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "untranslatable",
+          "size": 6,
+          "drawn": 6
         }
       ]
     }

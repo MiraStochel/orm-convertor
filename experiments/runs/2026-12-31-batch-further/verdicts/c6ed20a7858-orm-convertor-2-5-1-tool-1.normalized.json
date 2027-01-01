@@ -1,0 +1,494 @@
+{
+  "attempt": "c6ed20a7858-orm-convertor-2-5-1-tool-1",
+  "cell": "c6ed20a7858",
+  "input": "external/cofoundry-EFCore",
+  "target": "EclipseLink",
+  "normalized": true,
+  "server": null,
+  "files": [
+    {
+      "name": "EmailDomain.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAsset.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ImageAssetTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTemplateRegion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Locale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Page.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectory.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryPath.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryClosure.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryAccessRule.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageDirectoryLocale.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockTypeTemplate.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageBlockType.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroupItem.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageGroup.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageTag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersion.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PageVersionBlock.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "PagePublishStatusQuery.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Permission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Role.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "RolePermission.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "Tag.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "User.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "UserArea.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "GetUserAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAllLocalesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery2.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "QueryQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery3.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery4.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery5.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync03Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery6.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync04Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery7.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync05Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery8.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "MapInheritedRulesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery9.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageVersionByIdAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery10.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync06Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery11.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "MapInheritedRules02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery12.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync07Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery13.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync08Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery14.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageVersionBlocksAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery15.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "QueryPageAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery16.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageBlocksAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery17.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageBlocksAsync02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery18.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "QueryPageAsync02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery19.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPagesAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery20.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageVersionsAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery21.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetPageTemplatesAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery22.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetAccessRulesAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery23.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "QueryPagesQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery24.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync09Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery25.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync10Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery26.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetOrderedBlockIdsQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery27.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "QueryBlockQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery28.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync11Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery29.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "Query02Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery30.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "GetRoleCodesAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery31.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync12Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery32.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync13Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery33.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync14Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery34.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync15Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery35.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync16Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery36.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync17Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery37.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync18Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery38.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync19Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery39.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync20Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery40.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync21Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery41.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "Query03Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery42.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync22Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery43.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "ExecuteAsync23Query.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery44.jpql",
+      "role": "JpqlQuery"
+    },
+    {
+      "name": "RunAdditionalValidationAsyncQuery.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "JpqlQuery45.jpql",
+      "role": "JpqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "the persistence unit lists 40 classes: EmailDomain, ImageAsset$FixedWidth6, ImageAsset, ImageAssetGroup, ImageAssetGroupItem, ImageAssetTag, Locale, Page$FixedWidth1, Page$FixedWidth3, Page$FixedWidth6, Page, PageAccessRule$FixedWidth3, PageAccessRule, PageBlockType, PageBlockTypeTemplate, PageDirectory$FixedWidth3, PageDirectory, PageDirectoryAccessRule$FixedWidth3, PageDirectoryAccessRule, PageDirectoryClosure, PageDirectoryLocale, PageDirectoryPath, PageGroup, PageGroupItem, PagePublishStatusQuery, PageTag, PageTemplate$FixedWidth6, PageTemplate, PageTemplateRegion, PageVersion, PageVersionBlock, Permission$FixedWidth6, Permission, Role$FixedWidth3, Role, RolePermission, Tag, User$FixedWidth3, User, UserArea"
+  ],
+  "repairs": [],
+  "items": []
+}

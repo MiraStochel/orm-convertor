@@ -1,0 +1,198 @@
+{
+  "attempt": "c486c165a5d-claude-haiku-5-5-api-batch-2",
+  "cell": "c486c165a5d",
+  "input": "adversarial-model/Hibernate-EFCore-M1",
+  "target": "EFCore",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopDepartment.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProductLink.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindProductLineDescriptionsRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindAllocationNotesRow.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomerLabels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindParentSumByName.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersByLabel.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindAllocationNotes.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDisplayNames.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductLineDescriptions.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindAllocationNotes.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "Shop.FindProductLineDescriptionsRow is not registered as an entity type: it is marked [NotMapped]",
+    "Shop.FindAllocationNotesRow is not registered as an entity type: it is marked [NotMapped]"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomerLabels",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, null],
+        [1, null],
+        [3, null]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [Label]\nFROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopCustomers] AS [s]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindProductLineDescriptions",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT p.[ProductId] AS [ProductId],\n       p.[ProductName] AS [ProductName],\n       (SELECT STRING_AGG(ol.[Description], N'; ') WITHIN GROUP (ORDER BY ol.[LineNumber] ASC)\n        FROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopOrderLines] AS ol\n        WHERE ol.[ProductId] = p.[ProductId] AND ol.[Quantity] > 2) AS [Descriptions]\nFROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopProducts] AS p\nWHERE p.[UnitPrice] > 20\n",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindParentSumByName",
+      "status": "differs",
+      "expected": 9,
+      "actual": 9,
+      "missingRows": [
+        ["Garden", null],
+        ["Tools", null]
+      ],
+      "extraRows": [
+        ["Garden", 0],
+        ["Tools", 0]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[Name], COALESCE(SUM(CAST([s].[ParentDepartmentId] AS bigint)), CAST(0 AS bigint)) AS [ParentSum]\nFROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopDepartments] AS [s]\nGROUP BY [s].[Name]",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersByLabel",
+      "status": "differs",
+      "expected": 1,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Alice"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name]\nFROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopCustomers] AS [s]\nWHERE [s].[Name] + N' ' + COALESCE([s].[Notes], N'') LIKE N'%e%'",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindAllocationNotes",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT a.[CompanyId] AS [CompanyId],\n       a.[OrderId] AS [OrderId],\n       a.[LineNumber] AS [LineNumber],\n       STRING_AGG(a.[Notes], N'; ') WITHIN GROUP (ORDER BY a.[AllocationId] ASC) AS [Notes]\nFROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopOrderLineAllocations] AS a\nGROUP BY a.[CompanyId], a.[OrderId], a.[LineNumber]\n",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindProductsAtOrAboveLinkSum",
+      "status": "differs",
+      "expected": 3,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [
+        [5]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[ProductId]\nFROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopProducts] AS [s]\nWHERE CAST([s].[ProductId] AS bigint) >= (\n    SELECT COALESCE(SUM(CAST([s0].[LinkId] AS bigint)), CAST(0 AS bigint))\n    FROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopProductLinks] AS [s0]\n    WHERE [s0].[FromProductId] = [s].[ProductId])",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindDisplayNames",
+      "status": "differs",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [
+        [0, "Walk-in"],
+        [1, "Alice"],
+        [3, "Carol"]
+      ],
+      "extraRows": [
+        [0, "Walk-in ()"],
+        [1, "Alice ()"],
+        [3, "Carol ()"]
+      ],
+      "error": null,
+      "sql": "SELECT [s].[CustomerId], [s].[Name] + N' (' + COALESCE([s].[Notes], N'') + N')' AS [DisplayName]\nFROM [x_c486c165a5d_claude_haiku_5_5_api_batch_2_n].[ShopCustomers] AS [s]",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

@@ -30,14 +30,15 @@ As `deviations` of `run.json` lists them.
 - The items were read twice. After the first reading of 2026-12-24 the rubric was made more exact (METHODOLOGY 6.3): a false statement given as a fact is no. The manifest names a commit without that sentence. All 132 items were then read again by two new raters under the same aliases, who did not see the first reading; only the second counts. The first had 119 and 115 yes of 132. The change moved items of Claude Fable 5.2 in adversarial-model only: 22 flagged errors and 4 unresolved items became silent errors. Three of the reports (c6bf826b7ef, c44b3c9cc13, c20aaf0837d) open with a sentence that what they say of the frameworks is from memory or not tested; both raters took it as a general caution. The readings of the runs of 2026-12-17 were made before the sentence was added and were not repeated.
 - claude-opus-5-6-subscription was added on 2026-12-25 (addedProducers) with changes in the working tree: its producer file was not committed. Its rehearsal is runs/2026-12-25-rehearsal-subscription-opus, of three cells and one repair; external, benchmark and the targets EFCore, EclipseLink and MyBatis were not rehearsed for it. The date of the addition is that of the site; by UTC its first attempts fall on the last minutes of 2026-12-24.
 - Of the 94 replies of claude-opus-5-6-subscription, 85 name in their report, as context the interface supplied, a note on writing speed or on time estimates. No captured request holds such a text: the context of every request is the four measured blocks. What the vendor adds to a request of this model after the client sent it is not seen by the capture.
-- The 59 items of claude-opus-5-6-subscription that returned other rows were read on 2026-12-25 by two agents running Claude Opus 5.6, the model the producer measures, under the aliases r1 and r2: 46 yes and 13 no from both. No person read them.
+- The 59 items of claude-opus-5-6-subscription that returned other rows were read on 2026-12-25 by two agents running Claude Opus 5.6, the model the producer measures, under the aliases r1 and r2: 46 yes and 13 no from both. p1 read 16 of them on the second sheet, with the same reading.
 - deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api were added on 2026-12-30 (addedProducers), over the API through OpenRouter, each pinned to one host. Their rehearsal is runs/2026-12-30-rehearsal-open-weights, of three cells and one repair; external and the targets EFCore, EclipseLink and MyBatis were not rehearsed for them. No number of theirs is pooled with one of the channel subscription.
 - Three requests of qwen4-35b-a3b-api failed with an error event of the stream after the output began (Upstream error from CoreWeave: Service temporarily unavailable): c13778c333d, cd676401513 and the repair attempt c8924b51730. Each was made again (--retry-failed) and is ok; its row holds the earlier request.
 - Six replies of qwen4-35b-a3b-api are empty, with the status ok and a verdict at level 0: c1ec7e01598, c975b870c32, cb706197e76, cc1e875b866, cca86e78074 and cd676401513, four of them of external/jpetstore-MyBatis. They count as wrong translations.
-- The 222 items of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api that returned other rows were read on 2026-12-30 by two agents running Claude Opus 5.6 (r1, r2), and by no person. Their readings are the same for 214; the other 8 are unresolved.
+- The 222 items of deepseek-v4-1-flash-1214-api and qwen4-35b-a3b-api that returned other rows were read on 2026-12-30 by two agents running Claude Opus 5.6 (r1, r2). Their readings are the same for 214; the other 8 are unresolved. p1 read 36 of the 222 on the second sheet: 34 as both agents, one of the 8, and FindFirstOpenOrders of cf56788ad23 as no where both agents read yes, the ninth unresolved item.
 - gpt-6-2-sol-subscription-xhigh was added on 2026-12-31 (addedProducers) with changes in the working tree: attempts of other runs in progress, and its producer file not committed. Its 42 attempts of schema were made at site-b on 2026-12-31 by another person with OpenAI Codex CLI 0.180.0-alpha.5.1, through the open package p67e4b8865b, which was built for a chat. It has no rehearsal, no attempt of few-shot (its 42 rows wait) and no repair round. No time, tokens or cost came back. No number of it is pooled with one measured at site-a.
 - The attempts of gpt-6-2-sol-subscription-xhigh do not keep the rules for a client run by hand (PACKAGE.md): each ran in a folder of the operator, not in a fresh empty one, and all 42 reports name, as context the interface supplied, instructions of the client, listings of skills and tools, approved command prefixes and the working folder. No report lists a tool used or a source consulted. The options of the call did not come back; by the operator's word the command held nothing about the prompts. The model and the effort are the operator's word: 40 replies name GPT-6, two name Codex or ChatGPT alone, none a version. The effort xhigh is not the high of the other models of the run (METHODOLOGY 9).
 - The operator stated no training cutoff for gpt-6-2-sol-subscription-xhigh: 2026-06-01 is the one producers/gpt-6-2-sol-api.json holds, read from the page of the model on 2026-12-22. In eight replies the path of the operator's working folder was replaced by [redacted] at the import; the notes of their rows say so.
+- p1 read a second sheet of 100 of the 441 items with other rows (ratingSamples), 68 of them new, by 2027-01-01: 168 items in all, 152 of them also read by r1 and r2, with the reading of r1 for 150 and of r2 for 151. Of the 28 items of gpt-6-2-sol-subscription-xhigh with other rows no agent read any: 16 rest on p1 alone and 12 are not rated.
 
 ## Help of a model in what measures the run
 
@@ -277,14 +278,14 @@ The readings of the items that returned other rows: whether the report of the at
 
 | Rater | Who | Items read | `yes` | `no` | Sample |
 |---|---|---|---|---|---|
-| `p1` | a person | 100 | 74 | 26 | 100 of 132 items, seed 20261218 |
+| `p1` | a person | 168 | 118 | 50 | 100 of 441 items, seed 20261218 |
 | `r1` | a model, claude-opus-5-6 | 413 | 211 | 202 | not recorded as a sample |
 | `r2` | a model, claude-opus-5-6 | 413 | 213 | 200 | not recorded as a sample |
 
 | Raters | Items both read | Both `yes` | Both `no` | Only the first `yes` | Only the second `yes` | Same reading | Cohen's kappa |
 |---|---|---|---|---|---|---|---|
-| `p1`, `r1` | 100 | 74 | 26 | 0 | 0 | 100/100 (100.0 %) | 1.00 |
-| `p1`, `r2` | 100 | 74 | 26 | 0 | 0 | 100/100 (100.0 %) | 1.00 |
+| `p1`, `r1` | 152 | 102 | 48 | 1 | 1 | 150/152 (98.7 %) | 0.97 |
+| `p1`, `r2` | 152 | 103 | 48 | 0 | 1 | 151/152 (99.3 %) | 0.98 |
 | `r1`, `r2` | 413 | 208 | 197 | 3 | 5 | 405/413 (98.1 %) | 0.96 |
 
 Kappa is the agreement beyond what the shares of `yes` of the two raters give by chance; it is undefined where chance alone gives full agreement.
@@ -1791,7 +1792,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | `claude-opus-5-6-subscription` | 94/111 (84.7 %) | 0/111 (0.0 %) | 6/111 (5.4 %) | 4/111 (3.6 %) | 7/111 (6.3 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
 | `deepseek-v4-1-flash-1214-api` | 50/111 (45.0 %) | 0/111 (0.0 %) | 36/111 (32.4 %) | 0/111 (0.0 %) | 25/111 (22.5 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
 | `qwen4-35b-a3b-api` | 19/111 (17.1 %) | 2/111 (1.8 %) | 71/111 (64.0 %) | 2/111 (1.8 %) | 17/111 (15.3 %) | 0/111 (0.0 %) | 0/111 (0.0 %) |
-| `gpt-6-2-sol-subscription-xhigh` | 87/111 (78.4 %) | 0/111 (0.0 %) | 10/111 (9.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 0/111 (0.0 %) | 14/111 (12.6 %) |
+| `gpt-6-2-sol-subscription-xhigh` | 87/111 (78.4 %) | 0/111 (0.0 %) | 10/111 (9.0 %) | 7/111 (6.3 %) | 1/111 (0.9 %) | 0/111 (0.0 %) | 6/111 (5.4 %) |
 
 ### Time
 
@@ -4151,7 +4152,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | `claude-opus-5-6-subscription` | 14/27 (51.9 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 13/27 (48.1 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
 | `deepseek-v4-1-flash-1214-api` | 12/27 (44.4 %) | 0/27 (0.0 %) | 1/27 (3.7 %) | 10/27 (37.0 %) | 4/27 (14.8 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
 | `qwen4-35b-a3b-api` | 3/27 (11.1 %) | 0/27 (0.0 %) | 21/27 (77.8 %) | 3/27 (11.1 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
-| `gpt-6-2-sol-subscription-xhigh` | 12/27 (44.4 %) | 0/27 (0.0 %) | 1/27 (3.7 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 14/27 (51.9 %) |
+| `gpt-6-2-sol-subscription-xhigh` | 12/27 (44.4 %) | 0/27 (0.0 %) | 1/27 (3.7 %) | 8/27 (29.6 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 6/27 (22.2 %) |
 
 ### Time
 
@@ -4480,7 +4481,7 @@ Per attempt. An item with other rows has no outcome until its report is rated. `
 | `claude-fable-5-2-subscription` | 13/27 (48.1 %) | 0/27 (0.0 %) | 2/27 (7.4 %) | 12/27 (44.4 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
 | `claude-opus-5-6-subscription` | 14/27 (51.9 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 13/27 (48.1 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
 | `deepseek-v4-1-flash-1214-api` | 12/27 (44.4 %) | 0/27 (0.0 %) | 1/27 (3.7 %) | 10/27 (37.0 %) | 4/27 (14.8 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
-| `qwen4-35b-a3b-api` | 12/27 (44.4 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 12/27 (44.4 %) | 3/27 (11.1 %) | 0/27 (0.0 %) | 0/27 (0.0 %) |
+| `qwen4-35b-a3b-api` | 12/27 (44.4 %) | 0/27 (0.0 %) | 0/27 (0.0 %) | 11/27 (40.7 %) | 3/27 (11.1 %) | 1/27 (3.7 %) | 0/27 (0.0 %) |
 
 ### Time
 

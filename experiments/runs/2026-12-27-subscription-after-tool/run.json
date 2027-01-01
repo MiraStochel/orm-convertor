@@ -513,10 +513,10 @@
   "ratingSamples": [
     {
       "rater": "p1",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "seed": "1",
-      "of": 46,
-      "drawn": 46,
+      "of": 81,
+      "drawn": 81,
       "strata": [
         {
           "producer": "claude-fable-5-2-subscription",
@@ -531,6 +531,18 @@
           "drawn": 10
         },
         {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "adversarial-tool",
+          "size": 1,
+          "drawn": 1
+        },
+        {
+          "producer": "deepseek-v4-1-flash-1214-api",
+          "population": "untranslatable",
+          "size": 15,
+          "drawn": 15
+        },
+        {
           "producer": "orm-convertor-2-5-1-tool",
           "population": "adversarial-tool",
           "size": 12,
@@ -539,6 +551,24 @@
         {
           "producer": "orm-convertor-2-5-1-tool",
           "population": "external",
+          "size": 14,
+          "drawn": 14
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "adversarial-model",
+          "size": 4,
+          "drawn": 4
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "adversarial-tool",
+          "size": 1,
+          "drawn": 1
+        },
+        {
+          "producer": "qwen4-35b-a3b-api",
+          "population": "untranslatable",
           "size": 14,
           "drawn": 14
         }

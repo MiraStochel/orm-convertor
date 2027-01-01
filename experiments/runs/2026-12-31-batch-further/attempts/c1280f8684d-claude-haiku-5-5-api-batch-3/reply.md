@@ -1,0 +1,1436 @@
+FILE: AlertCurrentEntity.java | JavaEntity
+```java
+package org.apache.ambari.server.orm.entities;
+
+import java.util.Objects;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
+
+@Entity
+@Table(name = "alert_current", schema = "{{schema}}")
+@TableGenerator(name = "alert_current_id_generator", schema = "{{schema}}", table = "ambari_sequences", pkColumnName = "sequence_name", valueColumnName = "sequence_value", pkColumnValue = "alert_current_id_seq", initialValue = 0)
+@NamedQueries({
+  @NamedQuery(name = "AlertCurrentEntity.findAll", query = "SELECT alert FROM AlertCurrentEntity alert"),
+  @NamedQuery(name = "AlertCurrentEntity.findByCluster", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.clusterId = :clusterId"),
+  @NamedQuery(name = "AlertCurrentEntity.findByDefinitionId", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertDefinition.definitionId = :definitionId"),
+  @NamedQuery(name = "AlertCurrentEntity.findByService", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.clusterId = :clusterId AND alert.alertHistory.serviceName = :serviceName AND alert.alertHistory.alertDefinition.scope IN :inlist"),
+  @NamedQuery(name = "AlertCurrentEntity.findByHostAndName", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.clusterId = :clusterId AND alert.alertHistory.alertDefinition.definitionName = :definitionName AND alert.alertHistory.hostName = :hostName"),
+  @NamedQuery(name = "AlertCurrentEntity.findByNameAndNoHost", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.clusterId = :clusterId AND alert.alertHistory.alertDefinition.definitionName = :definitionName AND alert.alertHistory.hostName IS NULL"),
+  @NamedQuery(name = "AlertCurrentEntity.findByHostComponent", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.serviceName = :serviceName AND alert.alertHistory.componentName = :componentName AND alert.alertHistory.hostName = :hostName"),
+  @NamedQuery(name = "AlertCurrentEntity.findByHost", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.hostName = :hostName"),
+  @NamedQuery(name = "AlertCurrentEntity.findByServiceName", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertHistory.serviceName = :serviceName"),
+  @NamedQuery(name = "AlertCurrentEntity.findDisabled", query = "SELECT alert FROM AlertCurrentEntity alert WHERE alert.alertDefinition.enabled = 0")
+})
+public class AlertCurrentEntity {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "alert_current_id_generator")
+  @Column(name = "alert_id", nullable = false, updatable = false)
+  private Long alertId;
+
+  @Column(name = "history_id", nullable = false, insertable = false, updatable = false, length = 10)
+  private Long historyId;
+
+  @Column(name = "definition_id", nullable = false, insertable = false, updatable = false, length = 10)
+  private Long definitionId;
+
+  @Column(name = "latest_timestamp", nullable = false)
+  private Long latestTimestamp;
+
+  @Column(name = "maintenance_state", length = 255)
+  private String maintenanceState = "OFF";
+
+  @Column(name = "original_timestamp", nullable = false)
+  private Long originalTimestamp;
+
+  @Lob
+  @Column(name = "latest_text")
+  private String latestText = null;
+
+  @Column(name = "occurrences", nullable = false)
+  private Long occurrences = Long.valueOf(1);
+
+  @Column(name = "firmness", nullable = false)
+  private String firmness = "HARD";
+
+  @OneToOne(cascade = { CascadeType.PERSIST, CascadeType.REFRESH })
+  @JoinColumn(name = "history_id", unique = true, nullable = false)
+  private AlertHistoryEntity alertHistory;
+
+  @OneToOne
+  @JoinColumn(name = "definition_id", unique = false, nullable = false)
+  private AlertDefinitionEntity alertDefinition;
+
+  public AlertCurrentEntity() {
+  }
+
+  public Long getAlertId() {
+    return alertId;
+  }
+
+  public void setAlertId(Long alertId) {
+    this.alertId = alertId;
+  }
+
+  public Long getHistoryId() {
+    return historyId;
+  }
+
+  public void setHistoryId(Long historyId) {
+    this.historyId = historyId;
+  }
+
+  public Long getDefinitionId() {
+    return definitionId;
+  }
+
+  public void setDefinitionId(Long definitionId) {
+    this.definitionId = definitionId;
+  }
+
+  public Long getLatestTimestamp() {
+    return latestTimestamp;
+  }
+
+  public void setLatestTimestamp(Long latestTimestamp) {
+    this.latestTimestamp = latestTimestamp;
+  }
+
+  public String getMaintenanceState() {
+    return maintenanceState;
+  }
+
+  public void setMaintenanceState(String maintenanceState) {
+    this.maintenanceState = maintenanceState;
+  }
+
+  public Long getOriginalTimestamp() {
+    return originalTimestamp;
+  }
+
+  public void setOriginalTimestamp(Long originalTimestamp) {
+    this.originalTimestamp = originalTimestamp;
+  }
+
+  public String getLatestText() {
+    return latestText;
+  }
+
+  public void setLatestText(String text) {
+    latestText = text;
+  }
+
+  public Long getOccurrences() {
+    return occurrences;
+  }
+
+  public void setOccurrences(long occurrences) {
+    this.occurrences = occurrences;
+  }
+
+  public String getFirmness() {
+    return firmness;
+  }
+
+  public void setFirmness(String firmness) {
+    this.firmness = firmness;
+  }
+
+  public AlertHistoryEntity getAlertHistory() {
+    return alertHistory;
+  }
+
+  public void setAlertHistory(AlertHistoryEntity alertHistory) {
+    this.alertHistory = alertHistory;
+    historyId = alertHistory.getAlertId();
+    alertDefinition = alertHistory.getAlertDefinition();
+    definitionId = alertHistory.getAlertDefinitionId();
+    latestText = alertHistory.getAlertText();
+  }
+
+  public AlertDefinitionEntity getAlertDefinition() {
+    return alertDefinition;
+  }
+
+  public void setAlertDefinition(AlertDefinitionEntity alertDefinition) {
+    this.alertDefinition = alertDefinition;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    AlertCurrentEntity that = (AlertCurrentEntity) object;
+    return Objects.equals(alertId, that.alertId)
+        && Objects.equals(alertHistory, that.alertHistory);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(alertId, alertHistory);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder buffer = new StringBuilder("AlertCurrentEntity{");
+    buffer.append("alertId=").append(alertId);
+    if (null != alertDefinition) {
+      buffer.append(", name=").append(alertDefinition.getDefinitionName());
+    }
+
+    if (null != alertHistory) {
+      buffer.append(", state=").append(alertHistory.getAlertState());
+    }
+
+    buffer.append(", latestTimestamp=").append(latestTimestamp);
+
+    buffer.append("}");
+    return buffer.toString();
+  }
+}
+```
+
+FILE: AlertDefinitionEntity.java | JavaEntity
+```java
+package org.apache.ambari.server.orm.entities;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Objects;
+import java.util.Set;
+
+import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.PreRemove;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
+import jakarta.persistence.UniqueConstraint;
+
+@Entity
+@Table(name = "alert_definition", schema = "{{schema}}", uniqueConstraints = @UniqueConstraint(columnNames = {
+  "cluster_id", "definition_name"}))
+@TableGenerator(name = "alert_definition_id_generator", schema = "{{schema}}", table = "ambari_sequences", pkColumnName = "sequence_name", valueColumnName = "sequence_value", pkColumnValue = "alert_definition_id_seq", initialValue = 0)
+@NamedQueries({
+  @NamedQuery(name = "AlertDefinitionEntity.findAll", query = "SELECT ad FROM AlertDefinitionEntity ad"),
+  @NamedQuery(name = "AlertDefinitionEntity.findAllInCluster", query = "SELECT ad FROM AlertDefinitionEntity ad WHERE ad.clusterId = :clusterId"),
+  @NamedQuery(name = "AlertDefinitionEntity.findAllEnabledInCluster", query = "SELECT ad FROM AlertDefinitionEntity ad WHERE ad.clusterId = :clusterId AND ad.enabled = 1"),
+  @NamedQuery(name = "AlertDefinitionEntity.findByName", query = "SELECT ad FROM AlertDefinitionEntity ad WHERE ad.definitionName = :definitionName AND ad.clusterId = :clusterId"),
+  @NamedQuery(name = "AlertDefinitionEntity.findByService", query = "SELECT ad FROM AlertDefinitionEntity ad WHERE ad.serviceName = :serviceName AND ad.clusterId = :clusterId"),
+  @NamedQuery(name = "AlertDefinitionEntity.findByServiceAndComponent", query = "SELECT ad FROM AlertDefinitionEntity ad WHERE ad.serviceName = :serviceName AND ad.componentName = :componentName AND ad.clusterId = :clusterId"),
+  @NamedQuery(name = "AlertDefinitionEntity.findByIds", query = "SELECT ad FROM AlertDefinitionEntity ad WHERE ad.definitionId IN :definitionIds"),
+  @NamedQuery(name = "AlertDefinitionEntity.findBySourceType", query = "SELECT ad FROM AlertDefinitionEntity ad WHERE ad.clusterId = :clusterId AND ad.sourceType = :sourceType")})
+public class AlertDefinitionEntity {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "alert_definition_id_generator")
+  @Column(name = "definition_id", nullable = false, updatable = false)
+  private Long definitionId;
+
+  @Lob
+  @Basic
+  @Column(name = "alert_source", nullable = false, length = 32672)
+  private String source;
+
+  @Column(name = "cluster_id", nullable = false)
+  private Long clusterId;
+
+  @Column(name = "component_name", length = 255)
+  private String componentName;
+
+  @Column(name = "definition_name", nullable = false, length = 255)
+  private String definitionName;
+
+  @Column(name = "label", nullable = true, length = 255)
+  private String label;
+
+  @Column(name = "help_url", nullable = true, length = 512)
+  private String helpURL;
+
+  @Lob
+  @Basic
+  @Column(name = "description", nullable = true, length = 32672)
+  private String description;
+
+  @Column(name = "scope", length = 255)
+  private String scope;
+
+  @Column(name = "enabled", nullable = false)
+  private Integer enabled = Integer.valueOf(1);
+
+  @Column(name = "hash", nullable = false, length = 64)
+  private String hash;
+
+  @Column(name = "schedule_interval", nullable = false)
+  private Integer scheduleInterval;
+
+  @Column(name = "service_name", nullable = false, length = 255)
+  private String serviceName;
+
+  @Column(name = "source_type", nullable = false, length = 255)
+  private String sourceType;
+
+  @Column(name = "ignore_host", nullable = false)
+  private Integer ignoreHost = Integer.valueOf(0);
+
+  @Column(name = "repeat_tolerance", nullable = false)
+  private Integer repeatTolerance = Integer.valueOf(1);
+
+  @Column(name = "repeat_tolerance_enabled", nullable = false)
+  private Short repeatToleranceEnabled = Short.valueOf((short) 0);
+
+  @ManyToMany(mappedBy = "alertDefinitions", cascade = { CascadeType.PERSIST,
+    CascadeType.MERGE, CascadeType.REFRESH })
+  private Set<AlertGroupEntity> alertGroups;
+
+  public AlertDefinitionEntity() {
+  }
+
+  public Long getDefinitionId() {
+    return definitionId;
+  }
+
+  public void setDefinitionId(Long definitionId) {
+    this.definitionId = definitionId;
+  }
+
+  public String getSource() {
+    return source;
+  }
+
+  public void setSource(String alertSource) {
+    source = alertSource;
+  }
+
+  public Long getClusterId() {
+    return clusterId;
+  }
+
+  public void setClusterId(Long clusterId) {
+    this.clusterId = clusterId;
+  }
+
+  public String getComponentName() {
+    return componentName;
+  }
+
+  public void setComponentName(String componentName) {
+    this.componentName = componentName;
+  }
+
+  public String getScope() {
+    return scope;
+  }
+
+  public void setScope(String scope) {
+    this.scope = scope;
+  }
+
+  public String getDefinitionName() {
+    return definitionName;
+  }
+
+  public void setDefinitionName(String definitionName) {
+    this.definitionName = definitionName;
+  }
+
+  public boolean getEnabled() {
+    return !Objects.equals(enabled, 0);
+  }
+
+  public void setEnabled(boolean enabled) {
+    this.enabled = enabled ? Integer.valueOf(1) : Integer.valueOf(0);
+  }
+
+  public boolean isHostIgnored() {
+    return !Objects.equals(ignoreHost, 0);
+  }
+
+  public void setHostIgnored(boolean ignoreHost) {
+    this.ignoreHost = ignoreHost ? Integer.valueOf(1) : Integer.valueOf(0);
+  }
+
+  public String getHash() {
+    return hash;
+  }
+
+  public void setHash(String hash) {
+    this.hash = hash;
+  }
+
+  public Integer getScheduleInterval() {
+    return scheduleInterval;
+  }
+
+  public void setScheduleInterval(Integer scheduleInterval) {
+    this.scheduleInterval = scheduleInterval;
+  }
+
+  public String getServiceName() {
+    return serviceName;
+  }
+
+  public void setServiceName(String serviceName) {
+    this.serviceName = serviceName;
+  }
+
+  public String getSourceType() {
+    return sourceType;
+  }
+
+  public void setSourceType(String sourceType) {
+    this.sourceType = sourceType;
+  }
+
+  public Set<AlertGroupEntity> getAlertGroups() {
+    return Collections.unmodifiableSet(alertGroups);
+  }
+
+  public void setAlertGroups(Set<AlertGroupEntity> alertGroups) {
+    this.alertGroups = alertGroups;
+  }
+
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  public String getLabel() {
+    return label;
+  }
+
+  public String getHelpURL() {
+    return helpURL;
+  }
+
+  public void setHelpURL(String helpURL) {
+    this.helpURL = helpURL;
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
+  public int getRepeatTolerance() {
+    return repeatTolerance;
+  }
+
+  public void setRepeatTolerance(int repeatTolerance) {
+    this.repeatTolerance = repeatTolerance;
+  }
+
+  public boolean isRepeatToleranceEnabled() {
+    return !Objects.equals(repeatToleranceEnabled, (short) 0);
+  }
+
+  public void setRepeatToleranceEnabled(boolean enabled) {
+    repeatToleranceEnabled = Short.valueOf(enabled ? (short) 1 : (short) 0);
+  }
+
+  protected void addAlertGroup(AlertGroupEntity alertGroup) {
+    if (null == alertGroups) {
+      alertGroups = new HashSet<>();
+    }
+
+    alertGroups.add(alertGroup);
+  }
+
+  protected void removeAlertGroup(AlertGroupEntity alertGroup) {
+    if (null != alertGroups && alertGroups.contains(alertGroup)) {
+      alertGroups.remove(alertGroup);
+    }
+  }
+
+  @PreRemove
+  public void preRemove() {
+    if (null == alertGroups || alertGroups.size() == 0) {
+      return;
+    }
+
+    Iterator<AlertGroupEntity> iterator = alertGroups.iterator();
+    while (iterator.hasNext()) {
+      AlertGroupEntity group = iterator.next();
+      iterator.remove();
+
+      group.removeAlertDefinition(this);
+    }
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    AlertDefinitionEntity that = (AlertDefinitionEntity) object;
+
+    if (null != definitionId) {
+      return Objects.equals(definitionId, that.definitionId);
+    }
+
+    return Objects.equals(definitionId, that.definitionId) &&
+        Objects.equals(clusterId, that.clusterId) &&
+        Objects.equals(definitionName, that.definitionName);
+  }
+
+  @Override
+  public int hashCode() {
+    if (null != definitionId) {
+      return definitionId.hashCode();
+    }
+
+    return Objects.hash(definitionId, clusterId, definitionName);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder buffer = new StringBuilder();
+    buffer.append(getClass().getSimpleName());
+    buffer.append("{");
+    buffer.append("id=").append(definitionId);
+    buffer.append(", name=").append(definitionName);
+    buffer.append(", serviceName=").append(serviceName);
+    buffer.append(", componentName=").append(componentName);
+    buffer.append(", enabled=").append(enabled);
+    buffer.append(", hash=").append(hash);
+    buffer.append("}");
+    return buffer.toString();
+  }
+}
+```
+
+FILE: AlertGroupEntity.java | JavaEntity
+```java
+package org.apache.ambari.server.orm.entities;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
+import jakarta.persistence.UniqueConstraint;
+
+@Entity
+@Table(
+    name = "alert_group",
+    schema = "{{schema}}",
+    uniqueConstraints = @UniqueConstraint(columnNames = { "cluster_id", "group_name" }))
+@TableGenerator(
+    name = "alert_group_id_generator",
+    schema = "{{schema}}",
+    table = "ambari_sequences",
+    pkColumnName = "sequence_name",
+    valueColumnName = "sequence_value",
+    pkColumnValue = "alert_group_id_seq",
+    initialValue = 0)
+@NamedQueries({
+    @NamedQuery(
+        name = "AlertGroupEntity.findAll",
+        query = "SELECT alertGroup FROM AlertGroupEntity alertGroup"),
+    @NamedQuery(
+        name = "AlertGroupEntity.findAllInCluster",
+        query = "SELECT alertGroup FROM AlertGroupEntity alertGroup WHERE alertGroup.clusterId = :clusterId"),
+    @NamedQuery(
+        name = "AlertGroupEntity.findByNameInCluster",
+        query = "SELECT alertGroup FROM AlertGroupEntity alertGroup WHERE alertGroup.groupName = :groupName AND alertGroup.clusterId = :clusterId"),
+    @NamedQuery(
+        name = "AlertGroupEntity.findServiceDefaultGroup",
+        query = "SELECT alertGroup FROM AlertGroupEntity alertGroup WHERE alertGroup.clusterId = :clusterId AND alertGroup.serviceName = :serviceName AND alertGroup.isDefault = 1"),
+    @NamedQuery(
+        name = "AlertGroupEntity.findByIds",
+        query = "SELECT alertGroup FROM AlertGroupEntity alertGroup WHERE alertGroup.groupId IN :groupIds")
+})
+public class AlertGroupEntity {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "alert_group_id_generator")
+  @Column(name = "group_id", nullable = false, updatable = false)
+  private Long groupId;
+
+  @Column(name = "cluster_id", nullable = false)
+  private Long clusterId;
+
+  @Column(name = "group_name", nullable = false, length = 255)
+  private String groupName;
+
+  @Column(name = "is_default", nullable = false)
+  private Integer isDefault = Integer.valueOf(0);
+
+  @Column(name = "service_name", nullable = true, length = 255)
+  private String serviceName;
+
+  @ManyToMany(cascade = CascadeType.MERGE)
+  @JoinTable(
+      name = "alert_grouping",
+      schema = "{{schema}}",
+      joinColumns = { @JoinColumn(name = "group_id", nullable = false) },
+      inverseJoinColumns = { @JoinColumn(name = "definition_id", nullable = false) })
+  private Set<AlertDefinitionEntity> alertDefinitions;
+
+  @ManyToMany(fetch = FetchType.EAGER, cascade = { CascadeType.MERGE, CascadeType.REFRESH })
+  @JoinTable(
+      name = "alert_group_target",
+      schema = "{{schema}}",
+      joinColumns = { @JoinColumn(name = "group_id", nullable = false) },
+      inverseJoinColumns = { @JoinColumn(name = "target_id", nullable = false) })
+  private Set<AlertTargetEntity> alertTargets;
+
+  public Long getGroupId() {
+    return groupId;
+  }
+
+  public void setGroupId(Long groupId) {
+    this.groupId = groupId;
+  }
+
+  public Long getClusterId() {
+    return clusterId;
+  }
+
+  public void setClusterId(Long clusterId) {
+    this.clusterId = clusterId;
+  }
+
+  public String getGroupName() {
+    return groupName;
+  }
+
+  public void setGroupName(String groupName) {
+    this.groupName = groupName;
+  }
+
+  public boolean isDefault() {
+    return isDefault == 0 ? false : true;
+  }
+
+  public void setDefault(boolean isDefault) {
+    this.isDefault = isDefault == false ? 0 : 1;
+  }
+
+  public String getServiceName() {
+    return serviceName;
+  }
+
+  public void setServiceName(String serviceName) {
+    this.serviceName = serviceName;
+  }
+
+  public Set<AlertDefinitionEntity> getAlertDefinitions() {
+    if (null == alertDefinitions) {
+      alertDefinitions = new HashSet<>();
+    }
+
+    return Collections.unmodifiableSet(alertDefinitions);
+  }
+
+  public void setAlertDefinitions(Set<AlertDefinitionEntity> alertDefinitions) {
+    if (null != this.alertDefinitions) {
+      for (AlertDefinitionEntity definition : this.alertDefinitions) {
+        definition.removeAlertGroup(this);
+      }
+    }
+
+    this.alertDefinitions = alertDefinitions;
+
+    if (null != alertDefinitions) {
+      for (AlertDefinitionEntity definition : alertDefinitions) {
+        definition.addAlertGroup(this);
+      }
+    }
+  }
+
+  public void addAlertDefinition(AlertDefinitionEntity definition) {
+    if (null == alertDefinitions) {
+      alertDefinitions = new HashSet<>();
+    }
+
+    alertDefinitions.add(definition);
+    definition.addAlertGroup(this);
+  }
+
+  public void removeAlertDefinition(AlertDefinitionEntity definition) {
+    if (null != alertDefinitions) {
+      alertDefinitions.remove(definition);
+    }
+
+    definition.removeAlertGroup(this);
+  }
+
+  public Set<AlertTargetEntity> getAlertTargets() {
+    if (null == alertTargets) {
+      return Collections.emptySet();
+    }
+
+    return Collections.unmodifiableSet(alertTargets);
+  }
+
+  public void addAlertTarget(AlertTargetEntity alertTarget) {
+    if (null == alertTargets) {
+      alertTargets = new HashSet<>();
+    }
+
+    alertTargets.add(alertTarget);
+    alertTarget.addAlertGroup(this);
+  }
+
+  public void removeAlertTarget(AlertTargetEntity alertTarget) {
+    if (null != alertTargets) {
+      alertTargets.remove(alertTarget);
+    }
+
+    alertTarget.removeAlertGroup(this);
+  }
+
+  public void setAlertTargets(Set<AlertTargetEntity> alertTargets) {
+    if (null != this.alertTargets) {
+      Set<AlertTargetEntity> copyOfAssociatedTargets = new HashSet<>(this.alertTargets);
+      for (AlertTargetEntity target : copyOfAssociatedTargets) {
+        target.removeAlertGroup(this);
+      }
+    }
+
+    if (null != alertTargets) {
+      for (AlertTargetEntity target : alertTargets) {
+        target.addAlertGroup(this);
+      }
+    }
+
+    this.alertTargets = alertTargets;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    AlertGroupEntity that = (AlertGroupEntity) object;
+
+    if (null != groupId) {
+      return Objects.equals(groupId, that.groupId);
+    }
+
+    return Objects.equals(groupId, that.groupId) &&
+        Objects.equals(clusterId, that.clusterId) &&
+        Objects.equals(groupName, that.groupName) &&
+        Objects.equals(serviceName, that.serviceName);
+  }
+
+  @Override
+  public int hashCode() {
+    if (null != groupId) {
+      return groupId.hashCode();
+    }
+
+    return Objects.hash(groupId, clusterId, groupName, serviceName);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder buffer = new StringBuilder();
+    buffer.append(getClass().getSimpleName());
+    buffer.append("{");
+    buffer.append("id=").append(groupId);
+    buffer.append(", name=").append(groupName);
+    buffer.append(", default=").append(isDefault);
+    buffer.append("}");
+    return buffer.toString();
+  }
+}
+```
+
+FILE: AlertHistoryEntity.java | JavaEntity
+```java
+package org.apache.ambari.server.orm.entities;
+
+import java.util.Objects;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
+
+@Entity
+@Table(name = "alert_history", schema = "{{schema}}")
+@TableGenerator(name = "alert_history_id_generator", schema = "{{schema}}", table = "ambari_sequences", pkColumnName = "sequence_name", valueColumnName = "sequence_value", pkColumnValue = "alert_history_id_seq", initialValue = 0)
+@NamedQueries({
+  @NamedQuery(name = "AlertHistoryEntity.findAll", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory"),
+  @NamedQuery(name = "AlertHistoryEntity.findAllInCluster", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId"),
+  @NamedQuery(name = "AlertHistoryEntity.findAllInClusterWithState", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertState IN :alertStates"),
+  @NamedQuery(name = "AlertHistoryEntity.findAllInClusterBetweenDates", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertTimestamp BETWEEN :startDate AND :endDate"),
+  @NamedQuery(name = "AlertHistoryEntity.findAllInClusterBeforeDate", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertTimestamp <= :beforeDate"),
+  @NamedQuery(name = "AlertHistoryEntity.findAllIdsInClusterBeforeDate", query = "SELECT alertHistory.alertId FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertTimestamp <= :beforeDate"),
+  @NamedQuery(name = "AlertHistoryEntity.findAllInClusterAfterDate", query = "SELECT alertHistory FROM AlertHistoryEntity alertHistory WHERE alertHistory.clusterId = :clusterId AND alertHistory.alertTimestamp >= :afterDate"),
+  @NamedQuery(name = "AlertHistoryEntity.findHistoryIdsByDefinitionId", query = "SELECT alertHistory.alertId FROM AlertHistoryEntity alertHistory WHERE alertHistory.alertDefinitionId = :definitionId ORDER BY alertHistory.alertId")
+})
+public class AlertHistoryEntity {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "alert_history_id_generator")
+  @Column(name = "alert_id", nullable = false, updatable = false)
+  private Long alertId;
+
+  @Column(name = "alert_instance", length = 255)
+  private String alertInstance;
+
+  @Column(name = "alert_label", length = 1024)
+  private String alertLabel;
+
+  @Column(name = "alert_state", nullable = false, length = 255)
+  private String alertState;
+
+  @Lob
+  @Column(name = "alert_text")
+  private String alertText;
+
+  @Column(name = "alert_timestamp", nullable = false)
+  private Long alertTimestamp;
+
+  @Column(name = "cluster_id", nullable = false)
+  private Long clusterId;
+
+  @Column(name = "component_name", length = 255)
+  private String componentName;
+
+  @Column(name = "host_name", length = 255)
+  private String hostName;
+
+  @Column(name = "service_name", nullable = false, length = 255)
+  private String serviceName;
+
+  @ManyToOne
+  @JoinColumn(name = "alert_definition_id", nullable = false)
+  private AlertDefinitionEntity alertDefinition;
+
+  @Column(name = "alert_definition_id", nullable = false, insertable = false, updatable = false, length = 10)
+  private Long alertDefinitionId;
+
+  public AlertHistoryEntity() {
+  }
+
+  public Long getAlertId() {
+    return alertId;
+  }
+
+  public void setAlertId(Long alertId) {
+    this.alertId = alertId;
+  }
+
+  public String getAlertInstance() {
+    return alertInstance;
+  }
+
+  public void setAlertInstance(String alertInstance) {
+    this.alertInstance = alertInstance;
+  }
+
+  public String getAlertLabel() {
+    return alertLabel;
+  }
+
+  public void setAlertLabel(String alertLabel) {
+    this.alertLabel = alertLabel;
+  }
+
+  public String getAlertState() {
+    return alertState;
+  }
+
+  public void setAlertState(String alertState) {
+    this.alertState = alertState;
+  }
+
+  public String getAlertText() {
+    return alertText;
+  }
+
+  public void setAlertText(String alertText) {
+    this.alertText = alertText;
+  }
+
+  public Long getAlertTimestamp() {
+    return alertTimestamp;
+  }
+
+  public void setAlertTimestamp(Long alertTimestamp) {
+    this.alertTimestamp = alertTimestamp;
+  }
+
+  public Long getClusterId() {
+    return clusterId;
+  }
+
+  public void setClusterId(Long clusterId) {
+    this.clusterId = clusterId;
+  }
+
+  public String getComponentName() {
+    return componentName;
+  }
+
+  public void setComponentName(String componentName) {
+    this.componentName = componentName;
+  }
+
+  public String getHostName() {
+    return hostName;
+  }
+
+  public void setHostName(String hostName) {
+    this.hostName = hostName;
+  }
+
+  public String getServiceName() {
+    return serviceName;
+  }
+
+  public void setServiceName(String serviceName) {
+    this.serviceName = serviceName;
+  }
+
+  public AlertDefinitionEntity getAlertDefinition() {
+    return alertDefinition;
+  }
+
+  public void setAlertDefinition(AlertDefinitionEntity alertDefinition) {
+    this.alertDefinition = alertDefinition;
+    alertDefinitionId = alertDefinition.getDefinitionId();
+  }
+
+  public Long getAlertDefinitionId() {
+    return alertDefinitionId;
+  }
+
+  public void setAlertDefinitionId(Long alertDefinitionId) {
+    this.alertDefinitionId = alertDefinitionId;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    AlertHistoryEntity that = (AlertHistoryEntity) object;
+
+    if (null != alertId) {
+      return Objects.equals(alertId, that.alertId);
+    }
+
+    return Objects.equals(alertId, that.alertId) &&
+        Objects.equals(clusterId, that.clusterId) &&
+        Objects.equals(alertInstance, that.alertInstance) &&
+        Objects.equals(alertLabel, that.alertLabel) &&
+        Objects.equals(alertState, that.alertState) &&
+        Objects.equals(alertText, that.alertText) &&
+        Objects.equals(alertTimestamp, that.alertTimestamp) &&
+        Objects.equals(serviceName, that.serviceName) &&
+        Objects.equals(componentName, that.componentName) &&
+        Objects.equals(hostName, that.hostName) &&
+        Objects.equals(alertDefinition, that.alertDefinition);
+  }
+
+  @Override
+  public int hashCode() {
+    if (null != alertId) {
+      return alertId.hashCode();
+    }
+
+    return Objects.hash(alertId, clusterId, alertInstance, alertLabel, alertState, alertText,
+        alertTimestamp, serviceName, componentName, hostName, alertDefinition);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder buffer = new StringBuilder();
+    buffer.append(getClass().getSimpleName());
+    buffer.append("{");
+    buffer.append("id=").append(alertId);
+    buffer.append(", serviceName=").append(serviceName);
+    buffer.append(", componentName=").append(componentName);
+    buffer.append(", state=").append(alertState);
+    buffer.append(", label=").append(alertLabel);
+    buffer.append("}");
+    return buffer.toString();
+  }
+
+  public int getAlertDefinitionHash() {
+    return this.getAlertDefinition().hashCode();
+  }
+}
+```
+
+FILE: AlertNoticeEntity.java | JavaEntity
+```java
+package org.apache.ambari.server.orm.entities;
+
+import java.util.Objects;
+
+import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
+
+@Entity
+@Table(name = "alert_notice", schema = "{{schema}}")
+@TableGenerator(name = "alert_notice_id_generator", schema = "{{schema}}", table = "ambari_sequences", pkColumnName = "sequence_name", valueColumnName = "sequence_value", pkColumnValue = "alert_notice_id_seq", initialValue = 0)
+@NamedQueries({
+  @NamedQuery(name = "AlertNoticeEntity.findAll", query = "SELECT notice FROM AlertNoticeEntity notice"),
+  @NamedQuery(name = "AlertNoticeEntity.findByState", query = "SELECT notice FROM AlertNoticeEntity notice WHERE notice.notifyState = :notifyState ORDER BY notice.notificationId"),
+  @NamedQuery(name = "AlertNoticeEntity.findByUuid", query = "SELECT notice FROM AlertNoticeEntity notice WHERE notice.uuid = :uuid"),
+  @NamedQuery(name = "AlertNoticeEntity.findByHistoryIds", query = "SELECT notice FROM AlertNoticeEntity notice WHERE notice.historyId IN :historyIds")
+})
+public class AlertNoticeEntity {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "alert_notice_id_generator")
+  @Column(name = "notification_id", nullable = false, updatable = false)
+  private Long notificationId;
+
+  @Column(name = "notify_state", nullable = false, length = 255)
+  private String notifyState;
+
+  @Basic
+  @Column(name = "uuid", nullable = false, length = 64, unique = true)
+  private String uuid;
+
+  @ManyToOne
+  @JoinColumn(name = "history_id", nullable = false)
+  private AlertHistoryEntity alertHistory;
+
+  @Column(name = "history_id", nullable = false, insertable = false, updatable = false, length = 10)
+  private Long historyId;
+
+  @ManyToOne(cascade = { CascadeType.MERGE, CascadeType.REFRESH })
+  @JoinColumn(name = "target_id", nullable = false)
+  private AlertTargetEntity alertTarget;
+
+  public AlertNoticeEntity() {
+  }
+
+  public Long getNotificationId() {
+    return notificationId;
+  }
+
+  public void setNotificationId(Long notificationId) {
+    this.notificationId = notificationId;
+  }
+
+  public String getNotifyState() {
+    return notifyState;
+  }
+
+  public void setNotifyState(String notifyState) {
+    this.notifyState = notifyState;
+  }
+
+  public String getUuid() {
+    return uuid;
+  }
+
+  public void setUuid(String uuid) {
+    this.uuid = uuid;
+  }
+
+  public AlertHistoryEntity getAlertHistory() {
+    return alertHistory;
+  }
+
+  public void setAlertHistory(AlertHistoryEntity alertHistory) {
+    this.alertHistory = alertHistory;
+    historyId = alertHistory.getAlertId();
+  }
+
+  public Long getHistoryId() {
+    return historyId;
+  }
+
+  public void setHistoryId(Long historyId) {
+    this.historyId = historyId;
+  }
+
+  public AlertTargetEntity getAlertTarget() {
+    return alertTarget;
+  }
+
+  public void setAlertTarget(AlertTargetEntity alertTarget) {
+    this.alertTarget = alertTarget;
+    alertTarget.addAlertNotice(this);
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    AlertNoticeEntity that = (AlertNoticeEntity) object;
+    return Objects.equals(uuid, that.uuid);
+  }
+
+  @Override
+  public int hashCode() {
+    return null != uuid ? uuid.hashCode() : 0;
+  }
+}
+```
+
+FILE: AlertTargetEntity.java | JavaEntity
+```java
+package org.apache.ambari.server.orm.entities;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.PreRemove;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
+
+@Entity
+@Table(name = "alert_target", schema = "{{schema}}")
+@TableGenerator(
+    name = "alert_target_id_generator",
+    schema = "{{schema}}",
+    table = "ambari_sequences",
+    pkColumnName = "sequence_name",
+    valueColumnName = "sequence_value",
+    pkColumnValue = "alert_target_id_seq",
+    initialValue = 0)
+@NamedQueries({
+    @NamedQuery(
+        name = "AlertTargetEntity.findAll",
+        query = "SELECT alertTarget FROM AlertTargetEntity alertTarget"),
+    @NamedQuery(
+        name = "AlertTargetEntity.findAllGlobal",
+        query = "SELECT alertTarget FROM AlertTargetEntity alertTarget WHERE alertTarget.isGlobal = 1"),
+    @NamedQuery(
+        name = "AlertTargetEntity.findByName",
+        query = "SELECT alertTarget FROM AlertTargetEntity alertTarget WHERE alertTarget.targetName = :targetName"),
+    @NamedQuery(
+        name = "AlertTargetEntity.findByIds",
+        query = "SELECT alertTarget FROM AlertTargetEntity alertTarget WHERE alertTarget.targetId IN :targetIds")
+})
+public class AlertTargetEntity {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "alert_target_id_generator")
+  @Column(name = "target_id", nullable = false, updatable = false)
+  private Long targetId;
+
+  @Column(name = "description", length = 1024)
+  private String description;
+
+  @Column(name = "notification_type", nullable = false, length = 64)
+  private String notificationType;
+
+  @Lob
+  @Basic
+  @Column(name = "properties", length = 32672)
+  private String properties;
+
+  @Column(name = "target_name", unique = true, nullable = false, length = 255)
+  private String targetName;
+
+  @Column(name = "is_global", nullable = false, length = 1)
+  private Short isGlobal = Short.valueOf((short) 0);
+
+  @Column(name = "is_enabled", nullable = false, length = 1)
+  private Short isEnabled = Short.valueOf((short) 1);
+
+  @ManyToMany(
+      fetch = FetchType.EAGER,
+      mappedBy = "alertTargets",
+      cascade = { CascadeType.MERGE, CascadeType.REFRESH })
+  private Set<AlertGroupEntity> alertGroups;
+
+  @OneToMany(cascade = CascadeType.REMOVE, mappedBy = "alertTarget")
+  private List<AlertNoticeEntity> alertNotices;
+
+  public Long getTargetId() {
+    return targetId;
+  }
+
+  public void setTargetId(Long targetId) {
+    this.targetId = targetId;
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
+  public String getNotificationType() {
+    return notificationType;
+  }
+
+  public void setNotificationType(String notificationType) {
+    this.notificationType = notificationType;
+  }
+
+  public String getProperties() {
+    return properties;
+  }
+
+  public void setProperties(String properties) {
+    this.properties = properties;
+  }
+
+  public String getTargetName() {
+    return targetName;
+  }
+
+  public void setTargetName(String targetName) {
+    this.targetName = targetName;
+  }
+
+  public boolean isGlobal() {
+    return isGlobal == 0 ? false : true;
+  }
+
+  public void setGlobal(boolean isGlobal) {
+    this.isGlobal = isGlobal ? (short) 1 : (short) 0;
+  }
+
+  public boolean isEnabled() {
+    return isEnabled == 0 ? false : true;
+  }
+
+  public void setEnabled(boolean isEnabled) {
+    this.isEnabled = isEnabled ? (short) 1 : (short) 0;
+  }
+
+  public Set<AlertGroupEntity> getAlertGroups() {
+    if (null == alertGroups) {
+      return Collections.emptySet();
+    }
+
+    return Collections.unmodifiableSet(new HashSet<>(alertGroups));
+  }
+
+  public void setAlertGroups(Set<AlertGroupEntity> alertGroups) {
+    Set<AlertGroupEntity> groups = getAlertGroups();
+    for (AlertGroupEntity group : groups) {
+      group.removeAlertTarget(this);
+    }
+
+    this.alertGroups = alertGroups;
+
+    if (null != alertGroups) {
+      for (AlertGroupEntity group : alertGroups) {
+        group.addAlertTarget(this);
+      }
+    }
+  }
+
+  protected void addAlertGroup(AlertGroupEntity alertGroup) {
+    if (null == alertGroups) {
+      alertGroups = new HashSet<>();
+    }
+
+    alertGroups.add(alertGroup);
+  }
+
+  protected void removeAlertGroup(AlertGroupEntity alertGroup) {
+    if (null != alertGroups) {
+      alertGroups.remove(alertGroup);
+    }
+  }
+
+  protected void addAlertNotice(AlertNoticeEntity notice) {
+    if (null == alertNotices) {
+      alertNotices = new ArrayList<>();
+    }
+
+    alertNotices.add(notice);
+  }
+
+  public List<AlertNoticeEntity> getAlertNotices() {
+    return alertNotices;
+  }
+
+  public void setAlertNotices(List<AlertNoticeEntity> alertNotices) {
+    this.alertNotices = alertNotices;
+  }
+
+  @PreRemove
+  public void preRemove() {
+    Set<AlertGroupEntity> groups = getAlertGroups();
+    if (!groups.isEmpty()) {
+      for (AlertGroupEntity group : groups) {
+        group.removeAlertTarget(this);
+      }
+    }
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (this == object) {
+      return true;
+    }
+
+    if (object == null || getClass() != object.getClass()) {
+      return false;
+    }
+
+    AlertTargetEntity that = (AlertTargetEntity) object;
+
+    if (null != targetId) {
+      return Objects.equals(targetId, that.targetId);
+    }
+
+    return Objects.equals(targetId, that.targetId) &&
+        Objects.equals(targetName, that.targetName) &&
+        Objects.equals(notificationType, that.notificationType) &&
+        Objects.equals(isEnabled, that.isEnabled) &&
+        Objects.equals(description, that.description) &&
+        Objects.equals(isGlobal, that.isGlobal);
+  }
+
+  @Override
+  public int hashCode() {
+    if (null != targetId) {
+      return targetId.hashCode();
+    }
+
+    return Objects.hash(targetId, targetName, notificationType, isEnabled, description, isGlobal);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder buffer = new StringBuilder();
+    buffer.append(getClass().getSimpleName());
+    buffer.append("{");
+    buffer.append("id=").append(targetId);
+    buffer.append(", name=").append(targetName);
+    buffer.append("}");
+    return buffer.toString();
+  }
+}
+```
+
+REPORT:
+
+```json
+{
+  "model": "Claude (Anthropic); the exact model version is not stated in my context",
+  "toolsUsed": [],
+  "sourcesConsulted": [],
+  "contextUsed": [],
+  "assumptions": [
+    "The six input entity classes are translated as six JavaEntity files in package org.apache.ambari.server.orm.entities, the input's namespace; every table is written in schema {{schema}} (@Table, @TableGenerator and @JoinTable schema attributes).",
+    "The input contains no standalone query files. Its 40 queries are @NamedQuery declarations inside the entity classes, so they are kept there with the same names, the same JPQL text and the same parameter names, not split into JavaQuery/JpqlQuery files. The EclipseLink query-results-cache hints of AlertDefinitionEntity.findByName are dropped, since no query cache is configured.",
+    "The named queries are not run here; they are compiled by Hibernate when the persistence unit is built. The projection queries (alertId selections) return Long values.",
+    "The EclipseLink-specific or foreign dependencies were removed: org.apache.commons.lang3 EqualsBuilder was replaced by java.util.Objects.equals, the Guava ImmutableSet by Collections.unmodifiableSet over a HashSet copy, and the imports of org.apache.ambari.server.state (AlertState, AlertFirmness, MaintenanceState, Scope, SourceType, NotificationState) were removed, because they are not on the class path. Javadoc references to them were removed.",
+    "Only jakarta.persistence and java.util/java.io classes are imported. Hibernate ORM is used through its own annotations; the classes are not enhanced.",
+    "Id generation keeps the input's table generators: the ambari_sequences table in {{schema}}, the sequence_name/sequence_value columns, the same pkColumnValue values and initialValue 0. The allocationSize is left at the JPA default (50). Existing sequence rows are assumed to exist, or Hibernate creates them when it first uses the generator.",
+    "AlertCurrentEntity had no getter and setter for its alertDefinition association; one pair was added. All other mapped fields already had accessors in the input.",
+    "The Integer and Short fields enabled, ignoreHost, repeatToleranceEnabled, isGlobal and isEnabled keep the boolean-typed accessors of the input (getEnabled, isHostIgnored, isRepeatToleranceEnabled, isGlobal, isEnabled), because a second accessor with the same name and another return type cannot be declared. Field access is used (the @Id annotations are on fields), so Hibernate maps the fields directly.",
+    "The ternary in AlertDefinitionEntity.setRepeatToleranceEnabled was rewritten to Short.valueOf(...) on both branches so that it compiles without ambiguity; the stored values are unchanged (0 or 1).",
+    "The read-only basic mappings historyId, definitionId, alertDefinitionId are kept beside their associations (insertable = false, updatable = false), as in the input. The associations write the foreign key columns.",
+    "The @OneToOne association AlertCurrentEntity.alertDefinition keeps unique = false as in the input; Hibernate does not enforce uniqueness at run time. The alertHistory association keeps unique = true.",
+    "The @Lob String mappings (alert_text, latest_text, alert_source, description, properties) are kept on the TEXT columns. No column type is changed, and no schema generation or validation is performed.",
+    "The alert_target_states table has no entity in the input, so it is not mapped.",
+    "The length attributes on numeric and Short/Long columns were kept unchanged; Hibernate ignores them for non-character types.",
+    "The license headers, the // This file was modified comments and most Javadoc comments of the input were omitted; they carry no mapping or query behaviour.",
+    "The ManyToMany join tables alert_grouping and alert_group_target keep their names and join columns in {{schema}}; the composite primary keys of these tables are not declared in Java, as the input does not declare them either.",
+    "The access style of the default naming strategies is used: the column names not given by the input are the field names (uuid, source_type excluded, which is named explicitly), and the table names are given explicitly."
+  ]
+}
+```

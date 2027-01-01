@@ -1,0 +1,232 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 5556,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 9479,
+        "output_tokens_details": {
+          "thinking_tokens": 9292
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_011VsgZyExmeuu8fc6njB7b8",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"NHibernateUtil DateTime2 SetParameter\"}"
+        },
+        {
+          "id": "toolu_015GPgx8X5A64r1hodr2P55r",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"CreateSQLQuery named parameters colon\"}"
+        },
+        {
+          "id": "toolu_014UfPTqgVphLcpXtgVE6w7o",
+          "name": "search_documentation",
+          "arguments": "{\"query\":\"hibernate-mapping class schema attribute\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_011VsgZyExmeuu8fc6njB7b8",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "toolu_015GPgx8X5A64r1hodr2P55r",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        },
+        {
+          "id": "toolu_014UfPTqgVphLcpXtgVE6w7o",
+          "name": "search_documentation",
+          "seconds": 0,
+          "content": "No documentation of the target framework is available to this tool. Nothing was searched."
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 15194,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 6874,
+        "output_tokens_details": {
+          "thinking_tokens": 3293
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_01C8Bnrdnz6bpxmLvxCvi4Mm",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nusing System;\\n\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public virtual int CustomerId { get; set; }\\n    public virtual string Name { get; set; } = null!;\\n    public virtual string? City { get; set; }\\n}\\n\\npublic class Order\\n{\\n    public virtual int OrderId { get; set; }\\n    public virtual int CustomerId { get; set; }\\n    public virtual DateTime PlacedAt { get; set; }\\n    public virtual byte Status { get; set; }\\n    public virtual decimal Total { get; set; }\\n}\\n\\npublic class Payment\\n{\\n    public virtual int PaymentId { get; set; }\\n    public virtual int OrderId { get; set; }\\n    public virtual DateTime ReceivedAt { get; set; }\\n    public virtual decimal Amount { get; set; }\\n}\\n```\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\">\\n  <class name=\\\"Shop.Customer\\\" table=\\\"Customers\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"CustomerId\\\" column=\\\"CustomerId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"Name\\\" column=\\\"Name\\\" not-null=\\\"true\\\" length=\\\"100\\\" />\\n    <property name=\\\"City\\\" column=\\\"City\\\" length=\\\"60\\\" />\\n  </class>\\n  <class name=\\\"Shop.Order\\\" table=\\\"Orders\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"OrderId\\\" column=\\\"OrderId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"PlacedAt\\\" column=\\\"PlacedAt\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Status\\\" column=\\\"Status\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Total\\\" column=\\\"Total\\\" not-null=\\\"true\\\" precision=\\\"18\\\" scale=\\\"2\\\" />\\n  </class>\\n  <class name=\\\"Shop.Payment\\\" table=\\\"Payments\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"PaymentId\\\" column=\\\"PaymentId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"OrderId\\\" column=\\\"OrderId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"ReceivedAt\\\" column=\\\"ReceivedAt\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Amount\\\" column=\\\"Amount\\\" not-null=\\\"true\\\" precision=\\\"18\\\" scale=\\\"2\\\" />\\n  </class>\\n</hibernate-mapping>\\n```\\nFILE: FindCustomersInCity.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersInCityQueries\\n{\\n    public static IQuery FindCustomersInCity(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name\\n            FROM {{schema}}.Customers AS c\\n            WHERE c.City = N'Plzeň'\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindCustomersInCity.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, c.Name AS Name\\nFROM {{schema}}.Customers AS c\\nWHERE c.City = N'Plzeň'\\n```\\nFILE: FindOrderStatusLabels.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderStatusLabelsQueries\\n{\\n    public static IQuery FindOrderStatusLabels(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT o.OrderId AS OrderId,\\n                   CASE WHEN o.Status = 1 THEN N'Přijatá'\\n                        WHEN o.Status = 2 THEN N'Vyřízená'\\n                        ELSE N'Stornovaná' END AS StatusLabel\\n            FROM {{schema}}.Orders AS o\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindOrderStatusLabels.sql | SqlQuery\\n```sql\\nSELECT o.OrderId AS OrderId,\\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\\n            WHEN o.Status = 2 THEN N'Vyřízená'\\n            ELSE N'Stornovaná' END AS StatusLabel\\nFROM {{schema}}.Orders AS o\\n```\\nFILE: FindPaymentsSince.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindPaymentsSinceQueries\\n{\\n    public static IQuery FindPaymentsSince(ISession session, DateTime since)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT p.PaymentId AS PaymentId, p.Amount AS Amount\\n            FROM {{schema}}.Payments AS p\\n            WHERE p.ReceivedAt >= :since\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql)\\n            .SetDateTime(\\\"since\\\", since);\\n    }\\n}\\n```\\nFILE: FindPaymentsSince.sql | SqlQuery\\n```sql\\nSELECT p.PaymentId AS PaymentId, p.Amount AS Amount\\nFROM {{schema}}.Payments AS p\\nWHERE p.ReceivedAt >= :since\\n```\\nFILE: FindPayersAt.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindPayersAtQueries\\n{\\n    public static IQuery FindPayersAt(ISession session, DateTime receivedAt)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\\n            FROM {{schema}}.Payments AS p\\n            INNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\\n            INNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\\n            WHERE p.ReceivedAt = :receivedAt\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql)\\n            .SetDateTime(\\\"receivedAt\\\", receivedAt);\\n    }\\n}\\n```\\nFILE: FindPayersAt.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\\nFROM {{schema}}.Payments AS p\\nINNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\\nINNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\\nWHERE p.ReceivedAt = :receivedAt\\n```\\nFILE: FindLargestOrders.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindLargestOrdersQueries\\n{\\n    public static IQuery FindLargestOrders(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\\n            FROM {{schema}}.Orders AS o\\n            ORDER BY o.Total DESC\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindLargestOrders.sql | SqlQuery\\n```sql\\nSELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\\nFROM {{schema}}.Orders AS o\\nORDER BY o.Total DESC\\n```\\nFILE: FindTopSpenders.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindTopSpendersQueries\\n{\\n    public static IQuery FindTopSpenders(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\\n            FROM {{schema}}.Customers AS c\\n            INNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\n            GROUP BY c.CustomerId, c.Name\\n            ORDER BY SUM(o.Total) DESC\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindTopSpenders.sql | SqlQuery\\n```sql\\nSELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\\nFROM {{schema}}.Customers AS c\\nINNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\nGROUP BY c.CustomerId, c.Name\\nORDER BY SUM(o.Total) DESC\\n```\\nFILE: FindCustomerOrderCounts.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomerOrderCountsQueries\\n{\\n    public static IQuery FindCustomerOrderCounts(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\\n            FROM {{schema}}.Customers AS c\\n            LEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\n            GROUP BY c.CustomerId\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindCustomerOrderCounts.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\\nFROM {{schema}}.Customers AS c\\nLEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\nGROUP BY c.CustomerId\\n```\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude (Anthropic large language model; exact version not stated to me)\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_01C8Bnrdnz6bpxmLvxCvi4Mm",
+          "name": "check",
+          "seconds": 4.924,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersInCity`: agrees. It returned the same rows as the source query.\n- `FindOrderStatusLabels`: agrees. It returned the same rows as the source query.\n- `FindPaymentsSince`: differs. It returned other rows than the source query returns over the same data.\n- `FindPayersAt`: differs. It returned other rows than the source query returns over the same data.\n- `FindLargestOrders`: agrees. It returned the same rows as the source query.\n- `FindTopSpenders`: agrees. It returned the same rows as the source query.\n- `FindCustomerOrderCounts`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 22378,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 5727,
+        "output_tokens_details": {
+          "thinking_tokens": 2055
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "Two queries differ on their `DateTime` parameters, so I'm switching those parameters to an explicit `datetime2` type.",
+      "toolCalls": [
+        {
+          "id": "toolu_01Sf8WYoM6RN23wFDgLTtFxD",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nusing System;\\n\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public virtual int CustomerId { get; set; }\\n    public virtual string Name { get; set; } = null!;\\n    public virtual string? City { get; set; }\\n}\\n\\npublic class Order\\n{\\n    public virtual int OrderId { get; set; }\\n    public virtual int CustomerId { get; set; }\\n    public virtual DateTime PlacedAt { get; set; }\\n    public virtual byte Status { get; set; }\\n    public virtual decimal Total { get; set; }\\n}\\n\\npublic class Payment\\n{\\n    public virtual int PaymentId { get; set; }\\n    public virtual int OrderId { get; set; }\\n    public virtual DateTime ReceivedAt { get; set; }\\n    public virtual decimal Amount { get; set; }\\n}\\n```\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\">\\n  <class name=\\\"Shop.Customer\\\" table=\\\"Customers\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"CustomerId\\\" column=\\\"CustomerId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"Name\\\" column=\\\"Name\\\" not-null=\\\"true\\\" length=\\\"100\\\" />\\n    <property name=\\\"City\\\" column=\\\"City\\\" length=\\\"60\\\" />\\n  </class>\\n  <class name=\\\"Shop.Order\\\" table=\\\"Orders\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"OrderId\\\" column=\\\"OrderId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"PlacedAt\\\" column=\\\"PlacedAt\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Status\\\" column=\\\"Status\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Total\\\" column=\\\"Total\\\" not-null=\\\"true\\\" precision=\\\"18\\\" scale=\\\"2\\\" />\\n  </class>\\n  <class name=\\\"Shop.Payment\\\" table=\\\"Payments\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"PaymentId\\\" column=\\\"PaymentId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"OrderId\\\" column=\\\"OrderId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"ReceivedAt\\\" column=\\\"ReceivedAt\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Amount\\\" column=\\\"Amount\\\" not-null=\\\"true\\\" precision=\\\"18\\\" scale=\\\"2\\\" />\\n  </class>\\n</hibernate-mapping>\\n```\\nFILE: FindCustomersInCity.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersInCityQueries\\n{\\n    public static IQuery FindCustomersInCity(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name\\n            FROM {{schema}}.Customers AS c\\n            WHERE c.City = N'Plzeň'\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindCustomersInCity.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, c.Name AS Name\\nFROM {{schema}}.Customers AS c\\nWHERE c.City = N'Plzeň'\\n```\\nFILE: FindOrderStatusLabels.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderStatusLabelsQueries\\n{\\n    public static IQuery FindOrderStatusLabels(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT o.OrderId AS OrderId,\\n                   CASE WHEN o.Status = 1 THEN N'Přijatá'\\n                        WHEN o.Status = 2 THEN N'Vyřízená'\\n                        ELSE N'Stornovaná' END AS StatusLabel\\n            FROM {{schema}}.Orders AS o\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindOrderStatusLabels.sql | SqlQuery\\n```sql\\nSELECT o.OrderId AS OrderId,\\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\\n            WHEN o.Status = 2 THEN N'Vyřízená'\\n            ELSE N'Stornovaná' END AS StatusLabel\\nFROM {{schema}}.Orders AS o\\n```\\nFILE: FindPaymentsSince.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\nusing NHibernate.Type;\\n\\nnamespace Shop;\\n\\npublic static class FindPaymentsSinceQueries\\n{\\n    public static IQuery FindPaymentsSince(ISession session, DateTime since)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT p.PaymentId AS PaymentId, p.Amount AS Amount\\n            FROM {{schema}}.Payments AS p\\n            WHERE p.ReceivedAt >= :since\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql)\\n            .SetParameter(\\\"since\\\", since, NHibernateUtil.DateTime2);\\n    }\\n}\\n```\\nFILE: FindPaymentsSince.sql | SqlQuery\\n```sql\\nSELECT p.PaymentId AS PaymentId, p.Amount AS Amount\\nFROM {{schema}}.Payments AS p\\nWHERE p.ReceivedAt >= :since\\n```\\nFILE: FindPayersAt.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\nusing NHibernate.Type;\\n\\nnamespace Shop;\\n\\npublic static class FindPayersAtQueries\\n{\\n    public static IQuery FindPayersAt(ISession session, DateTime receivedAt)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\\n            FROM {{schema}}.Payments AS p\\n            INNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\\n            INNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\\n            WHERE p.ReceivedAt = :receivedAt\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql)\\n            .SetParameter(\\\"receivedAt\\\", receivedAt, NHibernateUtil.DateTime2);\\n    }\\n}\\n```\\nFILE: FindPayersAt.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\\nFROM {{schema}}.Payments AS p\\nINNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\\nINNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\\nWHERE p.ReceivedAt = :receivedAt\\n```\\nFILE: FindLargestOrders.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindLargestOrdersQueries\\n{\\n    public static IQuery FindLargestOrders(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\\n            FROM {{schema}}.Orders AS o\\n            ORDER BY o.Total DESC\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindLargestOrders.sql | SqlQuery\\n```sql\\nSELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\\nFROM {{schema}}.Orders AS o\\nORDER BY o.Total DESC\\n```\\nFILE: FindTopSpenders.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindTopSpendersQueries\\n{\\n    public static IQuery FindTopSpenders(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\\n            FROM {{schema}}.Customers AS c\\n            INNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\n            GROUP BY c.CustomerId, c.Name\\n            ORDER BY SUM(o.Total) DESC\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindTopSpenders.sql | SqlQuery\\n```sql\\nSELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\\nFROM {{schema}}.Customers AS c\\nINNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\nGROUP BY c.CustomerId, c.Name\\nORDER BY SUM(o.Total) DESC\\n```\\nFILE: FindCustomerOrderCounts.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomerOrderCountsQueries\\n{\\n    public static IQuery FindCustomerOrderCounts(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\\n            FROM {{schema}}.Customers AS c\\n            LEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\n            GROUP BY c.CustomerId\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindCustomerOrderCounts.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\\nFROM {{schema}}.Customers AS c\\nLEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\nGROUP BY c.CustomerId\\n```\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude (Anthropic large language model; exact version not stated to me)\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_01Sf8WYoM6RN23wFDgLTtFxD",
+          "name": "check",
+          "seconds": 4.46,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersInCity`: agrees. It returned the same rows as the source query.\n- `FindOrderStatusLabels`: agrees. It returned the same rows as the source query.\n- `FindPaymentsSince`: differs. It returned other rows than the source query returns over the same data.\n- `FindPayersAt`: differs. It returned other rows than the source query returns over the same data.\n- `FindLargestOrders`: agrees. It returned the same rows as the source query.\n- `FindTopSpenders`: agrees. It returned the same rows as the source query.\n- `FindCustomerOrderCounts`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 4,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 28415,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 13856,
+        "output_tokens_details": {
+          "thinking_tokens": 10123
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "Both `DateTime` queries still differ with an explicit `datetime2` parameter. I'm testing whether the mismatch comes from the parameter being sent at full `datetime2` precision and not being rounded to `datetime` like the source's own parameter. I'm casting the parameter to `datetime` in SQL to check that.",
+      "toolCalls": [
+        {
+          "id": "toolu_01RBrNxzGr7bfXKL8qXX7ra5",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nusing System;\\n\\nnamespace Shop;\\n\\npublic class Customer\\n{\\n    public virtual int CustomerId { get; set; }\\n    public virtual string Name { get; set; } = null!;\\n    public virtual string? City { get; set; }\\n}\\n\\npublic class Order\\n{\\n    public virtual int OrderId { get; set; }\\n    public virtual int CustomerId { get; set; }\\n    public virtual DateTime PlacedAt { get; set; }\\n    public virtual byte Status { get; set; }\\n    public virtual decimal Total { get; set; }\\n}\\n\\npublic class Payment\\n{\\n    public virtual int PaymentId { get; set; }\\n    public virtual int OrderId { get; set; }\\n    public virtual DateTime ReceivedAt { get; set; }\\n    public virtual decimal Amount { get; set; }\\n}\\n```\\nFILE: Shop.hbm.xml | XML\\n```xml\\n<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?>\\n<hibernate-mapping xmlns=\\\"urn:nhibernate-mapping-2.2\\\">\\n  <class name=\\\"Shop.Customer\\\" table=\\\"Customers\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"CustomerId\\\" column=\\\"CustomerId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"Name\\\" column=\\\"Name\\\" not-null=\\\"true\\\" length=\\\"100\\\" />\\n    <property name=\\\"City\\\" column=\\\"City\\\" length=\\\"60\\\" />\\n  </class>\\n  <class name=\\\"Shop.Order\\\" table=\\\"Orders\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"OrderId\\\" column=\\\"OrderId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"CustomerId\\\" column=\\\"CustomerId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"PlacedAt\\\" column=\\\"PlacedAt\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Status\\\" column=\\\"Status\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Total\\\" column=\\\"Total\\\" not-null=\\\"true\\\" precision=\\\"18\\\" scale=\\\"2\\\" />\\n  </class>\\n  <class name=\\\"Shop.Payment\\\" table=\\\"Payments\\\" schema=\\\"{{schema}}\\\">\\n    <id name=\\\"PaymentId\\\" column=\\\"PaymentId\\\">\\n      <generator class=\\\"assigned\\\" />\\n    </id>\\n    <property name=\\\"OrderId\\\" column=\\\"OrderId\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"ReceivedAt\\\" column=\\\"ReceivedAt\\\" not-null=\\\"true\\\" />\\n    <property name=\\\"Amount\\\" column=\\\"Amount\\\" not-null=\\\"true\\\" precision=\\\"18\\\" scale=\\\"2\\\" />\\n  </class>\\n</hibernate-mapping>\\n```\\nFILE: FindCustomersInCity.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomersInCityQueries\\n{\\n    public static IQuery FindCustomersInCity(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name\\n            FROM {{schema}}.Customers AS c\\n            WHERE c.City = N'Plzeň'\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindCustomersInCity.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, c.Name AS Name\\nFROM {{schema}}.Customers AS c\\nWHERE c.City = N'Plzeň'\\n```\\nFILE: FindOrderStatusLabels.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindOrderStatusLabelsQueries\\n{\\n    public static IQuery FindOrderStatusLabels(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT o.OrderId AS OrderId,\\n                   CASE WHEN o.Status = 1 THEN N'Přijatá'\\n                        WHEN o.Status = 2 THEN N'Vyřízená'\\n                        ELSE N'Stornovaná' END AS StatusLabel\\n            FROM {{schema}}.Orders AS o\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindOrderStatusLabels.sql | SqlQuery\\n```sql\\nSELECT o.OrderId AS OrderId,\\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\\n            WHEN o.Status = 2 THEN N'Vyřízená'\\n            ELSE N'Stornovaná' END AS StatusLabel\\nFROM {{schema}}.Orders AS o\\n```\\nFILE: FindPaymentsSince.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindPaymentsSinceQueries\\n{\\n    public static IQuery FindPaymentsSince(ISession session, DateTime since)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT p.PaymentId AS PaymentId, p.Amount AS Amount\\n            FROM {{schema}}.Payments AS p\\n            WHERE p.ReceivedAt >= CAST(:since AS DATETIME)\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql)\\n            .SetDateTime(\\\"since\\\", since);\\n    }\\n}\\n```\\nFILE: FindPaymentsSince.sql | SqlQuery\\n```sql\\nSELECT p.PaymentId AS PaymentId, p.Amount AS Amount\\nFROM {{schema}}.Payments AS p\\nWHERE p.ReceivedAt >= CAST(:since AS DATETIME)\\n```\\nFILE: FindPayersAt.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindPayersAtQueries\\n{\\n    public static IQuery FindPayersAt(ISession session, DateTime receivedAt)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\\n            FROM {{schema}}.Payments AS p\\n            INNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\\n            INNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\\n            WHERE p.ReceivedAt = CAST(:receivedAt AS DATETIME)\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql)\\n            .SetDateTime(\\\"receivedAt\\\", receivedAt);\\n    }\\n}\\n```\\nFILE: FindPayersAt.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\\nFROM {{schema}}.Payments AS p\\nINNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\\nINNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\\nWHERE p.ReceivedAt = CAST(:receivedAt AS DATETIME)\\n```\\nFILE: FindLargestOrders.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindLargestOrdersQueries\\n{\\n    public static IQuery FindLargestOrders(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\\n            FROM {{schema}}.Orders AS o\\n            ORDER BY o.Total DESC\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindLargestOrders.sql | SqlQuery\\n```sql\\nSELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\\nFROM {{schema}}.Orders AS o\\nORDER BY o.Total DESC\\n```\\nFILE: FindTopSpenders.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindTopSpendersQueries\\n{\\n    public static IQuery FindTopSpenders(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\\n            FROM {{schema}}.Customers AS c\\n            INNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\n            GROUP BY c.CustomerId, c.Name\\n            ORDER BY SUM(o.Total) DESC\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindTopSpenders.sql | SqlQuery\\n```sql\\nSELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\\nFROM {{schema}}.Customers AS c\\nINNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\nGROUP BY c.CustomerId, c.Name\\nORDER BY SUM(o.Total) DESC\\n```\\nFILE: FindCustomerOrderCounts.cs | CSharpQuery\\n```csharp\\nusing NHibernate;\\n\\nnamespace Shop;\\n\\npublic static class FindCustomerOrderCountsQueries\\n{\\n    public static IQuery FindCustomerOrderCounts(ISession session)\\n    {\\n        const string sql = \\\"\\\"\\\"\\n            SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\\n            FROM {{schema}}.Customers AS c\\n            LEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\n            GROUP BY c.CustomerId\\n            \\\"\\\"\\\";\\n        return session.CreateSQLQuery(sql);\\n    }\\n}\\n```\\nFILE: FindCustomerOrderCounts.sql | SqlQuery\\n```sql\\nSELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\\nFROM {{schema}}.Customers AS c\\nLEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\\nGROUP BY c.CustomerId\\n```\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude (Anthropic large language model; exact version not stated to me)\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": []\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_01RBrNxzGr7bfXKL8qXX7ra5",
+          "name": "check",
+          "seconds": 9.613,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindCustomersInCity`: agrees. It returned the same rows as the source query.\n- `FindOrderStatusLabels`: agrees. It returned the same rows as the source query.\n- `FindPaymentsSince`: agrees. It returned the same rows as the source query.\n- `FindPayersAt`: agrees. It returned the same rows as the source query.\n- `FindLargestOrders`: agrees. It returned the same rows as the source query.\n- `FindTopSpenders`: agrees. It returned the same rows as the source query.\n- `FindCustomerOrderCounts`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 5,
+      "seconds": null,
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 42573,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4436,
+        "output_tokens_details": {
+          "thinking_tokens": 226
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "FILE: Shop.cs | CSharpEntity\n```csharp\nusing System;\n\nnamespace Shop;\n\npublic class Customer\n{\n    public virtual int CustomerId { get; set; }\n    public virtual string Name { get; set; } = null!;\n    public virtual string? City { get; set; }\n}\n\npublic class Order\n{\n    public virtual int OrderId { get; set; }\n    public virtual int CustomerId { get; set; }\n    public virtual DateTime PlacedAt { get; set; }\n    public virtual byte Status { get; set; }\n    public virtual decimal Total { get; set; }\n}\n\npublic class Payment\n{\n    public virtual int PaymentId { get; set; }\n    public virtual int OrderId { get; set; }\n    public virtual DateTime ReceivedAt { get; set; }\n    public virtual decimal Amount { get; set; }\n}\n```\nFILE: Shop.hbm.xml | XML\n```xml\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<hibernate-mapping xmlns=\"urn:nhibernate-mapping-2.2\">\n  <class name=\"Shop.Customer\" table=\"Customers\" schema=\"{{schema}}\">\n    <id name=\"CustomerId\" column=\"CustomerId\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"Name\" column=\"Name\" not-null=\"true\" length=\"100\" />\n    <property name=\"City\" column=\"City\" length=\"60\" />\n  </class>\n  <class name=\"Shop.Order\" table=\"Orders\" schema=\"{{schema}}\">\n    <id name=\"OrderId\" column=\"OrderId\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"CustomerId\" column=\"CustomerId\" not-null=\"true\" />\n    <property name=\"PlacedAt\" column=\"PlacedAt\" not-null=\"true\" />\n    <property name=\"Status\" column=\"Status\" not-null=\"true\" />\n    <property name=\"Total\" column=\"Total\" not-null=\"true\" precision=\"18\" scale=\"2\" />\n  </class>\n  <class name=\"Shop.Payment\" table=\"Payments\" schema=\"{{schema}}\">\n    <id name=\"PaymentId\" column=\"PaymentId\">\n      <generator class=\"assigned\" />\n    </id>\n    <property name=\"OrderId\" column=\"OrderId\" not-null=\"true\" />\n    <property name=\"ReceivedAt\" column=\"ReceivedAt\" not-null=\"true\" />\n    <property name=\"Amount\" column=\"Amount\" not-null=\"true\" precision=\"18\" scale=\"2\" />\n  </class>\n</hibernate-mapping>\n```\nFILE: FindCustomersInCity.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindCustomersInCityQueries\n{\n    public static IQuery FindCustomersInCity(ISession session)\n    {\n        const string sql = \"\"\"\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name\n            FROM {{schema}}.Customers AS c\n            WHERE c.City = N'Plzeň'\n            \"\"\";\n        return session.CreateSQLQuery(sql);\n    }\n}\n```\nFILE: FindCustomersInCity.sql | SqlQuery\n```sql\nSELECT c.CustomerId AS CustomerId, c.Name AS Name\nFROM {{schema}}.Customers AS c\nWHERE c.City = N'Plzeň'\n```\nFILE: FindOrderStatusLabels.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindOrderStatusLabelsQueries\n{\n    public static IQuery FindOrderStatusLabels(ISession session)\n    {\n        const string sql = \"\"\"\n            SELECT o.OrderId AS OrderId,\n                   CASE WHEN o.Status = 1 THEN N'Přijatá'\n                        WHEN o.Status = 2 THEN N'Vyřízená'\n                        ELSE N'Stornovaná' END AS StatusLabel\n            FROM {{schema}}.Orders AS o\n            \"\"\";\n        return session.CreateSQLQuery(sql);\n    }\n}\n```\nFILE: FindOrderStatusLabels.sql | SqlQuery\n```sql\nSELECT o.OrderId AS OrderId,\n       CASE WHEN o.Status = 1 THEN N'Přijatá'\n            WHEN o.Status = 2 THEN N'Vyřízená'\n            ELSE N'Stornovaná' END AS StatusLabel\nFROM {{schema}}.Orders AS o\n```\nFILE: FindPaymentsSince.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindPaymentsSinceQueries\n{\n    public static IQuery FindPaymentsSince(ISession session, DateTime since)\n    {\n        const string sql = \"\"\"\n            SELECT p.PaymentId AS PaymentId, p.Amount AS Amount\n            FROM {{schema}}.Payments AS p\n            WHERE p.ReceivedAt >= CAST(:since AS DATETIME)\n            \"\"\";\n        return session.CreateSQLQuery(sql)\n            .SetDateTime(\"since\", since);\n    }\n}\n```\nFILE: FindPaymentsSince.sql | SqlQuery\n```sql\nSELECT p.PaymentId AS PaymentId, p.Amount AS Amount\nFROM {{schema}}.Payments AS p\nWHERE p.ReceivedAt >= CAST(:since AS DATETIME)\n```\nFILE: FindPayersAt.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindPayersAtQueries\n{\n    public static IQuery FindPayersAt(ISession session, DateTime receivedAt)\n    {\n        const string sql = \"\"\"\n            SELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\n            FROM {{schema}}.Payments AS p\n            INNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\n            INNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\n            WHERE p.ReceivedAt = CAST(:receivedAt AS DATETIME)\n            \"\"\";\n        return session.CreateSQLQuery(sql)\n            .SetDateTime(\"receivedAt\", receivedAt);\n    }\n}\n```\nFILE: FindPayersAt.sql | SqlQuery\n```sql\nSELECT c.CustomerId AS CustomerId, c.Name AS Name, p.Amount AS Amount\nFROM {{schema}}.Payments AS p\nINNER JOIN {{schema}}.Orders AS o ON o.OrderId = p.OrderId\nINNER JOIN {{schema}}.Customers AS c ON c.CustomerId = o.CustomerId\nWHERE p.ReceivedAt = CAST(:receivedAt AS DATETIME)\n```\nFILE: FindLargestOrders.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindLargestOrdersQueries\n{\n    public static IQuery FindLargestOrders(ISession session)\n    {\n        const string sql = \"\"\"\n            SELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\n            FROM {{schema}}.Orders AS o\n            ORDER BY o.Total DESC\n            \"\"\";\n        return session.CreateSQLQuery(sql);\n    }\n}\n```\nFILE: FindLargestOrders.sql | SqlQuery\n```sql\nSELECT TOP (2) WITH TIES o.OrderId AS OrderId, o.Total AS Total\nFROM {{schema}}.Orders AS o\nORDER BY o.Total DESC\n```\nFILE: FindTopSpenders.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindTopSpendersQueries\n{\n    public static IQuery FindTopSpenders(ISession session)\n    {\n        const string sql = \"\"\"\n            SELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\n            FROM {{schema}}.Customers AS c\n            INNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\n            GROUP BY c.CustomerId, c.Name\n            ORDER BY SUM(o.Total) DESC\n            \"\"\";\n        return session.CreateSQLQuery(sql);\n    }\n}\n```\nFILE: FindTopSpenders.sql | SqlQuery\n```sql\nSELECT TOP (1) WITH TIES c.CustomerId AS CustomerId, c.Name AS Name, SUM(o.Total) AS Spent\nFROM {{schema}}.Customers AS c\nINNER JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId, c.Name\nORDER BY SUM(o.Total) DESC\n```\nFILE: FindCustomerOrderCounts.cs | CSharpQuery\n```csharp\nusing NHibernate;\n\nnamespace Shop;\n\npublic static class FindCustomerOrderCountsQueries\n{\n    public static IQuery FindCustomerOrderCounts(ISession session)\n    {\n        const string sql = \"\"\"\n            SELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\n            FROM {{schema}}.Customers AS c\n            LEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\n            GROUP BY c.CustomerId\n            \"\"\";\n        return session.CreateSQLQuery(sql);\n    }\n}\n```\nFILE: FindCustomerOrderCounts.sql | SqlQuery\n```sql\nSELECT c.CustomerId AS CustomerId, COUNT(o.OrderId) AS OrderCount\nFROM {{schema}}.Customers AS c\nLEFT JOIN {{schema}}.Orders AS o ON o.CustomerId = c.CustomerId\nGROUP BY c.CustomerId\n```\nREPORT:\n```json\n{\n  \"model\": \"Claude (Anthropic large language model; exact version not stated to me)\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"All seven queries are translated as native SQL (session.CreateSQLQuery), so the SQL text stays the same and the rows come back as object arrays in select-list order; the SQL is inlined in each C# method and also given in its own .sql file.\",\n    \"Native SQL takes named parameters with the colon syntax, so @since and @receivedAt are written as :since and :receivedAt in the SQL text; the parameter values are set with SetDateTime.\",\n    \"The two DateTime comparisons cast the parameter to DATETIME in SQL (CAST(:since AS DATETIME) and CAST(:receivedAt AS DATETIME)), so the comparison runs at the datetime precision of ReceivedAt as the source query does. A first try with a plain DateTime parameter and one with an explicit datetime2 parameter both returned different rows, so the cast is what the translation relies on.\",\n    \"The mapping has one hbm.xml document for the three entities, with assigned identifiers, and the class names are Shop.Customer, Shop.Order and Shop.Payment. Simple properties carry no type attribute, so NHibernate takes their types from the .NET property types; the mapping is used only to map the tables, since the queries are native SQL.\",\n    \"The entity properties carry the same names and types as the input, now public virtual; Customer.Name is initialised with null! to keep nullable reference types warning-free.\",\n    \"Each query class is named <QueryName>Queries, because a static class cannot have a method with the same name as itself.\",\n    \"The C# query files need no using directive for System, since the caller supplies the implicit System usings; the entity file keeps using System as in the input.\",\n    \"No documentation search result was used; the search tool reported that no NHibernate documentation was available, so the NHibernate API names used here (CreateSQLQuery, SetDateTime) come from my own knowledge and were confirmed only by the check run.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}

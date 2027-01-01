@@ -1,0 +1,149 @@
+{
+  "attempt": "c040bea6fb7-claude-haiku-5-5-api-batch-3",
+  "cell": "c040bea6fb7",
+  "input": "adversarial-model/NHibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindDepartmentsNotUnderTools.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsNotUnder.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsBesideBranch.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLineTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderTotals.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindTopLineValues.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInstallments.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindDepartmentsNotUnderTools",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId\nFROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS d\nINNER JOIN [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS p ON p.DepartmentId = d.ParentDepartmentId\nWHERE p.Name <> N'Tools'",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindLineTotals",
+      "status": "agrees",
+      "expected": 10,
+      "actual": 10,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT t.LineNumber AS LineNumber,\n       CAST(CASE WHEN t.v - FLOOR(t.v) > 0.5 THEN FLOOR(t.v) + 1\n                 WHEN t.v - FLOOR(t.v) < 0.5 THEN FLOOR(t.v)\n                 WHEN CAST(FLOOR(t.v) AS BIGINT) % 2 = 0 THEN FLOOR(t.v)\n                 ELSE FLOOR(t.v) + 1 END AS INT) AS Total\nFROM (\n    SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.Quantity * ol.UnitPrice AS v\n    FROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopOrderLines] AS ol\n) AS t\nORDER BY t.CompanyId, t.OrderId, t.LineNumber",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsNotUnder",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS d\nINNER JOIN [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS p ON p.DepartmentId = d.ParentDepartmentId\nWHERE p.Name <> @parentName",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrderTotals",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT s.CompanyId AS CompanyId, s.OrderId AS OrderId, SUM(s.r) AS Total\nFROM (\n    SELECT t.CompanyId, t.OrderId,\n           CAST(CASE WHEN t.v - FLOOR(t.v) > 0.5 THEN FLOOR(t.v) + 1\n                     WHEN t.v - FLOOR(t.v) < 0.5 THEN FLOOR(t.v)\n                     WHEN CAST(FLOOR(t.v) AS BIGINT) % 2 = 0 THEN FLOOR(t.v)\n                     ELSE FLOOR(t.v) + 1 END AS BIGINT) AS r\n    FROM (\n        SELECT ol.CompanyId, ol.OrderId, ol.Quantity * ol.UnitPrice AS v\n        FROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopOrderLines] AS ol\n    ) AS t\n) AS s\nGROUP BY s.CompanyId, s.OrderId\nORDER BY s.CompanyId, s.OrderId",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsBesideBranch",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS d\nINNER JOIN [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS p ON p.DepartmentId = d.ParentDepartmentId\nWHERE (p.ParentDepartmentId <> @departmentId OR p.ParentDepartmentId IS NULL)",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindTopLineValues",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT g.ProductId AS ProductId,\n       CAST(CASE WHEN g.v - FLOOR(g.v) > 0.5 THEN FLOOR(g.v) + 1\n                 WHEN g.v - FLOOR(g.v) < 0.5 THEN FLOOR(g.v)\n                 WHEN CAST(FLOOR(g.v) AS BIGINT) % 2 = 0 THEN FLOOR(g.v)\n                 ELSE FLOOR(g.v) + 1 END AS INT) AS TopLineValue\nFROM (\n    SELECT ol.ProductId, MAX(ol.Quantity * ol.UnitPrice) AS v\n    FROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopOrderLines] AS ol\n    GROUP BY ol.ProductId\n) AS g\nORDER BY g.ProductId",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindDepartmentsWithOtherGrandparent",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT d.DepartmentId AS DepartmentId, d.Name AS Name\nFROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS d\nINNER JOIN [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS p ON p.DepartmentId = d.ParentDepartmentId\nINNER JOIN [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopDepartments] AS g ON g.DepartmentId = p.ParentDepartmentId\nWHERE g.Name <> N'Tools'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInstallments",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT g.ProductId AS ProductId,\n       CAST(CASE WHEN g.v - FLOOR(g.v) > 0.5 THEN FLOOR(g.v) + 1\n                 WHEN g.v - FLOOR(g.v) < 0.5 THEN FLOOR(g.v)\n                 WHEN CAST(FLOOR(g.v) AS BIGINT) % 2 = 0 THEN FLOOR(g.v)\n                 ELSE FLOOR(g.v) + 1 END AS INT) AS Installment\nFROM (\n    SELECT p.ProductId, p.UnitPrice / 4 AS v\n    FROM [x_c040bea6fb7_claude_haiku_5_5_api_batch_3].[ShopProducts] AS p\n) AS g\nORDER BY g.ProductId",
+      "seconds": 0,
+      "notes": []
+    }
+  ]
+}

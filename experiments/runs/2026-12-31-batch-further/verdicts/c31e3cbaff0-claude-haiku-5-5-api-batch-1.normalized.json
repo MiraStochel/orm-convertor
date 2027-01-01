@@ -1,0 +1,184 @@
+{
+  "attempt": "c31e3cbaff0-claude-haiku-5-5-api-batch-1",
+  "cell": "c31e3cbaff0",
+  "input": "adversarial-model/Hibernate-NHibernate-M1",
+  "target": "NHibernate",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.hbm.xml",
+      "role": "XML"
+    },
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Product.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Invoice.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "InvoiceLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithLargeInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLines.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChisels.hql",
+      "role": "HqlQuery"
+    },
+    {
+      "name": "FindLargestInvoices.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindLargestInvoices.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindWeeksToPayment.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer.hql",
+      "role": "HqlQuery"
+    }
+  ],
+  "reached": 1,
+  "verdict": "not compiled",
+  "errors": [
+    "FindCustomersBuyingChisels.cs(11,71): error CS0117: 'DistinctRootEntityResultTransformer' does not contain a definition for 'Instance'",
+    "FindCustomersWithLargeInvoices.cs(11,71): error CS0117: 'DistinctRootEntityResultTransformer' does not contain a definition for 'Instance'",
+    "FindCustomersWithSmallInvoices.cs(11,71): error CS0117: 'DistinctRootEntityResultTransformer' does not contain a definition for 'Instance'",
+    "FindProductsInBulkLines.cs(11,71): error CS0117: 'DistinctRootEntityResultTransformer' does not contain a definition for 'Instance'"
+  ],
+  "notes": [
+    "FindCustomersWithLargeInvoices.cs, FindProductsInBulkLines.cs, FindCustomersWithSmallInvoices.cs, FindCustomersBuyingChisels.cs do not compile and are left out; the items that do not depend on them are judged"
+  ],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeInvoices",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindCustomersWithLargeInvoices.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "failed",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindProductsInBulkLines.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallInvoices",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindCustomersWithSmallInvoices.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "failed",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": "FindCustomersBuyingChisels.cs does not compile",
+      "sql": null,
+      "seconds": null,
+      "notes": []
+    },
+    {
+      "name": "FindLargestInvoices",
+      "status": "agrees",
+      "expected": 3,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT TOP (2) WITH TIES i.[InvoiceId] AS invoiceId, i.[Total] AS total FROM [x_c31e3cbaff0_claude_haiku_5_5_api_batch_1_n].[Invoices] AS i ORDER BY i.[Total] DESC",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindWeeksToPayment",
+      "status": "agrees",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT i.[InvoiceId] AS invoiceId, DATEDIFF(WEEK, i.[IssuedAt], i.[PaidAt]) AS weeksToPay FROM [x_c31e3cbaff0_claude_haiku_5_5_api_batch_1_n].[Invoices] AS i WHERE i.[PaidAt] IS NOT NULL",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindInvoiceCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "select customer0_.CustomerId as col_0_0_, count(invoices1_.InvoiceId) as col_1_0_ from x_c31e3cbaff0_claude_haiku_5_5_api_batch_1_n.Customers customer0_ left outer join x_c31e3cbaff0_claude_haiku_5_5_api_batch_1_n.Invoices invoices1_ on customer0_.CustomerId=invoices1_.CustomerId group by customer0_.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

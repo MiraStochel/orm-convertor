@@ -1,0 +1,20 @@
+{
+  "attempt": "cb434fb5ea0-claude-haiku-5-5-api-batch-3",
+  "cell": "cb434fb5ea0",
+  "input": "external/cofoundry-EFCore",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "AuthenticateUserCredentials.cs",
+      "role": "CSharpEntity"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": []
+}

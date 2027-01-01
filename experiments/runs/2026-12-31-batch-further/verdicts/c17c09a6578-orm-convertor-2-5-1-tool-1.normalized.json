@@ -1,0 +1,89 @@
+{
+  "attempt": "c17c09a6578-orm-convertor-2-5-1-tool-1",
+  "cell": "c17c09a6578",
+  "input": "adversarial-model/NHibernate-MyBatis-MF1",
+  "target": "MyBatis",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCustomer.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopProfile.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopProfile.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopCard.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopCard.xml",
+      "role": "XML"
+    },
+    {
+      "name": "ShopOrder.java",
+      "role": "JavaEntity"
+    },
+    {
+      "name": "ShopOrder.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindCardNumbersMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML.xml",
+      "role": "XML"
+    },
+    {
+      "name": "FindNicknamesMapper.java",
+      "role": "JavaQuery"
+    },
+    {
+      "name": "XML2.xml",
+      "role": "XML"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCardNumbers",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.Name, k.CardNumber\n        FROM x_c17c09a6578_orm_convertor_2_5_1_tool_1_n.ShopCustomers AS c\n        INNER JOIN x_c17c09a6578_orm_convertor_2_5_1_tool_1_n.ShopCards k ON k.OwnerId = c.CustomerId",
+      "seconds": 0.02,
+      "notes": []
+    },
+    {
+      "name": "FindNicknames",
+      "status": "agrees",
+      "expected": 2,
+      "actual": 2,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT c.Name, p.Nickname\n        FROM x_c17c09a6578_orm_convertor_2_5_1_tool_1_n.ShopCustomers AS c\n        INNER JOIN x_c17c09a6578_orm_convertor_2_5_1_tool_1_n.ShopProfiles p ON p.ProfileId = c.CustomerId",
+      "seconds": 0.02,
+      "notes": []
+    }
+  ]
+}

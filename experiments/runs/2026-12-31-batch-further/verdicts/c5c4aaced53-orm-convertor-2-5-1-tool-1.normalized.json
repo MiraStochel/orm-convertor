@@ -1,0 +1,81 @@
+{
+  "attempt": "c5c4aaced53-orm-convertor-2-5-1-tool-1",
+  "cell": "c5c4aaced53",
+  "input": "adversarial-tool/EFCore-Dapper-TF1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Customer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "Order.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindOrderBuyersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindOrderBuyers",
+      "status": "differs",
+      "expected": 5,
+      "actual": 5,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT o.OrderId AS OrderId\nFROM x_c5c4aaced53_orm_convertor_2_5_1_tool_1_n.Orders AS o",
+      "seconds": 0,
+      "notes": ["the row has no column \"BuyerName\"; it has OrderId"]
+    },
+    {
+      "name": "FindOrdersPaidBy",
+      "status": "missing",
+      "expected": 2,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindOrderBuyersQuery.FindOrderBuyers"]
+    },
+    {
+      "name": "FindOrdersShippedTo",
+      "status": "missing",
+      "expected": 3,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindOrderBuyersQuery.FindOrderBuyers"]
+    },
+    {
+      "name": "FindCustomerLabels",
+      "status": "missing",
+      "expected": 4,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindOrderBuyersQuery.FindOrderBuyers"]
+    }
+  ]
+}

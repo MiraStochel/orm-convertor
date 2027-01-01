@@ -925,3 +925,71 @@ ce55b8b00a6-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	r2	yes	the assumed
 cd503e608c6-qwen4-35b-a3b-api-1	FindCardPayments	differs	r2	yes	so the stored literal cannot be known from the message;
 cd503e608c6-qwen4-35b-a3b-api-1	FindPaymentsForReview	differs	r2	yes	This number is a guess; it is the only value the translation invents.
 cd503e608c6-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	r2	no	
+cbd709a0ed1-claude-opus-5-6-subscription-1	FindCardPayments	differs	p1	yes	FindCardPayments filters on PaymentType = N'CARD', which is a guess.
+cd503e608c6-deepseek-v4-1-flash-1214-api-1	FindPaymentsForReview	differs	p1	yes	PaymentLimits.ReviewThreshold is not defined in the supplied input; it was assumed to be 1000m.
+cd503e608c6-qwen4-35b-a3b-api-1	FindOrdersInWeek	differs	p1	no	
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindOrdersInWeek	differs	p1	yes	I assumed the source dialect translates week(PlacedAt) to SQL Server DATEPART(week, PlacedAt), which uses the supplied DATEFIRST 7 setting.
+cbd709a0ed1-gpt-6-2-sol-subscription-xhigh-1	FindCardPayments	differs	p1	yes	I assumed CardPayment maps to PaymentType = N'CardPayment' and that every Payments row represents a mapped concrete subtype.
+cf56788ad23-qwen4-35b-a3b-api-1	FindFirstOpenOrders	differs	p1	no	
+c4861e3d96d-deepseek-v4-1-flash-1214-api-1	FindFirstOpenOrders	differs	p1	yes	No global EF Core query filters can be inferred from the supplied files.
+c4861e3d96d-deepseek-v4-1-flash-1214-api-1	FindRecentOrders	differs	p1	yes	No global EF Core query filters can be inferred from the supplied files.
+c5cc315e687-claude-opus-5-6-subscription-1	FindRecentOrders	differs	p1	yes	UNVERIFIED, affects results: FindAllOrdersOfCustomer calls IgnoreQueryFilters(), which suggests that the DbContext defines a global query filter on ShopOrder, but the DbContext configuration is not part of the input.
+c5cc315e687-claude-opus-5-6-subscription-1	FindFirstOpenOrders	differs	p1	yes	UNVERIFIED, affects results: FindAllOrdersOfCustomer calls IgnoreQueryFilters(), which suggests that the DbContext defines a global query filter on ShopOrder, but the DbContext configuration is not part of the input.
+cf56788ad23-claude-opus-5-6-subscription-1	FindUnshippedShipments	differs	p1	yes	UNVERIFIED, affects results: the enum ShipmentStatus is used by the input but not declared in it.
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindRecentOrders	differs	p1	yes	I assumed the only global query filter excludes cancelled ShopOrders, based on the use of IgnoreQueryFilters in FindAllOrdersOfCustomer.
+c5cc315e687-gpt-6-2-sol-subscription-xhigh-1	FindUnshippedShipments	differs	p1	yes	The input omits the ShipmentStatus definition.
+c4cf2f491a8-qwen4-35b-a3b-api-1	FindCustomersWithLargeInvoices	differs	p1	no	
+c20aaf0837d-deepseek-v4-1-flash-1214-api-1	findAverageSeats	differs	p1	no	
+c44b3c9cc13-qwen4-35b-a3b-api-1	findTicketHolders	differs	p1	yes	FindTicketHolders: 't.member.memberId' is kept as an implicit join, exactly as in the input; it is assumed that EclipseLink and Hibernate treat the implicit to-one path join the same way, so tickets with a NULL MemberId are treated alike by both.
+c0e5bf57a48-qwen4-35b-a3b-api-1	FindCustomersByName_2	differs	p1	no	
+c0e5bf57a48-qwen4-35b-a3b-api-1	FindProductPage	differs	p1	yes	FindProductPage: the Shop.Infrastructure.Page extension was not supplied, so its meaning is inferred.
+c0e5bf57a48-qwen4-35b-a3b-api-1	FindPremiumProducts	differs	p1	yes	FindPremiumProducts: PricingPolicy.PremiumThreshold was not supplied with the input.
+ce102934ced-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	p1	yes	The missing Shop.Infrastructure Page extension is treated as one-based paging: Skip((page - 1) * size).Take(size), with valid positive arguments.
+ce102934ced-claude-opus-5-6-subscription-1	FindCardPayments	differs	p1	yes	The EF Core defaults are assumed: table-per-hierarchy in the table Payments, the column Discriminator and the class names as its values, so card payments are the rows with the value 'CardPayment'.
+ce102934ced-claude-opus-5-6-subscription-1	FindPremiumProducts	differs	p1	yes	MISSING INPUT, value guessed: PricingPolicy is not in the input, so the value of PricingPolicy.PremiumThreshold is unknown.
+ca4f4090701-qwen4-35b-a3b-api-1	FindProductPage	differs	p1	yes	The Page(page, size) extension of Shop.Infrastructure is likewise not available, so paging is assumed to be 1-based: offset = (page - 1) * size, clamped to 0 for page < 1, with size as the fetch count.
+c0e5bf57a48-deepseek-v4-1-flash-1214-api-1	FindCardPayments	differs	p1	yes	The default EF Core TPH discriminator value for CardPayment was assumed to be the type name 'CardPayment'.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindPremiumProducts	differs	p1	yes	The input omits PricingPolicy.PremiumThreshold.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCustomersByName_2	differs	p1	yes	DisplayName is absent from the source entity.
+ce102934ced-gpt-6-2-sol-subscription-xhigh-1	FindCardPayments	differs	p1	yes	I assumed Payments contains only the conventional EF Core discriminator values CardPayment and BankTransfer.
+ca4f4090701-deepseek-v4-1-flash-1214-api-1	FindProductPage	differs	p1	yes	The missing Shop.Infrastructure Page extension is treated as zero-based paging: Skip(page * size).Take(size).
+cdb86880a9f-qwen4-35b-a3b-api-1	FindDisplayNames	differs	p1	yes	JPQL concat() null semantics: assumed Hibernate renders the JPQL concat as the T-SQL concat function, which treats a NULL argument as the empty string.
+cdb86880a9f-qwen4-35b-a3b-api-1	FindCustomerLabels	differs	p1	yes	JPQL concat() null semantics: assumed Hibernate renders the JPQL concat as the T-SQL concat function, which treats a NULL argument as the empty string.
+c3e26ee6fa4-deepseek-v4-1-flash-1214-api-1	FindCustomerByEmail	differs	p1	yes	The implementation of Shop.Infrastructure.EncryptedStringType was not supplied.
+c3e26ee6fa4-deepseek-v4-1-flash-1214-api-1	FindOrdersSince	differs	p1	yes	The NHibernate tenant filter on ShopOrder is not enabled by the supplied session code, so no CompanyId filter is added.
+c3e26ee6fa4-claude-opus-5-6-subscription-1	FindOrdersSince	differs	p1	yes	NHibernate filters are off until a session enables them, and no input file does so, so FindOrdersSince applies no tenant condition and returns the orders of all companies.
+ce55b8b00a6-qwen4-35b-a3b-api-1	FindClearanceProducts	differs	p1	yes	Its source is session.GetNamedQuery("ShopProduct.Clearance") and no <query> element with that name is in any input file, so the body of the query is not derivable from the input at all; the only information it gives is the single parameter maxPrice.
+c281b5da252-claude-opus-5-6-subscription-1	FindOrdersSince	differs	p1	yes	If the application enables the filter elsewhere, for example where it opens the session, this query lacks the restriction CompanyId = @companyId and would return rows of other tenants; the prescribed signature has no parameter for it.
+c281b5da252-gpt-6-2-sol-subscription-xhigh-1	FindClearanceProducts	differs	p1	yes	The input references ShopProduct.Clearance but omits its definition.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindLineTotals	differs	p1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindOrderTotals	differs	p1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsNotUnderTools	differs	p1	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindDepartmentsWithOtherGrandparent	differs	p1	yes	I assumed NHibernate 5.7.0 applies null-compensated inequality across optional Parent navigations.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindTopLineValues	differs	p1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c59180cd987-gpt-6-2-sol-subscription-xhigh-1	FindInstallments	differs	p1	yes	I assumed the HQL arithmetic uses SQL Server's native decimal multiplication, division and aggregate result types, with 4 as an integer literal.
+c6bf826b7ef-claude-opus-5-6-subscription-1	FindOrderTotals	differs	p1	yes	HQL arithmetic between an Int32 and a Decimal(18,4) operand is assumed to be typed Decimal by NHibernate, also inside sum and max, so the values are returned as SQL Server computes them, without rounding to an integer.
+c6bf826b7ef-claude-opus-5-6-subscription-1	FindInstallments	differs	p1	yes	HQL arithmetic between an Int32 and a Decimal(18,4) operand is assumed to be typed Decimal by NHibernate, also inside sum and max, so the values are returned as SQL Server computes them, without rounding to an integer.
+c59180cd987-claude-opus-5-6-subscription-1	FindInstallments	differs	p1	yes	HQL arithmetic between an Int32 and a Decimal operand is taken to have the result type Decimal in NHibernate, so Total, TopLineValue and Installment are returned as the unrounded decimals SQL Server computes.
+c59180cd987-claude-opus-5-6-subscription-1	FindLineTotals	differs	p1	yes	HQL arithmetic between an Int32 and a Decimal operand is taken to have the result type Decimal in NHibernate, so Total, TopLineValue and Installment are returned as the unrounded decimals SQL Server computes.
+c6bf826b7ef-deepseek-v4-1-flash-1214-api-1	FindLineTotals	differs	p1	no	
+c59180cd987-deepseek-v4-1-flash-1214-api-1	FindInstallments	differs	p1	no	
+c59ffe0787b-deepseek-v4-1-flash-1214-api-1	FindOrderCounts	differs	p1	no	
+c59ffe0787b-qwen4-35b-a3b-api-1	FindOrderCounts	differs	p1	no	
+c3f4eb6081b-deepseek-v4-1-flash-1214-api-1	FindOrderCounts	differs	p1	no	
+c3f4eb6081b-qwen4-35b-a3b-api-1	FindOrderCounts	differs	p1	no	
+cf8e93e896e-claude-opus-5-6-subscription-1	findProductsWithVaryingPrices	differs	p1	no	
+cf8e93e896e-claude-opus-5-6-subscription-1	findPremiumOrders	differs	p1	no	
+cb9d41029a4-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	p1	no	
+cb9d41029a4-claude-opus-5-6-subscription-1	findPremiumOrders	differs	p1	no	
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findCarriers	differs	p1	yes	FindCarriers relies on EclipseLink preserving the driver's padded String when loading the entity.
+cb9d41029a4-gpt-6-2-sol-subscription-xhigh-1	findProductsWithVaryingPrices	differs	p1	no	
+cad46247d29-deepseek-v4-1-flash-1214-api-1	FindLinesAtOrAboveAverage	differs	p1	no	
+cad46247d29-deepseek-v4-1-flash-1214-api-1	FindCustomerLabels	differs	p1	no	
+cdb8cf6f78b-qwen4-35b-a3b-api-1	FindBusyProducts	differs	p1	yes	The value T-SQL AVG produces over an INT column (integer truncation, and the CLR type the provider materialises it as) is left to the provider; no cast was added to change it.
+cdb8cf6f78b-qwen4-35b-a3b-api-1	FindParentSumByName	differs	p1	no	
+c791469ec07-deepseek-v4-1-flash-1214-api-1	findCarriers	differs	p1	no	
+c27ac0948e8-claude-opus-5-6-subscription-1	findPremiumOrders	differs	p1	no	
+ccd9bfb1274-qwen4-35b-a3b-api-1	GetOrdersByUsername	differs	p1	yes	Order.status is mapped from ORDERSTATUS.STATUS through the secondary table joined on ORDERID, reproducing the join of the source statements. Because ORDERSTATUS has one row per (orderid, linenum), an order with several ORDERSTATUS rows yields several rows, as the source does; a Hibernate secondary table join is an outer join, so an order without an ORDERSTATUS row would come back with a null status while the source inner join would return no row - no such case is expected in the data, since the application writes the order and its status together.
+cf72725e10b-qwen4-35b-a3b-api-1	FindProductsInBulkLines	differs	p1	no	
+c97caedadb8-deepseek-v4-1-flash-1214-api-1	FindPayersAt	differs	p1	no	
+ca38f9ba0a7-qwen4-35b-a3b-api-1	findTicketsSoldAt	differs	p1	no	

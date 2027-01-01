@@ -1,0 +1,65 @@
+{
+  "attempt": "c983424a00d-claude-haiku-5-5-api-batch-3",
+  "cell": "c983424a00d",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.query.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.query.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "WITH ranked AS\n(\n    SELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice],\n           ROW_NUMBER() OVER (PARTITION BY [ProductId]\n                              ORDER BY [UnitPrice] DESC, [CompanyId] ASC, [OrderId] ASC, [LineNumber] ASC) AS [RowNumber]\n    FROM [x_c983424a00d_claude_haiku_5_5_api_batch_3].[ShopOrderLines]\n)\nSELECT [CompanyId], [OrderId], [LineNumber], [ProductId], [Description], [Quantity], [UnitPrice]\nFROM ranked\nWHERE [RowNumber] = 1\nORDER BY [ProductId];",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [ProductId], [ProductName], [Sku], [UnitPrice], [IsDiscontinued]\nFROM [x_c983424a00d_claude_haiku_5_5_api_batch_3].[ShopProducts]\nWHERE [ProductName] LIKE @pattern\nORDER BY [ProductId];",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

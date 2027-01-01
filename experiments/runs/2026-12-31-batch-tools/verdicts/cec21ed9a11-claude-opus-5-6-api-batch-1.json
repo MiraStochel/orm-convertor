@@ -1,0 +1,65 @@
+{
+  "attempt": "cec21ed9a11-claude-opus-5-6-api-batch-1",
+  "cell": "cec21ed9a11",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindMostExpensiveLinePerProduct.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsMatching.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "agrees",
+      "expected": 6,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [t].[CompanyId], [t].[OrderId], [t].[LineNumber], [t].[ProductId], [t].[Description], [t].[Quantity], [t].[UnitPrice]\nFROM (\n    SELECT [k].[ProductId]\n    FROM [x_cec21ed9a11_claude_opus_5_6_api_batch_1].[ShopOrderLines] AS [k]\n    GROUP BY [k].[ProductId]\n) AS [g]\nLEFT JOIN (\n    SELECT [r].[CompanyId], [r].[OrderId], [r].[LineNumber], [r].[ProductId], [r].[Description], [r].[Quantity], [r].[UnitPrice]\n    FROM (\n        SELECT [ol].[CompanyId], [ol].[OrderId], [ol].[LineNumber], [ol].[ProductId], [ol].[Description], [ol].[Quantity], [ol].[UnitPrice],\n            ROW_NUMBER() OVER (PARTITION BY [ol].[ProductId] ORDER BY [ol].[UnitPrice] DESC, [ol].[CompanyId], [ol].[OrderId]) AS [row]\n        FROM [x_cec21ed9a11_claude_opus_5_6_api_batch_1].[ShopOrderLines] AS [ol]\n    ) AS [r]\n    WHERE [r].[row] <= 1\n) AS [t] ON [g].[ProductId] = [t].[ProductId]",
+      "seconds": 0.03,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "agrees",
+      "expected": 0,
+      "actual": 0,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "agrees",
+      "expected": 1,
+      "actual": 1,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT [p].[ProductId], [p].[ProductName], [p].[Sku], [p].[UnitPrice], [p].[IsDiscontinued]\nFROM [x_cec21ed9a11_claude_opus_5_6_api_batch_1].[ShopProducts] AS [p]\nWHERE [p].[ProductName] LIKE @pattern",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

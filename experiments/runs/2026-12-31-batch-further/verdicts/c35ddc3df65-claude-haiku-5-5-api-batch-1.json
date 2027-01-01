@@ -1,0 +1,148 @@
+{
+  "attempt": "c35ddc3df65-claude-haiku-5-5-api-batch-1",
+  "cell": "c35ddc3df65",
+  "input": "adversarial-model/Hibernate-Dapper-M1",
+  "target": "Dapper",
+  "normalized": false,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "Shop.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindCustomersWithLargeOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindProductsInBulkLinesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersWithSmallOrdersQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindCustomersBuyingChiselsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedSinceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrdersPlacedAtQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "FindOrderCountsPerCustomerQuery.cs",
+      "role": "CSharpQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindCustomersWithLargeOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Alena Nováková"]
+      ],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId, c.Name, c.City\n            FROM x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Customers AS c\n            INNER JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Orders AS o ON o.CustomerId = c.CustomerId\n            WHERE o.Total >= 1000",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindProductsInBulkLines",
+      "status": "differs",
+      "expected": 3,
+      "actual": 7,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Anvil", 120.00],
+        [2, "Bracket", 4.50],
+        [3, "Chisel", 18.00],
+        [3, "Chisel", 18.00]
+      ],
+      "error": null,
+      "sql": "\n            SELECT p.ProductId, p.Name, p.UnitPrice\n            FROM x_c35ddc3df65_claude_haiku_5_5_api_batch_1.OrderLines AS l\n            INNER JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Products AS p ON p.ProductId = l.ProductId\n            WHERE l.Quantity >= 5",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersWithSmallOrders",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Cyril Dvořák"]
+      ],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId, c.Name, c.City\n            FROM x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Customers AS c\n            INNER JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Orders AS o ON o.CustomerId = c.CustomerId\n            WHERE o.Total < 500",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindCustomersBuyingChisels",
+      "status": "differs",
+      "expected": 2,
+      "actual": 3,
+      "missingRows": [],
+      "extraRows": [
+        [3, "Cyril Dvořák"]
+      ],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId, c.Name, c.City\n            FROM x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Customers AS c\n            CROSS JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.OrderLines AS l\n            INNER JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Orders AS o ON o.OrderId = l.OrderId\n            INNER JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Products AS p ON p.ProductId = l.ProductId\n            WHERE o.CustomerId = c.CustomerId AND p.Name = N'Chisel'",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedSince",
+      "status": "differs",
+      "expected": 3,
+      "actual": 2,
+      "missingRows": [
+        [13, 1100.00]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT o.OrderId AS orderId, o.Total AS total\n            FROM x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Orders AS o\n            WHERE o.PlacedAt >= @since",
+      "seconds": 0,
+      "notes": []
+    },
+    {
+      "name": "FindOrdersPlacedAt",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [12, "Bohumil Šťastný"]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT o.OrderId AS orderId, c.Name AS customerName\n            FROM x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Orders AS o\n            INNER JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Customers AS c ON c.CustomerId = o.CustomerId\n            WHERE o.PlacedAt = @placedAt",
+      "seconds": 0.01,
+      "notes": []
+    },
+    {
+      "name": "FindOrderCountsPerCustomer",
+      "status": "agrees",
+      "expected": 4,
+      "actual": 4,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": "\n            SELECT c.CustomerId AS customerId, COUNT_BIG(o.OrderId) AS orderCount\n            FROM x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Customers AS c\n            LEFT JOIN x_c35ddc3df65_claude_haiku_5_5_api_batch_1.Orders AS o ON o.CustomerId = c.CustomerId\n            GROUP BY c.CustomerId",
+      "seconds": 0.01,
+      "notes": []
+    }
+  ]
+}

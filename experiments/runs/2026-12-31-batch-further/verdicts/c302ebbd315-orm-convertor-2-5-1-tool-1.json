@@ -1,0 +1,400 @@
+{
+  "attempt": "c302ebbd315-orm-convertor-2-5-1-tool-1",
+  "cell": "c302ebbd315",
+  "input": "external/ambari-EclipseLink",
+  "target": "Dapper",
+  "normalized": false,
+  "server": null,
+  "files": [
+    {
+      "name": "AlertCurrentEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertDefinitionEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertGroupEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertHistoryEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertNoticeEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertTargetEntity.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_grouping.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "alert_group_target.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "AlertCurrentEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery2.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByDefinitionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery3.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery4.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostAndNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery5.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByNameAndNoHostQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery6.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostComponentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery7.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByHostQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery8.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindByServiceNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery9.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertCurrentEntityFindDisabledQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery10.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery11.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery12.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindAllEnabledInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery13.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery14.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery15.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByServiceAndComponentQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery16.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery17.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertDefinitionEntityFindBySourceTypeQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery18.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery19.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery20.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByNameInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery21.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindServiceDefaultGroupQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery22.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertGroupEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery23.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery24.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery25.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterWithStateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery26.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBetweenDatesQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery27.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterBeforeDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery28.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllIdsInClusterBeforeDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery29.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindAllInClusterAfterDateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery30.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertHistoryEntityFindHistoryIdsByDefinitionIdQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery31.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery32.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByStateQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery33.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByUuidQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery34.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertNoticeEntityFindByHistoryIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery35.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery36.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindAllGlobalQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery37.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByNameQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery38.sql",
+      "role": "SqlQuery"
+    },
+    {
+      "name": "AlertTargetEntityFindByIdsQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery39.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": [
+    "SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery2.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery3.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery4.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery5.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery6.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery7.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery8.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery9.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery10.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery11.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery12.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery13.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery14.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery15.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery16.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery17.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery18.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery19.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery20.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery21.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery22.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery23.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery24.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery25.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery26.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery27.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery28.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery29.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery30.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery31.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery32.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery33.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery34.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery35.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery36.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery37.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery38.sql states the role SqlQuery, which Dapper does not have: not read",
+    "SqlQuery39.sql states the role SqlQuery, which Dapper does not have: not read"
+  ],
+  "repairs": [],
+  "items": []
+}

@@ -1,0 +1,90 @@
+{
+  "attempt": "c983424a00d-orm-convertor-2-5-1-tool-1",
+  "cell": "c983424a00d",
+  "input": "adversarial-tool/EFCore-Dapper-T1",
+  "target": "Dapper",
+  "normalized": true,
+  "server": "16.0.4305.5",
+  "files": [
+    {
+      "name": "ShopCustomer.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrder.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLine.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopOrderLineAllocation.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "ShopProduct.cs",
+      "role": "CSharpEntity"
+    },
+    {
+      "name": "FindProductsMatchingQuery.cs",
+      "role": "CSharpQuery"
+    },
+    {
+      "name": "SqlQuery.sql",
+      "role": "SqlQuery"
+    }
+  ],
+  "reached": 3,
+  "verdict": "ran",
+  "errors": [],
+  "notes": ["SqlQuery.sql states the role SqlQuery, which Dapper does not have: not read"],
+  "repairs": [],
+  "items": [
+    {
+      "name": "FindMostExpensiveLinePerProduct",
+      "status": "missing",
+      "expected": 6,
+      "actual": null,
+      "missingRows": [],
+      "extraRows": [],
+      "error": null,
+      "sql": null,
+      "seconds": null,
+      "notes": ["the query methods of the reply: FindProductsMatchingQuery.FindProductsMatching"]
+    },
+    {
+      "name": "FindProductsMatching_1",
+      "status": "differs",
+      "expected": 0,
+      "actual": 6,
+      "missingRows": [],
+      "extraRows": [
+        [1, "Widget", "SKU-W1", 120.0000, false],
+        [2, "W_Bolt", "SKU-W2", 15.5000, false],
+        [3, "Whistle", "SKU-W3", 12.5000, false],
+        [4, "Anvil", "SKU-A4", 250.0000, true],
+        [5, "Bracket", "SKU-B5", 80.0000, false],
+        [6, "Zither", "SKU-Z6", 1250.5000, false]
+      ],
+      "error": null,
+      "sql": "SELECT *\nFROM x_c983424a00d_orm_convertor_2_5_1_tool_1_n.ShopProducts AS p\nWHERE p.ProductName LIKE @pattern",
+      "seconds": 0.01,
+      "notes": ["the parameter pattern takes the argument text by position: the names differ"]
+    },
+    {
+      "name": "FindProductsMatching_2",
+      "status": "differs",
+      "expected": 1,
+      "actual": 0,
+      "missingRows": [
+        [6, "Zither", "SKU-Z6", 1250.5000, false]
+      ],
+      "extraRows": [],
+      "error": null,
+      "sql": "SELECT *\nFROM x_c983424a00d_orm_convertor_2_5_1_tool_1_n.ShopProducts AS p\nWHERE p.ProductName LIKE @pattern",
+      "seconds": 0,
+      "notes": ["the parameter pattern takes the argument text by position: the names differ"]
+    }
+  ]
+}

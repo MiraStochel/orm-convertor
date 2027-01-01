@@ -1,0 +1,99 @@
+{
+  "maxToolCalls": 10,
+  "tools": [
+    {
+      "name": "check",
+      "description": "Checks a whole answer to the task: the caller compiles its files against the target framework, lets the framework accept the mapping, runs every query over test data and compares its rows with the rows the source query returns over the same data. The result names the level the answer reached, the errors of the compiler and the framework, and for every query whether it returned the same rows. It never shows the expected rows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string",
+            "description": "The whole answer in the form the task gives: every file as a line `FILE: <file name> | <role>` with one fenced block below it, then the line `REPORT:` and the report."
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "name": "search_documentation",
+      "description": "Searches the documentation of the target framework of the task, at the version of the task, and returns the passages that match the query best, each with its source and section. The search is by words, without a model: name the annotations, methods, elements, keywords or concepts you want to read about.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The words to search for, for example `composite key IdClass` or `group by having`."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "request": 1,
+      "seconds": null,
+      "stopReason": "tool_use",
+      "usage": {
+        "input_tokens": 5883,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 8750,
+        "output_tokens_details": {
+          "thinking_tokens": 7266
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "toolu_01MyrPZqhMsVtgPjkYpWQ6yg",
+          "name": "check",
+          "arguments": "{\"reply\":\"FILE: Shop.cs | CSharpEntity\\n```csharp\\nnamespace Shop;\\n\\npublic class ShopCustomer\\n{\\n    public int CustomerId { get; set; }\\n    public string Name { get; set; } = string.Empty;\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopOrder\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int CustomerId { get; set; }\\n    public DateTime PlacedAt { get; set; }\\n    public bool IsCancelled { get; set; }\\n}\\n\\npublic class ShopOrderLine\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int LineNumber { get; set; }\\n    public int ProductId { get; set; }\\n    public string Description { get; set; } = string.Empty;\\n    public int Quantity { get; set; }\\n    public decimal UnitPrice { get; set; }\\n}\\n\\npublic class ShopOrderLineAllocation\\n{\\n    public int CompanyId { get; set; }\\n    public int OrderId { get; set; }\\n    public int LineNumber { get; set; }\\n    public int AllocationId { get; set; }\\n    public int AllocatedQuantity { get; set; }\\n    public string? Notes { get; set; }\\n}\\n\\npublic class ShopProduct\\n{\\n    public int ProductId { get; set; }\\n    public string ProductName { get; set; } = string.Empty;\\n    public string Sku { get; set; } = string.Empty;\\n    public decimal UnitPrice { get; set; }\\n    public bool IsDiscontinued { get; set; }\\n}\\n```\\n\\nFILE: FindMostExpensiveLinePerProduct.query.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindMostExpensiveLinePerProductQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT ranked.CompanyId, ranked.OrderId, ranked.LineNumber, ranked.ProductId,\\n               ranked.Description, ranked.Quantity, ranked.UnitPrice\\n        FROM (\\n            SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId,\\n                   ol.Description, ol.Quantity, ol.UnitPrice,\\n                   ROW_NUMBER() OVER (PARTITION BY ol.ProductId\\n                                      ORDER BY ol.UnitPrice DESC, ol.CompanyId ASC, ol.OrderId ASC, ol.LineNumber ASC) AS rn\\n            FROM [{{schema}}].[ShopOrderLines] AS ol\\n        ) AS ranked\\n        WHERE ranked.rn = 1\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopOrderLine> FindMostExpensiveLinePerProduct(IDbConnection connection)\\n    {\\n        return connection.Query<ShopOrderLine>(Sql).ToList();\\n    }\\n}\\n```\\n\\nFILE: FindProductsMatching.query.cs | CSharpQuery\\n```csharp\\nusing System.Data;\\nusing Dapper;\\n\\nnamespace Shop;\\n\\npublic static class FindProductsMatchingQuery\\n{\\n    private const string Sql = \\\"\\\"\\\"\\n        SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\\n        FROM [{{schema}}].[ShopProducts] AS p\\n        WHERE p.ProductName LIKE @pattern\\n        \\\"\\\"\\\";\\n\\n    public static List<ShopProduct> FindProductsMatching(IDbConnection connection, string text)\\n    {\\n        if (string.IsNullOrWhiteSpace(text) || text.Length < 3)\\n            return new List<ShopProduct>();\\n        var pattern = \\\"%\\\" + text.Trim() + \\\"%\\\";\\n        return connection.Query<ShopProduct>(Sql, new { pattern }).ToList();\\n    }\\n}\\n```\\n\\nREPORT:\\n```json\\n{\\n  \\\"model\\\": \\\"Claude (Anthropic), exact version not verified\\\",\\n  \\\"toolsUsed\\\": [],\\n  \\\"sourcesConsulted\\\": [],\\n  \\\"contextUsed\\\": [],\\n  \\\"assumptions\\\": [\\n    \\\"Entity classes are plain: the EF attributes are dropped because Dapper maps by column name; property names equal column names.\\\"\\n  ]\\n}\\n```\"}"
+        }
+      ],
+      "results": [
+        {
+          "id": "toolu_01MyrPZqhMsVtgPjkYpWQ6yg",
+          "name": "check",
+          "seconds": 6.834,
+          "content": "The check gave the verdict `ran` and reached level 3 of 3 (0 unreadable, 1 every file read, 2 compiled, 3 the framework accepted the mapping and built the queries).\n\nErrors of the compiler and the framework: none.\n\nQueries:\n- `FindMostExpensiveLinePerProduct`: agrees. It returned the same rows as the source query.\n- `FindProductsMatching_1`: agrees. It returned the same rows as the source query.\n- `FindProductsMatching_2`: agrees. It returned the same rows as the source query.\n"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "seconds": null,
+      "stopReason": "end_turn",
+      "usage": {
+        "input_tokens": 14823,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2059,
+        "output_tokens_details": {
+          "thinking_tokens": 47
+        },
+        "service_tier": "batch",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "text": "FILE: Shop.cs | CSharpEntity\n```csharp\nnamespace Shop;\n\npublic class ShopCustomer\n{\n    public int CustomerId { get; set; }\n    public string Name { get; set; } = string.Empty;\n    public string? Notes { get; set; }\n}\n\npublic class ShopOrder\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int CustomerId { get; set; }\n    public DateTime PlacedAt { get; set; }\n    public bool IsCancelled { get; set; }\n}\n\npublic class ShopOrderLine\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int LineNumber { get; set; }\n    public int ProductId { get; set; }\n    public string Description { get; set; } = string.Empty;\n    public int Quantity { get; set; }\n    public decimal UnitPrice { get; set; }\n}\n\npublic class ShopOrderLineAllocation\n{\n    public int CompanyId { get; set; }\n    public int OrderId { get; set; }\n    public int LineNumber { get; set; }\n    public int AllocationId { get; set; }\n    public int AllocatedQuantity { get; set; }\n    public string? Notes { get; set; }\n}\n\npublic class ShopProduct\n{\n    public int ProductId { get; set; }\n    public string ProductName { get; set; } = string.Empty;\n    public string Sku { get; set; } = string.Empty;\n    public decimal UnitPrice { get; set; }\n    public bool IsDiscontinued { get; set; }\n}\n```\n\nFILE: FindMostExpensiveLinePerProduct.query.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindMostExpensiveLinePerProductQuery\n{\n    private const string Sql = \"\"\"\n        SELECT ranked.CompanyId, ranked.OrderId, ranked.LineNumber, ranked.ProductId,\n               ranked.Description, ranked.Quantity, ranked.UnitPrice\n        FROM (\n            SELECT ol.CompanyId, ol.OrderId, ol.LineNumber, ol.ProductId,\n                   ol.Description, ol.Quantity, ol.UnitPrice,\n                   ROW_NUMBER() OVER (PARTITION BY ol.ProductId\n                                      ORDER BY ol.UnitPrice DESC, ol.CompanyId ASC, ol.OrderId ASC, ol.LineNumber ASC) AS rn\n            FROM [{{schema}}].[ShopOrderLines] AS ol\n        ) AS ranked\n        WHERE ranked.rn = 1\n        \"\"\";\n\n    public static List<ShopOrderLine> FindMostExpensiveLinePerProduct(IDbConnection connection)\n    {\n        return connection.Query<ShopOrderLine>(Sql).ToList();\n    }\n}\n```\n\nFILE: FindProductsMatching.query.cs | CSharpQuery\n```csharp\nusing System.Data;\nusing Dapper;\n\nnamespace Shop;\n\npublic static class FindProductsMatchingQuery\n{\n    private const string Sql = \"\"\"\n        SELECT p.ProductId, p.ProductName, p.Sku, p.UnitPrice, p.IsDiscontinued\n        FROM [{{schema}}].[ShopProducts] AS p\n        WHERE p.ProductName LIKE @pattern\n        \"\"\";\n\n    public static List<ShopProduct> FindProductsMatching(IDbConnection connection, string text)\n    {\n        if (string.IsNullOrWhiteSpace(text) || text.Length < 3)\n            return new List<ShopProduct>();\n        var pattern = \"%\" + text.Trim() + \"%\";\n        return connection.Query<ShopProduct>(Sql, new { pattern }).ToList();\n    }\n}\n```\n\nREPORT:\n```json\n{\n  \"model\": \"Claude (Anthropic), exact version not verified\",\n  \"toolsUsed\": [],\n  \"sourcesConsulted\": [],\n  \"contextUsed\": [],\n  \"assumptions\": [\n    \"Entity classes are plain public classes: the EF Core attributes ([Table], [Key], [PrimaryKey]) and the EF using directives are dropped, because Dapper maps by column name and the property names equal the column names.\",\n    \"Non-nullable string properties are initialised to string.Empty to avoid nullable warnings; their types otherwise follow the input.\",\n    \"FindMostExpensiveLinePerProduct is translated to a ROW_NUMBER window over ShopOrderLines partitioned by ProductId, ordered by UnitPrice descending, then CompanyId, OrderId ascending, keeping row 1. The source orders only by UnitPrice, CompanyId and OrderId; I added LineNumber ascending as a final tie-breaker so the result is deterministic. This only matters if two lines of one product share UnitPrice, CompanyId and OrderId.\",\n    \"No ORDER BY is added to either SQL text, matching the unordered results of the source queries.\",\n    \"FindProductsMatching keeps the guard in C# (null, whitespace or fewer than three characters returns an empty list without a database call) and the pattern is built in C# exactly as in the source; the SQL uses a single LIKE @pattern with no ESCAPE clause, as EF.Functions.Like produces.\",\n    \"Dapper infers the type of the pattern parameter from the string value (nvarchar), which compares under the database collation as EF's parameter does.\",\n    \"Each query class is named <MethodName>Query because a C# class cannot share its name with a member method; the public static method carries the name of the source query.\",\n    \"Both query files use the namespace Shop, so they reference the entity classes directly; no repository or configuration code is included.\",\n    \"The schema placeholder {{schema}} is written in every table reference of the SQL texts, and no table annotation is written, since the entities are plain.\"\n  ]\n}\n```",
+      "toolCalls": []
+    }
+  ]
+}
