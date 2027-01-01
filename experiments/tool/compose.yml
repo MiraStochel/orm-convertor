@@ -14,7 +14,7 @@
 #                    EXPERIMENTS_TOOL_COMMIT=dbdc23c4176efa76b687d096f7a4a1d954e396ad
 #
 # tool-schema reads its database catalog from the database ExperimentsCatalog on the SQL Server
-# of the judges (README.md, Setting up a machine, step 9), over that server's network; tool-no-schema
+# of the judges (README.md, Setting up a machine, step 7), over that server's network; tool-no-schema
 # has no catalog connection. The driver stops and starts each for --cold (producer file, extra).
 name: experiments-tool
 

@@ -20,7 +20,7 @@ internal static partial class Check
     [GeneratedRegex(@"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})")]
     private static partial Regex Email();
 
-    [GeneratedRegex(@"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}|\bBearer\s+[A-Za-z0-9._~+/=-]{20,}|\b(?:gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})\b|(?<!-)(?i:key|token|secret|password)[""']?\s*[:=]\s*[""']?[A-Za-z0-9+/_-]{32,}={0,2}")]
+    [GeneratedRegex(@"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}|\bBearer\s+[A-Za-z0-9._~+/=-]{20,}|\b(?:gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})\b|(?<!-)(?i:key|token|secret|password)[""']?\s*[:=]\s*[""']?(?!(?=[a-z0-9-]*[g-z])[a-z0-9]{1,16}(?:-[a-z0-9]{1,16}){2,}(?![A-Za-z0-9+/_=-]))[A-Za-z0-9+/_-]{32,}={0,2}")]
     private static partial Regex Key();
 
     /// <summary>

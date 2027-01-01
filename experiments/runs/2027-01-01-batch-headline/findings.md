@@ -39,6 +39,7 @@ Correct items of the populations with more than one item a cell:
 ## Without the schema
 
 - **The tool loses 19 of the 232 cells of `matrix`,** 8.2 points with an interval of 4.3 to 12.5, none silently: it delivers no query there. All 19 have a source in Dapper, 10, or MyBatis, 9, which state no primary key. Over `adversarial-model` it loses 3 of 19 cells.
+- **Of the 213 cells the tool keeps, 38 lack mapped classes of the source:** 175 of 232 attempts are correct and complete, against 232 with the schema (`summary.md`, *Correct and complete*; METHODOLOGY 6.6). The model delivers every class in both variants.
 - **The model loses nothing measurable:** -0.9 points in `matrix`, -3.3 to 1.6, and +3.5 in `adversarial-model`, -3.5 to 10.5.
 
 ## Where the model fails in `matrix`
@@ -55,7 +56,7 @@ Correct items of the populations with more than one item a cell:
 
 - **The failures follow the target, not the category.** Four of five wrong attempts are into NHibernate, and most of those have one formal cause. No category falls below 8 of 12 attempts with the schema and 7 of 12 without it.
 - **Nearly every failure is loud:** of the 114 wrong attempts of both variants, 98 are rejected by the compiler, the framework or the database and one delivers no query.
-- **The 15 items with other rows are in seven pairs.** `ConcatenationOverANullableColumn` from Hibernate into EF Core returns other rows in all six attempts. `QuantifiedComparisonOverAll` from EF Core into EclipseLink does in three; it is the one pair Claude Fable 5.2 has wrong in [`2026-12-25-subscription-matrix`](../2026-12-25-subscription-matrix/findings.md).
+- **The 15 items with other rows are in six pairs.** `ConcatenationOverANullableColumn` from Hibernate into EF Core returns other rows in all six attempts. `QuantifiedComparisonOverAll` from EF Core into EclipseLink does in three; it is the one pair Claude Fable 5.2 has wrong in [`2026-12-25-subscription-matrix`](../2026-12-25-subscription-matrix/findings.md).
 
 ## Outcome of the items over the adversarial populations
 
@@ -71,7 +72,7 @@ Fewer is better for every row but the first.
 | Silent error | 99 | 97 | 11 | 13 |
 
 - **Over `adversarial-model` 30 % of the items are silent errors,** and of the 113 items with other rows in `schema` the report flags 14.
-- **Over `untranslatable` the model flags most of what it cannot know:** 32 of 43 items with other rows in `schema`, 29 of 43 without it. The tool has no item with other rows there: 4 refused and 13 not delivered with the schema.
+- **Over `untranslatable` the model flags most of what it cannot know:** 32 of 43 items with other rows in `schema`, 30 of 43 without it. The tool has no item with other rows there: 4 refused and 13 not delivered with the schema.
 
 ## Beside the earlier runs of the same model
 

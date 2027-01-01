@@ -2,7 +2,7 @@
 
 ORMorpher `2.5.1` and Claude Haiku 5.5 translated `external` whole, the 30 pairs of an excerpt of an open-source project and a target, in `schema` and in `no-schema`. The model ran over `api-batch`, three attempts a cell; the tool once. It is the external run of METHODOLOGY 12 for one model. Only `jpetstore-MyBatis` has items, 13 for each of its five targets; for the other 25 pairs correct means that the framework accepts the mapping.
 
-**The model and the tool have the same share of correct attempts, five of six, and fail on different cells: the tool on the five of `jpetstore-MyBatis`, the only ones whose rows are compared, and the model on mappings NHibernate refuses and on the largest excerpt, whose replies are cut at the output cap. Without the schema neither changes.**
+**The model and the tool have the same share of correct attempts, five of six, and fail on different cells: the tool on the five of `jpetstore-MyBatis`, the only ones whose rows are compared, and the model on mappings NHibernate refuses and on the largest excerpt, whose replies are cut at the output cap. Without the schema neither share changes, but three of the tool's correct attempts then lack classes or queries of the source.**
 
 ## Correctness
 
@@ -30,6 +30,7 @@ The pairs without items, by target, correct attempts of the model:
 - **Six of the model's 15 attempts into NHibernate fail in each variant,** nearly all refused by the framework: a composite-key class without `Equals`, an attribute its mapping schema does not have, a class it cannot proxy, a type it cannot determine.
 - **The wrong attempts into Hibernate and EclipseLink are cut replies, all but one.** `cofoundry-EFCore`, the largest excerpt, stopped at the output cap of 128 000 tokens in 12 of its 18 attempts into Hibernate, EclipseLink and NHibernate; 9 of the 12 do not compile or map, and 3 are whole enough to be accepted.
 - **The tool has every pair without items, in both variants.**
+- **Correct is not complete** (`summary.md`, *Correct and complete*; METHODOLOGY 6.6): of the tool's 25 correct attempts all are complete with the schema and 22 without it; of the model's 75 and 77, 68 and 72 are. More is better.
 
 ## `jpetstore-MyBatis`: the rows
 

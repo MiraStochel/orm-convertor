@@ -26,13 +26,9 @@ Make clones and copies in a folder of your own, not in the working copy of someo
 
 ## The runs
 
-| Run | Protocol | Producers | Notes |
-|---|---|---|---|
-| [`2026-12-17-rehearsal`](runs/2026-12-17-rehearsal) | 1 | the tool, Claude Haiku 5.5 (`api`) | ten cells; not reported |
-| [`2026-12-17-headline`](runs/2026-12-17-headline) | 1 | the tool, Claude Haiku 5.5 (`api`, three attempts) | the headline list, `schema` and `no-schema` |
-| [`2026-12-17-channels`](runs/2026-12-17-channels) | 1 | the tool, Claude Sonnet 5.5 (`api`), Claude Opus 5.5 and Claude Fable 5.2 through Claude Code (`subscription`), Qwen3.5-9B (`local`) | the channels list, `schema`; Fable 5.2 has 20 of its 126 attempts |
+[`README.md`](README.md), *Runs*, lists them with their cells, variants and producers. The examples below use `2026-12-17-channels`; every other run is checked the same way.
 
-A run is read with the text of the commit its `run.json` names (`commit`), and its verdicts come from the tree of `judge/` that `judgings` records (`judgeTree`). The three runs of protocol 1 were made with the tool published on the host from the tag `2.5.0`, the catalog database on SQL Server LocalDB, the .NET judge on the host and the Java judge in a container. Protocol 2, the current text, runs both judges and the tool in containers.
+A run is read with the text of the commit its `run.json` names (`commit`), and its verdicts come from the tree of `judge/` that `judgings` records (`judgeTree`). The runs record two trees: one for the three runs of protocol 1 and one for every run of protocol 2. The three runs of protocol 1 were made with the tool published on the host from the tag `2.5.0`, the catalog database on SQL Server LocalDB, the .NET judge on the host and the Java judge in a container. Protocol 2, the current text, runs both judges and the tool in containers.
 
 What a run departs from the method in is in `deviations` of its `run.json`, and its numbers are in its `summary.md`.
 
@@ -40,7 +36,13 @@ What a run departs from the method in is in `deviations` of its `run.json`, and 
 
 The replies of every producer are in git (`runs/<run>/attempts/<attempt>/reply.md`), so the verdicts can be made again without any model.
 
-1. **Take the judge of the run.** Its tree is `judgeTree` in `judgings` of `run.json`. The commit that holds it:
+1. **Take the judge.** Clone the repository and work from `experiments/` of the clone, at its newest commit. The tree of its judges is the one every run of protocol 2 records:
+
+   ```sh
+   git rev-parse HEAD:experiments/judge      # equals judgeTree in judgings of run.json
+   ```
+
+   A run of protocol 1 records another tree, and its run folder is judged here by the judges of protocol 2, which gave it the committed levels, repairs and item statuses (below). The run folders are taken from the newest commit in either case: producers and ratings joined some runs after the commit that froze them. The tree of protocol 1 itself is at the commit this loop prints; its .NET judge is built on the host (`dotnet build judge/dotnet/Judge/Judge.csproj --configuration Release`) and runs a reply in its own process, so `exp judge` is started there from a shell that holds no key or secret.
 
    ```sh
    tree=<judgeTree of the run>
@@ -48,9 +50,7 @@ The replies of every producer are in git (`runs/<run>/attempts/<attempt>/reply.m
      [ "$(git rev-parse "$c:experiments/judge")" = "$tree" ] && echo "$c" && break
    done
    ```
-
-   Clone the repository and check that commit out in the clone (`git checkout <commit>`). Every command below runs from `experiments/` of that clone, with the README of that commit.
-2. **Set up the judges of that commit**: the SQL Server (`docker compose -f judge/compose.yml up -d --wait sqlserver`), the judges (`docker compose -f judge/compose.yml --profile judge build`), the drivers (`dotnet build drivers/Exp -c Release`), and the self-tests of `judge/dotnet/README.md` and `judge/java/README.md` of that commit. In protocol 1 the .NET judge is built on the host (`dotnet build judge/dotnet/Judge/Judge.csproj --configuration Release`) and runs a reply in its own process: start `exp judge` from a shell that holds no key or secret.
+2. **Set up the judges**: the SQL Server (`docker compose -f judge/compose.yml up -d --wait sqlserver`), the judges (`docker compose -f judge/compose.yml --profile judge build`), the drivers (`dotnet build drivers/Exp -c Release`), and the self-tests of `judge/dotnet/README.md` and `judge/java/README.md`.
 3. **Judge a copy of the run again.**
 
    ```sh
@@ -68,7 +68,7 @@ The replies of every producer are in git (`runs/<run>/attempts/<attempt>/reply.m
 
    No output: every verdict agrees. `exp summary work/check-channels` writes a summary to compare with the committed one; it differs in the line *Judgings*.
 
-On the measuring machine (a notebook with an Intel Core i7-1065G7), a copy of `2026-12-17-channels` judged again gave all 700 verdicts the levels, repairs and item statuses of the committed ones, also with the judges of protocol 2 (CHANGELOG 2026-12-22). Judging it took about 19 minutes, the 4 704 verdicts of `2026-12-17-headline` about two and a half hours.
+On the measuring machine (a notebook with an Intel Core i7-1065G7), a copy of `2026-12-17-channels` judged again gave all 700 verdicts the levels, repairs and item statuses of the committed ones, also with the judges of protocol 2. Judging it took about 19 minutes, the 4 704 verdicts of `2026-12-17-headline` about two and a half hours.
 
 ## 2. The tool and the local model again
 
@@ -141,7 +141,7 @@ What the runs of protocol 1 cost and took, at list prices:
 
 ## 4. The ratings
 
-A wrong item, one whose rows differ from the reference, is a flagged error where the producer's report names the cause and a silent one where it does not (`METHODOLOGY.md` 6.3). Both readings of the committed runs were made by agents running Claude Opus 5.5, itself a measured model. A person repeats them:
+A wrong item, one whose rows differ from the reference, is a flagged error where the producer's report names the cause and a silent one where it does not (`METHODOLOGY.md` 6.3). Two readings of every committed run were made by agents, running Claude Opus 5.5 in the runs of protocol 1 and Claude Opus 5.6 in those of protocol 2, both measured models; a person read the items the two differ on in the runs of protocol 2, and more in two of them (`deviations` of each `run.json`). A person repeats them:
 
 ```sh
 exp rate sheet work/check-channels --rater <your alias>     # 100 items; --sample all for every one
@@ -149,7 +149,7 @@ exp rate import work/check-channels <the answers the sheet saves>.tsv --rater-is
 exp summary work/check-channels                              # the section Raters has the agreement
 ```
 
-The sheet is a page in the browser that shows each item's input, reference, reply, report and verdict and names no producer; the rubric is `METHODOLOGY.md` 6.3. A copy of the run keeps the committed ratings beside yours; `ratings.tsv` names who read what.
+The sheet is a page in the browser that shows each item's input, reference, reply, report and verdict and names no producer; the rubric is `METHODOLOGY.md` 6.3. A copy of the run keeps the committed ratings beside yours; `ratings.tsv` names who read what. The outcome of an item is the answer at least two raters share, so beside two equal committed readings yours changes no outcome: the section *Raters* of the summary shows where you read otherwise.
 
 ## What a reproduction does not change
 
@@ -158,5 +158,5 @@ These hold for the runs whatever is repeated, and are stated in `METHODOLOGY.md`
 - `matrix` is the development set of the tool, and the data sets of `benchmark` are data the tool was developed against.
 - The excerpts of `external` are real code cut to what the tool reads and run over empty tables, so they are judged to level 3. `jpetstore-MyBatis` got items for level 4 after the runs of protocol 1, which therefore have none of them.
 - The references of `benchmark` are the benchmark's own query texts, not verified by running a source.
-- The runs measure the models of one vendor and one model with open weights.
+- Most attempts are of the models of one vendor. Beside them stand three models with published weights and one model of a second vendor, whose attempts another person made at another site.
 - One SQL dialect: every item runs on the pinned SQL Server 2022.

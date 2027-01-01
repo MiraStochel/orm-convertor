@@ -32,7 +32,7 @@
 \def\ThesisTitle{Cross-Framework Translation between .NET and Java and Experimental Comparison with Large Language Models}
 
 % Author of the thesis (you)
-\def\ThesisAuthor{Bc. Miroslav Štochel}
+\def\ThesisAuthor{Bc.~Miroslav Štochel}
 
 % Year when the thesis is submitted
 \def\YearSubmitted{2027}
@@ -47,13 +47,13 @@
 \def\DeptType{Department}
 
 % Thesis supervisor: name, surname and titles
-\def\Supervisor{Ing. Pavel Koupil, Ph.D.}
+\def\Supervisor{Ing.~Pavel Koupil, Ph.D.}
 
 % Supervisor's department (again according to Organizational structure of MFF)
 \def\SupervisorsDepartment{Department of Software Engineering}
 
 % Study programme (does not apply to rigorosum theses)
-\def\StudyProgramme{Computer Science - Software and Data Engineering (N0613A140015)}
+\def\StudyProgramme{Computer Science -- Software and Data Engineering (N0613A140015)}
 
 \def\Dedication{%
 \xxx{Dedication.}
@@ -94,7 +94,7 @@ increases the probability of getting a reviewer who will like the thesis.}
 \def\DepartmentCS{Katedra softwarového inženýrství}
 \def\DeptTypeCS{Katedra}
 \def\SupervisorsDepartmentCS{Katedra softwarového inženýrství}
-\def\StudyProgrammeCS{Informatika - Softwarové a datové inženýrství (N0613A140015)}
+\def\StudyProgrammeCS{Informatika -- Softwarové a datové inženýrství (N0613A140015)}
 
 \def\ThesisKeywordsCS{%
 \xxx{klíčová slova\sep klíčové fráze}
@@ -109,10 +109,15 @@ increases the probability of getting a reviewer who will like the thesis.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % A stand-alone abstract (\AbstractOnly, see the top of the file) carries
-% the title only.
+% the title only, marked "(abstract)" in English and "(abstrakt)" in Czech.
 \ifdefined\AbstractOnly
 \let\OrigThesisTitleXMP=\ThesisTitleXMP
+\def\AbstractOnlyCS{cs}
+\ifx\AbstractOnly\AbstractOnlyCS
+\def\ThesisTitleXMP{\OrigThesisTitleXMP\space (abstrakt)}
+\else
 \def\ThesisTitleXMP{\OrigThesisTitleXMP\space (abstract)}
+\fi
 \def\AbstractXMP{}
 \def\ThesisKeywordsXMP{}
 \fi

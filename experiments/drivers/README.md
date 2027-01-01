@@ -36,7 +36,7 @@ The steps are those of [`../METHODOLOGY.md`](../METHODOLOGY.md), section 10. Pat
 
 ### 1. Freeze
 
-The runs of `METHODOLOGY.md` 12 in their order. The dates are examples; the seed is that of the runs of version 1, so a stratum whose inputs did not change keeps its draw. Every command was run into `work/` on 2026-12-22 up to the first request to a model.
+The runs of `METHODOLOGY.md` 12 and the runs made beside them, as the commands that draw their cells and freeze them. The seed is that of the runs of version 1, so a stratum whose inputs did not change keeps its draw. The runs made, with their folders, are in [`../README.md`](../README.md), *Runs*: of `$models` below Claude Haiku 5.5 was run, and the channels run of version 2 was not made.
 
 ```sh
 exp inputs check
@@ -55,30 +55,30 @@ exp sample --populations external --all adversarial-model,adversarial-tool,untra
 
 # 1. Rehearsal of the first three runs: made, judged and summarized as below, then rehearsal.md is filled by hand.
 exp sample --rehearsal-of work/headline.tsv,work/external.tsv,work/benchmark.tsv --out work/rehearsal.tsv
-exp run init runs/2026-12-24-rehearsal --cells work/rehearsal.tsv --protocol 2 --attempts 1 --producers $tool,$models --as-rehearsal
+exp run init runs/<date>-rehearsal --cells work/rehearsal.tsv --protocol 2 --attempts 1 --producers $tool,$models --as-rehearsal
 
 # 2. Headline run.
-exp run init runs/2026-12-26-headline --cells work/headline.tsv --protocol 2 --attempts 3 --producers $tool,$models \
-  --attempts-of $tool=1 --rehearsal runs/2026-12-24-rehearsal
+exp run init runs/<date>-headline --cells work/headline.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/<date>-rehearsal
 
 # 3. External run: the open-source excerpts, jpetstore-MyBatis with its items among them.
-exp run init runs/2026-12-27-external --cells work/external.tsv --protocol 2 --attempts 3 --producers $tool,$models \
-  --attempts-of $tool=1 --rehearsal runs/2026-12-24-rehearsal
+exp run init runs/<date>-external --cells work/external.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/<date>-rehearsal
 
 # 4. Benchmark run: needs the data sets (datasets/load.sh); judged while the server judges nothing else.
-exp run init runs/2026-12-28-benchmark --cells work/benchmark.tsv --protocol 2 --attempts 3 --producers $tool,$models \
-  --attempts-of $tool=1 --rehearsal runs/2026-12-24-rehearsal
+exp run init runs/<date>-benchmark --cells work/benchmark.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/<date>-rehearsal
 
 # 5. Further variants, with a rehearsal of their own; exp repair after the first round is judged (5a).
 exp sample --rehearsal-of work/further.tsv --out work/rehearsal-further.tsv
-exp run init runs/2026-12-29-rehearsal-further --cells work/rehearsal-further.tsv --protocol 2 --attempts 1 --producers $tool,$models --as-rehearsal
-exp run init runs/2026-12-30-further --cells work/further.tsv --protocol 2 --attempts 3 --producers $tool,$models \
-  --attempts-of $tool=1 --rehearsal runs/2026-12-29-rehearsal-further
+exp run init runs/<date>-rehearsal-further --cells work/rehearsal-further.tsv --protocol 2 --attempts 1 --producers $tool,$models --as-rehearsal
+exp run init runs/<date>-further --cells work/further.tsv --protocol 2 --attempts 3 --producers $tool,$models \
+  --attempts-of $tool=1 --rehearsal runs/<date>-rehearsal-further
 
 # 6. Channels run: the cells of schema of the further run.
 exp sample --populations external --all adversarial-model,adversarial-tool,untranslatable \
   --targets all --variants schema --quota 1 --seed 20261218 --out work/channels.tsv
-exp run init runs/2026-12-31-channels --cells work/channels.tsv --protocol 2 --attempts 3 \
+exp run init runs/<date>-channels --cells work/channels.tsv --protocol 2 --attempts 3 \
   --producers $tool,qwen3-5-9b-local-64k,claude-fable-5-2-subscription,claude-opus-5-5-subscription,codex-subscription,chatgpt-web \
   --attempts-of $tool=1,qwen3-5-9b-local-64k=1,chatgpt-web=1 --rehearsal <a rehearsal with these producers>
 
@@ -136,12 +136,12 @@ exp run add-producer runs/<date>-subscription-after-tool --producers claude-opus
 exp after-tool runs/<date>-subscription-after-tool   # then attempt make and exp judge
 
 # A second vendor, to any of the runs, after a rehearsal of its own.
-exp run add-producer runs/2026-12-26-headline --producers gpt-6-2-sol-api --attempts 3
+exp run add-producer runs/<date>-headline --producers gpt-6-2-sol-api --attempts 3
 ```
 
 The inputs of a run are those of its commit, so the inputs are committed before `exp run init` (`treeClean` of `run.json`). The lists go to `work/`, which git does not hold: `exp run init` copies the cells into the run (`cells.tsv`) and the strata beside them into `sampling` of `run.json`. With one seed the lists share their cells: a stratum keeps its draw whatever the other strata, so the pairs `external` gives with the quota 1 are pairs of the whole of it.
 
-**What the runs cost.** An estimate in USD at the standard list price, not a measurement. The producers of `api-batch` are billed half of it, about 820 USD together, and wait for the vendor's batches in place of the hours of the last column:
+**What the runs cost.** First an estimate in USD at the standard list price, made before the runs of `METHODOLOGY.md` 12; the producers of `api-batch` are billed half of it and wait for the vendor's batches in place of the hours of the last column. Of its three models Claude Haiku 5.5 was run: at the standard list price its headline, external and benchmark runs measured 12, 11 and 2 USD and its further run with `repair` 20, twice the batch costs given below. The columns of Sonnet 5.5 and Fable 5.2 stay estimates. The measured runs follow the table.
 
 | Run | Cells | Attempts of a model | Haiku 5.5 | Sonnet 5.5 | Fable 5.2 | Hours of requests one after another, Haiku / Sonnet |
 |---|---|---|---|---|---|---|
@@ -157,7 +157,7 @@ The inputs of a run are those of its commit, so the inputs are committed before 
 - The basis is the ledgers of version 1, by population: Claude Haiku 5.5 wrote 17 800 output tokens an attempt over the headline list (12 400 over `matrix`, 60 000 over `external`, 15 000 to 19 200 over the others) and Claude Sonnet 5.5 15 300 over the channels list (43 600 over `external`, 4 800 to 7 200 over the others). The average of a list is made by its share of `external`, so each population is estimated on its own. The input is the rendered prompts at 2.5 characters a token, as both ledgers give.
 - Not measured, and assumed: Sonnet 5.5 over `matrix` at 4 500 output tokens (the ratio of the two models over the adversarial populations), `benchmark` as `matrix`, Fable 5.2 and every other model as Sonnet 5.5, and an attempt of `tools` as one request, which its loop makes more. The rehearsal corrects the figures before the freeze: its ledger has the tokens of every producer.
 - Fable 5.2 with one attempt a cell (`--attempts-of claude-fable-5-2-api-batch=1`) costs a third. GPT-6.2 Sol has the prices of Sonnet 5.5; its tokens are unknown.
-- **Subscription runs of Fable 5.2**, one attempt a cell, measured in `runs/2026-12-23-subscription`: `schema` and `few-shot`, 84 cells, took 8.4 hours of requests and about 36 % of its weekly usage window, 146 USD at the list price. A five-hour window holds about two and a half hours of requests. Its `repair`, 13 second requests, took 0.9 hours, about 3 % and 17 USD. `docs`, 33 cells, measured in `runs/2026-12-24-subscription-docs`: 3.3 hours of requests, about 14 % of the weekly window and 61 USD. `benchmark` in `schema`, 90 cells, measured in `runs/2026-12-24-subscription-benchmark`: 2.6 hours of requests, about 10 % and 47 USD (0.52 USD and 105 seconds a cell). `external` in `schema`, 20 cells, measured in `runs/2026-12-24-subscription-external`: 3.1 hours of requests, about 14 % and 59 USD (2.96 USD and 553 seconds a cell). The shares hold for the plan of that site and include what else the account did in those hours.
+- **Subscription runs of Fable 5.2**, one attempt a cell, measured in `runs/2026-12-23-subscription`: `schema` and `few-shot`, 84 cells, took 8.4 hours of requests and about 36 % of its weekly usage window, 150 USD at the list price for the attempts kept and 168 with the requests made again. A five-hour window holds about two and a half hours of requests. Its `repair`, 13 second requests, took 0.9 hours, about 3 % and 17 USD. `docs`, 33 cells, measured in `runs/2026-12-24-subscription-docs`: 3.3 hours of requests, about 14 % of the weekly window and 61 USD. `benchmark` in `schema`, 90 cells, measured in `runs/2026-12-24-subscription-benchmark`: 2.6 hours of requests, about 10 % and 47 USD (0.52 USD and 105 seconds a cell). `external` in `schema`, 20 cells, measured in `runs/2026-12-24-subscription-external`: 3.1 hours of requests, about 14 % and 59 USD (2.96 USD and 553 seconds a cell). The shares hold for the plan of that site and include what else the account did in those hours.
 - **Subscription runs of Opus 5.6**, one attempt a cell, measured on 2026-12-25 over the same cells, as a producer added to the four runs: `schema` and `few-shot`, 84 cells, 3.2 hours of requests and 38 USD at the list price; their `repair`, 10 second requests, 0.2 hours and 2 USD; `docs`, 33 cells, 1.3 hours and 16 USD; `benchmark`, 90 cells, 1.2 hours and 13 USD (0.15 USD and 46 seconds a cell); the 20 cells of `external`, 1.5 hours and 19 USD (0.97 USD and 274 seconds a cell). Together 237 requests, 7.3 hours and 88 USD, about 6 % of the weekly usage window of the account, which this model shares with the other use of the account; no call waited for the five-hour window.
 - **Three attempts a cell**, measured in `runs/2026-12-25-subscription-attempts` over the 23 cells of `adversarial-model` and `untranslatable` in `schema`, 69 requests of each model: Fable 5.2 5.9 hours of requests, 96 USD at the list price and about 21 % of its weekly usage window, with one wait of two hours for the five-hour window; Opus 5.6 1.8 hours, 19 USD and about 1 % of the weekly window of the account.
 - **`matrix` in `schema`**, 232 cells, one attempt a cell, measured in `runs/2026-12-25-subscription-matrix`: Fable 5.2 5.9 hours of requests, 111 USD at the list price (0.48 USD and 92 seconds a cell) and about 25 % of its weekly usage window, with one wait of 1.3 hours for the five-hour window.
@@ -216,7 +216,7 @@ The unit of the draw is a pair of an input and a target. Its stratum is the popu
 
 `--after-tool <key,…>` names the models of the variant `after-tool` (METHODOLOGY 4.7). `--producers` then names the tool alone, and the list has cells of `schema`. The models become producers of the run without rows, and `run.json` gets `templates.after-tool` and `afterTool` (`from`, `tool`, `models` with their attempts per cell, `rule`). `exp after-tool` adds their rows.
 
-`outcomeBasis` is `normalized`: the outcome of an item is read from the verdict after normalization, the one producers are compared on (METHODOLOGY 6.4). `--outcome-basis received` writes `received` instead and adds the deviation to `deviations`. Every producer needs its file `producers/<key>.json` (`--skip-producer-check` lifts this). The template of a variant is `<variant>-1` unless `--templates schema=schema-2,…` names another. `--inputs <root>` names another folder of inputs. A list of cells with the variant `repair` is refused.
+`outcomeBasis` is `normalized`: the outcome of an item is read from the verdict after normalization, the one producers are compared on (METHODOLOGY 6.4). `--outcome-basis received` writes `received` instead and adds the deviation to `deviations`. Every producer needs its file `producers/<key>.json` (`--skip-producer-check` lifts this). The template of a variant is its newest, the highest number among `prompts/<variant>-<n>.md`, unless `--templates schema=schema-1,…` names another. `--inputs <root>` names another folder of inputs. A list of cells with the variant `repair` is refused.
 
 **`exp run add-producer <run folder> --producers <key,key…> [--attempts <n>] [--after-tool]`** adds a producer to a run that exists, after its freeze or after its summary (METHODOLOGY 10.1).
 
@@ -238,16 +238,7 @@ Rendering:
 - A prompt that holds a name of `prompts/forbidden.txt` is refused. The comparison ignores case.
 - A prompt is written as UTF-8 without a byte order mark, with LF. Its hash is taken over those bytes. A checkout with CRLF gives the same hash, because every reader normalizes before it hashes.
 
-A run over the population `benchmark` is a run of its own. Its data sets are loaded first, and both judges use the server that holds them ([`../datasets/README.md`](../datasets/README.md)):
-
-```sh
-bash datasets/load.sh ldbc fiben sede
-exp sample --inputs inputs --populations benchmark --targets all --variants schema,no-schema --quota 2 --seed 20261218 --out work/benchmark.tsv
-exp run init runs/2026-12-20-benchmark --cells work/benchmark.tsv --protocol 2 --attempts 3 \
-  --producers orm-convertor-2-5-0-tool,claude-haiku-5-5-api --attempts-of orm-convertor-2-5-0-tool=1
-# ... attempts as below, then:
-exp judge runs/2026-12-20-benchmark
-```
+A run over the population `benchmark` is a run of its own. Its data sets are loaded first (`bash datasets/load.sh ldbc fiben sede`), and both judges use the server that holds them ([`../datasets/README.md`](../datasets/README.md)).
 
 ### 2. Rehearsal
 
@@ -266,8 +257,8 @@ A producer whose file says `"check": true` (`orm-convertor-check-tool`, a build 
 The tool and the models are attempted by the drivers of `Attempt/`, which fill the ledger and write `attempts/<attempt>/reply.md`. The tool is attempted with `--cold` against the instances of `tool/compose.yml` (`attempt make <run> --producer orm-convertor-2-5-1-tool --site <site> --cold`, with `EXPERIMENTS_CATALOG_CONNECTION` set), so that every cell has its first request after a restart. Attempts made elsewhere go through a package ([`../PACKAGE.md`](../PACKAGE.md)):
 
 ```sh
-exp package build runs/2026-12-31-channels --producer chatgpt-web --out <a folder outside the repository> --zip
-exp package import <that folder>/package-p0123456789.zip runs/2026-12-31-channels --site site-b
+exp package build runs/<date>-channels --producer chatgpt-web --out <a folder outside the repository> --zip
+exp package import <that folder>/package-p0123456789.zip runs/<date>-channels --site site-b
 ```
 
 **`exp package build <run folder> --producer <key> --out <folder> [--zip] [--inputs <root>]`** takes the rows of the producer that have no status or the status `refused` and writes `<out>/package-<id>/`, with `--zip` also its archive `<out>/package-<id>.zip`; `--inputs` names another folder of inputs for the notices. `<out>` is a folder outside the repository: a package leaves the site. A row carried by `exp repair` is no attempt to make. Rows of the variant `tools` are left out, with a line that counts them: a package serves no tools. Rows of `docs` are carried like rows of `schema`: their prompt is self-contained.
@@ -320,7 +311,7 @@ exp package import <the returned folder or archive> runs/2026-12-23-subscription
 ### 5. Judge
 
 ```sh
-exp judge runs/2026-12-26-headline
+exp judge runs/<date>-headline
 ```
 
 **`exp judge <run folder>`** calls the judge for every attempt of the ledger that has a `reply.md` and lacks a verdict, once as received and once with `--normalize`, and then writes `items.tsv` again.
@@ -352,9 +343,9 @@ Every judging that writes a verdict is recorded in `judgings` of `run.json`: `da
 A further variant ([`../METHODOLOGY.md`](../METHODOLOGY.md), 4.2), after the first round is judged. Its attempts are made as in 3 and 4, then judged again by `exp judge`.
 
 ```sh
-exp repair runs/2026-12-30-further
-attempt make runs/2026-12-30-further --producer claude-sonnet-5-5-api-batch
-exp judge runs/2026-12-30-further
+exp repair runs/<date>-further
+attempt make runs/<date>-further --producer claude-sonnet-5-5-api-batch
+exp judge runs/<date>-further
 ```
 
 **`exp repair <run folder>`** adds the rows of the variant `repair`.
@@ -385,13 +376,13 @@ For every row of the ledger whose cell has the variant `--from`:
 ### 6. Ratings, summary and record
 
 ```sh
-exp rate sheet runs/2026-12-26-headline --rater p1
-exp rate import runs/2026-12-26-headline p1.tsv --rater-is person
-exp rate export runs/2026-12-26-headline
-exp rate import runs/2026-12-26-headline second-rater.tsv --rater r1 --rater-is model:<model id>
-exp rate sheet runs/2026-12-26-headline --rater p1 --unresolved
-exp summary runs/2026-12-26-headline
-exp check runs/2026-12-26-headline
+exp rate export runs/<date>-headline
+exp rate import runs/<date>-headline first-rater.tsv --rater r1 --rater-is model:<model id>
+exp rate import runs/<date>-headline second-rater.tsv --rater r2 --rater-is model:<model id>
+exp rate sheet runs/<date>-headline --rater p1 --unresolved   # the items r1 and r2 differ on
+exp rate import runs/<date>-headline p1.tsv --rater-is person
+exp summary runs/<date>-headline
+exp check runs/<date>-headline
 ```
 
 **`exp rate sheet <run folder> --rater <alias>`** writes the sheet of a person into `work/rate-<alias>/` (`--out <folder>` names another), always in two forms with the same items, numbers and rubric, of which the rater takes one:
@@ -458,7 +449,7 @@ Before the sections stand: the header table (with `judgings`, the bootstrap, the
 | Kind | Found by |
 |---|---|
 | e-mail address | an address outside `Exp/Templates/allowed-emails.txt` (`--allowed-emails <file>` names another list). An entry is an address, or `@domain` for a domain and its subdomains. |
-| string that looks like a key | `sk-` and twenty or more characters, `Bearer` and a token, a token of a code host or a cloud account, a long value after `key`, `token`, `secret` or `password` (not after a hyphen: the `unique-key` of a mapping names a constraint) |
+| string that looks like a key | `sk-` and twenty or more characters, `Bearer` and a token, a token of a code host or a cloud account, a long value after `key`, `token`, `secret` or `password` (not after a hyphen: the `unique-key` of a mapping names a constraint; not a name of lowercase words joined by hyphens, as the `key` of a producer is) |
 | absolute path of a user profile | a path into the folder of a user under Windows (`C:\Users\<user>`, `C:/Users/<user>`), Git Bash or WSL (`/c/Users/<user>`, `/mnt/c/Users/<user>`), Linux (`/home/<user>`) or macOS (`/Users/<user>`) |
 | machine name, user name | the names of the machine and of the user the check runs as, of three or more characters |
 | private name | a name of the environment variable `EXPERIMENTS_PRIVATE_NAMES` (comma separated, three or more characters each): the names of the other machine and its user, set on each machine and never written into git |

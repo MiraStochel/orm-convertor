@@ -7,6 +7,8 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | Položka | Oblast | Druh | Pož. |
 |---|---|---|---|
 | [Řádky a testovací dotazy externích vstupů](#externí-vstupy-experimentů-nemají-řádky-ani-testovací-dotazy) | Experimenty | práce | T4–T6 |
+| [Plán běhů metodiky a běhy, které nevznikly](#tabulka-běhů-v-metodice-experimentů-jmenuje-běhy-které-nevznikly) | Experimenty | rozhodnutí | T4–T6 |
+| [Nerozhodnuté položky a čekající řádky](#pět-položek-běhu-verze-1-nemá-výsledek-a-řádky-druhého-dodavatele-čekají) | Experimenty | rozhodnutí | T4–T6 |
 | [Advisor nad všemi frameworky](#advisor-měří-jen-dapper-a-ef-core) | Advisor | práce | F15, T7 |
 | [Srovnání s variantami a heuristikou](#srovnání-advisoru-s-jednotlivými-frameworky-a-heuristikou-chybí) | Advisor | práce | T7, F15 |
 | [Izolace spouštění cizího kódu](#izolace-spouštění-cizího-kódu-advisorem) | Advisor | rozhodnutí | S4, F15, T7 |
@@ -28,7 +30,7 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [Výčet jako typ modelu](#výčet-jako-typ-modelu) | Užitečné | rozhodnutí | F10, F11 |
 | [Sloupec stínového cizího klíče EF Core](#jméno-sloupce-stínového-cizího-klíče-ef-core-čtečka-neodvodí) | Užitečné | rozhodnutí | F1, F4, F10 |
 | [Soudce SEDE a řadicí klíč katalogu](#soudce-sede-drží-texty-které-své-řádky-neurčují-a-katalog-dává-jednomu-dotazu-za-řadicí-klíč-celý-řádek) | Užitečné | práce | T3 |
-| [`DATEPART` a `DATETIMEFROMPARTS` mimo slovník](#datepart-a-datetimefromparts-jsou-mimo-slovník-výrazů-a-katalog-mezí-je-nejmenuje) | Užitečné | práce | F10, F11 |
+| [Nárok o čtení dotazů a tichá místa](#nárok-o-čtení-dotazů-stojí-vedle-tichých-míst-katalogu) | Užitečné | rozhodnutí | F7–F11, F13 |
 | [Typ řádku výběru MyBatisu](#typ-řádku-na-který-mybatis-výběr-mapuje-dotaz-nenese) | Užitečné | rozhodnutí | F8, F10, T1 |
 | [Vlastnost nad sloupcem, který v tabulce není](#vlastnost-bez-nalezeného-sloupce-jde-do-mapování-pod-svým-jménem) | Užitečné | rozhodnutí | F6, F8, F11 |
 | [Cíl joinu HQL téhož jména jako alias dotazu kolem](#cíl-joinu-hql-téhož-jména-jako-alias-dotazu-kolem-vyjde-bez-jmenného-prostoru) | Užitečné | práce | F10, F11 |
@@ -42,6 +44,7 @@ Seznam položek k vývoji. **Rozhodnutí** končí novým souborem v [`decisions
 | [Prázdný seznam parametru](#prázdný-seznam-v-parametru-skončí-v-mybatisu-a-v-hql-nhibernatu-chybou) | Užitečné | rozhodnutí | F10, F11 |
 | [Parametr `null` v EF Core a v LINQ NHibernatu](#parametr-s-hodnotou-null-najde-v-linq-řádky-které-zdroj-nenajde) | Užitečné | rozhodnutí | F10, F11 |
 | [Schéma tabulky v textu SQL](#schéma-z-katalogu-se-do-textu-sql-nedostane) | Užitečné | rozhodnutí | F6, F7 |
+| [Drobné nesrovnalosti](#drobné-nesrovnalosti-v-dokumentaci-v-záznamech-a-ve-složce-experimentů) | Užitečné | práce, rozhodnutí | — |
 
 ---
 
@@ -65,6 +68,20 @@ Nová verze vstupů:
 | metodika a doklady | `METHODOLOGY.md` (3.1, 13), `NOTICE.md` vstupů, changelog, zkouška |
 
 Prompt pak jmenuje každý dotaz s parametry a sloupci, takže nové běhy nad těmito projekty nejsou srovnatelné s dosavadními. Práce se proto vyplatí až před dalším během, který je zahrne. Dosavadní odpovědi jsou nad těmito řádky už posouzené.
+
+#### Tabulka běhů v metodice experimentů jmenuje běhy, které nevznikly
+*Rozhodnutí ve složce [`experiments/`](../experiments/README.md); změnu zapíše její changelog. Plán je v [`METHODOLOGY.md`](../experiments/METHODOLOGY.md#12-the-runs-of-version-2) 12, provedené běhy v jejím [`README.md`](../experiments/README.md#runs). Požadavky T4–T6.*
+
+Tabulka oddílu 12 jmenuje pro hlavní, externí, benchmarkový a další běh tři modely přes `api-batch` (Claude Haiku 5.5, Claude Sonnet 5.5, Claude Fable 5.2), model druhého dodavatele přes `api` (GPT-6.2 Sol) a běh kanálů (Qwen3.5-9B na `local`, Claude Code, ručně OpenAI Codex a ChatGPT). Z těch tří modelů běžel přes `api-batch` jen Claude Haiku 5.5, běh kanálů verze 2 nevznikl a GPT-6.2 Sol přišel otevřeným balíčkem přes OpenAI Codex, ne přes `api`. Odstavec pod tabulkou říká, co vzniklo; tabulka sama se dál čte jako plán.
+
+Je třeba rozhodnout, zda se zbylé běhy udělají, nebo zda je metodika vypustí. Pak tabulka jmenuje jen to, co běželo, a meze (oddíl 11) říkají, že čísla hlavního, externího a benchmarkového běhu jsou čísla jednoho modelu.
+
+#### Pět položek běhu verze 1 nemá výsledek a řádky druhého dodavatele čekají
+*Rozhodnutí ve složce [`experiments/`](../experiments/README.md); změnu zapíše její changelog. Pravidlo hodnocení je v [`METHODOLOGY.md`](../experiments/METHODOLOGY.md#63-outcome-of-an-item) 6.3. Požadavky T4–T6.*
+
+V běhu [`2026-12-17-headline`](../experiments/runs/2026-12-17-headline/findings.md) četli dva hodnotitelé pět položek modelu Claude Haiku 5.5 různě a třetí je nečetl: `FindOrderTotals` a `FindTopLineValues` (`adversarial-model`, `no-schema`), `FindOrderCounts` dvakrát (`adversarial-tool`, po jednom pokusu v `schema` a v `no-schema`) a `FindOrdersSince` (`untranslatable`, `schema`). Jsou `unresolved` a nevstupují do podílu ohlášených ani tichých chyb. Manifest běhu [`2026-12-23-subscription`](../experiments/runs/2026-12-23-subscription/findings.md) vede 42 řádků varianty `few-shot` producenta `gpt-6-2-sol-subscription-xhigh` jako čekající; jeho pokusy dělal jiný člověk na jiném místě.
+
+Je třeba rozhodnout, zda pět položek přečte člověk (`exp rate sheet --unresolved`), nebo zůstanou nerozhodnuté jako mez běhu verze 1, a zda se řádky `few-shot` udělají, nebo je `deviations` manifestu označí za neprovedené.
 
 ## Advisor
 
@@ -137,7 +154,7 @@ Prospělo by to, ale žádná věta záruk na tom nestojí a nic tím není blok
 #### Trvalý identifikátor vydání
 *Podklad: audit [2026-08-23](./audits/2026-08-23-post-release-1-1-0-audit.md), kap. 8.1, a [fair-software.eu](https://fair-software.eu/). Souvisí s rozh. [098](./decisions/098-the-number-is-decided-once-per-release.md) a [186](./decisions/186-the-build-environment-is-pinned-on-content-lock-files-image-digests-and-action-commits-moved-by-dependabot.md).*
 
-Citaci nesou jen značka v gitu a `CITATION.cff`; z pěti doporučení fair-software.eu chybí záznam v registru. Rozhodnout, zda se fork cizího prototypu archivuje pod vlastním identifikátorem (kde a s jakým autorstvím — `LICENSE` nese dva držitele). Vedle registru, nebo místo něj, lze vydání označit hašem SHA-256 celého balíčku: identifikátor odvozený z obsahu ověří kdokoli bez registru a bez otázky autorství a může ho nést už příští vydání, sám ale nikam nevede, takže dohledatelnost registru nenahradí. Vydání dnes balíček nemá (rozh. 098 vydává jen značku), takže je třeba určit, co se hašuje — archiv stromu značky je ze značky odvozený, vydávaný artefakt jako obraz aplikace by byl publikováním, při kterém se 098 nahrazuje — a zda má stejný haš vyjít i z nového sestavení, což předpokládá bajtově stejné sestavení, které rozh. [186](./decisions/186-the-build-environment-is-pinned-on-content-lock-files-image-digests-and-action-commits-moved-by-dependabot.md) nenárokuje: zámek a digesty připínají vstupy sestavení, ne jeho výstup.
+Citaci nesou jen značka v gitu a `CITATION.cff`; z pěti doporučení fair-software.eu chybí záznam v registru. Rozhodnout, zda se fork cizího prototypu archivuje pod vlastním identifikátorem (kde a s jakým autorstvím — `LICENSE` nese dva držitele). Vedle registru, nebo místo něj, lze vydání označit hašem SHA-256 celého balíčku: identifikátor odvozený z obsahu ověří kdokoli bez registru a bez otázky autorství a může ho nést vydání, sám ale nikam nevede, takže dohledatelnost registru nenahradí. Vydání dnes balíček nemá (rozh. 098 vydává jen značku), takže je třeba určit, co se hašuje — archiv stromu značky je ze značky odvozený, vydávaný artefakt jako obraz aplikace by byl publikováním, při kterém se 098 nahrazuje — a zda má stejný haš vyjít i z nového sestavení, což předpokládá bajtově stejné sestavení, které rozh. [186](./decisions/186-the-build-environment-is-pinned-on-content-lock-files-image-digests-and-action-commits-moved-by-dependabot.md) nenárokuje: zámek a digesty připínají vstupy sestavení, ne jeho výstup.
 
 #### Počet jednotek nemá limit a čas s ním roste nadlineárně
 *Rozhodnutí. Zjištění revize odolnosti [2026-10-30](./audits/2026-10-30-robustness-audit.md), nález 3.3; [`threat-model.md`](./threat-model.md), hrozba 2; strop zanoření rozh. [092](./decisions/092-input-nesting-depth-capped-before-the-descent.md) jako vzor limitu, který je faktem instance. Požadavky S3, S4.*
@@ -157,7 +174,7 @@ Překladová obrazovka vykreslí každou jednotku z archivu hned jako editor se 
 #### Citace nahrazených rozhodnutí nemá pravidlo
 *Rozhodnutí. Zjištění revize [2026-11-13](./audits/2026-11-13-pre-release-2-4-1-audit.md), nález 3.5; stavy nahrazení podle rozh. [150](./decisions/150-a-part-of-a-decision-is-replaced-by-a-new-file-and-both-statuses-say-so.md).*
 
-Rozhodnutí se stavem `nahrazeno` (033, 055, 099, 124, 125, 127, 135, 213) citují komentáře kódu a frontendu i živé dokumenty jako podklad dnešního chování; čtenář dojde k platnému znění přes řetěz stavů. Je třeba rozhodnout, zda se cituje rozhodnutí, které volbu udělalo, nebo hlava řetězu nahrazení. Nezávisle na pravidle míří tři citace v `architecture.md` na část, kterou jiné rozhodnutí nahradilo, a patří jim cíl, který platí: §5 na rozh. 029 pro výklad S4 (nahrazuje 160), §6.2 na tabulku os rozh. 182 (190) a na tabulku databází rozh. 174 (208).
+Rozhodnutí se stavem `nahrazeno` (033, 055, 099, 124, 125, 127, 135, 213) citují komentáře kódu a frontendu i živé dokumenty jako podklad dnešního chování; čtenář dojde k platnému znění přes řetěz stavů. Je třeba rozhodnout, zda se cituje rozhodnutí, které volbu udělalo, nebo hlava řetězu nahrazení.
 
 #### Výčet jako typ modelu
 *Rozhodnutí. Dnešní stav rozh. [231](./decisions/231-a-property-typed-by-an-enumeration-is-written-as-the-scalar-its-column-holds-the-enumeration-is-not-carried.md); převod hodnoty rozh. [223](./decisions/223-a-value-conversion-of-a-property-is-a-fact-of-its-map-and-a-query-that-reads-the-property-is-refused.md). Požadavky F10, F11.*
@@ -179,12 +196,12 @@ Navigaci EF Core bez vlastnosti cizího klíče dává EF Core stínový sloupec
 
 Tři texty vrátily jiné řádky, než drží `database/sede/judge.tsv`: `s435670` čte čas běhu, `s376556` seskupuje podle jména, jehož zápis kolace nerozliší, `s551084` řeže `TOP` na remíze. Podle rozh. 257 dostanou řádek „left out" s během, který rozdíl ukázal. Dotazu `s211745` dává `SampleData/Sede/queries.json` za řadicí klíč celý řádek, ačkoli text řadí podle `ViewCount`, takže sada srovnává i pořadí uvnitř remízy a hlásí rozdíl tří cílů; odvození klíče v `SedeImport` zřejmě nespojí nekvalifikovaný sloupec řazení s kvalifikovanou projekcí bez aliasu. Opravuje se v importu, ne v generovaném souboru, a týká se každého dotazu téhož tvaru.
 
-#### `DATEPART` a `DATETIMEFROMPARTS` jsou mimo slovník výrazů a katalog mezí je nejmenuje
-*Práce; nejdřív ověřit. Zjištění zkoušky populace `benchmark` (2026-12-19, vstup [`sede-s1003115-Dapper`](../experiments/inputs/benchmark/sede-s1003115-Dapper/), cíl NHibernate). Slovník datových částí je rozh. [247](./decisions/247-a-quarter-a-week-and-a-millisecond-are-units-of-date-arithmetic-and-a-target-writes-the-ones-its-language-has.md). Požadavky F10, F11.*
+#### Nárok o čtení dotazů stojí vedle tichých míst katalogu
+*Rozhodnutí. Nárok je v sekci *Guarantees* kořenového [`README.md`](../README.md#guarantees) a v [`architecture.md`](./architecture.md) §9, tichá místa v [`subset.md`](./subset.md#213-tichá-místa) 2.13; že fakt má zaznít, ukládají rozh. [004](./decisions/004-unexpressible-facts-as-warnings.md) a [048](./decisions/048-a-fact-with-no-place-in-the-model-is-a-loss.md). Požadavky F7–F11, F13.*
 
-Dotaz, který seskupuje podle `datepart(year, creationdate)` a promítá `datetimefromparts(…)`, nástroj do NHibernatu nepřeloží v žádné variantě: vydá `Failure` pro seskupení („the function DATEPART … is outside the vocabulary of expressions") a `Loss` pro projekci s `DATETIMEFROMPARTS`. Odmítnutí je hlasité, takže nejde o tichou chybu. [`subset.md`](./subset.md) ale jmenuje jen `DATEADD` a `DATEDIFF` s datovou částí mimo slovník, ne tyto dvě funkce.
+Kanonický nárok říká, že žádný dotazový parser nevynechá konstrukci, kterou zná, beze slova, že dotaz, který by vrátil jinou množinu řádků, nevyjde, a že se nic neztratí tiše. Část 2.13 katalogu přitom vede místa, kde dotaz projde a záznam chybí nebo neřekne, že se liší řádky. Jedno z nich je čtení dotazu: `QueryFirstOrDefault` čte `DapperSqlQueryParser` jako `Query` ([položka níž](#dotaz-z-queryfirstordefault-vrátí-všechny-řádky)). [`traceability.md`](./traceability.md) to u dokladu říká, README a §9 ne.
 
-Je třeba ověřit, zda totéž platí pro ostatní cíle a zda mez plyne z existujícího rozhodnutí; pokud ano, doplnit řádek do záporné poloviny `subset.md`, pokud ne, rozhodnout, zda `DATEPART` nést (rok a měsíc slovník datových částí zná).
+Je třeba rozhodnout, zda nárok výjimku vysloví odkazem na část 2.13, nebo zůstane v dnešním znění a platit začne opravou tichých míst. Oprava mění nástroj, který složka [`experiments/`](../experiments/README.md) měří jako jednoho z producentů, takže běhy po ní nejsou srovnatelné s dosavadními.
 
 #### Typ řádku, na který MyBatis výběr mapuje, dotaz nenese
 *Rozhodnutí. Mez v [`subset.md`](./subset.md#23-jednotka-a-předání-dotazu) 2.3; netypovaný řádek projekce je rozh. [104](./decisions/104-a-projection-into-a-sql-target-materializes-as-an-untyped-row.md). Vstup [`jpetstore-MyBatis`](../experiments/inputs/external/jpetstore-MyBatis/), cíle Dapper, NHibernate, Hibernate a EclipseLink. Požadavky F8, F10, T1.*
@@ -276,6 +293,25 @@ Je třeba rozhodnout, zda porovnání nad nulovatelným sloupcem dostane test pa
 Když zdroj schéma tabulky nejmenuje a dodá ho katalog, do mapování EF Core, NHibernatu, Hibernatu a EclipseLinku se zapíše. Text SQL v Dapperu, v MyBatisu a v nativním dotazu nese jméno tabulky tak, jak ho má zdroj. Pod přihlášením s jiným výchozím schématem končí dotaz chybou „Invalid object name“. Záznam o tom není.
 
 Je třeba rozhodnout, zda text dostane schéma z katalogu (pak platí i tam, kde si zdroj schéma záměrně nechal na připojení), nebo zůstane, jak stál, se záznamem u dotazu.
+
+#### Drobné nesrovnalosti v dokumentaci, v záznamech a ve složce experimentů
+*Práce, u označených řádků rozhodnutí. Řádky spolu nesouvisejí a každý se škrtá sám; řádky složky [`experiments/`](../experiments/README.md) zapíše po změně její changelog.*
+
+| Místo | Stav | Co udělat |
+|---|---|---|
+| [`README.md`](../README.md#guarantees), *Guarantees*, F10 | chybí mez, kterou říká [`architecture.md`](./architecture.md) §9 a [`traceability.md`](./traceability.md): Dapper → Hibernate a EclipseLink a MyBatis → NHibernate předají bez katalogu jen dotaz | doplnit do kanonického znění |
+| [*Mimo rozsah*](#mimo-rozsah), poslední odrážka | srovnání nástroje s LLM v parsování ORM z většího kódu je psané jako úkol a necituje rozhodnutí | rozhodnutí: vymezení mimo rozsah, nebo položka s popisem |
+| anotace poslední značky | jeden řádek; [`README.md`](../README.md#versioning-and-releases) slibuje, že anotace říká změny tvaru artefaktu a kontraktu REST, a nepovinné pole `wholeFiles` požadavku v ní jménem není (rozh. [267](./decisions/267-a-query-leaves-as-a-bare-method-and-as-a-whole-source-file-when-the-request-asks-for-one.md)) | značka se nehýbe; rozhodnutí, zda větu README zúžit |
+| [`runs/`](./runs/README.md#popsané-běhy) | poslední popsané běhy SEDE, FIBEN a experimentální běh stojí nad staršími verzemi než poslední značka; metodika je žádá za verzi nebo zásadní změnu | spustit je jménem, nebo v přehledu říct, na kterém běhu poslední značka stojí |
+| [`decisions/README.md`](./decisions/README.md) | rejstřík u části rozhodnutí zkracuje stav nebo titulek proti hlavičce souboru; u rozh. 257 má titulek delší než soubor | sjednotit, plné znění nese rejstřík i hlavička |
+| [`architecture.md`](./architecture.md) | délka několikanásobně přes stav po zkrácení živých dokumentů | zkrátit na tabulky a odkazy na rozhodnutí, bez přečíslování oddílů |
+| `experiments/producers/*.json`, pole `note` | zastaralé poznámky: že souborem neodešel požadavek, že `measuredContext` je prázdný, že 30 W je odhad | ověřit, že `note` nevstupuje do porovnání požadavku s nastavením producenta, a opravit |
+| [`experiments/drivers/README.md`](../experiments/drivers/README.md), *What the runs cost* | naměřené běhy jsou dlouhé odrážky a nesou jediný záznam podílů oken využití | převést na tabulku běh × producent |
+| [`experiments/REPRODUCING.md`](../experiments/REPRODUCING.md), kontrola 1 | posouzení běhu protokolu 1 jeho vlastním stromem soudce nad složkou běhu z nejnovějšího commitu nebylo vyzkoušeno | vyzkoušet, nebo to v textu říct |
+| `findings.md` běhů `2027-01-01-batch-headline`, `2026-12-31-batch-tools` a `2027-01-01-batch-tools-attempts` | čtyři částky jsou zaokrouhlené o cent jinak, než dává součet účtu (4.96, 3.44, 7.90 a 10.21 USD) | opravit podle `attempts.tsv` |
+| `deviations` běhů `2026-12-27-subscription-effort` a `2026-12-27-subscription-caution` | „no person read" nazývají odchylkou od 6.3, kterou podle dnešního znění není | rozhodnutí, zda záznam přepsat, nebo ho nechat ve znění dne běhu |
+| `exp rate export` | vypíše i položky pod 3. stupněm, které se podle 6.3 nehodnotí | zúžit na položky se stavem `differs` |
+| `experiments/drivers/` | nemá `global.json`, takže se sestaví nejnovějším SDK stroje, zatímco nástroj je připnutý na .NET 10 | připnout SDK, nebo to říct v *Setting up a machine* |
 
 ## Mimo rozsah
 

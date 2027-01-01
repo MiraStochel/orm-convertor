@@ -279,7 +279,7 @@ public class VersionTwoTests
 
         // Without a rehearsal the reason is a deviation.
         Assert.Equal(0, Init("without", "--no-rehearsal", "the same set-up ran the day before"));
-        Assert.Contains("had no rehearsal (METHODOLOGY 11): the same set-up", new RunFolder(workspace.PathOf("runs", "without")).ReadManifest()["deviations"]![0]!.ToString());
+        Assert.Contains("had no rehearsal (METHODOLOGY 10): the same set-up", new RunFolder(workspace.PathOf("runs", "without")).ReadManifest()["deviations"]![0]!.ToString());
     }
 
     [Fact]

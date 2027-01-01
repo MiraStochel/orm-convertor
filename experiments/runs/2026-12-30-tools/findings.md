@@ -85,7 +85,7 @@ Fewer is better.
 | the last check had the item agreeing | 0 | 0 |
 
 - **The check does not make a model say what it was told.** In 12 of the 23 silent errors the judge had answered that the item is not right, and the report presents the query as a translation.
-- Five of the items of Qwen4 with other rows are flagged. For four of them, the arithmetic queries of `NHibernate-Dapper-M1`, the report says that the check still showed other rows and that the cause was not found.
+- Five of the items of Qwen4 with other rows over `adversarial-model` are flagged. For four of them, the arithmetic queries of `NHibernate-Dapper-M1`, the report says that the check still showed other rows and that the cause was not found.
 
 ## `untranslatable`: the check stands for the missing fact
 

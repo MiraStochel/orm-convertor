@@ -267,6 +267,10 @@ public class AuditRulesTests
         // The name of a unique key in a mapping is no key; a long value after "apiKey" is.
         Assert.Empty(Check.Kinds("unique-key=\"UQ_UserConsent_user_clientId,UK_JKUWUVD56RLDQVX1Q9JRWTYQTXQ\"", [], names));
         Assert.Contains("string that looks like a key", Check.Kinds("\"apiKey\": \"" + new string('Q', 40) + "\"", [], names));
+        // The key of a producer is a name of lowercase words joined by hyphens; a hexadecimal identifier of the same shape is still a finding.
+        Assert.Empty(Check.Kinds("  \"key\": \"claude-opus-5-6-subscription-medium\",", [], names));
+        Assert.Contains("string that looks like a key", Check.Kinds("\"key\": \"0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d\"", [], names));
+        Assert.Contains("string that looks like a key", Check.Kinds("token=claude-opus-5-6-subscription-" + new string('q', 20), [], names));
 
         var variable = Check.PrivateNamesVariable;
         var before = Environment.GetEnvironmentVariable(variable);

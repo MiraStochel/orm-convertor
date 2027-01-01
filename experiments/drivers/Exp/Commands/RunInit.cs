@@ -25,7 +25,7 @@ internal static class RunInit
             throw new ExpException($"{run.Name}: the run exists. A run is not initialized twice.");
         }
 
-        // A reported run follows a rehearsal, or states that it had none (METHODOLOGY 11).
+        // A reported run follows a rehearsal, or states that it had none (METHODOLOGY 10).
         var asRehearsal = arguments.Flag("as-rehearsal");
         var withoutRehearsal = arguments.Option("no-rehearsal");
         var rehearsal = arguments.Option("rehearsal") is { } named ? new RunFolder(named) : null;
@@ -221,7 +221,7 @@ internal static class RunInit
 
         if (withoutRehearsal is not null)
         {
-            deviations.Add($"The run had no rehearsal (METHODOLOGY 11): {withoutRehearsal.Trim()}");
+            deviations.Add($"The run had no rehearsal (METHODOLOGY 10): {withoutRehearsal.Trim()}");
         }
 
         manifest["deviations"] = deviations;

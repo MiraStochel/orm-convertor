@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 namespace Experiments.Drivers;
 
 /// <summary>
-/// The rehearsal of a reported run (METHODOLOGY 11): a run made with `--as-rehearsal`, complete,
+/// The rehearsal of a reported run (METHODOLOGY 10): a run made with `--as-rehearsal`, complete,
 /// judged and summarized, with `rehearsal.md` filled by the person who read it.
 /// </summary>
 internal static partial class Rehearsal

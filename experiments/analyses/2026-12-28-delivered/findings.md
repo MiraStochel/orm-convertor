@@ -2,7 +2,7 @@
 
 A count of the mapped classes and the queries of the source in every judged reply of the twelve reported runs: 4 884 replies over 296 inputs. An attempt counts as correct when its items return the reference rows, or, for an input without items, when the framework accepts what was delivered. Neither says that everything was delivered. No request and no judging was made for the count, and no input, prompt, judge or verdict changed.
 
-**Everything a strong model has correct is also complete: 1 304 of 1 304 correct attempts. Where the gap opens it is the tool without a schema: 38 of its 202 correct cells of `matrix` and 7 of its 30 of `external` lack the mapping or most of the queries. The tool names everything it leaves out.**
+**Everything a strong model has correct is also complete: 1 304 of 1 304 correct attempts. Where the gap opens it is the tool without a schema: 38 of its 202 correct cells of `matrix` and 7 of its 30 of `external`, at the release `2.5.0`, lack the mapping or most of the queries. The tool names everything it leaves out.**
 
 ## Where correct attempts are not complete
 

@@ -2,7 +2,7 @@
 
 A console program that wrote the populations `matrix` and `external` of [`../`](../README.md) from the test data of the tool in this repository. It is provenance, not a part of a run.
 
-- The frozen inputs are what it wrote on 2026-12-08 over commit `a2d23c02006a9274973b5dc833ac61c88e920a1d`.
+- The frozen inputs are what it wrote on 2026-12-08 over commit `a2d23c02006a9274973b5dc833ac61c88e920a1d`, changed in place since: the items of `matrix` renamed, the notes of `external` moved to `NOTICE.md`, the items of `jpetstore-MyBatis` added ([`../README.md`](../README.md)). The program does not make those changes, so an import today would undo them: it is not run again.
 - It reads the test data of the tool under `ORMConvertor/`. When that data changes, it may stop or write other inputs.
 - An experiment uses the frozen files it wrote. Nothing in a run starts this program, and nothing else in `experiments/` reads `ORMConvertor/`.
 

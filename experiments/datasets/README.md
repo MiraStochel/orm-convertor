@@ -43,7 +43,7 @@ An input of `benchmark` has no rows of its own. Its fixture (`inputs/benchmark/_
 
 - Both judges must reach the server that holds the data sets, and both do by default: the Java judge runs on the network of `judge/compose.yml`, and the default of the .NET judge is the same server.
 - The databases are read-only, so no attempt changes what the next one reads.
-- A run names the data sets its cells read in `environment` of its manifest, with the marks of the databases.
+- A run may name the data sets its cells read in `environment` of its manifest, with the marks of the databases; the benchmark runs made name none.
 
 ## Adding a set
 

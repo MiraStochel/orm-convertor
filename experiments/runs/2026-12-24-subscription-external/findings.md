@@ -35,6 +35,7 @@ DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B joined the run on 2026-12-30 over `ap
 | All 30 cells | Better is | DeepSeek V4.1 Flash | Qwen4 |
 |---|---|---|---|
 | Correct cells | more | 23/30 | 14/30 |
+| Correct and complete cells (METHODOLOGY 6.6) | more | 18/30 | 13/30 |
 | Correct items, `jpetstore-MyBatis` only | more | 46/65 | 25/65 |
 | Items that do not run | fewer | 19 | 40 |
 | Silent errors | fewer | 0 | 0 |
@@ -43,7 +44,7 @@ DeepSeek V4.1 Flash 1214 and Qwen4-35B-A3B joined the run on 2026-12-30 over `ap
 
 - **NHibernate is the target both fail.** Of the six projects into NHibernate, DeepSeek V4.1 Flash has one accepted and Qwen4 none; in this run three of those replies map a composite key by a class without `Equals`, which NHibernate refuses.
 - **Outside NHibernate DeepSeek V4.1 Flash fails twice in 24 cells:** `jpetstore-MyBatis` into Hibernate does not compile as a whole, with 7 of its 13 items right, and `keycloak-Hibernate` into EclipseLink is refused.
-- **Qwen4 fails in every target:** 16 cells, three with an empty reply, four that do not compile, eight refused by the framework and one with a query that fails. `cofoundry-EFCore`, 97 source files, has an empty reply into Hibernate and into NHibernate: all output tokens are reasoning.
+- **Qwen4 fails in every target but MyBatis:** 16 cells, three with an empty reply, four that do not compile, eight refused by the framework and one with a query that fails. `cofoundry-EFCore`, 97 source files, has an empty reply into Hibernate and into NHibernate: all output tokens are reasoning.
 - **The cost is under a sixtieth of a Claude model's.** The 20 cells cost 0.24 and 0.32 USD against 59.23 of Fable 5.2 and 19.39 of Opus 5.6; over all 30, DeepSeek V4.1 Flash has 23 correct cells against their 28 and 30.
 
 ## Limits

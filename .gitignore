@@ -22,3 +22,23 @@ benchmarks/results/
 # Maven build output of the Java test suite (decision 076), wherever the suite is built
 # outside its container.
 ORMConvertor/JavaTests/target/
+
+# LaTeX build files of the thesis, left beside the source by latexmk and lualatex
+# (the *.log files fall under the rule above). The compiled PDFs are not listed here.
+docs/thesis/tmp/
+docs/thesis/*.aux
+docs/thesis/*.bbl
+docs/thesis/*.bcf
+docs/thesis/*.blg
+docs/thesis/*.fdb_latexmk
+docs/thesis/*.fls
+docs/thesis/*.loa
+docs/thesis/*.lof
+docs/thesis/*.lol
+docs/thesis/*.lot
+docs/thesis/*.out
+docs/thesis/*.run.xml
+docs/thesis/*.synctex.gz
+docs/thesis/*.toc
+docs/thesis/*.xmpdata
+docs/thesis/*.xmpi

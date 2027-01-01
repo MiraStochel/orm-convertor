@@ -32,7 +32,7 @@ The difference to `schema` over `adversarial-model`, paired over inputs, in perc
 - **The check gains 34 attempts and loses none; the second request gains 20 and loses none.** Paired by cell and attempt number, no attempt that is correct in `schema` is wrong in `tools` or after `repair`.
 - **`few-shot` and `docs` are within the spread of `schema`.** The three attempts of `schema` give 4 to 6 of 19, and `few-shot` 5 to 7.
 - **Over `external` the worked example costs cells:** 23 of 30 against 27, six attempts lost and two gained. `keycloak-Hibernate` into NHibernate is correct three times in `schema` and never in `few-shot`.
-- **With the check the model has every cell of `external` and `adversarial-tool`,** 57 of 57 attempts. Eight of the ten cells of `external` have no items, so correct means there that the framework accepts the mapping.
+- **With the check the model has every cell of `external` and `adversarial-tool`,** 57 of 57 attempts. Eight of the ten cells of `external` have no items, so correct means there that the framework accepts the mapping. Complete are 22 of the 30 attempts over `external`: eight accepted replies leave out queries of the source. In `few-shot` 17 of the 23 correct attempts are complete, in `docs` 17 of 21, in `schema` 26 of 27 (`summary.md`, *Correct and complete*).
 - **Into EclipseLink the check is not enough.** Of the 12 attempts of `adversarial-model` into EclipseLink, none is correct in `schema` or after `repair` and 5 are with the tools; into the five other targets the tools give 43 of 45.
 
 ## Outcome of the items

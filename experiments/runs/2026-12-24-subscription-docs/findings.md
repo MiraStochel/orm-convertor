@@ -65,3 +65,5 @@ Items of `adversarial-model` that do not run, then silent errors. Fewer is bette
 Five of the six projects of `external` are judged without rows; [`analyses/2026-12-28-content`](../../analyses/2026-12-28-content/findings.md) judges them with rows.
 
 One attempt a cell and 14 hard inputs. What is measured is this retrieval, at most 20 000 characters of passages chosen by the words of the input, not documentation as such; a model that searches by itself is the variant `tools`, measured for the two models with published weights in [`2026-12-30-tools`](../2026-12-30-tools/findings.md). The two runs are a day apart.
+
+The 44 items of the tool and of Claude Fable 5.2 with other rows were read by a person and by two agents running Claude Opus 5.6, with the same readings; the items of the models added later by the two agents alone (`deviations` of `run.json`).

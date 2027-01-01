@@ -21,7 +21,7 @@
 
 ## Time and cost by target
 
-A median of 34 seconds into Dapper, 55 into EF Core, 64 into MyBatis, 92 into NHibernate, 112 into Hibernate and 121 into EclipseLink: a target that needs the mapping written out takes longer than one that takes SQL. A cell costs 0.48 USD on average.
+A median of 34 seconds into Dapper, 55 into EF Core, 63 into MyBatis, 92 into NHibernate, 112 into Hibernate and 121 into EclipseLink: a target that needs the mapping written out takes longer than one that takes SQL. A cell costs 0.48 USD on average.
 
 ## Limits
 
